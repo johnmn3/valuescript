@@ -3,7 +3,7 @@ name eve.atom/with-root-write*
 source vendor/eve/src/eve/atom.cljc
 span sha256:35991b79488d35dd3dc9929a1cd44044b7df057b84988807848e5a1b7685fcd4 346
 module meta meta.wasm sha256:c9fb1871f30a0be9e12da1240163033446f83b6aca138489a6a39f896eb7f5c7 1016 kind=0
-module fn fn.wasm sha256:0e196b3333a07d58adfcb67c1051534b3fd7205bc6a5e8a1b1d85e196441e06d 3414 kind=1 arity=68
+module fn fn.wasm sha256:0a824e80eac8afa625db2a85f05db54dea1574ad0c41494128bad01bdf7f8c23 3332 kind=1 arity=68
 leaf meta 0 "eve.atom/with-root-write*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,11 +65,13 @@ leaf fn 36 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 37 "vs.core/rt-ptc-fn"
 leaf fn 38 "apply"
 leaf fn 39 "Thread/sleep"
-leaf fn 40 "vs.core/num-inc"
-leaf fn 41 "vs.core/rt-drop-own"
-leaf fn 42 "clo-fe14222258b9c7cf"
-leaf fn 43 "clo-856a28ecbfc6bdef"
-leaf fn 44 "try-runtime"
+leaf fn 40 "vs.core/rt-drop-own"
+leaf fn 41 "clo-fe14222258b9c7cf"
+leaf fn 42 "clo-856a28ecbfc6bdef"
+leaf fn 43 "try-runtime"
 inline eve.atom/enter-inflight!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/with-root-write*" ["root-r" "lock-only?" "hold-value" "f"] [1 :if [2 :var "lock-only?"] [3 :call "eve.atom/with-exclusive-hold*" [4 :var "root-r"] [5 :var "hold-value"] [6 :var "f"]] [7 :any "op do"]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

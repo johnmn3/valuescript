@@ -3,7 +3,7 @@ name eve.net.bignum/sub-mod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:2db5fd3af52915fac3f2ae853c29547698a9ed8df3f71370b7a35bc90e6fd9af 93
 module meta meta.wasm sha256:10672420e87e529ff3e41c99991ee86f803600c736e1bcd1037643fdedca2374 873 kind=0
-module fn fn.wasm sha256:37d81b0b30069de16f2fd38c63aa85be6d4ac6f502e17b4a458b3aca8d216f26 5858 kind=1 arity=67
+module fn fn.wasm sha256:aef28c7913bb809cca3ab8f4ca976d6a6e3817c40193d94310029bbba8ba114f 5341 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/sub-mod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,36 +27,37 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 "vs.core/rt-nth-door"
-leaf fn 5 "vs.core/prog--nth--2"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "vs.core/num-gt"
-leaf fn 8 "transient"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "eve.net.bignum/BASE"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.core/num-quot"
-leaf fn 14 "vs.core/num-mod"
-leaf fn 15 "conj!"
-leaf fn 16 "vs.core/num-pos?"
-leaf fn 17 "persistent!"
-leaf fn 18 "vector?"
-leaf fn 19 "into"
-leaf fn 20 "vec"
-leaf fn 21 "seq"
-leaf fn 22 "peek"
-leaf fn 23 "vs.core/num-zero?"
-leaf fn 24 "pop"
-leaf fn 25 "vs.core/num-sub"
-leaf fn 26 "vs.core/num-neg?"
-leaf fn 27 "bignum/sub: a < b"
-leaf fn 28 "vs.core/rt-kvmap-own"
-leaf fn 29 "ex-info"
-leaf fn 30 "throw-error"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "transient"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "eve.net.bignum/BASE"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "vs.core/num-mod"
+leaf fn 13 "conj!"
+leaf fn 14 "vs.core/num-pos?"
+leaf fn 15 "persistent!"
+leaf fn 16 "vector?"
+leaf fn 17 "into"
+leaf fn 18 "vec"
+leaf fn 19 "seq"
+leaf fn 20 "peek"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "pop"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "vs.core/num-neg?"
+leaf fn 25 "bignum/sub: a < b"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "ex-info"
+leaf fn 28 "throw-error"
 inline eve.net.bignum/add
 inline eve.net.bignum/cmp
 inline eve.net.bignum/sub
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/sub-mod" ["x" "y" "p"] [1 :if [2 :any "no-axiom vs.core/num-neg?"] [3 :call "eve.net.bignum/sub" [4 :call "eve.net.bignum/add" [5 :var "x"] [6 :var "p"]] [7 :var "y"]] [8 :call "eve.net.bignum/sub" [9 :var "x"] [10 :var "y"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

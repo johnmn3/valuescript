@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/ty-cs-vars
+source src/vs/analyzer.vs
+span sha256:e34a1cbf3279ddacbac3892bcb7b936ddf46d600be74a83dcf7e50afacbd561b 247
+module fn fn.wasm sha256:90062b6cc6880b6e4e245aad7cb54bc77b99f7f1639b9054b1dad1629b242531 549 kind=1
+module clo-e92fc7639c385b2d clo-e92fc7639c385b2d.wasm sha256:b3e8d0d85fe9c3abb6cf6a59848478a04d9d2cda62dea495c6b43c7812abe54c 373 kind=1 cid=clo-e92fc7639c385b2d capc=0 argc=2
+module clo-9a3cf891bf18b8e1 clo-9a3cf891bf18b8e1.wasm sha256:15bc61b0a769c28457173e6301c7d0339ab6b336cfc19ebf3817a785d8750428 421 kind=1 cid=clo-9a3cf891bf18b8e1 capc=0 argc=2
+module clo-e7b64da3367b9829 clo-e7b64da3367b9829.wasm sha256:20d8ca791141747b65d14d470b9f1fb61831486a630cf874a34a7c9a56840a87 390 kind=1 cid=clo-e7b64da3367b9829 capc=0 argc=2
+leaf fn 0 "\x02:ty"
+leaf fn 1 "get"
+leaf fn 2 "vs.analyzer/ty-vars-walk"
+leaf fn 3 "clo-e92fc7639c385b2d"
+leaf fn 4 "\x02:preds"
+leaf fn 5 "reduce"
+leaf fn 6 "clo-9a3cf891bf18b8e1"
+leaf fn 7 "\x02:slots"
+leaf clo-e92fc7639c385b2d 0 "vs.analyzer/ty-vars-walk"
+leaf clo-e92fc7639c385b2d 1 "into"
+leaf clo-9a3cf891bf18b8e1 0 "clo-e7b64da3367b9829"
+leaf clo-9a3cf891bf18b8e1 1 "nth"
+leaf clo-9a3cf891bf18b8e1 2 "reduce"
+leaf clo-e7b64da3367b9829 0 "nth"
+leaf clo-e7b64da3367b9829 1 "vs.analyzer/ty-vars-walk"
+leaf clo-e7b64da3367b9829 2 "into"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cs-vars" ["cs"] [1 :let "a" [2 :call "vs.analyzer/ty-vars-walk" [3 :any "no-axiom get"] [4 :op "vector" []]] [5 :let "b" [6 :any "no-axiom reduce"] [7 :any "no-axiom reduce"]]]]
+cost none :any 3
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.jlog/advance-anchor!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:16091c45d66ee591ae53b8fcd9f0b7693f19b00870cb1460561943edb3d8a9a4 343
 module meta meta.wasm sha256:3c228e44fe87cd556a1d9570bef6e9a84a23187065e0c4acb680121b60e520d1 888 kind=0
-module fn fn.wasm sha256:3673ee6d6d91052d2c93ba55c0799206509d2b37f0e9b1688b331f179a9b0e5c 2193 kind=1 arity=66
+module fn fn.wasm sha256:4421f4868349a2a85829e7f75107d665569982c0613c1b3bd4c9c92a3bcd7ce1 2201 kind=1 arity=66
 leaf meta 0 "eve.jlog/advance-anchor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,5 +43,8 @@ inline eve.int32/i32
 inline eve.jlog/serial-
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/advance-anchor!" ["log" "seq"] [1 :let "r" [2 :let "r__gdf2017264469_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf2017264469_0"]]] [8 :loop [] [9 :let "a" [10 :call "eve.mem/-load-i32" [11 :var "r"] [12 :any "op var"]] [13 :if [14 :let "or__0" [15 :any "no-axiom =="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom vs.core/num-pos?"]]] [20 :if [21 :any "no-axiom not"] [22 :recur] [23 :const nil]] [24 :const nil]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

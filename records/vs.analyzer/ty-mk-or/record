@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/ty-mk-or
+source src/vs/analyzer.vs
+span sha256:8f64f339d8920115ad786256ad16a6e44a0bcdd61e8f7e47db08553aa0d37f6b 737
+module fn fn.wasm sha256:89404304790ada631bf8ecbe76a107fe8a1a75b11f10f590f58077b282c31f63 1001 kind=1
+module clo-7b6784371c7cfe81 clo-7b6784371c7cfe81.wasm sha256:cb2c874132f4bc53e17fb1a1e800f283096ff9617a8fe85f2fae7b712da1b482 856 kind=1 cid=clo-7b6784371c7cfe81 capc=0 argc=2
+module clo-c217812daa8d37c3 clo-c217812daa8d37c3.wasm sha256:da633ab882073ea44de4919ade056b21dd01a81ce96e07892c8ec1baae9ac0a4 728 kind=1 cid=clo-c217812daa8d37c3 capc=0 argc=2
+module clo-1bd74874cace2c54 clo-1bd74874cace2c54.wasm sha256:3b0ef9fb812d5245cbd0232e6e32885ccc71f06b7b2def4aee36011e623d382a 817 kind=1 cid=clo-1bd74874cace2c54 capc=0 argc=2
+leaf fn 0 "clo-7b6784371c7cfe81"
+leaf fn 1 "reduce"
+leaf fn 2 "clo-c217812daa8d37c3"
+leaf fn 3 "some?"
+leaf fn 4 "clo-1bd74874cace2c54"
+leaf fn 5 "count"
+leaf fn 6 "values-equal"
+leaf fn 7 ":none"
+leaf fn 8 "nth"
+leaf fn 9 ":any"
+leaf fn 10 ":union-width"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 ":or"
+leaf fn 13 "into"
+leaf clo-7b6784371c7cfe81 0 "vector?"
+leaf clo-7b6784371c7cfe81 1 "nth"
+leaf clo-7b6784371c7cfe81 2 ":or"
+leaf clo-7b6784371c7cfe81 3 "values-equal"
+leaf clo-7b6784371c7cfe81 4 "count"
+leaf clo-7b6784371c7cfe81 5 "conj"
+leaf clo-7b6784371c7cfe81 6 "vs.core/rt-supersede"
+leaf clo-7b6784371c7cfe81 7 "into"
+leaf clo-c217812daa8d37c3 0 "vector?"
+leaf clo-c217812daa8d37c3 1 "nth"
+leaf clo-c217812daa8d37c3 2 ":any"
+leaf clo-c217812daa8d37c3 3 "values-equal"
+leaf clo-1bd74874cace2c54 0 ":none"
+leaf clo-1bd74874cace2c54 1 "values-equal"
+leaf clo-1bd74874cace2c54 2 "count"
+leaf clo-1bd74874cace2c54 3 "nth"
+leaf clo-1bd74874cace2c54 4 "conj"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-any?
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-mk-or" ["ms"] [1 :let "flat" [2 :any "no-axiom reduce"] [3 :let "anyt" [4 :any "no-axiom reduce"] [5 :if [6 :any "no-axiom some?"] [7 :var "anyt"] [8 :let "ds" [9 :any "no-axiom reduce"] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom nth"] [16 :if [17 :any "no-axiom <"] [18 :call "vs.analyzer/ty-any" [19 :const :other]] [20 :any "no-axiom into"]]]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

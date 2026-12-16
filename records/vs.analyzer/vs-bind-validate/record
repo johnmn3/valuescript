@@ -46,5 +46,8 @@ inline vs.analyzer/vs-sym-text
 inline vs.analyzer/vs-types-eq?
 inline vs.analyzer/wm-export-names
 inline vs.analyzer/wm-sig
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-bind-validate" ["wm" "types" "ftypes" "exports"] [1 :let "mns" [2 :call "vs.analyzer-scope/nsmod-ns" [3 :var "wm"]] [4 :let "alias" [5 :call "vs.analyzer-scope/nsmod-alias" [6 :var "wm"]] [7 :let "entries" [8 :call "vs.analyzer/vs-bind-map-entries" [9 :call "vs.analyzer-scope/nsmod-bind" [10 :var "wm"]]] [11 :let "n" [12 :any "no-axiom form-count"] [13 :let "out" [14 :call "vs.analyzer/reader-accum-new"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "ent" [20 :any "no-axiom form-nth"] [21 :let "k" [22 :call "vs.analyzer/bind-entry-key" [23 :var "ent"]] [24 :let "key-name" [25 :if [26 :any "no-axiom reader-symbol?"] [27 :call "vs.analyzer/vs-sym-text" [28 :var "k"]] [29 :call "vs.analyzer/vs-form-to-string" [30 :var "k"]]] [31 :let "dot" [32 :call "vs.analyzer/vs-str-index" [33 :var "key-name"] [34 :const :other]] [35 :let "nm" [36 :if [37 :any "no-axiom <"] [38 :var "key-name"] [39 :any "no-axiom substring-from"]] [40 :let "ap" [41 :if [42 :any "no-axiom <"] [43 :const nil] [44 :any "no-axiom subs"]] [45 :let "sig" [46 :call "vs.analyzer/wm-sig" [47 :var "types"] [48 :var "ftypes"] [49 :var "exports"] [50 :var "nm"]] [51 :let "d" [52 :call "vs.analyzer/vs-bind-sig-types" [53 :call "vs.analyzer/bind-entry-sig" [54 :var "ent"]]] [55 :any "op do"]]]]]]]]] [56 :var "out"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-ty-slot-install!
+source src/vs/jit_wasm.vs
+span sha256:8cbd28989660a8a311be948b2e43c4565df527bdf52d00d2760d805293d7e7f9 60
+module fn fn.wasm sha256:bf95964d5b19c1e899d25868bf117bdc371b581f152f2e88a4ccdd6f0c9d522a 411 kind=1
+leaf fn 0 "vs.jit-wasm/w5-ty-slot-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-ty-slot-install!" ["f"] [1 :any "op do"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

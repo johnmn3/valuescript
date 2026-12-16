@@ -1,0 +1,57 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-plan
+source src/vs/jit_wasm.vs
+span sha256:73cb2b5920938c03bbc287e9721e0032b56ee3abdd78e00c5f39861408458ce2 1027
+module fn fn.wasm sha256:f132c39507afdf3016ac33afb9a4a03c923e2baf2fd7aa3df3e1d61ea65766c1 5777 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "_wbSlab"
+leaf fn 6 "vs.jit-wasm/numbox-scratch"
+leaf fn 7 "vs.jit-wasm/w5-loop-mts"
+leaf fn 8 "vs.jit-wasm/w5-loop-env"
+leaf fn 9 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.jit-wasm/w5-loop-slots"
+leaf fn 15 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 16 "vs.jit-wasm/w5-rngs-env"
+leaf fn 17 "body"
+leaf fn 18 "vs.jit-wasm/ir-get"
+leaf fn 19 "vs.jit-wasm/w5-lb-find"
+leaf fn 20 "bindings"
+leaf fn 21 "vs.jit-wasm/ir-count"
+leaf fn 22 "vs.jit-wasm/w5-env-set"
+leaf fn 23 "vs.jit-wasm/w5-env-put"
+leaf fn 24 "vs.jit-wasm/w5-hold-in?"
+leaf fn 25 "vs.jit-wasm/w5-t1-clean?"
+leaf fn 26 "vs.jit-wasm/w5-lb-reads-ok?"
+leaf fn 27 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 28 "vs.jit-wasm/-ACCB-TK"
+leaf fn 29 "vs.jit-wasm/emit-gap"
+leaf fn 30 "nth"
+leaf fn 31 "vs.jit-wasm/w5-why-cur"
+leaf fn 32 "slot="
+leaf fn 33 "str"
+leaf fn 34 "LB-ON"
+leaf fn 35 "println"
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-lb-env
+inline vs.jit-wasm/w5-rng-loop-env
+inline vs.jit-wasm/w5-rung-frame?
+inline vs.jit-wasm/w5-rung-why?
+inline vs.jit-wasm/w5-t1-off
+inline vs.jit-wasm/w5-t1-slot
+inline vs.jit-wasm/w5-why-line
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-lb-plan" ["mb" "node" "env" "rt"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/w5-rung-frame?" [4 :var "env"]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom >="] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :any "no-axiom <"] [13 :if [14 :var "and__2"] [15 :let "and__3" [16 :any "op interop-prop"] [17 :if [18 :var "and__3"] [19 :any "no-axiom >="] [20 :var "and__3"]]] [21 :var "and__2"]]] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :let "e2" [25 :call "vs.jit-wasm/w5-rng-loop-env" [26 :var "node"] [27 :var "env"]] [28 :let "b" [29 :call "vs.jit-wasm/w5-lb-find" [30 :call "vs.jit-wasm/ir-body" [31 :var "node"]] [32 :var "e2"]] [33 :if [34 :any "no-axiom <"] [35 :const -1] [36 :let "nb" [37 :call "vs.jit-wasm/nbinds" [38 :var "node"]] [39 :let "slots" [40 :call "vs.jit-wasm/w5-loop-slots" [41 :var "node"]] [42 :let "mts" [43 :call "vs.jit-wasm/w5-loop-mts" [44 :var "node"] [45 :var "env"]] [46 :let "mt1" [47 :call "vs.jit-wasm/w5-loop-mts" [48 :var "node"] [49 :call "vs.jit-wasm/w5-lb-env" [50 :var "env"] [51 :var "b"]]] [52 :if [53 :let "and__0'1" [54 :any "no-axiom not"] [55 :if [56 :var "and__0'1"] [57 :let "and__1'1" [58 :call "vs.jit-wasm/w5-t1-clean?" [59 :call "vs.jit-wasm/ir-body" [60 :var "node"]] [61 :var "b"]] [62 :if [63 :var "and__1'1"] [64 :let "and__2'1" [65 :call "vs.jit-wasm/w5-lb-reads-ok?" [66 :call "vs.jit-wasm/ir-body" [67 :var "node"]] [68 :var "b"]] [69 :if [70 :var "and__2'1"] [71 :let "and__3'1" [72 :loop [["i" [73 :const 0]]] [74 :if [75 :any "no-axiom <"] [76 :if [77 :call "vs.jit-wasm/w7i-refs-slot?" [78 :call "vs.jit-wasm/bind-init" [79 :var "node"] [80 :var "i"]] [81 :var "b"]] [82 :const :other] [83 :recur [84 :any "no-axiom inc"]]] [85 :const :other]]] [86 :if [87 :var "and__3'1"] [88 :loop [["i'1" [89 :const 0]]] [90 :if [91 :any "no-axiom <"] [92 :if [93 :any "no-axiom ="] [94 :recur [95 :any "no-axiom inc"]] [96 :const :other]] [97 :const :other]]] [98 :var "and__3'1"]]] [99 :var "and__2'1"]]] [100 :var "and__1'1"]]] [101 :var "and__0'1"]]] [102 :any "op do"] [103 :const -1]]]]]]]]] [104 :const -1]]]
+cost none :callee 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

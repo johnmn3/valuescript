@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/eo-store!
+source src/vs/analyzer.vs
+span sha256:5d55716f34aaa633ec7ce11c5302aa2e0bb2840eb273ef415b0781e32c19fc42 335
+module fn fn.wasm sha256:2d71263f774914eebd9eb96ab77795b9a277c37d3a164f1460e3ddbc2e096f3a 1754 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "conj"
+leaf fn 4 "identity"
+leaf fn 5 ""
+leaf fn 6 "vs.analyzer/eo-rk"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.analyzer/eo-hold!"
+leaf fn 10 "vs.analyzer/eo-fate!"
+leaf fn 11 "vs.analyzer/eo-rehome!"
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-frame-cell?
+inline vs.analyzer/eo-minus-root
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-store!" ["cv" "r" "p"] [1 :let "r1" [2 :if [3 :any "no-axiom <"] [4 :var "r"] [5 :call "vs.analyzer/eo-minus-root" [6 :var "r"] [7 :var "p"]]] [8 :let "m" [9 :any "no-axiom count"] [10 :any "op do"]]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

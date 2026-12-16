@@ -1,16 +1,26 @@
 vs-record 1
 name vs.core/prog-h-int-cast
 source src/vs/core.vs
-span sha256:dd7932bad469996b260319b4e4068ae288916971b36b2471bb813675f5395c90 289
-module fn fn.wasm sha256:53fff98624d9aae8e2a7e78535521fd36b52b62bfa56089351d702b72f2c0ca5 910 kind=1
+span sha256:34e075de2c1cb20da1d1263e7c6b7463e305e7681e68c7649876e7e0cf9ac39e 297
+module fn fn.wasm sha256:f9d8c64f21abcc411ce787460495f3077167655ae1bd929cb9da43daba795355 1395 kind=1
 leaf fn 0 "vs.core/rt-int32?"
 leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "greater-than"
-leaf fn 4 "java.lang.ArithmeticException"
-leaf fn 5 "integer overflow"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/prog-h-cast-error"
+leaf fn 2 "vs.core/rt-nkind"
+leaf fn 3 "values-equal"
+leaf fn 4 "greater-than"
+leaf fn 5 "java.lang.IllegalArgumentException"
+leaf fn 6 "Value out of range for long: "
+leaf fn 7 "vs.core/prog-h-jnum-str"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/prog-h-throwable"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "java.lang.ArithmeticException"
+leaf fn 13 "integer overflow"
+leaf fn 14 "vs.core/prog-h-cast-error"
+inline vs.core/prog-h-long-cast
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-int-cast" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-int32?"] [3 :var "x"] [4 :if [5 :any "no-axiom vs.core/rt-num?"] [6 :let "l" [7 :any "no-axiom vs.core/prog-h-long-cast"] [8 :if [9 :if [10 :any "no-axiom <"] [11 :const :other] [12 :any "no-axiom >"]] [13 :any "op throw"] [14 :var "l"]]] [15 :any "no-axiom vs.core/prog-h-cast-error"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

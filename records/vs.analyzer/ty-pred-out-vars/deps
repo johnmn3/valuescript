@@ -1,0 +1,5 @@
+nil?
+nth
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-vars
+vs.macros/defn-core

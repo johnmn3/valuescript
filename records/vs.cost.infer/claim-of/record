@@ -1,0 +1,28 @@
+vs-record 1
+name vs.cost.infer/claim-of
+source src/vs/cost/infer.vs
+span sha256:89d8787839de1787b0ef3b6c1ea5f3e787fabcadb3178e32549b8e0b49b43977 249
+module fn fn.wasm sha256:d58173b5b6aa84a68d9b13be13407a0a433125813e59059f2bf56abe24127920 1361 kind=1
+leaf fn 0 " "
+leaf fn 1 "vs.cost.infer/s-split"
+leaf fn 2 "nth"
+leaf fn 3 "count"
+leaf fn 4 "alloc"
+leaf fn 5 "values-equal"
+leaf fn 6 "sigma"
+leaf fn 7 "vs.cost.infer/claim-kws"
+leaf fn 8 "lookup-value"
+leaf fn 9 "get"
+leaf fn 10 "keyword"
+leaf fn 11 "identity"
+leaf fn 12 "vs.cost.infer/lf-of"
+leaf fn 13 "sink-only"
+leaf fn 14 "\x02:sink-only"
+leaf fn 15 "vs.cost.infer/s-long"
+leaf fn 16 "vs.core/rt-vec-lit"
+inline vs.cost.infer/kw-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/claim-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 2]] [6 :let "k" [7 :any "no-axiom nth"] [8 :let "r" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom nth"] [12 :const nil]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :any "vector-items"]]]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

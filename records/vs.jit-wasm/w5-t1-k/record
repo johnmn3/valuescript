@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-k
+source src/vs/jit_wasm.vs
+span sha256:1b777a6e85f84b9c5d3dfeb4f5a19232b88e9f86fc0f415319cd855e18ab53ff 89
+module fn fn.wasm sha256:22709b82fa0360fc4fc3f6c794c23da7049be6df0aab9c766d1aeb0a2f85b9e8 767 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "values-equal"
+inline vs.jit-wasm/w5-t1-slot
+inline vs.jit-wasm/w5-t1-slot-j
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-t1-k" ["env"] [1 :if [2 :any "no-axiom <"] [3 :const 0] [4 :if [5 :any "no-axiom <"] [6 :const 1] [7 :const 2]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

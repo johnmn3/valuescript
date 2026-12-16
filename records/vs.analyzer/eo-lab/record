@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/eo-lab
+source src/vs/analyzer.vs
+span sha256:8372b4c332edf128be7b2112584a568a7f9a1005fc7cf33db56b190abbefa114 21
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-lab" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

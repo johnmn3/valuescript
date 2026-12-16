@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-arr-aget
 source src/vs/jit_wasm.vs
 span sha256:45fcb10bdefb52872cbfb3282a8f1ccc668d8ea4724d63969b4cea4a11c70b85 1723
-module fn fn.wasm sha256:a03f32f4d1cff23265ad235b62269b951d186dd863aae132336ac6673b086698 3056 kind=1
+module fn fn.wasm sha256:c4ede5bb335e063308505ba62113c076a3b2289089b5fc695de69421e655756e 3564 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/local-windex"
@@ -28,18 +28,36 @@ leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 22 "vs.jit.wasm-builder/if-result"
 leaf fn 23 "vs.jit.wasm-builder/i32-shl"
 leaf fn 24 "vs.jit.wasm-builder/i32-add"
-leaf fn 25 "vs.jit-wasm/w5-emit-box-local"
-leaf fn 26 "vs.jit-wasm/-wcoff"
-leaf fn 27 "vs.jit-wasm/wu-fi-d2"
-leaf fn 28 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 29 "vs.jit-wasm/wu-fi-d1"
-leaf fn 30 "vs.jit-wasm/w5-uni-unbox-f64"
-leaf fn 31 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 25 "w5-emit-box-local (double)"
+leaf fn 26 "w5-emit-box-local (long)"
+leaf fn 27 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 28 "lookup-value"
+leaf fn 29 "deref"
+leaf fn 30 "some?"
+leaf fn 31 "^:unboxed "
+leaf fn 32 ": a scalar is boxed at "
+leaf fn 33 "str"
+leaf fn 34 "\x02:def"
+leaf fn 35 "\x02:at"
+leaf fn 36 "vs.core/rt-kvmap-own"
+leaf fn 37 "ex-info"
+leaf fn 38 "throw-error"
+leaf fn 39 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 40 "vs.jit-wasm/-wcoff"
+leaf fn 41 "vs.jit-wasm/wu-fi-d2"
+leaf fn 42 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 43 "vs.jit-wasm/wu-fi-d1"
+leaf fn 44 "vs.jit-wasm/w5-uni-unbox-f64"
+leaf fn 45 "vs.jit-wasm/w5-emit-lng-of"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-arr-param-mt
+inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
 inline vs.jit-wasm/w5-rung-s
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-arr-aget" ["mb" "node" "env"] [1 :let "lw" [2 :call "vs.jit-wasm/local-windex" [3 :var "mb"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]]] [7 :let "ix" [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :const 1]] [11 :let "s0" [12 :call "vs.jit-wasm/w5-rung-s" [13 :var "mb"] [14 :const 0]] [15 :let "t" [16 :call "vs.jit-wasm/w5-mmap-scratch" [17 :var "mb"]] [18 :let "dbl" [19 :any "no-axiom ="] [20 :let "noff" [21 :call "vs.jit-wasm/wasm-intern-str" [22 :if [23 :var "dbl"] [24 :const :other] [25 :const :other]]] [26 :if [27 :any "no-axiom <"] [28 :call "vs.jit-wasm/emit-gap"] [29 :any "op do"]]]]]]]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

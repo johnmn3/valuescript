@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-k-max
+source src/vs/jit_wasm.vs
+span sha256:2ee69a654389e8e2277c3a6461f0c11a5222581d6b308fecb529d98558c07059 23
+module fn fn.wasm sha256:f4424376e16de41b67b416b1b2567355dab0f99c1f3c78a352ed766bef397efe 315 kind=1
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-t1-k-max" [] [1 :const 2]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

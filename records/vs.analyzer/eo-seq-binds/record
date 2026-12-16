@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-seq-binds
+source src/vs/analyzer.vs
+span sha256:23ec28f8b2f242681f69162c5f2f98c7adc38c886859158b078b8b2f775fc7cf 531
+module fn fn.wasm sha256:ad2f7ec8a9d455d52476bde426fb9eb89e810f223340690df9858454e32740ab 1692 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "js-nth"
+leaf fn 3 "name"
+leaf fn 4 "let"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/eo-walk"
+leaf fn 7 "vs.analyzer/eo-bind"
+leaf fn 8 "*"
+leaf fn 9 "vs.analyzer/eo-ext"
+inline vs.analyzer/eo-let-binds
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-seq-binds" ["b" "env"] [1 :let "nb" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["e" [5 :var "env"]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom form-nth"] [10 :let "x" [11 :any "no-axiom form-nth"] [12 :if [13 :any "no-axiom reader-keyword?"] [14 :if [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom form-vector?"] [18 :const :other]] [19 :recur [20 :any "no-axiom +"] [21 :call "vs.analyzer/eo-let-binds" [22 :var "x"] [23 :var "e"]]] [24 :any "op do"]] [25 :recur [26 :any "no-axiom +"] [27 :call "vs.analyzer/eo-bind" [28 :var "e"] [29 :var "k"] [30 :call "vs.analyzer/eo-ext" [31 :call "vs.analyzer/eo-walk" [32 :var "x"] [33 :var "e"]] [34 :const :other]] [35 :const :other]]]]]] [36 :var "e"]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

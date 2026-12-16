@@ -3,5 +3,14 @@ name vs.jit-wasm/w5-guard-amask-key
 source src/vs/jit_wasm.vs
 span sha256:81be6481d78b5bff3dd9939a8f3b136c1f5f15892c7dc12138bf46d697b8c955 34
 module fn fn.wasm sha256:766a975eef2e897364eea39487fe9e1a53fea01b74e44a8c3c71e688543c1b2e 316 kind=1
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-guard-amask-key" [] [1 :const -7046]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

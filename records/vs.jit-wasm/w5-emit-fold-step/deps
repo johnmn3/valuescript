@@ -1,7 +1,9 @@
+<
 =
 vs.jit-wasm/w5-emit-dbl-op
 vs.jit-wasm/w5-emit-long-checked
 vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-emit-rung-dbl-door
 vs.jit-wasm/w5-mul-k
 vs.jit-wasm/w5-mul-k-side
 vs.jit-wasm/w5-op

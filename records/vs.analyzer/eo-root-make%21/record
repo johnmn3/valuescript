@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/eo-root-make!
+source src/vs/analyzer.vs
+span sha256:a1b415ff37ca25cf4e7ea5defe359376972f0587faf14faea12f947a1bb818f8 423
+module fn fn.wasm sha256:2330dd1780f0f2868858ecb112f98bbb1d12c678c31377649d705cc70f8180ee 811 kind=1
+leaf fn 0 "vs.analyzer/eo-rk"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "conj"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/eo-rn"
+leaf fn 7 "vs.analyzer/eo-rm"
+leaf fn 8 "vs.analyzer/eo-rp"
+leaf fn 9 "vs.analyzer/eo-rf"
+leaf fn 10 "vs.analyzer/eo-rh"
+leaf fn 11 "vs.analyzer/eo-rph"
+leaf fn 12 "vs.analyzer/eo-rch"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-root-make!" ["kind" "name"] [1 :let "id" [2 :any "no-axiom count"] [3 :any "op do"]]]
+cost none :any 2
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

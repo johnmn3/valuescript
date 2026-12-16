@@ -2,7 +2,7 @@ vs-record 1
 name clo-4463ea70e7039e5e
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-4463ea70e7039e5e clo-4463ea70e7039e5e.wasm sha256:7cc6421a8026af5f252c181f674ddd521ba9f982f946863ab976f19d9c40fc65 2072 kind=1 cid=clo-4463ea70e7039e5e capc=0 argc=2 arity=66
+module clo-4463ea70e7039e5e clo-4463ea70e7039e5e.wasm sha256:7e2903bff69d86b6b7f0c99ee8694b5494615689e7dbbd93f300b941baf79b4d 2547 kind=1 cid=clo-4463ea70e7039e5e capc=0 argc=2 arity=66
 leaf clo-4463ea70e7039e5e 0 "vs.core/rt-map?"
 leaf clo-4463ea70e7039e5e 1 "\x02:vs-type"
 leaf clo-4463ea70e7039e5e 2 "vs.core/rt-get-door"
@@ -21,7 +21,6 @@ leaf clo-4463ea70e7039e5e 14 "vs.core/prog--nth--2"
 leaf clo-4463ea70e7039e5e 15 "vs.core/rt-store!"
 leaf clo-4463ea70e7039e5e 16 "vs.core/rt-acc-set"
 leaf clo-4463ea70e7039e5e 17 "aset"
-leaf clo-4463ea70e7039e5e 18 "vs.core/num-inc"
-leaf clo-4463ea70e7039e5e 19 "vs.core/num-gt"
+leaf clo-4463ea70e7039e5e 18 "vs.core/num-gt"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

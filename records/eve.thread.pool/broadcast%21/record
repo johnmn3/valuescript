@@ -3,7 +3,7 @@ name eve.thread.pool/broadcast!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:ce7daf7885d2f377a406faf9f7212a90838b6c2f6945d4dc3efd21ee10bbacfb 73
 module meta meta.wasm sha256:cdf611e2ca8776fe9f579419d597d8ac1283f0aadd110a43012bc287938c75ec 816 kind=0
-module fn fn.wasm sha256:5a8684c17397dc4d4008277e37676c0ceaa5f372af0e05a11215180afdbafd3f 2372 kind=1 arity=66
+module fn fn.wasm sha256:e3639e6bbf5baa72e415d48f2fb32871f259ff47c45dd0edd6f9d9ea1ce38b6b 2176 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/broadcast!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,5 +50,8 @@ leaf fn 25 "mmap/notify!"
 leaf fn 26 "vs.core/rt-drop-own"
 leaf fn 27 "next"
 inline eve.thread-host/send!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/broadcast!" ["p" "m"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

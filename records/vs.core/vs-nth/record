@@ -6,5 +6,8 @@ module fn fn.wasm sha256:1add5a91791392d5d5337c49eaaa95b9adb77abf7f916fe827c6cfb
 module fn.1 fn.1.wasm sha256:d765d88de452aa7826c3e1ad38b227be1adb3dda5bd8beea47f146e505c98245 351 kind=1
 leaf fn 0 "vs.core/-c2-nth2"
 leaf fn.1 0 "vs.core/-c2-nth3"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/vs-nth" [] [1 :any "no typed core"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -4,5 +4,8 @@ source src/vs/compiler_utils.vs
 span sha256:c25b3e446f53abcb6f0ae982199c048f3ee80b5c6be3059bb230c70f40e074f5 141
 module fn fn.wasm sha256:becff64f8267250fd3354d63283c14d04dca66929a3e1a99ee9eb3cd470c685f 367 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.compiler-utils/acc" [] [1 :call "vs.kernel-collections/reader_accum_new"]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

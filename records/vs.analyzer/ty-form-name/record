@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ty-form-name
+source src/vs/analyzer.vs
+span sha256:a6fd1efad2cd635fc42085741d2434b7ea62583d12dbd7bc528861551c87bdcf 279
+module fn fn.wasm sha256:e3ec2aa4fb520b88985adb56672b4d1919683ae7ed9318d4d0008bb02dd4c16f 958 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "some?"
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "/form-"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-form-name" ["f" "ns-name" "i"] [1 :let "x" [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :const nil]] [9 :if [10 :if [11 :any "no-axiom some?"] [12 :any "no-axiom reader-symbol?"] [13 :const :other]] [14 :any "no-axiom str"] [15 :any "no-axiom str"]]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

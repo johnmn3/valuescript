@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-rmt
+source src/vs/jit_wasm.vs
+span sha256:a31e56889298de8f818f580dfa95c6d641f03dbdaa2c02ff73eee9bf35a580ae 244
+module fn fn.wasm sha256:df4c48a7f47e318aa8e86ec1245c3ae8cd8cff16eae48b984a126471ca6dd760 1196 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-loop-mts"
+leaf fn 3 "vs.jit-wasm/w5-loop-env"
+leaf fn 4 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 8 "reset!"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/w5-loop-slots"
+leaf fn 11 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 12 "vs.jit-wasm/w5-rngs-env"
+leaf fn 13 "vs.jit-wasm/w5-tail-result-mt"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/w5-rng-loop-env
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-lb-rmt" ["node" "env" "rt"] [1 :if [2 :any "no-axiom >="] [3 :var "rt"] [4 :let "r" [5 :call "vs.jit-wasm/w5-tail-result-mt" [6 :call "vs.jit-wasm/ir-body" [7 :var "node"]] [8 :call "vs.jit-wasm/w5-rng-loop-env" [9 :var "node"] [10 :var "env"]]] [11 :if [12 :any "no-axiom ="] [13 :const 127] [14 :var "r"]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.array/bounds-check!
 source vendor/eve/src/eve/array.cljc
 span sha256:f2d4edbb821306be2c3c8cc5fe654f4e9f4d401e84a0475a8618e84be9669f7b 213
 module meta meta.wasm sha256:c406b41047f6bc1081a1b25e3e5f91bbba7ae5e9f4d0e363aeb02d84e1519f57 827 kind=0
-module fn fn.wasm sha256:816c8ea078d02c736fc0c596cb64612bfdac0929f564e46ff6f7b136de7e79ac 1053 kind=1 arity=67
+module fn fn.wasm sha256:e0da2d767990d98f2e9f9187f4f36b426f2a3e1394e79b744f22742ac783bfb2 1061 kind=1 arity=67
 leaf meta 0 "eve.array/bounds-check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,8 @@ leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
 inline eve.core/count
 inline eve.encoding/index-out-of-bounds
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/bounds-check!" ["arr" "idx" "op"] [1 :let "cnt" [2 :call "eve.core/count" [3 :var "arr"]] [4 :if [5 :let "or__0" [6 :op "<" ["raw" "raw"] [7 :var "idx"] [8 :const 0]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom vs.core/num-ge"]]] [13 :any "op throw"] [14 :const nil]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

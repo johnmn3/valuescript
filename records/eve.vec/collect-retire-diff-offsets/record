@@ -5,7 +5,7 @@ span sha256:d6b358bd485ef29657d82c5afde4988328a4296a0ee932e5efddccae39d840a0 226
 module meta meta.wasm sha256:7807d15ff4bd958e35844db96fcc806e622c0bccd71b60e912e25d7815739e34 1303 kind=0
 module value value.wasm sha256:8b23b3250d16d08795ea513526b95d1e725a1b18182b513b5386b44cbfd6281e 530 kind=2
 module meta.1 meta.1.wasm sha256:4f5b895b88c8c9aa22218147ca4ef10ec748d1c3b94a997e6ce6d07d3f434a44 722 kind=0
-module fn fn.wasm sha256:b14bb265259a8d2198e6c301b9bb4296ae474caa8b66aceebe80820086ca0787 8939 kind=1 arity=66
+module fn fn.wasm sha256:43ce921318d58abccc7c65f340fe1cdd709d269d5dc77cdda42fcd941f71639f 9377 kind=1 arity=66
 leaf meta 0 "eve.vec/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,42 +55,42 @@ leaf fn 11 "vs.core/num-dec"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "eve.vec/MASK"
 leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "eve.deftype-proto.alloc/node-i32"
-leaf fn 17 "eve.vec/SHIFT_STEP"
-leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "identity"
-leaf fn 20 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 21 "vs.core/rt-vec-lit"
-leaf fn 22 "vs.core/rt-setof-own"
-leaf fn 23 "=="
-leaf fn 24 "cons"
-leaf fn 25 "seq-rest"
-leaf fn 26 "eve.vec/trie-diff!"
-leaf fn 27 "eve.vec/collect-trie-live!"
-leaf fn 28 "vs.core/num-not-equals"
-leaf fn 29 "deref"
-leaf fn 30 "conj!"
-leaf fn 31 "vreset!"
-leaf fn 32 "vs.core/num-lt"
-leaf fn 33 "vs.core/num-inc"
-leaf fn 34 "persistent!"
-leaf fn 35 "set"
-leaf fn 36 "vs.core/rt-kvec?"
-leaf fn 37 "vs.core/rt-count-raw"
-leaf fn 38 "vs.core/char-count"
-leaf fn 39 "seq"
-leaf fn 40 "first"
-leaf fn 41 "vs.core/rt-nth-door"
-leaf fn 42 "vs.core/prog--nth--2"
-leaf fn 43 "contains?"
-leaf fn 44 "next"
-leaf fn 45 "vs.core/num-add"
-leaf fn 46 "rest"
+leaf fn 15 "eve.deftype-proto.alloc/node-i32"
+leaf fn 16 "eve.vec/SHIFT_STEP"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "identity"
+leaf fn 19 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "vs.core/rt-setof-own"
+leaf fn 22 "=="
+leaf fn 23 "cons"
+leaf fn 24 "seq-rest"
+leaf fn 25 "eve.vec/trie-diff!"
+leaf fn 26 "eve.vec/collect-trie-live!"
+leaf fn 27 "vs.core/num-not-equals"
+leaf fn 28 "deref"
+leaf fn 29 "conj!"
+leaf fn 30 "vreset!"
+leaf fn 31 "vs.core/num-lt"
+leaf fn 32 "persistent!"
+leaf fn 33 "set"
+leaf fn 34 "vs.core/rt-kvec?"
+leaf fn 35 "vs.core/rt-count-raw"
+leaf fn 36 "vs.core/char-count"
+leaf fn 37 "seq"
+leaf fn 38 "first"
+leaf fn 39 "vs.core/rt-nth-door"
+leaf fn 40 "vs.core/prog--nth--2"
+leaf fn 41 "contains?"
+leaf fn 42 "next"
+leaf fn 43 "rest"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/last-leaf
 inline eve.vec/live-offsets
 inline eve.vec/node-get
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/collect-retire-diff-offsets" ["old-vec" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-vec"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-vec"]] [7 :let "vec__0" [8 :call "eve.vec/vec-shape" [9 :var "sio"] [10 :var "header-off"]] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :let "shift0" [14 :any "no-axiom clojure.core/nth"] [15 :let "root0" [16 :any "no-axiom clojure.core/nth"] [17 :let "tail0" [18 :any "no-axiom clojure.core/nth"] [19 :let "tl0" [20 :any "no-axiom clojure.core/nth"] [21 :let "toff0" [22 :any "no-axiom clojure.core/nth"] [23 :let "result" [24 :any "no-axiom clojure.core/volatile!"] [25 :any "op do"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

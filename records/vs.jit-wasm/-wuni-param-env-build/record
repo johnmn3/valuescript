@@ -1,21 +1,32 @@
 vs-record 1
 name vs.jit-wasm/-wuni-param-env-build
 source src/vs/jit_wasm.vs
-span sha256:6ed669180251c03d90e1454f17158518a847c759cb59de55ef09f729ec79f71b 1265
-module fn fn.wasm sha256:790387d9f0a1077baabe8867e66ebcc7159efef4e1a716a5e493ad4aa1e0d946 1084 kind=1
+span sha256:e55a1808a74f75b130b7e59e9b7b8e908d3bdc8e968f7c137454f490189f4a64 1401
+module fn fn.wasm sha256:dc922006fba607471e61c388c18393842bb0777722f404a8687e31065e2a5794 1375 kind=1
 leaf fn 0 "vs.jit-wasm/whost-param-env"
 leaf fn 1 "vs.jit-wasm/w5-rng-door-env"
 leaf fn 2 "vs.jit-wasm/w5-env-put"
 leaf fn 3 "vs.jit-wasm/body-uses-self-slot"
 leaf fn 4 "selfSlot"
 leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "body"
-leaf fn 7 "vs.jit-wasm/w5-demote-env"
-leaf fn 8 "vs.jit-wasm/w5-guard-install"
+leaf fn 6 "vs.jit-wasm/rung-trace-armed"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.jit-wasm/rung-trace-rec"
+leaf fn 10 "rung"
+leaf fn 11 "conj"
+leaf fn 12 "reset!"
+leaf fn 13 "body"
+leaf fn 14 "vs.jit-wasm/w5-demote-env"
+leaf fn 15 "vs.jit-wasm/w5-ty-long-mask"
+leaf fn 16 "vs.jit-wasm/w5-guard-install"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/w5-rung-env
 inline vs.jit-wasm/w5-uni-sentinel
 inline vs.jit-wasm/w6-mt-host
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-wuni-param-env-build" ["fn" "rung?"] [1 :let "e" [2 :call "vs.jit-wasm/w5-env-put" [3 :call "vs.jit-wasm/w5-rng-door-env" [4 :var "fn"] [5 :call "vs.jit-wasm/whost-param-env" [6 :var "fn"]]] [7 :call "vs.jit-wasm/w5-uni-sentinel"] [8 :call "vs.jit-wasm/w6-mt-host"]] [9 :let "e2" [10 :if [11 :call "vs.jit-wasm/body-uses-self-slot" [12 :var "fn"]] [13 :call "vs.jit-wasm/w5-env-put" [14 :var "e"] [15 :call "vs.jit-wasm/ir-self-slot" [16 :var "fn"]] [17 :call "vs.jit-wasm/w6-mt-host"]] [18 :var "e"]] [19 :let "e3" [20 :call "vs.jit-wasm/w5-demote-env" [21 :if [22 :var "rung?"] [23 :call "vs.jit-wasm/w5-rung-env" [24 :var "e2"]] [25 :var "e2"]] [26 :call "vs.jit-wasm/ir-body" [27 :var "fn"]]] [28 :let "tm" [29 :call "vs.jit-wasm/w5-ty-long-mask" [30 :var "fn"]] [31 :if [32 :var "rung?"] [33 :call "vs.jit-wasm/w5-guard-install" [34 :var "fn"] [35 :var "e3"] [36 :var "tm"]] [37 :var "e3"]]]]]]]
+cost none :callee 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

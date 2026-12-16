@@ -3,7 +3,7 @@ name eve.net.bigops/to-be-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:89672b989f8d476c00986033ea614dcfcfb514804370d9512e1335db90f207e7 354
 module meta meta.wasm sha256:107924d9a2e780faa2f0b24d4730eac49644cbd316f13cc2d02210ae2af87bed 942 kind=0
-module fn fn.wasm sha256:0a0d29e2ec9ab48bdd43505981cbc5175606927fdc607eb3680200e3ac522198 2085 kind=1 arity=68
+module fn fn.wasm sha256:98fba80d696d0e50f02f88387cb84b0b851907247573a317398dac22847e2e5a 1955 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/to-be-by"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,11 +31,14 @@ leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "\x02:mod"
 leaf fn 6 "\x02:quot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-dec"
-leaf fn 9 "repeat"
-leaf fn 10 "vec"
-leaf fn 11 "assoc"
+leaf fn 7 "repeat"
+leaf fn 8 "vec"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "assoc"
+leaf fn 11 "vs.core/num-dec"
 leaf fn 12 "vs.core/num-neg?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bigops/to-be-by" ["ops" "small-int" "x" "len"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "int" [9 :let "r__gdf1553758696_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1553758696_0"]]] [15 :let "mod" [16 :let "r__gdf1553758696_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1553758696_1"]]] [22 :let "quot" [23 :let "r__gdf1553758696_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf1553758696_2"]]] [29 :let "b256" [30 :any "op call"] [31 :loop [["i" [32 :op "dec" ["raw"] [33 :var "len"]]] ["x'1" [34 :var "x"]] ["out" [35 :any "no-axiom vec"]]] [36 :if [37 :any "no-axiom vs.core/num-neg?"] [38 :var "out"] [39 :recur [40 :op "dec" ["raw"] [41 :var "i"]] [42 :any "op call"] [43 :any "no-axiom assoc"]]]]]]]]]]]
+cost none :any 5
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.net.bignum/mont-mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:90537b09d64f7a346451c572a6620ba8bef40754e73cbbb6dd917eabfe7b59c3 78
 module meta meta.wasm sha256:baa8721a16aac66be1ae076d5fb2b5cbad6792805a68f5b488b385a882f44287 843 kind=0
-module fn fn.wasm sha256:4307d71154d50da887806bbc7cc66c6339c722486cf397ef75fbf63ca47a9d01 3240 kind=1 arity=67
+module fn fn.wasm sha256:f51f6ac2c5835416459faa6d8f6e7d8354f163369b5327d8db2a4032ad9c52f2 2579 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/mont-mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,27 +27,29 @@ leaf fn 0 "empty?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "repeat"
-leaf fn 6 "vec"
-leaf fn 7 "vs.core/rt-nth-door"
-leaf fn 8 "vs.core/prog--nth--2"
-leaf fn 9 "transient"
-leaf fn 10 "vs.core/num-mul"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "eve.net.bignum/BASE"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.core/num-quot"
-leaf fn 15 "vs.core/num-mod"
-leaf fn 16 "assoc!"
-leaf fn 17 "persistent!"
-leaf fn 18 "vector?"
-leaf fn 19 "into"
-leaf fn 20 "seq"
-leaf fn 21 "peek"
-leaf fn 22 "vs.core/num-zero?"
-leaf fn 23 "pop"
-leaf fn 24 "eve.net.bignum/redc"
+leaf fn 4 "repeat"
+leaf fn 5 "vec"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "transient"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.net.bignum/BASE"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "vs.core/num-mod"
+leaf fn 15 "assoc!"
+leaf fn 16 "persistent!"
+leaf fn 17 "vector?"
+leaf fn 18 "into"
+leaf fn 19 "seq"
+leaf fn 20 "peek"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "pop"
+leaf fn 23 "eve.net.bignum/redc"
 inline eve.net.bignum/mul
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/mont-mul" ["ctx" "a" "b"] [1 :call "eve.net.bignum/redc" [2 :var "ctx"] [3 :call "eve.net.bignum/mul" [4 :var "a"] [5 :var "b"]]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

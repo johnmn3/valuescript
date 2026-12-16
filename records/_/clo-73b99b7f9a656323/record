@@ -2,7 +2,7 @@ vs-record 1
 name clo-73b99b7f9a656323
 source vendor/eve/src/eve/tally.cljc
 span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
-module clo-73b99b7f9a656323 clo-73b99b7f9a656323.wasm sha256:37167b9fcd25fd150b6786f4687aa1330f6f060bcb1438ce887f9ed6ae3d1498 1138 kind=1 cid=clo-73b99b7f9a656323 capc=2 argc=0 arity=66
+module clo-73b99b7f9a656323 clo-73b99b7f9a656323.wasm sha256:2b9e68295839ad6c31acf47af3f15bd6803db61edf3414bbf4eb4e597868b927 1146 kind=1 cid=clo-73b99b7f9a656323 capc=2 argc=0 arity=66
 leaf clo-73b99b7f9a656323 0 "eve.tally/placed-registrations"
 leaf clo-73b99b7f9a656323 1 "lookup-value"
 leaf clo-73b99b7f9a656323 2 "deref"
@@ -14,4 +14,4 @@ leaf clo-73b99b7f9a656323 7 "vs.core/prog--reset!--2"
 leaf clo-73b99b7f9a656323 8 "vs.core/rt-count-raw"
 leaf clo-73b99b7f9a656323 9 "vs.core/char-count"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

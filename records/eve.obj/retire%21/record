@@ -3,7 +3,7 @@ name eve.obj/retire!
 source vendor/eve/src/eve/obj.cljc
 span sha256:4ec67745df20a22567b6c658893175229275c4527fb3e3232785fab8399fd1d7 163
 module meta meta.wasm sha256:6def25014c88750a86204e2b728047461234586842cb17d08aa1a6d0150e2a60 833 kind=0
-module fn fn.wasm sha256:32bbda4b0a88725ece71857c1101ff545b917cf3eb8e18a00ca37d622d785d7c 1330 kind=1 arity=65
+module fn fn.wasm sha256:d669bb35b36970fcf98cb875ed7e4bd0e915dd68e65e67b9b831a66a09f4fbf2 1338 kind=1 arity=65
 leaf meta 0 "eve.obj/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,8 @@ leaf fn 12 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 13 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.obj.impl/-obj-parts
 inline eve.slab-io/free!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj/retire!" ["o"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :call "eve.slab-io/free!" [11 :var "sio"] [12 :var "slab-off"]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

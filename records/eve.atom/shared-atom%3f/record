@@ -3,7 +3,7 @@ name eve.atom/shared-atom?
 source vendor/eve/src/eve/atom.cljc
 span sha256:1f60e8a307125f9eaf6c6ef11fdabf8bd5f065d7616e0c5b647344631ed65b39 145
 module meta meta.wasm sha256:0c36068266efe4c24f253c0ca7c7e987b4a1556060b5db1adeaa8aef38d27430 836 kind=0
-module fn fn.wasm sha256:9bd3672a58f8407816fc579e96ea0795853c1a521226a293cbaf92ed8d08717f 724 kind=1 arity=65
+module fn fn.wasm sha256:350bafadd726e899b3b3a93b0ca8bb8342bec56af12007ce2efd94f4f696d2ce 732 kind=1 arity=65
 leaf meta 0 "eve.atom/shared-atom?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,8 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "eve.atom/MmapAtomDomain"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/shared-atom?" ["obj"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom vs.core/num-equals"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

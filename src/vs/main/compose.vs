@@ -522,16 +522,15 @@
   [ctx file]
   (rd/git-deps (or (read-source ctx file) "") (read-dialect ctx file)))
 
-(defn top-level-defs
-  "The top-level `(def …)` forms of `src` — never defn / defmacro — and, when `decl?`, its `(declare …)` forms, each as
-   its lines' text up to a `;` outside a string (the awk appends every byte before that one, an escape's two included),
-   every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is 0 to the
-   next line ending at depth 0 outside a string, kept when it starts `(def` then a blank, a newline or `^`, or
-   `(declare` then a blank or a newline)."
-  [src decl?]
+(defn- top-level-forms
+  "The top-level forms of `src`, in order, each as its lines' text up to a `;` outside a string (the awk appends every
+   byte before that one, an escape's two included), every line with its newline (carried_data's awk: a form is the
+   lines from one where the bracket depth is 0 to the next line ending at depth 0 outside a string). A blank or
+   comment line is a form of its own, of blanks."
+  [src]
   (loop [ls (rd/source-lines src) d 0 ins false buf [] out []]
     (if (empty? ls)
-      (str/join out)
+      out
       (let [line (first ls)
             n (.-length line)
             [k d ins] (loop [i 0 d d ins ins]
@@ -551,11 +550,68 @@
             o (.slice line 0 (min k n))
             buf (conj buf o "\n")]
         (if (and (= d 0) (not ins))
-          (let [b (str/join buf)]
-            (recur (rest ls) d ins [] (if (or (re-find #"^[ \t\n]*\(def[ \t\n^]" b)
-                                              (and decl? (re-find #"^[ \t\n]*\(declare[ \t\n]" b)))
-                                        (conj out b) out)))
+          (recur (rest ls) d ins [] (conj out (str/join buf)))
           (recur (rest ls) d ins buf out))))))
+
+(defn top-level-defs
+  "The top-level `(def …)` forms of `src` — never defn / defmacro — and, when `decl?`, its `(declare …)` forms, each as
+   top-level-forms gives it, kept when it starts `(def` then a blank, a newline or `^`, or `(declare` then a blank or a
+   newline (carried_data's awk)."
+  [src decl?]
+  (str/join (filter (fn [b] (or (re-find #"^[ \t\n]*\(def[ \t\n^]" b)
+                                (and decl? (re-find #"^[ \t\n]*\(declare[ \t\n]" b))))
+                    (top-level-forms src))))
+
+(defn- defn-head
+  "[name rest] of a top-level `(defn …)` or `(defn- …)` form `b`: its name (after a `^…` word, if any) and the text
+   after it with an optional docstring and an optional attribute map skipped — or nil for any other form."
+  [b]
+  (when-let [m (re-find #"^[ \t\n]*\(defn-?[ \t\n]+(\^[^ \t\n]+[ \t\n]+)?([^ \t\n\[\]()\"]+)[ \t\n]*" b)]
+    (let [r (.slice b (.-length (nth m 0)))
+          r (if-let [ds (re-find #"^\"([^\"\\]|\\.)*\"[ \t\n]*" r)] (.slice r (.-length (nth ds 0))) r)
+          n (.-length r)
+          r (if (str/starts-with? r "{")
+              (loop [i 0 d 0]
+                (if (>= i n)
+                  r
+                  (let [c (.charCodeAt r i)]
+                    (cond (= c 123) (recur (inc i) (inc d))
+                          (and (= c 125) (= d 1)) (str/triml (.slice r (inc i)))
+                          (= c 125) (recur (inc i) (dec d))
+                          :else (recur (inc i) d)))))
+              r)]
+      [(nth m 2) r])))
+
+(defn- multi-arity-name
+  "The name of the form `b` when it is a top-level defn whose bodies are arities — a list after its name, docstring and
+   attribute map — else nil."
+  [b]
+  (when-let [h (defn-head b)]
+    (when (str/starts-with? (nth h 1) "(") (nth h 0))))
+
+(defn multi-arity-carry
+  "A LANGUAGE namespace's multi-arity defns as the program compiles them: `(declare …)` of every other defn of `src`
+   their bodies name, then each multi-arity `(defn …)` form as top-level-forms gives it — \"\" when it has none. A
+   multi-arity member has no entry a program's call binds: the call binds the member's row by name and reaches its
+   trap stub (macros.vs:758, \"a multi-arity member … host-calls at every call site\"; there is no host). So the
+   program compiles its own copy, and the copy calls the namespace's single-arity and variadic members by name, as any
+   call does; in a language namespace the declare names them for analysis and makes no var. MEASURED before
+   (2026-12-14, unit 7's probe pair P3 at 56870ce02, VS_SOURCEMAP=0): `(m/expand-if-not 'a 'b)` from a program
+   requiring vs.macros → `RUN-TRIP form 17 vs.macros/expand-if-not`; the copy with `(declare -if-not2 -if-not3)` answers
+   `[(if (not a) b) (if (not a) b c)]` for both arities, and the copy alone refuses `Unable to resolve symbol: -if-not2`.
+   A variadic member answers without a copy (`(m/expand-thread-first 'x '(f a))` reached its body, same pair). A copy
+   whose body names an alias (str/…) refuses at the program's compile, named: the carried ns form requires nothing."
+  [src]
+  (let [fs (top-level-forms src)
+        multi (vec (filter (fn [b] (some? (multi-arity-name b))) fs))]
+    (if (empty? multi)
+      ""
+      (let [own (set (keep (fn [b] (multi-arity-name b)) multi))
+            others (set (remove (fn [nm] (contains? own nm)) (keep (fn [b] (when-let [h (defn-head b)] (nth h 0))) fs)))
+            named (distinct (filter (fn [t] (contains? others t))
+                                    (mapcat (fn [b] (re-seq #"[^ \t\n\r()\[\]{}\"'`,;@^~]+" b)) multi)))]
+        (str (if (seq named) (str "(declare " (str/join " " named) ")\n") "")
+             (str/join multi))))))
 
 (defn lang-ns-src?
   "Does the `(ns …)` form of `src` carry `{:vs/lang true}` outside its strings — a LANGUAGE namespace (analyzer_scope.vs
@@ -564,24 +620,50 @@
   (let [nsf (rd/ns-form-src src)]
     (boolean (and (seq nsf) (str/includes? (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" "") "{:vs/lang true}")))))
 
+(defn- carried-step
+  "carried_chain's walk of the source `f` over [seen out]: each namespace it requires that the artifact carries and
+   that has a source at <vsroot>/src/<ns>.vs, and is not seen yet, is walked, then appended as [ns path] — lib-chain's
+   walk (chain-step) over the carried namespaces."
+  [ctx f acc]
+  (reduce (fn [[seen out :as acc] ns]
+            (let [p (str (:vsroot ctx) "/src/" (ns-rel ns) ".vs")]
+              (if (or (contains? seen ns) (not (file? ctx p)) (not (art-has-ns? ctx ns)))
+                acc
+                (let [[seen out] (carried-step ctx p [(conj seen ns) out])]
+                  [seen (conj out [ns p])]))))
+          acc (requires-of ctx f)))
+
+(defn carried-chain
+  "carried_chain: the carried namespaces the file composes the data of, [ns path] each — every namespace the file
+   requires that the artifact carries and that has a source at <vsroot>/src/<ns>.vs, and transitively every such
+   namespace their sources require, each after the ones it requires, each once. A carried member reads the value defs
+   of its namespace AND of the carried namespaces it requires, so a program requiring one composes them all. MEASURED
+   before (2026-12-14, unit 7's probe pair P3 at 56870ce02, VS_SOURCEMAP=0): a program requiring vs.toolchain.meter
+   alone, which requires vs.meter.schedule, read none of schedule's defs, and `(m/inject add3)` refused `an operator
+   outside σ v1` {:op 65 :at 24} — i32.const, which σ v1 charges; requiring vs.meter.schedule too, it answered 50
+   bytes (meter_inject_test's arithmetic: 30 + 5 + 10 + 5)."
+  [ctx file]
+  (nth (carried-step ctx file [#{} []]) 1))
+
 (defn carried-data
-  "carried_data: for each namespace the file requires that the artifact already carries and that has a source at
-   <vsroot>/src/<ns>.vs, `(ns <ns>)` and that source's top-level value defs — compiled in front of the file so a
-   carried member reads its namespace's defs. A LANGUAGE namespace's carry is `(ns <ns> {:vs/lang true})` and its
-   declares too: a value def's init may call a name the namespace only declares (analyzer.vs ksr-head-names calls
-   make-vector, which the link serves), and in a language namespace a declare names it for analysis and makes no var.
-   MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring vs.analyzer refused at
-   `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test, …). The text."
+  "carried_data: for each namespace of carried-chain, `(ns <ns>)` and that source's top-level value defs — compiled in
+   front of the file so a carried member reads its namespace's defs. A LANGUAGE namespace's carry is
+   `(ns <ns> {:vs/lang true})`, its declares too — a value def's init may call a name the namespace only declares
+   (analyzer.vs ksr-head-names calls make-vector, which the link serves), and in a language namespace a declare names
+   it for analysis and makes no var; MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring
+   vs.analyzer refused at `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test,
+   …) — and its multi-arity defns (multi-arity-carry). The text."
   [ctx file]
   (str/join
-   (keep (fn [ns]
-           (let [p (str (:vsroot ctx) "/src/" (ns-rel ns) ".vs")]
-             (when (and (file? ctx p) (art-has-ns? ctx ns))
-               (let [src (or (read-source ctx p) "")
-                     lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
-                 (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
-                      (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?))))))))
-         (requires-of ctx file))))
+   (map (fn [e]
+          (let [ns (nth e 0)
+                p (nth e 1)
+                src (or (read-source ctx p) "")
+                lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
+            (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
+                 (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?)))
+                 (if lang? (memo ctx [:multi-arity p] (fn [] (multi-arity-carry src))) ""))))
+        (carried-chain ctx file))))
 
 (defn- clj-files
   "The file and every file of its chain whose dialect is clj (alias_libs' and default_libs' `files`)."

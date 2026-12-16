@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-def-sigs
+source src/vs/jit_wasm.vs
+span sha256:ffa68481c3c458cb2a8e6237d02d42d12827664cfde847bf48e83910f1cd20b6 126
+module fn fn.wasm sha256:d2632081f139962e664dc2d116406c2c4e558003c69a981bec3f0376c6810839 638 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-def"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "nth"
+leaf fn 5 "identical?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-typed-def-sigs" ["fn"] [1 :let "d" [2 :any "no-axiom deref"] [3 :if [4 :let "and__0" [5 :any "no-axiom some?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom identical?"] [9 :var "and__0"]]] [10 :any "no-axiom nth"] [11 :op "vector" []]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

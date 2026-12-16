@@ -1,0 +1,83 @@
+# The harvest on the merged tree runs out of the slab. 2026-12-11, 8:01-8:47 PM ET. Logs kept verbatim below (the
+# session's rows are summarized: session.out is 1.5 MB a run). Command, each time: bin/vs build (and bin/vs build --plan).
+
+## run 1: ts/unit-3 at 56be4a53352 (the merge of 73bbd6d735a), pair f4717ea8c7e38ecb, analyzer.vs with the U3 section
+### bin/vs build --plan
+start 20:01:27 ET
+vs: compiling the build (toolchain/vs-build.vs) (once per build) ...
+VS-BUILD stale set: 210 records in 1 files (08:12:40 PM ET)
+  corpus src/vs/analyzer.vs 210
+rc=0 wall=673s end 20:12:40 ET
+### bin/vs build
+start 20:12:54 ET
+VS-BUILD stale set: 210 records in 1 files (08:13:53 PM ET)
+  corpus src/vs/analyzer.vs 210
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (08:13:53 PM ET)
+vs-build: harvest (/home/user/valuescript/.work/vs-build/harvest.log)
+VS-BUILD FAILED (kernel rc 0 · corpus rc 1) (08:20:28 PM ET)
+rc=1 wall=455s end 20:20:29 ET
+### .work/vs-build/harvest.log
+START {"fresh": 2831, "stale": 0, "builtin": 9, "partition_s": 1.905, "bundle_s": 0.143}
+session ended during load 3 (rc=134)
+### .work/vs-build/harvest/session.err: every line that is not a W row, to the trap
+out of memory: no memory left in the slab, building a runtime block. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+Error: failed to run main module `/root/.cache/vs-session/images/f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429-45.0.1-83166ba31-x86_64.cwasm`
+
+Caused by:
+    0: failed to invoke command default
+    1: error while executing at wasm backtrace:
+    0: 0x207b6d - <unknown>!<wasm function 4894>
+    1: 0x207b87 - <unknown>!<wasm function 4895>
+### the last rows of session.out
+K 6186 1 1329031 1330384 2 52 vs.analyzer/js-type-key
+V 3 2984 354 6187 32689 5571 -
+T 3 2984 376 26 5176 32689 -
+P 3 2984 32689 32689 32689 32689 -
+
+## run 2 (reconcile): a worktree at 73bbd6d735a, same pair, main's analyzer.vs (no U3 section) with one comment added inside
+## ascii-lower so that one form is stale; the worktree's own .work (fresh staging)
+start 20:27:12 ET
+73bbd6d735a
+vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + verify, no compile)
+vs: preparing this install (once per install or upgrade; nothing is compiled)
+vs:   1/2 `vs -e` evaluator ... done (165 s)
+vs:   2/2 `vs` REPL start ... done (735 s)
+VS-BUILD stale set: 1 records in 1 files (08:43:12 PM ET)
+  corpus src/vs/analyzer.vs 1
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (08:43:12 PM ET)
+vs-build: harvest (/tmp/claude-0/s/700752574573/scratchpad/wt-main/.work/vs-build/harvest.log)
+VS-BUILD FAILED (kernel rc 0 · corpus rc 1) (08:46:45 PM ET)
+rc=1 wall=1173s end 20:46:45 ET
+### harvest.log
+START {"fresh": 2831, "stale": 0, "builtin": 9, "partition_s": 1.614, "bundle_s": 0.132}
+session ended during load 3 (rc=70)
+### session.err: lines that are not W rows (none: the session ended with no message)
+### the last rows of session.out
+K 6184 1 1405234 1406512 24 67 vs.analyzer/mx-dl-fold
+V 3 2979 354 6185 32753 5200 -
+T 3 2979 377 29 4800 32753 -
+P 3 2979 32753 32753 32753 32753 -
+
+## run 3: a worktree at 118cc688a50, pair 53e611a8919c290b, the identical analyzer.vs input as run 2 — LOST: the
+## container restarted during the launcher's install preparation, before the harvest started
+start 20:47:09 ET
+118cc688a50
+vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + verify, no compile)
+vs: preparing this install (once per install or upgrade; nothing is compiled)
+vs:   1/2 `vs -e` evaluator ... done (58 s)
+vs:   2/2 `vs` REPL start ... vs:   2/2 `vs` REPL start ... (cut off by the restart)
+
+## run 3, again: 8:55:24 PM ET — stopped at 9:00 PM ET by the coordinator's order, as its harvest began (the cause found:
+## ses_span_ins + ses_leaf's 1 MiB region a bare defn; receipt §16)
+start 20:55:24 ET
+118cc688a50
+vs: preparing this install (once per install or upgrade; nothing is compiled)
+vs:   1/2 `vs -e` evaluator ... done (11 s)
+vs:   2/2 `vs` REPL start ... done (117 s)
+vs-aot: building module vs-build-5eb84b8ec1916c5a.wasm 70703d12a77b (key f57662a9818c) ahead of time
+vs-aot: emitted the universal C in 14013 ms
+vs-aot: vs-build-5eb84b8ec1916c5a.wasm: 1374 C files for linux-x86_64: 1333 from the object cache (0 from the pack), 41 to compile, 4 at a time
+vs-aot: vs-build-5eb84b8ec1916c5a.wasm: compiled in 30796 ms, linked in 3693 ms
+VS-BUILD stale set: 1 records in 1 files (09:00:02 PM ET)
+  corpus src/vs/analyzer.vs 1
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (09:00:03 PM ET)

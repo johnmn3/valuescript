@@ -1,0 +1,96 @@
+vs-record 1
+name vs.analyzer/ty-iterate!
+source src/vs/analyzer.vs
+span sha256:321a822ca5256dfaca01f54c209324d138273b44907cb6b5946f4b24f2374cac 1766
+module fn fn.wasm sha256:8da45d5b771d326d5427e4d774821b8deef85b1285f625493a759187d0c4afc3 5254 kind=1
+module clo-9a6736b8da1ba2de clo-9a6736b8da1ba2de.wasm sha256:680c9b6467c9f57986c3054cf16d966beeac9ca571c02671f7cc2ff14c071493 351 kind=1 cid=clo-9a6736b8da1ba2de capc=0 argc=2
+module clo-c073e76c9e97d101 clo-c073e76c9e97d101.wasm sha256:b2243db9cd39d4249f47bd301a5927f6274480f0e280c39221a55b8229a6688a 2043 kind=1 cid=clo-c073e76c9e97d101 capc=1 argc=1
+module clo-89fe442c7285f296 clo-89fe442c7285f296.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-89fe442c7285f296 capc=0 argc=1
+module clo-86eb04a42e4eecc2 clo-86eb04a42e4eecc2.wasm sha256:2983f59f537c13ef3de6751d7d9425506c8cf1aef332157da2fe45d9d7735de2 2568 kind=1 cid=clo-86eb04a42e4eecc2 capc=0 argc=2
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-preds"
+leaf fn 4 "clo-9a6736b8da1ba2de"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "reduce"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.core/rt-kvec?"
+leaf fn 9 "count"
+leaf fn 10 "seq"
+leaf fn 11 "first"
+leaf fn 12 "nth"
+leaf fn 13 ":any"
+leaf fn 14 ":loop-widen"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.analyzer/ty-zonk"
+leaf fn 17 "vs.analyzer/ty-vars-walk"
+leaf fn 18 "values-equal"
+leaf fn 19 "vs.analyzer/ty-walk"
+leaf fn 20 "assoc"
+leaf fn 21 ":recursive-type"
+leaf fn 22 "swap!"
+leaf fn 23 "next"
+leaf fn 24 "clo-c073e76c9e97d101"
+leaf fn 25 "conj"
+leaf fn 26 "vs.core/rt-supersede"
+leaf fn 27 "clo-89fe442c7285f296"
+leaf fn 28 "get"
+leaf fn 29 "vs.analyzer/ty-solve-plain!"
+leaf fn 30 "clo-86eb04a42e4eecc2"
+leaf clo-9a6736b8da1ba2de 0 ":none"
+leaf clo-9a6736b8da1ba2de 1 "assoc"
+leaf clo-c073e76c9e97d101 0 "vs.analyzer/ty-zonk"
+leaf clo-c073e76c9e97d101 1 "nth"
+leaf clo-c073e76c9e97d101 2 ":Arith"
+leaf clo-c073e76c9e97d101 3 "values-equal"
+leaf clo-c073e76c9e97d101 4 ":Join"
+leaf clo-c073e76c9e97d101 5 ":Get"
+leaf clo-c073e76c9e97d101 6 ":Assoc"
+leaf clo-c073e76c9e97d101 7 ":Dissoc"
+leaf clo-c073e76c9e97d101 8 ":Conj"
+leaf clo-c073e76c9e97d101 9 ":Seqable"
+leaf clo-c073e76c9e97d101 10 ":Reducible"
+leaf clo-c073e76c9e97d101 11 ":Associative"
+leaf clo-c073e76c9e97d101 12 ":Call"
+leaf clo-c073e76c9e97d101 13 "some?"
+leaf clo-c073e76c9e97d101 14 "count"
+leaf clo-c073e76c9e97d101 15 "vs.analyzer/ty-fresh"
+leaf clo-c073e76c9e97d101 16 "assoc"
+leaf clo-c073e76c9e97d101 17 "vs.core/rt-vec-lit"
+leaf clo-89fe442c7285f296 0 "nth"
+leaf clo-86eb04a42e4eecc2 0 "nth"
+leaf clo-86eb04a42e4eecc2 1 ":Arith"
+leaf clo-86eb04a42e4eecc2 2 "values-equal"
+leaf clo-86eb04a42e4eecc2 3 ":Join"
+leaf clo-86eb04a42e4eecc2 4 ":Get"
+leaf clo-86eb04a42e4eecc2 5 ":Assoc"
+leaf clo-86eb04a42e4eecc2 6 ":Dissoc"
+leaf clo-86eb04a42e4eecc2 7 ":Conj"
+leaf clo-86eb04a42e4eecc2 8 ":Seqable"
+leaf clo-86eb04a42e4eecc2 9 ":Reducible"
+leaf clo-86eb04a42e4eecc2 10 ":Associative"
+leaf clo-86eb04a42e4eecc2 11 ":Call"
+leaf clo-86eb04a42e4eecc2 12 "vs.analyzer/ty-zonk"
+leaf clo-86eb04a42e4eecc2 13 "vs.analyzer/ty-vars-walk"
+leaf clo-86eb04a42e4eecc2 14 "count"
+leaf clo-86eb04a42e4eecc2 15 "get"
+leaf clo-86eb04a42e4eecc2 16 ":none"
+leaf clo-86eb04a42e4eecc2 17 "vs.analyzer/ty-ground?"
+leaf clo-86eb04a42e4eecc2 18 "make-fn-value"
+leaf clo-86eb04a42e4eecc2 19 "every?"
+leaf clo-86eb04a42e4eecc2 20 "vs.analyzer/ty-join-t"
+leaf clo-86eb04a42e4eecc2 21 "vs.analyzer/ty-mk-or"
+leaf clo-86eb04a42e4eecc2 22 "assoc"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-bind!
+inline vs.analyzer/ty-ground?
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-join-terms
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-vmap
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-iterate!" ["cv"] [1 :let "s0" [2 :any "no-axiom deref"] [3 :let "p0" [4 :any "no-axiom deref"] [5 :loop [["round" [6 :const 0]] ["g" [7 :any "no-axiom reduce"]]] [8 :if [9 :any "no-axiom <"] [10 :any "op do"] [11 :let "renamed" [12 :call "vs.analyzer/ty-vmap" [13 :fn []] [14 :var "p0"]] [15 :any "op do"]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

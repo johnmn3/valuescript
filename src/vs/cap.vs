@@ -4,7 +4,8 @@
    (§1.2–§1.3). One registry: every capability protocol registers here, and
    the tools (census, world synthesis, lockfile) read this namespace, never
    source text. vs.cap holds protocols and registry data only — no fns that
-   touch a host (IMPL-PLAN §3).")
+   touch a host (IMPL-PLAN §3). Since type-system unit 4 it also holds the
+   ceiling algebra (after *roots*): pure functions over ceiling data.")
 
 (def wasi-version
   "The 0.2.x pin the toolchain emits (IMPL-PLAN §5.2). Lives in exactly one
@@ -463,4 +464,165 @@
   "The instance Roots record (IMPL-PLAN §6.3). nil until the host layer
    binds it at instance start. Marked :vs/host-bound: guest code must not
    rebind or alter-var-root it (analyzer enforcement is Phase 3; this
-   namespace does not change the analyzer).")
+   namespace does not change the analyzer)."
+  nil)
+
+;; ── ceilings (type-system unit 4, step 2; docs/type-system/U4-capabilities.md §2.4, §2.7, §2.8) ─────────────────────
+;; A ceiling is the most a piece of code may reach: a map from a registry name to true (unrestricted) or a refinement
+;; ({:under [path prefixes]} for the filesystem, {:hosts #{names}} for outgoing http), plus constraint keys. Pure data
+;; and pure functions: nothing here touches a host. The compile-time check (analyzer.vs, unit 4 steps 3-4) and the
+;; runtime checks (the runtime compiler, the resolvers) read ceilings through these functions only.
+
+(def constraint-keys
+  "ceiling keys that are not capabilities: constraint key -> the row label it forbids (unit 3's :alloc under
+   ^:no-alloc)"
+  {:vs/no-alloc :alloc})
+
+(def ^:dynamic ^:vs/host-bound *ceiling*
+  "The ceiling in force on this thread. nil until the startup check sets the root (unit 4 step 7, §2.9): a
+   nil ceiling means that check did not run, and every check that reads it refuses. A narrowing frame binds it to
+   `(narrow *ceiling* C)`, a meet with a constant, so it only ever narrows; bindings are per thread and conveyed to
+   the threads a body spawns. Marked :vs/host-bound: guest code must not rebind or alter-var-root it."
+  nil)
+
+(def top
+  "every registry name -> true: the ceiling of code under no declared ceiling"
+  (into {} (map (fn [k] [k true]) (keys capabilities))))
+
+(defn normal-path
+  "p as an absolute path with `.`, `..` and empty segments resolved (text only: it does not read the file system, so
+   it cannot see a symlink)"
+  [p]
+  (let [parts (reduce (fn [acc s]
+                        (cond (or (= s "") (= s ".")) acc
+                              (= s "..") (if (empty? acc) acc (pop acc))
+                              :else (conj acc s)))
+                      [] (clojure.string/split (str p) #"/"))]
+    (str "/" (clojure.string/join "/" parts))))
+
+(defn- under? [p prefix]
+  (or (= prefix "/") (= p prefix) (clojure.string/starts-with? p (str prefix "/"))))
+
+(defn- norm-under
+  "path prefixes in normal form: each a normal path, none under another, sorted"
+  [ps]
+  (let [ps (vec (distinct (map normal-path ps)))]
+    (vec (sort (filter (fn [p] (not (some (fn [q] (and (not= p q) (under? p q))) ps))) ps)))))
+
+(defn- refinement
+  "a ceiling value in normal form: true, or a map of :under (path prefixes) and :hosts (a set of names)"
+  [k v]
+  (cond (true? v) true
+        (and (map? v) (every? (fn [rk] (contains? #{:under :hosts} rk)) (keys v))
+             (or (not (contains? v :under)) (and (sequential? (:under v)) (every? string? (:under v))))
+             (or (not (contains? v :hosts)) (and (set? (:hosts v)) (every? string? (:hosts v)))))
+        (if (contains? v :under) (assoc v :under (norm-under (:under v))) v)
+        :else (throw (ex-info (str "ceiling: " (pr-str v) " is not true, {:under [paths]} or {:hosts #{names}} (the value of " k ")")
+                              {:code "bad-ceiling" :key k}))))
+
+(defn ceiling
+  "The normal form of a ceiling literal: a set of names is shorthand for name -> true. Every key is a registry name
+   (`capabilities`) or a constraint key (`constraint-keys`); anything else throws, naming it: an unknown name is
+   refused, never ignored."
+  [x]
+  (let [m (cond (set? x) (into {} (map (fn [k] [k true]) x))
+                (map? x) x
+                :else (throw (ex-info (str "ceiling: " (pr-str x) " is not a set or a map of capabilities") {:code "bad-ceiling"})))]
+    (reduce (fn [out [k v]]
+              (cond (contains? constraint-keys k) (if v (assoc out k true) out)
+                    (contains? capabilities k) (assoc out k (refinement k v))
+                    :else (throw (ex-info (str "ceiling: " (pr-str k) " is not a capability of the registry (vs.cap/capabilities) or a constraint key")
+                                          {:code "unknown-capability" :key k}))))
+            {} m)))
+
+(defn- no-ceiling! []
+  (throw (ex-info "CAP REFUSED: no ceiling in force (the startup check did not run)" {:vs/refused :capability})))
+
+(defn- refine-meet [x y]
+  (cond (true? x) y
+        (true? y) x
+        :else (into {} (map (fn [k]
+                              [k (cond (not (contains? x k)) (get y k)
+                                       (not (contains? y k)) (get x k)
+                                       (= k :under) (let [a (:under x) b (:under y)]
+                                                      (norm-under (concat (filter (fn [p] (some (fn [q] (under? p q)) b)) a)
+                                                                          (filter (fn [p] (some (fn [q] (under? p q)) a)) b))))
+                                       :else (set (filter (fn [h] (contains? (get y k) h)) (get x k))))])
+                            (distinct (concat (keys x) (keys y)))))))
+
+(defn narrow
+  "The meet of two ceilings (each in normal form): the capabilities in both, each under both refinements (:under keeps
+   the prefixes of one that lie under a prefix of the other; :hosts is the intersection), and the constraints of
+   either. It only narrows: (narrow a top) is a, and the result is within both. A nil ceiling is no ceiling in force
+   and throws; code under no declared ceiling passes `top`."
+  [a b]
+  (when (or (nil? a) (nil? b)) (no-ceiling!))
+  (let [m (reduce (fn [m k] (if (and (string? k) (contains? b k)) (assoc m k (refine-meet (get a k) (get b k))) m))
+                  {} (keys a))]
+    (reduce (fn [m k] (if (or (get a k) (get b k)) (assoc m k true) m)) m (keys constraint-keys))))
+
+(defn within?
+  "true when a row `{:caps #{registry names} :cons #{constraint labels}}` is inside ceiling c: every capability of the
+   row is a key of c, and the row carries no label a constraint of c forbids. No ceiling (nil) holds nothing."
+  [row c]
+  (and (map? c)
+       (every? (fn [k] (contains? c k)) (:caps row))
+       (not (some (fn [[ck label]] (and (get c ck) (contains? (:cons row) label))) constraint-keys))))
+
+(defn grant->ceiling
+  "The ceiling a grant map gives (a grant in vs.host.roots/roots-from-grant's shape): its keys are exactly the
+   capabilities the Roots minted from that grant hold (`vs.host.roots/granted-caps`; test/vs/u4_constraints_test.vs
+   holds the two equal for every grant field and both carrier families), and :dirs becomes the filesystem's :under at
+   the guest paths the program sees. Pure: it mints nothing."
+  ([grant] (grant->ceiling grant (or (:family grant) :wasi)))
+  ([grant family]
+   (let [frame? (= family :frame)
+         has? (fn [k] (contains? grant k))
+         names (concat
+                (when (:dirs grant) ["wasi:filesystem/types" "wasi:filesystem/preopens"])
+                (when (:net grant) ["wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp"
+                                    "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"
+                                    "wasi:sockets/ip-name-lookup"])
+                (when (and (has? :env) (not frame?)) ["wasi:cli/environment"])
+                (when (has? :clock) ["wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"])
+                (when (has? :random) (if frame?
+                                       ["wasi:random/random"]
+                                       ["wasi:random/random" "wasi:random/insecure" "wasi:random/insecure-seed"]))
+                (when (has? :stdio) ["wasi:cli/stdin" "wasi:cli/stdout" "wasi:cli/stderr" "wasi:io/streams"])
+                (when (and (has? :stdio) (not frame?))
+                  ["wasi:cli/exit" "wasi:cli/terminal-input" "wasi:cli/terminal-output" "wasi:cli/terminal-stdin"
+                   "wasi:cli/terminal-stdout" "wasi:cli/terminal-stderr"])
+                (when (get-in grant [:http :outgoing]) ["wasi:http/types" "wasi:http/outgoing-handler"]))
+         c (into {} (map (fn [k] [k true]) names))]
+     (if (:dirs grant)
+       (assoc c "wasi:filesystem/types" {:under (norm-under (map (fn [e] (or (:guest (val e)) (key e))) (:dirs grant)))})
+       c))))
+
+(defn path-admitted?
+  "true when ceiling c admits the filesystem path p: c holds the filesystem, and p (as a normal path) lies under one
+   of its :under prefixes when it has any"
+  [c p]
+  (let [r (get c "wasi:filesystem/types")]
+    (cond (nil? r) false
+          (or (true? r) (not (contains? r :under))) true
+          :else (let [n (normal-path p)] (boolean (some (fn [q] (under? n q)) (:under r)))))))
+
+(defn admit-path!
+  "The guard a filesystem call compiles to when its path is not a literal and its ceiling is refined (§2.8): p when
+   the ceiling in force admits it, else a refusal thrown before the host call. `call` names the host call for the
+   message. Under an unrefined filesystem ceiling (`top`) it is one map read. It normalises text and cannot see a
+   symlink: the host's preopens stay the OS-level boundary."
+  ([p mode] (admit-path! p mode nil))
+  ([p mode call]
+   (let [c *ceiling*]
+     (when (nil? c) (no-ceiling!))
+     (when-not (path-admitted? c p)
+       (let [r (get c "wasi:filesystem/types")]
+         (throw (if (nil? r)
+                  (ex-info (str "CAP REFUSED: " (or call "a filesystem call") " of " (pr-str p)
+                                " reaches wasi:filesystem/types outside the ceiling in force")
+                           {:vs/refused :capability :capability "wasi:filesystem/types" :path p :mode mode})
+                  (ex-info (str "CONSTRAINT REFUSED: " (or call "a filesystem call") " of " (pr-str p)
+                                " is outside :under " (pr-str (:under r)))
+                           {:vs/refused :constraint :capability "wasi:filesystem/types" :path p :under (:under r) :mode mode})))))
+     p)))

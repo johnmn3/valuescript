@@ -3,7 +3,7 @@ name eve.thread.pool/default-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:2ee30a170ad3f5df691b6897e2d7331073ea3c96d10f3e4223ba0327b8e940ff 524
 module meta meta.wasm sha256:bc2f1c28819bb34ddba66967036b65a9660ee5e28a0f91ed07dc6ae979ede42c 947 kind=0
-module fn fn.wasm sha256:b5c71d15d6285d600b1a1c8eeb0f95521b7c199f9d8323a3374f7f03feecfe25 5077 kind=1 arity=65
+module fn fn.wasm sha256:8f2565c6a7e0ed6ef08cfde4041720cff8213373d2e2bbfbd4a744bacc7818dc 5016 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/default-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,8 +71,8 @@ leaf fn 46 "vs.base.thread/worker-id*"
 leaf fn 47 "eve.thread-host/selves"
 leaf fn 48 "eve.thread-host/window"
 leaf fn 49 "mmap/add-i32!"
-leaf fn 50 "vs.core/rt-lng-bits"
-leaf fn 51 "eve.thread-host/registry"
+leaf fn 50 "eve.thread-host/registry"
+leaf fn 51 "vs.core/rt-lng-bits"
 leaf fn 52 "\x02:queue"
 leaf fn 53 "atom"
 leaf fn 54 "\x02:starter"
@@ -95,5 +95,8 @@ inline eve.thread.cell/cas!
 inline eve.thread.pool/fixed-pool
 inline eve.thread.pool/per-task-pool
 inline eve.thread.pool/shutdown!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/default-pool" ["kind"] [1 :let "or__0" [2 :let "c__gdf1748105021_0" [3 :any "no-axiom deref"] [4 :let "k__gdf1748105021_0" [5 :var "kind"] [6 :let "r__gdf1748105021_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1748105021_0"]]]]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "p" [16 :let "case__0" [17 :var "kind"] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :call "eve.thread.pool/per-task-pool" [21 :any "op map"]] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :call "eve.thread.pool/fixed-pool" [25 :call "eve.thread-host/parallelism"] [26 :any "op map"]] [27 :any "op throw"]]]] [28 :if [29 :call "eve.thread.cell/cas!" [30 :any "op var"] [31 :fn []]] [32 :var "p"] [33 :any "op do"]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

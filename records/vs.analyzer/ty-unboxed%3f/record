@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-unboxed?
+source src/vs/analyzer.vs
+span sha256:abb180fb9cf36131739c2e09acf55832c489d6ca61ce39e222a1863d7a42e142 65
+module fn fn.wasm sha256:af8fbe55406b3d07479e8cf0922325c4afb32923c613922ad060150b1eee5b3a 683 kind=1
+leaf fn 0 "vs.analyzer/ty-unboxed-names"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "values-equal"
+inline vs.analyzer/ty-name-in?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-unboxed?" ["qn"] [1 :call "vs.analyzer/ty-name-in?" [2 :any "no-axiom deref"] [3 :var "qn"]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

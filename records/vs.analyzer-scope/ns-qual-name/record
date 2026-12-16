@@ -5,5 +5,8 @@ span sha256:474b3a5a589e9a4cec09e0031b58f1dd7775bd6dabff1aa907a960ea95a0ce1d 125
 module fn fn.wasm sha256:ded5fcf5090bbf7bc711408e47138f4825d66657b765451adedf6b64a56f8283 532 kind=1
 leaf fn 0 "."
 leaf fn 1 "str"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/ns-qual-name" ["s"] [1 :let "n" [2 :any "no-axiom reader-symbol-ns"] [3 :if [4 :var "n"] [5 :any "no-axiom str"] [6 :any "no-axiom reader-symbol-name"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

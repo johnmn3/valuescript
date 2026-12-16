@@ -1,0 +1,26 @@
+vs-record 1
+name vs.cost.infer/raw-number?
+source src/vs/cost/infer.vs
+span sha256:be4f2aacc147c1c148ca09774fba7d38db086531ac2008160fd0ae28babbc7e2 405
+module fn fn.wasm sha256:c7e1ab2d8bfffd6c4cf3042be30f94746cd5845dddaa9f1259b33e00a2b47599 1250 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "\x02:const"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/num-integer?"
+leaf fn 4 "less-than"
+leaf fn 5 "greater-than"
+leaf fn 6 "\x02:var"
+leaf fn 7 "\x02:held"
+leaf fn 8 "get"
+leaf fn 9 "vs.cost.infer/in?"
+leaf fn 10 "\x02:op"
+leaf fn 11 "number"
+leaf fn 12 "\x02:axioms"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "\x02:answers"
+inline vs.cost.infer/scalar
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/raw-number?" ["ctx" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :if [12 :any "no-axiom ="] [13 :let "and__0" [14 :any "no-axiom vs.core/num-integer?"] [15 :if [16 :var "and__0"] [17 :let "or__0" [18 :any "no-axiom <"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom >"]]] [23 :var "and__0"]]] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom not"] [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom ="] [30 :const :other]]]]]]]]]]
+cost none :any 4
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

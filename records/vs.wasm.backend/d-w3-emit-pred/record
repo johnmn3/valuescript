@@ -31,5 +31,8 @@ leaf fn 24 "\x01wasm\x00>"
 leaf fn 25 "\x01wasm\x00<"
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-w3-emit-pred" ["cx" "node" "env" "kind"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "m0" [6 :call "vs.jit-wasm/expr-machine-type" [7 :var "a0"] [8 :var "env"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.wasm.backend/gap!" [12 :const :other]] [13 :let "v" [14 :call "vs.compiler-utils/pair-form" [15 :call "vs.wasm.backend/d-emit-as" [16 :var "cx"] [17 :var "a0"] [18 :var "env"] [19 :var "m0"]]] [20 :let "f?" [21 :any "no-axiom ="] [22 :call "vs.compiler-utils/pair" [23 :if [24 :any "no-axiom ="] [25 :if [26 :var "f?"] [27 :call "vs.compiler-utils/dsl-list3" [28 :any "op quote"] [29 :var "v"] [30 :call "vs.compiler-utils/dsl-list2" [31 :any "op quote"] [32 :const :other]]] [33 :call "vs.compiler-utils/dsl-list2" [34 :any "op quote"] [35 :var "v"]]] [36 :if [37 :any "no-axiom ="] [38 :if [39 :var "f?"] [40 :call "vs.compiler-utils/dsl-list3" [41 :any "op quote"] [42 :var "v"] [43 :call "vs.compiler-utils/dsl-list2" [44 :any "op quote"] [45 :const :other]]] [46 :call "vs.compiler-utils/dsl-list3" [47 :any "op quote"] [48 :var "v"] [49 :const 0]]] [50 :if [51 :var "f?"] [52 :call "vs.compiler-utils/dsl-list3" [53 :any "op quote"] [54 :var "v"] [55 :call "vs.compiler-utils/dsl-list2" [56 :any "op quote"] [57 :const :other]]] [58 :call "vs.compiler-utils/dsl-list3" [59 :any "op quote"] [60 :var "v"] [61 :const 0]]]]] [62 :const 127]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

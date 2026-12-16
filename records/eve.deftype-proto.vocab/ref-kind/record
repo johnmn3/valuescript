@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/ref-kind
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:bf59548454a96346c75e147bda6410665268aa295c4fae75a6b50582d62a02d6 495
 module meta meta.wasm sha256:ada31f5a3c5b4f44452e544c8e0de542ea7bc0324fb452256fa985230147dc50 1138 kind=0
-module fn fn.wasm sha256:b7194fb63d56f6b0f70dbfa64d39507cf92c2144d27bbe6169d9237951b9262f 1930 kind=1 arity=65
+module fn fn.wasm sha256:36948189c69a35ca1d9d123b4c8d896f57aa604185e8dcd7b05c47fdbfe9be47 1938 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/ref-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,8 @@ leaf fn 7 "\x02:vval"
 leaf fn 8 "\x02:primitive"
 leaf fn 9 "\x02:ref?"
 leaf fn 10 "\x02:pointer?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/ref-kind" ["f"] [1 :let "case__0" [2 :let "r__gdf1157466287_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1157466287_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/num-equals"] [13 :const :other] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :if [17 :let "or__0" [18 :let "r__gdf1157466287_1" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf1157466287_1"]]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "r__gdf1157466287_2" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf1157466287_2"]]]]] [33 :const :other] [34 :const nil]] [35 :const nil]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

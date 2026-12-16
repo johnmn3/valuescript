@@ -1,0 +1,11 @@
+<
+=
+count
+nth
+vs.cost.infer/kw-of
+vs.cost.infer/lf-of
+vs.cost.infer/s-long
+vs.cost.infer/s-split
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

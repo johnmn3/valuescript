@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/pass-fire!
+source src/vs/analyzer.vs
+span sha256:a22804bbcf4fc0b4c77920ab3a786c364ef77679bcac20d7f0b3a244cdea44a4 276
+module fn fn.wasm sha256:0add586be95ad248497966eada565b399809dcc90fa36b77a69dfddcd43e0a08 1583 kind=1
+leaf fn 0 "vs.analyzer/pass-trace-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/pass-trace-env-seen"
+leaf fn 4 "values-equal"
+leaf fn 5 "VS_PASS_TRACE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/f1-walk-q"
+leaf fn 10 " "
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/pass-trace-rec"
+leaf fn 13 "conj"
+leaf fn 14 "VS_PASS_TRACE "
+leaf fn 15 "println"
+inline vs.analyzer/pass-trace-env?
+inline vs.analyzer/pass-trace-on?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/pass-fire!" ["pass"] [1 :if [2 :call "vs.analyzer/pass-trace-on?"] [3 :let "q" [4 :any "no-axiom deref"] [5 :let "s" [6 :if [7 :any "no-axiom nil?"] [8 :var "pass"] [9 :any "no-axiom str"]] [10 :any "op do"]]] [11 :const nil]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -3,7 +3,7 @@ name eve.thread.task/canonical
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:8f702c6f46e77e5468bec308dd90441775e75ff1cc2bda24f1291551d64f0e7d 876
 module meta meta.wasm sha256:d3710508851e13d3d5c92299e28028627730c311c7c5d73115c1e6a72769040c 1171 kind=0
-module fn fn.wasm sha256:6d69cfffe35dfd1b03d0a16b9985c9e3c97fd963200c761cb427b97cfd70875f 1866 kind=1 arity=65
+module fn fn.wasm sha256:15d3c0556ebbb69feefd2146fc868dae539877e8822a67782f4f450294528989 1874 kind=1 arity=65
 leaf meta 0 "eve.thread.task/canonical"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,5 +54,8 @@ leaf fn 28 "namespace"
 leaf fn 29 "contains?"
 leaf fn 30 "name"
 leaf fn 31 "pr-str"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.task/canonical" ["x"] [1 :if [2 :any "no-axiom map?"] [3 :any "no-axiom str"] [4 :if [5 :any "no-axiom set?"] [6 :any "no-axiom str"] [7 :if [8 :any "no-axiom vector?"] [9 :any "no-axiom str"] [10 :if [11 :any "no-axiom seq?"] [12 :let "x'1" [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/num-equals"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vector?"] [19 :var "and__0"]]] [20 :call "eve.thread.task/fn-literal" [21 :var "x"]] [22 :var "x"]] [23 :any "no-axiom str"]] [24 :if [25 :any "no-axiom symbol?"] [26 :if [27 :any "no-axiom contains?"] [28 :any "no-axiom name"] [29 :any "no-axiom str"]] [30 :any "no-axiom pr-str"]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

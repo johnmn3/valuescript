@@ -1,0 +1,8 @@
+=
+clojure.core/nth
+get
+some?
+vs.cost.infer/v-every?
+vs.macros/case-core
+vs.macros/defn-core
+vs.macros/or-core

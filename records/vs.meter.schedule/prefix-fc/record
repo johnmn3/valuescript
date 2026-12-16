@@ -1,0 +1,29 @@
+vs-record 1
+name vs.meter.schedule/prefix-fc
+source src/vs/meter/schedule.vs
+span sha256:234bc4e641df3bdf9acf2969e0ac0cfb48820599135a6f2ec423a5f27c11979e 504
+module value value.wasm sha256:9a06238ce6bf20df9ebb56f6c126cc27207df7508cf6691858793e1f4dc9af00 924 kind=2
+leaf value 0 "i32.trunc_sat_f32_s"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "i32.trunc_sat_f32_u"
+leaf value 3 "i32.trunc_sat_f64_s"
+leaf value 4 "i32.trunc_sat_f64_u"
+leaf value 5 "i64.trunc_sat_f32_s"
+leaf value 6 "i64.trunc_sat_f32_u"
+leaf value 7 "i64.trunc_sat_f64_s"
+leaf value 8 "i64.trunc_sat_f64_u"
+leaf value 9 "memory.init"
+leaf value 10 "data.drop"
+leaf value 11 "memory.copy"
+leaf value 12 "memory.fill"
+leaf value 13 "table.init"
+leaf value 14 "elem.drop"
+leaf value 15 "table.copy"
+leaf value 16 "table.grow"
+leaf value 17 "table.size"
+leaf value 18 "table.fill"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/prefix-fc" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

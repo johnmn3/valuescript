@@ -1,0 +1,114 @@
+vs-record 1
+name vs.analyzer/ty-fn-cs
+source src/vs/analyzer.vs
+span sha256:8aebe2410aabf800329d8e2e25949e86ce21d7787f3066d928c697152305e4e1 2774
+module fn fn.wasm sha256:1b8e52b638fd7e4050cb38d98e150a6d79a8541918dff985f9cd316c3a130b09 7101 kind=1
+module clo-9e015885d73e38b6 clo-9e015885d73e38b6.wasm sha256:1bd0c9620185311342ad50490d2f2e8e18f01924c8df2150eb5717ba0c03736f 1662 kind=1 cid=clo-9e015885d73e38b6 capc=0 argc=1
+module clo-f8aaf1d01f712c27 clo-f8aaf1d01f712c27.wasm sha256:f48ce9809c20d0a8c978e227ffe4590387d16ecb3b41819cc4cd03822b4d33fc 349 kind=1 cid=clo-f8aaf1d01f712c27 capc=0 argc=1
+module clo-6e645b5ec2e883db clo-6e645b5ec2e883db.wasm sha256:0c3701b66a53337dc39b8820f1be657a032c7985e545f7d2396ec7ca943e5795 876 kind=1 cid=clo-6e645b5ec2e883db capc=1 argc=2
+module clo-116808c2f85e141f clo-116808c2f85e141f.wasm sha256:49f970b8e09623995ad4b19d282610a1e15dd4ac0e96290c1b079a328c40bbec 351 kind=1 cid=clo-116808c2f85e141f capc=1 argc=1
+module clo-46f41ddc0bd8909d clo-46f41ddc0bd8909d.wasm sha256:695357f5dc31bf80c578d3e327fcc7d1b4b89718f603ee0c85f6679dd2a402ac 652 kind=1 cid=clo-46f41ddc0bd8909d capc=1 argc=1
+module clo-a231fec43b27b0a4 clo-a231fec43b27b0a4.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-a231fec43b27b0a4 capc=0 argc=1
+module clo-6fd9f4a192fe6ef1 clo-6fd9f4a192fe6ef1.wasm sha256:e702176e3e9804e045306c919a5f5d902712a6649d995f9ca1eb8e497ce78756 354 kind=1 cid=clo-6fd9f4a192fe6ef1 capc=0 argc=2
+module clo-38e237219e5a8d89 clo-38e237219e5a8d89.wasm sha256:d682c120724e8efca3a4142c418112ca3bfa675f1705e5d524d1e73753088ef0 394 kind=1 cid=clo-38e237219e5a8d89 capc=0 argc=2
+leaf fn 0 "vs.analyzer/ty-fn-arities"
+leaf fn 1 "clo-9e015885d73e38b6"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "clo-f8aaf1d01f712c27"
+leaf fn 9 "vs.analyzer/ty-fresh"
+leaf fn 10 "assoc"
+leaf fn 11 "atom"
+leaf fn 12 "selfSlot"
+leaf fn 13 "vs.core/rt-scope-open-mark"
+leaf fn 14 "clo-6e645b5ec2e883db"
+leaf fn 15 "body"
+leaf fn 16 "vs.analyzer/ty-self-counts"
+leaf fn 17 "reduce"
+leaf fn 18 "vs.analyzer/ty-sccs"
+leaf fn 19 "vs.core/rt-kvec?"
+leaf fn 20 "seq"
+leaf fn 21 "first"
+leaf fn 22 "vs.analyzer/ty-preds"
+leaf fn 23 "lookup-value"
+leaf fn 24 "reset!"
+leaf fn 25 "\x02:g"
+leaf fn 26 "\x02:proto"
+leaf fn 27 "\x02:self-name"
+leaf fn 28 "\x02:self-slot"
+leaf fn 29 "\x02:arities"
+leaf fn 30 "\x02:arity-shapes"
+leaf fn 31 "\x02:schemes"
+leaf fn 32 "\x02:monos"
+leaf fn 33 "\x02:doors"
+leaf fn 34 "\x02:self-ty"
+leaf fn 35 ":fn"
+leaf fn 36 "vs.core/rt-vec-lit"
+leaf fn 37 "clo-116808c2f85e141f"
+leaf fn 38 "into"
+leaf fn 39 "deref"
+leaf fn 40 "get"
+leaf fn 41 "vs.analyzer/ty-gen-arity-mono"
+leaf fn 42 "vs.core/rt-win-open"
+leaf fn 43 "vs.core/rt-win-q1"
+leaf fn 44 "vs.core/rt-win-q2"
+leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 46 "next"
+leaf fn 47 "vs.analyzer/ty-solve-plain!"
+leaf fn 48 "vs.analyzer/ty-cycle-vars"
+leaf fn 49 "vs.analyzer/ty-iterate!"
+leaf fn 50 "vs.core/rt-drop-own"
+leaf fn 51 "vs.analyzer/ty-sub"
+leaf fn 52 "vs.analyzer/ty-generalize"
+leaf fn 53 "clo-46f41ddc0bd8909d"
+leaf fn 54 "clo-a231fec43b27b0a4"
+leaf fn 55 "clo-6fd9f4a192fe6ef1"
+leaf fn 56 "clo-38e237219e5a8d89"
+leaf fn 57 "\x02:ty"
+leaf fn 58 "\x02:preds"
+leaf fn 59 "\x02:slots"
+leaf clo-9e015885d73e38b6 0 "params"
+leaf clo-9e015885d73e38b6 1 "form-count"
+leaf clo-9e015885d73e38b6 2 "js-nth"
+leaf clo-9e015885d73e38b6 3 "vs.analyzer/js-number?"
+leaf clo-9e015885d73e38b6 4 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-9e015885d73e38b6 5 "conj"
+leaf clo-9e015885d73e38b6 6 "vs.core/rt-supersede"
+leaf clo-9e015885d73e38b6 7 "identity"
+leaf clo-9e015885d73e38b6 8 "variadic"
+leaf clo-9e015885d73e38b6 9 "count"
+leaf clo-9e015885d73e38b6 10 "nth"
+leaf clo-9e015885d73e38b6 11 "r"
+leaf clo-f8aaf1d01f712c27 0 "vs.analyzer/ty-fresh"
+leaf clo-6e645b5ec2e883db 0 "vs.analyzer/ty-arity-pick"
+leaf clo-6e645b5ec2e883db 1 "count"
+leaf clo-6e645b5ec2e883db 2 "nth"
+leaf clo-6e645b5ec2e883db 3 "values-equal"
+leaf clo-6e645b5ec2e883db 4 "conj"
+leaf clo-116808c2f85e141f 0 "deref"
+leaf clo-116808c2f85e141f 1 "get"
+leaf clo-46f41ddc0bd8909d 0 "get"
+leaf clo-46f41ddc0bd8909d 1 "vector?"
+leaf clo-46f41ddc0bd8909d 2 "nth"
+leaf clo-46f41ddc0bd8909d 3 ":all"
+leaf clo-46f41ddc0bd8909d 4 "values-equal"
+leaf clo-a231fec43b27b0a4 0 "nth"
+leaf clo-6fd9f4a192fe6ef1 0 "nth"
+leaf clo-6fd9f4a192fe6ef1 1 "into"
+leaf clo-38e237219e5a8d89 0 "nth"
+leaf clo-38e237219e5a8d89 1 "vs.analyzer/ty-zonk"
+leaf clo-38e237219e5a8d89 2 "assoc"
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-solve!
+inline vs.analyzer/ty-take
+inline vs.analyzer/ty-vmap
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-fn-cs" ["name" "n" "proto"] [1 :let "ars" [2 :call "vs.analyzer/ty-fn-arities" [3 :var "n"]] [4 :let "shapes" [5 :call "vs.analyzer/ty-vmap" [6 :fn []] [7 :var "ars"]] [8 :let "monos" [9 :any "no-axiom atom"] [10 :let "schemes" [11 :any "no-axiom atom"] [12 :let "self-slot" [13 :any "op interop-prop"] [14 :let "edges" [15 :loop [["i" [16 :const 0]] ["e" [17 :any "no-axiom vs.core/rt-kvmap-own"]]] [18 :if [19 :any "no-axiom <"] [20 :recur [21 :any "no-axiom +"] [22 :any "no-axiom assoc"]] [23 :var "e"]]] [24 :let "groups" [25 :call "vs.analyzer/ty-sccs" [26 :loop [["i'1" [27 :const 0]] ["v" [28 :op "vector" []]]] [29 :if [30 :any "no-axiom <"] [31 :recur [32 :any "no-axiom +"] [33 :any "conj-receiver"]] [34 :var "v"]]] [35 :var "edges"]] [36 :let "slots-by" [37 :any "no-axiom atom"] [38 :any "op do"]]]]]]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

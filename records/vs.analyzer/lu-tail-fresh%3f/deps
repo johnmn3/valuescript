@@ -11,7 +11,7 @@ nil?
 not
 vs.analyzer/local-head?
 vs.analyzer/lu-coll?
-vs.analyzer/lu-fresh-name?
+vs.analyzer/lu-fresh-callee?
 vs.analyzer/lu-hn
 vs.analyzer/lu-last-fresh?
 vs.analyzer/lu-live-lit?

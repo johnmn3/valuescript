@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/esc-guard-note!
+source src/vs/analyzer.vs
+span sha256:59df617486b85b5f07c288bf5816d33432442aebd21b2f85f576541f1413f21f 458
+module fn fn.wasm sha256:5f2f1ce752a2c417ffaf5f33e4af83bd59ddb8d6bec10b2896441ffcf914b453 1201 kind=1
+leaf fn 0 "vs.analyzer/esc-inl-heads"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "vs.analyzer/esc-guard-ixs"
+leaf fn 5 "conj"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.analyzer/esc-guard-heads"
+leaf fn 8 "nth"
+leaf fn 9 "values-equal"
+inline vs.analyzer/esc-name-in?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/esc-guard-note!" ["i"] [1 :let "hs" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

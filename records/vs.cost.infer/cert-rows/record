@@ -1,0 +1,24 @@
+vs-record 1
+name vs.cost.infer/cert-rows
+source src/vs/cost/infer.vs
+span sha256:9846c4054234c8f9caac2176e684ed3b6bac3da46c0efa85af93c47419f81f9f 422
+module fn fn.wasm sha256:735a2ad898918ef17abe4f63e0a9e2db7756df297a9064c7068e6049c61bbe14 495 kind=1
+module clo-fee3867e376b70b4 clo-fee3867e376b70b4.wasm sha256:f265371a7e4e8b7d073881a4b996715661aabfb8f514213cd4c6022398b1677f 345 kind=1 cid=clo-fee3867e376b70b4 capc=1 argc=1
+module clo-9673e5289db6c49f clo-9673e5289db6c49f.wasm sha256:f6ac9265498889eabb1ada767f140496c81b16b29d861695e56ed0681c8a3b24 782 kind=1 cid=clo-9673e5289db6c49f capc=0 argc=1
+leaf fn 0 "clo-fee3867e376b70b4"
+leaf fn 1 "clo-9673e5289db6c49f"
+leaf fn 2 "\x0a"
+leaf fn 3 "vs.cost.infer/s-split"
+leaf fn 4 "vs.cost.infer/v-map"
+leaf clo-fee3867e376b70b4 0 " "
+leaf clo-fee3867e376b70b4 1 "str"
+leaf clo-9673e5289db6c49f 0 "count"
+leaf clo-9673e5289db6c49f 1 "less-than"
+leaf clo-9673e5289db6c49f 2 "\x0d"
+leaf clo-9673e5289db6c49f 3 "subs"
+leaf clo-9673e5289db6c49f 4 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/cert-rows" ["qualified" "text"] [1 :call "vs.cost.infer/v-map" [2 :fn []] [3 :call "vs.cost.infer/v-map" [4 :fn []] [5 :call "vs.cost.infer/s-split" [6 :var "text"] [7 :const :other] [8 :const 0]]]]]
+cost none :callee 5
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

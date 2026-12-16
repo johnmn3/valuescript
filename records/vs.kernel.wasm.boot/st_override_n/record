@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/st_override_n
 source src/vs/kernel/wasm/boot.vs
 span sha256:9573ed0e13886d7a7739a7a6e0a3165a6c428bc56c7163886a90ffdfe3d7c5a5 704
-module kbody k1.body sha256:96b8fd2f0c51be7f7f92364bd3a94911e8af51d8c220b9747e412c5b28735a3d 144 mode=k1
+module kbody k1.body sha256:c97db82bc8b8f2ace3a6ed94e024470dbc801286a651116140faff12b84deb10 144 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f4717ea8c7e38ecb7bb31e70822ab8ac706ca26cfbd14d0884bb96c8c6995429
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

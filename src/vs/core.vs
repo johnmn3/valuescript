@@ -292,7 +292,7 @@
 (declare rt-kw-of rt-kw-str rt-kw-text rt-kw? rt-kwblk? rt-lazy?)
 (declare rt-lconj rt-lconj-carry rt-list0 rt-litkind rt-lix rt-lzv rt-map-assoc)
 (declare rt-map-dissoc rt-map-entry rt-map-entry? rt-map-find rt-map-has? rt-map-keys)
-(declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey)
+(declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey rt-meter-left rt-meter-set!)
 (declare rt-mfn-methods rt-mfn-new rt-mfn? rt-mix-coll-hash rt-mksym2)
 (declare rt-mnum-pr rt-mnum? rt-nan? rt-nano-time rt-nil rt-nil?)
 (declare rt-nkind rt-ns-cur rt-ns-find rt-ns-name rt-ns-of rt-ns-text)
@@ -5917,7 +5917,8 @@
 ;;@arity vs.core/num-pos? 1 vs.core/num-neg? 1 vs.core/num-even? 1 vs.core/num-odd? 1 vs.core/num-long 1
 ;;@arity vs.core/num-int 1 vs.core/num-short 1 vs.core/num-byte 1 vs.core/num-bigint 1 vs.core/num-bigdec 1
 ;;@arity vs.core/num-rationalize 1 vs.core/num-numerator 1 vs.core/num-denominator 1 vs.core/num-cast 1
-;;@arity vs.core/num-addx 2 vs.core/num-subx 2 vs.core/num-mulx 2 vs.core/num-negx 1
+;;@arity vs.core/num-addx 0+ vs.core/num-subx 1+ vs.core/num-mulx 0+ vs.core/num-negx 1
+;;@arity vs.core/num-incx 1 vs.core/num-decx 1 vs.core/long-overflow-mode 0 vs.core/long-overflow-mode--throw 0
 ;; the 2-arg row k of a folded name: 0 + · 1 - · 2 * · 3 / · 4 +' · 5 -' · 6 *' · 7 max · 8 min
 (defn num-op2 [k a b]
   (if (< k 4)
@@ -5955,6 +5956,44 @@
 (defn prog--vs-core--num-max--& [v] (num-fold v 7))
 (defn prog--vs-core--num-min--1 [a] a)
 (defn prog--vs-core--num-min--& [v] (num-fold v 8))
+;; THE THROW MODE'S OPERATORS (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a; PLAN §3a, John
+;; 2026-12-11). `+ - * inc dec` on longs wrap (num-add … above, the kernel's rows). A program compiled with
+;; `--long-overflow throw` has the five names routed here instead (analyzer.vs num-ovf-name): num-addx num-subx num-mulx
+;; are the kernel's 2-arg rows that throw ArithmeticException "long overflow" past a long (program_runtime.vs n_arith
+;; mode 3 — java.lang.Math's *Exact rows since UP1 A2, which still call them), and these are their other arities, as
+;; num-add's are above: (+) 0, (*) 1, (+ x) (* x) Clojure's (cast Number x), (- x) num-negx, three and more operands the
+;; left fold through the 2-arg row. So each name is the whole operator, in call position and as a value (reduce, apply).
+;; num-incx / num-decx are inc and dec. An operand that is not a Long answers as the default mode's row does: only a
+;; Long's overflow differs between the modes.
+(defn num-foldx [v k]
+  (let [n (rt-vcount v)]
+    (if (< n 2)
+      (if (= n 0)
+        (if (= k 2) 1 (if (= k 0) 0 (throw (prog--str--2 "Wrong number of args (0) passed to: " "-"))))
+        (let [a (rt-seqat v 1 0)] (if (= k 1) (num-negx a) (prog-h-cast-number a))))
+      (loop [i 1 acc (rt-seqat v 1 0)]
+        (if (< i n)
+          (let [b (rt-seqat v 1 i)]
+            (recur (+ i 1) (if (= k 0) (num-addx acc b) (if (= k 1) (num-subx acc b) (num-mulx acc b)))))
+          acc)))))
+(defn prog--vs-core--num-addx--0 [] 0)
+(defn prog--vs-core--num-addx--1 [a] (prog-h-cast-number a))
+(defn prog--vs-core--num-addx--3 [a b c] (num-addx (num-addx a b) c))
+(defn prog--vs-core--num-addx--& [v] (num-foldx v 0))
+(defn prog--vs-core--num-subx--1 [a] (num-negx a))
+(defn prog--vs-core--num-subx--3 [a b c] (num-subx (num-subx a b) c))
+(defn prog--vs-core--num-subx--& [v] (num-foldx v 1))
+(defn prog--vs-core--num-mulx--0 [] 1)
+(defn prog--vs-core--num-mulx--1 [a] (prog-h-cast-number a))
+(defn prog--vs-core--num-mulx--3 [a b c] (num-mulx (num-mulx a b) c))
+(defn prog--vs-core--num-mulx--& [v] (num-foldx v 2))
+(defn num-incx [a] (num-addx a 1))
+(defn num-decx [a] (num-subx a 1))
+;; the compile's overflow mode, asked by a program: :wrap — and under `--long-overflow throw` the analyzer resolves the
+;; name to the twin that answers :throw (num-full-name), so one test file pins each mode's answers and a benchmark
+;; prints the mode beside its rows
+(defn long-overflow-mode [] :wrap)
+(defn long-overflow-mode--throw [] :throw)
 ;; THE FOLD NAMES' EXACT 3- AND 4-OPERAND ROWS (the aegis integration bake, docs/vs-crypto-libs/AEGIS-BAKE-REPORT.md
 ;; §4.3). A call's exact row is found before its spread row (boot.vs $st_pfind, step (0b)), so (+ a b c) and
 ;; (+ a b c d) fold here through the name's 2-arg row — the left fold num-fold runs, every argument evaluated before
@@ -13754,6 +13793,28 @@
 (defn prog-h-cs-cidx [s r] (if (rt-nil? r) r (rt-str-cidx s r)))   ;; a byte index found in s, counted in chars
 (defn char-index-of [s x] (prog-h-cs-cidx s (prog--clojure-string--index-of s x)))
 (defn char-last-index-of [s x] (prog-h-cs-cidx s (prog--clojure-string--last-index-of s x)))
+;; THE BYTE FUNCTIONS (type-system unit N, step N.1; docs/type-system/UN-one-number-system.md §2.3): a string read in
+;; UTF-8 BYTES, by name, in every namespace — what the compiler and the toolchain (the wasm encoder's lengths, source
+;; offsets, the binary ABI) mean by `count` `subs` `index-of` `last-index-of`, kept under its own name so those
+;; namespaces can read chars like every other. Each answers what a namespace of the language's own model reaches for
+;; the plain name — MEASURED 2026-12-11 on pair 53e611a8919c290b, a marked namespace's compiled calls (wasm-objdump
+;; -d): (count s) is prog--count--1, (subs s b) / (subs s b e) the kernel's sub1 / sub2 ($sub_clamped: an index below
+;; 0 reads 0, one past the end reads the end, begin past end swaps), clojure.string/index-of / last-index-of the byte
+;; rows above and their --3 bodies. byte-subs spells sub1 / sub2's clamp over the rt- rows, which no routing of this
+;; file's own `subs` can change: (byte-subs "héllo" 1 3) "é" · (byte-subs "héllo" 3 1) "é" · (byte-subs "héllo" -2 3)
+;; "hé" · (byte-subs "héllo" 99) "". A slice through a character keeps its bytes, as sub2's does.
+;;@arity vs.core/byte-count 1 vs.core/byte-subs 2,3 vs.core/byte-index-of 2,3 vs.core/byte-last-index-of 2,3
+(defn byte-count [s] (if (rt-str? s) (rt-strlen s) (prog--count--1 s)))
+(defn prog-h-byte-clamp [n i] (if (< i 0) 0 (if (> i n) n i)))
+(defn prog--vs-core--byte-subs--2 [s b]
+  (let [n (rt-strlen s)] (rt-ssub s (prog-h-byte-clamp n b) n)))
+(defn prog--vs-core--byte-subs--3 [s b e]
+  (let [n (rt-strlen s) a (prog-h-byte-clamp n b) z (prog-h-byte-clamp n e)]
+    (if (> a z) (rt-ssub s z a) (rt-ssub s a z))))
+(defn byte-index-of [s x] (prog--clojure-string--index-of s x))
+(defn prog--vs-core--byte-index-of--3 [s x from] (prog--clojure-string--index-of--3 s x from))
+(defn byte-last-index-of [s x] (prog--clojure-string--last-index-of s x))
+(defn prog--vs-core--byte-last-index-of--3 [s x from] (prog--clojure-string--last-index-of--3 s x from))
 ;; `index-of` s x from in CHARS (the CLJSJ collation): the 3-arity body of the routed name vs.core/char-index-of —
 ;; its `;;@arity` row above declares 2,3 — which a program link reads at 3 args as it reads char-subs's (boot.wat
 ;; $st_pfind, step (0b)); `from` counts chars (a negative from reads from 0), the answer too. MEASURED before: CLJSJ
@@ -15224,8 +15285,20 @@
           (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) s))
           (let [xf (loop [i 1 x (rt-seqat v 1 0)] (if (< i (- n 1)) (recur (+ i 1) (prog-h-hof-comp x (rt-seqat v 1 i))) x))]
             (lazy-seq-gen-v (fn [] (prog--sequence--2 xf c)) (rt-nil) 7 xf c)))))))
-;; an int parameter's cast as Clojure 1.12 compiles it (RT.intCast(Object)): RT.longCast first — A2's num-long, Clojure's
-;; own (NaN 0, a fraction truncated, a BigInt / ratio / BigDecimal as Clojure reads it, past the long range the
+;; RT.longCast's refusal of a Double past the long range, for a PARAMETER's cast. Type-system unit N (UN §2.1 D3): the
+;; num-long row is the language's `long`, and a Double saturates there, the wasm instruction's answer
+;; (i64.trunc_sat_f64_s) — so the refusal a library function's int parameter keeps from Clojure is tested here, and only
+;; for a Double (a Long's call compares nothing; the comparisons box their literal — prog-h-int-cast's +61 MB note).
+;; Clojure's test is `x < Long.MIN_VALUE || x > Long.MAX_VALUE` over doubles, so 2^63 itself passes and saturates; NaN
+;; passes and is 0
+(defn prog-h-long-cast [x]
+  (if (num-float? x)
+    (if (if (< x -9.223372036854776E18) true (> x 9.223372036854776E18))
+      (throw (prog-h-throwable "java.lang.IllegalArgumentException" (rt-scat "Value out of range for long: " (prog-h-jnum-str x))))
+      (num-long x))
+    (num-long x)))
+;; an int parameter's cast as Clojure 1.12 compiles it (RT.intCast(Object)): RT.longCast first — prog-h-long-cast
+;; above (NaN 0, a fraction truncated, a BigInt / ratio / BigDecimal as Clojure reads it, past the long range the
 ;; IllegalArgumentException "Value out of range for long: <x>") — then the exact narrowing to int, past the int range
 ;; the ArithmeticException "integer overflow"; a non-number nil's NullPointerException, else a ClassCastException
 ;; (the int parameter's checkcast to Number). An INT32 box is its own cast. Measured on JVM Clojure 1.12.0: (subvec [0
@@ -15235,7 +15308,7 @@
   (if (rt-int32? x)
     x
     (if (rt-num? x)
-      (let [l (num-long x)]
+      (let [l (prog-h-long-cast x)]
         (if (if (< l -2147483648) true (> l 2147483647))
           (throw (prog-h-throwable "java.lang.ArithmeticException" "integer overflow"))
           l))

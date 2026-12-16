@@ -1,6 +1,2 @@
-<=
-inc
-vs.jit.runtime-abi/-wuni-ft-i32n
-vs.jit.wasm-builder/wasm-buffer-byte
+vs.jit.runtime-abi/wuni-type-section-t
 vs.macros/defn-core
-vs.macros/when-core

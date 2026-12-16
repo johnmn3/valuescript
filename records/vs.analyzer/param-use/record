@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/param-use
+source src/vs/analyzer.vs
+span sha256:224a1a05f0f15a02d973bc8a74e73733a34bf9cc2df7222c1307862b130c4547 1191
+module fn fn.wasm sha256:936c9a6e71a1bd759e7eab2c68481ae662afa36e165aceab1d2c04a965f56c4b 5230 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "values-equal"
+leaf fn 5 "fn*"
+leaf fn 6 "vs.analyzer/eo-arities-at"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "&"
+leaf fn 10 "\x02:escapes"
+leaf fn 11 "vs.analyzer/eo-ns"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.analyzer-scope/nsc-new"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/eo-self"
+leaf fn 16 "vs.analyzer/eo-frame-run"
+leaf fn 17 "p"
+leaf fn 18 "str"
+leaf fn 19 "substring-from"
+leaf fn 20 "."
+leaf fn 21 "r:"
+leaf fn 22 "w:"
+leaf fn 23 "\x02:borrowed-read"
+inline vs.analyzer/eo-amp
+inline vs.analyzer/eo-arities
+inline vs.analyzer/eo-unt?
+inline vs.analyzer/fn-form?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/param-use" ["fn-form" "i"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/fn-form?" [5 :var "fn-form"]] [6 :const :other]] [7 :let "ars" [8 :call "vs.analyzer/eo-arities" [9 :var "fn-form"]] [10 :let "ar" [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "ps" [16 :any "no-axiom nth"] [17 :let "amp" [18 :call "vs.analyzer/eo-amp" [19 :var "ps"]] [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom nth"] [23 :recur [24 :any "no-axiom +"]]]]] [25 :const nil]]] [26 :if [27 :any "no-axiom nil?"] [28 :const :other] [29 :any "op do"]]]] [30 :const :other]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

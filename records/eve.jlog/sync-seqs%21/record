@@ -3,7 +3,7 @@ name eve.jlog/sync-seqs!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6ae5f6a57a41f3b0136b01f6132f0e1d2309d9e991d4e372c03c96f4ba338b2b 465
 module meta meta.wasm sha256:6caec3af215203cabf850aad8eba05c8d708451302151a975982b4afa381edfc 951 kind=0
-module fn fn.wasm sha256:ac2323fa6e1c07d7d75d44b6ea55cb8d5cf06fa1ff1ca5f9ba4bc01a2c4f821a 3044 kind=1 arity=67
+module fn fn.wasm sha256:fbae8e18b9d1e367ccbd88b55afc0f514222842308cb2643f247b373dcacb2b6 3052 kind=1 arity=67
 leaf meta 0 "eve.jlog/sync-seqs!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,8 @@ leaf fn 19 "eve.mem/sync-region!"
 inline eve.int32/i32
 inline eve.jlog/serial-
 inline eve.jlog/slot-off
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/sync-seqs!" ["log" "from" "to"] [1 :let "r" [2 :let "r__gdf1118986970_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1118986970_0"]]] [8 :let "n" [9 :let "r__gdf1118986970_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1118986970_1"]]] [15 :let "mask" [16 :let "r__gdf1118986970_2" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1118986970_2"]]] [22 :loop [["a" [23 :var "from"]]] [24 :let "left" [25 :call "eve.jlog/serial-" [26 :var "to"] [27 :var "a"]] [28 :if [29 :any "no-axiom vs.core/num-pos?"] [30 :let "i" [31 :op "bit-and" ["raw" "raw"] [32 :var "a"] [33 :var "mask"]] [34 :let "run" [35 :any "no-axiom vs.core/num-min"] [36 :any "op do"]]] [37 :const nil]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

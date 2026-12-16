@@ -3,7 +3,7 @@ name eve.vec/dispose!
 source vendor/eve/src/eve/vec.cljc
 span sha256:e05c7dba7a602a0c7a89f1c7a36209dca76abf7ac5a9039efde0e158e0266efb 372
 module meta meta.wasm sha256:d250fd672180ec600825877dc8f99de0b1ccc9059195728d436d4fb1dea38b52 993 kind=0
-module fn fn.wasm sha256:808dc210d7821e24b051330e5629ab9fb7598687441c481c7c85401c8a3d6120 3702 kind=1 arity=65
+module fn fn.wasm sha256:2e33f552c39b12f54d67296023ec4aa858a5219c015a2d978880724e8e3507d7 3731 kind=1 arity=65
 leaf meta 0 "eve.vec/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,28 +38,29 @@ leaf fn 13 "deref"
 leaf fn 14 "conj!"
 leaf fn 15 "vreset!"
 leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-lt"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "eve.deftype-proto.alloc/node-i32"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "persistent!"
-leaf fn 22 "vs.core/rt-kvec?"
-leaf fn 23 "vs.core/rt-count-raw"
-leaf fn 24 "vs.core/char-count"
-leaf fn 25 "seq"
-leaf fn 26 "first"
-leaf fn 27 "vs.core/rt-nth-door"
-leaf fn 28 "vs.core/prog--nth--2"
-leaf fn 29 "number?"
-leaf fn 30 "eve.slab-io/domains"
-leaf fn 31 "vs.core/num-add"
-leaf fn 32 "mmap/i32"
-leaf fn 33 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 34 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 35 "next"
+leaf fn 17 "eve.deftype-proto.alloc/node-i32"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "persistent!"
+leaf fn 20 "vs.core/rt-kvec?"
+leaf fn 21 "vs.core/rt-count-raw"
+leaf fn 22 "vs.core/char-count"
+leaf fn 23 "seq"
+leaf fn 24 "first"
+leaf fn 25 "vs.core/rt-nth-door"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "number?"
+leaf fn 28 "eve.slab-io/domains"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "mmap/i32"
+leaf fn 31 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 32 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 33 "next"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.vec/live-offsets
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/dispose!" ["eve-vec"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "eve-vec"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

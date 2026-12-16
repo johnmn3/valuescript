@@ -3,7 +3,7 @@ name eve.atom/mmap-release-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5080d74e2a1b13d344d7a2769ed30960aec4a245c2ad0091e1cd3376b88fce7f 309
 module meta meta.wasm sha256:90906410d633dd1ab01650c3bb3818a8c417492161182686f01c7501720d40fa 921 kind=0
-module fn fn.wasm sha256:2d50ad4eff6c9500d3965c23131f5d7f14321614c7b43b2c344ac78f9fd07d8b 1123 kind=1 arity=66
+module fn fn.wasm sha256:10110138bc411cf8e5fcefdcc3ea46cf2dc8d4af63a8f5f0ce6d750920ce7825 1131 kind=1 arity=66
 leaf meta 0 "eve.atom/mmap-release-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,5 +35,8 @@ leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 inline eve.atom/worker-slot-offset
 inline eve.mem/-store-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/mmap-release-slot!" ["root-r" "slot-idx"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

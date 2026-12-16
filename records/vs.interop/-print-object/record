@@ -37,5 +37,8 @@ leaf fn 30 "subs"
 leaf fn 31 " "
 leaf fn 32 "vs.interop/-java-to-string"
 leaf fn 33 "]"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/-print-object" ["x"] [1 :let "t" [2 :any "no-axiom get"] [3 :let "cn" [4 :call "vs.interop/class-name-of" [5 :var "x"]] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom get"] [9 :if [10 :any "no-axiom not"] [11 :const nil] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :if [16 :let "or__0" [17 :call "vs.interop/subclass?" [18 :const :other] [19 :var "cn"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :call "vs.interop/subclass?" [24 :const :other] [25 :var "cn"]]]] [26 :const nil] [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom str"] [30 :let "f" [31 :call "vs.interop/-own-method" [32 :var "cn"] [33 :const :other]] [34 :any "no-axiom str"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

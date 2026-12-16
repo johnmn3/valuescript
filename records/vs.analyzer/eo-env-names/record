@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/eo-env-names
+source src/vs/analyzer.vs
+span sha256:004c693893bae07456896669f620fa815b2458d3207562841a2597a9f8593304 240
+module fn fn.wasm sha256:c124811cde72980cbd453323f4ee3493f045da3f5ef1c768f76c56dd0c595cc6 965 kind=1
+leaf fn 0 "\x02:locals"
+leaf fn 1 "get"
+leaf fn 2 "vector?"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-env-names" ["env"] [1 :let "l" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :op "vector" []] [6 :if [7 :any "no-axiom vector?"] [8 :var "l"] [9 :loop [["i" [10 :const 0]] ["out" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :any "conj-receiver"]] [17 :var "out"]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,44 @@
+vs-record 1
+name vs.analyzer/ty-cs-inst
+source src/vs/analyzer.vs
+span sha256:27166aad72573b958666bc9b9028ca1afe7def3fa23c3712b9c9b11b2a00a24a 419
+module fn fn.wasm sha256:a540e59b72ac5f03727ba48213071973950f8c0972c5f26b7361cf3ad451e711 1004 kind=1
+module clo-7726e4040afbd602 clo-7726e4040afbd602.wasm sha256:343902dc308dc25a5afef27080235da8d387f33651ba4dcdf7dfde41960bb4fc 486 kind=1 cid=clo-7726e4040afbd602 capc=0 argc=2
+module clo-43ef9aaa8f6a7d55 clo-43ef9aaa8f6a7d55.wasm sha256:42bedc0aeaf75e268f4747bd2fcca7072d874db989cd33b91b389851ab4a94ba 353 kind=1 cid=clo-43ef9aaa8f6a7d55 capc=1 argc=1
+module clo-5610a49191b3bb4a clo-5610a49191b3bb4a.wasm sha256:a5c6b4012f05e04c73d82aeb6be41ec1906a334d46e6d026db9d649d335fcf36 496 kind=1 cid=clo-5610a49191b3bb4a capc=1 argc=2
+module clo-68b3580ec0c6c1fb clo-68b3580ec0c6c1fb.wasm sha256:c94a593c47c33b6645120c60542294b2e0e339c12c28d26f5ccef9ab16bad8bf 397 kind=1 cid=clo-68b3580ec0c6c1fb capc=1 argc=2
+leaf fn 0 "clo-7726e4040afbd602"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "vs.analyzer/ty-cs-vars"
+leaf fn 3 "reduce"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:ty"
+leaf fn 6 "get"
+leaf fn 7 "vs.analyzer/ty-subst"
+leaf fn 8 "clo-43ef9aaa8f6a7d55"
+leaf fn 9 "\x02:preds"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "clo-5610a49191b3bb4a"
+leaf fn 15 "\x02:slots"
+leaf clo-7726e4040afbd602 0 "get"
+leaf clo-7726e4040afbd602 1 "some?"
+leaf clo-7726e4040afbd602 2 "vs.analyzer/ty-fresh"
+leaf clo-7726e4040afbd602 3 "assoc"
+leaf clo-43ef9aaa8f6a7d55 0 "vs.analyzer/ty-subst"
+leaf clo-5610a49191b3bb4a 0 "nth"
+leaf clo-5610a49191b3bb4a 1 "clo-68b3580ec0c6c1fb"
+leaf clo-5610a49191b3bb4a 2 "vs.core/rt-kvmap-own"
+leaf clo-5610a49191b3bb4a 3 "reduce"
+leaf clo-5610a49191b3bb4a 4 "assoc"
+leaf clo-68b3580ec0c6c1fb 0 "nth"
+leaf clo-68b3580ec0c6c1fb 1 "vs.analyzer/ty-subst"
+leaf clo-68b3580ec0c6c1fb 2 "assoc"
+inline vs.analyzer/ty-vmap
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cs-inst" ["cs"] [1 :let "m" [2 :any "no-axiom reduce"] [3 :any "vector-items"]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

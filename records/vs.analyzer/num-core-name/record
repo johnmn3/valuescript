@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/num-core-name
 source src/vs/analyzer.vs
-span sha256:e6b75fc82d7096951d90ae2aee6dac8123efd5489e67021739c49c52038a2f80 178
-module fn fn.wasm sha256:82d5a891b6607f1da4bb785aab85e9474031f9f6c7ee9e7b04a26b465865b247 3187 kind=1
+span sha256:d6539d058be2e574f1ceb778486aa551d9a7c5a2731eb0d35af119845e657f3c 196
+module fn fn.wasm sha256:31b045ad431bf7d9a3ffcf53a3eb3a9e8ee7933fd18a39c25941c689a6ea63d8 4430 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "float?"
 leaf fn 2 "values-equal"
@@ -27,8 +27,27 @@ leaf fn 20 "vs.core/num-read-string"
 leaf fn 21 "parse-double"
 leaf fn 22 "vs.core/num-parse-double"
 leaf fn 23 "vs.analyzer/num-arith-name"
+leaf fn 24 "vs.analyzer-scope/nsc-name"
+leaf fn 25 "vs."
+leaf fn 26 "vs.analyzer/__vs-long-overflow-throw?"
+leaf fn 27 "true?"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "vs.core/num-addx"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "vs.core/num-subx"
+leaf fn 32 "vs.core/num-mul"
+leaf fn 33 "vs.core/num-mulx"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "vs.analyzer/num-incx-name"
+leaf fn 36 "lookup-value"
+leaf fn 37 "vs.core/num-dec"
+leaf fn 38 "vs.analyzer/num-decx-name"
 inline vs.analyzer/num-name
 inline vs.analyzer/num-ns?
+inline vs.analyzer/num-ovf-name
 inline vs.analyzer/num-predicate-name
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/num-core-name" ["ns" "nm"] [1 :if [2 :any "no-axiom not"] [3 :let "p" [4 :call "vs.analyzer/num-predicate-name" [5 :var "nm"]] [6 :if [7 :var "p"] [8 :var "p"] [9 :if [10 :call "vs.analyzer/num-ns?" [11 :var "ns"]] [12 :call "vs.analyzer/num-ovf-name" [13 :var "ns"] [14 :call "vs.analyzer/num-name" [15 :var "nm"]]] [16 :const nil]]]] [17 :const nil]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

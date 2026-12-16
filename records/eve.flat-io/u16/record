@@ -3,7 +3,7 @@ name eve.flat-io/u16
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:7cb72ef5cbdf211cf2c9d5bbd7e547ae6959c4d4da15f083a4fd2ed2a55ba0a6 68
 module meta meta.wasm sha256:e674a87f30271ae2b2a3ab526fb645d528d3f18466df474cedbff58b085d30ef 735 kind=0
-module fn fn.wasm sha256:5fef32cc3dd7434e5dd1e62cf5990357cd5cb47e04d64934d08862631ecdb05f 1560 kind=1 arity=66
+module fn fn.wasm sha256:4b7351a6e3d508c6b5884548b03d48637c739016ab414d76475ee3dbcb199511 1499 kind=1 arity=66
 leaf meta 0 "eve.flat-io/u16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,8 @@ leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-inc"
 inline eve.flat-io/u8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/u16" ["c" "i"] [1 :op "bit-or" ["raw" "raw"] [2 :call "eve.flat-io/u8" [3 :var "c"] [4 :var "i"]] [5 :any "no-axiom vs.core/num-shl"]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

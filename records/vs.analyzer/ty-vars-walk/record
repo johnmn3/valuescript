@@ -1,0 +1,49 @@
+vs-record 1
+name vs.analyzer/ty-vars-walk
+source src/vs/analyzer.vs
+span sha256:a6d7df52132963adbff62c40f2ea3f0beea9e815e6a085983071fd6519ec3321 1641
+module fn fn.wasm sha256:844152b75f7e6837478ed3f23e127cc55bf8b73a7512b6c4d9bbe4d0d950d7fc 3203 kind=1
+module clo-619d689605985df9 clo-619d689605985df9.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-619d689605985df9 capc=0 argc=2
+module clo-fae364cb6248d625 clo-fae364cb6248d625.wasm sha256:5db277d4f614a6bc7a95655fc291abdda483023db49b464a16cf1483f03e9c19 1050 kind=1 cid=clo-fae364cb6248d625 capc=0 argc=2
+module clo-a078f6380b1a2cbf clo-a078f6380b1a2cbf.wasm sha256:12624fc89b6d8d111dc4d286d8a3c37dd4e5feb50d41aab930351b814f3befbd 374 kind=1 cid=clo-a078f6380b1a2cbf capc=0 argc=2
+module clo-27a6b0364df7b955 clo-27a6b0364df7b955.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-27a6b0364df7b955 capc=0 argc=2
+leaf fn 0 "string?"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "conj"
+leaf fn 6 "vector?"
+leaf fn 7 ":or"
+leaf fn 8 "clo-619d689605985df9"
+leaf fn 9 "clo-fae364cb6248d625"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reduce"
+leaf fn 12 ":named"
+leaf fn 13 "clo-a078f6380b1a2cbf"
+leaf fn 14 ":fn"
+leaf fn 15 "clo-27a6b0364df7b955"
+leaf fn 16 "vs.analyzer/ty-vars-walk"
+leaf fn 17 ":any"
+leaf fn 18 ":struct"
+leaf fn 19 ":key"
+leaf fn 20 ":Call"
+leaf fn 21 ":Arith"
+leaf clo-619d689605985df9 0 "vs.analyzer/ty-vars-walk"
+leaf clo-fae364cb6248d625 0 "count"
+leaf clo-fae364cb6248d625 1 "vs.analyzer/ty-print"
+leaf clo-fae364cb6248d625 2 "nth"
+leaf clo-fae364cb6248d625 3 "vs.analyzer/ty-str-lt"
+leaf clo-fae364cb6248d625 4 "conj"
+leaf clo-fae364cb6248d625 5 "vs.core/rt-supersede"
+leaf clo-fae364cb6248d625 6 "into"
+leaf clo-a078f6380b1a2cbf 0 "nth"
+leaf clo-a078f6380b1a2cbf 1 "vs.analyzer/ty-vars-walk"
+leaf clo-27a6b0364df7b955 0 "vs.analyzer/ty-vars-walk"
+inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-in?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-vars-walk" ["t" "acc"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :call "vs.analyzer/ty-var?" [5 :var "t"]] [6 :if [7 :call "vs.analyzer/ty-in?" [8 :var "acc"] [9 :var "t"]] [10 :var "acc"] [11 :any "conj-receiver"]] [12 :var "acc"]] [13 :if [14 :any "no-axiom vector?"] [15 :let "h" [16 :any "no-axiom nth"] [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom reduce"] [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom reduce"] [23 :if [24 :any "no-axiom ="] [25 :loop [["i" [26 :const 1]] ["a" [27 :var "acc"]]] [28 :if [29 :any "no-axiom <"] [30 :let "ar" [31 :any "no-axiom nth"] [32 :let "a2" [33 :any "no-axiom reduce"] [34 :let "a3" [35 :if [36 :any "no-axiom nil?"] [37 :var "a2"] [38 :call "vs.analyzer/ty-vars-walk" [39 :any "no-axiom nth"] [40 :var "a2"]]] [41 :recur [42 :any "no-axiom +"] [43 :call "vs.analyzer/ty-vars-walk" [44 :any "no-axiom nth"] [45 :var "a3"]]]]]] [46 :var "a"]]] [47 :if [48 :any "no-axiom ="] [49 :var "acc"] [50 :if [51 :any "no-axiom ="] [52 :var "acc"] [53 :if [54 :any "no-axiom ="] [55 :var "acc"] [56 :if [57 :any "no-axiom ="] [58 :let "a2'1" [59 :any "no-axiom reduce"] [60 :call "vs.analyzer/ty-vars-walk" [61 :any "no-axiom nth"] [62 :var "a2'1"]]] [63 :if [64 :any "no-axiom ="] [65 :any "no-axiom reduce"] [66 :any "no-axiom reduce"]]]]]]]]]] [67 :var "acc"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

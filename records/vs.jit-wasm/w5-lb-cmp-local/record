@@ -1,0 +1,37 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-cmp-local
+source src/vs/jit_wasm.vs
+span sha256:3e7d2759794115b38a322a742f79f4c80d51d998c52de29915b4883acf0ca397 700
+module fn fn.wasm sha256:e894e4f69d8a4dab7d06fda418441d145179f8255900ff0c8f5e6823d4ac4aae 2793 kind=1
+module clo-f148dd7817a480f1 clo-f148dd7817a480f1.wasm sha256:694b7820aa76b6479fd04717f64edf1609ff2773cfc41da700f4fd99bbdfbf7c 1085 kind=1 cid=clo-f148dd7817a480f1 capc=1 argc=2
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.jit-wasm/w5-rung-opname"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "clo-f148dd7817a480f1"
+leaf fn 9 "vs.jit-wasm/ir-local-slot"
+leaf fn 10 "vs.jit-wasm/w5-env-get"
+leaf fn 11 "vs.jit-wasm/w6-mt-host"
+leaf fn 12 "vs.jit-wasm/w5-rung-mt"
+leaf fn 13 "less-than"
+leaf clo-f148dd7817a480f1 0 "values-equal"
+leaf clo-f148dd7817a480f1 1 "slot"
+leaf clo-f148dd7817a480f1 2 "vs.jit-wasm/ir-get"
+leaf clo-f148dd7817a480f1 3 "greater-or-equal"
+leaf clo-f148dd7817a480f1 4 "vs.jit-wasm/w5-env-get"
+leaf clo-f148dd7817a480f1 5 "vs.jit-wasm/w6-mt-host"
+leaf clo-f148dd7817a480f1 6 "vs.jit-wasm/w5-rung-mt"
+leaf clo-f148dd7817a480f1 7 "less-than"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-rung-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-lb-cmp-local" ["n" "env"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :let "op" [11 :call "vs.jit-wasm/w5-rung-op" [12 :var "n"]] [13 :let "and__0'1" [14 :any "no-axiom >="] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom <="] [18 :var "and__0'1"]]]] [19 :var "and__1"]]] [20 :var "and__0"]]] [21 :let "a" [22 :call "vs.jit-wasm/call-arg" [23 :var "n"] [24 :const 0]] [25 :let "c" [26 :call "vs.jit-wasm/call-arg" [27 :var "n"] [28 :const 1]] [29 :let "pick" [30 :fn []] [31 :let "s0" [32 :any "op call"] [33 :if [34 :any "no-axiom >="] [35 :var "s0"] [36 :any "op call"]]]]]] [37 :const -1]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

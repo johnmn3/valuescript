@@ -2,7 +2,7 @@ vs-record 1
 name clo-945feb854450a326
 source vendor/eve/src/eve/map.cljc
 span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
-module clo-945feb854450a326 clo-945feb854450a326.wasm sha256:edf29f7f0bf5e2b8a96d57eca3ba4ede69089d31715dd15f57a17fe060458e48 6759 kind=1 cid=clo-945feb854450a326 capc=0 argc=3 arity=67
+module clo-945feb854450a326 clo-945feb854450a326.wasm sha256:9c7383da5ad6339462b2fc1089d06a86ce7aa2b20e69c7f1a03ea4e27a8621d3 6771 kind=1 cid=clo-945feb854450a326 capc=0 argc=3 arity=67
 leaf clo-945feb854450a326 0 "\x02:vs-lay-184380227"
 leaf clo-945feb854450a326 1 "vs.core/rt-slot-ref"
 leaf clo-945feb854450a326 2 "\x02:sio__"
@@ -26,21 +26,21 @@ leaf clo-945feb854450a326 19 "number?"
 leaf clo-945feb854450a326 20 "eve.map/INT-KEY-MEMO-N"
 leaf clo-945feb854450a326 21 "vs.core/num-lt"
 leaf clo-945feb854450a326 22 "eve.map/int-key-memo"
-leaf clo-945feb854450a326 23 "vs.core/num-int"
-leaf clo-945feb854450a326 24 "aget"
-leaf clo-945feb854450a326 25 "aset"
-leaf clo-945feb854450a326 26 "eve.map/NIL_OFFSET"
-leaf clo-945feb854450a326 27 "=="
-leaf clo-945feb854450a326 28 "vs.core/prog-h-vs-type"
-leaf clo-945feb854450a326 29 "eve.deftype-proto.alloc/JvmSlabCtx"
-leaf clo-945feb854450a326 30 "vs.core/prog-h-type-key"
-leaf clo-945feb854450a326 31 "vs.core/num-equals"
-leaf clo-945feb854450a326 32 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf clo-945feb854450a326 33 "\x02:vs-lay--1679067756"
-leaf clo-945feb854450a326 34 "\x02:inner"
-leaf clo-945feb854450a326 35 "some?"
-leaf clo-945feb854450a326 36 "eve.map/hamt-get-view"
-leaf clo-945feb854450a326 37 "eve.map/hamt-get-words"
-leaf clo-945feb854450a326 38 "vs.core/num-neg?"
+leaf clo-945feb854450a326 23 "aget"
+leaf clo-945feb854450a326 24 "aset"
+leaf clo-945feb854450a326 25 "eve.map/NIL_OFFSET"
+leaf clo-945feb854450a326 26 "=="
+leaf clo-945feb854450a326 27 "vs.core/prog-h-vs-type"
+leaf clo-945feb854450a326 28 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf clo-945feb854450a326 29 "vs.core/prog-h-type-key"
+leaf clo-945feb854450a326 30 "vs.core/num-equals"
+leaf clo-945feb854450a326 31 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-945feb854450a326 32 "\x02:vs-lay--1679067756"
+leaf clo-945feb854450a326 33 "\x02:inner"
+leaf clo-945feb854450a326 34 "some?"
+leaf clo-945feb854450a326 35 "eve.map/hamt-get-view"
+leaf clo-945feb854450a326 36 "eve.map/hamt-get-words"
+leaf clo-945feb854450a326 37 "vs.core/num-neg?"
+leaf clo-945feb854450a326 38 "vs.core/num-int"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

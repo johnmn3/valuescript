@@ -26,5 +26,8 @@ leaf fn 19 "less-than"
 leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 leaf fn 22 "greater-or-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Long/numberOfLeadingZeros" ["x"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "x"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "uh" [10 :call "java.lang.Long/-unsigned32" [11 :var "hi"]] [12 :let "u" [13 :if [14 :any "no-axiom ="] [15 :var "lo"] [16 :var "uh"]] [17 :loop [["k" [18 :if [19 :any "no-axiom ="] [20 :const 32] [21 :const 0]]] ["p" [22 :const :other]]] [23 :if [24 :let "or__0" [25 :any "no-axiom ="] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom >="]]] [30 :var "k"] [31 :recur [32 :any "no-axiom +"] [33 :any "no-axiom quot"]]]]]]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

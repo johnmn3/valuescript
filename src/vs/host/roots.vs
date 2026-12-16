@@ -205,8 +205,8 @@
   "Compare the program's required families or capability names against
    an instantiation grant (a Roots record or nil) and, optionally, the
    host's announced VS_HOST_OPS set. Mismatch throws one precise error
-   at startup (IMPL-PLAN section 8.2). This namespace does not call
-   System/getenv. Returns the granted set when the check passes.
+   at startup (IMPL-PLAN section 8.2). Only start! calls System/getenv
+   (VS_HOST_OPS, once). Returns the granted set when the check passes.
 
    Arities:
      (check-world! required) — grant is the bound vs.cap/*roots*, served-ops #{}
@@ -239,3 +239,48 @@
                   :granted have
                   :grant roots
                   :served-ops served-ops})))))))
+
+
+;; ── the mandatory startup check (type-system unit 4 step 7, docs/type-system/U4-capabilities.md §2.9; G9) ─────────
+
+(defn- row-map [row] (if (set? row) {:caps row :cons #{}} row))
+
+(defn- row-family
+  "the vs.host family (family-aliases) whose capabilities hold cap, or nil for a cap no family serves"
+  [cap]
+  (first (filter (fn [f] (some (fn [c] (= c cap)) (get family-aliases f))) (sort (keys family-aliases)))))
+
+(defn check-start
+  "the ceiling a program starts under, pure: (vs.cap/grant->ceiling grant), or vs.cap/top when the program declares no
+   grant. Throws, before any form of the program runs:
+   - with a grant, when the row (a set of capability names, or {:caps :cons}) is not within its ceiling: check-world!'s
+     shape, :code \"missing-grant\" (the compile refused this already; this repeats it for an artifact built by another
+     compiler);
+   - when the host announced served-ops (VS_HOST_OPS, non-empty), a family the row needs that it does not serve:
+     check-announced!'s rule, :code \"missing-family\"."
+  [row grant served-ops]
+  (let [r (row-map row)
+        c (if (nil? grant) cap/top (cap/grant->ceiling grant))]
+    (when (and (some? grant) (not (cap/within? r c)))
+      (let [cap0 (first (sort (remove (fn [k] (contains? c k)) (:caps r))))
+            fam (or (row-family cap0) cap0)]
+        (throw (ex-info (str "program requires " fam " (" cap0 ") — grant holds " (pr-str (into (sorted-set) (keys c))))
+                        {:code "missing-grant" :capability cap0 :interface cap0 :required (:caps r) :grant grant}))))
+    (when (seq served-ops)
+      (let [missing (sort (map name (distinct (remove (fn [f] (or (nil? f) (contains? served-ops f))) (map row-family (:caps r))))))]
+        (when (seq missing)
+          (let [f (keyword (first missing)) cap0 (first (get family-aliases f))]
+            (throw (ex-info (str "program requires " f " (" cap0 ") — host serves " (pr-str served-ops))
+                            {:code "missing-family" :family f :capability cap0 :required (:caps r) :served-ops served-ops}))))))
+    c))
+
+(defn start!
+  "the startup check a program's entry runs as its first form: the announcement (VS_HOST_OPS, read here, once), then
+   check-start, then vs.cap/*ceiling*'s root set to the ceiling, once, before any thread exists. A refusal throws
+   before the root is set, so the ceiling in force is unchanged. Mints no root and no carrier. Returns the ceiling"
+  [row grant]
+  (let [v (System/getenv "VS_HOST_OPS")
+        served (if (or (nil? v) (= v "")) #{} (set (map keyword (re-seq #"[^,\s]+" v))))
+        c (check-start row grant served)]
+    (alter-var-root (var cap/*ceiling*) (fn [_] c))
+    c))

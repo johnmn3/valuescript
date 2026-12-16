@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/eo-fn-lit?
+source src/vs/analyzer.vs
+span sha256:fe06da2c286bd39f918f8267e11719c5c66546b17951eb18b15d746244f45538 181
+module fn fn.wasm sha256:09258e1b7dbef095060aa4dc1c94e8ecce48a5342a4da2c1388390e02d692190 800 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "vs.analyzer/eo-core?"
+leaf fn 4 "fn*"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-fn-lit?" ["x" "env"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "or__0" [6 :call "vs.analyzer/eo-core?" [7 :any "no-axiom form-nth"] [8 :const :other] [9 :var "env"]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :call "vs.analyzer/eo-core?" [14 :any "no-axiom form-nth"] [15 :const :other] [16 :var "env"]]]] [17 :const :other]] [18 :const :other]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

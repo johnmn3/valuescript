@@ -3,7 +3,7 @@ name eve.slab-io/write-bytes!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8c9e46628b6dfb2f9ed5eec8e14900ca173ddbefd4e06a4713c99f700e731429 264
 module meta meta.wasm sha256:a1396a0502aff72c87e8e1d33add08dcccd1ac1ba82137369bcc2d59be5d7f0f 781 kind=0
-module fn fn.wasm sha256:a45670a0ef30c9e7c626998b00ed0388c27eeb65b29df2a719180c781b66fa6f 4808 kind=1 arity=68
+module fn fn.wasm sha256:1c3a4be43dad892b8abf6b2a0ad49dc59e09d5002be9b56beda0b3a746bf068b 5749 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,20 +22,21 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "alength"
+leaf fn 1 "alength"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/rt-long-of"
 leaf fn 5 "vs.core/rt-scope-open-mark"
 leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "aget"
-leaf fn 8 "vs.core/rt-long-of"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "mmap/i32"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "mmap/u8!"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "mmap/u8!"
 inline eve.slab-io/addr
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/write-bytes!" ["s" "off" "f" "src"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "n" [9 :any "no-axiom alength"] [10 :any "op do"]]] [11 :call "eve.deftype-proto.alloc/-sio-write-bytes!" [12 :var "s"] [13 :var "off"] [14 :var "f"] [15 :var "src"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

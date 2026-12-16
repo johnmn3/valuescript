@@ -5,5 +5,8 @@ span sha256:161a5ddb3577cc36a5c735b7a1775ad384b72ef9c4a7006ed88cd2a5cf645ec2 58
 module fn fn.wasm sha256:28b31464a3a5747ab618ee29f9634c76d2b4ce07628af4ec3f9470c91692c00e 593 kind=1
 leaf fn 0 ""
 leaf fn 1 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/-truthy-str?" ["s"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :any "no-axiom not"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

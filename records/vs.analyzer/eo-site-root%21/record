@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/eo-site-root!
+source src/vs/analyzer.vs
+span sha256:aac7daa5045dd0806da6fa4ffaf0cbe11d0fa7f9843db3f81fd7b1bf44d92e3d 278
+module fn fn.wasm sha256:041f35b29faabdb86f4041ca5ad0746804f1ad99ab553be78e7a5aa8b3fb44f9 718 kind=1
+leaf fn 0 "vs.analyzer/eo-site"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/eo-sites"
+leaf fn 4 "reset!"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/eo-root-make!"
+leaf fn 8 "conj"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-site-root!" ["kind"] [1 :let "k" [2 :any "no-axiom deref"] [3 :let "ss" [4 :any "no-axiom deref"] [5 :any "op do"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

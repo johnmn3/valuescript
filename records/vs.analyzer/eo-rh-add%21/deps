@@ -1,0 +1,9 @@
+=
+conj
+deref
+nth
+reset!
+vs.analyzer/eo-rh
+vs.analyzer/eo-vhas?
+vs.analyzer/eo-vset
+vs.macros/defn-core

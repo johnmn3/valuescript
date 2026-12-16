@@ -1,19 +1,23 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
-span sha256:66f356b7e246ec2b1335a824209c33a66e534c184185b162c49ff95fac33a6c2 826
-module fn fn.wasm sha256:7f8a7f1453442c4558d1f63db07ed9388dcfc220cba8b854cf7f0d6a7bffaaea 2314 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 2 "vs.jit-wasm/w5-emit-rung"
-leaf fn 3 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 5 "args"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "value"
-leaf fn 8 "vs.jit-wasm/w5-emit-long-checked"
+span sha256:3d0af24a4f85897a55ee6de1412f79f18a4348c4cfe482808b074afdb44d9320 905
+module fn fn.wasm sha256:d1ef2b2d772b5014d9fa892987a6fe53b04e8629edf18e6d68f85688775cf118 2615 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-rung-dbl-door"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 3 "vs.jit-wasm/w5-mul-k-side"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung"
+leaf fn 5 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "value"
+leaf fn 9 "vs.jit-wasm/w5-emit-long-checked"
 inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-fold-step" ["mb" "node" "env" "op" "acc" "a" "ci" "i"] [1 :if [2 :any "no-axiom <"] [3 :any "op do"] [4 :if [5 :let "and__0" [6 :any "no-axiom ="] [7 :if [8 :var "and__0"] [9 :any "no-axiom ="] [10 :var "and__0"]]] [11 :let "ks" [12 :call "vs.jit-wasm/w5-mul-k-side" [13 :var "node"] [14 :var "op"] [15 :var "i"]] [16 :any "op do"]] [17 :if [18 :any "no-axiom ="] [19 :any "op do"] [20 :if [21 :any "no-axiom ="] [22 :any "op do"] [23 :any "op do"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

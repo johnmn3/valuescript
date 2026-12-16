@@ -3,7 +3,7 @@ name eve.thread.pool/grow!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:82474213e8738896967077255a02f37c243c85ba69b2ecfd03b9b898371c2d37 446
 module meta meta.wasm sha256:16d87f2508a3c1cd650bc40f8cbc2016cf3f9d2267f8314921a3fbe6caa9c0cf 918 kind=0
-module fn fn.wasm sha256:2cf0cf79fbe7f5b019b96071ea5a423bdc5d3826b0d27e37686b5a7e72fb9a29 1896 kind=1 arity=65
+module fn fn.wasm sha256:dedfa740f1ceb075e4e29888ad61aa29378844f8a43163ff311233948eeaf504 1904 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/grow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,5 +51,8 @@ leaf fn 25 "mmap/add-i32!"
 leaf fn 26 "mmap/notify!"
 inline eve.thread-host/send!
 inline eve.thread.cell/cas!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/grow!" ["p"] [1 :let "mx" [2 :let "c__gdf85541671_0" [3 :let "r__gdf85541671_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf85541671_1"]]] [9 :let "r__gdf85541671_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf85541671_0"]]]] [15 :if [16 :call "eve.thread.cell/cas!" [17 :let "r__gdf85541671_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf85541671_2"]]] [23 :fn []]] [24 :call "eve.thread-host/send!" [25 :let "c__gdf85541671_6" [26 :any "no-axiom deref"] [27 :let "r__gdf85541671_6" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf85541671_6"]]]] [33 :any "op map"]] [34 :const nil]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

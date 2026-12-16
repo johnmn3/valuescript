@@ -3,7 +3,7 @@ name eve.net.ed25519/fdiv
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:2a55909a32aeef5dc9e3cba65326fde679ada6a0a30644e27bea092cba9fdda0 124
 module meta meta.wasm sha256:7645a2b32b17b1ed2ea034d5c6699488290a2a7df684714c59e1c641553d14d5 920 kind=0
-module fn fn.wasm sha256:b24f109ca27558eb5163a0f4f190c5b27160a3218758a52c6a79e7715521bafd 536 kind=1 arity=66
+module fn fn.wasm sha256:4cb719e4e456c86273c1b787881cc7d1ae23b96f2daa046254aef8eeb5a9c0e5 544 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fdiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,8 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-mod"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-quot"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ed25519/fdiv" ["x" "d"] [1 :op "quot" ["raw" "raw"] [2 :op "-" ["raw" "raw"] [3 :var "x"] [4 :any "no-axiom vs.core/num-mod"]] [5 :var "d"]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

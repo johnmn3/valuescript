@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_conj_door
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e3ea0341c6d5fca3666d1be4f6314c24781fecfe2908feb30a61e3bac64c637f 417
-module kbody k1.body sha256:d020be6859486bde8a9235ba268317680c9ac7384766f59358f7f2b9e1becf09 96 mode=k1
+module kbody k1.body sha256:2e666df05c82282a20d0c4cd57f06aa3643b0c3f686406f86efeda93d09a6fb4 96 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-conj-door"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

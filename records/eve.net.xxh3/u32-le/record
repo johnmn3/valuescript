@@ -3,7 +3,7 @@ name eve.net.xxh3/u32-le
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:42c4fb5439577d43c2989db4f6476e1339ded7baf036d1267e47e790dad59d7d 120
 module meta meta.wasm sha256:5958f330338deb013c3e8995e8fd589eff62b2d29398b54adb2246f565c438cd 803 kind=0
-module fn fn.wasm sha256:e332e65080f26f0de2ab207cadd00b1424a2943a916b963f5dfeb1807c157c67 1542 kind=1 arity=66
+module fn fn.wasm sha256:07fcd609bc9d2e142477e0d0cdddcdf316da4d548ea063b2621c7004168ef6e9 1277 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/u32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,11 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-nth-door"
 leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-add"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/u32-le" ["bs" "i"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :let "r__gdf1580761762_0" [3 :any "no-axiom vs.core/rt-nth-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--nth--2"] [7 :var "r__gdf1580761762_0"]]] [8 :op "*" ["raw" "raw"] [9 :const 256] [10 :let "v__gdf1580761762_1" [11 :var "bs"] [12 :let "i__gdf1580761762_1" [13 :op "inc" ["raw"] [14 :var "i"]] [15 :let "r__gdf1580761762_1" [16 :any "no-axiom vs.core/rt-nth-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--nth--2"] [20 :var "r__gdf1580761762_1"]]]]]] [21 :op "*" ["raw" "raw"] [22 :const 65536] [23 :let "v__gdf1580761762_2" [24 :var "bs"] [25 :let "i__gdf1580761762_2" [26 :op "+" ["raw" "raw"] [27 :var "i"] [28 :const 2]] [29 :let "r__gdf1580761762_2" [30 :any "no-axiom vs.core/rt-nth-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--nth--2"] [34 :var "r__gdf1580761762_2"]]]]]] [35 :op "*" ["raw" "raw"] [36 :const 16777216] [37 :let "v__gdf1580761762_3" [38 :var "bs"] [39 :let "i__gdf1580761762_3" [40 :op "+" ["raw" "raw"] [41 :var "i"] [42 :const 3]] [43 :let "r__gdf1580761762_3" [44 :any "no-axiom vs.core/rt-nth-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :any "no-axiom vs.core/prog--nth--2"] [48 :var "r__gdf1580761762_3"]]]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

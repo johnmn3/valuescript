@@ -3,7 +3,7 @@ name eve.atom/flat-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:e4d8b8c34cb569290e7372eee0c9a25d1076af30fc1528f4f5b8d379994e54e4 1153
 module meta meta.wasm sha256:fb2d380636027c464ba4266a0353f0d9aa1a8966e8b2db5dfab8670ff98e44b2 1428 kind=0
-module fn fn.wasm sha256:20d1257a7f9a4617177e1e38a52176142b9f9bb8fd122770e291c5d7c06989a7 4708 kind=1 arity=66
+module fn fn.wasm sha256:e1218e62c63227762084f8b5949516fcf45f69491a83533764a3d75fa04c82e6 4716 kind=1 arity=66
 leaf meta 0 "eve.atom/flat-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -91,5 +91,8 @@ leaf fn 60 "try-runtime"
 leaf fn 61 "eve.atom/plain-deref"
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/flat-deref" ["p__0" "atom-slot-idx"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "root-r" [9 :let "r__gdf495896721_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf495896721_0"]]] [15 :let "sio" [16 :let "r__gdf495896721_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf495896721_1"]]] [22 :let "ds" [23 :var "map__0'1"] [24 :let "if_let__0" [25 :call "eve.atom/deref-deliver"] [26 :if [27 :var "if_let__0"] [28 :let "deliver" [29 :var "if_let__0"] [30 :any "op do"]] [31 :call "eve.atom/plain-deref" [32 :var "ds"] [33 :var "atom-slot-idx"]]]]]]]]]]
+cost none :any 5
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

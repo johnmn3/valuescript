@@ -3,7 +3,7 @@ name eve.net.ell2/map-to-curve
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:2b7716bf37cd16f3bf8e118a5099f2a15846d04009c23639414a13d77c415641 144
 module meta meta.wasm sha256:ee1021a97f964a9c144ad0542a15aa821330476be4b0996c1805821f62491b53 847 kind=0
-module fn fn.wasm sha256:9e5414aa6fb721fb4a77a21db15561983a65f6b3662150fc7d0e0e88708b4ee5 1635 kind=1 arity=66
+module fn fn.wasm sha256:6e1d647bf8f0c0b648bb140701ee696b4ff7670df46face3b8ca1b3c0aa84917 1643 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/map-to-curve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,8 @@ leaf fn 15 "eve.net.ell2/P-BE"
 leaf fn 16 "eve.net.ed25519/unpack25519"
 inline eve.net.ell2/affine->point
 inline eve.net.ell2/map-to-curve-elligator2-edwards25519
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/map-to-curve" ["modpow" "u"] [1 :call "eve.net.ell2/affine->point" [2 :var "modpow"] [3 :call "eve.net.ell2/map-to-curve-elligator2-edwards25519" [4 :var "modpow"] [5 :var "u"]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

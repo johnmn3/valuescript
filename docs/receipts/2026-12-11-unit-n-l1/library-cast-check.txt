@@ -1,0 +1,38 @@
+REQ: (in-ns 'vs.core) 
+  R: -
+  (291 ms)
+REQ: (declare num-float? num-long prog-h-cast-error prog-h-int-cast prog-h-jnum-str prog-h-long-cast prog-h-throwab
+  (32 ms)
+REQ: (defn prog-h-long-cast [x]   (if (num-float? x)     (if (if (< x -9.223372036854776E18) true (> x 9.2233720368
+  R: -
+  (1094 ms)
+REQ: (defn prog-h-int-cast [x]   (if (rt-int32? x)     x     (if (rt-num? x)       (let [l (prog-h-long-cast x)]   
+  R: -
+  (845 ms)
+REQ: (in-ns 'vs.jit-wasm) 
+  R: -
+  (254 ms)
+REQ: (declare call-arg w5-emit-rung w5-emit-rung-int-long w5-op) 
+  (14 ms)
+REQ: (defn w5-emit-rung-int-long [mb node env op]   (w5-emit-rung mb (call-arg node 0) env 0xF2)   (cond     (= op 
+  R: -
+  (941 ms)
+REQ: (in-ns 'vs.wasm.backend) 
+  R: -
+  (267 ms)
+REQ: (declare d-emit-rung d-rung-int-long) 
+  (9 ms)
+REQ: (defn d-rung-int-long   "w5-emit-rung-int-long: the int casts (32 long · 33 unchecked-int · 34 unchecked-mul
+  R: -
+  (920 ms)
+REQ: (in-ns 'user) 
+  R: -
+  (264 ms)
+REQ: (spit "chk5.txt" (pr-str [(vs.core/prog-h-int-cast 5) (vs.core/prog-h-long-cast 2.5) (vs.core/prog-h-long-cast
+  R: -
+  (3982 ms)
+vs-embed-native: record 34 592 B 2cbb8811eb7f cache-hit emit 0 us cc 0 us dlopen 18 us
+vs-embed-native: record 20 1475 B 800df645b8ed cache-hit emit 0 us cc 0 us dlopen 19 us
+vs-embed-native: records 35: 35 from the cache, 0 built at load, 0 interpreted (0 promoted, 0 functions swapped; tier native, promote at 1000)
+rc=0
+[5 2 -7 "Value out of range for long: 1.0E30" "Value out of range for long: Infinity" "Value out of range for long: -Infinity" "integer overflow" 0 "integer overflow" [0] "Value out of range for long: Infinity" "Value out of range for long: 1.0E30"]

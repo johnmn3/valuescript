@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-named-put
+source src/vs/analyzer.vs
+span sha256:72d45c84d310791f2f24b8b7d94ae50a9ec259705adbbbe390e789b8f0ad7d87 354
+module fn fn.wasm sha256:363416b8699471803283a3f5c5ec409ad4a97e4968b5be254cf02c9c7069e381 1137 kind=1
+module clo-7ddf431dfc57d46f clo-7ddf431dfc57d46f.wasm sha256:8b14083449d34a976941912384e60b310ec82a9bc637db9a3ea3fdb41f8dfed3 466 kind=1 cid=clo-7ddf431dfc57d46f capc=1 argc=2
+leaf fn 0 "clo-7ddf431dfc57d46f"
+leaf fn 1 "reduce"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/ty-str-lt"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "into"
+leaf clo-7ddf431dfc57d46f 0 "nth"
+leaf clo-7ddf431dfc57d46f 1 "values-equal"
+leaf clo-7ddf431dfc57d46f 2 "conj"
+inline vs.analyzer/ty-drop
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-named-put" ["fields" "k" "v"] [1 :let "without" [2 :any "no-axiom reduce"] [3 :loop [["i" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.analyzer/ty-str-lt" [10 :var "k"] [11 :any "no-axiom nth"]] [12 :any "no-axiom into"] [13 :recur [14 :any "no-axiom +"] [15 :any "conj-receiver"]]] [16 :any "conj-receiver"]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

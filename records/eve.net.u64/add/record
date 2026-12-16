@@ -3,7 +3,7 @@ name eve.net.u64/add
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:46f5bf46e74010b9f7c79865291adb72eafe492d282a71c9526347459d4ad483 123
 module meta meta.wasm sha256:56acf1718c466d6a96b781f0d9d4acefda69ec0bb64a4b7689799bd49c75aa34 843 kind=0
-module fn fn.wasm sha256:9b11536b806ffcbd0a737c1de7851b5c60bcac70f6164828e5a2575f690f7add 828 kind=1 arity=66
+module fn fn.wasm sha256:84cbe23545936766d00b3dbab7d32fe028d55b20f1004c3afdeaf9b739be2fce 836 kind=1 arity=66
 leaf meta 0 "eve.net.u64/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,8 @@ leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-mod"
 leaf fn 6 "identity"
 inline eve.net.u64/u32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/add" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :let "l" [14 :op "+" ["raw" "raw"] [15 :var "al"] [16 :var "bl"]] [17 :any "vector-items"]]]]]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

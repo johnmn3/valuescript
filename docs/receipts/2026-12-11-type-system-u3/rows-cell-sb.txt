@@ -1,0 +1,22 @@
+Fri Dec 11 14:46:48 EST 2026
+ 19:46:48 up 27 min,  0 user,  load average: 1.58, 1.53, 1.30
+U3ROW modi-shape(constructor) allocs@10000 93864 wall@300000 4326 ms 14423 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-literal-do allocs@10000 120990 wall@300000 3189 ms 10630 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-vreset-persistent allocs@10000 87698 wall@300000 4125 ms 13752 ns/op ans [300000 100002 100000 300000]
+U3ROW H6-owned-cell allocs@10000 13085 wall@300000 1709 ms 5698 ns/op ans [300000 100002 100000 300000]
+U3ROW H6b-owned-cell-vreset allocs@10000 13043 wall@300000 1479 ms 4930 ns/op ans [300000 100002 100000 300000]
+U3ROW sb-vec-conj allocs@10000 343 wall@1000000 346 ms 346 ns/op ans 1000000
+U3ROW sb-vec-conj-floor allocs@10000 343 wall@1000000 380 ms 380 ns/op ans 1000000
+U3ROW sb-vec-conj-user allocs@10000 30600 wall@1000000 3412 ms 3412 ns/op ans 1000000
+U3ROW sb-map-assoc allocs@10000 11679 wall@1000000 998 ms 998 ns/op ans 1000
+U3ROW sb-map-assoc-floor allocs@10000 11343 wall@1000000 794 ms 794 ns/op ans 1000
+U3ROW sb-map-assoc-user allocs@10000 85297 wall@1000000 9149 ms 9149 ns/op ans 1000
+U3ROW sb-vec-assoc allocs@10000 51 wall@1000000 409 ms 409 ns/op ans 1000
+U3ROW sb-vec-assoc-floor allocs@10000 51 wall@1000000 406 ms 406 ns/op ans 1000
+U3ROWS done cell,sb
+
+real	4m24.425s
+user	5m50.025s
+sys	0m32.551s
+rc=0
+Fri Dec 11 14:51:13 EST 2026

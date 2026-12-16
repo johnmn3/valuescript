@@ -3,7 +3,7 @@ name eve.net.bignum/bit-at
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a56e637e09c4d7542799832b6049251db2e080a3de0fe4da05d91852db34d7e3 198
 module meta meta.wasm sha256:f93436f8b68ada93137d02395a9da3961dd4bcfb6c427a24db72977f22cbf0f5 854 kind=0
-module fn fn.wasm sha256:6419b5e67df0e2e96772499582aa25906b9613edf6102e8ae368d7ee34135e4a 915 kind=1 arity=66
+module fn fn.wasm sha256:470474dd3e7f90a110abce51a243fb28a6dcccbce693ab0bdede56368d150bd8 923 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/bit-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,8 @@ leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/rt-nth-door"
 leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "vs.core/num-mod"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/bit-at" ["a" "i"] [1 :let "limb" [2 :op "quot" ["raw" "raw"] [3 :var "i"] [4 :const 16]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "limb"] [8 :any "count-receiver"]] [9 :any "no-axiom vs.core/num-mod"] [10 :const 0]]]]
+cost none :any 8
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

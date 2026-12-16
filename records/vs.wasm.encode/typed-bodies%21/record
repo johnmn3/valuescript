@@ -1,0 +1,60 @@
+vs-record 1
+name vs.wasm.encode/typed-bodies!
+source src/vs/wasm/encode.vs
+span sha256:c228d59c8da0f53b009df7228b72015561606341a9f07e7bb0241de30c8688e7 1595
+module fn fn.wasm sha256:2704e9e84658b59e67ca6ef19c13e01a5301f58e0c5a96f25094926832e41295 1542 kind=1
+module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:bfa8b8e3ddc454ca9c06503bc8a4cc414abfb2747ebc1ec465458d578b35a222 1444 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
+module clo-a79053f934713081 clo-a79053f934713081.wasm sha256:2ccebde1f4c21fcd3f121f0ba3be8218635651e015eb4c74c3d918b4dc8bf4dd 613 kind=1 cid=clo-a79053f934713081 capc=1 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "count"
+leaf fn 2 "vs.compiler-utils/form-count"
+leaf fn 3 "clo-bf2f5870a94ad5df"
+leaf fn 4 "vs.compiler-utils/form-range"
+leaf fn 5 "nth"
+leaf fn 6 "identity"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.jit-wasm/w5-emit-typed-instance"
+leaf fn 9 "clo-a79053f934713081"
+leaf fn 10 "vs.compiler-utils/form-concat"
+leaf fn 11 "vs.compiler-utils/dsl-list5"
+leaf fn 12 "vs.wasm.encode/typed-raw-body!"
+leaf fn 13 "vs.jit-wasm/w5-typed-def-qn"
+leaf fn 14 "fn$t"
+leaf fn 15 "str"
+leaf fn 16 "vs.jit-wasm/w5-typed-note!"
+leaf fn 17 "vs.jit.runtime-abi/typed-bodies-close"
+leaf fn 18 "\x02:ok"
+leaf clo-bf2f5870a94ad5df 0 "vs.compiler-utils/form-nth"
+leaf clo-bf2f5870a94ad5df 1 "\x02:i32"
+leaf clo-bf2f5870a94ad5df 2 "values-equal"
+leaf clo-bf2f5870a94ad5df 3 "\x02:f64"
+leaf clo-bf2f5870a94ad5df 4 "\x02:i64"
+leaf clo-bf2f5870a94ad5df 5 "\x02:f32"
+leaf clo-bf2f5870a94ad5df 6 "\x02:v128"
+leaf clo-bf2f5870a94ad5df 7 "value type "
+leaf clo-bf2f5870a94ad5df 8 "str"
+leaf clo-bf2f5870a94ad5df 9 "vs.wasm.backend/gap-mode"
+leaf clo-bf2f5870a94ad5df 10 "lookup-value"
+leaf clo-bf2f5870a94ad5df 11 "deref"
+leaf clo-bf2f5870a94ad5df 12 "vs.wasm.backend/gap-why?"
+leaf clo-bf2f5870a94ad5df 13 "UNI-GAP vs.wasm.encode:"
+leaf clo-bf2f5870a94ad5df 14 "println"
+leaf clo-bf2f5870a94ad5df 15 "vs.jit-wasm/emit-gap"
+leaf clo-bf2f5870a94ad5df 16 "\x02:encode"
+leaf clo-bf2f5870a94ad5df 17 "vs.wasm.encode: "
+leaf clo-bf2f5870a94ad5df 18 "vs.core/rt-kvmap-own"
+leaf clo-bf2f5870a94ad5df 19 "throw-error"
+leaf clo-a79053f934713081 0 "nth"
+leaf clo-a79053f934713081 1 "long"
+leaf clo-a79053f934713081 2 "values-equal"
+leaf clo-a79053f934713081 3 "\x02:i64"
+leaf clo-a79053f934713081 4 "double"
+leaf clo-a79053f934713081 5 "\x02:f64"
+leaf clo-a79053f934713081 6 "\x02:i32"
+inline vs.wasm.encode/typed-param-kw
+inline vs.wasm.encode/vt-byte
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/typed-bodies!" ["st" "dt" "arity" "positions" "efi" "tp"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

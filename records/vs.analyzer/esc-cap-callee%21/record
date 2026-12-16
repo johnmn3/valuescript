@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/esc-cap-callee!
+source src/vs/analyzer.vs
+span sha256:38977503039dbf7d11afcc29a441d89c1c231084286f877c17a491e1f8be2e91 1263
+module fn fn.wasm sha256:08d645d7d465311b87c7236f7457f4c3ecabcedccaa404cf63e1ed0f221fe1b6 4775 kind=1
+leaf fn 0 "vs.analyzer/agg-defs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "@"
+leaf fn 7 "vs.analyzer/f1-walk-q"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/esc-cap-seen"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "--vs-redef/"
+leaf fn 13 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 14 "form-count"
+leaf fn 15 "js-nth"
+leaf fn 16 "identity"
+leaf fn 17 "\x02:dynamic"
+leaf fn 18 "\x02:macro"
+leaf fn 19 "\x02:twice-defined"
+leaf fn 20 "vs.analyzer/f6-row-defn-parts"
+leaf fn 21 "&"
+leaf fn 22 "conj"
+leaf fn 23 "reset!"
+leaf fn 24 "vs.reader-host/sym"
+leaf fn 25 "vs.analyzer/zh-cap!"
+leaf fn 26 "less-than"
+leaf fn 27 "vs.analyzer/esc-cap-calls"
+inline vs.analyzer/esc-bare-name
+inline vs.analyzer/esc-name-in?
+inline vs.analyzer/f6-direct-def-ent
+inline vs.analyzer/f6-direct-flag?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/esc-cap-callee!" ["hn" "ns" "depth"] [1 :let "d" [2 :any "no-axiom deref"] [3 :let "q" [4 :any "no-axiom str"] [5 :let "mk" [6 :any "no-axiom str"] [7 :let "e" [8 :if [9 :let "or__0" [10 :any "no-axiom nil?"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :call "vs.analyzer/esc-name-in?" [21 :any "no-axiom deref"] [22 :var "mk"]] [23 :if [24 :var "or__2"] [25 :var "or__2"] [26 :call "vs.analyzer-scope/nsc-defs-has?" [27 :var "ns"] [28 :any "no-axiom str"]]]]]]]] [29 :const nil] [30 :call "vs.analyzer/f6-direct-def-ent" [31 :var "d"] [32 :var "q"]]] [33 :let "parts" [34 :if [35 :any "no-axiom nil?"] [36 :const nil] [37 :if [38 :let "or__0'1" [39 :call "vs.analyzer/f6-direct-flag?" [40 :any "no-axiom form-nth"] [41 :const :other]] [42 :if [43 :var "or__0'1"] [44 :var "or__0'1"] [45 :let "or__1'1" [46 :call "vs.analyzer/f6-direct-flag?" [47 :any "no-axiom form-nth"] [48 :const :other]] [49 :if [50 :var "or__1'1"] [51 :var "or__1'1"] [52 :call "vs.analyzer/f6-direct-flag?" [53 :any "no-axiom form-nth"] [54 :const :other]]]]]] [55 :const nil] [56 :call "vs.analyzer/f6-row-defn-parts" [57 :any "no-axiom form-nth"]]]] [58 :if [59 :any "no-axiom nil?"] [60 :const nil] [61 :let "ps" [62 :any "no-axiom form-nth"] [63 :let "pn" [64 :loop [["j" [65 :const 0]] ["a" [66 :op "vector" []]]] [67 :if [68 :any "no-axiom <"] [69 :recur [70 :any "no-axiom +"] [71 :let "p" [72 :call "vs.analyzer/esc-bare-name" [73 :any "no-axiom form-nth"]] [74 :if [75 :if [76 :any "no-axiom nil?"] [77 :const :other] [78 :any "no-axiom ="]] [79 :var "a"] [80 :any "conj-receiver"]]]] [81 :var "a"]]] [82 :any "op do"]]]]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

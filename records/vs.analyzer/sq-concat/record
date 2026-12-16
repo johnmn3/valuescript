@@ -16,5 +16,8 @@ leaf fn 9 "js-nth"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-acc-onto
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/sq-concat" ["f" "scope" "ns" "gs"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-2" [3 :call "vs.reader-host/sym" [4 :const :other] [5 :const :other]] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/mx-acc-onto" [8 :call "vs.analyzer/accumulator-1" [9 :call "vs.reader-host/sym" [10 :const :other] [11 :const :other]]] [12 :call "vs.analyzer/make-list" [13 :call "vs.analyzer/sq-parts" [14 :var "f"] [15 :var "scope"] [16 :var "ns"] [17 :var "gs"]]] [18 :const 0] [19 :any "no-axiom form-count"]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

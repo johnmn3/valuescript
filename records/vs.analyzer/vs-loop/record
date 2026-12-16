@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
-span sha256:b4680c3c9db4fc64b0fd62d6f5f61f93b0d9a3114b73cbe24bc2885630430cb6 1731
-module fn fn.wasm sha256:216cb6751cdc829e59f3449e5ba719e4f22664327a4022d3189329a50372a958 3260 kind=1
+span sha256:73166ab66388937776030f0f4490a7ff6eca46849ebbe3553c6fb0fee74e7a60 1755
+module fn fn.wasm sha256:90495cdec9810350b1105d2a4126947c9b0a2416dcb48abbd73d71f4d9f4536f 3304 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
 leaf fn 2 "vs.analyzer/cvw-loop-form"
@@ -19,14 +19,19 @@ leaf fn 12 "vs.analyzer/make-form-vector"
 leaf fn 13 "vs.analyzer/recur-arity"
 leaf fn 14 "vs.analyzer/accumulator-count"
 leaf fn 15 "vs.analyzer/lu-loop-form"
-leaf fn 16 "js-length"
-leaf fn 17 "values-equal"
-leaf fn 18 "vs.analyzer/vs-child-opts"
-leaf fn 19 "vs.analyzer/vs-analyze-stmts"
-leaf fn 20 "vs.analyzer/loop-budget"
-leaf fn 21 "vs.analyzer/sbv-loop-form"
-leaf fn 22 "vs.analyzer/loop-destructure-form"
+leaf fn 16 "l21"
+leaf fn 17 "vs.analyzer/pass-fire!"
+leaf fn 18 "js-length"
+leaf fn 19 "values-equal"
+leaf fn 20 "vs.analyzer/vs-child-opts"
+leaf fn 21 "vs.analyzer/vs-analyze-stmts"
+leaf fn 22 "vs.analyzer/loop-budget"
+leaf fn 23 "vs.analyzer/sbv-loop-form"
+leaf fn 24 "vs.analyzer/loop-destructure-form"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-loop" ["form" "scope" "nsc" "opts"] [1 :let "bindings" [2 :any "no-axiom polymorphic-nth"] [3 :let "cv" [4 :if [5 :call "vs.analyzer/simple-bindings" [6 :var "bindings"]] [7 :call "vs.analyzer/cvw-loop-form" [8 :var "form"] [9 :var "scope"] [10 :var "nsc"]] [11 :const nil]] [12 :if [13 :any "no-axiom not"] [14 :call "vs.analyzer/vs-analyze" [15 :var "cv"] [16 :var "scope"] [17 :var "nsc"] [18 :var "opts"]] [19 :if [20 :call "vs.analyzer/simple-bindings" [21 :var "bindings"]] [22 :let "loopscope" [23 :call "vs.analyzer/scope-loop-child" [24 :var "scope"]] [25 :let "acc" [26 :call "vs.analyzer/reader-accum-new"] [27 :any "op do"]]] [28 :if [29 :let "and__0" [30 :any "no-axiom form-vector?"] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :any "no-axiom ="] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom reader-symbol?"] [39 :if [40 :var "and__2"] [41 :any "no-axiom ="] [42 :var "and__2"]]] [43 :var "and__1"]]] [44 :var "and__0"]]] [45 :call "vs.analyzer/vs-analyze" [46 :let "sf" [47 :call "vs.analyzer/sbv-loop-form" [48 :var "form"] [49 :var "scope"] [50 :var "nsc"]] [51 :if [52 :any "no-axiom nil?"] [53 :call "vs.analyzer/loop-destructure-form" [54 :var "form"]] [55 :var "sf"]]] [56 :var "scope"] [57 :var "nsc"] [58 :var "opts"]] [59 :const nil]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

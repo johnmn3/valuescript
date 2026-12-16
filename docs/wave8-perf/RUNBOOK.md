@@ -64,7 +64,7 @@ Never run Bazel. Never raise a timeout to "let it finish"; a job at twice its us
 `test/perf/scoreboard/prim_rows.clj` — 31 ordinary operations. VS: `VS_ENGINE=wasmtime VS_MAX_THREADS=1 … bin/vs run
 test/perf/scoreboard/prim_rows.clj 100000`. JVM column (this box, Clojure 1.12 / JDK 21): `bench/perfc/runs-2026-11-30/
 w8-prim-jvm-1.txt`; re-run with `cd <empty dir with deps.edn {}> && clojure -M -i <tree>/test/perf/scoreboard/prim_rows.clj
--e '(perfc.prim-rows/-main "1000000")'`. State the rows you expect to move, and by how much, BEFORE you build.
+-e '(scoreboard.prim-rows/-main "1000000")'`. State the rows you expect to move, and by how much, BEFORE you build.
 
 ## Report shape (your final message, ≤ 250 words)
 Unit · branch @ full sha (ls-remote verified) · bar met / not met · before → after rows with command, load, run

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/eo-frame-cell?
+source src/vs/analyzer.vs
+span sha256:e0066c47ae2baddcf48fb18c2a0d1afbca95bad9a8ea119d95aea60efada65a4 187
+module fn fn.wasm sha256:4048af36dca51f1364dfdd5216fdd3b581ea92bc49f1c23aacb49304e52492fa 662 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 ""
+leaf fn 3 "vs.analyzer/eo-rk"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-frame-cell?" ["a"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom ="] [6 :const :other]] [7 :const :other]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

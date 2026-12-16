@@ -4,5 +4,8 @@ source src/vs/analyzer.vs
 span sha256:55f78727037bb68e47c1f54145f8b83b4d33fa4fd37919bdc297394c378ef5a7 91
 module fn fn.wasm sha256:c2511d4b1976d98d45ff8fb95f170978f44f31425899b6c920bb425ea3f40994 521 kind=1
 leaf fn 0 "vs.analyzer/f1-walk"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f1-walk-or" ["x" "locals" "ns" "top"] [1 :let "w" [2 :call "vs.analyzer/f1-walk" [3 :var "x"] [4 :var "locals"] [5 :var "ns"] [6 :var "top"]] [7 :if [8 :any "no-axiom nil?"] [9 :var "x"] [10 :var "w"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

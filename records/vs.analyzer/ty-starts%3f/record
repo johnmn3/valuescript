@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-starts?
+source src/vs/analyzer.vs
+span sha256:18b9183e128774eb33fad6a8a4f2dcc2769a54c9949f3f780f54096766c2e2ae 109
+module fn fn.wasm sha256:31b5ba4f8285a74c56bd8e1f922de717d8becf08a00f77b7df2b8618a787cc33 584 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "count"
+leaf fn 2 "subs"
+leaf fn 3 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-starts?" ["s" "p"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom <="] [5 :any "no-axiom ="] [6 :const :other]] [7 :const :other]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

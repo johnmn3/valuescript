@@ -3,7 +3,7 @@ name eve.net.u64/rotl32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:1090dc67b5887fbcdc4f8cfa1dcb8239501431c47febaef8497a07c2efccd36c 130
 module meta meta.wasm sha256:3ea67bfdb8e4f1d93df0ed1565d058ad83d4b7c7a15712b3822056434e557cc7 841 kind=0
-module fn fn.wasm sha256:994f88de569a4249d7fbe73f33cd9dff23a9a48f3ed197c4036b508ddcf02e02 1648 kind=1 arity=66
+module fn fn.wasm sha256:11b7723b3eeff5bc8fdfd46b9cc05a5660915a504b6c106859da62ac5dda7da1 1452 kind=1 arity=66
 leaf meta 0 "eve.net.u64/rotl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,16 +25,19 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.u64/POW2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/rt-nth-door"
-leaf fn 5 "vs.core/prog--nth--2"
-leaf fn 6 "vs.core/num-mod"
-leaf fn 7 "vs.core/rt-same?"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-quot"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.net.u64/TWO32"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-quot"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.net.u64/TWO32"
+leaf fn 11 "vs.core/num-sub"
 inline eve.net.u64/shl32
 inline eve.net.u64/u32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/rotl32" ["x" "n"] [1 :call "eve.net.u64/u32" [2 :op "+" ["box" "box"] [3 :call "eve.net.u64/shl32" [4 :var "x"] [5 :var "n"]] [6 :op "quot" ["box" "box"] [7 :var "x"] [8 :let "v__gdf16235657_0" [9 :any "op var"] [10 :let "i__gdf16235657_0" [11 :op "-" ["raw" "raw"] [12 :const 32] [13 :var "n"]] [14 :let "r__gdf16235657_0" [15 :any "no-axiom vs.core/rt-nth-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--nth--2"] [19 :var "r__gdf16235657_0"]]]]]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

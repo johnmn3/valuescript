@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/J
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:8564e569069028485d87b398421b5c9c70babfd8b2e8fff7bae604acf37d79a9 26
-module value value.wasm sha256:125703b55c853eeba297dea4790cfa9fc617a6c8b7949825c283c8508d92d863 1690 kind=2
+module value value.wasm sha256:4eeb99ba186abc4e706225163a69e1d2cd6612d155a9df16c387cf0a1c3efc47 1575 kind=2
 module meta meta.wasm sha256:b1e20bec6943e3eda2d7d9e725e8c4450ba52604dfbf5554a4c9cb5906e93e98 479 kind=0
 leaf value 0 "eve.net.ell2/J"
 leaf value 1 "transient"
@@ -22,12 +22,14 @@ leaf value 14 "pop"
 leaf value 15 "vs.core/rt-count-raw"
 leaf value 16 "vs.core/char-count"
 leaf value 17 "vs.core/rt-lng-bits"
-leaf value 18 "vs.core/num-sub"
-leaf value 19 "repeat"
-leaf value 20 "vs.core/rt-def-set!"
+leaf value 18 "repeat"
+leaf value 19 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.ell2/J"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline eve.net.ell2/fe-of-int
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/J" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

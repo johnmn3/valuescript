@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_nth_door
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a11e627af0b4ce223d933c3187f10e196fc48cdaceffd5148ce03ed0bd21cd0a 931
-module kbody k1.body sha256:746c83e386cb184b15c1ad8cd21731bcdbaf31a72b0bc0cc83757f5df5bead8f 185 mode=k1
+module kbody k1.body sha256:289c768c303326a0ba57fa1c124019701f8aaedb3a41da9555eb0549e8a152c7 185 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-nth-door"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

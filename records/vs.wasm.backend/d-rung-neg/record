@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-rung-neg
 source src/vs/wasm/backend.vs
-span sha256:1450b6f06a1f51cfa04abf65992004f44c981848de1adaf7604ce598c40c4e84 660
-module fn fn.wasm sha256:a98afe9f2708c6f1ef42e178a66c873258f11012868017b6e8821b849dccebcb 910 kind=1
+span sha256:b675a3d80d61424623788ee42c31301fb93163759b9972c6636c3cc5d0b28f0e 721
+module fn fn.wasm sha256:4a121d379a097fb54a86ba726d4ba3df24bec265b8d81a368ef698a7ab957070 910 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.wasm.backend/d-emit-rung"
 leaf fn 2 "values-equal"
@@ -12,5 +12,8 @@ leaf fn 5 "vs.compiler-utils/dsl-list3"
 leaf fn 6 "vs.wasm.backend/d-long-checked"
 leaf fn 7 "\x01wasm\x00f64-neg"
 leaf fn 8 "vs.compiler-utils/dsl-list2"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-rung-neg" ["cx" "node" "env"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "c" [6 :call "vs.jit-wasm/w5-rung-mt" [7 :var "a"] [8 :var "env"]] [9 :let "x" [10 :call "vs.wasm.backend/d-emit-rung" [11 :var "cx"] [12 :var "a"] [13 :var "env"] [14 :var "c"]] [15 :if [16 :any "no-axiom ="] [17 :if [18 :call "vs.jit-wasm/w5-range-safe-env?" [19 :var "node"] [20 :var "env"]] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :const 0] [24 :var "x"]] [25 :call "vs.wasm.backend/d-long-checked" [26 :var "cx"] [27 :var "node"] [28 :const 2] [29 :const 0] [30 :var "x"] [31 :const 3] [32 :const -1] [33 :const 0]]] [34 :call "vs.compiler-utils/dsl-list2" [35 :any "op quote"] [36 :var "x"]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

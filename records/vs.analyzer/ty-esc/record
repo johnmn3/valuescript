@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-esc
+source src/vs/analyzer.vs
+span sha256:bf977eab7791f7dd5c0a197160f517976bcb0cb6a3b9056d3d20fa2634bdf3a7 343
+module fn fn.wasm sha256:67cfb7f4d779836dd1a995da37033b6e3631252981074af30ad992ab45c5b881 1034 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "\""
+leaf fn 2 "count"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "values-equal"
+leaf fn 5 "\\\""
+leaf fn 6 "str"
+leaf fn 7 "\\\\"
+leaf fn 8 "subs"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-esc" ["s"] [1 :loop [["i" [2 :const 0]] ["out" [3 :const :other]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :any "op interop"] [8 :if [9 :any "no-axiom ="] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom str"]] [13 :if [14 :any "no-axiom ="] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom str"]] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom str"]]]]] [21 :any "no-axiom str"]]]]
+cost none :any 5
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

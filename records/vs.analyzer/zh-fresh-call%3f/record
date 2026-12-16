@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/zh-fresh-call?
+source src/vs/analyzer.vs
+span sha256:997d6b6eabefd9f135f8132beb77bd41d1fd4c47e2282ae1725b88bd824d3d53 570
+module fn fn.wasm sha256:8c4cf1a5e4b75eb9f9730c1bbf840b2d95d39cb82cd401add3925216a481b81f 2314 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "--vs-redef/"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 13 "vs.analyzer/f1-qname"
+leaf fn 14 "vs.analyzer/eo-fresh-result?"
+inline vs.analyzer/eo-on?
+inline vs.analyzer/f1-local?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-fresh-call?" ["x" "locals" "ns"] [1 :if [2 :call "vs.analyzer/eo-on?"] [3 :if [4 :any "no-axiom form-list?"] [5 :if [6 :any "no-axiom <"] [7 :let "h" [8 :any "no-axiom form-nth"] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :let "or__0" [15 :call "vs.analyzer/f1-local?" [16 :var "locals"] [17 :any "no-axiom reader-symbol-name"]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :call "vs.analyzer-scope/nsc-defs-has?" [22 :var "ns"] [23 :any "no-axiom str"]]]] [24 :const :other]] [25 :const :other] [26 :let "q" [27 :call "vs.analyzer/f1-qname" [28 :var "h"] [29 :var "ns"]] [30 :if [31 :any "no-axiom nil?"] [32 :const :other] [33 :call "vs.analyzer/eo-fresh-result?" [34 :var "q"]]]]] [35 :const :other]]] [36 :const :other]] [37 :const :other]] [38 :const :other]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

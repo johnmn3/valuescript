@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-loop-at
 source src/vs/wasm/backend.vs
-span sha256:67fba5898205769220022f590d1f7dfacd6dd6511da51771c9400ef5c03bdaa3 728
-module fn fn.wasm sha256:23f29cbf6e7e988113a247d53696874b03b9ae9303a96b5062bff30940ff250d 976 kind=1
+span sha256:f0c2307a9cebdffe29c433700c49c8dd0fe15a3ee771f0cc8eede9542886cc2a 913
+module fn fn.wasm sha256:f4caf7f7554a2de5117e7869a8e2bb170197b0cf5dda8f63f8b1ae53f41320e2 1114 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-idoor-cands"
 leaf fn 2 "vs.jit-wasm/-vcount"
@@ -12,7 +12,12 @@ leaf fn 5 "values-equal"
 leaf fn 6 "vs.wasm.backend/d-emit-idoor"
 leaf fn 7 "vs.jit-wasm/w5-t1-plan"
 leaf fn 8 "vs.wasm.backend/d-emit-t1-loop"
-leaf fn 9 "vs.wasm.backend/d-emit-loop-at1"
+leaf fn 9 "vs.jit-wasm/w5-lb-plan"
+leaf fn 10 "vs.wasm.backend/d-emit-lb-loop"
+leaf fn 11 "vs.wasm.backend/d-emit-loop-at1"
 inline vs.wasm.backend/cx-mb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-loop-at" ["cx" "node" "env" "rt"] [1 :let "cs" [2 :call "vs.jit-wasm/w5-idoor-cands" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]] [5 :var "node"] [6 :var "env"]] [7 :if [8 :let "and__0" [9 :any "no-axiom >"] [10 :if [11 :var "and__0"] [12 :any "no-axiom ="] [13 :var "and__0"]]] [14 :call "vs.wasm.backend/d-emit-idoor" [15 :var "cx"] [16 :var "node"] [17 :var "env"] [18 :var "rt"] [19 :var "cs"]] [20 :let "a" [21 :call "vs.jit-wasm/w5-t1-plan" [22 :call "vs.wasm.backend/cx-mb" [23 :var "cx"]] [24 :var "node"] [25 :var "env"] [26 :var "rt"]] [27 :if [28 :any "no-axiom >="] [29 :call "vs.wasm.backend/d-emit-t1-loop" [30 :var "cx"] [31 :var "node"] [32 :var "env"] [33 :var "a"]] [34 :let "b" [35 :call "vs.jit-wasm/w5-lb-plan" [36 :call "vs.wasm.backend/cx-mb" [37 :var "cx"]] [38 :var "node"] [39 :var "env"] [40 :var "rt"]] [41 :if [42 :any "no-axiom >="] [43 :call "vs.wasm.backend/d-emit-lb-loop" [44 :var "cx"] [45 :var "node"] [46 :var "env"] [47 :var "rt"] [48 :var "b"]] [49 :call "vs.wasm.backend/d-emit-loop-at1" [50 :var "cx"] [51 :var "node"] [52 :var "env"] [53 :var "rt"]]]]]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

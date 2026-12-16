@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ty-solve!
+source src/vs/analyzer.vs
+span sha256:3e8ea34b0d07d33975f4efee400c8fc6655cdffa676769836042d46e48c50ba6 190
+module fn fn.wasm sha256:d0b82afa53fd2fcc905882dc61691b6e8e42299f2d2b89c20f4340bed831596e 651 kind=1
+leaf fn 0 "vs.analyzer/ty-solve-plain!"
+leaf fn 1 "vs.analyzer/ty-cycle-vars"
+leaf fn 2 "count"
+leaf fn 3 "vs.analyzer/ty-iterate!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :loop [["n" [2 :const 0]]] [3 :any "op do"]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

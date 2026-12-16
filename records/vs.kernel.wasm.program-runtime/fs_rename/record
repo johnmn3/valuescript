@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fs_rename
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e2d67f7ace178f29f43ba05819dcb0a730a793963a4e0f84b4e4e09cc8bac074 718
-module kbody k1.body sha256:1af56ea004513b578f090ea5f47f0a87cccde727e310d98f1bd2c47e1964fced 232 mode=k1
+module kbody k1.body sha256:aa12c146dde26c192b5f7eacf8236c615c9b2f5e6eec07080d6f62fdb81025b7 232 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/path-rename/2"
 layout kernel
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

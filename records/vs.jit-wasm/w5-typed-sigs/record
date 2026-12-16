@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-sigs
+source src/vs/jit_wasm.vs
+span sha256:ec3954ec5950940bea79ae49301cf5f8713103cf875d1a4b456d193febea0946 137
+module fn fn.wasm sha256:fd23b18031bbc4fd456c00868c883adcc59be57e421a5234fc1f5e0a9c304d4c 727 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-sigs-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "vs.analyzer/ty-typed-sigs"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-typed-sigs" ["qn"] [1 :let "f" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :op "vector" []] [6 :if [7 :any "no-axiom some?"] [8 :any "op call"] [9 :call "vs.analyzer/ty-typed-sigs" [10 :var "qn"]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

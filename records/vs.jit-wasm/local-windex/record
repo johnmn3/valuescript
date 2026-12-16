@@ -1,11 +1,22 @@
 vs-record 1
 name vs.jit-wasm/local-windex
 source src/vs/jit_wasm.vs
-span sha256:023c79880be8d289b17eda0e09b831c1ac29686bcad5ae12298ed73bf0950f27 154
-module fn fn.wasm sha256:fa8170336fb945e5c8600b31e8709f9adfc14f1efd73fc1f060cef3a65724582 447 kind=1
+span sha256:d9c0ff29b81aa42161dd9246da2c924db66a182342a09aa5cdf152eb28707ae8 229
+module fn fn.wasm sha256:8a0ed4b621c584a6edc85b7e301950658513f3e3ffdcd4309ac2241e2e81602a 814 kind=1
 leaf fn 0 "slot"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "_slotRemap"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
-layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+leaf fn 3 "vs.jit-wasm/w5-typed-raw-watch"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "some?"
+leaf fn 7 "nth"
+leaf fn 8 "contains?"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
+inline vs.jit-wasm/w5-typed-raw-note!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/local-windex" ["mb" "node"] [1 :let "slot" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "r" [6 :any "op interop-prop"] [7 :any "op do"]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

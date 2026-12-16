@@ -3,7 +3,7 @@ name eve.thread.fold/round-trip-cost
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:a1b1f2c8a44db9fe4a0099e2e07541303ec18db0c811c9f8c37dd78117d8944f 785
 module meta meta.wasm sha256:1f4d518de07b898315eb48a28721e6e80354e7b6284b38b1ac910b3cf6cde4d0 1169 kind=0
-module fn fn.wasm sha256:404a4c24ded803634ca8d73e90164ed942ab1df1830b00a2fe855df91e0f6ce9 2386 kind=1 arity=65
+module fn fn.wasm sha256:014038c45fec8a02a831b4ec96c9c32f99809f649d045c22e67d1524decdf23d 2235 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/round-trip-cost"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,26 +34,28 @@ leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "\x01eve.thread.fold\x00noop"
 leaf fn 11 "eve.thread.pool/submit"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "nth"
-leaf fn 14 "eve.thread.fold/carry-probe"
-leaf fn 15 "lookup-value"
-leaf fn 16 "range"
-leaf fn 17 "vec"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "vs.core/num-quot"
-leaf fn 20 "\x02:swap-us"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "vs.core/num-max"
-leaf fn 23 "\x02:swaps"
-leaf fn 24 "\x02:carry-ns"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "vs.core/rt-win-open"
-leaf fn 27 "vs.core/rt-win-q1"
-leaf fn 28 "vs.core/rt-win-q2"
-leaf fn 29 "assoc"
-leaf fn 30 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 12 "nth"
+leaf fn 13 "eve.thread.fold/carry-probe"
+leaf fn 14 "lookup-value"
+leaf fn 15 "range"
+leaf fn 16 "vec"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-quot"
+leaf fn 19 "\x02:swap-us"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/num-max"
+leaf fn 22 "\x02:swaps"
+leaf fn 23 "\x02:carry-ns"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "vs.core/rt-win-open"
+leaf fn 26 "vs.core/rt-win-q1"
+leaf fn 27 "vs.core/rt-win-q2"
+leaf fn 28 "assoc"
+leaf fn 29 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.fold/ceil-quot
 inline eve.thread.fold/round-trips
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/round-trip-cost" ["p"] [1 :let "or__0" [2 :let "c__gdf1678286394_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1678286394_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1678286394_0"]]]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "_" [14 :call "eve.thread.fold/warm!" [15 :var "p"]] [16 :let "vec__0" [17 :call "eve.thread.fold/round-trips" [18 :var "p"] [19 :op "vector" []]] [20 :let "k0" [21 :any "no-axiom clojure.core/nth"] [22 :let "ms0" [23 :any "no-axiom clojure.core/nth"] [24 :let "vec__0'1" [25 :call "eve.thread.fold/round-trips" [26 :var "p"] [27 :any "vector-items"]] [28 :let "k1" [29 :any "no-axiom clojure.core/nth"] [30 :let "ms1" [31 :any "no-axiom clojure.core/nth"] [32 :let "per0" [33 :op "quot" ["raw" "raw"] [34 :op "*" ["raw" "raw"] [35 :const 1000000] [36 :var "ms0"]] [37 :var "k0"]] [38 :let "per1" [39 :op "quot" ["raw" "raw"] [40 :op "*" ["raw" "raw"] [41 :const 1000000] [42 :var "ms1"]] [43 :var "k1"]] [44 :let "cost" [45 :any "no-axiom vs.core/rt-kvmap-own"] [46 :any "op do"]]]]]]]]]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

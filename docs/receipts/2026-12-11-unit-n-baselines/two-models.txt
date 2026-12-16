@@ -1,0 +1,24 @@
+== user_model 19:35:43 UTC
+add-long 3 ms 49999995000000
+mul-long 1 ms 12289
+add-dbl 6 ms 5000000.0
+div-int 34 ms 13970034
+eq-num 2 ms 1
+bits 2 ms 0
+
+real	0m41.864s
+user	1m20.435s
+sys	0m5.951s
+rc=0
+== marked_model 19:36:25 UTC
+add-long 33 ms 49999995000000
+mul-long 32 ms 12289
+add-dbl 33 ms 5000000
+div-int 3949 ms 13970034
+eq-num 2482 ms 1
+bits 34 ms 0
+
+real	0m44.525s
+user	1m18.185s
+sys	0m4.706s
+rc=0

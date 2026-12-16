@@ -1,0 +1,25 @@
+vs-record 1
+name vs.cost.infer/pure?
+source src/vs/cost/infer.vs
+span sha256:4fc5a7f761dc42451158e5df01ea82ae19cbe76299a147a844dff4d383da7f0f 281
+module fn fn.wasm sha256:6140a75a9c882de24ed507167ea2dd431cc57ccdcf5976fb00d032d0168e5072 434 kind=1
+module clo-e6d1f354c192a2ea clo-e6d1f354c192a2ea.wasm sha256:28d506a4dd230f2d6f198bbf9a365f7ec63deb6058685e8f0aa69515e0eb08df 1000 kind=1 cid=clo-e6d1f354c192a2ea capc=1 argc=1
+leaf fn 0 "clo-e6d1f354c192a2ea"
+leaf fn 1 "vs.cost.infer/v-every?"
+leaf clo-e6d1f354c192a2ea 0 "nth"
+leaf clo-e6d1f354c192a2ea 1 "\x02:any"
+leaf clo-e6d1f354c192a2ea 2 "values-equal"
+leaf clo-e6d1f354c192a2ea 3 "\x02:op"
+leaf clo-e6d1f354c192a2ea 4 "\x02:axioms"
+leaf clo-e6d1f354c192a2ea 5 "get"
+leaf clo-e6d1f354c192a2ea 6 "vs.core/rt-vec-lit"
+leaf clo-e6d1f354c192a2ea 7 "some?"
+leaf clo-e6d1f354c192a2ea 8 "\x02:call"
+leaf clo-e6d1f354c192a2ea 9 "\x02:self"
+leaf clo-e6d1f354c192a2ea 10 "\x02:callees"
+leaf clo-e6d1f354c192a2ea 11 "kept"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/pure?" ["ctx" "ns"] [1 :call "vs.cost.infer/v-every?" [2 :fn []] [3 :var "ns"]]]
+cost none :callee 1
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

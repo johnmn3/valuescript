@@ -4,5 +4,8 @@ source src/vs/core.vs
 span sha256:31c62d8d87d16fea02d4198d25dea0fc0c0b6c166a66b3a540e107f52953c442 278
 module fn fn.wasm sha256:800ffbbae01899573c5f77b27cca64e7deb52506a3dc0224996d57a2187ef60e 352 kind=1
 leaf fn 0 "vs.core/prog--atom--1"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/atom" ["init"] [1 :any "no-axiom vs.core/prog--atom--1"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

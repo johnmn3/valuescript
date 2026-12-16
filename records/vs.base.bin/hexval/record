@@ -5,5 +5,8 @@ span sha256:05ddf8ea95012a4e0b9de9ad19be31e6cb6f9ed64abeb66f1f2a7d780196f380 139
 module fn fn.wasm sha256:8064a7e11bbd8f67c617046ee13a64efcd83ea3612dca459535f70e4996791b7 1201 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.base.bin/hexval" ["c"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :any "no-axiom <="] [7 :var "and__0"]]] [8 :any "no-axiom -"] [9 :if [10 :let "and__0'1" [11 :any "no-axiom >="] [12 :if [13 :var "and__0'1"] [14 :any "no-axiom <="] [15 :var "and__0'1"]]] [16 :any "no-axiom -"] [17 :if [18 :let "and__0'2" [19 :any "no-axiom >="] [20 :if [21 :var "and__0'2"] [22 :any "no-axiom <="] [23 :var "and__0'2"]]] [24 :any "no-axiom -"] [25 :const 0]]]]]
+cost none :any 3
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

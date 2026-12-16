@@ -1,0 +1,25 @@
+vs-record 1
+name vs.cost.infer/pass
+source src/vs/cost/infer.vs
+span sha256:26162bbce60c7396ca4bce11e46f0dfcd25ba2afa4b93402dd860f4bfbd92f59 299
+module fn fn.wasm sha256:a0c61ea29ce5e7475493089f5459960c455110bd446cf290e776c1f09a261ca1 461 kind=1
+module clo-60c9d7db74b374ca clo-60c9d7db74b374ca.wasm sha256:0b5f67c3c18c6b86dbed4ab21ab6af52acd5e2db405568277dbc8d1827dd1669 362 kind=1 cid=clo-60c9d7db74b374ca capc=4 argc=0
+module clo-d14ca19a4f0ead80 clo-d14ca19a4f0ead80.wasm sha256:03f53f704e6d9898014532cf6533a25da32521b5ecf7334a45ad0826e83f4a58 601 kind=1 cid=clo-d14ca19a4f0ead80 capc=0 argc=1
+leaf fn 0 "clo-60c9d7db74b374ca"
+leaf fn 1 "clo-d14ca19a4f0ead80"
+leaf fn 2 "try-runtime"
+leaf clo-60c9d7db74b374ca 0 "vs.cost.infer/pass-solved"
+leaf clo-d14ca19a4f0ead80 0 "ex-data"
+leaf clo-d14ca19a4f0ead80 1 "\x02:vs.cost.infer/none"
+leaf clo-d14ca19a4f0ead80 2 "get"
+leaf clo-d14ca19a4f0ead80 3 "\x02:none"
+leaf clo-d14ca19a4f0ead80 4 "first"
+leaf clo-d14ca19a4f0ead80 5 "\x02:node"
+leaf clo-d14ca19a4f0ead80 6 "second"
+leaf clo-d14ca19a4f0ead80 7 "vs.core/rt-kvmap-own"
+leaf clo-d14ca19a4f0ead80 8 "throw-error"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/pass" ["res" "cir" "table" "callees"] [1 :any "op try"]]
+cost none :any 1
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -31,5 +31,8 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec4
 inline vs.macros/-wc-sym
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/-wc-inline" ["f" "parts" "C" "cx" "c"] [1 :let "ps" [2 :call "vs.macros/-fnth" [3 :var "parts"] [4 :const 1]] [5 :let "np" [6 :call "vs.form-runtime/formCount" [7 :var "ps"]] [8 :if [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom <"] [12 :const :other]] [13 :loop [["i" [14 :const 0]] ["bs" [15 :call "vs.macros/-acc0"]] ["body" [16 :call "vs.macros/-fnth" [17 :var "parts"] [18 :const 2]]] ["c1" [19 :var "c"]]] [20 :if [21 :any "no-axiom <"] [22 :let "p" [23 :call "vs.macros/-fnth" [24 :var "ps"] [25 :var "i"]] [26 :if [27 :if [28 :call "vs.macros/-agg-sym?" [29 :var "p"]] [30 :any "no-axiom not"] [31 :const :other]] [32 :let "y" [33 :call "vs.macros/-wc-sym" [34 :call "vs.macros/-fnth" [35 :var "cx"] [36 :const 0]] [37 :var "c1"]] [38 :recur [39 :any "no-axiom +"] [40 :call "vs.macros/-acc-push" [41 :call "vs.macros/-acc-push" [42 :var "bs"] [43 :var "y"]] [44 :call "vs.macros/-fnth" [45 :var "f"] [46 :any "no-axiom +"]]] [47 :call "vs.macros/-agg-subst" [48 :var "body"] [49 :var "p"] [50 :var "y"]] [51 :any "no-axiom +"]]] [52 :const nil]]] [53 :call "vs.macros/-wc-norm" [54 :call "vs.macros/-list3" [55 :call "vs.macros/-sym" [56 :const :other]] [57 :call "vs.macros/-make-vector" [58 :var "bs"]] [59 :var "body"]] [60 :var "C"] [61 :call "vs.macros/-vec4" [62 :call "vs.macros/-fnth" [63 :var "cx"] [64 :const 0]] [65 :call "vs.macros/-fnth" [66 :var "cx"] [67 :const 1]] [68 :call "vs.macros/-fnth" [69 :var "cx"] [70 :const 2]] [71 :any "no-axiom +"]] [72 :var "c1"]]]] [73 :const nil]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

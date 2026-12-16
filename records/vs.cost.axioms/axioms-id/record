@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.axioms/axioms-id
+source src/vs/cost/axioms.vs
+span sha256:094bae8ed81fbcfae1d36c24fd79d2b1b05a0707a4e9de0c69be83c6c4ad0cdd 129
+module fn fn.wasm sha256:b82c2eebd7f0079bde3d769c250cbee839ed9f6721b404097ec211f9646671d6 662 kind=1
+leaf fn 0 "vs.cost.axioms/id"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.cost.axioms/rows"
+leaf fn 4 "sha256:"
+leaf fn 5 "vs.cost.axioms/escaped"
+leaf fn 6 "vs.meter.schedule/canonical"
+leaf fn 7 "vs.toolchain.sha256/hex"
+leaf fn 8 "str"
+leaf fn 9 "reset!"
+inline vs.cost.axioms/id-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/axioms-id" [] [1 :let "or__0" [2 :any "no-axiom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom reset!"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

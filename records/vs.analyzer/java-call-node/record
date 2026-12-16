@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/java-call-node
 source src/vs/analyzer.vs
 span sha256:7495581fbe0a9ad63d0d748037ff08a1d20299f7531aa4fbb88447af4a13b928 362
-module fn fn.wasm sha256:953b7cb3019e928781539a905e8b3138ec53165d7c3bd43db44e1e595dde6225 1112 kind=1
+module fn fn.wasm sha256:13b72bc74aaf173f3cd9ff9637dccec24d48e24b0614362c3c2949b262301de0 1079 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
 leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/vs-child-opts"
-leaf fn 5 "vs.analyzer/vs-analyze"
-leaf fn 6 "vs.analyzer/__vs-internId"
-leaf fn 7 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 4 "vs.analyzer/vs-analyze-child"
+leaf fn 5 "vs.analyzer/__vs-internId"
+leaf fn 6 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
-inline vs.analyzer/vs-analyze-child
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/java-call-node" ["fname" "lead" "form" "start" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "start"]] ["acc" [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/reader-accum-new"] [7 :var "lead"]]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.analyzer/reader-accum-push" [13 :var "acc"] [14 :call "vs.analyzer/vs-analyze-child" [15 :any "no-axiom form-nth"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"] [19 :var "i"]]]] [20 :call "vs.analyzer/make-call-node" [21 :call "vs.analyzer/make-var-node" [22 :call "vs.analyzer/__vs-internId" [23 :var "fname"]] [24 :var "fname"]] [25 :call "vs.analyzer/form-vec" [26 :var "acc"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

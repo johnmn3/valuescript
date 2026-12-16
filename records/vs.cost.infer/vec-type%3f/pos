@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 27 1 38
+b0+17 2 1 22 1 91 and
+b0+103 2 1 43 1 65 vs.cost.infer/s-starts?
+b0+231 2 1 39 1 90 or
+b0+320 2 1 66 1 89 vs.cost.infer/s-starts?
+b0+448 2 1 39 1 90 or
+b0+449 2 1 22 1 91 and
+b0+453 0 0 0 0 0

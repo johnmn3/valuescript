@@ -1,0 +1,8 @@
+=
+deref
+nil?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/eo-intrinsic-class
+vs.analyzer/eo-ns
+vs.macros/defn-core

@@ -1,16 +1,21 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-bit
 source src/vs/jit_wasm.vs
-span sha256:79395a3eee7a6db87ed16ff32b16e6a55056b85df08bb660bb5b9dfeb13705ac 468
-module fn fn.wasm sha256:afe83db68f7416b1b2d9ff967656268bc5d20c342c0e87e33c1565e2c026e548 1431 kind=1
+span sha256:0f651e681b6ff5929b0b8905c47c941c4b6f2cfa10dfc9c24ee6092ab06781c0 775
+module fn fn.wasm sha256:3c3ff3b143f8a444baa3c3d6de8b42fa346350134089e7ca77cd6e3f1fbfa87d 1730 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung-bit-operand"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 6 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-bit" ["mb" "node" "env" "op"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

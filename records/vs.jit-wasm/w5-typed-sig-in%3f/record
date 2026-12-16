@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-sig-in?
+source src/vs/jit_wasm.vs
+span sha256:227dd67401c1c8213de7060f786630af6895ee74d96d0f4b81edb5a26725b575 169
+module fn fn.wasm sha256:09936c2ef25ef14bb90ab055b98dd0177a3f8045c1370eb8a4ed67cbb890cbe2 655 kind=1
+leaf fn 0 "vs.jit-wasm/w5-typed-sig-text"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-typed-sig-in?" ["v" "s"] [1 :let "t" [2 :call "vs.jit-wasm/w5-typed-sig-text" [3 :var "s"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :recur [12 :any "no-axiom +"]]] [13 :const :other]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

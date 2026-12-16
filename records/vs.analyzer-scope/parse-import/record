@@ -4,5 +4,8 @@ source src/vs/analyzer_scope.vs
 span sha256:c94bb091c0dbcf054ec0a98c9a7ce142c1730de4f2f0407a00ccbcecda14cdfb 63
 module fn fn.wasm sha256:dede3a6ac5325de3a64a9710d655f4558b30653a44114e14679ca8accec2f984 368 kind=1
 leaf fn 0 "vs.analyzer-scope/import-specs!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/parse-import" ["ctx" "clause"] [1 :call "vs.analyzer-scope/import-specs!" [2 :var "ctx"] [3 :var "clause"] [4 :const 1]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

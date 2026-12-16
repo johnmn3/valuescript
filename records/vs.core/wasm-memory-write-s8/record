@@ -5,5 +5,8 @@ span sha256:8c70e636c752ddd8037bd1045bbdec32bca305e0541a65e31bd2f00b880166d7 86
 module fn fn.wasm sha256:2ec8f9b03e62685810d8fa328cd2f00a256742d73e5e341755b93a6ac9f80241 487 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/u8!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/wasm-memory-write-s8" ["mem" "off" "v"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,11 @@
++
+<
+=
+deref
+form-count
+form-nth
+nil?
+str
+vs.analyzer-scope/nsc-name
+vs.analyzer/zh-caps-emitted
+vs.macros/defn-core

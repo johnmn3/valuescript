@@ -1,0 +1,7 @@
+test/xfail/jit-backend/compile_refusals_test.vs	ovf	1
+test/xfail/jit-backend/compile_refusals_test.vs	text	2
+test/xfail/jit-backend/nested_defn_capture_test.vs	text	1
+test/xfail/jit-backend/redef_shapes_test.vs	text	1
+test/xfail/jit-backend/unbound_call_test.vs	declare	1
+test/xfail/retirement-epochs/binding_holds_shape_proof.vs	text	9
+test/xfail/type-system/u6/vsm_vendor_test.vs	text	13

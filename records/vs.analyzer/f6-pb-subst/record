@@ -14,5 +14,8 @@ leaf fn 7 "atom"
 leaf fn 8 "vs.analyzer/f6-subst-go"
 inline vs.analyzer/f6-pb-hinted
 inline vs.analyzer/f6-subst-first
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/f6-pb-subst" ["form" "w"] [1 :if [2 :any "no-axiom not"] [3 :var "w"] [4 :let "node" [5 :call "vs.analyzer/f6-find-reduce" [6 :var "w"]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/f6-pb-hinted" [10 :var "w"]] [11 :if [12 :let "and__0" [13 :any "no-axiom identical?"] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :call "vs.analyzer/f6-pb-hinted" [19 :var "w"]] [20 :let "out" [21 :call "vs.macros/f6-walk-top" [22 :var "node"]] [23 :if [24 :any "no-axiom identical?"] [25 :call "vs.analyzer/f6-pb-hinted" [26 :var "w"]] [27 :call "vs.analyzer/f6-pb-hinted" [28 :call "vs.analyzer/f6-subst-first" [29 :var "w"] [30 :var "node"] [31 :var "out"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

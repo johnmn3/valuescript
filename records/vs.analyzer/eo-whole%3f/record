@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/eo-whole?
+source src/vs/analyzer.vs
+span sha256:1a55b05872755b5328637cc4ebd04aadf09766049e17e3d9b3b07826614d74c8 90
+module fn fn.wasm sha256:9815f9734a360e2c336ccd6e38e1197c22504dd6b12b06a8079a6a724405e4e5 596 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 ""
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-whole?" ["a"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom ="] [7 :const :other]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

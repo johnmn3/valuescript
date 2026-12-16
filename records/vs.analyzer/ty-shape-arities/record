@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ty-shape-arities
+source src/vs/analyzer.vs
+span sha256:e4a46949111add57adb0e685e2300d2755bfc3ad91837e4f3afbeec1cbc391ca 498
+module fn fn.wasm sha256:474234b59e8e3c6ff76c2d530830df155c6b8fa2690ccf51a24ebf887ca479b4 1298 kind=1
+leaf fn 0 ""
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/js-number?"
+leaf fn 5 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 6 " arity["
+leaf fn 7 "params"
+leaf fn 8 "vs.analyzer/ty-shape-bindings"
+leaf fn 9 "variadic"
+leaf fn 10 " &"
+leaf fn 11 " => "
+leaf fn 12 "body"
+leaf fn 13 "vs.analyzer/ty-anode-shape"
+leaf fn 14 "]"
+leaf fn 15 "str"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-shape-arities" ["ars"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :loop [["i" [5 :const 0]] ["acc" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "a0" [10 :any "no-axiom form-nth"] [11 :let "a" [12 :if [13 :call "vs.analyzer/js-number?" [14 :var "a0"]] [15 :call "vs.analyzer/__vs-anodeViewOf" [16 :var "a0"]] [17 :var "a0"]] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom str"]]]] [21 :var "acc"]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

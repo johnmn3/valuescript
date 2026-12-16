@@ -1,0 +1,14 @@
+<
+=
+>
+clojure.core/nth
+not
+vs.core/num-integer?
+vs.core/rt-kvmap-own
+vs.cost.infer/cap
+vs.cost.infer/in?
+vs.cost.infer/lf
+vs.cost.infer/none!
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

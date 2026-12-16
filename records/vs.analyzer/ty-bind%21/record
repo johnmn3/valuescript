@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ty-bind!
+source src/vs/analyzer.vs
+span sha256:7f585413dec00734e2ab60e3e9f0e0e23b9abe441426e2d94594c393ed009160 161
+module fn fn.wasm sha256:40baab87ff5d17f35f8c32f1ec1bd1df23f600db56ebd770742dc6e3db6ceb04 1051 kind=1
+leaf fn 0 "vs.analyzer/ty-zonk"
+leaf fn 1 "vs.analyzer/ty-vars-walk"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/ty-walk"
+leaf fn 6 "vs.analyzer/ty-sub"
+leaf fn 7 "lookup-value"
+leaf fn 8 "assoc"
+leaf fn 9 ":any"
+leaf fn 10 ":recursive-type"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "swap!"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-vars
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-bind!" ["v" "t"] [1 :if [2 :call "vs.analyzer/ty-in?" [3 :call "vs.analyzer/ty-vars" [4 :var "t"]] [5 :var "v"]] [6 :if [7 :any "no-axiom ="] [8 :const nil] [9 :any "no-axiom swap!"]] [10 :any "no-axiom swap!"]]]
+cost none :callee 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

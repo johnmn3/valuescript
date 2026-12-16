@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer/eo-note-source-def!
+source src/vs/analyzer.vs
+span sha256:e7dac373685d171d072b0f82238b1062443f9157751a2c73e9dc450419062fa0 1090
+module fn fn.wasm sha256:927f87301b0bdf51f07827d6200f1b5b7c726336717ef133fb8db5c3d2d0086e 4074 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "greater-than"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer-scope/nsc-name"
+leaf fn 12 "/"
+leaf fn 13 "str"
+leaf fn 14 "defn"
+leaf fn 15 "defn-"
+leaf fn 16 "vs.analyzer/eo-ns"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.analyzer/eo-table-push!"
+leaf fn 19 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 20 "vs.analyzer/eo-meta-mark"
+leaf fn 21 "vs.analyzer/f1-meta-rebind?"
+leaf fn 22 "dyn"
+leaf fn 23 "vs.analyzer/eo-arities-at"
+leaf fn 24 "vs.analyzer/eo-note-arities!"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "def"
+leaf fn 27 "vs.analyzer/eo-note-def!"
+inline vs.analyzer/eo-note-flags!
+inline vs.analyzer/eo-on?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-note-source-def!" ["form" "ns"] [1 :if [2 :call "vs.analyzer/eo-on?"] [3 :if [4 :if [5 :any "no-axiom form-list?"] [6 :any "no-axiom >"] [7 :const :other]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :let "nmf" [11 :any "no-axiom form-nth"] [12 :if [13 :if [14 :any "no-axiom reader-symbol?"] [15 :if [16 :any "no-axiom nil?"] [17 :any "no-axiom reader-symbol?"] [18 :const :other]] [19 :const :other]] [20 :let "hn" [21 :any "no-axiom reader-symbol-name"] [22 :let "q" [23 :any "no-axiom str"] [24 :let "n" [25 :any "no-axiom form-count"] [26 :let "a2" [27 :any "no-axiom form-nth"] [28 :let "i1" [29 :if [30 :if [31 :any "no-axiom js-string?"] [32 :any "no-axiom not"] [33 :const :other]] [34 :const 3] [35 :const 2]] [36 :let "attr" [37 :if [38 :any "no-axiom <"] [39 :if [40 :any "no-axiom form-map?"] [41 :any "no-axiom form-nth"] [42 :const nil]] [43 :const nil]] [44 :let "i" [45 :if [46 :any "no-axiom nil?"] [47 :var "i1"] [48 :any "no-axiom +"]] [49 :if [50 :let "or__0" [51 :any "no-axiom ="] [52 :if [53 :var "or__0"] [54 :var "or__0"] [55 :any "no-axiom ="]]] [56 :any "op do"] [57 :if [58 :any "no-axiom ="] [59 :call "vs.analyzer/eo-note-def!" [60 :var "q"] [61 :var "nmf"] [62 :const nil] [63 :any "no-axiom form-nth"] [64 :var "ns"]] [65 :const nil]]]]]]]]]] [66 :const nil]]]] [67 :const nil]] [68 :const nil]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

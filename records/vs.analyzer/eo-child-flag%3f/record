@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-child-flag?
+source src/vs/analyzer.vs
+span sha256:75017b6ea0a8467aa8da2429114dc6843deda3e11292784ea18f0b86bf9a379b 209
+module fn fn.wasm sha256:5ec2f9e020a9f87b1859871a2b00858df9c2cbd8e32d615bfecbcb6245f0be85 948 kind=1
+leaf fn 0 "vs.analyzer/eo-rch"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "count"
+leaf fn 5 "vs.analyzer/eo-rf"
+leaf fn 6 "values-equal"
+inline vs.analyzer/eo-flag?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-child-flag?" ["r" "b"] [1 :let "ch" [2 :any "no-axiom nth"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/eo-flag?" [9 :any "no-axiom nth"] [10 :var "b"]] [11 :const :other] [12 :recur [13 :any "no-axiom +"]]] [14 :const :other]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

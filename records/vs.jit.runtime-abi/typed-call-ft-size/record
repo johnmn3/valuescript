@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit.runtime-abi/typed-call-ft-size
+source src/vs/jit/runtime_abi.vs
+span sha256:ac0f5bdf2be3a5bb3d6a81d40d9dbba2cf6a03e18e74c05487f7d6d521c7b1aa 217
+module fn fn.wasm sha256:e13c06b6baa3379de3d64ed1a0e16f9a5c209e5a1407f0555a359331985bec90 604 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/typed-call-ft-size" ["sigs"] [1 :loop [["k" [2 :const 0]] ["s" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :any "no-axiom +"]] [9 :var "s"]]]]
+cost none :any 5
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

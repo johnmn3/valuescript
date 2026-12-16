@@ -12,11 +12,15 @@
 
    What it reads is the FORM (VS's reader), taking macros apart with macroexpand-1 — the fallback §2.6 allows until
    step 10 puts the translator in the analyzer and gives it the analyzer's node. A form outside the subset is refused
-   BY NAME: a reason keyword and the form, never translated silently and never dropped.
+   BY NAME: a reason keyword and the form, never translated silently and never dropped. Step 10a: vs.vsm.node writes
+   the analyzer's node as a form of special forms, which this reads as it reads any form; a node it has no form for
+   is (vs.vsm.node/refused <reason> <op>), refused by that reason.
 
    translate-form  a form: (fn [x] …), (defn f [x] …), or any expression
    translate-def   'ns/name: the definition its record names (records/<ns>/<name>/record: `source`, and the text whose
-                   sha256 and length are its `span`)"
+                   sha256 and length are its `span`)
+   set-tree!       the directory records/ and the sources are read under (nil, the default: the caller's directory)
+   core-names      every core name it reads as an op (vs.vsm.node inverts the analyzer's routing over them)"
   (:require [clojure.string :as str]
             [vs.toolchain.sha256 :as sha]
             [vs.vsm.model :as m]))
@@ -85,6 +89,12 @@
     "odd?" (fn [x] (if (== (rem x 2) 0) false true))
     "min" (fn [a b] (if (< a b) a b))
     "max" (fn [a b] (if (> a b) a b))})
+
+(defn core-names
+  "every core name the translator reads as an op, a fold, a chain or a core definition, `-` and `/` with them: what
+   vs.vsm.node writes back where the analyzer routed a core name to its row (§3 step 10a)"
+  []
+  (concat (keys ops) (keys folds) (keys chains) (keys core-defs) ["-" "/"]))
 
 (def ^:private refused-heads
   "a call refused by its head's name"
@@ -553,6 +563,8 @@
                      (refuse! :arity form))
       (not (symbol? h)) [:app (tr cx sc h) (tr-args cx sc args)]
       (and (nil? (namespace h)) (some? (lookup sc (name h)))) [:app (tr cx sc h) (tr-args cx sc args)]
+      ;; an analyzer node the model has no form for (vs.vsm.node node-form): refused by the reason it names
+      (= (str h) "vs.vsm.node/refused") (refuse! (first args) form)
       :else
       (case (or (core-name h) "")
         "quote" (lit (const-v cx (first args)))
@@ -620,10 +632,30 @@
                     (str "%" (hex2 c)))))
               nm)))
 
-(defn- slurp-or-nil [path] (try (slurp path) (catch :default _ nil)))
+(def ^:private sources
+  "path → {:text :aliases {alias ns}}: each source file read once"
+  (atom {}))
+
+(def ^:private tree
+  "the directory records/ and the sources its records name are read under: nil for the caller's directory (`vs test`
+   runs from the tree, which it opens), else the tree `vs prove` names as its first word. `vs prove` runs on the native
+   launcher, which opens only `/`, so a relative path there reads under `/` (MEASURED 2026-12-14: `vs prove --census`
+   listed 0 namespaces of records/'s 184)"
+  (atom nil))
+
+(defn set-tree!
+  "read records/ and the sources under dir from now on (nil: the caller's directory)"
+  [dir]
+  (reset! tree dir)
+  (reset! sources {})
+  nil)
+
+(defn- in-tree [path] (if (nil? @tree) path (str @tree "/" path)))
+
+(defn- slurp-or-nil [path] (try (slurp (in-tree path)) (catch :default _ nil)))
 
 (defn- read-record
-  "{:source path :sha hex :len n} of the record of ns/nm, or nil"
+  "{:source path :sha hex :len n :link text} of the record of ns/nm, or nil"
   [ns nm]
   (let [text (slurp-or-nil (str "records/" ns "/" (record-dir-name nm) "/record"))]
     (when (some? text)
@@ -635,7 +667,8 @@
           (let [sha (subs span 0 cut)]
             {:source (field "source")
              :sha (if (str/starts-with? sha "sha256:") (subs sha 7) sha)
-             :len (parse-long (subs span (inc cut)))}))))))
+             :len (parse-long (subs span (inc cut)))
+             :link (field "link")}))))))
 
 (defn- form-end
   "the position just past the form that opens at p of `codes` (a vector of character codes), or nil when it does not
@@ -687,10 +720,6 @@
         {}))
     (catch :default _ {})))
 
-(def ^:private sources
-  "path → {:text :aliases {alias ns}}: each source file read once"
-  (atom {}))
-
 (defn- source-of
   "the source file at path with its ns form's aliases, or nil"
   [path]
@@ -721,12 +750,21 @@
               (recur (inc q) (if (some? p) p tried)))))))))
 
 (defn- def-form
-  "{:form the definition's form :source path :aliases {…}} of ns/nm, or nil when it has no record or its span is not
-   found in its source"
+  "{:form the definition's form :source path :aliases {…}} of ns/nm, or nil when it has no record. A record whose span
+   is not in its source is refused :stale-record: the source changed after the record was minted (MEASURED
+   2026-12-14 at the base 9fdefce30cc: 136 of vs.wasm.backend's 295 records, written by the 12-12 landing 5764db2f2
+   before unit 2's backend.vs edits, read as no record before this reason). A kernel port defn (its record's `link
+   kernel`: WAT in the DSL, placed by the bake in its port module) is no VS function, so it is refused :kernel-port
+   before its span is sought. Its form is indented in its module's one top-level form, and the span search, which
+   steps back to a `(` that opens a line, read every one as stale. MEASURED 2026-12-14 at 4e31917fe: one boot.vs
+   record read :stale-record in 10 s, and a part of 128 ran past 12 minutes at 1.2 GB"
   [ns nm]
   (let [r (read-record ns nm)
+        _ (when (and (some? r) (some? (:link r)) (str/starts-with? (:link r) "kernel"))
+            (refuse! :kernel-port (symbol ns nm)))
         src (when (some? r) (source-of (:source r)))
         span (when (some? src) (span-text src nm (:sha r) (:len r)))]
+    (when (and (some? r) (nil? span)) (refuse! :stale-record (symbol ns nm)))
     (when (some? span)
       {:form (try (read-string span) (catch :default _ (refuse! :unreadable (symbol ns nm))))
        :source (:source r) :aliases (:aliases src)})))

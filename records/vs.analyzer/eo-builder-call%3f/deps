@@ -1,0 +1,10 @@
+=
+>
+form-count
+form-list?
+form-nth
+reader-symbol-name
+reader-symbol?
+vs.analyzer/eo-core-class
+vs.analyzer/eo-core?
+vs.macros/defn-core

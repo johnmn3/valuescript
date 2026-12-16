@@ -1,0 +1,58 @@
+vs-record 1
+name vs.analyzer/eo-call-unk
+source src/vs/analyzer.vs
+span sha256:61d273703a1110db2808ba92ad2e7e75e3c73b75da6c4af93da10e5408d39592 1644
+module fn fn.wasm sha256:d51b0f278d3bb3ed96b393bbe3774728dfd6d2bb53ca6b7a91e373606f9fb575 4021 kind=1
+leaf fn 0 "vs.analyzer/eo-ns"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/eo-unknown"
+leaf fn 4 "--vs-redef/"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 7 "vs.analyzer/mx-macro-for-head"
+leaf fn 8 "vs.analyzer/f1-qname"
+leaf fn 9 "vs.analyzer/eo-lab"
+leaf fn 10 "reset!"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "vs.analyzer/eo-fate!"
+leaf fn 13 "clojure.core/"
+leaf fn 14 "eo--all"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "conj"
+leaf fn 20 "vs.analyzer/eo-core-call"
+leaf fn 21 "vs.analyzer/eo-self"
+leaf fn 22 "values-equal"
+leaf fn 23 "vs.analyzer/eo-self-used"
+leaf fn 24 "vs.analyzer/eo-self-ents"
+leaf fn 25 "vs.analyzer/eo-apply-all"
+leaf fn 26 "vs.analyzer/eo-kind-find"
+leaf fn 27 "vs.analyzer/eo-entries-of"
+leaf fn 28 "count"
+leaf fn 29 "vs.analyzer/eo-intrinsic-class"
+leaf fn 30 "vs.analyzer/eo-class-call"
+leaf fn 31 "clojure.string/"
+leaf fn 32 "vs.core/"
+leaf fn 33 "vs.analyzer/f1-qverdict"
+leaf fn 34 "unknown"
+leaf fn 35 "pure"
+leaf fn 36 "vs.analyzer/eo-site"
+leaf fn 37 "vs.analyzer/eo-sites"
+leaf fn 38 "nth"
+leaf fn 39 "vs.analyzer/eo-root-make!"
+leaf fn 40 "vs.analyzer/eo-hold!"
+leaf fn 41 ""
+leaf fn 42 "vs.core/rt-vec-lit"
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-site-root!
+inline vs.analyzer/eo-var-verdict
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-call-unk" ["h" "all" "env"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "sn" [4 :any "no-axiom reader-symbol-ns"] [5 :let "ns" [6 :any "no-axiom deref"] [7 :let "a" [8 :if [9 :any "no-axiom nil?"] [10 :any "op var"] [11 :var "all"]] [12 :let "q" [13 :if [14 :if [15 :any "no-axiom nil?"] [16 :call "vs.analyzer-scope/nsc-defs-has?" [17 :var "ns"] [18 :any "no-axiom str"]] [19 :const :other]] [20 :const nil] [21 :if [22 :any "no-axiom nil?"] [23 :call "vs.analyzer/f1-qname" [24 :var "h"] [25 :var "ns"]] [26 :const nil]]] [27 :if [28 :any "no-axiom nil?"] [29 :any "op do"] [30 :if [31 :any "no-axiom string-starts-with?"] [32 :let "s" [33 :call "vs.reader-host/sym" [34 :const :other] [35 :const nil]] [36 :call "vs.analyzer/eo-core-call" [37 :call "vs.analyzer/make-list" [38 :call "vs.analyzer/reader-accum-push" [39 :call "vs.analyzer/accumulator-2" [40 :var "h"] [41 :var "s"]] [42 :var "s"]]] [43 :any "no-axiom substring-from"] [44 :op "conj" ["any" "any"] [45 :any "conj-receiver"] [46 :var "a"]]]] [47 :if [48 :any "no-axiom ="] [49 :any "op do"] [50 :if [51 :any "no-axiom not"] [52 :any "op do"] [53 :let "es" [54 :call "vs.analyzer/eo-entries-of" [55 :var "q"]] [56 :if [57 :any "no-axiom ="] [58 :if [59 :any "no-axiom not"] [60 :let "s'1" [61 :call "vs.reader-host/sym" [62 :const :other] [63 :const nil]] [64 :call "vs.analyzer/eo-class-call" [65 :call "vs.analyzer/make-list" [66 :call "vs.analyzer/reader-accum-push" [67 :call "vs.analyzer/accumulator-2" [68 :var "h"] [69 :var "s'1"]] [70 :var "s'1"]]] [71 :var "q"] [72 :call "vs.analyzer/eo-intrinsic-class" [73 :var "q"]] [74 :op "conj" ["any" "any"] [75 :any "conj-receiver"] [76 :var "a"]]]] [77 :if [78 :any "no-axiom ="] [79 :let "s'2" [80 :call "vs.analyzer/eo-site-root!" [81 :const 3]] [82 :any "op do"]] [83 :any "op do"]]] [84 :call "vs.analyzer/eo-apply-all" [85 :var "es"] [86 :var "a"]]]]]]]]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

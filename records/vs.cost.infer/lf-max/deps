@@ -1,0 +1,5 @@
+get
+vs.cost.infer/lf
+vs.cost.infer/m-merge-with
+vs.cost.infer/r<=
+vs.macros/defn-core

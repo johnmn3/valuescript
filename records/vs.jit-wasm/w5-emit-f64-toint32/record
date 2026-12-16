@@ -4,5 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:78403ae8e17bb9fe55d34c322d6665a711d979d75306235181f99ba1f0acfad2 178
 module fn fn.wasm sha256:ac4cdf31b8065ac19b790e06e8ef2ef15bffae5ad94a8ed218deb98ee6259d64 395 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-f64-toint32" ["mb"] [1 :any "op do"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-env
+source src/vs/jit_wasm.vs
+span sha256:fb06d18b86d8f6670dc4e831ae326cb669ed326dc3c1533b0d374e40d6afc398 84
+module fn fn.wasm sha256:b79be7a0b4e113678c94d5f1ba630d6aad2941e9b025dcc0ee813b9b563a8d35 402 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-set"
+leaf fn 1 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/w5-t1-frame-key
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-lb-env" ["env" "b"] [1 :call "vs.jit-wasm/w5-env-put" [2 :call "vs.jit-wasm/w5-env-set" [3 :var "env"] [4 :var "b"] [5 :const 242]] [6 :call "vs.jit-wasm/w5-t1-frame-key"] [7 :const 127]]]
+cost none :callee 2
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

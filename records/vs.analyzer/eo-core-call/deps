@@ -1,0 +1,6 @@
+=
+vs.analyzer/eo-bare-name
+vs.analyzer/eo-class-call
+vs.analyzer/eo-core-class
+vs.analyzer/eo-intrinsic-class
+vs.macros/defn-core

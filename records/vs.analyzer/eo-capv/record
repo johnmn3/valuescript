@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/eo-capv
+source src/vs/analyzer.vs
+span sha256:6694be3cf6a5c789c6a2c5725d4304d5df83d6a93c19a91f697633eee13bbcc5 24
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-capv" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

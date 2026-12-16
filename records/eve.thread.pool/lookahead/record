@@ -3,7 +3,7 @@ name eve.thread.pool/lookahead
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:43a28dcbc78d28ea38e01e3b4ecdc68d31314793224a37b6e41f6877527dfadd 291
 module meta meta.wasm sha256:73a101ff66782d023fe4c4b13c08b2a37e1ff9094e635654bb89e9241278c679 975 kind=0
-module fn fn.wasm sha256:36d27290a31fb51c0efcf0c02967af2226cb043de1e7c15691d29c41bf14424b 1052 kind=1 arity=65
+module fn fn.wasm sha256:50d9f7faacfb049e65c5169b411ea09110970a691106f22c2480ae2603ff6e7c 1060 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/lookahead"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,8 @@ leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "\x02:size"
 leaf fn 11 "vs.core/num-add"
 inline eve.thread-host/parallelism
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/lookahead" ["p"] [1 :op "+" ["raw" "raw"] [2 :const 2] [3 :if [4 :any "no-axiom contains?"] [5 :call "eve.thread-host/parallelism"] [6 :let "r__gdf1665817216_1" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1665817216_1"]]]]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

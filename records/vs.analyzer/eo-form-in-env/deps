@@ -1,0 +1,15 @@
+get
+nil?
+reset!
+vs.analyzer-scope/nsc-new
+vs.analyzer/eo-env-frame!
+vs.analyzer/eo-fn-lit?
+vs.analyzer/eo-fuel
+vs.analyzer/eo-inline-fn
+vs.analyzer/eo-label!
+vs.analyzer/eo-ns
+vs.analyzer/eo-self
+vs.analyzer/eo-settle!
+vs.analyzer/eo-walk
+vs.core/rt-drop-own
+vs.macros/defn-core

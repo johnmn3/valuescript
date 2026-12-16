@@ -1,0 +1,62 @@
+# The re-check of batch 10's corrected vn3 pin: the u3 tests alone, in one fresh dev-image session.
+# 2026-12-12, 1:03:48-1:05:55 AM ET: rc=0 wall=127s (no native compile).
+# Tree: ts/unit-3 at 05317b7af (the section is src/vs/analyzer.vs lines 7550-9765, as at 0e1cb6728).
+# Image and command: session-roster67.txt's; 321 framed `eval` requests; no scan.
+
+## 1. requests after the section (each line one eval; `ns X` is (in-ns 'X); `forms F` is one eval per top-level form)
+forms shim.vs
+forms eo4b.vs
+forms eo5.vs
+forms eo6.vs
+raw (reset! eo-table nil)
+forms t/eff.vs
+raw (do (representative-rows) (tsh-report "representative-rows"))
+raw (do (cells-through-params-and-vars) (tsh-report "cells-through-params-and-vars"))
+raw (do (latent-rows-instantiate-at-the-call) (tsh-report "latent-rows-instantiate-at-the-call"))
+raw (do (unknown-callees-are-any) (tsh-report "unknown-callees-are-any"))
+raw (do (a-frame-local-cell-is-masked) (tsh-report "a-frame-local-cell-is-masked"))
+raw (do (multi-arity-rows-are-per-arity) (tsh-report "multi-arity-rows-are-per-arity"))
+raw (do (the-gates-answers-are-reproduced) (tsh-report "the-gates-answers-are-reproduced"))
+raw (do (the-deliberate-differences) (tsh-report "the-deliberate-differences"))
+raw (do (summary-lines-round-trip) (tsh-report "summary-lines-round-trip"))
+raw (do (the-line-text-is-fixed) (tsh-report "the-line-text-is-fixed"))
+raw (do (the-intrinsic-roster) (tsh-report "the-intrinsic-roster"))
+raw (do (a-bare-leaf-reads-its-namespaces-row) (tsh-report "a-bare-leaf-reads-its-namespaces-row"))
+raw (do (a-bare-core-leaf-reads-vs-cores-row) (tsh-report "a-bare-core-leaf-reads-vs-cores-row"))
+raw (str "TABLE-NIL " (nil? (deref an/eo-table)))
+forms t/own.vs
+raw (do (param-modes-and-results) (tsh-report "param-modes-and-results"))
+raw (do (a-recursive-group-reaches-a-fixed-point) (tsh-report "a-recursive-group-reaches-a-fixed-point"))
+raw (do (binding-classes) (tsh-report "binding-classes"))
+raw (do (a-returned-binding-makes-a-fresh-result) (tsh-report "a-returned-binding-makes-a-fresh-result"))
+raw (do (own-of-and-param-use) (tsh-report "own-of-and-param-use"))
+raw (do (every-fn-answers-clojures) (tsh-report "every-fn-answers-clojures"))
+forms t/cm_pre.vs
+forms t/cm.vs	(def modi-src	;; the relative pin
+raw (do (the-modi-state-is-local) (tsh-report "the-modi-state-is-local"))
+raw (str (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/step")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/modi-shape")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/new-st")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/grew")))
+
+## 2. answers (every answer that is not a bare `-`). No E row.
+R 229  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+R 272 representative-rows: 14 passed, 0 failed []
+R 273 cells-through-params-and-vars: 5 passed, 0 failed []
+R 274 latent-rows-instantiate-at-the-call: 6 passed, 0 failed []
+R 275 unknown-callees-are-any: 8 passed, 0 failed []
+R 276 a-frame-local-cell-is-masked: 6 passed, 0 failed []
+R 277 multi-arity-rows-are-per-arity: 2 passed, 0 failed []
+R 278 the-gates-answers-are-reproduced: 38 passed, 0 failed []
+R 279 the-deliberate-differences: 4 passed, 0 failed []
+R 280 summary-lines-round-trip: 36 passed, 0 failed []
+R 281 the-line-text-is-fixed: 4 passed, 0 failed []
+R 282 the-intrinsic-roster: 65 passed, 0 failed []
+R 283 a-bare-leaf-reads-its-namespaces-row: 5 passed, 0 failed []
+R 284 a-bare-core-leaf-reads-vs-cores-row: 3 passed, 0 failed []
+R 285 TABLE-NIL true
+R 306 param-modes-and-results: 8 passed, 0 failed []
+R 307 a-recursive-group-reaches-a-fixed-point: 1 passed, 0 failed []
+R 308 binding-classes: 9 passed, 0 failed []
+R 309 a-returned-binding-makes-a-fresh-result: 1 passed, 0 failed []
+R 310 own-of-and-param-use: 10 passed, 0 failed []
+R 311 every-fn-answers-clojures: 6 passed, 0 failed []
+R 320 the-modi-state-is-local: 9 passed, 0 failed []
+R 321 ["effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk" "own 2 b,s -> alias:0.code.@"]["effect 1 alloc,read-cell,write-cell" "own 1 c -> fresh"]["effect 1 alloc" "own 1 c -> fresh"]["effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth" "own 1 b -> shared"]

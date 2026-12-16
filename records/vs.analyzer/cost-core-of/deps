@@ -1,0 +1,10 @@
+=
+count
+not
+vs.analyzer/cost-anode
+vs.analyzer/cost-core
+vs.analyzer/cost-list
+vs.analyzer/cost-ty
+vs.analyzer/ty-slot-types
+vs.core/rt-drop-own
+vs.macros/defn-core

@@ -1,25 +1,31 @@
 vs-record 1
 name vs.wasm.backend/d-emit-as-boxed
 source src/vs/wasm/backend.vs
-span sha256:f0183cd6464bf77b3f113a1d6a04d89023204b9ea99dca50961a55c0540d6d09 637
-module fn fn.wasm sha256:d23bac6a7cdec1dd20b867cabd59fc7869117e5679c04e36d858a3a058989b53 1365 kind=1
+span sha256:77be1a07be435aa0b7d99901a93b3947b40de6a69e728343cdbbcab8cb90cce6 761
+module fn fn.wasm sha256:87130a50c6c3ee7591ef2e2fbff9045c13e579dd5e907242e07849a77438e4d1 1556 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed"
 leaf fn 2 "vs.compiler-utils/pair-form"
 leaf fn 3 "vs.compiler-utils/pair-mt"
-leaf fn 4 "vs.jit-wasm/boolbox-abi"
-leaf fn 5 "vs.wasm.backend/host-type"
-leaf fn 6 "lookup-value"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 9 "vs.jit-wasm/boxnil-fi"
-leaf fn 10 "vs.jit-wasm/boxbool-fi"
-leaf fn 11 "vs.compiler-utils/dsl-list1"
-leaf fn 12 "vs.wasm.backend/callee"
-leaf fn 13 "vs.compiler-utils/dsl-list*"
-leaf fn 14 "vs.compiler-utils/pair"
-leaf fn 15 "vs.wasm.backend/d-coerce"
+leaf fn 4 "vs.jit-wasm/w5-rung-type?"
+leaf fn 5 "w5-emit-as-boxed"
+leaf fn 6 "vs.jit-wasm/w5-unboxed-refuse!"
+leaf fn 7 "vs.jit-wasm/boolbox-abi"
+leaf fn 8 "vs.wasm.backend/host-type"
+leaf fn 9 "lookup-value"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 12 "vs.jit-wasm/boxnil-fi"
+leaf fn 13 "vs.jit-wasm/boxbool-fi"
+leaf fn 14 "vs.compiler-utils/dsl-list1"
+leaf fn 15 "vs.wasm.backend/callee"
+leaf fn 16 "vs.compiler-utils/dsl-list*"
+leaf fn 17 "vs.compiler-utils/pair"
+leaf fn 18 "vs.wasm.backend/d-coerce"
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-as-boxed" ["cx" "node" "env" "target"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "r" [5 :call "vs.wasm.backend/d-emit-typed" [6 :var "cx"] [7 :var "node"] [8 :var "env"]] [9 :let "form" [10 :call "vs.compiler-utils/pair-form" [11 :var "r"]] [12 :let "produced" [13 :call "vs.compiler-utils/pair-mt" [14 :var "r"]] [15 :let "_ub" [16 :if [17 :call "vs.jit-wasm/w5-rung-type?" [18 :var "produced"]] [19 :call "vs.jit-wasm/w5-unboxed-refuse!" [20 :const :other]] [21 :const nil]] [22 :let "k" [23 :if [24 :let "and__0" [25 :call "vs.jit-wasm/boolbox-abi" [26 :var "mb"]] [27 :if [28 :var "and__0"] [29 :let "and__1" [30 :any "no-axiom ="] [31 :if [32 :var "and__1"] [33 :any "no-axiom ="] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :call "vs.jit-wasm/w5-nilbool-kind" [37 :var "node"] [38 :var "env"]] [39 :const 0]] [40 :if [41 :any "no-axiom >"] [42 :call "vs.compiler-utils/pair" [43 :call "vs.wasm.backend/canon-box-form" [44 :var "cx"] [45 :var "form"] [46 :var "k"]] [47 :var "target"]] [48 :call "vs.compiler-utils/pair" [49 :call "vs.wasm.backend/d-coerce" [50 :var "cx"] [51 :var "form"] [52 :var "produced"] [53 :var "target"]] [54 :var "target"]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

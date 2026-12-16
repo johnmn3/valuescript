@@ -1,0 +1,39 @@
+vs-record 1
+name vs.cost.infer/lf-text
+source src/vs/cost/infer.vs
+span sha256:af2dd86bb2432b757981e397de3838f71125c7b787a6f9775536a47200221948 172
+module fn fn.wasm sha256:c81b3a97b7bf51cc74fe1c6c67243f2a7d8247f3b7e78ac902a1dcc47f0369cd 1316 kind=1
+module clo-e666c47bfa66782c clo-e666c47bfa66782c.wasm sha256:73eeb09f719604424e1880f97b05fed20791b24181bf1feecb4bb286831f58ac 578 kind=1 cid=clo-e666c47bfa66782c capc=1 argc=1
+leaf fn 0 "\x02:const"
+leaf fn 1 "get"
+leaf fn 2 "nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "str"
+leaf fn 5 "/"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "clo-e666c47bfa66782c"
+leaf fn 9 "\x02:coef"
+leaf fn 10 "vs.cost.infer/m-keys"
+leaf fn 11 "vs.cost.infer/v-sort"
+leaf fn 12 "vs.cost.infer/v-map"
+leaf fn 13 "vs.cost.infer/v-cat"
+leaf fn 14 "vs.cost.infer/v-of"
+leaf fn 15 "count"
+leaf fn 16 ""
+leaf fn 17 " "
+leaf fn 18 "vs.core/rt-drop-own"
+leaf clo-e666c47bfa66782c 0 ":"
+leaf clo-e666c47bfa66782c 1 "\x02:coef"
+leaf clo-e666c47bfa66782c 2 "get"
+leaf clo-e666c47bfa66782c 3 "nth"
+leaf clo-e666c47bfa66782c 4 "values-equal"
+leaf clo-e666c47bfa66782c 5 "str"
+leaf clo-e666c47bfa66782c 6 "/"
+inline vs.cost.infer/rat-text
+inline vs.cost.infer/v-join
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/lf-text" ["x"] [1 :call "vs.cost.infer/v-join" [2 :const :other] [3 :call "vs.cost.infer/v-cat" [4 :any "vector-items"] [5 :call "vs.cost.infer/v-map" [6 :fn []] [7 :call "vs.cost.infer/v-sort" [8 :call "vs.cost.infer/m-keys" [9 :any "no-axiom get"]]]]]]]
+cost none :any 4
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

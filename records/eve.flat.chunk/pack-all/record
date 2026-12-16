@@ -3,7 +3,7 @@ name eve.flat.chunk/pack-all
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3d8457c4c3358005e5c0d95dd28759f5a778db00538c579120ce2dbef249dba6 2067
 module meta meta.wasm sha256:f31fc05649447e4c84dc1c6d2b292cf176f50f73890bc06c4eb6670683c8efb7 1677 kind=0
-module fn fn.wasm sha256:07d746a49d17b765a36ba349ce461d67d63936a79abf0db45ee81b3006c3b34a 3114 kind=1 arity=65
+module fn fn.wasm sha256:e9f50e6245b2a6cb6bf45797135b0f7b2ca088eecd6dd376efbb865b6f19c494 2123 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pack-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,21 +34,20 @@ leaf fn 9 "vs.core/rt-count-raw"
 leaf fn 10 "vs.core/char-count"
 leaf fn 11 "clo-6f8cf575803a3c80"
 leaf fn 12 "transient"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "=="
-leaf fn 15 "persistent!"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "subvec"
-leaf fn 19 "eve.flat.chunk/pack-rep"
-leaf fn 20 "eve.flat.chunk/byte-len"
-leaf fn 21 "eve.flat.chunk/CHUNK-TARGET"
-leaf fn 22 "lookup-value"
-leaf fn 23 "vs.core/num-le"
-leaf fn 24 "vs.core/num-quot"
-leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "vs.core/rt-conj-door"
-leaf fn 27 "vs.core/prog--conj!--2"
+leaf fn 13 "persistent!"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "subvec"
+leaf fn 16 "eve.flat.chunk/pack-rep"
+leaf fn 17 "eve.flat.chunk/byte-len"
+leaf fn 18 "eve.flat.chunk/CHUNK-TARGET"
+leaf fn 19 "lookup-value"
+leaf fn 20 "vs.core/num-le"
+leaf fn 21 "vs.core/num-quot"
+leaf fn 22 "vs.core/rt-conj-door"
+leaf fn 23 "vs.core/prog--conj!--2"
 inline eve.flat.chunk/pack-rep
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/pack-all" ["values"] [1 :let "rows" [2 :any "no-axiom vec"] [3 :if [4 :any "no-axiom empty?"] [5 :any "vector-items"] [6 :let "reps" [7 :any "no-axiom mapv"] [8 :let "n" [9 :any "count-receiver"] [10 :let "fits?" [11 :fn []] [12 :loop [["from" [13 :any "no-axiom vs.core/num-long"]] ["out" [14 :any "no-axiom clojure.core/transient"]]] [15 :if [16 :any "no-axiom =="] [17 :any "no-axiom clojure.core/persistent!"] [18 :let "remaining" [19 :op "-" ["raw" "raw"] [20 :var "n"] [21 :var "from"]] [22 :let "k" [23 :any "no-axiom vs.core/num-long"] [24 :recur [25 :op "+" ["raw" "raw"] [26 :var "from"] [27 :var "k"]] [28 :let "t__tdf1909223096_0" [29 :var "out"] [30 :let "x__tdf1909223096_0" [31 :call "eve.flat.chunk/pack-rep" [32 :any "no-axiom subvec"]] [33 :let "r__tdf1909223096_0" [34 :any "no-axiom vs.core/rt-conj-door"] [35 :if [36 :any "no-axiom vs.core/rt-same?"] [37 :var "r__tdf1909223096_0"] [38 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

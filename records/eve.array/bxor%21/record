@@ -3,7 +3,7 @@ name eve.array/bxor!
 source vendor/eve/src/eve/array.cljc
 span sha256:f3b6cb6ebf26cb0f6d254c465fd9ee43b16864b1028b3aed8d1394f5a8c3f1db 241
 module meta meta.wasm sha256:ea9210145b7b66d8cef4510682c9da52dfabe4c3aeb642fa12b12c4184aeb7bb 889 kind=0
-module fn fn.wasm sha256:14162bebf9c8a561f6c8df21f5873343ff74a7f4f741555dfbed6c3ae7aed1ec 1662 kind=1 arity=67
+module fn fn.wasm sha256:bad2a8c063c1a7e38a06ce620ae513dda2e50fc99dd19afd2bc8f370154172ce 1670 kind=1 arity=67
 leaf meta 0 "eve.array/bxor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,5 +51,8 @@ leaf fn 24 "vs.core/rt-ptc-call3"
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-int32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/bxor!" ["arr" "idx" "mask"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

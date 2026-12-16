@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/eo-bind
+source src/vs/analyzer.vs
+span sha256:5cdff45d3b9403e4eb3f1597661c425652926b27330646764b41c86146ebec5f 1054
+module fn fn.wasm sha256:f08da17796d723cdaa0676afe0a4bf8931413177ebec40a06da9c8c912393f10 2626 kind=1
+leaf fn 0 "vs.analyzer/eo-binds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "conj"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.macros/add-binding-locals"
+leaf fn 8 "vs.analyzer/eo-pat-as"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "&"
+leaf fn 12 "values-equal"
+leaf fn 13 "identity"
+leaf fn 14 "?"
+leaf fn 15 "vs.analyzer/eo-ext"
+leaf fn 16 "vs.analyzer/eo-join"
+inline vs.analyzer/eo-pat-rest
+inline vs.analyzer/f1-locals0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-bind" ["env" "pat" "v" "rec?"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "op do"] [4 :if [5 :let "or__0" [6 :any "no-axiom form-vector?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom form-map?"]]] [11 :let "names" [12 :call "vs.macros/add-binding-locals" [13 :var "pat"] [14 :call "vs.analyzer/f1-locals0"]] [15 :let "as" [16 :call "vs.analyzer/eo-pat-as" [17 :var "pat"]] [18 :let "rst" [19 :call "vs.analyzer/eo-pat-rest" [20 :var "pat"]] [21 :let "part" [22 :call "vs.analyzer/eo-ext" [23 :var "v"] [24 :const :other]] [25 :let "both" [26 :call "vs.analyzer/eo-join" [27 :var "v"] [28 :var "part"]] [29 :let "n" [30 :any "no-axiom form-count"] [31 :loop [["i" [32 :const 0]] ["e" [33 :var "env"]]] [34 :if [35 :any "no-axiom <"] [36 :let "nm" [37 :any "no-axiom form-nth"] [38 :recur [39 :any "no-axiom +"] [40 :op "conj" ["any" "any"] [41 :any "conj-receiver"] [42 :if [43 :any "no-axiom ="] [44 :var "v"] [45 :if [46 :any "no-axiom ="] [47 :var "both"] [48 :var "part"]]]]]] [49 :var "e"]]]]]]]]] [50 :var "env"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

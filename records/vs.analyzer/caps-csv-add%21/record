@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/caps-csv-add!
+source src/vs/analyzer.vs
+span sha256:fa10c080f56891c33557f463ae176908d7bc8fcd37947b4bf22f4d01102b625f 427
+module fn fn.wasm sha256:4735f9c005b28b186e2aa880ddd8d0b72c4344f286f4ba0e4f27c27e1a1fb458 1959 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "subs"
+leaf fn 2 "conj"
+leaf fn 3 ","
+leaf fn 4 "vs.analyzer/eo-capv"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 ""
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "reset!"
+inline vs.analyzer/caps-has?
+inline vs.analyzer/eo-split
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/caps-csv-add!" ["csv" "path"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "parts" [5 :call "vs.analyzer/eo-split" [6 :var "csv"] [7 :const :other]] [8 :any "op do"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

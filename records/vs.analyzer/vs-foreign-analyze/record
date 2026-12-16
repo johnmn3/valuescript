@@ -2,13 +2,26 @@ vs-record 1
 name vs.analyzer/vs-foreign-analyze
 source src/vs/analyzer.vs
 span sha256:dcb51bd6d3a8b787d7e8d1db2c3a56794fd9d24c080fa4b7a926e7c5d19fd71d 391
-module fn fn.wasm sha256:758d373520f427749457f57a9aa4cd5c7cffb97b0193afb2cfe61673a887b311 854 kind=1
+module fn fn.wasm sha256:5c4df6766b6fbe85ab2af328bc56c2c4f42ef1c28a49532dca3896fb41ecc2c7 1681 kind=1
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsc-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "form-count"
 leaf fn 4 "vs.analyzer-scope/nsmod-set-bound!"
-leaf fn 5 "vs.analyzer/vs-analyze"
-leaf fn 6 "vs.analyzer/accumulator-push"
+leaf fn 5 "vs.analyzer/f1-walk-q"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer-scope/sc-parent"
+leaf fn 9 "vs.analyzer/f1-top-name"
+leaf fn 10 "vs.analyzer/vs-analyze-root"
+leaf fn 11 "vs.analyzer-scope/nsc-name"
+leaf fn 12 "/"
+leaf fn 13 "str"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/accumulator-push"
+inline vs.analyzer/vs-analyze
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/vs-foreign-analyze" ["acc" "wm" "fb" "scope" "opts"] [1 :let "mctx" [2 :call "vs.analyzer-scope/nsc-new" [3 :call "vs.analyzer-scope/nsmod-ns" [4 :var "wm"]]] [5 :let "forms" [6 :any "no-axiom form-nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :any "op do"]]]]]
+cost none :callee 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

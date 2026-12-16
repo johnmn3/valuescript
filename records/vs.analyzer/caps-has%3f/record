@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/caps-has?
+source src/vs/analyzer.vs
+span sha256:457862430ccdbaa577fbfc2189c401dd863b0290aeca7e66ae82c0facec0ff08 112
+module fn fn.wasm sha256:004676a77bd97c6ba5083dbf0f51e14809c2cbbe44d3a3b448a454c0b99bf69d 614 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/caps-has?" ["v" "c"] [1 :loop [["k" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :recur [9 :any "no-axiom +"]]] [10 :const :other]]]]
+cost none :any 4
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

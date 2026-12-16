@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2b95cd0c0c023b7399ba2fa24c9df9cfe81a69ede1082d8106d6b596b9490dfc 878
 module meta meta.wasm sha256:a63b545039b959f4d18f35e2e18fac3b2d52997669a11385f3b4bd4649ba65fe 1016 kind=0
-module fn fn.wasm sha256:68c16a27f32967ea21350c2ad41af99622a791d432164f2032f63190b66a3158 39338 kind=1 arity=66
+module fn fn.wasm sha256:9a453ed6b3527523b6f845c11f703888ef288eb5ba782fc4412f0b79aa4333f3 39101 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,24 +29,26 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "flat chunk: a scalar tag this reader does not size"
-leaf fn 11 "\x02:type"
-leaf fn 12 "\x02:eve.flat.chunk/bad-tag"
-leaf fn 13 "\x02:tag"
-leaf fn 14 "\x02:offset"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.core/num-ulong"
-leaf fn 19 "vs.core/num-long"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "flat chunk: a scalar tag this reader does not size"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:eve.flat.chunk/bad-tag"
+leaf fn 12 "\x02:tag"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/num-ulong"
+leaf fn 18 "vs.core/num-long"
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 inline eve.flat-io/varint
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/scalar-len" ["b" "i"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

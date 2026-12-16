@@ -1,0 +1,12 @@
++
+<
+conj
+count
+deref
+nth
+reset!
+some?
+vs.analyzer/cost-cert-rows
+vs.cost.infer/cert-rows
+vs.macros/defn-core
+vs.macros/when-core

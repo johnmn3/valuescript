@@ -3,7 +3,7 @@ name eve.set/collect-retire-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:89dcd93bbae9b7ee6cdb1a0df309ab6602618c3c21f794982a210ab75cf3a5c9 834
 module meta meta.wasm sha256:fe882afb390391eec8920cf8ca12cb1cd2865abb50dd1160f64bdc5b21947ab6 968 kind=0
-module fn fn.wasm sha256:3574e23fcdab36ad907c4a88c54240a159eb71a04a2644717fc854ab15e879d5 4124 kind=1 arity=66
+module fn fn.wasm sha256:ade6ee01773031de8362386b29880c6a6cf6a1ac80abbb8433ba714b2cffdb1b 3831 kind=1 arity=66
 leaf meta 0 "eve.set/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,24 +30,26 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "number?"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "mmap/load-i32"
-leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 13 "transient"
-leaf fn 14 "volatile!"
-leaf fn 15 "eve.set/eve-hash-set?"
-leaf fn 16 "eve.set/collect-hamt-diff-offsets"
-leaf fn 17 "eve.set/collect-hamt-offsets"
-leaf fn 18 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 19 "vs.core/num-not-equals"
-leaf fn 20 "deref"
-leaf fn 21 "conj!"
-leaf fn 22 "vreset!"
-leaf fn 23 "persistent!"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "mmap/i32"
+leaf fn 10 "mmap/load-i32"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 12 "transient"
+leaf fn 13 "volatile!"
+leaf fn 14 "eve.set/eve-hash-set?"
+leaf fn 15 "eve.set/collect-hamt-diff-offsets"
+leaf fn 16 "eve.set/collect-hamt-offsets"
+leaf fn 17 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 18 "vs.core/num-not-equals"
+leaf fn 19 "deref"
+leaf fn 20 "conj!"
+leaf fn 21 "vreset!"
+leaf fn 22 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/read-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/collect-retire-diff-offsets" ["old-set" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :let "result" [13 :any "no-axiom clojure.core/volatile!"] [14 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

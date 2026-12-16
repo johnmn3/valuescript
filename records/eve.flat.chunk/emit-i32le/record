@@ -5,7 +5,7 @@ span sha256:a8d40ee6fc901e4775e15fd3d898da15d586c54606a52a6c4065e0d57779c33d 228
 module meta meta.wasm sha256:b4887224dc2829ffc0553fc746dd7f3bb615258c983d66fa53a869785c6c5b37 816 kind=0
 module value value.wasm sha256:aa8fb81c127a57cdf771d70e226cb14693909306cf642bc80a44c3e60df87fbf 520 kind=2
 module meta.1 meta.1.wasm sha256:3d3ba667a945edb6ae972f56e0382f1a73fff86c6ff73d11b1eea41c8abf05ac 702 kind=0
-module fn fn.wasm sha256:3be7e638e8f0c83aa83643811d000cc4036d3b508742b0dc12c8cf7f231f8ffc 12674 kind=1 arity=66
+module fn fn.wasm sha256:8e2510453090c7bc6165077164c47ce327c0d673828fb261bb598b5b112d7544 15606 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-i32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,16 +52,18 @@ leaf fn 9 "vs.core/num-max"
 leaf fn 10 "byte-array"
 leaf fn 11 "vs.core/rt-scope-open-mark"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "vs.core/num-double"
-leaf fn 16 "aget"
-leaf fn 17 "aset"
-leaf fn 18 "vs.core/rt-drop-own"
-leaf fn 19 "vs.core/rt-reset-door"
-leaf fn 20 "vs.core/prog--reset!--2"
-leaf fn 21 "vs.core/num-ubyte"
-leaf fn 22 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-double"
+leaf fn 14 "aget"
+leaf fn 15 "aset"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/rt-drop-own"
+leaf fn 18 "vs.core/rt-reset-door"
+leaf fn 19 "vs.core/prog--reset!--2"
+leaf fn 20 "vs.core/num-ubyte"
+leaf fn 21 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/emit-i32le" ["out" "v"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

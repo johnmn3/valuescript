@@ -3,7 +3,7 @@ name eve.thread.descriptor/reassignment
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:da4859e15c0b92f3eaabd62c35d46b3b5a306dc6ee0b438ede02696eafcfba6a 337
 module meta meta.wasm sha256:3fe367cd2e187afb9d2716f212d656df10b58731d6c5359bba50c2cde11f54f8 1039 kind=0
-module fn fn.wasm sha256:9419f6a91f205465e5387d33aaca0e238f9c4d346de1ce403988233614c0d247 1168 kind=1 arity=65
+module fn fn.wasm sha256:72e75ccdde1959ec9a56ee0d3805093c4946d0183398328a44ccf7e459228cb2 1176 kind=1 arity=65
 leaf meta 0 "eve.thread.descriptor/reassignment"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,8 @@ leaf fn 5 "\x02:free"
 leaf fn 6 "\x02:running"
 leaf fn 7 "\x02:blocked"
 leaf fn 8 "\x02:restart"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.descriptor/reassignment" ["d"] [1 :let "case__0" [2 :let "r__gdf897376932_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf897376932_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :const :other] [11 :if [12 :let "or__0" [13 :any "no-axiom vs.core/num-equals"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom vs.core/num-equals"]]] [18 :const :other] [19 :const nil]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

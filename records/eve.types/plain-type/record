@@ -48,5 +48,8 @@ leaf fn 20 "resolve"
 leaf fn 21 "\x01defmethod"
 leaf fn 22 "vs.core/rt-vec-lit"
 inline eve.deftype-proto.sio/print-method-form
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.types/plain-type" ["_env" "type-name" "fields" "parsed"] [1 :let "vec__0" [2 :call "eve.deftype-proto.sio/plain-renames" [3 :var "fields"] [4 :var "parsed"] [5 :const nil]] [6 :let "fields'1" [7 :any "no-axiom clojure.core/nth"] [8 :let "parsed'1" [9 :any "no-axiom clojure.core/nth"] [10 :let "impls" [11 :call "eve.types/translate-protos" [12 :var "parsed'1"] [13 :var "type-name"]] [14 :any "no-axiom clojure.core/seq"]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

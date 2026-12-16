@@ -1,0 +1,12 @@
+=
+conj
+deref
+get
+reduce
+some?
+str
+vs.analyzer/cost-dump-onto
+vs.analyzer/ty-env
+vs.analyzer/ty-order
+vs.analyzer/ty-sort-texts
+vs.macros/defn-core

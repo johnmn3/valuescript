@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/eo-meta-mark
+source src/vs/analyzer.vs
+span sha256:4c01eaf934b29de4443f907d46db049538c14a8de581d31925744451a2a6362c 773
+module fn fn.wasm sha256:d7c4c0f8bf18e449c26b67d00af11455e8a8ddccfdec7c665c90e34a4970e8e9 2629 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "name"
+leaf fn 5 ""
+leaf fn 6 "impure"
+leaf fn 7 "pure"
+leaf fn 8 "vs.analyzer/eo-meta-mark"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-meta-mark" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]] ["out" [8 :const nil]]] [9 :if [10 :any "no-axiom <"] [11 :let "k" [12 :any "no-axiom form-nth"] [13 :let "v" [14 :any "no-axiom form-nth"] [15 :let "on" [16 :if [17 :any "no-axiom nil?"] [18 :const :other] [19 :any "no-axiom not"]] [20 :let "kn" [21 :if [22 :any "no-axiom reader-keyword?"] [23 :any "op interop-prop"] [24 :const :other]] [25 :recur [26 :any "no-axiom +"] [27 :if [28 :if [29 :var "on"] [30 :any "no-axiom ="] [31 :const :other]] [32 :const :other] [33 :if [34 :if [35 :var "on"] [36 :if [37 :any "no-axiom ="] [38 :any "no-axiom nil?"] [39 :const :other]] [40 :const :other]] [41 :const :other] [42 :var "out"]]]]]]]] [43 :var "out"]]] [44 :if [45 :any "no-axiom form-list?"] [46 :loop [["i'1" [47 :const 0]] ["out'1" [48 :const nil]]] [49 :if [50 :any "no-axiom <"] [51 :let "m" [52 :call "vs.analyzer/eo-meta-mark" [53 :any "no-axiom form-nth"]] [54 :recur [55 :any "no-axiom +"] [56 :if [57 :any "no-axiom ="] [58 :var "out'1"] [59 :if [60 :any "no-axiom nil?"] [61 :var "out'1"] [62 :var "m"]]]]] [63 :var "out'1"]]] [64 :const nil]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

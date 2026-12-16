@@ -1,0 +1,59 @@
+vs-record 1
+name vs.analyzer/eo-oc-let
+source src/vs/analyzer.vs
+span sha256:7fcc73cd9974c0434f03b2d1e0d2fa4edb08a3201f6f6ad3e4aeb65d8aded200 3145
+module fn fn.wasm sha256:4c12e68bcc71f0d2d0f08d1008211469e886c9f819680fdf253e3e35d7e46745 7798 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.analyzer/eo-oc-cand?"
+leaf fn 4 "name"
+leaf fn 5 "conj"
+leaf fn 6 "identity"
+leaf fn 7 "count"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/eo-oc-bad"
+leaf fn 10 "lookup-value"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/eo-oc-memo"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.macros/add-binding-locals"
+leaf fn 16 "deref"
+leaf fn 17 "nth"
+leaf fn 18 "*"
+leaf fn 19 "vs.analyzer/eo-oc-check"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "transient"
+leaf fn 22 "clojure.core"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "vs.analyzer/reader-map"
+leaf fn 28 "vs.analyzer/eo-oc-made"
+leaf fn 29 "vs.analyzer/eo-oc-vars"
+leaf fn 30 "vs.analyzer/eo-oc-rw"
+leaf fn 31 "vs.analyzer/eo-trace-on"
+leaf fn 32 "VS_OWN_TRACE"
+leaf fn 33 "System/getenv"
+leaf fn 34 "1"
+leaf fn 35 "owned cell "
+leaf fn 36 " "
+leaf fn 37 "str"
+leaf fn 38 "VS_OWN_TRACE "
+leaf fn 39 "println"
+inline vs.analyzer/eo-bare-sym-name
+inline vs.analyzer/eo-oc-bad!
+inline vs.analyzer/eo-oc-body
+inline vs.analyzer/eo-trace!
+inline vs.analyzer/eo-trace?
+inline vs.analyzer/eo-vhas?
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-oc-let" ["x" "ns"] [1 :let "bv" [2 :any "no-axiom form-nth"] [3 :let "nb" [4 :any "no-axiom form-count"] [5 :loop [["p" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "b" [10 :any "no-axiom form-nth"] [11 :let "P" [12 :call "vs.analyzer/eo-bare-sym-name" [13 :var "b"]] [14 :let "lit" [15 :any "no-axiom form-nth"] [16 :let "K" [17 :if [18 :if [19 :any "no-axiom nil?"] [20 :const :other] [21 :any "no-axiom form-map?"]] [22 :loop [["i" [23 :const 0]] ["out" [24 :op "vector" []]]] [25 :if [26 :any "no-axiom <"] [27 :recur [28 :any "no-axiom +"] [29 :let "k" [30 :any "no-axiom form-nth"] [31 :if [32 :if [33 :any "no-axiom reader-keyword?"] [34 :call "vs.analyzer/eo-oc-cand?" [35 :any "no-axiom form-nth"] [36 :var "ns"]] [37 :const :other]] [38 :any "conj-receiver"] [39 :var "out"]]]] [40 :var "out"]]] [41 :op "vector" []]] [42 :let "O" [43 :if [44 :any "no-axiom ="] [45 :op "vector" []] [46 :any "op do"]] [47 :if [48 :any "no-axiom ="] [49 :recur [50 :any "no-axiom +"]] [51 :let "lit2" [52 :call "vs.analyzer/reader-map" [53 :loop [["i'1" [54 :const 0]] ["a" [55 :call "vs.analyzer/reader-accum-new"]]] [56 :if [57 :any "no-axiom <"] [58 :let "k'1" [59 :any "no-axiom form-nth"] [60 :let "v" [61 :any "no-axiom form-nth"] [62 :let "v2" [63 :if [64 :if [65 :any "no-axiom reader-keyword?"] [66 :call "vs.analyzer/eo-vhas?" [67 :var "O"] [68 :any "op interop-prop"]] [69 :const :other]] [70 :call "vs.analyzer/zh-l" [71 :call "vs.analyzer/accumulator-2" [72 :any "no-axiom form-nth"] [73 :call "vs.analyzer/zh-l" [74 :call "vs.analyzer/accumulator-2" [75 :call "vs.analyzer/zh-sym" [76 :const :other]] [77 :any "no-axiom form-nth"]]]]] [78 :var "v"]] [79 :recur [80 :any "no-axiom +"] [81 :call "vs.analyzer/reader-accum-push" [82 :call "vs.analyzer/reader-accum-push" [83 :var "a"] [84 :var "k'1"]] [85 :var "v2"]]]]]] [86 :var "a"]]]] [87 :let "_" [88 :any "no-axiom reset!"] [89 :let "_'1" [90 :any "no-axiom reset!"] [91 :let "bv2" [92 :call "vs.analyzer/make-vector" [93 :loop [["q" [94 :const 0]] ["a'1" [95 :call "vs.analyzer/reader-accum-new"]]] [96 :if [97 :any "no-axiom <"] [98 :recur [99 :any "no-axiom +"] [100 :call "vs.analyzer/reader-accum-push" [101 :call "vs.analyzer/reader-accum-push" [102 :var "a'1"] [103 :any "no-axiom form-nth"]] [104 :if [105 :any "no-axiom ="] [106 :var "lit2"] [107 :if [108 :any "no-axiom <"] [109 :call "vs.analyzer/eo-oc-rw" [110 :any "no-axiom form-nth"] [111 :var "P"] [112 :var "O"] [113 :var "ns"]] [114 :any "no-axiom form-nth"]]]]] [115 :var "a'1"]]]] [116 :let "body" [117 :loop [["i'2" [118 :const 2]] ["a'2" [119 :call "vs.analyzer/accumulator-2" [120 :any "no-axiom form-nth"] [121 :var "bv2"]]]] [122 :if [123 :any "no-axiom <"] [124 :recur [125 :any "no-axiom +"] [126 :call "vs.analyzer/reader-accum-push" [127 :var "a'2"] [128 :call "vs.analyzer/eo-oc-rw" [129 :any "no-axiom form-nth"] [130 :var "P"] [131 :var "O"] [132 :var "ns"]]]] [133 :var "a'2"]]] [134 :any "op do"]]]]]]]]]]]] [135 :const nil]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

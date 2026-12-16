@@ -1479,7 +1479,9 @@
   ;; does before it routes here; a frame that names no def (arm (1)'s wrapper over a root, slot 49 at 0) clears the slot
   ;; facts' name, the ^:unboxed claim and the instances' def. Under `link`, `session` and `pair` arm (1b) is a fn def's first
   ;; frame, so def-module-for alone would leave the def unnamed there (read 2026-12-12, boot.vs 676-698)
-  (vs.jit-wasm/w5-frame-def-set! (vs.jit-wasm/uni-self-name-off mb) irfn)
+  ;; the slot read as the nameId NUMBER (uni-self-name-id), as def-module-for passes it — read as a value it is the name's
+  ;; string, and w5-frame-def-set! threw on it in every arm (1b) frame
+  (vs.jit-wasm/w5-frame-def-set! (vs.jit-wasm/uni-self-name-id mb) irfn)
   (if (uni-frame-bytes?)
     (wuni-module-for-bytes mb irfn)
     (if (vs.wasm.backend/gap-why?)

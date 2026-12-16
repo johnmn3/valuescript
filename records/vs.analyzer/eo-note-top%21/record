@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/eo-note-top!
+source src/vs/analyzer.vs
+span sha256:75d9bb644460b4b9078b809692b145256b29900a6325545a22c2b152ae7f189a 958
+module fn fn.wasm sha256:c43dbd0eb0b9f473608806edfdf32491798142950fe8c1e066bee0ef93ea236a 3754 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "defn"
+leaf fn 7 "values-equal"
+leaf fn 8 "defn-"
+leaf fn 9 "vs.analyzer/eo-ns"
+leaf fn 10 "lookup-value"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.analyzer/eo-table-push!"
+leaf fn 14 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 15 "vs.analyzer/eo-meta-mark"
+leaf fn 16 "vs.analyzer/f1-meta-rebind?"
+leaf fn 17 "dyn"
+leaf fn 18 "vs.analyzer/eo-arities-at"
+leaf fn 19 "vs.analyzer/eo-note-arities!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "def"
+leaf fn 22 "vs.analyzer/eo-note-def!"
+inline vs.analyzer/eo-note-flags!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-note-top!" ["form" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom reader-symbol?"] [7 :const :other]] [8 :const :other]] [9 :let "h" [10 :any "no-axiom form-nth"] [11 :let "hn" [12 :if [13 :any "no-axiom reader-symbol?"] [14 :any "no-axiom reader-symbol-name"] [15 :const :other]] [16 :let "name-sym" [17 :any "no-axiom form-nth"] [18 :let "n" [19 :any "no-axiom form-count"] [20 :let "q" [21 :any "no-axiom str"] [22 :if [23 :let "or__0" [24 :any "no-axiom ="] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom ="]]] [29 :let "i1" [30 :if [31 :any "no-axiom js-string?"] [32 :const 3] [33 :const 2]] [34 :let "dmeta" [35 :if [36 :if [37 :any "no-axiom <"] [38 :any "no-axiom form-map?"] [39 :const :other]] [40 :any "no-axiom form-nth"] [41 :const nil]] [42 :any "op do"]]] [43 :if [44 :any "no-axiom ="] [45 :any "op do"] [46 :const nil]]]]]]]] [47 :const nil]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,7 @@
+<
+count
+reset!
+vs.analyzer/esc-cap-calls
+vs.analyzer/esc-cap-seen
+vs.analyzer/esc-map-names
+vs.macros/defn-core

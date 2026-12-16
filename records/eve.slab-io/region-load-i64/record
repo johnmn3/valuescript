@@ -3,7 +3,7 @@ name eve.slab-io/region-load-i64
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:37e5e2ecb0a8d57e006b734b799cacdcd0fd84d185270b09c6df9d5ec83d9556 161
 module meta meta.wasm sha256:6e3128dbe6e46e5ea151f1704d976ea1b11d52a0bfba152f77800e92357eb858 761 kind=0
-module fn fn.wasm sha256:8d01623e274d03ef432a05419ffd85e18825613cad02d40836814fb63075c8b0 1375 kind=1 arity=66
+module fn fn.wasm sha256:de7902ecd512c3ff1d981851c930996b8fa550c9941f2a3be9f0db249870f11c 1281 kind=1 arity=66
 leaf meta 0 "eve.slab-io/region-load-i64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,13 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "mmap/load-i64"
-leaf fn 4 "mmap/i64"
-leaf fn 5 "eve.mem/-load-i64"
+leaf fn 2 "mmap/load-i64"
+leaf fn 3 "mmap/i64"
+leaf fn 4 "eve.mem/-load-i64"
+leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-bnot"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/region-load-i64" ["r" "off"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw"] [5 :var "r"] [6 :var "off"]] [7 :if [8 :any "no-axiom vs.core/num-zero?"] [9 :call "mmap/load-i64" [10 :var "a"]] [11 :call "mmap/i64" [12 :var "a"]]]] [13 :call "eve.mem/-load-i64" [14 :var "r"] [15 :var "off"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

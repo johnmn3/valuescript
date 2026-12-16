@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/eo-walk-top
+source src/vs/analyzer.vs
+span sha256:a4fc4b6dfb926667b8d8103ebc0d0349953f76418f1ce8a4d0d4967a7f5c5ce0 322
+module fn fn.wasm sha256:a9dc35a77f453f7b540f52063437b7d404d66178a712cf1361bcf700292ee8f7 1817 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/eo-cand-let?"
+leaf fn 2 "vs.analyzer/eo-bound-names"
+leaf fn 3 "vs.analyzer/eo-walk-form"
+leaf fn 4 "vs.analyzer/eo-trace-on"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "values-equal"
+leaf fn 8 "VS_OWN_TRACE"
+leaf fn 9 "System/getenv"
+leaf fn 10 "1"
+leaf fn 11 "reset!"
+leaf fn 12 "constructor seen in "
+leaf fn 13 "vs.analyzer/f1-top-name"
+leaf fn 14 "str"
+leaf fn 15 "VS_OWN_TRACE "
+leaf fn 16 "println"
+inline vs.analyzer/eo-trace!
+inline vs.analyzer/eo-trace?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-walk-top" ["form" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom <"] [6 :call "vs.analyzer/eo-cand-let?" [7 :var "form"] [8 :var "ns"]] [9 :const :other]] [10 :const :other]] [11 :let "w" [12 :call "vs.analyzer/eo-walk-form" [13 :var "form"] [14 :call "vs.analyzer/eo-bound-names" [15 :var "form"] [16 :op "vector" []]] [17 :var "ns"]] [18 :if [19 :any "no-axiom nil?"] [20 :var "form"] [21 :any "op do"]]] [22 :var "form"]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

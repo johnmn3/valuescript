@@ -3,7 +3,7 @@ name eve.flat.chunk/write-column!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
 module meta meta.wasm sha256:c07218706dc6e7984660dbe6db324e61a425b10488e6802bad24c0ba88fde593 1048 kind=0
-module fn fn.wasm sha256:405fb9dbec6da1648efcb4d351cb0474ab93c5c86e846082e6db509eda531bdb 45753 kind=1 arity=69
+module fn fn.wasm sha256:dcefd8862b6e15f26a4eac56080b1ec4e3e10fa2144843a2ac30b4768082c9ed 50200 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/write-column!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,15 +47,15 @@ leaf fn 17 "vs.core/num-max"
 leaf fn 18 "byte-array"
 leaf fn 19 "vs.core/rt-scope-open-mark"
 leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-lt"
-leaf fn 22 "vs.core/num-add"
-leaf fn 23 "vs.core/num-double"
-leaf fn 24 "aget"
-leaf fn 25 "aset"
-leaf fn 26 "vs.core/rt-drop-own"
-leaf fn 27 "vs.core/rt-reset-door"
-leaf fn 28 "vs.core/prog--reset!--2"
-leaf fn 29 "vs.core/num-ubyte"
+leaf fn 21 "vs.core/num-double"
+leaf fn 22 "aget"
+leaf fn 23 "aset"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "vs.core/rt-reset-door"
+leaf fn 27 "vs.core/prog--reset!--2"
+leaf fn 28 "vs.core/num-ubyte"
+leaf fn 29 "vs.core/num-add"
 leaf fn 30 "vs.core/num-quot"
 leaf fn 31 "clo-f4f4046e1df09904"
 leaf fn 32 "range"
@@ -97,23 +97,22 @@ leaf fn 67 "\x02:width"
 leaf fn 68 "=="
 leaf fn 69 "\x02:base"
 leaf fn 70 "vs.core/num-long"
-leaf fn 71 "vs.core/num-sub"
-leaf fn 72 "java.lang.IllegalArgumentException"
-leaf fn 73 "No matching clause: "
-leaf fn 74 "cons"
-leaf fn 75 "seq-rest"
-leaf fn 76 "vs.interop/java-str"
-leaf fn 77 "vs.core/prog-h-throwable"
-leaf fn 78 "throw-error"
-leaf fn 79 "\x02:runs"
-leaf fn 80 "\x02:base-plan"
-leaf fn 81 "eve.flat-io/buf-varint"
-leaf fn 82 "assoc"
-leaf fn 83 "eve.flat.chunk/write-column!"
-leaf fn 84 "clo-6c63559aced5e3c4"
-leaf fn 85 "flat chunk: no writer for column kind"
-leaf fn 86 "vs.core/rt-kvmap-own"
-leaf fn 87 "ex-info"
+leaf fn 71 "java.lang.IllegalArgumentException"
+leaf fn 72 "No matching clause: "
+leaf fn 73 "cons"
+leaf fn 74 "seq-rest"
+leaf fn 75 "vs.interop/java-str"
+leaf fn 76 "vs.core/prog-h-throwable"
+leaf fn 77 "throw-error"
+leaf fn 78 "\x02:runs"
+leaf fn 79 "\x02:base-plan"
+leaf fn 80 "eve.flat-io/buf-varint"
+leaf fn 81 "assoc"
+leaf fn 82 "eve.flat.chunk/write-column!"
+leaf fn 83 "clo-6c63559aced5e3c4"
+leaf fn 84 "flat chunk: no writer for column kind"
+leaf fn 85 "vs.core/rt-kvmap-own"
+leaf fn 86 "ex-info"
 inline eve.encoding/f32-le-bytes
 inline eve.flat-io/buf-align
 inline eve.flat-io/buf-bytes
@@ -125,5 +124,8 @@ inline eve.flat-io/buf-u8
 inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/host-num
 inline eve.flat.chunk/i64-delta
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/write-column!" ["w" "cx" "plan" "vals" "node-offsets"] [1 :let "n" [2 :any "count-receiver"] [3 :let "kind" [4 :let "r__gdf802888098_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf802888098_0"]]] [10 :let "nils?" [11 :any "no-axiom boolean"] [12 :any "op do"]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

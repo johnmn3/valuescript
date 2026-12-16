@@ -1,0 +1,25 @@
+20:08:23
+MODE checked-pre-L1
+ROW add-long 4295466796 med 0.754 min 0.726
+ROW add-exact 4295466796 med 412.491 min 410.227
+ROW add-unchecked 4295466796 med 0.408 min 0.372
+ROW mul-long 2943994145 med 0.567 min 0.517
+ROW mul-unchecked -1688308552429965151 med 0.555 min 0.522
+ROW quot-long 67360237744525 med 8.613 min 8.53
+ROW rem-mod 5 med 2.256 min 2.252
+ROW div-ratio 333 med 1564.645 min 1549.002
+ROW bits-64 8057899139924 med 1193.607 min 1188.188
+ROW eq-long 1 med 0.448 min 0.415
+ROW eqeq-mixed 1 med 283.96 min 282.276
+ROW dbl-math 0.24999995000001496 med 1252.617 min 1250.151
+ROW long->double 499500.0 med 522.94 min 466.319
+ROW double->long 374250 med 169.371 min 165.649
+ROW add-boxed 4294967795500 med 315.095 min 314.658
+ROW dbl-boxed 250000.0 med 643.076 min 629.934
+ROW eq-boxed 1 med 374.211 min 373.189
+DONE
+
+real	1m6.819s
+user	1m41.843s
+sys	0m2.727s
+rc=0

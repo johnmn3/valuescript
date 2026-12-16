@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/eo-oc-body
+source src/vs/analyzer.vs
+span sha256:e929ce51b07ec88d54837e989a2d1901aa1a95d9b3980d299802cc35115b95c8 266
+module fn fn.wasm sha256:58c35cfae13a9432c22b1e9d03a3beb9b8df511768f0f6d281e3459be1171f49 881 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-oc-check"
+leaf fn 3 "vs.core/rt-drop-own"
+inline vs.analyzer/eo-oc-kids
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-oc-body" ["x" "from" "P" "stmt" "K" "ns" "depth"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

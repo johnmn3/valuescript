@@ -1,20 +1,25 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-bit-mt
 source src/vs/jit_wasm.vs
-span sha256:0312e5b41fb1b94835dbce9cc063d2ba5b1a70ac2f28a3cc86cb5eaa6eac8121 149
-module fn fn.wasm sha256:c1d30c3f70ed6a91ccfd739f4ba81ae9db7feef07bc3a2c43fe8fe70c7a1fd67 1539 kind=1
+span sha256:880b3cda91d45acb07d5623fbf5d813ddfbaa82de48c9ad3dd180c3d96acfcec 172
+module fn fn.wasm sha256:58e4d4dd9bce6612d5195d9f23fcdae1c6bd31b96de2c9d76b1822747899cec2 1757 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "values-equal"
 leaf fn 4 "less-than"
-leaf fn 5 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 9 "reset!"
+leaf fn 5 "vs.jit-wasm/w5-env-get"
+leaf fn 6 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 10 "reset!"
 inline vs.jit-wasm/w5-f3i?
 inline vs.jit-wasm/w5-rung-bit-door-ok-n
 inline vs.jit-wasm/w5-rung-long-n
+inline vs.jit-wasm/w5-static?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rung-bit-mt" ["node" "n" "env"] [1 :let "r" [2 :call "vs.jit-wasm/w5-rung-long-n" [3 :var "node"] [4 :var "n"] [5 :var "env"]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.jit-wasm/w5-f3i?"] [17 :if [18 :var "and__2"] [19 :call "vs.jit-wasm/w5-rung-bit-door-ok-n" [20 :var "node"] [21 :var "n"] [22 :var "env"]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :const 242] [27 :var "r"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

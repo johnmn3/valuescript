@@ -1,0 +1,6 @@
+VS-BUILD stale set: 0 records in 0 files (02:53:09 PM ET)
+
+real	0m52.941s
+user	0m52.014s
+sys	0m0.822s
+rc=0

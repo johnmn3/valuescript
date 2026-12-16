@@ -11,7 +11,8 @@
 (def usage-text
   "`vs --help`. The leg's usage was its first copy; the blocks that differ from it are named in test/vs/main_test.vs:
    every run multi-threaded with no worker count (operator 2026-11-30: a thread a core, capped by --max-threads),
-   no mesh verb (2026-11-27), `vs build` and `vs inspect`, compile's --aot and --print-sources, the exit codes' page."
+   no mesh verb (2026-11-27), `vs build` and `vs inspect`, compile's --aot and --print-sources, the exit codes' page,
+   the overflow mode (type-system unit N, 2026-12-11: --long-overflow, in compile's block and the closing lines)."
   "usage:
   vs run [--max-threads N] <file.vs> [args…]
                                         compile and link the program through valuescript.wasm, then run it
@@ -24,7 +25,7 @@
   vs -e | --eval '<form>' [-q]          eval an inline form (as vs run: multi-threaded)
   vs count <file.vs>                    print the number of top-level forms
   vs compile <file.vs> [-o | --out <out.wasm>] [--aot] [--sourcemap] [--debug] [--validate]
-             [--repl | --no-repl] [--print-sources]
+             [--repl | --no-repl] [--print-sources] [--long-overflow wrap|throw]
                                         the artifact's compile verb (contract: scripts/vs-wasm-leg --help);
                                         the module carries its source map; --sourcemap embeds the source's text;
                                         --debug attaches the program's <stem>.names as a name section;
@@ -37,7 +38,7 @@
                                         compiles the same source static
                                         --aot also builds the module's native object (vs-aot --build);
                                         --print-sources lists every source the compile composes, the file last,
-                                        and compiles nothing
+                                        and compiles nothing; --long-overflow: the overflow mode (below)
   vs detranspile <module.wasm> [-o <out>] [--map | --mappings | --dsl]
                                         a compiled module read back through its source map: the source's text
                                         (a --sourcemap compile), the map's JSON, or its mappings one a line;
@@ -94,6 +95,10 @@
   vs -V | --version                     the version
 Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb or option exits 2; every exit
 code: docs/build.md, 'Exit codes'.
+The overflow mode, a compile option of run, eval, -e, compile, test and bench (before the file; after the form
+for -e): --long-overflow wrap (the default) has + - * inc dec wrap past the long range, as the wasm instruction
+does; --long-overflow throw has them throw ArithmeticException \"long overflow\", as JVM Clojure does, in the
+program compiled and the libraries composed in front of it (docs/semantics.md, Numbers).
 ")
 
 (def test-usage-text

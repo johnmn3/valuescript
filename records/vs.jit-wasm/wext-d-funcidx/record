@@ -13,5 +13,8 @@ inline vs.jit-wasm/wext-fi-d5
 inline vs.jit-wasm/wext-fi-d6
 inline vs.jit-wasm/wext-fi-d7
 inline vs.jit-wasm/wext-fi-d8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wext-d-funcidx" ["argc"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit-wasm/wext-fi-d0"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit-wasm/wext-fi-d1"] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit-wasm/wext-fi-d2"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wext-fi-d3"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit-wasm/wext-fi-d4"] [16 :if [17 :any "no-axiom ="] [18 :call "vs.jit-wasm/wext-fi-d5"] [19 :if [20 :any "no-axiom ="] [21 :call "vs.jit-wasm/wext-fi-d6"] [22 :if [23 :any "no-axiom ="] [24 :call "vs.jit-wasm/wext-fi-d7"] [25 :if [26 :any "no-axiom ="] [27 :call "vs.jit-wasm/wext-fi-d8"] [28 :const -1]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

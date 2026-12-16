@@ -3,7 +3,7 @@ name eve.net.gcm/ghash
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:55bfdb0a2098c6e2572bd91df0177b71a3571f902d9ee4e0348dffc1e51fc221 156
 module meta meta.wasm sha256:838af890a8ee2cd932c2523689b9201a5b88c41c9db6b59468084ec13e8ccb61 801 kind=0
-module fn fn.wasm sha256:adcbd292ec8a50bee83488fe98cbd168fcafa9a77b2b204897cb19caba91a250 4406 kind=1 arity=66
+module fn fn.wasm sha256:54a8973d11323094c14a652510fbabf34c4adcc3da773ae9269f429dda0db5e0 4036 kind=1 arity=66
 leaf meta 0 "eve.net.gcm/ghash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,20 +26,21 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-count-raw"
 leaf fn 3 "vs.core/char-count"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "subvec"
-leaf fn 7 "vs.core/num-bxor"
-leaf fn 8 "mapv"
-leaf fn 9 "vs.core/num-quot"
-leaf fn 10 "vs.core/rt-nth-door"
-leaf fn 11 "vs.core/prog--nth--2"
-leaf fn 12 "vs.core/num-mod"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "vs.core/num-odd?"
-leaf fn 15 "eve.net.gcm/shift-right-1"
-leaf fn 16 "eve.net.gcm/R-BLOCK"
-leaf fn 17 "vs.core/num-inc"
+leaf fn 5 "subvec"
+leaf fn 6 "vs.core/num-bxor"
+leaf fn 7 "mapv"
+leaf fn 8 "vs.core/num-quot"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "vs.core/num-mod"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-odd?"
+leaf fn 14 "eve.net.gcm/shift-right-1"
+leaf fn 15 "eve.net.gcm/R-BLOCK"
 inline eve.net.gcm/gf-mul
 inline eve.net.gcm/xor-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.gcm/ghash" ["h" "data"] [1 :loop [["i" [2 :const 0]] ["y" [3 :any "op var"]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "y"] [7 :recur [8 :op "+" ["raw" "raw"] [9 :var "i"] [10 :const 16]] [11 :call "eve.net.gcm/gf-mul" [12 :call "eve.net.gcm/xor-bytes" [13 :var "y"] [14 :any "no-axiom subvec"]] [15 :var "h"]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-find
+source src/vs/jit_wasm.vs
+span sha256:5b9236aaeb74c0e3fb0028919ea6c820479e0e22c79fbffd8de29da4ceb0215a 731
+module fn fn.wasm sha256:3ce72a7e3fb61eb0fb036160f2667cd2a905900f4297cf4c7e21b9f4589d3a97 2035 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "test"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-lb-cmp-local"
+leaf fn 4 "then"
+leaf fn 5 "vs.jit-wasm/w5-lb-find"
+leaf fn 6 "else"
+leaf fn 7 "forms"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "body"
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-lb-find" ["n" "env"] [1 :if [2 :any "no-axiom nil?"] [3 :const -1] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "n"]] [7 :if [8 :any "no-axiom ="] [9 :const -1] [10 :if [11 :let "or__0" [12 :any "no-axiom ="] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :any "no-axiom ="] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :any "no-axiom ="]]]]] [22 :const -1] [23 :if [24 :any "no-axiom ="] [25 :let "s" [26 :call "vs.jit-wasm/w5-lb-cmp-local" [27 :call "vs.jit-wasm/ir-if-test" [28 :var "n"]] [29 :var "env"]] [30 :if [31 :any "no-axiom >="] [32 :var "s"] [33 :let "t" [34 :call "vs.jit-wasm/w5-lb-find" [35 :call "vs.jit-wasm/ir-if-then" [36 :var "n"]] [37 :var "env"]] [38 :if [39 :any "no-axiom >="] [40 :var "t"] [41 :call "vs.jit-wasm/w5-lb-find" [42 :call "vs.jit-wasm/ir-if-else" [43 :var "n"]] [44 :var "env"]]]]]] [45 :if [46 :any "no-axiom ="] [47 :let "k" [48 :call "vs.jit-wasm/forms-count" [49 :var "n"]] [50 :loop [["i" [51 :const 0]]] [52 :if [53 :any "no-axiom <"] [54 :let "r" [55 :call "vs.jit-wasm/w5-lb-find" [56 :call "vs.jit-wasm/forms-nth" [57 :var "n"] [58 :var "i"]] [59 :var "env"]] [60 :if [61 :any "no-axiom >="] [62 :var "r"] [63 :recur [64 :any "no-axiom inc"]]]] [65 :const -1]]]] [66 :if [67 :let "or__0'1" [68 :any "no-axiom ="] [69 :if [70 :var "or__0'1"] [71 :var "or__0'1"] [72 :any "no-axiom ="]]] [73 :call "vs.jit-wasm/w5-lb-find" [74 :call "vs.jit-wasm/ir-body" [75 :var "n"]] [76 :var "env"]] [77 :const -1]]]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

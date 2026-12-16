@@ -1,0 +1,58 @@
+vs-record 1
+name vs.analyzer/eo-apply-vals
+source src/vs/analyzer.vs
+span sha256:beca63c1c76aaa3d65883cb8a619c00f84dc3490d90549c88d9b7d996b35d863 2263
+module fn fn.wasm sha256:ae0a0bcd549b44eccb50efd6ea3b646eff4343a8d3e271fe48ddf1060ad15ae7 8712 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.analyzer/eo-site"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer/eo-sites"
+leaf fn 5 "reset!"
+leaf fn 6 "count"
+leaf fn 7 "vs.analyzer/eo-root-make!"
+leaf fn 8 "conj"
+leaf fn 9 "vs.analyzer/eo-lab"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "values-equal"
+leaf fn 12 "r:"
+leaf fn 13 "w:"
+leaf fn 14 "r"
+leaf fn 15 "w"
+leaf fn 16 "vs.analyzer/eo-cell-target"
+leaf fn 17 "vs.analyzer/eo-unknown"
+leaf fn 18 "vs.analyzer/eo-ext"
+leaf fn 19 "vs.analyzer/eo-rk"
+leaf fn 20 "vs.analyzer/eo-rn"
+leaf fn 21 ""
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "subs"
+leaf fn 24 "vs.analyzer/eo-cell!"
+leaf fn 25 "vs.analyzer/eo-fate!"
+leaf fn 26 "alias:"
+leaf fn 27 "reuse:"
+leaf fn 28 "."
+leaf fn 29 "vs.analyzer/eo-int"
+leaf fn 30 "vs.analyzer/eo-none"
+leaf fn 31 "scalar"
+leaf fn 32 "vs.analyzer/eo-scalar"
+leaf fn 33 "fresh"
+leaf fn 34 "vs.core/rt-supersede"
+leaf fn 35 "identity"
+leaf fn 36 "vs.analyzer/eo-updated"
+leaf fn 37 "vs.analyzer/eo-hold-in!"
+inline vs.analyzer/eo-arg
+inline vs.analyzer/eo-cell-unt!
+inline vs.analyzer/eo-escape!
+inline vs.analyzer/eo-ext-steps
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-named-root!
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-site-root!
+inline vs.analyzer/eo-split
+inline vs.analyzer/eo-unt?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-apply-vals" ["e" "args"] [1 :let "nfix" [2 :any "no-axiom nth"] [3 :let "lab" [4 :any "no-axiom nth"] [5 :let "cells" [6 :any "no-axiom nth"] [7 :let "modes" [8 :any "no-axiom nth"] [9 :let "res" [10 :any "no-axiom nth"] [11 :let "x" [12 :call "vs.analyzer/eo-site-root!" [13 :const 1]] [14 :any "op do"]]]]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,11 @@
+=
+conj
+nth
+reduce
+string?
+vector?
+vs.analyzer/ty-drop
+vs.analyzer/ty-var?
+vs.core/rt-setof-own
+vs.macros/defn-core
+vs.macros/or-core

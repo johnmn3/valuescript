@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.infer/claim-map
+source src/vs/cost/infer.vs
+span sha256:c7e083849ff5271a06224489c15df276a69864fd93c4b83195b8628ffd8ac95e 170
+module fn fn.wasm sha256:411b2ce81de82faa3eac18691e23a263eb423b08cee70bf4391a4537ca1811e2 696 kind=1
+leaf fn 0 "map?"
+leaf fn 1 "keyword?"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "assoc"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/claim-map" ["meta-form" "dmeta"] [1 :if [2 :any "no-axiom map?"] [3 :var "dmeta"] [4 :if [5 :any "no-axiom map?"] [6 :var "meta-form"] [7 :if [8 :any "no-axiom keyword?"] [9 :any "no-axiom assoc"] [10 :any "no-axiom vs.core/rt-kvmap-own"]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

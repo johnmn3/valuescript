@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-bad
+source src/vs/analyzer.vs
+span sha256:686588c659ea4c9b689d9d287dd3338b1ce64012b893741105c57baa49fe2295 25
+module fn fn.wasm sha256:d2c1e224536e3a7416cd39e6f2da84fa4160ad760e0602230737d5f871a695a7 359 kind=1
+leaf fn 0 "$bad"
+leaf fn 1 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-bad" [] [1 :any "vector-items"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

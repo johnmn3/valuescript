@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/ty-root-defs
+source src/vs/analyzer.vs
+span sha256:a1a65d7b3a712e2b7f911218b0d4de91cc822c17a81e8dba05daa313b5dc3773 232
+module fn fn.wasm sha256:7b4c5dbc6a19a5f8bd32a54410fdf17ed473b9fba848405a44f2fdff752b5886 1579 kind=1
+module clo-32c6715a3d4ff10e clo-32c6715a3d4ff10e.wasm sha256:2d60e2cf05b0e58ffef57dc9e97def9369def896621685aa9441df84cf06330a 357 kind=1 cid=clo-32c6715a3d4ff10e capc=0 argc=2
+leaf fn 0 "vs.analyzer/js-number?"
+leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 2 "op"
+leaf fn 3 "def"
+leaf fn 4 "values-equal"
+leaf fn 5 "conj"
+leaf fn 6 "do"
+leaf fn 7 "clo-32c6715a3d4ff10e"
+leaf fn 8 "forms"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "reduce"
+leaf clo-32c6715a3d4ff10e 0 "vs.analyzer/ty-root-defs"
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-node
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-root-defs" ["n0" "acc"] [1 :let "n" [2 :call "vs.analyzer/ty-node" [3 :var "n0"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :if [8 :any "no-axiom ="] [9 :any "conj-receiver"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom reduce"] [13 :var "acc"]]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,9 @@
+assoc-in
+into
+nil?
+vs.analyzer/ty-fn-arities
+vs.analyzer/ty-fresh
+vs.analyzer/ty-gen-fn-arity
+vs.analyzer/ty-unify!
+vs.analyzer/ty-vmap
+vs.macros/defn-core

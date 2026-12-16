@@ -1,0 +1,8 @@
+=
+clojure.core/nth
+conj
+second
+vs.cost.infer/v-from
+vs.cost.infer/v-map
+vs.macros/case-core
+vs.macros/defn-core

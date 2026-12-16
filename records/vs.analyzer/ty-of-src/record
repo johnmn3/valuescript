@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ty-of-src
+source src/vs/analyzer.vs
+span sha256:3d2a28d263d16355a746c7d261037f5e4c48dac54bb6d78829e5c561b4640181 183
+module fn fn.wasm sha256:0f901a247cffcc9a4a3a22e473aab0622735f55aee8cd512965517dd741e8c44 456 kind=1
+module clo-2c44886bb5a55dc2 clo-2c44886bb5a55dc2.wasm sha256:0b36aa84caefda59a2dc90c12b9b581f63a6c687e12a9bee797577424bfa673b 619 kind=1 cid=clo-2c44886bb5a55dc2 capc=1 argc=2
+leaf fn 0 "clo-2c44886bb5a55dc2"
+leaf fn 1 "vs.analyzer/ty-infer-src"
+leaf fn 2 "reduce"
+leaf clo-2c44886bb5a55dc2 0 "nth"
+leaf clo-2c44886bb5a55dc2 1 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-of-src" ["src" "name"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

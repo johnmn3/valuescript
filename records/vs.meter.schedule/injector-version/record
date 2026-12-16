@@ -1,0 +1,11 @@
+vs-record 1
+name vs.meter.schedule/injector-version
+source src/vs/meter/schedule.vs
+span sha256:a49f4b32ce3868c88495237cf350c3aabc57ab6f02f63805d9ca78e7fa553fdd 45
+module value value.wasm sha256:f4ca89114e4e1d43bca9f271866a88925042dd75fa143efd0d4f9adc9a5420b8 339 kind=2
+leaf value 0 "vs.toolchain.meter/1"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/injector-version" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

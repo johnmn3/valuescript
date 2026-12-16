@@ -9,5 +9,8 @@ leaf fn 2 "deref"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.analyzer-scope/-list-append-off"
 leaf fn 5 "reset!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer-scope/nsc-register!" ["ctx"] [1 :let "l" [2 :any "no-axiom deref"] [3 :let "n" [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :call "vs.analyzer-scope/frame-count" [8 :var "l"]]] [9 :if [10 :if [11 :any "no-axiom >"] [12 :any "no-axiom ="] [13 :const :other]] [14 :const nil] [15 :any "op do"]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -18,5 +18,8 @@ leaf fn 11 "vs.reader-host/makeMap"
 leaf fn 12 "vs.reader-host/makeSet"
 inline vs.analyzer/reader-map
 inline vs.analyzer/sq-nested?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/sq-normalize" ["x" "ns"] [1 :if [2 :any "no-axiom not"] [3 :var "x"] [4 :if [5 :call "vs.analyzer/sq-nested?" [6 :var "x"]] [7 :call "vs.analyzer/sq-expand" [8 :any "no-axiom form-nth"] [9 :const nil] [10 :var "ns"] [11 :call "vs.analyzer/reader-accum-new"]] [12 :if [13 :any "no-axiom form-list?"] [14 :call "vs.analyzer/make-list" [15 :call "vs.analyzer/sq-normalize-acc" [16 :var "x"] [17 :var "ns"]]] [18 :if [19 :any "no-axiom form-vector?"] [20 :call "vs.analyzer/make-vector" [21 :call "vs.analyzer/sq-normalize-acc" [22 :var "x"] [23 :var "ns"]]] [24 :if [25 :any "no-axiom form-map?"] [26 :call "vs.analyzer/reader-map" [27 :call "vs.analyzer/sq-normalize-acc" [28 :var "x"] [29 :var "ns"]]] [30 :call "vs.reader-host/makeSet" [31 :call "vs.analyzer/sq-normalize-acc" [32 :var "x"] [33 :var "ns"]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

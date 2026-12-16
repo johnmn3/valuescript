@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zh-seed-pos
+source src/vs/analyzer.vs
+span sha256:33ec8cf43c53369ed2439d72d124b8a03ba42bba4046acbe90681ad8b6dc9490 821
+module fn fn.wasm sha256:12e6e1b0495856d9165959ad3c7aace16895f4f5ec3a50040a2f8bc807b3bf27 2125 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/zh-fresh-call?"
+leaf fn 3 "vs.analyzer/zh-mentions?"
+leaf fn 4 "vs.analyzer/form-set?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-seed-pos" ["bv" "locals" "ns"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :loop [["p" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "b" [8 :any "no-axiom form-nth"] [9 :let "init" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom not"] [13 :const -1] [14 :if [15 :call "vs.analyzer/zh-fresh-call?" [16 :var "init"] [17 :var "locals"] [18 :var "ns"]] [19 :if [20 :loop [["q" [21 :const 0]]] [22 :if [23 :any "no-axiom <"] [24 :if [25 :call "vs.analyzer/zh-mentions?" [26 :var "init"] [27 :any "no-axiom reader-symbol-name"]] [28 :const :other] [29 :recur [30 :any "no-axiom +"]]] [31 :const :other]]] [32 :var "p"] [33 :const -1]] [34 :if [35 :let "or__0" [36 :any "no-axiom form-list?"] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :let "or__1" [41 :any "no-axiom form-vector?"] [42 :if [43 :var "or__1"] [44 :var "or__1"] [45 :let "or__2" [46 :any "no-axiom form-map?"] [47 :if [48 :var "or__2"] [49 :var "or__2"] [50 :call "vs.analyzer/form-set?" [51 :var "init"]]]]]]]] [52 :const -1] [53 :recur [54 :any "no-axiom +"]]]]]]] [55 :const -1]]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

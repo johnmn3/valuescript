@@ -3,7 +3,7 @@ name eve.atom/jlog-plan
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
 order 1
-module fn fn.wasm sha256:5dd966186a8a6d574737f813674d67f75bca97d82a575e2dc5ac25c90e9c2c20 2833 kind=1 arity=69
+module fn fn.wasm sha256:3941d059cd17405eb98801970434610f8b62695d60c9d635c1ea8614930e3967 2680 kind=1 arity=69
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "eve.atom/u32"
 leaf fn 2 "make-fn-value"
@@ -31,20 +31,22 @@ leaf fn 23 "vs.core/rt-lng-bits"
 leaf fn 24 "vs.core/prog-h-reduce-vmap"
 leaf fn 25 "vs.core/rt-count-raw"
 leaf fn 26 "vs.core/char-count"
-leaf fn 27 "vs.core/num-mul"
-leaf fn 28 "eve.atom/*request-id*"
-leaf fn 29 "eve.jlog/RID_BYTES"
-leaf fn 30 "eve.jlog/REC_MAX_BODY"
-leaf fn 31 "vs.core/num-dec"
-leaf fn 32 "vs.core/num-quot"
-leaf fn 33 "vs.core/num-max"
-leaf fn 34 "\x02:n"
-leaf fn 35 "vs.core/rt-get-door"
-leaf fn 36 "vs.core/prog--get--2"
-leaf fn 37 "vs.core/num-gt"
-leaf fn 38 "\x02:cnt"
-leaf fn 39 "\x02:kept"
-leaf fn 40 "\x02:pins"
-leaf fn 41 "vs.core/rt-kvmap-own"
+leaf fn 27 "eve.atom/*request-id*"
+leaf fn 28 "eve.jlog/RID_BYTES"
+leaf fn 29 "eve.jlog/REC_MAX_BODY"
+leaf fn 30 "vs.core/num-dec"
+leaf fn 31 "vs.core/num-quot"
+leaf fn 32 "vs.core/num-max"
+leaf fn 33 "\x02:n"
+leaf fn 34 "vs.core/rt-get-door"
+leaf fn 35 "vs.core/prog--get--2"
+leaf fn 36 "vs.core/num-gt"
+leaf fn 37 "\x02:cnt"
+leaf fn 38 "\x02:kept"
+leaf fn 39 "\x02:pins"
+leaf fn 40 "vs.core/rt-kvmap-own"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/jlog-plan" ["sio" "log" "allocs" "touches" "writes"] [1 :let "mine" [2 :any "no-axiom into"] [3 :if [4 :let "or__0" [5 :any "no-axiom some"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom some"]]] [10 :const :other] [11 :let "kept" [12 :any "no-axiom filterv"] [13 :let "pins" [14 :any "no-axiom filterv"] [15 :let "body" [16 :op "+" ["raw" "raw" "raw" "raw"] [17 :const 24] [18 :let "rf__rm" [19 :any "op var"] [20 :let "ri__rm" [21 :const 0] [22 :let "rm__rm" [23 :fn []] [24 :let "rv__rm" [25 :var "kept"] [26 :if [27 :if [28 :any "no-axiom clojure.core/identical?"] [29 :any "no-axiom clojure.core/identical?"] [30 :const :other]] [31 :any "no-axiom vs.core/prog-h-reduce-vmap"] [32 :any "op call"]]]]]] [33 :op "*" ["raw" "raw"] [34 :const 8] [35 :any "count-receiver"]] [36 :if [37 :any "op var"] [38 :any "op var"] [39 :const 0]]] [40 :let "cnt" [41 :any "no-axiom vs.core/num-max"] [42 :if [43 :op ">" ["raw" "raw"] [44 :var "cnt"] [45 :op "quot" ["raw" "raw"] [46 :let "r__gdf1069060438_2" [47 :any "no-axiom vs.core/rt-get-door"] [48 :if [49 :any "no-axiom vs.core/rt-same?"] [50 :any "no-axiom vs.core/prog--get--2"] [51 :var "r__gdf1069060438_2"]]] [52 :const 4]]] [53 :const :other] [54 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

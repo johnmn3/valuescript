@@ -11,5 +11,8 @@ leaf fn 4 "identity"
 leaf fn 5 "nth"
 leaf fn 6 "java.lang.Number/two31"
 leaf fn 7 "lookup-value"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.lang.Float/float-bits" ["f"] [1 :if [2 :any "no-axiom NaN?"] [3 :const 2143289344] [4 :let "neg" [5 :let "or__0" [6 :any "no-axiom <"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :call "java.lang.Double/neg-zero?" [11 :var "f"]]]] [12 :let "a" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "f"]] [17 :let "vec__0" [18 :if [19 :any "no-axiom ="] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :let "e" [25 :call "java.lang.Double/binary-exponent" [26 :var "a"]] [27 :if [28 :any "no-axiom >="] [29 :any "vector-items"] [30 :any "vector-items"]]]]] [31 :let "be" [32 :any "no-axiom clojure.core/nth"] [33 :let "mant" [34 :any "no-axiom clojure.core/nth"] [35 :let "v" [36 :any "no-axiom +"] [37 :if [38 :var "neg"] [39 :any "no-axiom -"] [40 :var "v"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

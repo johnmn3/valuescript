@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/eo-key-step
+source src/vs/analyzer.vs
+span sha256:c7fab9a6b5c58f34d1f80a29c36fbe052334f98ba68cf74c0aeb179cdee91770 353
+module fn fn.wasm sha256:26b47481d4c26f1e65ef83b90927dd658f9098db78ee25037c691f4f52d31eb1 3293 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "name"
+leaf fn 2 ""
+leaf fn 3 "values-equal"
+leaf fn 4 "@"
+leaf fn 5 "*"
+leaf fn 6 "?"
+leaf fn 7 "subs"
+leaf fn 8 "conj"
+leaf fn 9 "."
+leaf fn 10 "count"
+leaf fn 11 "less-than"
+leaf fn 12 "/"
+leaf fn 13 " "
+inline vs.analyzer/eo-split
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-key-step" ["k"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :let "nm" [4 :any "op interop-prop"] [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "no-axiom ="] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "or__2" [17 :any "no-axiom ="] [18 :if [19 :var "or__2"] [20 :var "or__2"] [21 :let "or__3" [22 :any "no-axiom ="] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :let "or__4" [27 :any "no-axiom <"] [28 :if [29 :var "or__4"] [30 :var "or__4"] [31 :let "or__5" [32 :any "no-axiom <"] [33 :if [34 :var "or__5"] [35 :var "or__5"] [36 :any "no-axiom <"]]]]]]]]]]]]] [37 :const :other] [38 :var "nm"]]] [39 :const :other]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

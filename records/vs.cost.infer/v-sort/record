@@ -1,0 +1,13 @@
+vs-record 1
+name vs.cost.infer/v-sort
+source src/vs/cost/infer.vs
+span sha256:8f5fe99e528d0a2ba9fbf9b2ae7dfb760d1cbd5984044bc227e2fb92623924e1 63
+module fn fn.wasm sha256:47f48ac7a69c7be6c4eec8960e61dee700584d59750e35011c5ebc4d53bb6379 419 kind=1
+module clo-d66975333d8dd411 clo-d66975333d8dd411.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-d66975333d8dd411 capc=0 argc=1
+leaf fn 0 "clo-d66975333d8dd411"
+leaf fn 1 "vs.cost.infer/v-sort-by"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/v-sort" ["c"] [1 :call "vs.cost.infer/v-sort-by" [2 :fn []] [3 :var "c"]]]
+cost none :callee 1
+layout none
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

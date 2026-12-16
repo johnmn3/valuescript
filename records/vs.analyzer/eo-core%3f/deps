@@ -1,0 +1,10 @@
+deref
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/eo-env-get
+vs.analyzer/eo-ns
+vs.analyzer/f1-core-head?
+vs.analyzer/f1-locals0
+vs.macros/defn-core

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.infer/s-starts?
+source src/vs/cost/infer.vs
+span sha256:01d83bf000679d858abb6eba4d3d808c94d739f3a57bf25d911dd0add3aba257 81
+module fn fn.wasm sha256:9cfac4d51fd344745da4094c5028f341d1d16dfeacbb08a8642c7b352e6bd2c5 509 kind=1
+leaf fn 0 "count"
+leaf fn 1 "less-or-equal"
+leaf fn 2 "subs"
+leaf fn 3 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/s-starts?" ["s" "p"] [1 :let "and__0" [2 :any "no-axiom <="] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ty-arm!
+source src/vs/analyzer.vs
+span sha256:c31e21036ec3c58b5504e18932d9cf197d371dddca8aa7e02432efb7cd9a2d9d 281
+module fn fn.wasm sha256:943519ed1f3cf4abfc0fc9dd8cf815b75383805a817d100cba94aace8b2e0752 916 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/ty-armed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/cost-cert-mint"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-arm!" ["on"] [1 :let "b" [2 :if [3 :any "no-axiom nil?"] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :const :other]]]] [12 :any "op do"]]]
+cost none :any 3
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

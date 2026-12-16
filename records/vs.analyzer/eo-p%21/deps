@@ -1,0 +1,7 @@
+<
+deref
+nth
+reset!
+vs.analyzer/eo-rp
+vs.analyzer/eo-vset
+vs.macros/defn-core

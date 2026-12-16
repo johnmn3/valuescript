@@ -1,0 +1,14 @@
+vs-record 1
+name vs.toolchain.meter/func-imports
+source src/vs/toolchain/meter.vs
+span sha256:c7cd468bcf113b9cae68d5cef284e6b05a277e5d3c4048bf2a530660d3f8981b 247
+module fn fn.wasm sha256:ed977d12f279ec4cd51cb3d2eaddea441a4f0d0b32c915ee63f2c33b49831d59 950 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.toolchain.meter/leb-end"
+leaf fn 2 "vs.toolchain.meter/import-end"
+inline vs.toolchain.meter/uleb
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/func-imports" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["f" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "r" [14 :call "vs.toolchain.meter/import-end" [15 :var "bs"] [16 :var "p"]] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom nth"] [20 :any "no-axiom +"]]] [21 :var "f"]]]]]
+cost none :callee 2
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

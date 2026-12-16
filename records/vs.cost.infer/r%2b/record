@@ -1,0 +1,28 @@
+vs-record 1
+name vs.cost.infer/r+
+source src/vs/cost/infer.vs
+span sha256:3bfde5157b219bcc0de7bef561d3e03f4785c38166f7514ac994a8f277c3f362 114
+module fn fn.wasm sha256:b9b6939575207e8f4f30381a8655da8fd742ba896afc6d86fa7d9999313bb261 1052 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.cost.infer/gcd"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.cost.infer/cap"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.cost.infer: no bound: "
+leaf fn 9 "\x02:overflow"
+leaf fn 10 "name"
+leaf fn 11 "str"
+leaf fn 12 "\x02:vs.cost.infer/none"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+inline vs.cost.infer/rat
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/r+" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "a" [4 :any "no-axiom clojure.core/nth"] [5 :let "b" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "c" [10 :any "no-axiom clojure.core/nth"] [11 :let "d" [12 :any "no-axiom clojure.core/nth"] [13 :call "vs.cost.infer/rat" [14 :op "+" ["box" "box"] [15 :op "*" ["box" "box"] [16 :var "a"] [17 :var "d"]] [18 :op "*" ["box" "box"] [19 :var "c"] [20 :var "b"]]] [21 :op "*" ["box" "box"] [22 :var "b"] [23 :var "d"]]]]]]]]]]
+cost none :any 4
+layout value
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
