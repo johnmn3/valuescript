@@ -671,3 +671,11 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Universe re-stamp: rc 0, 649 s, 11:45 PM.
 - eve's closure re-stamp started 11:55 PM as its own job (about 70 min in #16). Then: commit, gate 22, the named tests, and the zero-cert run check.
 - u7: the VS_TYPES=1 timing read can run on this pair now (dev image src/vs/kernel/wasm/valuescript-dev.wasm at 3b599375a8e).
+
+## 1:25 AM ET 2026-12-16 · C · landing #17 LANDED; gate 22 GREEN
+- Base 24320a215b5, pushed: eve's closure re-stamped by 55fcc91c9ae8edbf.
+  - Session rc 0, 4,266 s, E 0. 10,896 records re-written, 11,072 changed in all.
+  - RECORDS-CHECK: 23,438 definitions, stale 0, doubled 0, unpriced 0. Minter 55fcc91c9ae8edbf on 19,520.
+- Gate 22 (1:25 AM): records 23,438 · definitions 13,250 · certified 13,250 · absent 0 · refused 0 · callee 0 · board rows 37/37. On #16 it read absent 176, refused 2.
+- u7's VS_TYPES=1 read (mailbox 6a511197d13): fix 2 halves the time with types on, 1,181.4 s on #16 against 623.8 s on #17. The certificates are byte-equal. Fix 2 stays.
+- Running now: the named tests, one at a time. Next: the front re-seed (records.vs and nine more front rows changed), tier 2, the Linux pack, the Darwin cross-build, publish, pin, check-pin, and main through the hook.
