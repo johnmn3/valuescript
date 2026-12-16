@@ -2,10 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-rung-s
 source src/vs/jit_wasm.vs
 span sha256:3366f846ded94b0717fe213fd6b63d1c92c3e8a46d524775488a86a970f418d7 55
-module fn fn.wasm sha256:9265d568ab58d6d12a482efdcbd6b2a1e37562f01ff4433f443564f599f67625 471 kind=1
+module fn fn.wasm sha256:eb1ca35484d7e30a3dda3471dba51e3cee29a26e43fe41a143753af626d2a00e 614 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [[:Arith :add [:any [:interop "_numboxScratch"]] t1 t2]] [:fn [[t0 t1] t2]]]
+typed 0 any,long>long fn$t0
+typed 1 any,double>double fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-rung-s" ["mb" "k"] [1 :any "no-axiom +"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

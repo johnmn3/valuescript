@@ -3,8 +3,9 @@ name vs.analyzer-scope/nsmod-set-bound!
 source src/vs/analyzer_scope.vs
 span sha256:2313f98ddbc94b9e989938ee06984ef2d956df827dc6d986e6c7e7976bfa5b84 69
 module fn fn.wasm sha256:8172c3c81acf9f07cdf0a3a66fca7aafbeec738d5587401dee526b1ca02c1ea0 441 kind=1
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer-scope/nsmod-set-bound!" ["m" "s"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

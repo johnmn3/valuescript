@@ -5,8 +5,9 @@ span sha256:c1569bc4a804843fe4212b7f53f75075b4db3106fd14eec7c334c99345da2502 208
 module fn fn.wasm sha256:50862f986c6dacf88c9bc0f85259f7f7593003385a3df23ad9351329cb366897 651 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/reader-accum-push"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5] [:Join t2 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/mx-acc-onto" ["a" "f" "from" "to"] [1 :loop [["i" [2 :var "from"]] ["a'1" [3 :var "a"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/reader-accum-push" [9 :var "a'1"] [10 :any "no-axiom form-nth"]]] [11 :var "a'1"]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

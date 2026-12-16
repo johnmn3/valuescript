@@ -2,11 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-cx-depth
 source src/vs/jit_wasm.vs
 span sha256:10f1accedcd9561d602573d3f7bdcab0d875d8a43f770ac31f499d8d96c6de2d 98
-module fn fn.wasm sha256:4468527d3c6b1365fa7748ae3aae453f486f3ffd522374524b08734913b3d9d5 577 kind=1
+module fn fn.wasm sha256:90de0326b396a7fa015d40bb429dc288760181980726371e3fd9e4a04dbfb487 717 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
 inline vs.jit-wasm/w5-cx-key
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-cx-depth" ["env" "lid"] [1 :let "v" [2 :call "vs.jit-wasm/w5-env-get" [3 :var "env"] [4 :call "vs.jit-wasm/w5-cx-key" [5 :var "lid"]]] [6 :if [7 :any "no-axiom <="] [8 :any "no-axiom -"] [9 :const -1]]]]
 cost none :callee 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

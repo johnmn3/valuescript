@@ -5,8 +5,9 @@ span sha256:d4e9634caa920553d1b9c2dfb77cfa7438134dd9cba89fbb748ff2a38ec28cfc 93
 module fn fn.wasm sha256:3f748f2506dfa4bd97633da8f355a561f8b6c9852658975b03fb1387eba480cb 632 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_anodeCtorFi"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "_anodeCtorFi"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/anode-ctor-fi" ["mb"] [1 :if [2 :var "mb"] [3 :if [4 :any "no-axiom nil?"] [5 :const -1] [6 :any "op interop-prop"]] [7 :const -1]]]
 cost none :any 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

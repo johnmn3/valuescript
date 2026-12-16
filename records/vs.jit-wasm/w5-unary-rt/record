@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-unary-rt
 source src/vs/jit_wasm.vs
 span sha256:5ea450dd8f7e9b022833f67eeda9c548f49a004bd6d2de7e01dc401b481eb6e5 71
-module fn fn.wasm sha256:24349454a929181da5a86ddc505ec205f43e252bb54ab8bd22be45e5390c4a18 911 kind=1
+module fn fn.wasm sha256:fc50c6c6a78ad296d9abc3272eae1171a4b5fa8322020209688cb53f1d2ed89e 939 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,8 +10,10 @@ leaf fn 3 "value"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-unary-rt" ["a0" "env"] [1 :if [2 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [3 :var "a0"]] [4 :const 127] [5 :const 124]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,8 +3,9 @@ name vs.jit-wasm/-acc-len
 source src/vs/jit_wasm.vs
 span sha256:3f63adc95dfac9b21b5655fbaa290bae8411205e4bc8b88116414511fb03d1c1 40
 module fn fn.wasm sha256:32735be800b7857766ce24b80c4c15305088f4f215f0da056cc8e9f667a39a9d 393 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/-acc-len" ["h"] [1 :call "vs.jit-wasm/frame-slot-int" [2 :var "h"] [3 :const 1]]]
 cost none :callee 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

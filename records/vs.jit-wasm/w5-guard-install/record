@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-install
 source src/vs/jit_wasm.vs
 span sha256:b358b9ffbe52eeda96af298806e3a6570cbc9056bf2e791536e3d38bd4f7d462 1367
-module fn fn.wasm sha256:a9b64f0fe29a9a2b3aef4d94fc2f6dfbfe1d399bab95ca5e4928e7161055147d 6510 kind=1
+module fn fn.wasm sha256:1607f8563674eebde77c39266b0096c080617f88e89a2dfee86fbb20c58dc9e1 6596 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -30,6 +30,7 @@ leaf fn 23 "println"
 leaf fn 24 "vs.jit-wasm/w5-guard-try"
 leaf fn 25 "demote-collision"
 leaf fn 26 "demote-collision string-edge-dropped"
+leaf fn 27 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-guard-aparams
 inline vs.jit-wasm/w5-guard-params
@@ -37,8 +38,10 @@ inline vs.jit-wasm/w5-guard-sparams
 inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-frame
 inline vs.jit-wasm/w5-why-line
+type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] :long t2]] [:fn [[[:or :nil t0] [:or :nil t1] :long] [:any :ambiguous]]]]
+typed 0 any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-guard-install" ["fn" "e" "tm"] [1 :let "mask" [2 :any "no-axiom bit-or"] [3 :let "smask" [4 :call "vs.jit-wasm/w5-guard-sparams" [5 :var "fn"]] [6 :let "arrs" [7 :call "vs.jit-wasm/w5-guard-aparams" [8 :var "fn"] [9 :var "mask"] [10 :var "smask"]] [11 :let "dbl" [12 :if [13 :any "no-axiom >"] [14 :call "vs.jit-wasm/w5-dbl-lit-scan" [15 :call "vs.jit-wasm/ir-body" [16 :var "fn"]]] [17 :const :other]] [18 :let "amask" [19 :if [20 :var "dbl"] [21 :const 0] [22 :var "arrs"]] [23 :let "dmask" [24 :if [25 :var "dbl"] [26 :var "arrs"] [27 :const 0]] [28 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

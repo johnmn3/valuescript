@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-oc-helper
 source src/vs/analyzer.vs
 span sha256:3703455e1d0252fa7d89e87e61f3e3f5198874285591a9be26ad315b298403ea 475
-module fn fn.wasm sha256:939a0b71091d538e0f289e2fae8db1857d147a3054bd7333c2c7105918697980 2630 kind=1
+module fn fn.wasm sha256:0fd59f8d0b356be8575e13c0d3e47459da22e30746be05f229566f39c2166c0c 2800 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "/"
 leaf fn 2 "s"
@@ -21,11 +21,16 @@ leaf fn 14 "reset!"
 leaf fn 15 "vs.analyzer/eo-oc-memo"
 leaf fn 16 "vs.analyzer/eo-oc-parts"
 leaf fn 17 "vs.analyzer/eo-oc-check"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-double"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/eo-oc-bad!
 inline vs.analyzer/eo-vhas?
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] :string [:any [:no-summary "form-nth"]] [:or :boolean :nil] t0 [:or :nil t1] :none] :nil]]]
+typed 0 any,any,any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-oc-helper" ["x" "at" "P" "stmt" "K" "ns" "depth"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :let "q" [4 :any "no-axiom str"] [5 :let "argc" [6 :any "no-axiom -"] [7 :if [8 :any "no-axiom <"] [9 :call "vs.analyzer/eo-oc-bad!" [10 :const :other]] [11 :if [12 :call "vs.analyzer/eo-vhas?" [13 :any "no-axiom deref"] [14 :var "q"]] [15 :const nil] [16 :let "pp" [17 :call "vs.analyzer/eo-oc-parts" [18 :var "h"] [19 :var "at"] [20 :var "argc"] [21 :var "ns"]] [22 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

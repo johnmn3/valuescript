@@ -22,8 +22,9 @@ leaf fn 15 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified
+type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/sq-qualify" ["n" "ns"] [1 :if [2 :call "vs.analyzer-scope/nsc-defs-has?" [3 :var "ns"] [4 :var "n"]] [5 :call "vs.reader-host/sym" [6 :var "n"] [7 :call "vs.analyzer-scope/nsc-name" [8 :var "ns"]]] [9 :if [10 :any "no-axiom not"] [11 :call "vs.analyzer/sq-split-qualified" [12 :call "vs.analyzer-scope/nsc-resolve-refer" [13 :var "ns"] [14 :var "n"]]] [15 :if [16 :let "and__0" [17 :call "vs.analyzer/sq-core?" [18 :var "n"]] [19 :if [20 :var "and__0"] [21 :call "vs.analyzer-scope/nsc-core-referred?" [22 :var "ns"] [23 :var "n"]] [24 :var "and__0"]]] [25 :call "vs.reader-host/sym" [26 :var "n"] [27 :const :other]] [28 :let "cls" [29 :call "vs.analyzer/java-class-symbol" [30 :var "ns"] [31 :var "n"]] [32 :if [33 :any "no-axiom nil?"] [34 :call "vs.reader-host/sym" [35 :var "n"] [36 :call "vs.analyzer-scope/nsc-name" [37 :var "ns"]]] [38 :call "vs.reader-host/sym" [39 :var "cls"] [40 :const nil]]]]]]]]
 cost none :callee 2
 layout value collection
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,11 +2,16 @@ vs-record 1
 name vs.macros/-even?
 source src/vs/macros.vs
 span sha256:d5a3f9c6ba4f83c90505051bee458d0b55aba3a302965be5fc519f6dd6ab063a 71
-module fn fn.wasm sha256:77cbca86fe894b295c05120e29ec262bcf57966b6b4908e55f70aa04b4fef97a 563 kind=1
+module fn fn.wasm sha256:572d8fd4fce38facf537ce327079f21daaff6e21f69af2cc146840bdc5bc5966 697 kind=1
 leaf fn 0 "js/Math.trunc"
 leaf fn 1 "js/Object.is"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [[:Arith :div t0 :long t1] [:Arith :sub t0 [:any :call-any] t2]] [:fn [[t0] [:any :call-any]]]]
+typed 0 long>any fn$t0
+typed 1 double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-even?" ["n"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

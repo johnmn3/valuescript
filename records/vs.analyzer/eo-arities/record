@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/eo-arities
 source src/vs/analyzer.vs
 span sha256:117eaa86895ab2797b222e87d2a041cf6b56b755fd08197f74d97844b116b70c 137
-module fn fn.wasm sha256:94164afbaeb73f0c75683b1a130cb9df5be045cf7266b09cfea7385f7234030f 762 kind=1
+module fn fn.wasm sha256:c30dabb786dc9268e1fd080a5cd8eee809a49e81ab91371bfd0de8597be7e3fc 800 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-arities-at"
+type 1 [:all [t0 t1 t2] [[:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t2] [:Join [:tuple] t2 t1]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-arities" ["x"] [1 :call "vs.analyzer/eo-arities-at" [2 :var "x"] [3 :if [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom reader-symbol?"] [7 :const :other]] [8 :const 2] [9 :const 1]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-bit-mt
 source src/vs/jit_wasm.vs
 span sha256:880b3cda91d45acb07d5623fbf5d813ddfbaa82de48c9ad3dd180c3d96acfcec 172
-module fn fn.wasm sha256:58e4d4dd9bce6612d5195d9f23fcdae1c6bd31b96de2c9d76b1822747899cec2 1757 kind=1
+module fn fn.wasm sha256:8d804a3efd48d8fcd6b7ea469e97a64b49e56c54adcd739431313de5078b1869 1788 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
@@ -18,8 +18,10 @@ inline vs.jit-wasm/w5-f3i?
 inline vs.jit-wasm/w5-rung-bit-door-ok-n
 inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-static?
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :long]]]
+typed 0 any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-rung-bit-mt" ["node" "n" "env"] [1 :let "r" [2 :call "vs.jit-wasm/w5-rung-long-n" [3 :var "node"] [4 :var "n"] [5 :var "env"]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.jit-wasm/w5-f3i?"] [17 :if [18 :var "and__2"] [19 :call "vs.jit-wasm/w5-rung-bit-door-ok-n" [20 :var "node"] [21 :var "n"] [22 :var "env"]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :const 242] [27 :var "r"]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

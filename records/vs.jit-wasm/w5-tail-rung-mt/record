@@ -21,8 +21,9 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-tail-rung-join
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-tail-rung-mt" ["node" "env"] [1 :if [2 :any "no-axiom nil?"] [3 :const -2] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "no-axiom ="] [9 :const -1] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/w5-tail-rung-join" [13 :call "vs.jit-wasm/w5-tail-rung-mt" [14 :call "vs.jit-wasm/ir-if-then" [15 :var "node"]] [16 :var "env"]] [17 :call "vs.jit-wasm/w5-tail-rung-mt" [18 :call "vs.jit-wasm/ir-if-else" [19 :var "node"]] [20 :var "env"]]] [21 :if [22 :any "no-axiom ="] [23 :let "n" [24 :call "vs.jit-wasm/forms-count" [25 :var "node"]] [26 :if [27 :any "no-axiom ="] [28 :const -2] [29 :call "vs.jit-wasm/w5-tail-rung-mt" [30 :call "vs.jit-wasm/forms-nth" [31 :var "node"] [32 :any "no-axiom -"]] [33 :var "env"]]]] [34 :if [35 :any "no-axiom ="] [36 :call "vs.jit-wasm/w5-tail-rung-mt" [37 :call "vs.jit-wasm/ir-body" [38 :var "node"]] [39 :call "vs.jit-wasm/w5-let-env" [40 :var "node"] [41 :var "env"]]] [42 :if [43 :let "and__0" [44 :any "no-axiom ="] [45 :if [46 :var "and__0"] [47 :call "vs.jit-wasm/w5-ah-noreturn-callee?" [48 :var "node"]] [49 :var "and__0"]]] [50 :const -1] [51 :let "r" [52 :call "vs.jit-wasm/w5-rung-mt" [53 :var "node"] [54 :var "env"]] [55 :if [56 :call "vs.jit-wasm/w5-rung-type?" [57 :var "r"]] [58 :var "r"] [59 :const -2]]]]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/split
 source src/vs/core.vs
 span sha256:10472cc6a02df14d7ac6a89b23794825d58580553ef421e42e0c838ce5e1384c 1962
-module fn fn.wasm sha256:b38f0e955a10180fb80f40302493b43d4abe6025a6e27add92f168a93826a299 3899 kind=1
+module fn fn.wasm sha256:106b661f06345d6ab7b4070ee67460839cdf1b7500552d67b692fbabc1a6ff8b 4039 kind=1
 leaf fn 0 "vs.core/file-range?"
 leaf fn 1 "vs.core/file-slices"
 leaf fn 2 "vs.core/line-view?"
@@ -19,9 +19,14 @@ leaf fn 12 "vs.core/rt-vec?"
 leaf fn 13 "vs.core/prog-h-gen-kind"
 leaf fn 14 "vs.core/num-long"
 leaf fn 15 "vs.core/prog-h-coll-range"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-double"
 inline vs.core/prog--min--2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add :long t0 t4] [:Arith :add :long t1 :long] [:Arith :add :long t2 t3] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t7 t8] [:Arith :add t5 t0 t6] [:Arith :mul t5 :long t1] [:Arith :mul t9 :long t2] [:Arith :sub :long t5 t10] [:Join :long t0 t13] [:Join :long t11 :nil] [:Join :long t12 t7] [:Join :long t4 :long] [:Join :long t6 t5] [:Join t0 t10 t14] [:Join t0 t13 t12] [:Join t0 t15 t9] [:Join t10 t14 t15] [:Join t4 :long t11] [:Num t7]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/split" ["coll" "k"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :any "no-axiom vs.core/file-slices"] [4 :if [5 :any "no-axiom vs.core/line-view?"] [6 :let "n" [7 :any "no-axiom vs.core/line-view-count"] [8 :loop [["i" [9 :const 0]] ["acc" [10 :any "no-axiom vs.core/rt-vec0"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom vs.core/rt-vconj"]] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/prog--vector--1"] [19 :var "acc"]]]]] [20 :if [21 :any "no-axiom vs.core/rt-vec?"] [22 :let "n'1" [23 :any "no-axiom vs.core/rt-vcount"] [24 :loop [["i'1" [25 :const 0]] ["acc'1" [26 :any "no-axiom vs.core/rt-vec0"]]] [27 :if [28 :any "no-axiom <"] [29 :recur [30 :any "no-axiom +"] [31 :any "no-axiom vs.core/rt-vconj"]] [32 :if [33 :any "no-axiom ="] [34 :any "no-axiom vs.core/prog--vector--1"] [35 :var "acc'1"]]]]] [36 :if [37 :any "no-axiom ="] [38 :let "a" [39 :any "no-axiom vs.core/num-long"] [40 :let "st" [41 :any "no-axiom vs.core/num-long"] [42 :let "n'2" [43 :any "no-axiom vs.core/num-long"] [44 :loop [["i'2" [45 :const 0]] ["acc'2" [46 :any "no-axiom vs.core/rt-vec0"]]] [47 :if [48 :any "no-axiom <"] [49 :let "c" [50 :any "no-axiom vs.core/prog--min--2"] [51 :let "ai" [52 :any "no-axiom +"] [53 :recur [54 :any "no-axiom +"] [55 :any "no-axiom vs.core/rt-vconj"]]]] [56 :if [57 :any "no-axiom ="] [58 :any "no-axiom vs.core/prog--vector--1"] [59 :var "acc'2"]]]]]]] [60 :any "no-axiom vs.core/prog--vector--1"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

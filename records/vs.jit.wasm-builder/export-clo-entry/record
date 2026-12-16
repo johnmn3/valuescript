@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/export-clo-entry
 source src/vs/jit/wasm_builder.vs
 span sha256:7c33db62177b078bf7046e7eda9b4d626c2f0f9ecc8ac5f7ff0dbb939146aa3c 800
-module fn fn.wasm sha256:d6961757f5d37e7521002238b82db69006672425d42fc2b6f941efdb7f5a6adc 906 kind=1
+module fn fn.wasm sha256:5e2ebcc44e8fb52ce8907bfa0ca2177c1e77cffef6db0c3ef17a4107ee5e5918 1023 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "\x02:overflow"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
@@ -10,9 +10,12 @@ leaf fn 3 "vs.core/rt-drop-own"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-bytes"
 leaf fn 6 "\x02:ok"
+leaf fn 7 "vs.core/rt-lng-bits"
 inline vs.jit.wasm-builder/wasm-buffer-byte
+type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
+typed 0 any,long,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit.wasm-builder/export-clo-entry" ["mb" "clo-fi" "entry-fi"] [1 :if [2 :let "or__0" [3 :any "no-axiom >"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom >"]]] [8 :const :other] [9 :any "op do"]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

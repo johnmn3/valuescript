@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-rec
 source src/vs/core.vs
 span sha256:796da5691495b0c4fd4d000f41cf2248d6f0849d99cd8d38dd3418145840028c 290
-module fn fn.wasm sha256:37f05fa32ea14edc93d09aa835a1c0b9cbe143454cbed0384f87d4a038bf87e5 832 kind=1
+module fn fn.wasm sha256:58af58fdb8dcc55bc3cf62ecb087f774cdc292a8365d69552bcf240dba44e814 972 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-map0"
@@ -10,8 +10,13 @@ leaf fn 3 "\x02:vs-type"
 leaf fn 4 "vs.core/rt-passoc"
 leaf fn 5 "mmap/i64"
 leaf fn 6 "vs.core/rt-typed-t"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/flat-map-rec" ["g" "d"] [1 :let "fs" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["j" [6 :const 0]] ["m" [7 :any "no-axiom vs.core/rt-passoc"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom vs.core/rt-passoc"]] [13 :any "no-axiom vs.core/rt-typed-t"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

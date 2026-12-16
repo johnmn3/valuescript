@@ -10,8 +10,9 @@ leaf fn 3 "some?"
 leaf fn 4 "nth"
 leaf fn 5 "contains?"
 leaf fn 6 "reset!"
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-typed-raw-note!" ["slot"] [1 :let "w" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

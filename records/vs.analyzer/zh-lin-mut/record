@@ -19,8 +19,9 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-upd!
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :string [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/zh-lin-mut" ["x" "m" "a" "locals" "ns"] [1 :let "t2" [2 :call "vs.analyzer/zh-target" [3 :var "x"] [4 :var "a"] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-subvec
 source src/vs/core.vs
 span sha256:8c80f22ad5ba5102c73300f9292e335aa49f0c993b5a239d9d5a383b8b0b7b60 799
-module fn fn.wasm sha256:2e4a002fa30359bfc0e801b62642171079bbfd211d74c2543d1a850b9c11dfc4 3169 kind=1
+module fn fn.wasm sha256:ae7ec2c5af9d6c39d0349b75a866236f1fb5169cab3cf9fa589a1a9ccc1b7418 3352 kind=1
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/line-view-count"
 leaf fn 2 "less-than"
@@ -29,12 +29,17 @@ leaf fn 22 "vs.core/line-view-bundle"
 leaf fn 23 "vs.core/rt-struct-alloc-t"
 leaf fn 24 "vs.core/rt-struct-set-mut"
 leaf fn 25 "vs.core/line-view-sub-entry!"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.core/num-double"
 inline vs.core/line-view
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
+type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long :nil] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+typed 0 any,long,long>any fn$t0
+typed 1 any,double,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/line-view-subvec" ["v" "a" "b"] [1 :let "e" [2 :any "no-axiom vs.core/line-view-entry"] [3 :let "n" [4 :any "no-axiom vs.core/line-view-count"] [5 :if [6 :if [7 :any "no-axiom <"] [8 :const :other] [9 :if [10 :any "no-axiom <"] [11 :const :other] [12 :any "no-axiom <"]]] [13 :any "op throw"] [14 :if [15 :any "no-axiom ="] [16 :let "p" [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom vs.core/rt-struct-get"] [20 :any "no-axiom vs.core/line-view-start"]] [21 :any "no-axiom vs.core/line-view"]] [22 :let "base" [23 :any "no-axiom vs.core/rt-seqat"] [24 :let "lo" [25 :any "no-axiom vs.core/line-view-start"] [26 :let "hi" [27 :any "no-axiom vs.core/rt-struct-get"] [28 :let "lim" [29 :if [30 :any "no-axiom ="] [31 :any "no-axiom vs.core/rt-struct-get"] [32 :any "no-axiom vs.core/line-view-start"]] [33 :let "sv" [34 :any "no-axiom vs.core/line-view"] [35 :any "op do"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

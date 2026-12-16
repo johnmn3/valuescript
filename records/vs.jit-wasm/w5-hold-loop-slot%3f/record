@@ -2,17 +2,20 @@ vs-record 1
 name vs.jit-wasm/w5-hold-loop-slot?
 source src/vs/jit_wasm.vs
 span sha256:12f96d09565c55b701a9122cc328d7998759a8ea1a94c66190d6e278434e9306 126
-module fn fn.wasm sha256:f2510d653c8898dae91e49da33e64c799946d0221e46f1eef6d33dd5c75e259d 2486 kind=1
+module fn fn.wasm sha256:672ee5138044cb7e2f9a376e225fe9058558e23e29a13865b9bbfe3a9de95733 2575 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
 leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.jit-wasm/emit-gap"
 leaf fn 5 "nth"
+leaf fn 6 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] :boolean]]]
+typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-hold-loop-slot?" ["hf" "flags" "mts" "i"] [1 :if [2 :any "no-axiom >="] [3 :if [4 :call "vs.jit-wasm/w5-hold-mt?" [5 :call "vs.jit-wasm/-vnth" [6 :var "mts"] [7 :var "i"]]] [8 :any "no-axiom ="] [9 :const :other]] [10 :const :other]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

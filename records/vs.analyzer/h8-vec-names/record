@@ -8,8 +8,9 @@ leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/reader-accum-push"
 leaf fn 3 "vs.analyzer/h8-vec-names"
 leaf fn 4 "vs.analyzer/form-set?"
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/h8-vec-names" ["x" "acc"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]] ["a" [7 :var "acc"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :let "e" [13 :any "no-axiom form-nth"] [14 :if [15 :any "no-axiom reader-symbol?"] [16 :call "vs.analyzer/reader-accum-push" [17 :var "a"] [18 :any "no-axiom reader-symbol-name"]] [19 :call "vs.analyzer/h8-vec-names" [20 :var "e"] [21 :var "a"]]]]] [22 :var "a"]]]] [23 :if [24 :let "or__0" [25 :any "no-axiom form-list?"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :let "or__1" [30 :any "no-axiom form-map?"] [31 :if [32 :var "or__1"] [33 :var "or__1"] [34 :call "vs.analyzer/form-set?" [35 :var "x"]]]]]] [36 :let "n'1" [37 :any "no-axiom form-count"] [38 :loop [["i'1" [39 :const 0]] ["a'1" [40 :var "acc"]]] [41 :if [42 :any "no-axiom <"] [43 :recur [44 :any "no-axiom +"] [45 :call "vs.analyzer/h8-vec-names" [46 :any "no-axiom form-nth"] [47 :var "a'1"]]] [48 :var "a'1"]]]] [49 :var "acc"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

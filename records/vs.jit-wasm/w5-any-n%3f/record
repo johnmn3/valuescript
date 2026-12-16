@@ -3,8 +3,9 @@ name vs.jit-wasm/w5-any-n?
 source src/vs/jit_wasm.vs
 span sha256:fbe8c5c4d3e08ec250bc1ee0331f64b6ba22eadb449a1f501a95f623f19f293a 98
 module fn fn.wasm sha256:73e0967acfdf7008781872d1e6cdbec492cab83e8ea153370aa8af23560249de 592 kind=1
+type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[:long] t0]] [:fn [[t0] t1]] t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-any-n?" ["f" "pred" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "op call"] [7 :const :other] [8 :recur [9 :any "no-axiom inc"]]] [10 :const :other]]]]
 cost none :any 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,8 +3,9 @@ name vs.jit-wasm/w8j-number?
 source src/vs/jit_wasm.vs
 span sha256:a2f43b04b2241bbfff98dd52001a8f5106bbd81f04a2336dbd92e703e0ed26a0 49
 module fn fn.wasm sha256:beabd1fa7b5b2971c23b911ca524c36f9fc4e62773a15399b1a654d94bc365b0 484 kind=1
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w8j-number?" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :const :other]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

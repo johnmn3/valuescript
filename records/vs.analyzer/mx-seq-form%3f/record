@@ -3,8 +3,9 @@ name vs.analyzer/mx-seq-form?
 source src/vs/analyzer.vs
 span sha256:ad099a2409dd2bce0d9131055da450eba30003be9260c6d3ebe838138cd2b97b 60
 module fn fn.wasm sha256:6bf001612381ed4e798564fab5d6e18a78458aaec60384450b5037eb63da6825 496 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-vector?"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/mx-seq-form?" ["x"] [1 :let "or__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom form-vector?"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

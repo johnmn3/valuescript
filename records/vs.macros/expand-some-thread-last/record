@@ -4,8 +4,9 @@ source src/vs/macros.vs
 span sha256:1b6a3a10db80a26183d15f078e18e4a6a0c3c5a171977ab3286ce95d40ed0287 71
 module fn fn.wasm sha256:6e3c56fac814e1dbd58160cc209149ced548895793a38266bcb8c48773054209 371 kind=1
 leaf fn 0 "vs.macros/some-chain"
+type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/expand-some-thread-last" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

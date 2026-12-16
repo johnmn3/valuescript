@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
 span sha256:3d0af24a4f85897a55ee6de1412f79f18a4348c4cfe482808b074afdb44d9320 905
-module fn fn.wasm sha256:d1ef2b2d772b5014d9fa892987a6fe53b04e8629edf18e6d68f85688775cf118 2615 kind=1
+module fn fn.wasm sha256:ba210030e9c00340fa1bb4afaf4442d181a9580fe6659b5f9939d0a0132c7664 2661 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-rung-dbl-door"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
@@ -16,8 +16,10 @@ leaf fn 9 "vs.jit-wasm/w5-emit-long-checked"
 inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]] :long] :long]]]
+typed 0 any,any,any,any,any,any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-emit-fold-step" ["mb" "node" "env" "op" "acc" "a" "ci" "i"] [1 :if [2 :any "no-axiom <"] [3 :any "op do"] [4 :if [5 :let "and__0" [6 :any "no-axiom ="] [7 :if [8 :var "and__0"] [9 :any "no-axiom ="] [10 :var "and__0"]]] [11 :let "ks" [12 :call "vs.jit-wasm/w5-mul-k-side" [13 :var "node"] [14 :var "op"] [15 :var "i"]] [16 :any "op do"]] [17 :if [18 :any "no-axiom ="] [19 :any "op do"] [20 :if [21 :any "no-axiom ="] [22 :any "op do"] [23 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

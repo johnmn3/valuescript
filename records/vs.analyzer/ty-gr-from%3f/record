@@ -6,8 +6,9 @@ module fn fn.wasm sha256:4a8e7891f8cac25d44bf4f3865a8514ba50a75fe081688265758f99
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "vs.analyzer/ty-gr?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Conj t10 t1 t11] [:Conj t12 t1 t13] [:Conj t14 t1 t15] [:Conj t2 t3 t4] [:Conj t5 t6 t7] [:Conj t8 t1 t9] [:Counted t12] [:Counted t1] [:Counted t3] [:Get t0 t1 [:or :nil t1]] [:Join [:tuple :string] t4 t2] [:Join [:tuple] t11 t10] [:Join [:tuple] t13 t12] [:Join [:tuple] t15 t14] [:Join [:tuple] t7 t5] [:Join [:tuple] t9 t8] [:Join [:vec t16] [:vec t3] [:tuple]] [:Seqable t1 t1] [:Seqable t12 t3] [:Seqable t3 t6] [:Seqable t5 t16]] [:fn [[t0 t1 :long] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-gr-from?" ["sub" "v" "from"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/ty-gr?" [7 :var "sub"] [8 :any "no-axiom nth"]] [9 :recur [10 :any "no-axiom +"]] [11 :const :other]] [12 :const :other]]]]
 cost none :any 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

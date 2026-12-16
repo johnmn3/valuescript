@@ -4,8 +4,9 @@ source src/vs/macros.vs
 span sha256:4c554f6ea7c93d9bc942036e459dac35d1bb8cbc47901f77b35b4cb0ce669782 82
 module fn fn.wasm sha256:a444e21541af25b0f03b3fd2358641692fc93a50c709e6788dfe60676fc0cc86 363 kind=1
 leaf fn 0 "vs.macros/when-var-exists-core"
+type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/expand-when-var-exists" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

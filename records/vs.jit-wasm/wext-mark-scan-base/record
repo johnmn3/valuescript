@@ -19,8 +19,9 @@ leaf fn 12 "vs.jit-wasm/body-has-scanread"
 leaf fn 13 "vs.jit-wasm/mark-scan-active"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
+type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 [:or :nil t1]] :nil]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/wext-mark-scan-base" ["mb" "fn"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :let "pairs" [5 :call "vs.jit-wasm/-w39-body-pairs" [6 :var "mb"] [7 :var "fn"] [8 :call "vs.jit-wasm/wext-param-env" [9 :var "mb"] [10 :var "fn"]]] [11 :let "raw" [12 :call "vs.jit-wasm/w4-body-local-bytes" [13 :var "pairs"] [14 :var "n"]] [15 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

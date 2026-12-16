@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-tail
 source src/vs/analyzer.vs
 span sha256:777b35131fbde91771969d75859fc2119c2bf68938c7cdf5c882e5cbb85686a3 710
-module fn fn.wasm sha256:f093cce8f276e2e5441917411842b180a4193331be641edb71268c345f4cef62 4189 kind=1
+module fn fn.wasm sha256:8d1f5b74ab45e2d7db0a905192ad6ad50e4540f86b5e0b173af20beaa1d132a0 4353 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "recur"
@@ -24,11 +24,16 @@ leaf fn 17 "vs.analyzer/make-list"
 leaf fn 18 "cond"
 leaf fn 19 "vs.analyzer/zh-tail-cond"
 leaf fn 20 "vs.analyzer/zh-exit"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-double"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-l
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t5] [:Join :nil [:or :nil t4] [:or :nil t6]] [:Join :nil [:or :nil t4] [:or :nil t7]]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] [:or :nil t4]]]]
+typed 0 any,any,any,long,any,any>any fn$t0
+typed 1 any,any,any,double,any,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/zh-tail" ["x" "a" "j" "nb" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :call "vs.analyzer/zh-is?" [7 :any "no-axiom form-nth"] [8 :const :other]] [9 :const :other]] [10 :const :other]] [11 :call "vs.analyzer/zh-recur" [12 :var "x"] [13 :var "a"] [14 :var "j"] [15 :var "nb"] [16 :var "locals"] [17 :var "ns"]] [18 :if [19 :call "vs.analyzer/zh-core?" [20 :var "x"] [21 :const :other] [22 :var "locals"] [23 :var "ns"]] [24 :call "vs.analyzer/zh-tail-if" [25 :var "x"] [26 :var "a"] [27 :var "j"] [28 :var "nb"] [29 :var "locals"] [30 :var "ns"]] [31 :if [32 :let "or__0" [33 :call "vs.analyzer/zh-core?" [34 :var "x"] [35 :const :other] [36 :var "locals"] [37 :var "ns"]] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :call "vs.analyzer/zh-core?" [42 :var "x"] [43 :const :other] [44 :var "locals"] [45 :var "ns"]]]] [46 :call "vs.analyzer/zh-tail-iflet" [47 :var "x"] [48 :var "a"] [49 :var "j"] [50 :var "nb"] [51 :var "locals"] [52 :var "ns"]] [53 :if [54 :let "or__0'1" [55 :call "vs.analyzer/zh-core?" [56 :var "x"] [57 :const :other] [58 :var "locals"] [59 :var "ns"]] [60 :if [61 :var "or__0'1"] [62 :var "or__0'1"] [63 :call "vs.analyzer/zh-core?" [64 :var "x"] [65 :const :other] [66 :var "locals"] [67 :var "ns"]]]] [68 :call "vs.analyzer/zh-tail-let" [69 :var "x"] [70 :var "a"] [71 :var "j"] [72 :var "nb"] [73 :var "locals"] [74 :var "ns"]] [75 :if [76 :call "vs.analyzer/zh-core?" [77 :var "x"] [78 :const :other] [79 :var "locals"] [80 :var "ns"]] [81 :let "acc" [82 :call "vs.analyzer/zh-tail-body" [83 :call "vs.analyzer/accumulator-1" [84 :any "no-axiom form-nth"]] [85 :var "x"] [86 :const 1] [87 :var "a"] [88 :var "j"] [89 :var "nb"] [90 :var "locals"] [91 :var "ns"]] [92 :if [93 :any "no-axiom nil?"] [94 :const nil] [95 :call "vs.analyzer/zh-l" [96 :var "acc"]]]] [97 :if [98 :call "vs.analyzer/zh-core?" [99 :var "x"] [100 :const :other] [101 :var "locals"] [102 :var "ns"]] [103 :call "vs.analyzer/zh-tail-cond" [104 :var "x"] [105 :var "a"] [106 :var "j"] [107 :var "nb"] [108 :var "locals"] [109 :var "ns"]] [110 :call "vs.analyzer/zh-exit" [111 :var "x"] [112 :var "a"]]]]]]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,11 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-t1-remap-off
 source src/vs/jit_wasm.vs
 span sha256:cc31e77afd8bef33dfde63fa0a6b0e3ed2b8c80f09633992d419829bb3fd47a2 182
-module fn fn.wasm sha256:77e49d83c2613ee272a5d272d373185da8e2e9c84eb52f52ac1d430e5310e1c0 719 kind=1
+module fn fn.wasm sha256:306656c0b82189febf9bbf2adcc3ecd45f28da15443e701c2e300c5c3932e096 902 kind=1
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit-wasm/mb-set-remap"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double :long] [:Arith :add t2 :double :long]] [:fn [[t0 t1 t2] :nil]]]
+typed 0 any,long,long>any fn$t0
+typed 1 any,double,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-t1-remap-off" ["mb" "s" "tok"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -5,8 +5,9 @@ span sha256:357b2b073f977e32a206889358ff56469ad237765c1c1edb8ddfd50842a0d7ae 196
 module fn fn.wasm sha256:ef53c0e79137e56b1b5ab52677e7a8289ed7e89e05da96c3e24d4a3498c30017 830 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "nth"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join t3 t4 t5] [:Join t3 t5 t6] [:Join t4 t6 t7] [:Join t4 t7 t2] [:Seqable t0 t8] [:Seqable t4 t3] [:Seqable t8 t4]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-fr-at" ["fr" "i"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom nth"] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom nth"] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom nth"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom nth"] [13 :any "no-axiom nth"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

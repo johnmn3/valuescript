@@ -30,8 +30,9 @@ inline vs.core/task-host-wait!
 inline vs.core/task-now
 inline vs.core/task-sleep!
 inline vs.core/task-timers
+type 1 [:fn [[[:fn [[] :boolean]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/task-loop!" ["done?"] [1 :loop [] [2 :any "op do"]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

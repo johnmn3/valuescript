@@ -5,8 +5,9 @@ span sha256:5a2b469c78fbc9b24cbb500b9c88d4855cbdfe104b3c6066cb53ae1ff4305314 82
 module fn fn.wasm sha256:18dc042bf5d3590739176e2124a2e0779e544d9f1b7c5b114e1749e01a0a6c04 553 kind=1
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-in-flight-t"
+type 1 [:fn [[:string] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-in-flight" ["s"] [1 :let "t" [2 :call "vs.analyzer/ty-read" [3 :var "s"]] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :call "vs.analyzer/ty-in-flight-t" [8 :var "t"]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

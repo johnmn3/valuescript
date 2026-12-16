@@ -33,8 +33,9 @@ inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec3
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/expand-defmulti" ["name" "dispatch-fn" "dflt" "hier"] [1 :let "dname" [2 :if [3 :any "no-axiom reader-symbol?"] [4 :call "vs.macros/-sym" [5 :any "no-axiom str"]] [6 :const nil]] [7 :let "disp" [8 :if [9 :any "no-axiom reader-keyword?"] [10 :let "x" [11 :call "vs.macros/-sym" [12 :const :other]] [13 :let "r" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-list3" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-vec3" [20 :var "x"] [21 :call "vs.macros/-sym" [22 :const :other]] [23 :var "r"]] [24 :call "vs.macros/-list4" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :call "vs.macros/-list2" [28 :call "vs.macros/-sym" [29 :const :other]] [30 :var "r"]] [31 :call "vs.macros/-list2" [32 :var "dispatch-fn"] [33 :var "x"]] [34 :call "vs.macros/-list4" [35 :call "vs.macros/-core-sym" [36 :const :other]] [37 :var "x"] [38 :var "dispatch-fn"] [39 :call "vs.macros/-list2" [40 :call "vs.macros/-core-sym" [41 :const :other]] [42 :var "r"]]]]]]] [43 :var "dispatch-fn"]] [44 :let "kr" [45 :call "vs.macros/-mm-reader-kw" [46 :var "dispatch-fn"]] [47 :if [48 :any "no-axiom nil?"] [49 :call "vs.macros/-defmulti-def" [50 :var "name"] [51 :var "disp"] [52 :var "dflt"] [53 :var "hier"] [54 :var "kr"]] [55 :call "vs.macros/-list3" [56 :call "vs.macros/-sym" [57 :const :other]] [58 :call "vs.macros/-list3" [59 :call "vs.macros/-sym" [60 :const :other]] [61 :var "dname"] [62 :var "disp"]] [63 :call "vs.macros/-defmulti-def" [64 :var "name"] [65 :var "dname"] [66 :var "dflt"] [67 :var "hier"] [68 :var "kr"]]]]]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

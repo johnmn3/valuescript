@@ -3,8 +3,9 @@ name vs.analyzer/gd-plain?
 source src/vs/analyzer.vs
 span sha256:ade3014427b5930a13bad2f591515a7a64e8e7fdd58f656e64ac6a21d7158f62 73
 module fn fn.wasm sha256:81ff40469a9e6ed7e1f89ca8c085499d0204b03b4ebf2828ce94492a7eacab45 658 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/gd-plain?" ["x"] [1 :let "or__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom reader-keyword?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :any "no-axiom nil?"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

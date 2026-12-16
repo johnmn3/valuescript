@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rvm-hit
 source src/vs/analyzer.vs
 span sha256:64a13d306fe0bf15bc2f6eafe636a9786c6062db1da8e79947d6ce929b6220d4 387
-module fn fn.wasm sha256:d0a5982daba69472a87ef851272b9e4b78a0ecdcbbc2adbb1aac4c07ad0e5f75 2086 kind=1
+module fn fn.wasm sha256:e3ff2358d3214bdf18ad1eabbc8086092f16fb5a63c26383872352ac3584bd63 2126 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -14,8 +14,10 @@ leaf fn 7 "str"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] :long]]]
+typed 0 any,any,any,any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/rvm-hit" ["f" "h" "r" "names" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom >"] [5 :let "t" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :call "vs.analyzer/rv-usym?" [10 :var "t"]] [11 :any "no-axiom ="] [12 :const :other]] [13 :if [14 :if [15 :call "vs.analyzer/local-head?" [16 :any "no-axiom reader-symbol-name"] [17 :var "scope"]] [18 :const :other] [19 :any "no-axiom not"]] [20 :call "vs.analyzer/rv-index" [21 :var "names"] [22 :any "no-axiom str"]] [23 :const -1]] [24 :const -1]]] [25 :const -1]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

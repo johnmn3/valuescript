@@ -6,8 +6,9 @@ module fn fn.wasm sha256:01e6c541bbfc9b362cb3d81553d3e8a64ee759dd8cd83bc0fcce3d0
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "vs.analyzer/ty-vvec-into"
+type 1 [:fn [[:none :long :none] :none]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-vvec-from" ["v" "from" "acc"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :var "acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/ty-vvec-into" [9 :any "no-axiom nth"] [10 :var "a"]]] [11 :var "a"]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

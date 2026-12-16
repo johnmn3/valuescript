@@ -5,8 +5,9 @@ span sha256:bd37980b7c6dcb7575e448227ba0062f96103a5b61c874c585d89430feaf9c5c 85
 module fn fn.wasm sha256:95f59f8947ad6c36b4baede2009b10f98f379347758974f433a78eff4237ba5d 525 kind=1
 leaf fn 0 "conj"
 leaf fn 1 "vs.core/rt-supersede"
+type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/w5-rngs-fill" ["nb"] [1 :loop [["i" [2 :const 0]] ["v" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :any "conj-receiver"]] [9 :var "v"]]]]
+cost cir [0 :defn "vs.jit-wasm/w5-rngs-fill" ["nb"] [1 :loop [["i" [2 :const 0]] ["v" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :op "conj" ["any" "box"] [9 :var "v"] [10 :const 0]]] [11 :var "v"]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -21,8 +21,9 @@ leaf fn 14 "str"
 inline vs.analyzer/eo-alt-add
 inline vs.analyzer/eo-child
 inline vs.analyzer/eo-path-add
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0 :string] [:vec [:tuple :long :long :string]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-ext" ["v" "step"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :let "a" [9 :any "no-axiom nth"] [10 :let "t" [11 :any "no-axiom nth"] [12 :let "r" [13 :any "no-axiom nth"] [14 :let "p" [15 :any "no-axiom nth"] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :any "no-axiom ="] [20 :call "vs.analyzer/eo-alt-add" [21 :var "out"] [22 :const 1] [23 :const -1] [24 :const :other]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.analyzer/eo-alt-add" [28 :var "out"] [29 :const 5] [30 :const -1] [31 :const :other]] [32 :let "c" [33 :if [34 :if [35 :any "no-axiom ="] [36 :any "no-axiom ="] [37 :const :other]] [38 :call "vs.analyzer/eo-child" [39 :var "r"] [40 :var "step"]] [41 :const -1]] [42 :if [43 :any "no-axiom <"] [44 :call "vs.analyzer/eo-alt-add" [45 :var "out"] [46 :const 3] [47 :var "r"] [48 :if [49 :any "no-axiom ="] [50 :const :other] [51 :call "vs.analyzer/eo-path-add" [52 :var "p"] [53 :var "step"]]]] [54 :call "vs.analyzer/eo-alt-add" [55 :var "out"] [56 :const 3] [57 :var "c"] [58 :const :other]]]]]]]]]]] [59 :var "out"]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

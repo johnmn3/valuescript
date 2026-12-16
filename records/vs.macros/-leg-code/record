@@ -2,13 +2,15 @@ vs-record 1
 name vs.macros/-leg-code
 source src/vs/macros.vs
 span sha256:2b51c5cebadcb5ca135245ebb2cac42e39be5236cbf27bb8319d99dd6a9af8f0 136
-module fn fn.wasm sha256:0f2efa3a2deea60c6488a0413a0c733809e15070c6c3c7de2ef87ebc0a88a1dd 626 kind=1
+module fn fn.wasm sha256:b2dd35538326864be7f5d395b4fc3774b3f11337f0813f640816bd61356e3b92 654 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-leg-hint-code"
 leaf fn 3 "values-equal"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-leg-code" ["hints" "i"] [1 :let "c" [2 :if [3 :any "no-axiom <"] [4 :call "vs.macros/-leg-hint-code" [5 :call "vs.macros/-fnth" [6 :var "hints"] [7 :var "i"]]] [8 :const 0]] [9 :if [10 :any "no-axiom ="] [11 :const 4] [12 :var "c"]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

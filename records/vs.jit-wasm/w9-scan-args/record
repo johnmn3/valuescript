@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-scan-args
 source src/vs/jit_wasm.vs
 span sha256:e3c4989754d73eb980c832748ef6b49a07365e9abdbe57ec4c5336a67f8c522d 632
-module fn fn.wasm sha256:d7eeea2fd6f32642caf7c82b50b433a5c66f6d7689cdb36b93fccc8bbb294856 1823 kind=1
+module fn fn.wasm sha256:06ec8711292b67332e8ed6c6bbb24152b7a9ef6a8036ad706f46ca90ea40cd0d 2018 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 2 "greater-or-equal"
@@ -11,9 +11,14 @@ leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/w9-scan-args"
 leaf fn 6 "vs.jit-wasm/w7i-refs-slot?"
 leaf fn 7 "vs.jit-wasm/w9-pure-cap?"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
 inline vs.jit-wasm/w9-el?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t2 :double :long] [:Join :long t4 t7] [:Join :long t5 t6] [:Join t2 t8 t4] [:Join t4 :long t5] [:Join t7 t6 t8] [:Num t2]] [:fn [[[:or :nil t0] t1 t2 t3 t2] t4]]]
+typed 0 any,any,long,any,long>any fn$t0
+typed 1 any,any,double,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w9-scan-args" ["ba" "k" "i" "pslot" "elem-pos"] [1 :if [2 :any "no-axiom >="] [3 :var "elem-pos"] [4 :let "ai" [5 :call "vs.jit-wasm/ir-nth" [6 :var "ba"] [7 :var "i"]] [8 :if [9 :call "vs.jit-wasm/w9-el?" [10 :var "ai"] [11 :var "pslot"]] [12 :if [13 :any "no-axiom >="] [14 :const -1] [15 :call "vs.jit-wasm/w9-scan-args" [16 :var "ba"] [17 :var "k"] [18 :any "no-axiom inc"] [19 :var "pslot"] [20 :var "i"]]] [21 :if [22 :call "vs.jit-wasm/w7i-refs-slot?" [23 :var "ai"] [24 :var "pslot"]] [25 :const -1] [26 :if [27 :call "vs.jit-wasm/w9-pure-cap?" [28 :var "ai"]] [29 :call "vs.jit-wasm/w9-scan-args" [30 :var "ba"] [31 :var "k"] [32 :any "no-axiom inc"] [33 :var "pslot"] [34 :var "elem-pos"]] [35 :const -1]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

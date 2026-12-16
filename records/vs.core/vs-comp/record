@@ -3,12 +3,13 @@ name vs.core/vs-comp
 source src/vs/core.vs
 span sha256:a72dd68806cf357d97dad19be3f50d1e3cfd0b04d0e5bd2ca4e09737e0facb7a 885
 module fn fn.wasm sha256:7ee0f9a412984acd2b3df18951576598a07e290dfcc012ddaac9888eab6d3aaf 386 kind=1
-module clo-173e90c4a0276d94 clo-173e90c4a0276d94.wasm sha256:0493a00603544d2ea9d2dba1feeaa06dc7618697db30c04cb71c3dd57f9b55d1 450 kind=1 cid=clo-173e90c4a0276d94 capc=1 argc=1
+module clo-173e90c4a0276d94 clo-173e90c4a0276d94.wasm sha256:2536a0798a58fca3cccf6ec95e21fe13c2078bf36fa548b6b77d4167ea78a51d 471 kind=1 cid=clo-173e90c4a0276d94 capc=1 argc=1
 leaf fn 0 "clo-173e90c4a0276d94"
 leaf clo-173e90c4a0276d94 0 "alength"
 leaf clo-173e90c4a0276d94 1 "vs.core/comp-step"
+type 1 [:all [t0 t1] [] [:fn [[& t0] [:fn [[t1] t1]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/vs-comp" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
