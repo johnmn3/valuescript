@@ -1,0 +1,1 @@
+VS_SOURCEMAP=0 bin/vs run <mbx>/in/u7-probe/drive.vs <tree> 97 <mbx>/in/u7-probe/probe.vs <work> <pin-wt>/src/vs/kernel/wasm/valuescript-dev.wasm <tree>/src/engine/aot/out/vs-embed-native
