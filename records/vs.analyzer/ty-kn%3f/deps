@@ -1,0 +1,15 @@
++
+<
+=
+count
+get
+nil?
+not
+nth
+string?
+vector?
+vs.analyzer/ty-tv?
+vs.analyzer/ty-var?
+vs.analyzer/ty-zonk-in
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,26 +1,22 @@
 vs-record 1
 name vs.meter.schedule/instructions
 source src/vs/meter/schedule.vs
-span sha256:3812f266d86b42500d9353b72bcdf910d287d0057716716e869d887755ee6faa 422
-module value value.wasm sha256:2c1f9aca38b71018b00f8e07abbf496e1facdce691747a19f7e31e0f113e8bd0 877 kind=2
-module clo-12b0875255548223 clo-12b0875255548223.wasm sha256:5c0db8490a9e41316824776f6d8bdc411aa18087e029b0e13592c7b719190384 481 kind=1 cid=clo-12b0875255548223 capc=0 argc=1
-module clo-b716f37504f1bd19 clo-b716f37504f1bd19.wasm sha256:dfb8a0a94872fb4c8f0c480656f3fb1d6ce90d8ba1229a34d945670cd14d5b22 481 kind=1 cid=clo-b716f37504f1bd19 capc=0 argc=1
+span sha256:7b8f17e906d4ac41526cedb504b8031148a1bd8aeff7f008a75449167980e7fb 850
+module value value.wasm sha256:3a8c602ed152604674bbe463afe8292aa4833946d200c78d858b9a21c22c3358 1782 kind=2
 leaf value 0 "vs.meter.schedule/control"
 leaf value 1 "lookup-value"
 leaf value 2 "vs.meter.schedule/parametric-variable-table"
 leaf value 3 "vs.meter.schedule/memory"
 leaf value 4 "vs.meter.schedule/numeric"
 leaf value 5 "vs.meter.schedule/reference"
-leaf value 6 "concat"
-leaf value 7 "clo-12b0875255548223"
-leaf value 8 "vs.meter.schedule/prefix-fc"
-leaf value 9 "map"
-leaf value 10 "clo-b716f37504f1bd19"
-leaf value 11 "vs.meter.schedule/prefix-fe-plain"
-leaf value 12 "vs.meter.schedule/prefix-fe-rmw"
-leaf value 13 "vec"
-leaf clo-12b0875255548223 0 "nth"
-leaf clo-b716f37504f1bd19 0 "nth"
+leaf value 6 "vs.meter.schedule/prefix-fc"
+leaf value 7 "vs.meter.schedule/prefix-fe-plain"
+leaf value 8 "vs.meter.schedule/prefix-fe-rmw"
+leaf value 9 "vs.core/rt-vec-lit"
+leaf value 10 "count"
+leaf value 11 "nth"
+leaf value 12 "conj"
+leaf value 13 "vs.core/rt-supersede"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.meter.schedule/instructions" [] [1 :any "no typed core"]]
 cost none :any 1

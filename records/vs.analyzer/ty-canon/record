@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-canon
 source src/vs/analyzer.vs
 span sha256:32f3bd8d403aea106ceb2c657dd50f37067828fce658620767d9bc9a8638b974 71
-module fn fn.wasm sha256:c5232581d30731c25be8a3a74bdec7a8ac6a63f02238333d65c10d41466f2d7a 553 kind=1
+module fn fn.wasm sha256:ab09786f2dc5d5f5209ec3bf5a27e1ba212a2db95d25c3c74013017203768f18 555 kind=1
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-print"
 inline vs.analyzer/ty-text

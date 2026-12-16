@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-free-from
+source src/vs/analyzer.vs
+span sha256:5808ca0ede8ac38de74f7692f0a0d46e9bf6909a528107b7f55bd6d0c3ea55fc 130
+module fn fn.wasm sha256:0fc205655e8b844b6e6ee90ac55a5ba575ceb40b92dd0e173ea93c83d9fb7545 626 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/ty-free-into"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-free-from" ["sub" "v" "from" "acc"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :var "acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/ty-free-into" [9 :var "sub"] [10 :any "no-axiom nth"] [11 :var "a"]]] [12 :var "a"]]]]
+cost none :any 5
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

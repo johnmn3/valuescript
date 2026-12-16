@@ -1,26 +1,31 @@
 vs-record 1
 name vs.analyzer/lu-loop-form
 source src/vs/analyzer.vs
-span sha256:ff0ae2bc35d5ab3211fb8c9b835deae97194fc9aca9553afa04d59fd29e1962a 1575
-module fn fn.wasm sha256:1010c43d41d537e4eb6b3e2011990dd4461b1b6e583034cd1795c0ab77d59cb5 3951 kind=1
+span sha256:7c0425d96e3bfaf040cc8854769f2c18e387b3ecf012aa4f1e97c962a2f99c49 1711
+module fn fn.wasm sha256:352bfc2aca6cb710bcd6c14922213ec0a3eee94eaf96a53152a9d3c0774d1da8 4801 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/lu-has-recur?"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/lu-fresh-at?"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/lu-mentions?"
-leaf fn 7 "vs.analyzer/lu-use"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "js-length"
-leaf fn 10 "vs.analyzer/lu-rw-recur"
-leaf fn 11 "vs.analyzer/make-list"
+leaf fn 5 "vs.analyzer/zh-seed-syms"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "identical?"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/lu-mentions?"
+leaf fn 11 "vs.analyzer/lu-use"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "js-length"
+leaf fn 14 "vs.analyzer/lu-rw-recur"
+leaf fn 15 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-body-has-recur?
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-x?
+inline vs.analyzer/zh-seed-init?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/lu-loop-form" ["form" "ns" "scope"] [1 :let "bv" [2 :any "no-axiom form-nth"] [3 :let "bn" [4 :any "no-axiom form-count"] [5 :let "n" [6 :any "no-axiom form-count"] [7 :if [8 :any "no-axiom not"] [9 :const nil] [10 :let "r" [11 :loop [["i" [12 :const 0]] ["p" [13 :const 0]] ["ps" [14 :call "vs.analyzer/reader-accum-new"]] ["xs" [15 :call "vs.analyzer/reader-accum-new"]]] [16 :if [17 :any "no-axiom <"] [18 :let "t" [19 :any "no-axiom form-nth"] [20 :let "v" [21 :any "no-axiom form-nth"] [22 :if [23 :let "and__0" [24 :any "no-axiom reader-symbol?"] [25 :if [26 :var "and__0"] [27 :call "vs.analyzer/lu-fresh-at?" [28 :var "bv"] [29 :var "i"] [30 :var "ns"] [31 :var "scope"]] [32 :var "and__0"]]] [33 :let "x" [34 :any "no-axiom reader-symbol-name"] [35 :let "later" [36 :loop [["j" [37 :any "no-axiom +"]] ["u" [38 :const 0]]] [39 :if [40 :any "no-axiom <"] [41 :recur [42 :any "no-axiom +"] [43 :call "vs.analyzer/lu-max" [44 :var "u"] [45 :if [46 :call "vs.analyzer/lu-x?" [47 :any "no-axiom form-nth"] [48 :var "x"]] [49 :const 2] [50 :if [51 :call "vs.analyzer/lu-mentions?" [52 :any "no-axiom form-nth"] [53 :var "x"]] [54 :const 2] [55 :const 0]]]]] [56 :var "u"]]] [57 :let "body" [58 :loop [["j'1" [59 :const 2]] ["u'1" [60 :const 0]]] [61 :if [62 :any "no-axiom <"] [63 :recur [64 :any "no-axiom +"] [65 :call "vs.analyzer/lu-max" [66 :var "u'1"] [67 :call "vs.analyzer/lu-use" [68 :any "no-axiom form-nth"] [69 :var "x"] [70 :var "ns"] [71 :var "scope"] [72 :any "no-axiom ="] [73 :var "p"]]]] [74 :var "u'1"]]] [75 :if [76 :any "no-axiom <"] [77 :recur [78 :any "no-axiom +"] [79 :any "no-axiom +"] [80 :call "vs.analyzer/reader-accum-push" [81 :var "ps"] [82 :var "p"]] [83 :call "vs.analyzer/reader-accum-push" [84 :var "xs"] [85 :var "x"]]] [86 :recur [87 :any "no-axiom +"] [88 :any "no-axiom +"] [89 :var "ps"] [90 :var "xs"]]]]]] [91 :recur [92 :any "no-axiom +"] [93 :any "no-axiom +"] [94 :var "ps"] [95 :var "xs"]]]]] [96 :call "vs.analyzer/accumulator-2" [97 :var "ps"] [98 :var "xs"]]]] [99 :let "ps'1" [100 :any "no-axiom js-nth"] [101 :let "xs'1" [102 :any "no-axiom js-nth"] [103 :if [104 :any "no-axiom ="] [105 :const nil] [106 :loop [["j'2" [107 :const 2]] ["a" [108 :call "vs.analyzer/accumulator-2" [109 :any "no-axiom form-nth"] [110 :var "bv"]]]] [111 :if [112 :any "no-axiom <"] [113 :recur [114 :any "no-axiom +"] [115 :call "vs.analyzer/reader-accum-push" [116 :var "a"] [117 :call "vs.analyzer/lu-rw-recur" [118 :any "no-axiom form-nth"] [119 :var "ps'1"] [120 :var "xs'1"]]]] [121 :call "vs.analyzer/make-list" [122 :var "a"]]]]]]]]]]]]]
+cost cir [0 :defn "vs.analyzer/lu-loop-form" ["form" "ns" "scope"] [1 :let "bv" [2 :any "no-axiom form-nth"] [3 :let "bn" [4 :any "no-axiom form-count"] [5 :let "n" [6 :any "no-axiom form-count"] [7 :if [8 :any "no-axiom not"] [9 :const nil] [10 :let "r" [11 :loop [["i" [12 :const 0]] ["p" [13 :const 0]] ["ps" [14 :call "vs.analyzer/reader-accum-new"]] ["xs" [15 :call "vs.analyzer/reader-accum-new"]]] [16 :if [17 :any "no-axiom <"] [18 :let "t" [19 :any "no-axiom form-nth"] [20 :let "v" [21 :any "no-axiom form-nth"] [22 :if [23 :let "and__0" [24 :any "no-axiom reader-symbol?"] [25 :if [26 :var "and__0"] [27 :let "or__0" [28 :call "vs.analyzer/lu-fresh-at?" [29 :var "bv"] [30 :var "i"] [31 :var "ns"] [32 :var "scope"]] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :call "vs.analyzer/zh-seed-init?" [37 :var "v"]]]] [38 :var "and__0"]]] [39 :let "x" [40 :any "no-axiom reader-symbol-name"] [41 :let "later" [42 :loop [["j" [43 :any "no-axiom +"]] ["u" [44 :const 0]]] [45 :if [46 :any "no-axiom <"] [47 :recur [48 :any "no-axiom +"] [49 :call "vs.analyzer/lu-max" [50 :var "u"] [51 :if [52 :call "vs.analyzer/lu-x?" [53 :any "no-axiom form-nth"] [54 :var "x"]] [55 :const 2] [56 :if [57 :call "vs.analyzer/lu-mentions?" [58 :any "no-axiom form-nth"] [59 :var "x"]] [60 :const 2] [61 :const 0]]]]] [62 :var "u"]]] [63 :let "body" [64 :loop [["j'1" [65 :const 2]] ["u'1" [66 :const 0]]] [67 :if [68 :any "no-axiom <"] [69 :recur [70 :any "no-axiom +"] [71 :call "vs.analyzer/lu-max" [72 :var "u'1"] [73 :call "vs.analyzer/lu-use" [74 :any "no-axiom form-nth"] [75 :var "x"] [76 :var "ns"] [77 :var "scope"] [78 :any "no-axiom ="] [79 :var "p"]]]] [80 :var "u'1"]]] [81 :if [82 :any "no-axiom <"] [83 :recur [84 :any "no-axiom +"] [85 :any "no-axiom +"] [86 :call "vs.analyzer/reader-accum-push" [87 :var "ps"] [88 :var "p"]] [89 :call "vs.analyzer/reader-accum-push" [90 :var "xs"] [91 :var "x"]]] [92 :recur [93 :any "no-axiom +"] [94 :any "no-axiom +"] [95 :var "ps"] [96 :var "xs"]]]]]] [97 :recur [98 :any "no-axiom +"] [99 :any "no-axiom +"] [100 :var "ps"] [101 :var "xs"]]]]] [102 :call "vs.analyzer/accumulator-2" [103 :var "ps"] [104 :var "xs"]]]] [105 :let "ps'1" [106 :any "no-axiom js-nth"] [107 :let "xs'1" [108 :any "no-axiom js-nth"] [109 :if [110 :any "no-axiom ="] [111 :const nil] [112 :loop [["j'2" [113 :const 2]] ["a" [114 :call "vs.analyzer/accumulator-2" [115 :any "no-axiom form-nth"] [116 :var "bv"]]]] [117 :if [118 :any "no-axiom <"] [119 :recur [120 :any "no-axiom +"] [121 :call "vs.analyzer/reader-accum-push" [122 :var "a"] [123 :call "vs.analyzer/lu-rw-recur" [124 :any "no-axiom form-nth"] [125 :var "ps'1"] [126 :var "xs'1"]]]] [127 :call "vs.analyzer/make-list" [128 :var "a"]]]]]]]]]]]]]
 cost none :any 2
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

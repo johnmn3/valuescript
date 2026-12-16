@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/ty-ready-in?
+source src/vs/analyzer.vs
+span sha256:48152727579e7cc0121344348bcb722deb54e282bb2c08851bcdd6448fbd8bc9 683
+module fn fn.wasm sha256:8b9fd39f13b3d1ba0a131fd95c3c691aa925053b0f4639eabad393eaf99b8c3d 2646 kind=1
+leaf fn 0 "nth"
+leaf fn 1 ":Call"
+leaf fn 2 "values-equal"
+leaf fn 3 ":Arith"
+leaf fn 4 "vs.analyzer/ty-gr?"
+leaf fn 5 ":Join"
+leaf fn 6 "vs.analyzer/ty-zk"
+leaf fn 7 ":none"
+leaf fn 8 "vs.analyzer/ty-exact-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "VS_TYPES_EXACT"
+leaf fn 12 "System/getenv"
+leaf fn 13 "1"
+leaf fn 14 "reset!"
+leaf fn 15 "vector?"
+leaf fn 16 ":any"
+leaf fn 17 "vs.analyzer/ty-pred-in1?"
+leaf fn 18 "vs.analyzer/ty-kn?"
+inline vs.analyzer/ty-any?
+inline vs.analyzer/ty-exact?
+inline vs.analyzer/ty-zonk-in
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-ready-in?" ["sub" "p"] [1 :let "h" [2 :any "no-axiom nth"] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :if [7 :any "no-axiom ="] [8 :if [9 :call "vs.analyzer/ty-gr?" [10 :var "sub"] [11 :any "no-axiom nth"]] [12 :call "vs.analyzer/ty-gr?" [13 :var "sub"] [14 :any "no-axiom nth"]] [15 :const :other]] [16 :if [17 :any "no-axiom ="] [18 :if [19 :if [20 :call "vs.analyzer/ty-gr?" [21 :var "sub"] [22 :any "no-axiom nth"]] [23 :call "vs.analyzer/ty-gr?" [24 :var "sub"] [25 :any "no-axiom nth"]] [26 :const :other]] [27 :const :other] [28 :let "a" [29 :call "vs.analyzer/ty-zonk-in" [30 :var "sub"] [31 :any "no-axiom nth"]] [32 :let "b" [33 :call "vs.analyzer/ty-zonk-in" [34 :var "sub"] [35 :any "no-axiom nth"]] [36 :let "or__0" [37 :any "no-axiom ="] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :let "or__1" [42 :any "no-axiom ="] [43 :if [44 :var "or__1"] [45 :var "or__1"] [46 :let "or__2" [47 :any "no-axiom ="] [48 :if [49 :var "or__2"] [50 :var "or__2"] [51 :if [52 :call "vs.analyzer/ty-exact?"] [53 :const :other] [54 :let "or__0'1" [55 :call "vs.analyzer/ty-any?" [56 :var "a"]] [57 :if [58 :var "or__0'1"] [59 :var "or__0'1"] [60 :call "vs.analyzer/ty-any?" [61 :var "b"]]]]]]]]]]]]]] [62 :if [63 :call "vs.analyzer/ty-pred-in1?" [64 :var "h"]] [65 :call "vs.analyzer/ty-kn?" [66 :var "sub"] [67 :any "no-axiom nth"]] [68 :const :other]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

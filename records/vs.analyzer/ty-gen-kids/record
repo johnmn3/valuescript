@@ -1,18 +1,15 @@
 vs-record 1
 name vs.analyzer/ty-gen-kids
 source src/vs/analyzer.vs
-span sha256:e56801cae383e95d97723ed9163d810a002463f794d7a7e8447392ad1a66d06e 68
-module fn fn.wasm sha256:6c3f638b82ab1727da22bad64b65679fe26c9674253fe25f6584473e21b48e5e 699 kind=1
-module clo-b5c230fe112d3f01 clo-b5c230fe112d3f01.wasm sha256:004df23e0244386f41fb23e239c0ebf56707ec1a6c94d4e2b5adc874c94e54db 351 kind=1 cid=clo-b5c230fe112d3f01 capc=1 argc=1
-leaf fn 0 "clo-b5c230fe112d3f01"
-leaf fn 1 "count"
-leaf fn 2 "nth"
+span sha256:4ed6f56d5f2b41b50c2f213eaa291e56897906727bcd8788a16a04a5d88c37d3 131
+module fn fn.wasm sha256:c05e2b427d7acb9c57e2dd090a933519c55204ef871ca04612217c0d68c0a526 626 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/ty-gen"
 leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
-leaf clo-b5c230fe112d3f01 0 "vs.analyzer/ty-gen"
-inline vs.analyzer/ty-vmap
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-gen-kids" ["cx" "nodes"] [1 :call "vs.analyzer/ty-vmap" [2 :fn []] [3 :var "nodes"]]]
-cost none :callee 1
+cost cir [0 :defn "vs.analyzer/ty-gen-kids" ["cx" "nodes"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "conj-receiver"]] [9 :var "acc"]]]]
+cost none :any 5
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-final-text
 source src/vs/analyzer.vs
 span sha256:85551877d990fcdcc0102866be4483c4b6f28a7c40f14e1866d936c8358dbef1 108
-module fn fn.wasm sha256:661bd4bd86918fd616b38d78cb401f939ee68de573fc8341470d2f64b8d9275a 377 kind=1
+module fn fn.wasm sha256:587004d2b0645ed6112c94f0d4d92672974ad8a22969409b4adb390b4cb563d7 379 kind=1
 leaf fn 0 "vs.analyzer/ty-print"
 inline vs.analyzer/ty-text
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333

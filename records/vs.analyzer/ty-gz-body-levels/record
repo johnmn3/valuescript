@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ty-gz-body-levels
+source src/vs/analyzer.vs
+span sha256:233822ed41a10ce3261fd628e45f25c3bd18cd932d9cc2fd3702761734a60ab2 227
+module fn fn.wasm sha256:922b5adb39b1eb8581ab9bb25e27d6fe7e91bf12a105a817df7dacb79178cd29 633 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "assoc"
+leaf fn 4 "vs.core/rt-supersede"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-body-levels" ["bvars"] [1 :loop [["i" [2 :const 0]] ["m" [3 :any "no-axiom vs.core/rt-kvmap-own"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom assoc"]] [9 :var "m"]]]]
+cost none :any 3
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

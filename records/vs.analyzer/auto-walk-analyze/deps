@@ -31,7 +31,9 @@ vs.analyzer/rd-walk-held
 vs.analyzer/vs-analyze
 vs.analyzer/zh-helpers
 vs.analyzer/zh-on?
+vs.analyzer/zh-seed-syms
 vs.analyzer/zh-splice
+vs.analyzer/zh-upd-helpers
 vs.analyzer/zh-walk-top
 vs.macros/auto-walk-form
 vs.macros/defn-core

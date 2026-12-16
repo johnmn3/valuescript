@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-pred-member-out
 source src/vs/analyzer.vs
 span sha256:ea2e3951d1a58fda647112077906293f88cbd1797175a4e84834b818f5b9a36f 1329
-module fn fn.wasm sha256:829d46d78e88677e3f4b2b255985e0600b8de9b5c0868518a152a1215129d925 5234 kind=1
+module fn fn.wasm sha256:c3fffd5df461464046d33c12537e63bef8124651e72efcb37929512ce6db7a42 4687 kind=1
 module clo-18e0bdddd626c2c5 clo-18e0bdddd626c2c5.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-18e0bdddd626c2c5 capc=0 argc=1
 module clo-e0040f14a5440fea clo-e0040f14a5440fea.wasm sha256:8b14083449d34a976941912384e60b310ec82a9bc637db9a3ea3fdb41f8dfed3 466 kind=1 cid=clo-e0040f14a5440fea capc=1 argc=2
 leaf fn 0 ":none"
@@ -23,26 +23,25 @@ leaf fn 14 ":nil"
 leaf fn 15 "clo-18e0bdddd626c2c5"
 leaf fn 16 "conj"
 leaf fn 17 "vs.core/rt-supersede"
-leaf fn 18 "vs.analyzer/ty-ground?"
-leaf fn 19 "make-fn-value"
-leaf fn 20 "every?"
-leaf fn 21 "vs.analyzer/ty-join-t"
-leaf fn 22 "vs.analyzer/ty-mk-or"
-leaf fn 23 "vs.core/rt-vec-lit"
-leaf fn 24 "vs.analyzer/ty-named-put"
-leaf fn 25 "clo-e0040f14a5440fea"
-leaf fn 26 "reduce"
-leaf fn 27 "vs.analyzer/ty-rows"
-leaf fn 28 ":map"
-leaf fn 29 "vs.analyzer/ty-row-out"
-leaf fn 30 ":Conj"
+leaf fn 18 "vs.analyzer/ty-join-terms"
+leaf fn 19 "vs.analyzer/ty-ms-plain?"
+leaf fn 20 ":or"
+leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 22 "vs.analyzer/ty-mk-or-all"
+leaf fn 23 "vs.analyzer/ty-named-put"
+leaf fn 24 "clo-e0040f14a5440fea"
+leaf fn 25 "reduce"
+leaf fn 26 "vs.analyzer/ty-rows"
+leaf fn 27 ":map"
+leaf fn 28 "vs.analyzer/ty-row-out"
+leaf fn 29 ":Conj"
 leaf clo-18e0bdddd626c2c5 0 "nth"
 leaf clo-e0040f14a5440fea 0 "nth"
 leaf clo-e0040f14a5440fea 1 "values-equal"
 leaf clo-e0040f14a5440fea 2 "conj"
 inline vs.analyzer/ty-any?
-inline vs.analyzer/ty-join-terms
 inline vs.analyzer/ty-key-lit
+inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-named-get
 inline vs.analyzer/ty-vmap
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333

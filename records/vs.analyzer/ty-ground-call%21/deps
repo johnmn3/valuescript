@@ -1,0 +1,17 @@
++
+<
+count
+deref
+get
+nil?
+nth
+vs.analyzer/ty-bind!
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-sub
+vs.analyzer/ty-var?
+vs.analyzer/ty-vset-into
+vs.analyzer/ty-walk
+vs.analyzer/ty-zonk-in
+vs.core/rt-kvmap-own
+vs.macros/defn-core
+vs.macros/when-core

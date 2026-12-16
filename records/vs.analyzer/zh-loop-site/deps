@@ -15,6 +15,7 @@ vs.analyzer/reader-accum-push
 vs.analyzer/zh-l
 vs.analyzer/zh-loop-site-at
 vs.analyzer/zh-onto
+vs.analyzer/zh-push-seed!
 vs.analyzer/zh-seed-pos
 vs.analyzer/zh-seed-sym
 vs.macros/add-binding-locals

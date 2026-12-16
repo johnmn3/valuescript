@@ -1,9 +1,10 @@
 vs-record 1
 name vs.analyzer/ty-fn-init-names
 source src/vs/analyzer.vs
-span sha256:de7a69401bdd1cfac50eae2e0db40dd41b3324123c7d5a380d4d0576b8ee34fa 32
-module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
-leaf value 0 "atom"
+span sha256:f3dcf6ba6f632b6cc1ca930ea5a7157d5a4db20e7f7caf8e081c26ebc9e76b24 32
+module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
+leaf value 0 "vs.core/rt-kvmap-own"
+leaf value 1 "atom"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-fn-init-names" [] [1 :any "no typed core"]]
 cost none :any 1

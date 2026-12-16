@@ -1,0 +1,46 @@
+vs-record 1
+name vs.analyzer/ty-resolve-call!
+source src/vs/analyzer.vs
+span sha256:056b70c59619f76fbe2ed5bf778f1f0820ce27cf49bd6621c3137de54adb567b 1274
+module fn fn.wasm sha256:a50df619d5593e4928dc77f09f1914e35502b4f45bc1c7c7bc17ecd2cd187265 3662 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "get"
+leaf fn 2 "vs.analyzer/ty-env"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.analyzer/ty-deps"
+leaf fn 6 "some?"
+leaf fn 7 "\x02:v"
+leaf fn 8 "values-equal"
+leaf fn 9 "assoc"
+leaf fn 10 "reset!"
+leaf fn 11 "vs.analyzer/ty-apply-fn!"
+leaf fn 12 "vs.analyzer/ty-unify!"
+leaf fn 13 "\x02:dyn"
+leaf fn 14 ":dynamic"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 ":any"
+leaf fn 17 "\x02:text"
+leaf fn 18 "\x02:term"
+leaf fn 19 "vs.analyzer/ty-term-cache"
+leaf fn 20 "vs.analyzer/ty-read"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 25 "count"
+leaf fn 26 "vs.analyzer/ty-const-ret"
+leaf fn 27 ":no-summary"
+leaf fn 28 "vs.analyzer/ty-inst"
+leaf fn 29 "vs.analyzer/ty-ground?"
+leaf fn 30 "make-fn-value"
+leaf fn 31 "every?"
+leaf fn 32 "vs.analyzer/ty-ground-call!"
+leaf fn 33 "vs.core/rt-drop-own"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-entry-term
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-resolve-call!" ["mono" "c"] [1 :let "nm" [2 :any "no-axiom nth"] [3 :let "args" [4 :any "no-axiom nth"] [5 :let "r" [6 :any "no-axiom nth"] [7 :let "peer" [8 :any "no-axiom get"] [9 :let "e" [10 :any "no-axiom get"] [11 :any "op do"]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

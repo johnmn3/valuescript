@@ -1,52 +1,32 @@
 vs-record 1
 name vs.analyzer/ty-fire!
 source src/vs/analyzer.vs
-span sha256:fae5a00b7dc23e404e2800d1abfc5704ffe1122a661dd55072ffb53b8c0a5a79 750
-module fn fn.wasm sha256:eb644005958ad7b7c8cf3856f9b7498cff74deeb4abf748d033ded402bd41f6b 3734 kind=1
-module clo-ca7df87881aba757 clo-ca7df87881aba757.wasm sha256:efe7ef795e972022e115c51d45f715038391f51e61edd73a7f6c73aa14d56ffc 640 kind=1 cid=clo-ca7df87881aba757 capc=2 argc=1
-leaf fn 0 "vs.analyzer/ty-zonk"
-leaf fn 1 "identity"
-leaf fn 2 "nth"
-leaf fn 3 ":Arith"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/ty-arith-out"
-leaf fn 6 "vs.analyzer/ty-unify!"
-leaf fn 7 ":Join"
-leaf fn 8 ":none"
-leaf fn 9 "vs.analyzer/ty-join-t"
-leaf fn 10 ":Num"
-leaf fn 11 ":Counted"
-leaf fn 12 "clo-ca7df87881aba757"
-leaf fn 13 "vector?"
-leaf fn 14 ":or"
-leaf fn 15 "count"
-leaf fn 16 "conj"
-leaf fn 17 "vs.core/rt-supersede"
-leaf fn 18 "vs.core/rt-vec-lit"
-leaf fn 19 "vs.analyzer/ty-ground?"
-leaf fn 20 "make-fn-value"
-leaf fn 21 "every?"
-leaf fn 22 "vs.analyzer/ty-mk-or"
-leaf fn 23 ":Get"
-leaf fn 24 ":Assoc"
-leaf fn 25 ":Dissoc"
-leaf fn 26 ":Conj"
-leaf fn 27 ":Seqable"
-leaf fn 28 ":Reducible"
-leaf fn 29 ":Associative"
-leaf fn 30 ":Call"
-leaf clo-ca7df87881aba757 0 "vs.analyzer/ty-pred-member-out"
-leaf clo-ca7df87881aba757 1 ":no-instance"
-leaf clo-ca7df87881aba757 2 "vs.analyzer/ty-print"
-leaf clo-ca7df87881aba757 3 ":any"
-leaf clo-ca7df87881aba757 4 "vs.core/rt-vec-lit"
-inline vs.analyzer/ty-join-terms
-inline vs.analyzer/ty-members
-inline vs.analyzer/ty-no-instance
+span sha256:1e6cda3c5c5ae4d63770c5be507b80e52620e8b098e56ef7674c61874f5640ad 227
+module fn fn.wasm sha256:aa677691a35033adc611aace65c1081b7aa93cf1a802d1db96e71c16fbaa247e 2003 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-zk"
+leaf fn 4 "nth"
+leaf fn 5 ":Num"
+leaf fn 6 "values-equal"
+leaf fn 7 ":Counted"
+leaf fn 8 ":Arith"
+leaf fn 9 ":Join"
+leaf fn 10 ":Get"
+leaf fn 11 ":Assoc"
+leaf fn 12 ":Dissoc"
+leaf fn 13 ":Conj"
+leaf fn 14 ":Seqable"
+leaf fn 15 ":Reducible"
+leaf fn 16 ":Associative"
+leaf fn 17 ":Call"
+leaf fn 18 "vs.analyzer/ty-fire-out"
+leaf fn 19 "vs.analyzer/ty-unify!"
 inline vs.analyzer/ty-out-ix
-inline vs.analyzer/ty-vmap
+inline vs.analyzer/ty-zonk
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-fire!" ["p0"] [1 :let "p" [2 :call "vs.analyzer/ty-zonk" [3 :var "p0"]] [4 :let "h" [5 :any "no-axiom nth"] [6 :if [7 :any "no-axiom ="] [8 :call "vs.analyzer/ty-unify!" [9 :any "no-axiom nth"] [10 :call "vs.analyzer/ty-arith-out" [11 :any "no-axiom nth"] [12 :any "no-axiom nth"] [13 :any "no-axiom nth"]]] [14 :if [15 :any "no-axiom ="] [16 :let "a" [17 :any "no-axiom nth"] [18 :let "b" [19 :any "no-axiom nth"] [20 :call "vs.analyzer/ty-unify!" [21 :any "no-axiom nth"] [22 :if [23 :any "no-axiom ="] [24 :var "b"] [25 :if [26 :any "no-axiom ="] [27 :var "a"] [28 :if [29 :any "no-axiom ="] [30 :var "a"] [31 :call "vs.analyzer/ty-join-t" [32 :var "a"] [33 :var "b"]]]]]]]] [34 :if [35 :let "or__0" [36 :any "no-axiom ="] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :any "no-axiom ="]]] [41 :const nil] [42 :let "outs" [43 :call "vs.analyzer/ty-vmap" [44 :fn []] [45 :call "vs.analyzer/ty-members" [46 :any "no-axiom nth"]]] [47 :let "o" [48 :call "vs.analyzer/ty-join-terms" [49 :var "outs"]] [50 :call "vs.analyzer/ty-unify!" [51 :any "no-axiom nth"] [52 :var "o"]]]]]]]]]]
+cost cir [0 :defn "vs.analyzer/ty-fire!" ["p0"] [1 :let "p" [2 :call "vs.analyzer/ty-zonk" [3 :var "p0"]] [4 :let "h" [5 :any "no-axiom nth"] [6 :if [7 :let "or__0" [8 :any "no-axiom ="] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom ="]]] [13 :const nil] [14 :call "vs.analyzer/ty-unify!" [15 :any "no-axiom nth"] [16 :call "vs.analyzer/ty-fire-out" [17 :var "p"]]]]]]]
 cost none :callee 2
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

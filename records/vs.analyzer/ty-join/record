@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-join
 source src/vs/analyzer.vs
 span sha256:f17255ac9b2f11df1eeef402975f95bdf9e014e10f5f0dda547d2dc9ae1a52e4 126
-module fn fn.wasm sha256:6dbc74f14ebe3e70e9c695cb2ddc6e603f3ff2f01304f97531213e1dfdc88ad7 745 kind=1
+module fn fn.wasm sha256:a3e38de2cdf77df56b9c58ba3c8ab54b53c0aeda73de89d678b8453e707e894e 747 kind=1
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-join-t"
 leaf fn 2 "vs.analyzer/ty-print"

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ty-prelude-terms
+source src/vs/analyzer.vs
+span sha256:6a3f9c1b700287dbefd7fb04b1c4eded6a620422a1553a1b94a62e8311a73fe2 32
+module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
+leaf value 0 "vs.core/rt-kvmap-own"
+leaf value 1 "atom"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-prelude-terms" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

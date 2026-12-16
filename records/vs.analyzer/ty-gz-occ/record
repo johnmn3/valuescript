@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-gz-occ
+source src/vs/analyzer.vs
+span sha256:0b2dc8c2d2f1946dd1d339daea7ff5ffd905932f18b49379ffffd3b911db12c4 422
+module fn fn.wasm sha256:9b63ade9649d91a6ad6186d338187655ab69d36a71690dd4981f3134e1ff5435 1098 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "conj"
+leaf fn 6 "assoc"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-occ" ["vss"] [1 :loop [["i" [2 :const 0]] ["occ" [3 :any "no-axiom vs.core/rt-kvmap-own"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :let "vs" [9 :any "no-axiom nth"] [10 :loop [["j" [11 :const 0]] ["o" [12 :var "occ"]]] [13 :if [14 :any "no-axiom <"] [15 :let "v" [16 :any "no-axiom nth"] [17 :let "cur" [18 :any "no-axiom get"] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom assoc"]]]] [22 :var "o"]]]]] [23 :var "occ"]]]]
+cost none :any 3
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

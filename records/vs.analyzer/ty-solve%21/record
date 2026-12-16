@@ -1,14 +1,36 @@
 vs-record 1
 name vs.analyzer/ty-solve!
 source src/vs/analyzer.vs
-span sha256:3e8ea34b0d07d33975f4efee400c8fc6655cdffa676769836042d46e48c50ba6 190
-module fn fn.wasm sha256:d0b82afa53fd2fcc905882dc61691b6e8e42299f2d2b89c20f4340bed831596e 651 kind=1
-leaf fn 0 "vs.analyzer/ty-solve-plain!"
-leaf fn 1 "vs.analyzer/ty-cycle-vars"
-leaf fn 2 "count"
-leaf fn 3 "vs.analyzer/ty-iterate!"
+span sha256:427a562af07d98910eedecd5360854a2ea20ca978bf560c088af8483c709d11d 325
+module fn fn.wasm sha256:c97e9b2134cfaa00b3f4ae3f6472292d39c1d4aa4f07a458357c3436724823d6 2491 kind=1
+leaf fn 0 "vs.analyzer/ty-quiet"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-ss"
+leaf fn 4 "vs.analyzer/ty-sub"
+leaf fn 5 "count"
+leaf fn 6 "vs.analyzer/ty-preds"
+leaf fn 7 "nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/ty-stat"
+leaf fn 10 "some?"
+leaf fn 11 "assoc"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/ty-exact-mode"
+leaf fn 14 "VS_TYPES_EXACT"
+leaf fn 15 "System/getenv"
+leaf fn 16 "1"
+leaf fn 17 "vs.analyzer/ty-solve-plain!"
+leaf fn 18 "vs.analyzer/ty-cycle-vars"
+leaf fn 19 "vs.analyzer/ty-iterate!"
+leaf fn 20 "vs.analyzer/ty-cycles!"
+inline vs.analyzer/ty-exact?
+inline vs.analyzer/ty-quiet?
+inline vs.analyzer/ty-solve-all!
+inline vs.analyzer/ty-stat-add!
+inline vs.analyzer/ty-state-sig
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :loop [["n" [2 :const 0]]] [3 :any "op do"]]]
-cost none :any 3
+cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :if [2 :any "no-axiom not"] [3 :any "op do"] [4 :const nil]]]
+cost none :any 2
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

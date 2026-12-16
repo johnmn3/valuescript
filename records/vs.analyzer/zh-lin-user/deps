@@ -32,8 +32,12 @@ vs.analyzer/zh-lin
 vs.analyzer/zh-onto
 vs.analyzer/zh-param-at
 vs.analyzer/zh-push-helper!
+vs.analyzer/zh-push-upd-helper!
 vs.analyzer/zh-push-var!
 vs.analyzer/zh-read-ok?
+vs.analyzer/zh-upd
+vs.analyzer/zh-upd!
+vs.analyzer/zh-upd-helper?
 vs.analyzer/zh-user-depth
 vs.macros/add-binding-locals
 vs.macros/cond-core

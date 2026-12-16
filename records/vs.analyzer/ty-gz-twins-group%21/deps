@@ -1,0 +1,17 @@
++
+<
+count
+deref
+get
+nth
+vs.analyzer/ty-gz-dedupe
+vs.analyzer/ty-gz-twins
+vs.analyzer/ty-gz-twins!
+vs.analyzer/ty-pend
+vs.analyzer/ty-settle!
+vs.analyzer/ty-sub
+vs.analyzer/ty-vars-walk
+vs.analyzer/ty-zonk-in
+vs.core/rt-drop-own
+vs.macros/defn-core
+vs.macros/when-core

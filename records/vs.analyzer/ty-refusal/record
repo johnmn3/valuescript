@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-refusal
 source src/vs/analyzer.vs
 span sha256:bf09a9ae34b03dbcfb90d0759381aa6233c286cf6824fa8ee189b76c8d3dad35 111
-module fn fn.wasm sha256:a5e6a94d081a96cc67c4ecec1b14bf38ce4eeb9625b8ae99f29494049e9c8b26 561 kind=1
+module fn fn.wasm sha256:895444f420b572474577ec08ffefa0dfc11983430da906318604c343b3efb9c0 564 kind=1
 leaf fn 0 "str"
 leaf fn 1 "count"
 leaf fn 2 "subs"

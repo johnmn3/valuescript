@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-prelude-const-ret
+source src/vs/analyzer.vs
+span sha256:c1ee6ce0c468395de6ebe9ad2a4d0c75fa59bcbe9a7c9b7f0f4fedef3b765e0e 296
+module fn fn.wasm sha256:4701e93b472ac6a4afd3c9fa0ef6e8930001394dd34ea2665d0abf0a92d6c328 1044 kind=1
+leaf fn 0 "vs.analyzer/ty-const-rets"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "vs.analyzer/ty-const-ret"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "assoc"
+leaf fn 8 "reset!"
+leaf fn 9 "nth"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-prelude-const-ret" ["nm" "t" "n"] [1 :let "by" [2 :any "no-axiom get"] [3 :let "hit" [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :any "no-axiom get"]] [8 :if [9 :any "no-axiom nil?"] [10 :let "r" [11 :call "vs.analyzer/ty-const-ret" [12 :var "t"] [13 :var "n"]] [14 :any "op do"]] [15 :any "no-axiom nth"]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

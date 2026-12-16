@@ -1,36 +1,46 @@
 vs-record 1
 name vs.jit-wasm/def-meter!
 source src/vs/jit_wasm.vs
-span sha256:a30a0b80aae52258b10a774bcfb95fe4b51e219a00066a1d28e8fe14e4a497ac 774
-module fn fn.wasm sha256:9858943accc5f937856668660ca732e330b626ce50de58d6581f546ffee20d4f 1878 kind=1
+span sha256:3d97ec7ed4261bf1d85f9b766649b1671f46faa9719ddd29ed738e6439587c1b 953
+module fn fn.wasm sha256:11c206e3b708f5f42d9cacf8c03b5ae026fabb3820652228a9437165951d3ad7 1741 kind=1
 module clo-739d491576b43aa6 clo-739d491576b43aa6.wasm sha256:eac6648c073c538e739d7640ced94de482c2bb05c6f05233af76a15ea7263db9 356 kind=1 cid=clo-739d491576b43aa6 capc=1 argc=0
-module clo-930516b0e19aeba6 clo-930516b0e19aeba6.wasm sha256:0b425a37548925b0f912723a6d6fbe39c34567a8a1b02e7b328993f398311593 510 kind=1 cid=clo-930516b0e19aeba6 capc=0 argc=1
+module clo-95e83a32dcc5d8f6 clo-95e83a32dcc5d8f6.wasm sha256:ee7998e02cf2d95b16d233411597dbc2938b324763110ca212a970bef6abffe4 732 kind=1 cid=clo-95e83a32dcc5d8f6 capc=1 argc=1
 leaf fn 0 "vs.analyzer/cost-metering?"
 leaf fn 1 "nameId"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "some?"
 leaf fn 4 "greater-than"
 leaf fn 5 "vs.jit-wasm/-u5-strget"
-leaf fn 6 "vs.analyzer/cost-metered?"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 8 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "identity"
+leaf fn 6 "identity"
+leaf fn 7 "vs.analyzer/cost-metered?"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 9 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
 leaf fn 12 "clo-739d491576b43aa6"
-leaf fn 13 "clo-930516b0e19aeba6"
+leaf fn 13 "clo-95e83a32dcc5d8f6"
 leaf fn 14 "try-runtime"
 leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-rewind"
 leaf fn 16 "count"
 leaf fn 17 "nth"
 leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf clo-739d491576b43aa6 0 "vs.toolchain.meter/inject"
-leaf clo-930516b0e19aeba6 0 "java.lang.Throwable"
-leaf clo-930516b0e19aeba6 1 "vs.core/prog-h-catch?"
-leaf clo-930516b0e19aeba6 2 "throw-error"
+leaf clo-95e83a32dcc5d8f6 0 "java.lang.Throwable"
+leaf clo-95e83a32dcc5d8f6 1 "vs.core/prog-h-catch?"
+leaf clo-95e83a32dcc5d8f6 2 "\xcf\x83: "
+leaf clo-95e83a32dcc5d8f6 3 " bounds \xcf\x83 and its module cannot be metered: "
+leaf clo-95e83a32dcc5d8f6 4 "ex-message"
+leaf clo-95e83a32dcc5d8f6 5 "str"
+leaf clo-95e83a32dcc5d8f6 6 "\x02:def"
+leaf clo-95e83a32dcc5d8f6 7 "\x02:vs.meter/refused"
+leaf clo-95e83a32dcc5d8f6 8 "ex-data"
+leaf clo-95e83a32dcc5d8f6 9 "get"
+leaf clo-95e83a32dcc5d8f6 10 "vs.core/rt-kvmap-own"
+leaf clo-95e83a32dcc5d8f6 11 "ex-info"
+leaf clo-95e83a32dcc5d8f6 12 "throw-error"
 inline vs.jit-wasm/def-name-id
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/def-meter!" ["mb" "nd"] [1 :let "nid" [2 :if [3 :call "vs.analyzer/cost-metering?"] [4 :call "vs.jit-wasm/def-name-id" [5 :var "nd"]] [6 :const nil]] [7 :let "q" [8 :if [9 :let "and__0" [10 :any "no-axiom some?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom >"] [14 :var "and__0"]]] [15 :call "vs.jit-wasm/-u5-strget" [16 :var "nid"]] [17 :const nil]] [18 :if [19 :let "and__0'1" [20 :any "no-axiom some?"] [21 :if [22 :var "and__0'1"] [23 :call "vs.analyzer/cost-metered?" [24 :var "q"]] [25 :var "and__0'1"]]] [26 :let "n" [27 :call "vs.jit.wasm-builder/wasm-buffer-length" [28 :var "mb"]] [29 :let "bs" [30 :loop [["i" [31 :const 0]] ["out" [32 :op "vector" []]]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"] [37 :any "conj-receiver"]] [38 :var "out"]]] [39 :let "m" [40 :any "op try"] [41 :if [42 :any "no-axiom nil?"] [43 :const 0] [44 :any "op do"]]]]] [45 :const 0]]]]]
+cost cir [0 :defn "vs.jit-wasm/def-meter!" ["mb" "nd"] [1 :let "nid" [2 :if [3 :call "vs.analyzer/cost-metering?"] [4 :call "vs.jit-wasm/def-name-id" [5 :var "nd"]] [6 :const nil]] [7 :let "q" [8 :if [9 :let "and__0" [10 :any "no-axiom some?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom >"] [14 :var "and__0"]]] [15 :call "vs.jit-wasm/-u5-strget" [16 :var "nid"]] [17 :const nil]] [18 :if [19 :let "and__0'1" [20 :any "no-axiom some?"] [21 :if [22 :var "and__0'1"] [23 :call "vs.analyzer/cost-metered?" [24 :var "q"]] [25 :var "and__0'1"]]] [26 :let "n" [27 :call "vs.jit.wasm-builder/wasm-buffer-length" [28 :var "mb"]] [29 :let "bs" [30 :loop [["i" [31 :const 0]] ["out" [32 :op "vector" []]]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"] [37 :any "conj-receiver"]] [38 :var "out"]]] [39 :let "m" [40 :any "op try"] [41 :any "op do"]]]] [42 :const 0]]]]]
 cost none :callee 3
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

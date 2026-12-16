@@ -1,9 +1,11 @@
 *
 +
-clojure.core/nth
-concat
-map
-vec
+>=
+conj
+count
+nth
+vs.core/rt-supersede
+vs.macros/cond-core
 vs.meter.schedule/control
 vs.meter.schedule/memory
 vs.meter.schedule/numeric

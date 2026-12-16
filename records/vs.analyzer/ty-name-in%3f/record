@@ -1,13 +1,12 @@
 vs-record 1
 name vs.analyzer/ty-name-in?
 source src/vs/analyzer.vs
-span sha256:ea25da9fcca884e5127e3931e4c0f8314912fe7f8162f94a4e13ef6e1f54a68f 106
-module fn fn.wasm sha256:a1487f5f522b42f89d4880767481b7310e4e48f4ec597bc1ff40faf801891588 606 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
+span sha256:639b6fd8ce206a8068ce7fb885b8ae5b83c8da8ae0b2b922bf1056cbe4cb20a6 42
+module fn fn.wasm sha256:6eccd77a2f495bd7bcbe876a39d0f6c9545e91084527294aa66e2107b5c783ce 351 kind=1
+leaf fn 0 "get"
+leaf fn 1 "some?"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-name-in?" ["v" "x"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :recur [9 :any "no-axiom +"]]] [10 :const :other]]]]
-cost none :any 4
-layout value
+cost cir [0 :defn "vs.analyzer/ty-name-in?" ["m" "x"] [1 :any "no-axiom some?"]]
+cost none :any 1
+layout none
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

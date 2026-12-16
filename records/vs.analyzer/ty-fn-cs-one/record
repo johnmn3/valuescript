@@ -1,0 +1,61 @@
+vs-record 1
+name vs.analyzer/ty-fn-cs-one
+source src/vs/analyzer.vs
+span sha256:1f3bbf4241e177745cea652e0cc7ffca2a414eaf0190e8f8c85c5537938e323a 1412
+module fn fn.wasm sha256:0e3afdf43d8739dad47693a9ca0cebf709a1683e7bea4d4663d3ad66d3768887 3709 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "params"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/js-number?"
+leaf fn 5 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "identity"
+leaf fn 9 "variadic"
+leaf fn 10 "count"
+leaf fn 11 "vs.analyzer/ty-ctr"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "reset!"
+leaf fn 15 "t"
+leaf fn 16 "str"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 ":fn"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "selfSlot"
+leaf fn 21 "r"
+leaf fn 22 "\x02:g"
+leaf fn 23 "\x02:proto"
+leaf fn 24 "\x02:self-name"
+leaf fn 25 "\x02:self-slot"
+leaf fn 26 "\x02:arities"
+leaf fn 27 "\x02:arity-shapes"
+leaf fn 28 "\x02:schemes"
+leaf fn 29 "atom"
+leaf fn 30 "\x02:monos"
+leaf fn 31 "assoc"
+leaf fn 32 "\x02:doors"
+leaf fn 33 "\x02:self-ty"
+leaf fn 34 "vs.analyzer/ty-preds"
+leaf fn 35 "vs.analyzer/ty-ss"
+leaf fn 36 "vs.analyzer/ty-lo2"
+leaf fn 37 "vs.analyzer/ty-seen"
+leaf fn 38 "vs.analyzer/ty-quiet"
+leaf fn 39 "vs.analyzer/ty-settled"
+leaf fn 40 "vs.analyzer/ty-gz-pre"
+leaf fn 41 "vs.analyzer/ty-gen-arity-mono"
+leaf fn 42 "vs.analyzer/ty-solve-plain!"
+leaf fn 43 "vs.analyzer/ty-live"
+leaf fn 44 "\x02:lz"
+leaf fn 45 "vs.analyzer/ty-sub"
+leaf fn 46 "zipmap"
+inline vs.analyzer/ty-fresh
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-set-preds!
+inline vs.analyzer/ty-take
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-fn-cs-one" ["name" "n" "proto" "ars"] [1 :let "a" [2 :any "no-axiom nth"] [3 :let "ps" [4 :call "vs.analyzer/ty-kids" [5 :any "op interop-prop"]] [6 :let "va" [7 :if [8 :any "op interop-prop"] [9 :const :other] [10 :const :other]] [11 :let "nfix" [12 :if [13 :var "va"] [14 :any "no-axiom -"] [15 :any "no-axiom count"]] [16 :let "mono" [17 :any "vector-items"] [18 :let "fty" [19 :any "vector-items"] [20 :let "cx" [21 :any "no-axiom vs.core/rt-kvmap-own"] [22 :let "ak" [23 :if [24 :var "va"] [25 :const -1] [26 :var "nfix"]] [27 :any "op do"]]]]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

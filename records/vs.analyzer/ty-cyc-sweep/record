@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/ty-cyc-sweep
+source src/vs/analyzer.vs
+span sha256:24de42077e0bbb123b9cefbe9c5944bcbd638af4f4a03600e16be2daa4011fd0 1633
+module fn fn.wasm sha256:1bfe11b1d2cadfa7bf0768b9c526d3f69636d5f94de30cfbeb545d1d39a0e230 3951 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "get"
+leaf fn 3 "some?"
+leaf fn 4 "nth"
+leaf fn 5 ":Arith"
+leaf fn 6 "values-equal"
+leaf fn 7 ":Join"
+leaf fn 8 ":Get"
+leaf fn 9 ":Assoc"
+leaf fn 10 ":Dissoc"
+leaf fn 11 ":Conj"
+leaf fn 12 ":Seqable"
+leaf fn 13 ":Reducible"
+leaf fn 14 ":Associative"
+leaf fn 15 ":Call"
+leaf fn 16 "vs.analyzer/ty-subst"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.analyzer/ty-ready-in?"
+leaf fn 19 "vs.analyzer/ty-fire-out"
+leaf fn 20 "vs.analyzer/ty-zk"
+leaf fn 21 "vs.analyzer/ty-gr?"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "vs.analyzer/ty-join-terms"
+leaf fn 24 "vs.analyzer/ty-cyc-split-env"
+leaf fn 25 "vs.core/rt-supersede"
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-zonk-in
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cyc-sweep" ["ms" "ks" "g" "memo"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["env" [5 :var "g"]] ["left" [6 :const 0]] ["moved" [7 :const :other]] ["done" [8 :any "no-axiom vs.core/rt-kvmap-own"]] ["mm" [9 :var "memo"]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom some?"] [14 :recur [15 :any "no-axiom +"] [16 :var "env"] [17 :var "left"] [18 :var "moved"] [19 :var "done"] [20 :var "mm"]] [21 :let "z" [22 :any "no-axiom nth"] [23 :let "ix" [24 :call "vs.analyzer/ty-out-ix" [25 :any "no-axiom nth"]] [26 :let "v" [27 :any "no-axiom nth"] [28 :let "p" [29 :any "no-axiom assoc"] [30 :let "hit" [31 :any "no-axiom get"] [32 :let "o" [33 :if [34 :if [35 :any "no-axiom some?"] [36 :any "no-axiom ="] [37 :const :other]] [38 :any "no-axiom nth"] [39 :if [40 :call "vs.analyzer/ty-ready-in?" [41 :any "no-axiom vs.core/rt-kvmap-own"] [42 :var "p"]] [43 :let "o1" [44 :call "vs.analyzer/ty-zonk-in" [45 :any "no-axiom vs.core/rt-kvmap-own"] [46 :call "vs.analyzer/ty-fire-out" [47 :var "p"]]] [48 :if [49 :call "vs.analyzer/ty-gr?" [50 :any "no-axiom vs.core/rt-kvmap-own"] [51 :var "o1"]] [52 :var "o1"] [53 :const nil]]] [54 :const nil]]] [55 :if [56 :any "no-axiom nil?"] [57 :recur [58 :any "no-axiom +"] [59 :var "env"] [60 :any "no-axiom +"] [61 :var "moved"] [62 :var "done"] [63 :var "mm"]] [64 :recur [65 :any "no-axiom +"] [66 :if [67 :any "no-axiom ="] [68 :let "cur" [69 :any "no-axiom get"] [70 :if [71 :any "no-axiom ="] [72 :var "env"] [73 :any "no-axiom assoc"]]] [74 :call "vs.analyzer/ty-cyc-split-env" [75 :var "env"] [76 :var "v"] [77 :var "o"]]] [78 :var "left"] [79 :const :other] [80 :any "no-axiom assoc"] [81 :any "no-axiom assoc"]]]]]]]]]] [82 :if [83 :any "no-axiom ="] [84 :any "vector-items"] [85 :if [86 :var "moved"] [87 :recur [88 :const 0] [89 :var "env"] [90 :const 0] [91 :const :other] [92 :var "done"] [93 :var "mm"]] [94 :const nil]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

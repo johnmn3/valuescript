@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-gz-amb?
+source src/vs/analyzer.vs
+span sha256:251864c607e2232944dd51a1048332da910ea3f31d550d0561823c1b0fed1924 379
+module fn fn.wasm sha256:c0e8006da3b7e75bba62bd07029d3580385350e185e6069a3cd92fc049b79c12 2223 kind=1
+leaf fn 0 "nth"
+leaf fn 1 ":Arith"
+leaf fn 2 "values-equal"
+leaf fn 3 ":Join"
+leaf fn 4 ":Get"
+leaf fn 5 ":Assoc"
+leaf fn 6 ":Dissoc"
+leaf fn 7 ":Conj"
+leaf fn 8 ":Seqable"
+leaf fn 9 ":Reducible"
+leaf fn 10 ":Associative"
+leaf fn 11 ":Call"
+leaf fn 12 "count"
+leaf fn 13 "vs.analyzer/ty-gz-lone?"
+inline vs.analyzer/ty-out-ix
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-amb?" ["p" "vl" "occ"] [1 :let "h" [2 :any "no-axiom nth"] [3 :let "ix" [4 :call "vs.analyzer/ty-out-ix" [5 :var "h"]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :other] [10 :any "no-axiom ="]] [11 :const :other] [12 :loop [["i" [13 :if [14 :any "no-axiom ="] [15 :const 2] [16 :const 1]]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :call "vs.analyzer/ty-gz-lone?" [24 :any "no-axiom nth"] [25 :var "vl"] [26 :var "occ"]]] [27 :const :other] [28 :recur [29 :any "no-axiom +"]]] [30 :const :other]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

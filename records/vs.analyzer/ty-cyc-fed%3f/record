@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/ty-cyc-fed?
+source src/vs/analyzer.vs
+span sha256:7c58b300abdd5cd7c37c9c225911b614b0b89db86dc171d3c01c3504170f983a 826
+module fn fn.wasm sha256:f1d01f579046ed3b1a323fb7ccdeb5d567c97be4f9104f14df57969e56a7d56c 2592 kind=1
+leaf fn 0 "vs.analyzer/ty-ss"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-sub"
+leaf fn 4 "nth"
+leaf fn 5 "count"
+leaf fn 6 "get"
+leaf fn 7 "some?"
+leaf fn 8 ":Arith"
+leaf fn 9 "values-equal"
+leaf fn 10 ":Join"
+leaf fn 11 ":Get"
+leaf fn 12 ":Assoc"
+leaf fn 13 ":Dissoc"
+leaf fn 14 ":Conj"
+leaf fn 15 ":Seqable"
+leaf fn 16 ":Reducible"
+leaf fn 17 ":Associative"
+leaf fn 18 ":Call"
+leaf fn 19 "vs.analyzer/ty-walk-in"
+leaf fn 20 "string?"
+inline vs.analyzer/ty-out-ix
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cyc-fed?" ["ps"] [1 :let "st" [2 :any "no-axiom deref"] [3 :let "sub" [4 :any "no-axiom deref"] [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :let "w" [9 :any "no-axiom nth"] [10 :let "dead" [11 :any "no-axiom nth"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom some?"] [18 :recur [19 :any "no-axiom +"]] [20 :let "p" [21 :any "no-axiom nth"] [22 :let "ix" [23 :call "vs.analyzer/ty-out-ix" [24 :any "no-axiom nth"]] [25 :if [26 :if [27 :any "no-axiom nil?"] [28 :const :other] [29 :any "no-axiom ="]] [30 :recur [31 :any "no-axiom +"]] [32 :let "o" [33 :call "vs.analyzer/ty-walk-in" [34 :var "sub"] [35 :any "no-axiom nth"]] [36 :if [37 :any "no-axiom string?"] [38 :if [39 :any "no-axiom some?"] [40 :const :other] [41 :recur [42 :any "no-axiom +"]]] [43 :const :other]]]]]]] [44 :const :other]]]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-entry-get
 source src/vs/analyzer.vs
 span sha256:e1769aa39558f710090cb87788d06c444fccd7354dc77c875b5262d5f5cf52f2 1009
-module fn fn.wasm sha256:73dbc906e082b9cdaff73349f9e6409a6e5edfe9c6894996792a48462c5b6b5c 3544 kind=1
+module fn fn.wasm sha256:1e53a5ecbf46d325015929623e961d49ec7f1878091bb1d7ac88c7b1c1cfacd4 3546 kind=1
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "id"
 leaf fn 2 "values-equal"

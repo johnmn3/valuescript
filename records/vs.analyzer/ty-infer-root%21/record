@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-infer-root!
 source src/vs/analyzer.vs
 span sha256:1c8e787fc402c1dff70d4fbc39a3e865c5e228406134a3d378731bd7ebf913ac 359
-module fn fn.wasm sha256:190ee0fe6bf006b26611cdeb67f6e7970cc93501c8396377d81053caa079080c 1082 kind=1
+module fn fn.wasm sha256:1dee7f36109583b55ddb954fc20f79d15e1a5e4245bc49b87e8faf19b0419b46 1163 kind=1
 module clo-2a2b8466354ac2e1 clo-2a2b8466354ac2e1.wasm sha256:2055ed7392d33282b58132ac466d4d3c5e11f9a70c7c39febdee5bb2c63abc6c 363 kind=1 cid=clo-2a2b8466354ac2e1 capc=2 argc=0
 module clo-020332f5887270d9 clo-020332f5887270d9.wasm sha256:7d335a163cab10ce5aee901be7e6f8caa2047af3610a20f80dc150ac92245d44 496 kind=1 cid=clo-020332f5887270d9 capc=0 argc=1
 leaf fn 0 "vs.analyzer/ty-armed"
@@ -12,7 +12,7 @@ leaf fn 3 "vs.analyzer/ty-mode"
 leaf fn 4 "values-equal"
 leaf fn 5 "VS_TYPES"
 leaf fn 6 "System/getenv"
-leaf fn 7 "1"
+leaf fn 7 "0"
 leaf fn 8 "reset!"
 leaf fn 9 "clo-2a2b8466354ac2e1"
 leaf fn 10 "clo-020332f5887270d9"

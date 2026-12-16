@@ -2,11 +2,15 @@ vs-record 1
 name vs.analyzer/ty-vars
 source src/vs/analyzer.vs
 span sha256:ae78e5ccfa76b7941b22415a8703f56bc806bf485c71d091089b7337cb865931 48
-module fn fn.wasm sha256:7992b1e4dcadeb4ba4bccb39f7e88ab4390b061db6704fd2b01fddda8a72256c 386 kind=1
-leaf fn 0 "vs.analyzer/ty-zonk"
-leaf fn 1 "vs.analyzer/ty-vars-walk"
+module fn fn.wasm sha256:4ae94144db53b2134b932462417d5624c14687c64d38d7882fd55c303c94e0d8 616 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-zk"
+leaf fn 4 "vs.analyzer/ty-vars-walk"
+inline vs.analyzer/ty-zonk
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-vars" ["t"] [1 :call "vs.analyzer/ty-vars-walk" [2 :call "vs.analyzer/ty-zonk" [3 :var "t"]] [4 :op "vector" []]]]
 cost none :callee 2
-layout none
+layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

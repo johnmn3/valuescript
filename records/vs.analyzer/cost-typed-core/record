@@ -1,26 +1,30 @@
 vs-record 1
 name vs.analyzer/cost-typed-core
 source src/vs/analyzer.vs
-span sha256:5f8b0653ad4e1a03ee84a0c745a343eaa2f9f46d038cd9357dbe5aa9bc799c87 486
-module fn fn.wasm sha256:c45af40af9e9174ab41d9e3a47080bcbe615eaa8188e4abedab0866bb44a5904 660 kind=1
+span sha256:11e35c973ee95e097b30e028db004bb1e502157f1e6c668e330abc3535f8eb5f 988
+module fn fn.wasm sha256:7505b8d2c2460bc7600d7e3fa62442b22507a079f4f202da5cd89af9f1d1de40 865 kind=1
 module clo-01cac2caccc4ebe6 clo-01cac2caccc4ebe6.wasm sha256:3f9458d9a37e31f499bfaeb21e02e6da75b0d9e8ed4013f06f04f399ee5ab475 402 kind=1 cid=clo-01cac2caccc4ebe6 capc=4 argc=0
-module clo-7a400d76e71a6605 clo-7a400d76e71a6605.wasm sha256:17358d0714e2605d8f6e1be0b07b0d0050437f7b1b60e6acece44db26d710582 510 kind=1 cid=clo-7a400d76e71a6605 capc=0 argc=1
+module clo-36c2293e1c2b0ba9 clo-36c2293e1c2b0ba9.wasm sha256:47dfe9e71a26ae9a60fb789a7f773583f4425ad0666ae5bab85dc88810f231e5 510 kind=1 cid=clo-36c2293e1c2b0ba9 capc=0 argc=1
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-order"
 leaf fn 4 "vs.analyzer/ty-frames"
-leaf fn 5 "clo-01cac2caccc4ebe6"
-leaf fn 6 "clo-7a400d76e71a6605"
-leaf fn 7 "try-runtime"
+leaf fn 5 "vs.analyzer/ty-order-in"
+leaf fn 6 "vs.analyzer/ty-ver"
+leaf fn 7 "vs.analyzer/ty-memo"
 leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/ty-memo-on"
+leaf fn 10 "clo-01cac2caccc4ebe6"
+leaf fn 11 "clo-36c2293e1c2b0ba9"
+leaf fn 12 "try-runtime"
 leaf clo-01cac2caccc4ebe6 0 "vs.analyzer/ty-infer-root-now!"
 leaf clo-01cac2caccc4ebe6 1 "vs.analyzer/cost-core-of"
-leaf clo-7a400d76e71a6605 0 "java.lang.Throwable"
-leaf clo-7a400d76e71a6605 1 "vs.core/prog-h-catch?"
-leaf clo-7a400d76e71a6605 2 "throw-error"
+leaf clo-36c2293e1c2b0ba9 0 "java.lang.Throwable"
+leaf clo-36c2293e1c2b0ba9 1 "vs.core/prog-h-catch?"
+leaf clo-36c2293e1c2b0ba9 2 "throw-error"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/cost-typed-core" ["qualified" "dnode" "init" "ns"] [1 :let "env0" [2 :any "no-axiom deref"] [3 :let "ord0" [4 :any "no-axiom deref"] [5 :let "fr0" [6 :any "no-axiom deref"] [7 :let "core" [8 :any "op try"] [9 :any "op do"]]]]]]
+cost cir [0 :defn "vs.analyzer/cost-typed-core" ["qualified" "dnode" "init" "ns"] [1 :let "env0" [2 :any "no-axiom deref"] [3 :let "ord0" [4 :any "no-axiom deref"] [5 :let "fr0" [6 :any "no-axiom deref"] [7 :let "in0" [8 :any "no-axiom deref"] [9 :let "v0" [10 :any "no-axiom deref"] [11 :let "_" [12 :any "no-axiom reset!"] [13 :let "_'1" [14 :any "no-axiom reset!"] [15 :let "core" [16 :any "op try"] [17 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

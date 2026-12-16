@@ -1,21 +1,26 @@
 vs-record 1
 name vs.analyzer/zh-lin-mut
 source src/vs/analyzer.vs
-span sha256:2701cbe1508bfb41029a7502c0741ee0f4cbfa2d14183e2af6de1ddcd6ac13a7 148
-module fn fn.wasm sha256:db7d48e5962d575ce3f479e5e298c0bf5c3e130e80d012a978908f4857c1ed48 991 kind=1
+span sha256:a4c21936876e4a1bbd678b6192ec94f5f1fb09622d17f18b0c7fffa01e11e5d6 163
+module fn fn.wasm sha256:3fa9d30e333cf9604e6116ed7c5e1be7c0c2711536aed130fcbeec1e94528237 1158 kind=1
 leaf fn 0 "vs.analyzer/zh-target"
-leaf fn 1 "clojure.core"
-leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.analyzer/accumulator-2"
-leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 1 "vs.analyzer/zh-upd"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "reset!"
+leaf fn 5 "clojure.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-list"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
+inline vs.analyzer/zh-upd!
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/zh-lin-mut" ["x" "m" "a" "locals" "ns"] [1 :let "t2" [2 :call "vs.analyzer/zh-target" [3 :var "x"] [4 :var "a"] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :call "vs.analyzer/zh-l" [11 :call "vs.analyzer/zh-onto" [12 :call "vs.analyzer/accumulator-2" [13 :call "vs.analyzer/zh-sym" [14 :var "m"]] [15 :var "t2"]] [16 :var "x"] [17 :const 2]]]]]]
+cost cir [0 :defn "vs.analyzer/zh-lin-mut" ["x" "m" "a" "locals" "ns"] [1 :let "t2" [2 :call "vs.analyzer/zh-target" [3 :var "x"] [4 :var "a"] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :any "op do"]]]]
 cost none :callee 2
 layout value
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

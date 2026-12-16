@@ -1,0 +1,6 @@
+=
+vs.analyzer/ty-bare
+vs.analyzer/ty-starts?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

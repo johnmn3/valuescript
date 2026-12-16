@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-order-names
+source src/vs/analyzer.vs
+span sha256:ef1ef270578d51d90810059ddbf9c29ff53035c6b9b62ca52b2f937381638642 687
+module fn fn.wasm sha256:c4c2d8425292c8fa2651e1a8c35d389146d0dadc2a2fcef955d1de1de8a800e3 1384 kind=1
+leaf fn 0 "vs.analyzer/ty-order"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-order-in"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "assoc"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "reset!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-order-names" [] [1 :let "o" [2 :any "no-axiom deref"] [3 :let "m" [4 :any "no-axiom deref"] [5 :let "n" [6 :any "no-axiom count"] [7 :if [8 :if [9 :any "no-axiom ="] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :any "no-axiom ="]] [14 :const :other]] [15 :any "no-axiom nth"] [16 :let "mp" [17 :loop [["i" [18 :const 0]] ["a" [19 :any "no-axiom vs.core/rt-kvmap-own"]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :any "no-axiom assoc"]] [25 :var "a"]]] [26 :any "op do"]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-flat-t
 source src/vs/analyzer.vs
 span sha256:abfbc3794d20bf22b9ca2885effd38d0ce57aa7a7495487f0009347190212230 2114
-module fn fn.wasm sha256:ff74329e13b981b98ed00a400b320084a1e9f20252692f837f5a947e674023d6 4664 kind=1
+module fn fn.wasm sha256:ce8273ee228dfdb970c2b786c0c6853ca9be2d81069c3872adca85a0763b7257 4666 kind=1
 leaf fn 0 ":long"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-vec-lit"

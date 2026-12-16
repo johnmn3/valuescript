@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-gz-amb
+source src/vs/analyzer.vs
+span sha256:7cc937c2c93081ecd933a9e13320b4c5320eff6502e560e36302a0d2f45dd3dd 300
+module fn fn.wasm sha256:29a7e8baad03d488069f9ee448ecb89c5a47f0744e44ef47f56b792778f1641f 1241 kind=1
+leaf fn 0 "vs.analyzer/ty-exact-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_TYPES_EXACT"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+leaf fn 8 "count"
+leaf fn 9 "nth"
+leaf fn 10 "vs.analyzer/ty-gz-amb?"
+leaf fn 11 "conj"
+leaf fn 12 "vs.analyzer/ty-gz-stuck"
+inline vs.analyzer/ty-exact?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-amb" ["ps0" "kept" "vl" "occ"] [1 :if [2 :call "vs.analyzer/ty-exact?"] [3 :loop [["k" [4 :const 0]] ["a" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :if [11 :call "vs.analyzer/ty-gz-amb?" [12 :any "no-axiom nth"] [13 :var "vl"] [14 :var "occ"]] [15 :any "conj-receiver"] [16 :var "a"]]] [17 :var "a"]]] [18 :call "vs.analyzer/ty-gz-stuck" [19 :var "ps0"] [20 :var "kept"] [21 :var "vl"]]]]
+cost none :callee 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

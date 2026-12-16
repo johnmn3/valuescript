@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/ty-cycles!
+source src/vs/analyzer.vs
+span sha256:b3985ae40a8feb99a29926612c522f02087f6257c399c110d86b7460e4b4e402 1805
+module fn fn.wasm sha256:8b1189b6b59c7bdd3a3d9ab1cc94474fbe916529656a40bc5da118b76148a0d6 3620 kind=1
+leaf fn 0 "vs.analyzer/ty-ss"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-solve-plain!"
+leaf fn 4 "vs.analyzer/ty-preds"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/ty-cyc-fed?"
+leaf fn 9 "vs.analyzer/ty-cyc-closed-set"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "get"
+leaf fn 14 "vs.analyzer/ty-cyc-makers"
+leaf fn 15 "conj"
+leaf fn 16 "vs.analyzer/ty-sccs"
+leaf fn 17 "vs.analyzer/ty-exact-mode"
+leaf fn 18 "VS_TYPES_EXACT"
+leaf fn 19 "System/getenv"
+leaf fn 20 "1"
+leaf fn 21 "reset!"
+leaf fn 22 "vs.analyzer/ty-cyc-ordered"
+leaf fn 23 "vs.analyzer/ty-cyc-try!"
+leaf fn 24 "identity"
+leaf fn 25 "vs.core/rt-drop-own"
+inline vs.analyzer/ty-exact?
+inline vs.analyzer/ty-in?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cycles!" [] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

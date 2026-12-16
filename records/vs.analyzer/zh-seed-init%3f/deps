@@ -1,0 +1,11 @@
++
+<
+deref
+form-count
+form-nth
+identical?
+nil?
+not
+reader-symbol?
+vs.analyzer/zh-seed-syms
+vs.macros/defn-core

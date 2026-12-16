@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/ty-gz-amb-bind!
+source src/vs/analyzer.vs
+span sha256:6ebdca07e9b790535606bd7b9779f33b5346fbacfc949c193b98cb99673c5c33 669
+module fn fn.wasm sha256:ce083cb0f425bbeca2397872412753209bf01620bc345cd459d1bcf673732dcd 3347 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "assoc"
+leaf fn 4 "vs.core/rt-supersede"
+leaf fn 5 ":Arith"
+leaf fn 6 "values-equal"
+leaf fn 7 ":Join"
+leaf fn 8 ":Get"
+leaf fn 9 ":Assoc"
+leaf fn 10 ":Dissoc"
+leaf fn 11 ":Conj"
+leaf fn 12 ":Seqable"
+leaf fn 13 ":Reducible"
+leaf fn 14 ":Associative"
+leaf fn 15 ":Call"
+leaf fn 16 "some?"
+leaf fn 17 "vs.analyzer/ty-sub"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "vs.analyzer/ty-walk-in"
+leaf fn 21 "vs.analyzer/ty-var?"
+leaf fn 22 ":any"
+leaf fn 23 ":ambiguous"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 "vs.analyzer/ty-occ?"
+leaf fn 26 ":recursive-type"
+leaf fn 27 "reset!"
+leaf fn 28 "vs.analyzer/ty-woke!"
+leaf fn 29 "get"
+leaf fn 30 "conj"
+leaf fn 31 "vs.analyzer/ty-preds"
+leaf fn 32 "vs.analyzer/ty-ss"
+leaf fn 33 "vs.analyzer/ty-lo2"
+leaf fn 34 "vs.analyzer/ty-seen"
+leaf fn 35 "vs.analyzer/ty-quiet"
+leaf fn 36 "vs.analyzer/ty-settled"
+leaf fn 37 "vs.analyzer/ty-gz-pre"
+inline vs.analyzer/ty-any
+inline vs.analyzer/ty-bind!
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-set-preds!
+inline vs.analyzer/ty-walk
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-amb-bind!" ["ps0" "kept" "amb"] [1 :let "ambs" [2 :loop [["k" [3 :const 0]] ["m" [4 :any "no-axiom vs.core/rt-kvmap-own"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :any "no-axiom assoc"]] [10 :var "m"]]] [11 :any "op do"]]]
+cost none :any 4
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

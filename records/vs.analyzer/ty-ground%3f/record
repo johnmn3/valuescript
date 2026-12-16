@@ -1,15 +1,14 @@
 vs-record 1
 name vs.analyzer/ty-ground?
 source src/vs/analyzer.vs
-span sha256:b84b31f61dcf430aeb57a865623dda89dc4c769e6ac8f387fe4d0824c9171c4c 47
-module fn fn.wasm sha256:ee4609759850937e58631a15f48b64b7d2171682c7868f00528101a0fa97be74 427 kind=1
-leaf fn 0 "vs.analyzer/ty-zonk"
-leaf fn 1 "vs.analyzer/ty-vars-walk"
-leaf fn 2 "count"
-leaf fn 3 "values-equal"
-inline vs.analyzer/ty-vars
+span sha256:2ad4af38bfd7ab766cda502d6b3fa2b8a6ec63c072c976ddd4202cc5f53c09f2 47
+module fn fn.wasm sha256:aa0af77855b01e4eb06ec7ea34105b61b350790a9c3b739298cedfabdde128a2 412 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-gr?"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-ground?" ["t"] [1 :any "no-axiom ="]]
-cost none :any 1
+cost cir [0 :defn "vs.analyzer/ty-ground?" ["t"] [1 :call "vs.analyzer/ty-gr?" [2 :any "no-axiom deref"] [3 :var "t"]]]
+cost none :any 2
 layout none
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

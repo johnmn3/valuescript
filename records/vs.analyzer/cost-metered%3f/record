@@ -2,16 +2,15 @@ vs-record 1
 name vs.analyzer/cost-metered?
 source src/vs/analyzer.vs
 span sha256:08b8cf65e368656aa3c422e2b5e43f4daac5fdd299a615d62e3a56d86ed7d738 67
-module fn fn.wasm sha256:90b068d2f5349532d71244ddac7b433253856b3bedd7e9b1eb8ea57baccd1eec 683 kind=1
+module fn fn.wasm sha256:562992a99f621aedbe82c67fcdc99ecf39e0ee33fb7d051b064d2ad502db13e0 428 kind=1
 leaf fn 0 "vs.analyzer/cost-sigma-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "values-equal"
+leaf fn 3 "get"
+leaf fn 4 "some?"
 inline vs.analyzer/ty-name-in?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/cost-metered?" ["qn"] [1 :call "vs.analyzer/ty-name-in?" [2 :any "no-axiom deref"] [3 :var "qn"]]]
 cost none :any 2
-layout value
+layout none
 minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

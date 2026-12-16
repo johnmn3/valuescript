@@ -1,0 +1,44 @@
+vs-record 1
+name vs.analyzer/ty-cyc-closed-set
+source src/vs/analyzer.vs
+span sha256:b4741132d875c76366fda0311567f11d3f4ba05af673e7f56ae8723f9eb89e83 2386
+module fn fn.wasm sha256:0b2757622773e6e7c3941d7ab8e89569faea4c1331fb64188acbec6de125bb7f 6131 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "vs.analyzer/ty-ss"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "nth"
+leaf fn 7 "get"
+leaf fn 8 "conj"
+leaf fn 9 "vs.analyzer/ty-stat"
+leaf fn 10 "some?"
+leaf fn 11 "assoc"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/ty-zk"
+leaf fn 14 ":Arith"
+leaf fn 15 "values-equal"
+leaf fn 16 ":Join"
+leaf fn 17 ":Get"
+leaf fn 18 ":Assoc"
+leaf fn 19 ":Dissoc"
+leaf fn 20 ":Conj"
+leaf fn 21 ":Seqable"
+leaf fn 22 ":Reducible"
+leaf fn 23 ":Associative"
+leaf fn 24 ":Call"
+leaf fn 25 "vs.analyzer/ty-pred-ins-vec"
+leaf fn 26 "vs.analyzer/ty-term-vvec"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.analyzer/ty-gz-unmade?"
+leaf fn 29 "vs.analyzer/ty-cyc-unmake"
+leaf fn 30 "identity"
+inline vs.analyzer/ty-out-ix
+inline vs.analyzer/ty-stat-add!
+inline vs.analyzer/ty-zonk-in
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cyc-closed-set" ["ps"] [1 :let "sub" [2 :any "no-axiom deref"] [3 :let "n" [4 :any "no-axiom count"] [5 :let "fired" [6 :let "st" [7 :any "no-axiom deref"] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom vs.core/rt-kvmap-own"] [11 :any "no-axiom nth"]]] [12 :let "pd" [13 :loop [["i" [14 :const 0]] ["a" [15 :op "vector" []]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom +"] [20 :if [21 :any "no-axiom nil?"] [22 :any "conj-receiver"] [23 :var "a"]]] [24 :var "a"]]] [25 :let "m" [26 :any "no-axiom count"] [27 :let "_" [28 :call "vs.analyzer/ty-stat-add!" [29 :const 4] [30 :const 1]] [31 :let "_'1" [32 :call "vs.analyzer/ty-stat-add!" [33 :const 5] [34 :var "m"]] [35 :let "g" [36 :loop [["k" [37 :const 0]] ["ins" [38 :any "no-axiom vs.core/rt-kvmap-own"]] ["outs" [39 :any "no-axiom vs.core/rt-kvmap-own"]] ["mk" [40 :any "no-axiom vs.core/rt-kvmap-own"]] ["wat" [41 :any "no-axiom vs.core/rt-kvmap-own"]] ["cl" [42 :any "no-axiom vs.core/rt-kvmap-own"]]] [43 :if [44 :any "no-axiom <"] [45 :let "i'1" [46 :any "no-axiom nth"] [47 :let "z" [48 :call "vs.analyzer/ty-zonk-in" [49 :var "sub"] [50 :any "no-axiom nth"]] [51 :let "h" [52 :any "no-axiom nth"] [53 :let "ix" [54 :call "vs.analyzer/ty-out-ix" [55 :var "h"]] [56 :let "call" [57 :any "no-axiom ="] [58 :let "iv" [59 :call "vs.analyzer/ty-pred-ins-vec" [60 :var "z"]] [61 :let "ov" [62 :if [63 :if [64 :any "no-axiom nil?"] [65 :const :other] [66 :var "call"]] [67 :op "vector" []] [68 :call "vs.analyzer/ty-term-vvec" [69 :any "no-axiom nth"]]] [70 :recur [71 :any "no-axiom +"] [72 :any "no-axiom assoc"] [73 :if [74 :any "no-axiom ="] [75 :var "outs"] [76 :any "no-axiom assoc"]] [77 :loop [["j" [78 :const 0]] ["m2" [79 :var "mk"]]] [80 :if [81 :any "no-axiom <"] [82 :recur [83 :any "no-axiom +"] [84 :let "c" [85 :any "no-axiom get"] [86 :any "no-axiom assoc"]]] [87 :var "m2"]]] [88 :loop [["j'1" [89 :const 0]] ["m2'1" [90 :var "wat"]]] [91 :if [92 :any "no-axiom <"] [93 :recur [94 :any "no-axiom +"] [95 :let "c'1" [96 :any "no-axiom get"] [97 :any "no-axiom assoc"]]] [98 :var "m2'1"]]] [99 :if [100 :var "call"] [101 :any "no-axiom assoc"] [102 :var "cl"]]]]]]]]]] [103 :any "vector-items"]]] [104 :let "ins'1" [105 :any "no-axiom nth"] [106 :let "outs'1" [107 :any "no-axiom nth"] [108 :let "mk'1" [109 :any "no-axiom nth"] [110 :let "wat'1" [111 :any "no-axiom nth"] [112 :let "cl'1" [113 :any "no-axiom nth"] [114 :let "d0" [115 :loop [["k'1" [116 :const 0]] ["dead" [117 :any "no-axiom vs.core/rt-kvmap-own"]] ["q" [118 :op "vector" []]]] [119 :if [120 :any "no-axiom <"] [121 :let "i'2" [122 :any "no-axiom nth"] [123 :if [124 :if [125 :any "no-axiom some?"] [126 :const :other] [127 :call "vs.analyzer/ty-gz-unmade?" [128 :any "no-axiom get"] [129 :var "mk'1"]]] [130 :recur [131 :any "no-axiom +"] [132 :any "no-axiom assoc"] [133 :any "conj-receiver"]] [134 :recur [135 :any "no-axiom +"] [136 :var "dead"] [137 :var "q"]]]] [138 :any "vector-items"]]] [139 :let "dead'1" [140 :loop [["qh" [141 :const 0]] ["st'1" [142 :var "d0"]]] [143 :if [144 :any "no-axiom <"] [145 :recur [146 :any "no-axiom +"] [147 :let "ov'1" [148 :any "no-axiom get"] [149 :if [150 :any "no-axiom nil?"] [151 :var "st'1"] [152 :call "vs.analyzer/ty-cyc-unmake" [153 :var "st'1"] [154 :var "ov'1"] [155 :var "wat'1"] [156 :var "mk'1"]]]]] [157 :any "no-axiom nth"]]] [158 :any "vector-items"]]]]]]]]]]]]]]]]]
+cost none :any 2
+layout value
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
