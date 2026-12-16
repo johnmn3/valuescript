@@ -15413,6 +15413,32 @@
 (def zh-top (atom nil))
 (def zh-caps-emitted (atom nil))
 (def zh-site-vars (atom nil))
+;; U3 step 7 (amended 2026-12-16): the in-place updates the rewrites made, counted. zh-loop-site-at takes an accumulator
+;; only where its rewrite raised the count; zh-upd-helpers holds the names of the h__zhr<i> copies whose body made one,
+;; emptied wherever zh-helpers is
+(def zh-upd (atom 0))
+(def zh-upd-helpers (atom nil))
+(defn zh-upd! [] (reset! zh-upd (+ (deref zh-upd) 1)))
+(defn zh-upd-helper? [nm]
+  (let [hs (deref zh-upd-helpers)]
+    (if (nil? hs)
+      false
+      (loop [i 0] (if (< i (form-count hs)) (if (= (form-nth hs i) nm) true (recur (+ i 1))) false)))))
+(defn zh-push-upd-helper! [nm]
+  (let [cur (deref zh-upd-helpers)]
+    (reset! zh-upd-helpers (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) nm)))))
+;; the seed symbols zh-loop-site hoisted in front of a loop it took (U3 step 7, amended 2026-12-16): A2 (lu-loop-form)
+;; reads a loop binding whose init is one of them — the same object, never the name — as fresh, as it read the call
+;; there before the hoist. Emptied where a root form's walk starts; A2 runs in that form's analysis, after the walk
+(def zh-seed-syms (atom nil))
+(defn zh-push-seed! [s]
+  (let [cur (deref zh-seed-syms)]
+    (reset! zh-seed-syms (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) s)))))
+(defn zh-seed-init? [x]
+  (let [hs (deref zh-seed-syms)]
+    (if (if (nil? hs) true (not (reader-symbol? x)))
+      false
+      (loop [i 0] (if (< i (form-count hs)) (if (identical? (form-nth hs i) x) true (recur (+ i 1))) false)))))
 (defn zh-sym [nm] (vs.reader-host/sym nm "clojure.core"))
 (defn zh-l [acc] (make-list acc))
 (defn zh-onto [a f from]   ;; elements [from, end) of form f pushed onto the accumulator a
@@ -15602,7 +15628,7 @@
       (if (if (zh-is? t a) (zh-kids-read-ok? x 2 a locals ns) (not (zh-kids-mention? x 2 a))) t2 nil))))
 (defn zh-lin-mut [x m a locals ns]
   (let [t2 (zh-target x a locals ns)]
-    (if (nil? t2) nil (zh-l (zh-onto (accumulator-2 (zh-sym m) t2) x 2)))))
+    (if (nil? t2) nil (do (zh-upd!) (zh-l (zh-onto (accumulator-2 (zh-sym m) t2) x 2))))))
 ;; (update T k f args…) → (let [t T! k' k] (assoc! t k' (f (get t k') args…))) — update's own order of evaluation
 (defn zh-lin-update [x a locals ns]
   (let [t2 (zh-target x a locals ns)]
@@ -15610,6 +15636,7 @@
       nil
       (let [k (+ (deref zh-n) 1)
             _ (reset! zh-n k)
+            _ (zh-upd!)
             ts (vs.reader-host/sym (str "zh__t" k) nil)
             ks (vs.reader-host/sym (str "zh__k" k) nil)
             call (zh-l (zh-onto (accumulator-2 (zh-hoist (form-nth x 3) locals ns) (zh-l (accumulator-3 (zh-sym "get") ts ks))) x 4))]
@@ -15626,6 +15653,7 @@
           nil
           (let [k (+ (deref zh-n) 1)
                 _ (reset! zh-n k)
+                _ (zh-upd!)
                 ts (vs.reader-host/sym (str "zh__t" k) nil)
                 ks (vs.reader-host/sym (str "zh__k" k) nil)
                 cur (zh-l (accumulator-3 (zh-sym "get") ts ks))
@@ -15838,6 +15866,7 @@
             pa (if (nil? ps) nil (zh-param-at ps n i))
             hn (str nm "__zhr" i)
             had (if (nil? pa) false (zh-helper-has? hn))
+            c0 (deref zh-upd)
             body (cond
                    (nil? pa) nil
                    had nil
@@ -15848,6 +15877,11 @@
         (if (if had true (not (nil? body)))
           (let [hs (vs.reader-host/sym hn nil)]
             (zh-push-var! g)
+            ;; the copy's in-place updates count for the site that calls it: counted as its body is built, else read
+            ;; from the record of the copies that update
+            (if had
+              (if (zh-upd-helper? hn) (zh-upd!) nil)
+              (if (< c0 (deref zh-upd)) (zh-push-upd-helper! hn) nil))
             (if had
               nil
               (let [hdef (zh-l (accumulator-4 (vs.reader-host/sym "defn" nil) hs ps body))]
@@ -16005,7 +16039,8 @@
             r (zh-loop-site-at f2 (vs.macros/add-binding-locals ss locals) ns)]
         (if (nil? r)
           (zh-loop-site-at f locals ns)
-          (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (accumulator-2 ss (form-nth bv (+ p 1)))) r))))
+          (do (zh-push-seed! ss)   ;; the loop as written, where the seed test sends it, still owns the seed: A2 reads it fresh
+              (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (accumulator-2 ss (form-nth bv (+ p 1)))) r)))))
       (zh-loop-site-at f locals ns))))
 (defn zh-loop-site-at [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
@@ -16029,10 +16064,13 @@
                          false))
                   prev-vars (deref zh-site-vars)
                   _ (if ok (reset! zh-site-vars nil) nil)
+                  c0 (deref zh-upd)
                   body (if ok (zh-tail-body (reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)
                   svars (if ok (deref zh-site-vars) nil)
                   _ (if ok (reset! zh-site-vars prev-vars) nil)]
-              (if (nil? body)
+              ;; U3 step 7 (amended 2026-12-16): an accumulator the loop only carries — every tail linear, none an update
+              ;; (zh-upd unmoved) — gets no builder: it would open one and write nothing into it
+              (if (if (nil? body) true (not (< c0 (deref zh-upd))))
                 (recur (+ p 2))
                 (let [nbv (loop [q 0 acc (reader-accum-new)]
                             (if (< q nv)
@@ -20167,6 +20205,8 @@
         ;; zh-helpers collects the root form's helper defs from C9's guard (f6-c9-site) as well as ZH's, so it is emptied
         ;; here, before F5 / C9, and no longer by zh-walk-top
         _ (reset! zh-helpers nil)
+        _ (reset! zh-upd-helpers nil)
+        _ (reset! zh-seed-syms nil)
         f5 (if f5w
              (agg-walk-top k0 ns)
              (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top k0 ns) k0) k0))
@@ -20179,6 +20219,7 @@
         _esc (if (java-lowering? ns) (esc-cap-top zh ns) nil)
         zhh (deref zh-helpers)
         _ (reset! zh-helpers nil)
+        _ (reset! zh-upd-helpers nil)
         f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)
         f1 (zh-splice zhh f1z)
         _ (if (not (identical? k0 form)) (pass-fire! "ksr") nil)   ;; U1 §2.8: a whole-form pass fires when its answer is not its input
@@ -27722,7 +27763,8 @@
       (let [r (loop [i 0 p 0 ps (reader-accum-new) xs (reader-accum-new)]   ;; p: the pair's position (i / 2, counted: the corpus has no quot)
                 (if (< (+ i 1) bn)
                   (let [t (form-nth bv i) v (form-nth bv (+ i 1))]
-                    (if (and (reader-symbol? t) (lu-fresh-at? bv i ns scope))
+                    ;; a seed ZH hoisted in front of this loop is the fresh call's value, owned here (U3 step 7)
+                    (if (and (reader-symbol? t) (or (lu-fresh-at? bv i ns scope) (zh-seed-init? v)))
                       (let [x (reader-symbol-name t)
                             later (loop [j (+ i 2) u 0]
                                     (if (< (+ j 1) bn)
