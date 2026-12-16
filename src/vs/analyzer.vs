@@ -30261,9 +30261,12 @@
                             1))))
             0 defs)))
 
+(declare cost-pending-flush!)
 (defn ty-infer-root! [node nsc]   ;; §2.3: infer one analyzed root into the session env -> the count summarized (0 when off)
   (if (ty-on?)
-    (try (ty-infer-root-now! node nsc) (catch Throwable e 0))
+    (let [c (try (ty-infer-root-now! node nsc) (catch Throwable e 0))]
+      (cost-pending-flush! node nsc)   ;; U7 §3 step 6: the root's definitions' record certificates, from this inference's frames
+      c)
     0))
 
 (defn ty-install! [name text]   ;; §2.3: a summary read from the bundle, not re-inferred
@@ -30494,17 +30497,35 @@
 ;; in no session (ty-armed false). A lang namespace's definition is noted in every minting session, as before.
 (def cost-cert-rows (atom []))
 (defn cost-minting? [] (if (deref ty-armed) (not (true? (vs.wasm.backend/__vs-session-exec?))) false))
-(defn cost-record-core [qualified dnode init ns]   ;; the record certificate's core: typed when inference is on, else untyped
-  (if (ty-on?) (cost-typed-core qualified dnode init ns) (try (cost-core-of qualified init) (catch Throwable e nil))))
+(def cost-pending (atom []))   ;; [qualified init] per unclaimed definition whose record certificate waits for its root's inference
+(defn cost-note-cert! [qualified t]   ;; a certificate text's dump rows onto cost-cert-rows; nil t notes nothing
+  (when (some? t)
+    (let [rs (vs.cost.infer/cert-rows qualified t)]
+      (loop [i 0 a (deref cost-cert-rows)]
+        (if (< i (count rs)) (recur (+ i 1) (conj a (nth rs i))) (reset! cost-cert-rows a)))))
+  nil)
+(defn cost-root-names [node nsc]   ;; the qualified names the root defines (ty-root-defs, as ty-infer-root-now! names them)
+  (let [ds (ty-root-defs node [])]
+    (loop [i 0 a []] (if (< i (count ds)) (recur (+ i 1) (conj a (ty-qualify (.-name (nth ds i)) nsc))) a))))
+(defn cost-pending-flush! [node nsc]   ;; after the root's own inference: each pending definition of this root, its core typed
+  (let [ps (deref cost-pending) nm (cost-root-names node nsc)]   ;; by the frames that inference left; a pending name the root
+    (reset! cost-pending [])                                       ;; does not define (its form failed in stage 2) is dropped
+    (loop [i 0]
+      (when (< i (count ps))
+        (let [q (nth (nth ps i) 0)]
+          (when (ty-in? nm q)
+            (cost-note-cert! q (vs.cost.infer/record-certificate q (try (cost-core-of q (nth (nth ps i) 1)) (catch Throwable e nil))))))
+        (recur (+ i 1))))
+    nil))
 (defn cost-record-wanted? [user? cert]   ;; -> does a minting session note this definition's record certificate? (§3 step 6)
   (if (string? cert) true (if user? (true? (deref cost-cert-mint)) true)))   ;; claimed: its proof, no inference · lang: always
-(defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-record-core too)
+(defn cost-record-note! [qualified dnode init ns cert]   ;; -> nil; never throws (record-certificate catches, cost-core-of's try)
   (when (if (cost-minting?) (cost-record-wanted? (user-def-meta? ns) cert) false)   ;; cert: a claimed definition's (cost-def-cert), else nil
-    (let [t (if (string? cert) cert (vs.cost.infer/record-certificate qualified (cost-record-core qualified dnode init ns)))]
-      (when (some? t)
-        (let [rs (vs.cost.infer/cert-rows qualified t)]
-          (loop [i 0 a (deref cost-cert-rows)]
-            (if (< i (count rs)) (recur (+ i 1) (conj a (nth rs i))) (reset! cost-cert-rows a)))))))
+    (cond (string? cert) (cost-note-cert! qualified cert)
+          ;; inference on: the definition is inferred once, by its root's own inference after stage 2 (ty-infer-root!),
+          ;; and its certificate is taken there (cost-pending-flush!) — not inferred here as well (fix 2)
+          (ty-on?) (reset! cost-pending (conj (deref cost-pending) [qualified init]))
+          :else (cost-note-cert! qualified (vs.cost.infer/record-certificate qualified (try (cost-core-of qualified init) (catch Throwable e nil))))))
   nil)
 (defn cost-dump-onto [rows]   ;; ty-dump-rows' rows, then every record certificate's, in the order they were noted
   (let [cr (deref cost-cert-rows)]

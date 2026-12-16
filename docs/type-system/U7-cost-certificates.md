@@ -609,11 +609,35 @@ every lane works from claude/brave-babbage-fnyrq0 9fdefce30cc and builds its own
    in every minting session as before (the corpus mint passes no word). A claimed definition's record carries the
    certificate its claim was proved by, wherever it is minted, with no inference beyond the claim's own. `vs -e`
    evaluates through `load-string` in a program, which opens no session and mints none.
+   *Amended 2026-12-15* (fix 2): with inference on, a definition is inferred once. `cost-record-note!` no longer types
+   an unclaimed definition's core by inferring it again (`cost-typed-core`, which inferred the root and put the session
+   env back); it queues the definition (`cost-pending`), and `ty-infer-root!`, after the root's own inference in stage
+   2, takes each queued definition of that root, its core typed by the frames that inference left (`cost-core-of`), and
+   notes its certificate (`cost-pending-flush!`). A queued name the root does not define (its form failed in stage 2) is
+   dropped. `cost-typed-core` is now only a claimed definition's (`cost-def-cert`), and `cost-record-core` is gone: with
+   inference off, the note takes `record-certificate` over the untyped `cost-core-of` at once, as `cost-record-core` did.
+   No toolchain session sets `VS_TYPES` (`toolchain/`, `src/vs/main/`, `aot/vs.c`, `scripts/`), so no mint's records
+   change.
 2. **The rows, cost side** (`src/vs/cost/infer.vs`, corpus). `cert-rows`, a certificate text → its dump rows.
 3. **The record lines** (`src/vs/toolchain/records.vs`, a front source). The `F` row parse sends a `cost ` text to the
    name's cost lines, and a `cost v1` line starts them afresh, so a later form of the name replaces them. `record-text`
    writes them after the `link` line, before `layout`, inside the digest (§2.6). The `deps` file gains every `cost
    callee` name, as it gains a typed-call's callee.
+   *Amended 2026-12-15* (gate 22 on #16's re-minted tree, 4fcc07a6a26: definitions 13,247 · certified 13,071 · absent
+   176 · refused 2). Every record takes the lines noted for its definition, wherever the write frames it. Two writer
+   paths took none:
+   - **A rest arm** (`\x01va<q>`, or `va<q>` where a variadic macro's record lost the 0x01 byte) took the lines of
+     its own name only, and the session notes them under q. 91 rest arms read ABSENT. `unit-cost-lines` gives
+     an arm q's lines when none are noted under its own name.
+   - **A definition framed by reach that goes home** (`units-every`, `write --forms`) was built bare, after
+     `units-of` had given every other unit its name's facts. 87 such records, every one `order 1000000`, carried no
+     `cost` line: eve.mem/-load-i32 and seven more of eve.mem's methods, 47 protocols' `--vs-fn`,
+     eve.flat.chunk/col-min, ->Ctx, Ctx--vs-new, and the arms of vs.interop/construct and invoke.
+
+   The same definitions, re-analyzed in a session on the same image, all certify (u7-probe v2, 0 THREW). A unit now
+   takes its facts in one place, `unit-facts!` (type line, `cost` lines, typed lines), and `home-unit` builds the
+   unit sent home with them. Pinned by `test/vs/u7_record_cert_lines_test.vs`. The 2 refused records are the corpus
+   `:cir-order` pair, fixed in `cir-of` (step 5).
 4. **Gate 22** (`toolchain/check-cost-certs.vs`, new). It checks four things:
    - every definition's record under `records/` carries a `cost v1` head that `check-record` accepts (*amended
      2026-12-15*, C 1:51 PM ET: "gate-22 scope to definitions per §2.9": as frozen it read every record, and on the
