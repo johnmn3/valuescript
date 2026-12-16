@@ -29461,6 +29461,22 @@
         (reset! ty-exact-mode (if b 2 1))
         b)
       (= m 2))))
+;; THE LIVE PREDICATES (VS_TYPES_LIVE=1; off by default, and with it off no text moves). A summary keeps only the
+;; predicates that can change what an instantiation's body is (ty-gz-live-ix); the others are solved in every caller for
+;; an output nothing reads, and equal copies of one loop are one (THE TWINS, below). MEASURED 2026-12-15, dev-image
+;; session, this rule alone: analyzer.vs's first 744 definitions, the summaries' pending predicates 2,345 -> 926 at first
+;; inference and 600 -> 303 closed, 0 of 744 bodies changed; the engine's own first 240 definitions 12,054 -> 3,909,
+;; 0 bodies changed, inference 100.4 s -> 43.2 s, and a one-line caller of ty-ready-in? (186 -> 59 predicates)
+;; 1,260 ms -> 386 ms. With the twins: 2,345 -> 478, 600 -> 301, 12,054 -> 927, ty-ready-in? 11 predicates and its
+;; caller 97 ms, 0 of 984 bodies changed.
+(def ty-live-mode (atom 0))   ;; VS_TYPES_LIVE read once: 0 unread · 1 off · 2 on
+(defn ty-live? []
+  (let [m (deref ty-live-mode)]
+    (if (= m 0)
+      (let [b (if (ty-exact?) false (= (System/getenv "VS_TYPES_LIVE") "1"))]   ;; the first engine's rules keep every predicate
+        (reset! ty-live-mode (if b 2 1))
+        b)
+      (= m 2))))
 
 (def ty-ctr (atom 100000))
 (def ty-sub (atom {}))
@@ -30926,6 +30942,132 @@
                  (recur (+ k 1) (nth st 0) (nth st 1)))
                q))]
     (if (= 0 (count qv)) body [":all" qv keep body])))
+(defn ty-gz-live-step [st ms ps]   ;; st [queue seen live]: each maker of one reached variable is live; what it reads is reached
+  (loop [k 0 q (nth st 0) seen (nth st 1) live (nth st 2)]
+    (if (< k (count ms))
+      (let [i (nth ms k)]
+        (if (some? (get live i))
+          (recur (+ k 1) q seen live)
+          (let [iv (ty-pred-ins-vec (nth ps i))
+                r (loop [j 0 q2 q s2 seen]
+                    (if (< j (count iv))
+                      (let [v (nth iv j)] (if (nil? (get s2 v)) (recur (+ j 1) (conj q2 v) (assoc s2 v true)) (recur (+ j 1) q2 s2)))
+                      [q2 s2]))]
+            (recur (+ k 1) (nth r 0) (nth r 1) (assoc live i true)))))
+      [q seen live])))
+(defn ty-gz-live-ix [dd bvars]   ;; [ps vss] -> the indices (ascending) of the live predicates. One is dropped only where
+  ;; firing it could bind nothing but its own output: that output is a bare variable it alone makes, which the
+  ;; body lacks and no kept predicate reads. Kept from the start: one whose output is not a bare variable (fired, it is
+  ;; met with the answer and can bind what the inputs hold) or is a variable with a second maker (the two answers meet),
+  ;; and every pending call (the close resolves it against its callee, which binds its arguments too).
+  (let [ps (nth dd 0) n (count ps)
+        mk (loop [i 0 m {}]
+             (if (< i n)
+               (let [p (nth ps i) ix (ty-out-ix (nth p 0))
+                     ov (if (nil? ix) [] (ty-term-vvec (nth p ix)))]
+                 (recur (+ i 1) (loop [j 0 m2 m] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) [i] (conj c i))))) m2))))
+               m))
+        seeds (loop [i 0 a []]
+                (if (< i n)
+                  (let [p (nth ps i) h (nth p 0) ix (ty-out-ix h)]
+                    (recur (+ i 1)
+                           (cond (= h ":Call") (conj a i)
+                                 (nil? ix) a
+                                 (ty-tv? (nth p ix)) (if (< 1 (count (get mk (nth p ix)))) (conj a i) a)
+                                 :else (conj a i))))
+                  a))
+        st0 (ty-gz-live-step [bvars (loop [i 0 m {}] (if (< i (count bvars)) (recur (+ i 1) (assoc m (nth bvars i) true)) m)) {}] seeds ps)
+        live (loop [qh 0 st st0]
+               (if (< qh (count (nth st 0)))
+                 (let [ms (get mk (nth (nth st 0) qh))]
+                   (recur (+ qh 1) (if (nil? ms) st (ty-gz-live-step st ms ps))))
+                 (nth st 2)))]
+    (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get live i)) a (conj a i))) a))))
+(defn ty-gz-pick [v ix]   ;; v's elements at the indices ix
+  (loop [i 0 a []] (if (< i (count ix)) (recur (+ i 1) (conj a (nth v (nth ix i)))) a)))
+(defn ty-gz-live [dd bvars]   ;; [ps vss] -> the same of the live predicates
+  (let [lx (ty-gz-live-ix dd bvars)]
+    (if (= (count lx) (count (nth dd 0))) dd [(ty-gz-pick (nth dd 0) lx) (ty-gz-pick (nth dd 1) lx)])))
+;; ── THE TWINS (VS_TYPES_LIVE). The improvement rule gives two pending predicates one output when their other positions
+;; are equal. Around a cycle they never are: two copies of one loop ([:Conj a x b] [:Join [:tuple] b a], and the same over
+;; a' b') read each other's outputs, so each copy stays (MEASURED 2026-12-15, dev-image session, ty-ready-in?: its 59 live
+;; predicates are seven copies of two such loops, one a call of ty-gr?, ty-kn? or ty-zonk-in). The copies are equal as
+;; equations, and a variable that only its own predicate makes (its output is that variable, or one term over it such
+;; as a nil split's [:or :nil t]), that the body lacks and no pending call holds, is in
+;; every instantiation the least answer of its equations (the cycle rule iterates from :none), so two such variables
+;; with equal equations are one variable. The classes are the coarsest partition of those variables under which each
+;; class's makers are equal position for position (Moore's refinement of an automaton's states: start from the heads,
+;; split a class whose members' makers differ once every variable is read as its class, stop when nothing splits).
+(defn ty-gz-twin-sig [t cls]   ;; t with each classed variable read as its class number
+  (cond
+    (string? t) (if (= (.charCodeAt t 0) 116) (let [c (get cls t)] (if (nil? c) t c)) t)
+    (vector? t)
+    (if (= 0 (count t))
+      t
+      (let [h (nth t 0)]
+        (if (or (= h ":any") (= h ":struct") (= h ":key"))
+          t
+          (loop [i 0 out []] (if (< i (count t)) (recur (+ i 1) (conj out (ty-gz-twin-sig (nth t i) cls))) out)))))
+    :else t))
+(defn ty-gz-twin-round [ps cand cls]   ;; one split -> [classes how-many]
+  (loop [i 0 groups {} cls2 {} k 0]
+    (if (< i (count cand))
+      (let [c (nth cand i) v (nth c 1) p (nth ps (nth c 0))
+            ix (ty-out-ix (nth p 0))
+            sg (assoc (ty-gz-twin-sig p cls) ix (ty-gz-twin-sig (nth p ix) (assoc cls v ":self")))
+            old (get cls v)
+            cur (get groups old)
+            hit (if (nil? cur) nil (loop [j 0] (if (< j (count cur)) (if (= (nth (nth cur j) 0) sg) (nth (nth cur j) 1) (recur (+ j 1))) nil)))]
+        (if (nil? hit)
+          (recur (+ i 1) (assoc groups old (if (nil? cur) [[sg k]] (conj cur [sg k]))) (assoc cls2 v k) (+ k 1))
+          (recur (+ i 1) groups (assoc cls2 v hit) k)))
+      [cls2 k])))
+(defn ty-gz-twin-bar [ps vss bvars]   ;; the variables that something besides one maker can bind: the body's, and a pending call's
+  (loop [i 0 m (loop [j 0 m0 {}] (if (< j (count bvars)) (recur (+ j 1) (assoc m0 (nth bvars j) true)) m0))]
+    (if (< i (count ps))
+      (recur (+ i 1) (if (= (nth (nth ps i) 0) ":Call")
+                       (let [vs (nth vss i)] (loop [j 0 m2 m] (if (< j (count vs)) (recur (+ j 1) (assoc m2 (nth vs j) true)) m2)))
+                       m))
+      m)))
+(defn ty-gz-twins [dd bvars]   ;; [ps vss] and the body's variables -> [[variable its-class's-first] …]
+  (let [ps (nth dd 0) n (count ps)
+        mk (loop [i 0 m {}]   ;; variable -> how many predicates' outputs hold it
+             (if (< i n)
+               (let [p (nth ps i) ix (ty-out-ix (nth p 0))
+                     ov (if (nil? ix) [] (ty-term-vvec (nth p ix)))]
+                 (recur (+ i 1) (loop [j 0 m2 m] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) 1 (+ c 1))))) m2))))
+               m))
+        bar (ty-gz-twin-bar ps (nth dd 1) bvars)
+        st (loop [i 0 cand [] heads {} cls {} k 0]
+             (if (< i n)
+               (let [p (nth ps i) h (nth p 0) ix (ty-out-ix h)
+                     o0 (if (if (nil? ix) true (= h ":Call")) nil (nth p ix))
+                     ov (if (nil? o0) [] (if (ty-tv? o0) [o0] (ty-term-vvec o0)))   ;; an output of one variable: t, [:or :nil t]
+                     o (if (= 1 (count ov)) (nth ov 0) nil)]
+                 (if (if (nil? o) false (if (= 1 (get mk o)) (nil? (get bar o)) false))
+                   (let [hk (if (= h ":Arith") (str h (nth p 1)) h) c (get heads hk)]
+                     (if (nil? c)
+                       (recur (+ i 1) (conj cand [i o]) (assoc heads hk k) (assoc cls o k) (+ k 1))
+                       (recur (+ i 1) (conj cand [i o]) heads (assoc cls o c) k)))
+                   (recur (+ i 1) cand heads cls k)))
+               [cand cls k]))
+        cand (nth st 0)]
+    (if (< (nth st 2) (count cand))   ;; else every candidate has a head of its own: nothing to merge
+      (let [cls (loop [c (nth st 1) k (nth st 2) round 0]
+                  (let [r (ty-gz-twin-round ps cand c)]
+                    (cond (= (nth r 1) k) (nth r 0)
+                          (< round 64) (recur (nth r 0) (nth r 1) (+ round 1))
+                          :else nil)))]
+        (if (nil? cls)
+          []
+          (loop [i 0 reps {} out []]
+            (if (< i (count cand))
+              (let [v (nth (nth cand i) 1) c (get cls v) r (get reps c)]
+                (if (nil? r) (recur (+ i 1) (assoc reps c v) out) (recur (+ i 1) reps (conj out [v r]))))
+              out))))
+      [])))
+(defn ty-gz-twins! [tw]   ;; each variable is its class's first
+  (loop [i 0] (when (< i (count tw)) (ty-unify! (nth (nth tw i) 0) (nth (nth tw i) 1)) (recur (+ i 1)))))
 (declare ty-generalize)
 (defn ty-generalize-at [at body final]   ;; ty-generalize where the solver's state is node at of ty-gz-trie (settled, final rules)
   (let [nd (nth (deref ty-gz-trie) at)
@@ -30946,12 +31088,17 @@
             ps0 (nth dd 0) vss (nth dd 1)
             occ (if (nil? (nth nd 3)) (ty-gz-occ vss) (nth nd 3))
             _ (when (nil? (nth nd 3)) (reset! ty-gz-trie (assoc (deref ty-gz-trie) at [(nth nd 0) (nth nd 1) dd occ (nth nd 4)])))
-            lv (ty-gz-levels bvars vss occ)
+            lx0 (if (ty-live?) (ty-gz-live-ix dd bvars) nil)   ;; the member's own live predicates, by the node's indices
+            lx (if (nil? lx0) nil (if (= (count lx0) (count ps0)) nil lx0))
+            vss1 (if (nil? lx) vss (ty-gz-pick vss lx))
+            lv (ty-gz-levels bvars vss1 (if (nil? lx) occ (ty-gz-occ vss1)))
             vl (nth lv 0)
-            kept (ty-gz-kept (count ps0) (nth lv 1))
+            kept1 (ty-gz-kept (count vss1) (nth lv 1))
+            kept (if (nil? lx) kept1 (ty-gz-pick lx kept1))
             amb (if final (ty-gz-amb ps0 kept vl occ) [])]
         (if (< 0 (count amb))
-          (let [ks (ty-gz-asc (count ps0) (nth lv 1))
+          (let [ks1 (ty-gz-asc (count vss1) (nth lv 1))
+                ks (if (nil? lx) ks1 (ty-gz-pick lx ks1))
                 as (ty-gz-asc-of ks amb)
                 e (ty-gz-kid-ka (nth (nth (deref ty-gz-trie) at) 4) ks as)]
             (if (some? e)
@@ -30981,18 +31128,23 @@
       (let [sub (deref ty-sub)
             body (ty-zonk-in sub body0)
             pre (deref ty-gz-pre)
-            dd (if (nil? pre) (ty-gz-dedupe sub (ty-pend)) (do (reset! ty-gz-pre nil) pre))
-            ps0 (nth dd 0) vss (nth dd 1)
+            dd0 (if (nil? pre) (ty-gz-dedupe sub (ty-pend)) (do (reset! ty-gz-pre nil) pre))
             bvars (ty-vars-walk body [])
-            occ (ty-gz-occ vss)
-            lv (ty-gz-levels bvars vss occ)
-            vl (nth lv 0)
-            kept (ty-gz-kept (count ps0) (nth lv 1))
-            amb (if final (ty-gz-amb ps0 kept vl occ) [])]
-        (if (< 0 (count amb))
-          (do (ty-gz-amb-bind! ps0 kept amb)
+            tw (if (ty-live?) (ty-gz-twins dd0 bvars) [])]
+        (if (< 0 (count tw))
+          (do (ty-gz-twins! tw)
               (ty-generalize body final))
-          (ty-gz-scheme ps0 vss kept vl bvars body))))))
+          (let [dd (if (ty-live?) (ty-gz-live dd0 bvars) dd0)
+                ps0 (nth dd 0) vss (nth dd 1)
+                occ (ty-gz-occ vss)
+                lv (ty-gz-levels bvars vss occ)
+                vl (nth lv 0)
+                kept (ty-gz-kept (count ps0) (nth lv 1))
+                amb (if final (ty-gz-amb ps0 kept vl occ) [])]
+            (if (< 0 (count amb))
+              (do (ty-gz-amb-bind! ps0 kept amb)
+                  (ty-generalize body final))
+              (ty-gz-scheme ps0 vss kept vl bvars body))))))))
 
 ;; ── constraint generation over the analyzed node (§2.7's table)
 (defn ty-ground-call! [inst]   ;; §2.7 ground-call: a scheme variable no argument determined and no predicate outputs is :none
@@ -31810,6 +31962,16 @@
       (let [env (deref ty-env)]
         (reduce (fn [a kv] (if a (let [c (get env (nth kv 0))] (= (nth kv 1) (if (nil? c) 0 (let [v (:v c)] (if (nil? v) -1 v))))) false))
                 true deps)))))
+;; a group's twins, once, before its members' walks: no member's type may hold a merged variable
+(defn ty-gz-twins-group! [mono grp]
+  (loop [round 0]
+    (let [sub (deref ty-sub)
+          bv (loop [i 0 a []] (if (< i (count grp)) (recur (+ i 1) (ty-vars-walk (ty-zonk-in sub (get mono (nth grp i))) a)) a))
+          tw (ty-gz-twins (ty-gz-dedupe sub (ty-pend)) bv)]
+      (when (< 0 (count tw))
+        (ty-gz-twins! tw)
+        (ty-settle!)
+        (when (< round 8) (recur (+ round 1)))))))
 (defn ty-close-now! []
   (let [env (deref ty-env)
         names (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (if (= (:src e) :session) (some? (:cs e)) false) false) (conj a nm) a)))
@@ -31844,6 +32006,7 @@
               (doseq [nm grp] (reset! ty-preds (into (deref ty-preds) (nth (get insts nm) 1))))
               (ty-resolve-calls! mono)
               (ty-settle!)
+              (when (if (ty-live?) (< 1 (count grp)) false) (ty-gz-twins-group! mono grp))
               (let [s0 (deref ty-sub) p0 (ty-pend) st (ty-settled?)
                     ;; every member is generalized from this one state, so its predicates are zonked and deduped once
                     ;; (MEASURED 2026-12-15, pair 75641fffa16ce557, jit_wasm.vs's first 500 forms: 131 of the close's

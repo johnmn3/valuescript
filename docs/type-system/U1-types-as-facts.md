@@ -526,6 +526,26 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
   The predicates left reading only such outputs follow. This is the ambiguity test of qualified types with
   functional dependencies (Jones, ESOP 2000), each predicate's inputs → output as its dependency; it contains the
   case where the variable occurs nowhere else.
+- **Live predicates** (`VS_TYPES_LIVE=1`; off by default, and off under `VS_TYPES_EXACT=1`). A caller copies every
+  pending predicate of a callee's summary and solves it again, so a summary's size is every caller's cost. Two rules cut
+  it, and neither moves a body:
+  - a predicate is kept only where firing it can change the body: the body's variables' makers, what those read, every
+    predicate whose output is more than a bare variable or is made twice (fired, its answer meets something), and every
+    pending call. The rest bind an output nothing reads; a check with no output (`Counted`, `Num`) is among them;
+  - equal copies of one loop are one loop. The improvement rule cannot see them, since each copy reads its own
+    outputs. A variable that one predicate alone makes, that the body lacks and no pending call holds, is in every
+    instantiation the least answer of its equations (the cycle rule iterates from `:none`), so two such variables
+    with equal equations are one. The classes are found by partition refinement, as an automaton's states are
+    minimized: start from the predicates' heads, split a class whose members' makers differ once each variable is
+    read as its class, stop when nothing splits. A group of the close does this once, before its members' walks, with
+    every member's type barred.
+
+  MEASURED 2026-12-15, dev-image session: `vs.analyzer/ty-ready-in?`'s summary 186 predicates → 11, and a one-line
+  caller of it 1,260 ms → 97 ms; the engine's own first 240 definitions 12,054 predicates → 927 and 100.4 s of
+  inference → 31.9 s (the second figure of each pair taken with other jobs on the box); analyzer.vs's first 744
+  definitions 2,345 predicates → 478 at first inference and 600 → 301 closed; 0 of 984 bodies changed. A definition
+  that calls a loop-carrying helper four times has the helper's 3-predicate summary, where it had 21.
+  `test/vs/u1_live_test.vs` pins the rules. Not yet measured on a pair.
 - `VS_TYPES_EXACT=1` solves by the rules as first written (2026-12-14): a join waits for both sides, the cycle rule
   binds every cycle variable of the pending set at once in rounds that read only the round before, ambiguity is the occurs-nowhere-else case alone, and there
   is no improvement. Its summaries are byte-equal to that engine's; it is the instrument that shows a change to the
