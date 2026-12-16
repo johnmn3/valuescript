@@ -13248,7 +13248,7 @@
        (wasm/bit-or (wasm/= (wasm/i32-load8-u d :offset 25) 118) (wasm/= (wasm/i32-load8-u d :offset 25) 119)))   ;; 'v' 'w'
      (wasm/defn- lk_dredef {:raw-memory true} [L i n]
        (wasm/let [c 0 a 0 k 0 rv 0 w 0 f 0 ty 0 j 0 b 0 d 0 lab 0 fi 0 na 0 r 0 cl 0 lq 0 ff -1 p 0 vr 0 pk -1 rs 0 ra -1 pp 0 vx -1
-                  ab 0 a2 -1 an -1 au -1 av -1 ap2 0]
+                  ab 0 a2 -1 an -1 au -1 av -1 ap2 0 s2 0 s6 0]
          (wasm/when (wasm/>u n 8) (wasm/return -1))
          ;; D9-16: an OPTED def's stream site (^:dynamic / ^:redef, $lk_defvar) takes the PACKED route past 3 too (4 … 8, below);
          ;; any other stream site past 3 keeps `:direct`'s binding, `:redef` links included, as before D9-16 (D10-19 F2)
@@ -13304,6 +13304,18 @@
            (wasm/i32-store ab 762932336 :offset 16)   ;; "ply-"
            (wasm/i32-store16 ab 12845 :offset 20)   ;; "-2"
            (wasm/set! a2 (lk_rowfi L ab 22 1))
+           ;; the member row is the template's `unreachable` STUB (bake.vs stub-template); the callee is its stream def,
+           ;; THE MEMBER SHADOW's answer for a plain call of two params ($lk_shadow reads L+372 / L+376, kept around it).
+           ;; MEASURED before (dev image 75f1b14ad69faaa1-c152233cef07c004, rec17 under gdb at vs_trap): the member called
+           ;; the stub f171 and `(str "a" "b" "c" "d")` trapped `unreachable`; the records' prog--apply--2 is f14255
+           (wasm/when (wasm/>= a2 0)
+             (wasm/set! s2 (wasm/i32-load L :offset 372))
+             (wasm/set! s6 (wasm/i32-load L :offset 376))
+             (wasm/i32-store L 0 :offset 372)
+             (wasm/i32-store L 2 :offset 376)
+             (wasm/set! a2 (lk_shadow L a2 2 0))
+             (wasm/i32-store L s2 :offset 372)
+             (wasm/i32-store L s6 :offset 376))
            (wasm/i64-store ab (wasm/i64-const "0x656e6363612d7472") :offset 8)   ;; "rt-accne"
            (wasm/i32-store8 ab 119 :offset 16)   ;; "w"
            (wasm/set! an (lk_rowfi L ab 17 3))
@@ -13365,7 +13377,9 @@
          ;; the body: one i32 local (v, index n+1). Its room: 364 + 14n for the Var route, the canonical arms (40 B each) and
          ;; the fallback, and the by-name route's n+2 shapes at most 40 + 8n B each (a rest shape: 2 B per arg kept, rest.new,
          ;; then 4 B per arg conj'd, beside the shape test, the apply and its type) — n = 3: 5 x 64; n = 8: 10 x 104
-         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/+ 364 (wasm/* n 14)) (wasm/* na 40))
+         ;; (K6: + 16 + 8n for the apply route past three — rt-accnew, a local.get and an rt-accpush per arg, rt-accvec,
+         ;; apply--2, each call up to five bytes)
+         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/+ 380 (wasm/* n 22)) (wasm/* na 40))
                                          (wasm/* (wasm/+ n 2) (wasm/+ 40 (wasm/* n 8))))))
          (wasm/i32-store8 b 1)   ;; one local group
          (wasm/i32-store8 b (wasm/select 2 1 (wasm/>= ff 0)) :offset 1)   ;; … of one (v), two with the by-name route (tt)
