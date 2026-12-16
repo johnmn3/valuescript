@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/carrier-head" ["x"] [1 :loop [["c" [2 :var "x"]]] [3 :if [4 :any "no-axiom vs.core/lazy-seq?"] [5 :recur [6 :any "no-axiom vs.core/lazy-realize"]] [7 :var "c"]]]]
 cost none :any 4
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

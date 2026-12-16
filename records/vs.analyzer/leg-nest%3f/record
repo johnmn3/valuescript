@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/leg-nest?" ["head" "form" "scope" "ns"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "cut" [4 :call "vs.analyzer/leg-nest-cut" [5 :var "nm"]] [6 :let "and__0" [7 :any "no-axiom not"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom nil?"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom not"] [16 :if [17 :var "and__2"] [18 :let "or__0" [19 :let "and__0'1" [20 :any "no-axiom >"] [21 :if [22 :var "and__0'1"] [23 :any "no-axiom >"] [24 :var "and__0'1"]]] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :call "vs.analyzer/leg-assoc-odd?" [29 :var "nm"] [30 :var "form"]]]] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0"]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

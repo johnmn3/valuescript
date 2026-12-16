@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/rd-earlier-reader-desc" ["nm"] [1 :let "fs" [2 :any "no-axiom deref"] [3 :let "n" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "f" [10 :any "no-axiom nth"] [11 :if [12 :call "vs.analyzer/rd-reads?" [13 :var "f"] [14 :var "nm"] [15 :const :other]] [16 :let "lf" [17 :call "vs.analyzer/rd-read-leaf" [18 :var "f"] [19 :var "nm"]] [20 :let "s" [21 :any "no-axiom pr-str"] [22 :any "no-axiom str"]]] [23 :recur [24 :any "no-axiom +"]]]] [25 :const :other]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

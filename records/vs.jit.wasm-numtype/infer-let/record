@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.jit.wasm-numtype/infer-let" ["node" "env"] [1 :let "binds" [2 :call "vs.jit.wasm-numtype/let-binds" [3 :var "node"]] [4 :let "n" [5 :any "no-axiom count"] [6 :loop [["i" [7 :const 0]] ["e" [8 :var "env"]]] [9 :if [10 :any "no-axiom <"] [11 :let "pair" [12 :any "no-axiom nth"] [13 :let "sym" [14 :call "vs.jit-wasm/-vnth" [15 :var "pair"] [16 :const 0]] [17 :let "init" [18 :any "no-axiom nth"] [19 :let "ty" [20 :call "vs.jit.wasm-numtype/infer-type" [21 :var "init"] [22 :var "e"]] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.jit.wasm-numtype/env-put" [26 :var "e"] [27 :var "sym"] [28 :var "ty"]]]]]]] [29 :call "vs.jit.wasm-numtype/infer-type" [30 :call "vs.jit.wasm-numtype/let-body" [31 :var "node"]] [32 :var "e"]]]]]]]
 cost none :callee 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

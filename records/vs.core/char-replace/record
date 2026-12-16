@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/char-replace" ["s" "m" "r"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-str?"] [4 :if [5 :any "no-axiom vs.core/rt-sym?"] [6 :const :other] [7 :if [8 :any "no-axiom vs.core/rt-kw?"] [9 :const :other] [10 :any "no-axiom ="]]] [11 :const :other]] [12 :let "t" [13 :any "no-axiom vs.core/prog-h-cs-text"] [14 :let "n" [15 :any "no-axiom vs.core/rt-strlen"] [16 :let "rr" [17 :any "no-axiom vs.core/prog-h-cs-text"] [18 :let "o" [19 :any "no-axiom vs.core/rt-accnew"] [20 :loop [["i" [21 :const 0]]] [22 :if [23 :any "no-axiom <"] [24 :let "c" [25 :any "no-axiom vs.core/prog-h-cs-char-at"] [26 :any "op do"]] [27 :any "op do"]]]]]]] [28 :call "clojure.string/replace" [29 :var "s"] [30 :var "m"] [31 :var "r"]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

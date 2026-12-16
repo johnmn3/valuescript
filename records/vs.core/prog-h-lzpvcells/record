@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-lzpvcells" ["v" "j" "e"] [1 :let "b" [2 :if [3 :any "no-axiom <"] [4 :any "no-axiom +"] [5 :var "e"]] [6 :let "t" [7 :if [8 :any "no-axiom <"] [9 :any "no-axiom vs.core/lazy-seq*"] [10 :any "no-axiom vs.core/rt-nil"]] [11 :loop [["q" [12 :any "no-axiom -"]] ["tail" [13 :var "t"]]] [14 :if [15 :any "no-axiom <"] [16 :var "tail"] [17 :recur [18 :any "no-axiom -"] [19 :any "no-axiom vs.core/lazy-cell"]]]]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

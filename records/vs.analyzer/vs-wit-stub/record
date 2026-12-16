@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-wit-stub" ["f" "path"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-4" [3 :any "no-axiom form-nth"] [4 :any "no-axiom form-nth"] [5 :any "no-axiom form-nth"] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/accumulator-2" [8 :call "vs.analyzer/reader-symbol" [9 :const :other]] [10 :call "vs.analyzer/make-list" [11 :call "vs.analyzer/accumulator-3" [12 :call "vs.analyzer/reader-symbol" [13 :const :other]] [14 :any "no-axiom str"] [15 :call "vs.analyzer/reader-map" [16 :call "vs.analyzer/reader-accum-new"]]]]]]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

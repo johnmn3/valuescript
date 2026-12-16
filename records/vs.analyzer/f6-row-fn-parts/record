@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f6-row-fn-parts" ["f"] [1 :if [2 :call "vs.analyzer/f6-row-core-head?" [3 :var "f"] [4 :const :other] [5 :const :other]] [6 :let "n" [7 :any "no-axiom form-count"] [8 :if [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom form-vector?"] [12 :const :other]] [13 :call "vs.analyzer/make-vector" [14 :call "vs.analyzer/accumulator-2" [15 :any "no-axiom form-nth"] [16 :any "no-axiom form-nth"]]] [17 :if [18 :any "no-axiom ="] [19 :let "ar" [20 :any "no-axiom form-nth"] [21 :if [22 :if [23 :any "no-axiom form-list?"] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom form-vector?"] [27 :const :other]] [28 :const :other]] [29 :call "vs.analyzer/make-vector" [30 :call "vs.analyzer/accumulator-2" [31 :any "no-axiom form-nth"] [32 :any "no-axiom form-nth"]]] [33 :const nil]]] [34 :const nil]]]] [35 :const nil]]]
 cost none :callee 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

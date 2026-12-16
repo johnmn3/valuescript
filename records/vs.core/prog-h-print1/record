@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-print1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-str?"] [6 :any "no-axiom vs.core/rt-str1"] [7 :if [8 :any "no-axiom vs.core/rt-char?"] [9 :any "no-axiom vs.core/rt-str1"] [10 :if [11 :any "no-axiom vs.core/flat-map?"] [12 :any "no-axiom vs.core/flat-map-pr"] [13 :if [14 :any "no-axiom vs.core/rt-rec-struct?"] [15 :call "vs.core/prog-h-print1" [16 :any "no-axiom vs.core/prog-h-rec-mat"]] [17 :if [18 :if [19 :any "no-axiom vs.core/prog-h-cpr-coll?"] [20 :any "no-axiom vs.core/prog-h-print-text?"] [21 :const :other]] [22 :any "no-axiom vs.core/prog-h-cpr"] [23 :if [24 :any "no-axiom vs.core/prog-h-reduced?"] [25 :any "no-axiom vs.core/prog-h-print-reduced"] [26 :any "no-axiom vs.core/prog-h-pr1"]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/sc-post-ok?" ["bv" "p" "a"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :loop [["q" [4 :any "no-axiom +"]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/zh-mentions?" [9 :any "no-axiom form-nth"] [10 :var "a"]] [11 :const :other] [12 :if [13 :call "vs.analyzer/zh-mentions?" [14 :any "no-axiom form-nth"] [15 :var "a"]] [16 :const :other] [17 :recur [18 :any "no-axiom +"]]]] [19 :const :other]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

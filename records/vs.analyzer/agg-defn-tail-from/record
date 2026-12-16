@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/agg-defn-tail-from" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "a2" [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "i" [9 :if [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom js-string?"] [14 :any "no-axiom not"] [15 :const :other]] [16 :const :other]] [17 :const 3] [18 :const 2]] [19 :if [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom form-map?"] [23 :const :other]] [24 :any "no-axiom +"] [25 :var "i"]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

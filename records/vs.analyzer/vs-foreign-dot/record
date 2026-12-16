@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-foreign-dot" ["form" "uname" "scope" "ns"] [1 :let "t" [2 :any "no-axiom form-nth"] [3 :if [4 :let "and__0" [5 :any "no-axiom reader-symbol?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom nil?"] [10 :if [11 :var "and__1"] [12 :any "no-axiom not"] [13 :var "and__1"]]] [14 :var "and__0"]]] [15 :let "tns" [16 :call "vs.analyzer-scope/nsc-resolve-alias" [17 :var "ns"] [18 :any "no-axiom reader-symbol-name"]] [19 :if [20 :let "and__0'1" [21 :any "no-axiom not"] [22 :if [23 :var "and__0'1"] [24 :any "no-axiom not"] [25 :var "and__0'1"]]] [26 :call "vs.analyzer/make-list" [27 :call "vs.analyzer/accumulator-concat" [28 :call "vs.analyzer/accumulator-1" [29 :call "vs.reader-host/sym" [30 :any "no-axiom substring-from"] [31 :any "no-axiom reader-symbol-name"]]] [32 :call "vs.analyzer/vs-form-tail" [33 :var "form"] [34 :const 2]]]] [35 :const nil]]] [36 :const nil]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-leg-uses?" ["form" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom reader-symbol-ns"] [5 :const :other] [6 :any "no-axiom ="]] [7 :if [8 :call "vs.macros/-coll-form?" [9 :var "form"]] [10 :let "n" [11 :call "vs.form-runtime/formCount" [12 :var "form"]] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.macros/-leg-uses?" [19 :call "vs.macros/-fnth" [20 :var "form"] [21 :var "i"]] [22 :var "nm"]] [23 :const :other] [24 :recur [25 :any "no-axiom +"]]] [26 :const :other]]]] [27 :const :other]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

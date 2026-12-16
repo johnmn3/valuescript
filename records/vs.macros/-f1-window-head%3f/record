@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-f1-window-head?" ["h"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :let "q" [6 :any "no-axiom reader-symbol-ns"] [7 :let "and__0" [8 :let "or__0" [9 :call "vs.macros/-val-eq" [10 :var "nm"] [11 :const :other]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :call "vs.macros/-val-eq" [16 :var "nm"] [17 :const :other]]]] [18 :if [19 :var "and__0"] [20 :let "or__0'1" [21 :any "no-axiom nil?"] [22 :if [23 :var "or__0'1"] [24 :var "or__0'1"] [25 :let "or__1" [26 :call "vs.macros/-val-eq" [27 :var "q"] [28 :const :other]] [29 :if [30 :var "or__1"] [31 :var "or__1"] [32 :let "or__2" [33 :call "vs.macros/-val-eq" [34 :var "q"] [35 :const :other]] [36 :if [37 :var "or__2"] [38 :var "or__2"] [39 :call "vs.macros/-val-eq" [40 :var "q"] [41 :const :other]]]]]]]] [42 :var "and__0"]]]]] [43 :const :other]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

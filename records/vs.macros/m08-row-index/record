@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/m08-row-index" ["names" "nm"] [1 :loop [["j" [2 :any "no-axiom -"]]] [3 :if [4 :any "no-axiom >="] [5 :if [6 :call "vs.macros/-val-eq" [7 :call "vs.macros/-fnth" [8 :var "names"] [9 :var "j"]] [10 :var "nm"]] [11 :var "j"] [12 :recur [13 :any "no-axiom -"]]] [14 :const -1]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

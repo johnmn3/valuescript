@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.ir/vs-emit-catches" ["catches"] [1 :if [2 :var "catches"] [3 :let "catches'1" [4 :call "vs.ir/map-form" [5 :var "catches"] [6 :fn []]] [7 :call "vs.ir/emit-catches-raw" [8 :var "catches'1"] [9 :call "vs.ir/map-form" [10 :var "catches'1"] [11 :fn []]]]] [12 :const nil]]]
 cost none :callee 4
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

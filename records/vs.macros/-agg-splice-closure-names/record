@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-agg-splice-closure-names" ["free" "defs" "qprefix" "gname"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "free"]] [4 :loop [["i" [5 :const 0]] ["a" [6 :call "vs.macros/-acc0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "nm" [10 :call "vs.macros/-fnth" [11 :var "free"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :let "and__0" [17 :any "no-axiom not"] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :any "no-axiom >="] [22 :if [23 :var "and__1"] [24 :any "no-axiom not"] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :call "vs.macros/-acc-push" [28 :var "a"] [29 :var "nm"]] [30 :var "a"]]]] [31 :call "vs.macros/-make-vector" [32 :var "a"]]]]]]
 cost none :callee 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

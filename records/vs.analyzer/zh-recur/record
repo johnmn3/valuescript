@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/zh-recur" ["x" "a" "j" "nb" "locals" "ns"] [1 :if [2 :any "no-axiom ="] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/accumulator-1" [6 :any "no-axiom form-nth"]]]] [7 :if [8 :any "no-axiom <"] [9 :let "y" [10 :any "no-axiom form-nth"] [11 :let "y2" [12 :if [13 :any "no-axiom ="] [14 :call "vs.analyzer/zh-lin" [15 :var "y"] [16 :var "a"] [17 :var "locals"] [18 :var "ns"]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :call "vs.analyzer/zh-read-ok?" [23 :var "y"] [24 :var "a"] [25 :var "locals"] [26 :var "ns"]] [27 :var "y"] [28 :const nil]] [29 :if [30 :call "vs.analyzer/zh-mentions?" [31 :var "y"] [32 :var "a"]] [33 :const nil] [34 :var "y"]]]] [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :recur [39 :any "no-axiom +"] [40 :call "vs.analyzer/reader-accum-push" [41 :var "acc"] [42 :var "y2"]]]]]] [43 :call "vs.analyzer/zh-l" [44 :var "acc"]]]] [45 :const nil]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.jit-wasm/w5-static-env" [] [1 :call "vs.jit-wasm/w5-env-put" [2 :call "vs.jit-wasm/w5-env-put" [3 :call "vs.jit-wasm/w5-env-empty"] [4 :call "vs.jit-wasm/w5-rung-key"] [5 :const 1]] [6 :call "vs.jit-wasm/w5-static-key"] [7 :const 1]]]
 cost none :callee 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

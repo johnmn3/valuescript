@@ -7,4 +7,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.reader/instant-unsigned-divide" ["m" "b"] [1 :loop [["i" [2 :const 30]] ["r" [3 :const 0]] ["q" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :var "q"] [8 :let "r2" [9 :any "no-axiom +"] [10 :if [11 :any "no-axiom >="] [12 :recur [13 :any "no-axiom -"] [14 :any "no-axiom -"] [15 :any "no-axiom +"]] [16 :recur [17 :any "no-axiom -"] [18 :var "r2"] [19 :any "no-axiom bit-shift-left"]]]]]]]
 cost none :any 6
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

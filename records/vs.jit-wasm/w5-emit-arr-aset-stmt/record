@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.jit-wasm/w5-emit-arr-aset-stmt" ["mb" "node" "env"] [1 :let "lw" [2 :call "vs.jit-wasm/local-windex" [3 :var "mb"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]]] [7 :let "ix" [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :const 1]] [11 :let "v" [12 :call "vs.jit-wasm/call-arg" [13 :var "node"] [14 :const 2]] [15 :let "et" [16 :call "vs.jit-wasm/w5-arr-param-mt" [17 :call "vs.jit-wasm/call-arg" [18 :var "node"] [19 :const 0]] [20 :var "env"]] [21 :let "dbl" [22 :any "no-axiom ="] [23 :let "t" [24 :call "vs.jit-wasm/w5-mmap-scratch" [25 :var "mb"]] [26 :let "six" [27 :call "vs.jit-wasm/w5-rung-simple?" [28 :var "ix"] [29 :var "env"]] [30 :let "s0" [31 :call "vs.jit-wasm/w5-rung-s" [32 :var "mb"] [33 :const 0]] [34 :let "vsc" [35 :call "vs.jit-wasm/w5-arr-vs" [36 :var "mb"] [37 :var "et"]] [38 :any "op do"]]]]]]]]]]]
 cost none :callee 4
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

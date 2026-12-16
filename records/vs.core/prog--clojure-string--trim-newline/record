@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog--clojure-string--trim-newline" ["s"] [1 :let "t" [2 :any "no-axiom vs.core/prog-h-cs-text"] [3 :loop [["i" [4 :any "no-axiom vs.core/rt-strlen"]]] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :if [9 :if [10 :any "no-axiom vs.core/rt-str-byte?"] [11 :const :other] [12 :any "no-axiom vs.core/rt-str-byte?"]] [13 :recur [14 :any "no-axiom -"]] [15 :any "no-axiom vs.core/rt-ssub"]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/defn-strip-doc-meta" ["bodies"] [1 :let "b1" [2 :if [3 :any "no-axiom analyzer-string?"] [4 :call "vs.macros/-tail-of" [5 :var "bodies"] [6 :const 1]] [7 :var "bodies"]] [8 :if [9 :any "no-axiom form-map?"] [10 :call "vs.macros/-tail-of" [11 :var "b1"] [12 :const 1]] [13 :var "b1"]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

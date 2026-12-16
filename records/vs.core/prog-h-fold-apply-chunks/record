@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-fold-apply-chunks" ["coll"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :any "no-axiom vs.core/prog--partition-all--2"] [4 :if [5 :if [6 :any "no-axiom vs.core/line-view?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/rt-vec?"] [10 :const :other] [11 :any "no-axiom ="]]] [12 :any "no-axiom vs.core/prog-h-fold-slices-of"] [13 :any "no-axiom vs.core/prog--partition-all--2"]]]]
 cost none :any 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

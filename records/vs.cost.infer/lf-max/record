@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/lf-max" ["x" "y"] [1 :let "mx" [2 :fn []] [3 :call "vs.cost.infer/lf" [4 :any "op call"] [5 :call "vs.cost.infer/m-merge-with" [6 :var "mx"] [7 :any "no-axiom get"] [8 :any "no-axiom get"]]]]]
 cost none :any 4
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

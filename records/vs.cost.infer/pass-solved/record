@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/pass-solved" ["res" "cir" "table" "callees"] [1 :let "vec__0" [2 :var "cir"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "_'1" [6 :any "no-axiom clojure.core/nth"] [7 :let "self" [8 :any "no-axiom clojure.core/nth"] [9 :let "ps" [10 :any "no-axiom clojure.core/nth"] [11 :let "body" [12 :any "no-axiom clojure.core/nth"] [13 :let "st" [14 :call "vs.cost.infer/walk" [15 :call "vs.cost.infer/with-facts" [16 :any "no-axiom vs.core/rt-kvmap-own"] [17 :var "body"]] [18 :any "op map"] [19 :op "vector" []] [20 :var "body"]] [21 :let "ns" [22 :call "vs.cost.infer/all-nodes" [23 :var "body"]] [24 :any "op do"]]]]]]]]]]
 cost none :any 4
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
