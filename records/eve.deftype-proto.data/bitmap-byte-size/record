@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.deftype-proto.data/bitmap-byte-size" ["total-blocks"] [1 :let "raw-bytes" [2 :op "quot" ["raw" "raw"] [3 :op "+" ["raw" "raw"] [4 :var "total-blocks"] [5 :const 7]] [6 :const 8]] [7 :let "padded" [8 :op "*" ["raw" "raw"] [9 :op "quot" ["raw" "raw"] [10 :op "+" ["raw" "raw"] [11 :var "raw-bytes"] [12 :op "dec" ["raw"] [13 :any "op var"]]] [14 :any "op var"]] [15 :any "op var"]] [16 :var "padded"]]]]
 cost none :any 13
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

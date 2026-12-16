@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.thread.task/closure-work" ["f" "args"] [1 :let "g" [2 :if [3 :call "eve.thread.task/tfn?" [4 :var "f"]] [5 :let "r__gdf1606409_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1606409_0"]]] [11 :if [12 :any "no-axiom symbol?"] [13 :call "eve.thread.task/task-fn" [14 :var "f"]] [15 :var "f"]]] [16 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :callee 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
