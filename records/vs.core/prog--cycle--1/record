@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog--cycle--1" ["coll"] [1 :if [2 :any "no-axiom vs.core/rt-lazy?"] [3 :let "s" [4 :any "no-axiom vs.core/prog--seq"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :any "no-axiom vs.core/rt-list0"] [8 :any "no-axiom vs.core/lazy-seq-gen-v"]]] [9 :let "it" [10 :any "no-axiom vs.core/rt-lix"] [11 :let "k" [12 :any "no-axiom vs.core/rt-seqkind"] [13 :let "n" [14 :if [15 :any "no-axiom ="] [16 :const 0] [17 :any "no-axiom vs.core/rt-seqn"]] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom vs.core/rt-list0"] [21 :let "c0" [22 :any "no-axiom vs.core/lazy-cell"] [23 :loop [["i" [24 :const 1]] ["prev" [25 :var "c0"]]] [26 :if [27 :any "no-axiom <"] [28 :let "c" [29 :any "no-axiom vs.core/lazy-cell"] [30 :any "op do"]] [31 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

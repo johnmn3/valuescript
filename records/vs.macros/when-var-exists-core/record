@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/when-var-exists-core" ["sym-arg" "body"] [1 :let "nm" [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom reader-symbol-name"] [5 :const nil]] [6 :if [7 :let "and__0" [8 :call "vs.macros/-truthy?" [9 :var "nm"]] [10 :if [11 :var "and__0"] [12 :call "vs.macros/-m08-missing-var?" [13 :var "nm"]] [14 :var "and__0"]]] [15 :const nil] [16 :call "vs.macros/-make-list" [17 :call "vs.macros/-acc-into" [18 :call "vs.macros/-acc1" [19 :call "vs.macros/-sym" [20 :const :other]]] [21 :var "body"]]]]]]
 cost none :any 3
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

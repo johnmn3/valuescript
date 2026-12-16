@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/kids" ["n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "case__0" [14 :var "k"] [15 :if [16 :any "no-axiom ="] [17 :any "vector-items"] [18 :if [19 :any "no-axiom ="] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :call "vs.cost.infer/v-from" [24 :var "n"] [25 :const 4]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.cost.infer/v-from" [29 :var "n"] [30 :const 3]] [31 :if [32 :any "no-axiom ="] [33 :call "vs.cost.infer/v-from" [34 :var "n"] [35 :const 2]] [36 :if [37 :any "no-axiom ="] [38 :any "conj-receiver"] [39 :const nil]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

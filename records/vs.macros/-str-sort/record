@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-str-sort" ["names"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "names"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :call "vs.macros/-fnth" [11 :var "names"] [12 :var "i"]] [13 :let "m" [14 :call "vs.form-runtime/formCount" [15 :var "out"]] [16 :let "pos" [17 :loop [["j" [18 :const 0]]] [19 :if [20 :let "and__0" [21 :any "no-axiom <"] [22 :if [23 :var "and__0"] [24 :any "no-axiom not"] [25 :var "and__0"]]] [26 :recur [27 :any "no-axiom +"]] [28 :var "j"]]] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.macros/-form-insert" [32 :var "out"] [33 :var "pos"] [34 :var "x"]]]]]] [35 :var "out"]]]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
