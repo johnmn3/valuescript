@@ -398,3 +398,22 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: a sampled backend.vs session, to read its close (about 4 s of that file's 9 s difference).
 - blocked: nothing
 - needs from C: nothing
+
+## 9:49 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4 (the whole-corpus re-stamp), on the pair that carries the woken-list fix.
+- moved:
+  - pair-c6 (30294b48c5 + the flip) is building since 9:39 PM ET; stale set 14 records, all analyzer.vs.
+  - c5's analyzer.vs closed texts against c4's: the 14 that differ and the 12 new are the definitions 46caf362f2..b8ae362d83
+    edited or added, and three callers of them (cost-sigma-note!, ty-fn-init-note!, ty-solve-live).
+  - where analyzer.vs's first inference goes in the full mint (c4 on minus c4 off, T rows): +36.5 s over 4,481 rows; 139 rows
+    over 50 ms hold 15.3 s of it, 19 rows over 200 ms hold 5.0 s (ty-solve-plain! +432 ms, eo-form-entry +286,
+    ty-ready? +203 against 15 off). Reproduced on 6907cddd019b30a8: a one-line caller of ty-ready-in? (130 pending
+    predicates in its summary) costs 235-367 ms; sampled, that is generalize 50% (settle 29%, of it the cycle search 17%),
+    the canonical text 29%, the call's instantiation 4%. Jit_wasm.vs's first 500 forms hold no such caller, so bar 2
+    as written does not see it.
+  - the full mints' emit gap between arms (+4% to +10%) is the same in every 500-row bucket of analyzer.vs, the first
+    included, so it does not grow with the type table.
+- running: the pair-c6 build. Then, each alone: jit 500 x5 per arm, default traces, backend.vs single mints, the universe
+  mint on/off/off/on.
+- blocked: nothing
+- needs from C: nothing
