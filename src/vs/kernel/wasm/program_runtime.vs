@@ -14579,6 +14579,7 @@
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
          (wasm/when (wasm/zero? (pw_ok f)) (wasm/return))
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368) (wasm/return))
+         (wasm/set! f (va_onearm d nm f))   ;; K6: Clojure's defn writes one arm as an arity list
          (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ f 40))) (wasm/return))
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: not here
@@ -96730,6 +96731,45 @@
          (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
          (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
          0))
+     ;; K6: THE ONE-ARM ARITY LIST. Clojure's defn (cohost.core, core.clj) writes every defn's fn as an arity list —
+     ;; `(defn r1 [& xs] xs)` is `(def r1 (fn ([& xs] xs)))` — while the def-index marked the name from the reader shape
+     ;; ($dfs_va: one params vector, va:+name = its count), so every caller packs its rest ($va_call). Outside THE SESSION
+     ;; $masplit splits the list (the rest arm under its vn: leaf); THE SESSION does not split, so the def stayed a whole
+     ;; closure that packs its own rest, and a packed call was packed twice. MEASURED before (dev image 9c52003de00ccf16,
+     ;; `vs run`, scratchpad rec21): `(r1 1 2)` → ((1 2)), `(r1)` → (nil), `(r2 1 2 3)` for `[a & xs]` → [1 ((2 3))], while
+     ;; `(apply r1 [1 2])` and `(let [f r1] (f 1 2))` answered (1 2); instaparse's `alt`/`cat` answered their parsers list,
+     ;; so every grammar (instaparse.cfg/cfg, clout's route-parser) failed to load. Here, under THE SESSION, a def whose fn
+     ;; is a one-arm arity list whose arm is the rest arm the mark names takes that arm as its single-arity fn (the outer
+     ;; fn's self slot kept), which is the def the mark describes. Any other def, and every def outside THE SESSION, as before.
+     (wasm/defn- va_onearm [d nm f]
+       (wasm/let [ars 0 a 0 ps 0]
+         (wasm/when (wasm/zero? (ses_flavor)) (wasm/return f))
+         (wasm/when (wasm/i32-load (wasm/+ f 24)) (wasm/return f))   ;; single-arity already
+         (wasm/set! ars (wasm/i32-load (wasm/+ f 28)))
+         (wasm/when (wasm/zero? (irlist_p ars)) (wasm/return f))
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ ars 16)) 1) (wasm/return f))
+         (wasm/set! a (wasm/i32-load (wasm/+ ars 24)))
+         (wasm/when (wasm/zero? (pw_ok a)) (wasm/return f))
+         (wasm/when (wasm/not= (wasm/i32-load a) 1313230368) (wasm/return f))   ;; IRFn
+         (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ a 40))) (wasm/return f))   ;; a fixed arm: the def stays whole
+         (wasm/set! ps (wasm/i32-load (wasm/+ a 24)))
+         (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return f))
+         (wasm/when (wasm/not= (uzp1 (vars/vr-find-str (va_key nm))) (wasm/i32-load (wasm/+ ps 16))) (wasm/return f))
+         (wasm/i32-store (wasm/+ a 36) (wasm/i32-load (wasm/+ f 36)))
+         (wasm/i32-store (wasm/+ d 28) a)
+         a))
+     ;; K6: THE HOST'S ENTROPY for java.security.SecureRandom (src/java/security/SecureRandom.vs): 32 bits of WASI random_get,
+     ;; a Long in [0, 2^32). core.vs's rand is splitmix over a clock seed (fa5rand) and vs.host/random-hex is a bridge op no
+     ;; `vs run` host serves, so a program had no CSPRNG: ring's cookie-store keys every session cookie with
+     ;; crypto.random/bytes (nextBytes on a fresh SecureRandom), and ring.middleware.defaults/default-session-store
+     ;; threw at load (usermanager run 16). A failed draw traps: it never answers a predictable value.
+     (wasm/defn sys_entropy32 {:export "prog:System/entropy32/0"} []
+       (wasm/let [b 0 v :- :i64 0]
+         (wasm/set! b (alloc_sized 8))
+         (wasm/when (wasi_snapshot_preview1/random_get b 4) (wasm/unreachable))
+         (wasm/set! v (wasm/i64-extend-i32-u (wasm/i32-load b)))
+         (free_sized b 8)
+         (mk_lng v)))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

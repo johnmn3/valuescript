@@ -453,6 +453,7 @@
 ;; BEGIN KERNEL-TABLE (written by `table-text`; test/vs/u4_labels_test.vs holds it equal to the derivation)
 (def kernel-labels
   {"System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
+   "System/entropy32" #{"wasi:random/random"}
    "System/exit" #{"wasi:cli/exit"}
    "System/getenv" #{"wasi:cli/environment"}
    "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
