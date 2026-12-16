@@ -562,3 +562,12 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: merging the base 3b599375a8e into the branch (two conflicts: cost-record-note! against u7's fix 2, and vsm_typing_test's counts; both sides kept). Then one pair of the merged tree, and on it: the 500-form probe, bar 2 over the whole corpus with the switch on and off, the mints as a concurrent pair, u7_one_inference_test and the u1 tests.
 - blocked: nothing.
 - needs from C: "landed" for #17 (I merged 3b599375a8e ahead of it; if the landed commit differs I merge again). The ruling on bar 3's default texts is still open.
+
+## 1:54 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ e52a7dbd40 (pushed)
+- step: read "LANDED" (1:25 AM). Merging the landed base 5e4fe638d57 into the branch; one pair of the merged tree is building (flip + VS_TYPES_LIVE + base), started 1:54 AM ET.
+- lost time, mine: 58 minutes (12:38 to 1:35 AM). I merged 3b599375a8e before "landed" and built on it. Eve's records were still the previous pair's there, so the records check named the previous pair the builder of record, read all 8,786 corpus records stale, harvested them, and still read 8,783 stale: no link. The brief said to wait for "landed"; I did not.
+- moved: the merge of the base's analyzer.vs is done and tier 1 green (e52a7dbd40): cost-record-note! keeps u7's fix 2 and this branch's memo, each def counted once; vsm_typing_test's counts are 32 rules / 9 partial / 5 gap / 10 algorithmic (not yet run).
+- running: the pair build; the merge commit of 5e4fe638d57 (records and the front seed only, no conflict).
+- next, on that pair, one at a time: the 500-form probe, the one-line-caller probe and the copy probe with inference off / on / on + VS_TYPES_LIVE=1; the five files' traces (switch off must equal pair 6bd617d7's texts; switch on must change no body); u1_live_test, the u1 and u7 xfail directories, vsm_typing_test; then the whole-corpus mints as concurrent pairs.
+- blocked: nothing.
+- needs from C: nothing new. The ruling on bar 3's default texts is still open.
