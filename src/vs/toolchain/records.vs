@@ -1067,8 +1067,9 @@
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
    drop-hc records too, and a link-flavored fn module refused -> 0; types: THE TYPE TABLE (U1 §2.6), one tag 11
    entry per record of the tree with a type line, after the install entries — every record, not only the installed
-   ones, so a summary never depends on which records a session installed"
-  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types]}]
+   ones, so a summary never depends on which records a session installed; type-limit: only texts of at most that many
+   bytes (ses/type-limit: a builder whose install cannot hold a longer one)"
+  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit]}]
   (reset! vs-dir vsdir)
   (let [tset (if templates (template-names root) #{})
         [parts nrec nleaf nent ntpl lf]
@@ -1122,7 +1123,7 @@
     (when (seq lf)
       (die 1 (cat* "RECORDS-BUNDLE: " (str (count lf)) " link-flavored fn modules (first " (first lf) ") — re-mint their sources with "
                    "toolchain/eve-mint (loader flavor: invoke.d0-d3)")))
-    (let [tt (if types (type-table root) [])
+    (let [tt (if types (filterv (fn [[_ t]] (ses/type-fits? t type-limit)) (type-table root)) [])
           parts (reduce (fn [parts [nm t]] (into parts [(b/uleb 11) (b/uleb (count nm)) nm (b/uleb (count t)) t])) parts tt)
           out (b/join-bytes (conj parts (b/uleb 0)))]
       (write-bytes! outp out)
