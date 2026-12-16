@@ -4,20 +4,20 @@
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "vs/macros"
- :by "ts/unit-4 (type-system unit 4) under the coordinator's 2026-12-16 ruling, for John Newman"
- :why "Unit 4 on #18 (ts/unit-4 419b900e2c8): the one host-name table (vs.toolchain.caps) and the fixed record proof (c3e537c0b4d: a leaf is a name only from a call's name slot; deps edges into the vs.macros expanders a record was compiled with are not followed) over this tree's records; widened by cli/stderr, cli/stdout, clocks/monotonic-clock, io/poll. HUB NOTE (2026-12-16, coordinator ruling: kept as flagged static reach, as 2026-12-13): cli/stderr, cli/stdout, clocks/monotonic-clock, io/poll through task-loop! (vs.core): deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop!, which waits on the earliest timer (Thread/sleep: poll_oneoff on the monotonic clock) and reports a task's throw (rt-write). Hubs: task-loop!. Before (2026-12-13): G4/G5 review: vs/macros regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: vs/macros regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
  :namespaces #{"vs.macros"}
  :caps #{"wasi:cli/environment" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/environment" "vs.macros/-agg-byte-trace -> System/getenv (1 hops)"
-           "wasi:cli/stderr" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
            "wasi:cli/stdin" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
-           "wasi:cli/stdout" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
-           "wasi:clocks/monotonic-clock" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
            "wasi:clocks/wall-clock" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
            "wasi:filesystem/preopens" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
            "wasi:filesystem/types" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
-           "wasi:io/poll" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
-           "wasi:io/streams" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+           "wasi:io/streams" "vs.macros/-agg-byte-trace -> vs.macros/byterow-trace? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stderr" "vs.macros/f6-on? -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:cli/stdout" "vs.macros/f6-on? -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:clocks/monotonic-clock" "vs.macros/f6-on? -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"
+           "wasi:io/poll" "vs.macros/f6-on? -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"}
  :dynamic false
  :static-reach {"vs.macros/-agg-poison-head?" {:names #{"alter-var-root" "intern"} :targets #{} :why "the names are string literals vs.macros compares form heads with (-val-eq, src/vs/macros.vs), no Var is named"}
                 "vs.macros/-agg-splice-heads-ok?" {:names #{"ns-resolve" "resolve"} :targets #{} :why "the names are string literals vs.macros compares form heads with (-val-eq, src/vs/macros.vs), no Var is named"}}}

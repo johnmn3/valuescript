@@ -4,18 +4,18 @@
 ;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "vs/jit"
- :by "ts/unit-4 (type-system unit 4) under the coordinator's 2026-12-16 ruling, for John Newman"
- :why "Unit 4 on #18 (ts/unit-4 419b900e2c8): the one host-name table (vs.toolchain.caps) and the fixed record proof (c3e537c0b4d: a leaf is a name only from a call's name slot; deps edges into the vs.macros expanders a record was compiled with are not followed) over this tree's records; widened by cli/stderr, cli/stdout, clocks/monotonic-clock, io/poll. HUB NOTE (2026-12-16, coordinator ruling: kept as flagged static reach, as 2026-12-13): cli/stderr, cli/stdout, clocks/monotonic-clock, io/poll through task-loop! (vs.core): deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop!, which waits on the earliest timer (Thread/sleep: poll_oneoff on the monotonic clock) and reports a task's throw (rt-write). Hubs: task-loop!. Before (2026-12-13): G4/G5 review: vs/jit regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :by "cohost-release (release/g4-caps-g1g3) for John Newman"
+ :why "G4/G5 review: vs/jit regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
  :namespaces #{"vs.jit.runtime-abi" "vs.jit.wasm-builder" "vs.jit.wasm-numtype"}
  :caps #{"wasi:cli/environment" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/environment" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.jit-wasm/w5-rung-opname -> System/getenv (6 hops)"
-           "wasi:cli/stderr" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/task-run! -> vs.core/rt-write (15 hops)"
            "wasi:cli/stdin" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"
-           "wasi:cli/stdout" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/task-run! -> vs.core/rt-write (15 hops)"
-           "wasi:clocks/monotonic-clock" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/task-loop! -> Thread/sleep (13 hops)"
            "wasi:clocks/wall-clock" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/task-loop! -> System/currentTimeMillis (13 hops)"
            "wasi:filesystem/preopens" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/fr-materialise-text -> wasi/path-read (13 hops)"
            "wasi:filesystem/types" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/fr-materialise-text -> wasi/path-read (13 hops)"
-           "wasi:io/poll" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/task-loop! -> Thread/sleep (13 hops)"
-           "wasi:io/streams" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"}
+           "wasi:io/streams" "vs.jit.runtime-abi/body-has-nilbool? -> vs.jit-wasm/-body-has-nilbool-slab -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"
+           "wasi:cli/stderr" "vs.jit.runtime-abi/uni-frame-env-mode -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:cli/stdout" "vs.jit.runtime-abi/uni-frame-env-mode -> vs.core/deref -> … -> vs.core/task-run! -> vs.core/rt-write (7 hops)"
+           "wasi:clocks/monotonic-clock" "vs.jit.runtime-abi/uni-frame-env-mode -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"
+           "wasi:io/poll" "vs.jit.runtime-abi/uni-frame-env-mode -> vs.core/deref -> … -> vs.core/task-loop! -> Thread/sleep (5 hops)"}
  :dynamic false}
