@@ -736,7 +736,19 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; (it never answers java.lang.Object's), the one `str` / `hash` read a registered toString / hashCode through.
 (defn -nth-method [x]
   (let [cn (class-name-of x)]
-    (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") nil)))
+    (cond
+      (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth")
+      ;; K6: a CharSequence's char at i, as RT.nth reads one (nthFrom: `((CharSequence) coll).charAt(n)`), notFound past
+      ;; its length. MEASURED before (`vs run`, scratchpad rec26): instaparse.gll's Segment, a deftype over
+      ;; CharSequence, answered (.charAt seg 1) "nth: can't apply to object"
+      (subclass? "java.lang.CharSequence" cn)
+        (let [ca (-own-method cn "charAt")
+              ln (-own-method cn "length")]
+          (if (or (nil? ca) (nil? ln))
+            nil
+            (fn ([o i] (ca o i))
+                ([o i d] (if (and (<= 0 i) (< i (ln o))) (ca o i) d)))))
+      :else nil)))
 (vs.core/rt-var-set! " vs-nth-method" -nth-method)
 ;; the same for every clojure.lang interface core.vs's rows read through (prog-h-iface-method): the fn x's class registers
 ;; for mname when the class implements iface (Counted / count, Seqable / seq, ILookup / valAt, IPersistentCollection /
@@ -753,7 +765,12 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; it as before). MEASURED (2026-11-18): (count u) threw "count not supported on this type: U" while
 ;; (vs.core/prog--count--1 u) answered 3
 (vs.core/rt-var-set! " vs-jcount"
-  (fn [x] (let [f (-iface-method x "clojure.lang.Counted" "count")] (if (nil? f) nil (f x)))))
+  (fn [x] (let [f (or (-iface-method x "clojure.lang.Counted" "count")
+                      ;; K6: a CharSequence counts its chars, as RT.count reads one (`((CharSequence) o).length()`).
+                      ;; MEASURED before (scratchpad rec26): (count seg) of instaparse.gll's Segment threw "count not
+                      ;; supported on this type: Segment"
+                      (-iface-method x "java.lang.CharSequence" "length"))]
+            (if (nil? f) nil (f x)))))
 ;; the kernel's = / not= (num-equals/2), hash and fn call of a deftype instance (program-runtime $jdt_p decides who asks),
 ;; as Clojure's Util.equiv / Util.hasheq / IFn read one — MEASURED before (2026-11-18, the landed pair 80bd638cb, a map
 ;; deftype H over {:a 1 :b 2}): (= h m) false, (hash h) another number than (hash m), (h :b) nil

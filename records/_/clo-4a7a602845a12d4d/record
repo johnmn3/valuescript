@@ -1,0 +1,18 @@
+vs-record 1
+name clo-4a7a602845a12d4d
+source src/vs/interop.vs
+span sha256:e7433100c09b2a7f496ed91250a42d289daf62cfca4d6b9c7151392ed00131fe 512
+module clo-4a7a602845a12d4d clo-4a7a602845a12d4d.wasm sha256:b9e042037b5ad0963935cc159c35b1d294cd15e68a09e4fcf1bedf42e545a90f 1894 kind=1 cid=clo-4a7a602845a12d4d capc=0 argc=1 arity=65
+leaf clo-4a7a602845a12d4d 0 "vs.interop/class-name-of"
+leaf clo-4a7a602845a12d4d 1 "clojure.lang.Counted"
+leaf clo-4a7a602845a12d4d 2 "values-equal"
+leaf clo-4a7a602845a12d4d 3 "vs.interop/linearize"
+leaf clo-4a7a602845a12d4d 4 "empty?"
+leaf clo-4a7a602845a12d4d 5 "first"
+leaf clo-4a7a602845a12d4d 6 "rest"
+leaf clo-4a7a602845a12d4d 7 "count"
+leaf clo-4a7a602845a12d4d 8 "vs.interop/-own-method"
+leaf clo-4a7a602845a12d4d 9 "java.lang.CharSequence"
+leaf clo-4a7a602845a12d4d 10 "length"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

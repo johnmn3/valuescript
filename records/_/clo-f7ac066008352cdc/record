@@ -1,0 +1,9 @@
+vs-record 1
+name clo-f7ac066008352cdc
+source src/vs/interop.vs
+span sha256:25473756e67e1966d7ab15cb4232c5e38bc4482991b4e11d49bd5858ba1a72af 747
+module clo-f7ac066008352cdc clo-f7ac066008352cdc.wasm sha256:e34ab0dbc5c96484f66e367976ca13890281229346ac37782c8d9264dd809bb5 942 kind=1 cid=clo-f7ac066008352cdc capc=2 argc=3 arity=69
+leaf clo-f7ac066008352cdc 0 "less-or-equal"
+leaf clo-f7ac066008352cdc 1 "less-than"
+layout value collection
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

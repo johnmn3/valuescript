@@ -2,25 +2,11 @@ vs-record 1
 name clo-edd82ef6024e0518
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
-module clo-edd82ef6024e0518 clo-edd82ef6024e0518.wasm sha256:c9fa0d1308730be16edb3ab94892d4c7f94a0c652db7d40f7c94bd914ae4940e 1613 kind=1 cid=clo-edd82ef6024e0518 capc=0 argc=4 arity=68
+module clo-edd82ef6024e0518 clo-edd82ef6024e0518.wasm sha256:2b4f0d86b9377371bd8e6501f1af9614a4f03778afa276f571440e969134d3b3 851 kind=1 cid=clo-edd82ef6024e0518 capc=0 argc=4 arity=68
 leaf clo-edd82ef6024e0518 0 "vs.interop/class-name-of"
-leaf clo-edd82ef6024e0518 1 "#"
-leaf clo-edd82ef6024e0518 2 "str"
-leaf clo-edd82ef6024e0518 3 "vs.interop/-methods"
-leaf clo-edd82ef6024e0518 4 "lookup-value"
-leaf clo-edd82ef6024e0518 5 "deref"
-leaf clo-edd82ef6024e0518 6 "contains?"
-leaf clo-edd82ef6024e0518 7 "get"
-leaf clo-edd82ef6024e0518 8 "vs.interop/find-method*"
-leaf clo-edd82ef6024e0518 9 "vs.core/rt-win-open"
-leaf clo-edd82ef6024e0518 10 "vs.core/rt-win-q1"
-leaf clo-edd82ef6024e0518 11 "vs.core/rt-win-q2"
-leaf clo-edd82ef6024e0518 12 "assoc"
-leaf clo-edd82ef6024e0518 13 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-edd82ef6024e0518 14 "some?"
-leaf clo-edd82ef6024e0518 15 " vs-dot-method"
-leaf clo-edd82ef6024e0518 16 "vs.core/rt-var-find"
-leaf clo-edd82ef6024e0518 17 "vec"
-leaf clo-edd82ef6024e0518 18 "vs.interop/invoke*"
+leaf clo-edd82ef6024e0518 1 "vs.interop/-own-method"
+leaf clo-edd82ef6024e0518 2 "some?"
+leaf clo-edd82ef6024e0518 3 "vec"
+leaf clo-edd82ef6024e0518 4 "vs.interop/invoke*"
 layout value collection
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

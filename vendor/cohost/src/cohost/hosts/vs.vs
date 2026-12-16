@@ -27,11 +27,11 @@
   ;; "instaparse.gll/Segment"
   (and (let [t (get x :vs-type)] (and (string? t) (string/includes? t "/")))
        (not= 1 (vs.core/rt-typed-kind x))))
-;; does that object's class (or a protocol it extends, vs.interop invoke*'s " vs-dot-method" hook) define member nm?
+;; does that object's class define member nm (its own Java method, never java.lang.Object's)? Not a protocol's dot
+;; method: MEASURED (scratchpad rec26, b8694db0371) the shim's own Matcher record then took `.lookingAt` from the
+;; adapter — "No matching field found: lookingAt for class cohost.shim.Matcher" — and every regexp parse threw it
 (defn- user-member? [x nm]
-  (or (some? (interop/find-method (interop/class-name-of x) nm))
-      (let [h (vs.core/rt-var-find " vs-dot-method")]
-        (if (nil? h) false (some? (h x nm))))))
+  (some? (interop/-own-method (interop/class-name-of x) nm)))
 
 ;; ---------------------------------------------------------------------------
 ;; the core's vars, rooted: VS resolves a core var by name at run time (ns-resolve, resolve) to a var with no root —

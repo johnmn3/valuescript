@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.hosts.vs/user-member?
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:9d7e6e7aabec0ed38a7a5a95fc8e55ae330238e829a9aac8b791250e12719846 193
+span sha256:ee1afd035d4bded2b5145d84de0fdd53f7545aa415fb2c11f6e3ad243a66d617 88
 module meta meta.wasm sha256:f0dd0b095c75de2673fb4c3b967bbc9cfa2ddad67a2a772962e9dc74a6f82900 821 kind=0
-module fn fn.wasm sha256:2299ede94b03cebba141f462d9a2408c5fa920ee13ba32591666b73994cae394 1293 kind=1 arity=66
+module fn fn.wasm sha256:18709646da8bad4d9a37917400a55f6696cb3924558c73b27fb4b31c2aa24c78 529 kind=1 arity=66
 leaf meta 0 "cohost.hosts.vs/user-member?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,22 +22,7 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.interop/class-name-of"
-leaf fn 1 "#"
-leaf fn 2 "str"
-leaf fn 3 "vs.interop/-methods"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "contains?"
-leaf fn 7 "get"
-leaf fn 8 "vs.interop/find-method*"
-leaf fn 9 "vs.core/rt-win-open"
-leaf fn 10 "vs.core/rt-win-q1"
-leaf fn 11 "vs.core/rt-win-q2"
-leaf fn 12 "assoc"
-leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 14 "some?"
-leaf fn 15 " vs-dot-method"
-leaf fn 16 "vs.core/rt-var-find"
-inline vs.interop/find-method
+leaf fn 1 "vs.interop/-own-method"
+leaf fn 2 "some?"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
