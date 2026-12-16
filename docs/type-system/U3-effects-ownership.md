@@ -969,6 +969,47 @@ never reaches `esc-cap-top`. Its callee gets no cap, so step 9's guard refuses t
   - effect_rows 244/0, ownership 47/0, in_place 14/0 and cell_map 56/0 as on #16's pair.
 - **Not in #17** (C's 10:31 PM ET change list is frozen). It rides the build after #17.
 
+**Amended 2026-12-16, 3:34 AM ET, before the source edit: the owned loop accumulator is one the loop updates** (step 7,
+THE OWNED LOOP ACCUMULATOR; source). C's 3:30 AM ET report from landing #18: unit 7's pin
+`u7_axiom_pins_test/scope-carry` reads 5 blocks on main and 9 on #18. Its x is 5 where the row is 1: 4 more blocks a
+call, a class-3 handle not freed, a class 4 and two class 7. Its loop is
+`(loop [i 0 s (kv a)] (if (< i n) (recur (inc i) s) (count s)))`. It carries s and never updates it.
+- **Re-derived at the pin** (vs-aot direct compile, a fresh directory, probe `/var/tmp/u3/qcar/t.vs`: kv, carry, and
+  grows, the same loop with `(conj s i)`):
+
+  | probe | shipped pair `427bca2a` (no unit 3) | #16's pair `beae6c99` (unit 3) |
+  | --- | --- | --- |
+  | carry, n 0 / 1 / 1000 | 13 / 13 / 13 allocations | 17 / 17 / 17 |
+  | grows, n 1000 | 3,043 | 56 |
+
+  `VS_ESC_TRACE=1` on #16's pair shows carry's loop as `(let [zh__seed1 (kv a)] (if … (loop [i 0 s (transient
+  zh__seed1)] …`.
+- **The cause.** `zh-lin` answers x itself when x is the bare accumulator. So `zh-recur` takes `(recur (inc i) s)` as
+  linear, `zh-exit` takes `(count s)`, and every tail qualifies with no update in it. Before unit 3 this loop was never
+  a candidate: `zh-init-ok?` takes an empty literal or a local, and `(kv a)` is a call. Step 7 admits the `:fresh`
+  call, so the loop now gets a `(transient …)` it never writes and a `persistent!` at its exit. The same waste already
+  held for an empty literal or a local seed the loop never updates. That shape is rarer, and this fix covers it too.
+- **The edit:**
+  - `zh-upd` (new): a count. Every rewrite into an in-place update adds one: `zh-lin-mut`, `zh-lin-update` and
+    `zh-lin-in`, on success.
+  - `zh-lin-user`: a copy `h__zhr<i>` updates when building its body raised the count (its own sites added to it).
+    `zh-upd-helpers` (new) holds the names of the copies that update. It is emptied wherever `zh-helpers` is, so a
+    call to a copy made earlier in the root form (`had`) adds one only if that copy updates.
+  - `zh-step` needs no record: it builds a bare defn's body on every call, so the body's own sites count.
+  - `zh-loop-site-at` takes binding p only when `zh-tail-body`'s rewrite raised the count. Otherwise it tries the next
+    binding, as for a tail that does not qualify. So when a later binding is the one the loop updates, that binding
+    gets the builder. Before, the first linear binding won.
+  - `zh-site` (the reduce seed) is unchanged. A reduce whose step never updates its accumulator answers its seed. No
+    pin measures that shape, and C's report names the loop.
+  - A seed that is bound once in front of the loop (step 7's hoist) stays bound there when the builder goes to another
+    binding. The binding is one local and allocates nothing.
+- **The deftest**, `scope-carry-opens-no-builder`, beside scope-carry in `test/vs/u7_axiom_pins_test.vs`. carry's class-3
+  count equals kv's alone at n 0, 1 and 1000: no builder handle. grows at n 1 is one more than kv's, the builder its
+  `conj` writes into. That second check pins step 7's win, so a later edit cannot take it back by refusing every fresh
+  seed.
+- **Expected on the next pair:** scope-carry's x is 1 again (5 blocks), carry reads 13 allocations as on the shipped
+  pair, grows 1000 stays near 56, and u3_in_place, zh_local_seed and escape_analysis are unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
