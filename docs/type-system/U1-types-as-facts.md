@@ -290,7 +290,8 @@ as `ns-registry`'s does. The probe pair checks it (§3 step 7).
   29185682d88 (John 2026-12-15: "Ship it off") while the solver's loops were slow: on pair f4844467aedb4fbc
   jit_wasm.vs's first 500 forms took 881 s on and 47 s off in one session, vs.jit-wasm/w5-rung-test? alone 558 s in the
   analyze stage. MEASURED 2026-12-15 on pair 6bd617d7716f9322: 56.8 s on, 53.7 s off (+5.8%), and w5-rung-test?
-  14.7 ms of inference; the receipt is `docs/receipts/2026-12-15-u1-fast.md`.
+  14.7 ms of inference; the receipt is `docs/receipts/2026-12-15-u1-fast.md`. On landing #18's base, pair
+  28b691f4faf59c0e (2026-12-16, five runs an arm): 63.3 s on, 61.8 s off (+2.5%; medians +2.9%).
 - `VS_TYPES_TRACE=1` prints `VS_TYPES_TRACE <name> <text> <us>` per definition, on stdout as the other traces do.
 - `VS_PASS_TRACE=1` (§2.8).
 
@@ -531,21 +532,46 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
   it, and neither moves a body:
   - a predicate is kept only where firing it can change the body: the body's variables' makers, what those read, every
     predicate whose output is more than a bare variable or is made twice (fired, its answer meets something), and every
-    pending call. The rest bind an output nothing reads; a check with no output (`Counted`, `Num`) is among them;
+    pending call. The rest bind an output nothing reads; a check with no output (`Counted`, `Num`) is among them.
+    A predicate whose output is already ground stays too. Fired, it binds nothing, but the improvement rule gives its
+    output to a caller's predicate over the same inputs: `(defn low [a b] (bit-and (+ a b) 255))` keeps
+    `[:Arith :add a b :long]`, and a caller's own `(+ a b)` is `:long` through it (measured on pair
+    `648309cec2926fa5`, default rules; dropping it would move that caller's body);
   - equal copies of one loop are one loop. The improvement rule cannot see them, since each copy reads its own
     outputs. A variable that one predicate alone makes, that the body lacks and no pending call holds, is in every
     instantiation the least answer of its equations (the cycle rule iterates from `:none`), so two such variables
     with equal equations are one. The classes are found by partition refinement, as an automaton's states are
     minimized: start from the predicates' heads, split a class whose members' makers differ once each variable is
     read as its class, stop when nothing splits. A group of the close does this once, before its members' walks, with
-    every member's type barred.
+    every member's type barred. A definition outside a group cuts first and merges among what the cut kept: a kept
+    predicate reads only kept makers' outputs, so the kept variables' classes are the same either way.
 
   MEASURED 2026-12-15, dev-image session: `vs.analyzer/ty-ready-in?`'s summary 186 predicates → 11, and a one-line
   caller of it 1,260 ms → 97 ms; the engine's own first 240 definitions 12,054 predicates → 927 and 100.4 s of
   inference → 31.9 s (the second figure of each pair taken with other jobs on the box); analyzer.vs's first 744
   definitions 2,345 predicates → 478 at first inference and 600 → 301 closed; 0 of 984 bodies changed. A definition
   that calls a loop-carrying helper four times has the helper's 3-predicate summary, where it had 21.
-  `test/vs/u1_live_test.vs` pins the rules. Not yet measured on a pair.
+  `test/vs/u1_live_test.vs` pins the rules.
+
+  MEASURED 2026-12-16 on pairs (`648309cec2926fa5`, and `28b691f4faf59c0e` once the cut ran ahead of the merge; three
+  arms, inference off, the default rules, live). No body differs from the default rules' over ir, reader, wasm/encode,
+  wasm/backend and macros (1,347 definitions); 107 texts are shorter, their predicates 464 → 202.
+  `src/vs/toolchain/meter.vs`'s 48 summaries hold 385 predicates where they held 1,718 (`inject` 12 for 402), and its
+  inference costs 2.05 s where the default rules cost 3.66 s (analyze with inference off: 1.85 s). A one-line caller
+  of `vs.analyzer/ty-ready-in?` spends 24.5 ms in analyze where the default spends 251.6 ms and inference off 7.9 ms
+  (median of 60); the engine's own prefix is +15% over inference off where the default is +75%; the 500-form probe
+  +1.9% where the default is +2.5%; the universe mint +3.8% where the default is +4.3% (`648309cec2926fa5`, each arm
+  beside its own off arm). It stays off by default in this release (the coordinator, 2026-12-16 4:28 AM ET: "as
+  types do"): its texts are not the default's, so turning it on is a re-stamp of every summary.
+- `VS_TYPES_STAT=1` prints `VS_TYPES_STAT <name> fresh <n> inst <n> gz <n> pend <n> kept <n> cyc <n> cycn <n> solve
+  <n> imp <n> impn <n> out <n>` per definition, on stdout beside the trace: variables made, predicates copied from
+  callees' summaries, generalizations, the pending predicates the largest one read and how many the live cut kept,
+  closed-set reads and the predicates they read, solves of an unsettled state, improvement passes and the predicates
+  they read, the summary's predicates. It is what the cost is spent over: on the pairs above a definition's inference
+  is about 1.5 ms a copied predicate under the default rules (`src/vs/toolchain/meter.vs`'s `inject`: 475 copied, 402 still
+  pending at its end and in its summary, 818 ms; a one-line caller of `ty-ready-in?`: 186 copied, one pass of each
+  kind, 270 ms), spread over the printer's two sorts, the cycle rule, the plain solve, improvement and the
+  generalize passes. No one pass carries it; the number of pending predicates does.
 - `VS_TYPES_EXACT=1` solves by the rules as first written (2026-12-14): a join waits for both sides, the cycle rule
   binds every cycle variable of the pending set at once in rounds that read only the round before, ambiguity is the occurs-nowhere-else case alone, and there
   is no improvement. Its summaries are byte-equal to that engine's; it is the instrument that shows a change to the
