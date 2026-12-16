@@ -1006,7 +1006,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    by `sound_ev`, `keeps_ev` and `ckeeps_ev`. `occ-nil` is partial (the tests `(nil? x)`, `(some? x)`, `(seq x)` and
    the else arm's narrowing have no rule). Counts now: mirrored 4, partial 8, gap 6, unmodelled 4, algorithmic 9.
    (2026-12-15: unit 1 added `pred-improve`, a step of inference, with its faster solver: 32 rows, algorithmic 10.
-   NOT RUN on a pair yet: `vsm_typing_test` with the new count.)
+   Measured 2026-12-16 on landing #19's pair: `vsm_typing_test` with the new count, below the loop rule.)
    Measured on probe pair 4 (`VS_SOURCEMAP=0`): `vsm_typing_test` 120 passed, 0 failed, and `vsm_kernel_lean_test` 71
    passed, 0 failed, at `c224b3df0` (9:21:53–9:24:47 PM ET); `vsm_theorems_test` 14 passed, 0 failed, at `15d3d36b1`
    (9:25:30–9:34:10 PM ET). `bin/vs recheck --keep <dir>` at `15d3d36b1`, 9:34:10–9:44:10 PM ET, exit 0:
@@ -1088,8 +1088,9 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    the recur, which re-enters the loop over literals (`VsM.evArgs_lits_cases`: they answer themselves, or time out at
    fuel 0). `VsM.sound_ev` is A, its statement unchanged; `keeps_ev` and `ckeeps_ev` take a loop's arguments by
    `VsM.args_rel` and its pass by C. `loop` is partial (a nested loop, a loop over any other type, a loop that throws,
-   and a recur under an occurrence test have no rule), and `recur-throw` names `loop1` for its recur half. Counts now:
-   mirrored 4, partial 9, gap 5, unmodelled 4, algorithmic 9.
+   and a recur under an occurrence test have no rule), and `recur-throw` names `loop1` for its recur half. Counts then,
+   of 31: mirrored 4, partial 9, gap 5, unmodelled 4, algorithmic 9. With unit 1's `pred-improve` (a step of
+   inference, so algorithmic), counts now, of 32: mirrored 4, partial 9, gap 5, unmodelled 4, algorithmic 10.
    Checked 2026-12-14, 11:49:04–11:59:12 PM ET, on probe pair 4 (`VS_SOURCEMAP=0`) by a scratch harness that runs the
    declarations through `vs.vsm.surface/run-decl` with the tactics: the judgments, none refused, and 332 theorem
    declarations, none refused. Three script slips were fixed first, none a gap in the proof: a binder named `s`
@@ -1101,6 +1102,13 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    recheck --keep <dir>`, exit 0, `declarations 1256 axioms none lean accepted 1256 ansatz skipped export eb72bf1c…`
    (12:12:13–12:22:29 AM ET); `vsm_recheck_test` on the installed pair, 1239 passed, 0 failed (12:22:29–12:32:56 AM
    ET).
+   Measured 2026-12-16 at `8a26d0e5f3d` on landing #19's installed pair `a0388bd686e1352b` (`VS_SOURCEMAP=0`), one
+   chain: `vsm_theorems_test` 14 passed, 0 failed (2:08:32–2:27:36 PM ET); `vsm_typing_test` 127 passed, 0 failed
+   (2:27:36–2:30:57 PM ET), `the-counts` at 32 rows, algorithmic 10 (the 3 over pair 4's 124 are `pred-improve`'s
+   three checks in `a-class-is-one-of-five-and-its-constructors-agree-with-it`); `bin/vs recheck --keep <dir>`, exit
+   0, `declarations 1256 axioms none lean accepted 1256 ansatz skipped export eb72bf1c…`, pair 4's export byte for
+   byte (2:30:57–2:43:14 PM ET); `vsm_recheck_test` 1239 passed, 0 failed (2:43:14–2:55:09 PM ET). Each step took
+   longer than on pair 4 (theorems 19 m 4 s against 9 m 41 s); why was not measured.
    **Group 3, `VsM.rewrite_sound`, done 2026-12-11** on `ts/unit-6`, over `VsM.RuleApplies` as it stands: one rule,
    never-build (PLAN §5), so `rules-applying 1/8`. `VsM.RuleApplies.neverBuild` holds of `(count (vector a …))`
    whose arguments are each typed in G (`VsM.AllTyped`), and `VsM.applyRule` rewrites it by `VsM.rw.neverBuild` to
@@ -1302,7 +1310,7 @@ marker.
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
-| `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 120/0 at `c224b3df0` on probe pair 4, `998eb162ad9b1897`, 9:21:53–9:23:54 PM ET, 115/0 at `9d146d390` and 101/0 at `957c121c8`; the installed pair walls at `form 512 vs.analyzer/ty-rules`, which it predates) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `a-var-the-program-binds-is-typed-by-glob` (the kernel accepts `HasType.glob` derivations at `long` and `any`, no axioms); `a-throw-and-an-eval-are-typed` (`HasType.throw1` at a row that throws, `HasType.evalf` at `any`); `a-nil-literal-and-a-narrowed-local-are-typed` (`LitTy.vnil` at `nilOr long`; `HasType.ifNil` types `(if x x 0)` at `long` for `x : nilOr long`); `the-counts` (mirrored 4, partial 8, gap 6, unmodelled 4, algorithmic 9 of 31, and `coverage` carries them) | step 7 |
+| `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 127/0 at `8a26d0e5f3d` on landing #19's installed pair `a0388bd686e1352b`, 2:27:36–2:30:57 PM ET 2026-12-16; 124/0 at `6736e753c` and 120/0 at `c224b3df0` on probe pair 4, `998eb162ad9b1897`, 115/0 at `9d146d390` and 101/0 at `957c121c8`; the installed pair of 2026-12-14 walled at `form 512 vs.analyzer/ty-rules`, which it predated) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `a-var-the-program-binds-is-typed-by-glob` (the kernel accepts `HasType.glob` derivations at `long` and `any`, no axioms); `a-throw-and-an-eval-are-typed` (`HasType.throw1` at a row that throws, `HasType.evalf` at `any`); `a-nil-literal-and-a-narrowed-local-are-typed` (`LitTy.vnil` at `nilOr long`; `HasType.ifNil` types `(if x x 0)` at `long` for `x : nilOr long`); `the-counts` (mirrored 4, partial 9, gap 5, unmodelled 4, algorithmic 10 of 32, and `coverage` carries them) | step 7 |
 | `vsm_node_test.vs` | TS-U6.2, TS-U6.9 | `a-macro-is-expanded-by-the-analyzer`; `a-name-is-resolved-by-the-analyzer`; `a-long-past-i32-is-its-literal`; `a-defs-self-call-is-its-var`; `the-node-translates`; `the-str-door-and-the-literal-rows-are-their-forms`; NEGATIVE `a-node-with-no-form-is-refused-by-name` (`try`, `letfn`); `the-check-agrees-on-the-node` (vs.vsm.check's rows with `:model-form`, the node's translation); NEGATIVE `a-mutant-model-of-the-node-is-caught` | step 10a; `the-check-agrees-on-the-node` once the rung takes the loop row again (§3 step 6, L1) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
