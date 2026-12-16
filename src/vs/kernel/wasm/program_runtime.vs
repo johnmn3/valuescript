@@ -96723,10 +96723,15 @@
      ;; `(rt-meter-left)` -> meter_left, a Long
      (wasm/defn meter_left {:export "prog:vs.core/rt-meter-left"} []
        (mk_lng (wasm/- (wasm/i64-const "0x7fffffffffffffff") (kernel/thw_meter))))
-     ;; `(rt-meter-set! n)` -> nil: meter_left becomes n (an integer; below 0 reads as 0)
+     ;; `(rt-meter-set! n)` -> nil: meter_left becomes n (an integer; below 0 reads as 0). n is read EXACTLY, through
+     ;; the checked num-long door (sst_lng: a long, an integral Double in i64 range or a BigInt that fits; anything
+     ;; else Clojure's ClassCastException). MEASURED before (2026-12-16, #17's pair 55fcc91c9ae8edbf, gate 23): n read
+     ;; through pint64's f64, so i64 max — vs.cost.pin/spent's `unlimited`, the no-budget state it restores — rounded
+     ;; to 2^63 and i64.trunc_f64_s trapped (`run trap: <wasm function 3477>`, pint64), and a long past 2^53 was set
+     ;; rounded. test/vs/u7_meter_set_test.vs pins both.
      (wasm/defn meter_set {:export "prog:vs.core/rt-meter-set!"} [n]
        (wasm/let [v :- :i64 0]
-         (wasm/set! v (pint64 n))
+         (wasm/set! v (sst_lng n))
          (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
          (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
          0))
