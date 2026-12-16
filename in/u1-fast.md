@@ -427,3 +427,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   universe mint on/off/off/on (about 66 minutes).
 - blocked: nothing
 - needs from C: nothing
+
+## 10:23 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4, measuring pair-c6 (6bd617d7716f9322).
+- moved:
+  - bars 1 and 2 on pair-c6, five runs an arm, alternated: on 56.8 57.5 57.7 57.1 58.4 s, off 54.4 55.4 56.2 53.7 54.8 s,
+    +5.8% by the minimums, +4.9% by the medians; E rows 0 in all ten. Rows over 50 ms by the minimums: 0 (largest
+    w5-call-mt-uni +47.9). w5-rung-test? +14.7 ms, w5-rung-test-shape? +11.1, w5-rung-intfold? +5.2, w5-rung-nilfold? +4.9.
+  - NOT covered by bar 2 as written, measured on pair-c6: a one-line definition that calls ty-ready-in? (its summary holds
+    130 pending predicates) spends 237 ms in analyze with inference on and 7 ms off (60 copies, medians). Every caller
+    copies its callee's pending predicates and re-reads them. No answer-preserving change removes that; step 2's rule (a
+    summary keeps only the predicates that can reach its body) does, and it changes summary texts. It is written behind a
+    switch and goes on the branch after the flip, with its own before/after.
+- running, each alone: default traces (macros.vs), then backend.vs single mints, then the universe mint on/off/off/on.
+- blocked: nothing
+- needs from C: nothing
