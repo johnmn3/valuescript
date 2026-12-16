@@ -540,7 +540,14 @@ summaries, which gives `ty-summary` an answer now, and stores the constraint set
 `ty-close!` builds the SCCs of the session's definitions over their `:Call` edges. It then re-solves each group, callees
 first:
 - installed summaries are instantiated;
-- members of one group are monomorphic;
+- members of one group are monomorphic: their constraint sets are solved in one state, and each member is then
+  generalized from that one settled state. Under the default rules the members share the states their generalizations
+  reach (`ty-gz-trie`): a step is named by the predicates it keeps and the ones the ambiguity rule binds, and it leaves
+  the pending predicates in the group state's own order, so two members that keep and bind the same predicates are in
+  the same state after it. MEASURED 2026-12-15, dev-image session, analyzer.vs's first 744 definitions: the 29
+  mutually recursive `eo-` walkers hold 725 pending predicates; their 19 different bodies keep 2 sets and bind one set
+  of 20, so the group visits 5 states where it visited 36, the close takes 41.8 s where it took 104.4 s, and every
+  closed text is byte-equal;
 - a call to a name with no summary anywhere gives `[:any [:no-summary name]]`.
 
 So a written line depends only on the definition's source (its constraint set) and its callees' final summaries. This
