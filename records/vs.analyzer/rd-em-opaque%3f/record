@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/rd-em-opaque?" ["x" "ns"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :if [4 :any "no-axiom reader-symbol?"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom ="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :let "or__2" [19 :any "no-axiom ="] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :let "or__3" [24 :any "no-axiom ="] [25 :if [26 :var "or__3"] [27 :var "or__3"] [28 :let "or__4" [29 :any "no-axiom ="] [30 :if [31 :var "or__4"] [32 :var "or__4"] [33 :any "no-axiom ="]]]]]]]]]]] [34 :const :other] [35 :let "q" [36 :call "vs.analyzer/f1-qname" [37 :var "h"] [38 :var "ns"]] [39 :if [40 :any "no-axiom nil?"] [41 :const :other] [42 :if [43 :any "no-axiom string-starts-with?"] [44 :const :other] [45 :any "no-axiom not"]]]]]] [46 :const :other]]]]
 cost none :any 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

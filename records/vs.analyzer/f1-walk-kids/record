@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f1-walk-kids" ["f" "locals" "ns" "top"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["changed" [5 :const :other]] ["acc" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :let "w" [12 :call "vs.analyzer/f1-walk" [13 :var "x"] [14 :var "locals"] [15 :var "ns"] [16 :var "top"]] [17 :recur [18 :any "no-axiom +"] [19 :if [20 :any "no-axiom nil?"] [21 :var "changed"] [22 :const :other]] [23 :call "vs.analyzer/reader-accum-push" [24 :var "acc"] [25 :if [26 :any "no-axiom nil?"] [27 :var "x"] [28 :var "w"]]]]]] [29 :if [30 :var "changed"] [31 :var "acc"] [32 :const nil]]]]]]
 cost none :any 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

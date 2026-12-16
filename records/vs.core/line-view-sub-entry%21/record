@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/line-view-sub-entry!" ["v" "pe" "base"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "lo" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "hi" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :let "lim" [8 :any "no-axiom vs.core/rt-struct-get"] [9 :let "a" [10 :any "no-axiom vs.core/rt-var-find"] [11 :let "ne" [12 :any "vector-items"] [13 :loop [] [14 :let "es" [15 :any "op call"] [16 :let "e" [17 :any "no-axiom vs.core/line-view-entry-find"] [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :if [21 :any "no-axiom vs.core/lazy-cas!"] [22 :var "ne"] [23 :recur]] [24 :var "e"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.cost.infer/sig-of-cert" ["c"] [1 :let "ps" [2 :call "vs.cost.infer/v-of" [3 :any "no-axiom nth"]] [4 :let "pos" [5 :call "vs.cost.infer/m-of" [6 :call "vs.cost.infer/v-map2" [7 :fn []] [8 :var "ps"] [9 :call "vs.cost.infer/v-range" [10 :any "no-axiom count"]]]] [11 :let "by-pos" [12 :fn []] [13 :if [14 :any "no-axiom get"] [15 :call "vs.cost.infer/m-of" [16 :call "vs.cost.infer/v-remove" [17 :fn []] [18 :any "vector-items"]]] [19 :const nil]]]]]]
 cost none :any 3
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

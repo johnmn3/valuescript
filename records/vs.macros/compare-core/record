@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/compare-core" ["name" "form"] [1 :let "xs" [2 :call "vs.macros/form-tail" [3 :var "form"]] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "xs"]] [7 :if [8 :call "vs.macros/-val-eq" [9 :var "n"] [10 :const 1]] [11 :call "vs.macros/-list3" [12 :call "vs.macros/-sym" [13 :const :other]] [14 :call "vs.macros/-fnth" [15 :var "xs"] [16 :const 0]] [17 :if [18 :call "vs.macros/-val-eq" [19 :var "name"] [20 :const :other]] [21 :const :other] [22 :const :other]]] [23 :if [24 :any "no-axiom <"] [25 :var "form"] [26 :if [27 :call "vs.macros/-val-eq" [28 :var "name"] [29 :const :other]] [30 :call "vs.macros/-list2" [31 :call "vs.macros/-sym" [32 :const :other]] [33 :call "vs.macros/-list-cons" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :var "xs"]]] [37 :call "vs.macros/compare-chain" [38 :call "vs.macros/-fnth" [39 :var "form"] [40 :const 0]] [41 :var "xs"]]]]]]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

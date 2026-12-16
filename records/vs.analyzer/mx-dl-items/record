@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/mx-dl-items" ["x" "ps" "from"] [1 :loop [["j" [2 :var "from"]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :let "v" [7 :call "vs.analyzer/mx-dl-fold" [8 :any "no-axiom form-nth"] [9 :var "ps"]] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :recur [14 :any "no-axiom +"] [15 :call "vs.analyzer/reader-accum-push" [16 :var "a"] [17 :any "no-axiom form-nth"]]]]] [18 :var "a"]]]]
 cost none :callee 3
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.net.ell2/map-to-point" ["u0" "u1" "modpow"] [1 :let "q" [2 :call "eve.net.ell2/clear-cofactor" [3 :call "eve.net.ed25519/padd" [4 :call "eve.net.ell2/map-to-curve" [5 :var "modpow"] [6 :call "eve.net.ed25519/unpack25519" [7 :any "no-axiom vec"]]] [8 :call "eve.net.ell2/map-to-curve" [9 :var "modpow"] [10 :call "eve.net.ed25519/unpack25519" [11 :any "no-axiom vec"]]]]] [12 :let "vec__0" [13 :call "eve.net.ell2/point->affine" [14 :var "modpow"] [15 :var "q"]] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "r" [21 :call "eve.net.ed25519/pack25519" [22 :var "y"]] [23 :any "no-axiom assoc"]]]]]]]
 cost none :any 7
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
