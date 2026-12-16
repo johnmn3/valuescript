@@ -635,15 +635,46 @@
 
 ;; ── the caches ───────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn type-fits?
+  "does a record's type text t go into the bundle's tag 11 under limit (its byte count at most limit; nil: no limit)?
+   no text never does"
+  [t limit]
+  (and (some? t) (or (nil? limit) (<= (count t) limit))))
+
 (defn bundle-key
   "the install bundle's key: sha256 over `session-start 1`, records.py's sha256 (hex) and, per fresh name,
-   `<name>\\0<record-sha>\\n`; types?: also THE TYPE TABLE (U1 §2.6), `<name>\\0<text>\\n` per typed record by name"
+   `<name>\\0<record-sha>\\n`; types?: also THE TYPE TABLE (U1 §2.6), `<name>\\0<text>\\n` per typed record by name,
+   after `type-limit <n>\\n` when the bundle carries only texts of at most n bytes (type-limit) — the limit is named,
+   not applied, so the key reads the same texts the bundle writer filters"
   ([records-tool-sha infos fresh] (bundle-key records-tool-sha infos fresh false))
-  ([records-tool-sha infos fresh types?]
+  ([records-tool-sha infos fresh types?] (bundle-key records-tool-sha infos fresh types? nil))
+  ([records-tool-sha infos fresh types? limit]
    (sha (b/join-bytes (concat [format-tag records-tool-sha] (mapcat (fn [n] [n (byte1 0) (:record-sha (get infos n)) "\n"]) fresh)
+                              (when (and types? (some? limit)) [(str "type-limit " limit "\n")])
                               (when types?
                                 (mapcat (fn [n] (let [t (:type (:record (get infos n)))] (when (some? t) [n (byte1 0) t "\n"])))
                                         (sort-bytes (vec (keys infos))))))))))
+
+(defn builder-long-texts?
+  "does the builder's install hold a type text past 10,216 B? its .names sidecar lists program/leg!stext, the text
+   boot.vs ses_install's tag 11 makes at any length. A builder without it handed kernel string_intern's -1 for such a
+   text to ty-install! and threw at `inst` (MEASURED 2026-12-16, pair a0388bd6), so its bundle leaves those summaries
+   out (type-limit), and their callers infer [:any [:no-summary <name>]]"
+  [builder]
+  (let [slash (last-index-of builder 47)
+        dot (last-index-of builder 46)
+        stem (if (and (> dot slash) (> dot (inc slash))) (subs builder 0 dot) builder)
+        names (str stem ".names")]
+    (and (exists? names)
+         (let [t (slurp names) k "\tprogram/leg!stext"]
+           (or (>= (find-str t (str k "\n") 0) 0)
+               (and (>= (count t) (count k)) (= (subs t (- (count t) (count k))) k)))))))
+
+(defn type-limit
+  "the longest type text the builder's bundle carries: nil (any) for a builder whose install holds a long text
+   (builder-long-texts?), else 10,216 B, the largest STRING_LEAF kernel string_intern makes (string.vs)"
+  [builder]
+  (if (builder-long-texts? builder) nil 10216))
 
 (defn builder-templates?
   "does the builder's boot read the bundle's tag 9? its .names sidecar (the builder's path with its extension
