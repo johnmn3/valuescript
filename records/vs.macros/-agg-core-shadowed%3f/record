@@ -30,8 +30,9 @@ leaf fn 23 "vs.macros/-fnth"
 leaf fn 24 "str"
 leaf fn 25 "vs.macros/-strict-eq"
 inline vs.macros/-agg-defs-name?
+type 1 [:all [t0] [] [:fn [[t0 [:any [:interop "undefined"]]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-agg-core-shadowed?" ["defs" "qprefix"] [1 :let "nms" [2 :any "vector-items"] [3 :let "n" [4 :call "vs.form-runtime/formCount" [5 :var "nms"]] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :call "vs.macros/-agg-defs-name?" [12 :var "defs"] [13 :var "qprefix"] [14 :call "vs.macros/-fnth" [15 :var "nms"] [16 :var "i"]]] [17 :const :other] [18 :recur [19 :any "no-axiom +"]]] [20 :const :other]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

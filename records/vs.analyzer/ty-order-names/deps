@@ -1,0 +1,14 @@
++
+-
+<
+=
+assoc
+count
+deref
+nth
+reset!
+vs.analyzer/ty-order
+vs.analyzer/ty-order-in
+vs.core/rt-kvmap-own
+vs.core/rt-supersede
+vs.macros/defn-core

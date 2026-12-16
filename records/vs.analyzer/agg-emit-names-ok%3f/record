@@ -15,8 +15,9 @@ leaf fn 8 "defn"
 leaf fn 9 "def"
 leaf fn 10 "fn"
 inline vs.analyzer/f1-bare-ok?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/agg-emit-names-ok?" ["locals" "ns"] [1 :let "and__0" [2 :call "vs.analyzer/f1-bare-ok?" [3 :const :other] [4 :var "locals"] [5 :var "ns"]] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :call "vs.analyzer/f1-bare-ok?" [10 :const :other] [11 :var "locals"] [12 :var "ns"]] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.analyzer/f1-bare-ok?" [17 :const :other] [18 :var "locals"] [19 :var "ns"]] [20 :if [21 :var "and__2"] [22 :let "and__3" [23 :call "vs.analyzer/f1-bare-ok?" [24 :const :other] [25 :var "locals"] [26 :var "ns"]] [27 :if [28 :var "and__3"] [29 :let "and__4" [30 :call "vs.analyzer/f1-bare-ok?" [31 :const :other] [32 :var "locals"] [33 :var "ns"]] [34 :if [35 :var "and__4"] [36 :let "and__5" [37 :call "vs.analyzer/f1-bare-ok?" [38 :const :other] [39 :var "locals"] [40 :var "ns"]] [41 :if [42 :var "and__5"] [43 :let "and__6" [44 :call "vs.analyzer/f1-bare-ok?" [45 :const :other] [46 :var "locals"] [47 :var "ns"]] [48 :if [49 :var "and__6"] [50 :let "and__7" [51 :call "vs.analyzer/f1-bare-ok?" [52 :const :other] [53 :var "locals"] [54 :var "ns"]] [55 :if [56 :var "and__7"] [57 :call "vs.analyzer/f1-bare-ok?" [58 :const :other] [59 :var "locals"] [60 :var "ns"]] [61 :var "and__7"]]] [62 :var "and__6"]]] [63 :var "and__5"]]] [64 :var "and__4"]]] [65 :var "and__3"]]] [66 :var "and__2"]]] [67 :var "and__1"]]] [68 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

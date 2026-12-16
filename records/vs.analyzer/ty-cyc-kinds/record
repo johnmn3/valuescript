@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/ty-cyc-kinds
+source src/vs/analyzer.vs
+span sha256:8e206c9dbd4a82969cfe84822543ef798658464ae74addba9e8a1ed898fee7fd 761
+module fn fn.wasm sha256:d066c6f888588598d66b55a2e735ed51768f9e317c39c490a295b856d9922d7e 3477 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 ":Arith"
+leaf fn 4 "values-equal"
+leaf fn 5 ":Join"
+leaf fn 6 ":Get"
+leaf fn 7 ":Assoc"
+leaf fn 8 ":Dissoc"
+leaf fn 9 ":Conj"
+leaf fn 10 ":Seqable"
+leaf fn 11 ":Reducible"
+leaf fn 12 ":Associative"
+leaf fn 13 ":Call"
+leaf fn 14 "string?"
+leaf fn 15 "get"
+leaf fn 16 "some?"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
+leaf fn 19 "vector?"
+leaf fn 20 ":or"
+leaf fn 21 ":nil"
+leaf fn 22 "vs.analyzer/ty-tv?"
+leaf fn 23 "assoc"
+inline vs.analyzer/ty-nil-or-other
+inline vs.analyzer/ty-nil-or?
+inline vs.analyzer/ty-out-ix
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Counted t2] [:Counted t3] [:Get t1 t2 t4] [:Get t1 t3 t5] [:Join :nil t6 t2] [:Seqable t0 t7] [:Seqable t2 t3] [:Seqable t7 t6]] [:fn [[t0 t1] [:or :nil [:vec :long]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cyc-kinds" ["ms" "cvs"] [1 :loop [["i" [2 :const 0]] ["ks" [3 :op "vector" []]] ["sv" [4 :any "no-axiom vs.core/rt-kvmap-own"]]] [5 :if [6 :any "no-axiom <"] [7 :let "z" [8 :any "no-axiom nth"] [9 :let "ix" [10 :call "vs.analyzer/ty-out-ix" [11 :any "no-axiom nth"]] [12 :let "o" [13 :if [14 :any "no-axiom nil?"] [15 :const nil] [16 :any "no-axiom nth"]] [17 :if [18 :if [19 :any "no-axiom string?"] [20 :any "no-axiom some?"] [21 :const :other]] [22 :recur [23 :any "no-axiom +"] [24 :op "conj" ["any" "box"] [25 :var "ks"] [26 :const 0]] [27 :var "sv"]] [28 :if [29 :if [30 :call "vs.analyzer/ty-nil-or?" [31 :var "o"]] [32 :call "vs.analyzer/ty-tv?" [33 :call "vs.analyzer/ty-nil-or-other" [34 :var "o"]]] [35 :const :other]] [36 :let "t" [37 :call "vs.analyzer/ty-nil-or-other" [38 :var "o"]] [39 :if [40 :if [41 :any "no-axiom nil?"] [42 :any "no-axiom nil?"] [43 :const :other]] [44 :recur [45 :any "no-axiom +"] [46 :op "conj" ["any" "box"] [47 :var "ks"] [48 :const 1]] [49 :any "no-axiom assoc"]] [50 :const nil]]] [51 :const nil]]]]]] [52 :var "ks"]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -13,8 +13,9 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-wc-long
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.kernel-collections/reader_accum_new"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-wc-longs" ["ds"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.macros/-acc0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "f" [7 :call "vs.macros/-wc-long" [8 :call "vs.macros/-fnth" [9 :var "ds"] [10 :var "i"]]] [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :recur [15 :any "no-axiom +"] [16 :call "vs.macros/-acc-push" [17 :var "a"] [18 :var "f"]]]]] [19 :var "a"]]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

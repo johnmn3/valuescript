@@ -15,8 +15,9 @@ leaf fn 8 "char"
 leaf fn 9 "u"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader/reader-error!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.reader/vs-read-unicode-code" ["reader"] [1 :let "start" [2 :call "vs.reader/cursor-pos" [3 :var "reader"]] [4 :let "s" [5 :if [6 :any "no-axiom >="] [7 :call "vs.reader/cursor-slice" [8 :var "reader"] [9 :var "start"] [10 :any "no-axiom +"]] [11 :const :other]] [12 :if [13 :call "vs.reader/vs-hex4?" [14 :var "s"]] [15 :any "op do"] [16 :call "vs.reader/reader-error!" [17 :var "reader"] [18 :any "no-axiom str"]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -30,8 +30,9 @@ leaf fn 23 "vs.analyzer/sbv-loop-form"
 leaf fn 24 "vs.analyzer/loop-destructure-form"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-loop-node"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/vs-loop" ["form" "scope" "nsc" "opts"] [1 :let "bindings" [2 :any "no-axiom polymorphic-nth"] [3 :let "cv" [4 :if [5 :call "vs.analyzer/simple-bindings" [6 :var "bindings"]] [7 :call "vs.analyzer/cvw-loop-form" [8 :var "form"] [9 :var "scope"] [10 :var "nsc"]] [11 :const nil]] [12 :if [13 :any "no-axiom not"] [14 :call "vs.analyzer/vs-analyze" [15 :var "cv"] [16 :var "scope"] [17 :var "nsc"] [18 :var "opts"]] [19 :if [20 :call "vs.analyzer/simple-bindings" [21 :var "bindings"]] [22 :let "loopscope" [23 :call "vs.analyzer/scope-loop-child" [24 :var "scope"]] [25 :let "acc" [26 :call "vs.analyzer/reader-accum-new"] [27 :any "op do"]]] [28 :if [29 :let "and__0" [30 :any "no-axiom form-vector?"] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :any "no-axiom ="] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom reader-symbol?"] [39 :if [40 :var "and__2"] [41 :any "no-axiom ="] [42 :var "and__2"]]] [43 :var "and__1"]]] [44 :var "and__0"]]] [45 :call "vs.analyzer/vs-analyze" [46 :let "sf" [47 :call "vs.analyzer/sbv-loop-form" [48 :var "form"] [49 :var "scope"] [50 :var "nsc"]] [51 :if [52 :any "no-axiom nil?"] [53 :call "vs.analyzer/loop-destructure-form" [54 :var "form"]] [55 :var "sf"]]] [56 :var "scope"] [57 :var "nsc"] [58 :var "opts"]] [59 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

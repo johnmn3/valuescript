@@ -2,10 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-mul-window
 source src/vs/jit_wasm.vs
 span sha256:1f0b9f59a6c95dd0a0b309a0d006be008a70577430c51380baea71e457f8560b 66
-module fn fn.wasm sha256:4f5f892241cdc82e8c6ea7ce2b5d8bd05d788afa13ac4893cffb05cda8de754a 609 kind=1
+module fn fn.wasm sha256:6d20d41c448ed10c8d674792508c8d3f8e4bf49732a3f8a38c86ba9eb8aa45ac 745 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-double"
 inline vs.jit-wasm/w5-bitlen
+type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] :long]]]
+typed 0 long>long fn$t0
+typed 1 double>long fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-mul-window" ["c"] [1 :any "no-axiom -"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

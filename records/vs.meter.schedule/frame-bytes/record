@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/frame-bytes
 source src/vs/meter/schedule.vs
 span sha256:9f0155b94ba3a249244aaada73f9dbd0a3ba96c358e25caaf58426836972b680 141
-module fn fn.wasm sha256:84df7eb9e7545389559dd5343eedf21da6ecfb425115841c51b72111f36bf849 779 kind=1
+module fn fn.wasm sha256:7b0b8b027b378f8a75df16657cce6848736c7c017756e056f5cad5d69fe1384f 922 kind=1
 leaf fn 0 "vs.meter.schedule/sigma-v1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:s2"
@@ -14,9 +14,14 @@ leaf fn 7 "count"
 leaf fn 8 "\x02:activation-bytes"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "nth"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-double"
 inline vs.meter.schedule/frame-bytes-under
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:any [:no-summary "vs.core/rt-kvmap-own"]] t1 t3] [:Arith :add t2 [:any [:no-summary "vs.core/rt-kvmap-own"]] t4] [:Join t3 t4 t2] [:Seqable t0 t5]] [:fn [[t0 t1] t2]]]
+typed 0 any,long>long fn$t0
+typed 1 any,double>double fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.meter.schedule/frame-bytes" ["local-types" "max-operand-bytes"] [1 :call "vs.meter.schedule/frame-bytes-under" [2 :any "op var"] [3 :var "local-types"] [4 :var "max-operand-bytes"]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

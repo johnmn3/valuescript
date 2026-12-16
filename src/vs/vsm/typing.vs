@@ -654,6 +654,7 @@
    ["unify-nil-or"  :algorithmic []                    "unification"]
    ["pred-fire"     :algorithmic []                    "an instance lookup"]
    ["none-in"       :algorithmic []                    "an instance lookup"]
+   ["pred-improve"  :algorithmic []                    "two predicates equal but for their outputs have one output"]
    ["ground-call"   :algorithmic []                    "an obligation of this unit: a scheme variable no argument determined is typed :none"]
    ["gen-quantify"  :algorithmic []                    "generalization"]
    ["gen-ambiguous" :algorithmic []                    "an obligation of this unit: an ambiguous predicate's output is [:any :ambiguous]"]])

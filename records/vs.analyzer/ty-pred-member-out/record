@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-pred-member-out
 source src/vs/analyzer.vs
 span sha256:ea2e3951d1a58fda647112077906293f88cbd1797175a4e84834b818f5b9a36f 1329
-module fn fn.wasm sha256:829d46d78e88677e3f4b2b255985e0600b8de9b5c0868518a152a1215129d925 5234 kind=1
+module fn fn.wasm sha256:c3fffd5df461464046d33c12537e63bef8124651e72efcb37929512ce6db7a42 4687 kind=1
 module clo-18e0bdddd626c2c5 clo-18e0bdddd626c2c5.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-18e0bdddd626c2c5 capc=0 argc=1
 module clo-e0040f14a5440fea clo-e0040f14a5440fea.wasm sha256:8b14083449d34a976941912384e60b310ec82a9bc637db9a3ea3fdb41f8dfed3 466 kind=1 cid=clo-e0040f14a5440fea capc=1 argc=2
 leaf fn 0 ":none"
@@ -23,30 +23,30 @@ leaf fn 14 ":nil"
 leaf fn 15 "clo-18e0bdddd626c2c5"
 leaf fn 16 "conj"
 leaf fn 17 "vs.core/rt-supersede"
-leaf fn 18 "vs.analyzer/ty-ground?"
-leaf fn 19 "make-fn-value"
-leaf fn 20 "every?"
-leaf fn 21 "vs.analyzer/ty-join-t"
-leaf fn 22 "vs.analyzer/ty-mk-or"
-leaf fn 23 "vs.core/rt-vec-lit"
-leaf fn 24 "vs.analyzer/ty-named-put"
-leaf fn 25 "clo-e0040f14a5440fea"
-leaf fn 26 "reduce"
-leaf fn 27 "vs.analyzer/ty-rows"
-leaf fn 28 ":map"
-leaf fn 29 "vs.analyzer/ty-row-out"
-leaf fn 30 ":Conj"
+leaf fn 18 "vs.analyzer/ty-join-terms"
+leaf fn 19 "vs.analyzer/ty-ms-plain?"
+leaf fn 20 ":or"
+leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 22 "vs.analyzer/ty-mk-or-all"
+leaf fn 23 "vs.analyzer/ty-named-put"
+leaf fn 24 "clo-e0040f14a5440fea"
+leaf fn 25 "reduce"
+leaf fn 26 "vs.analyzer/ty-rows"
+leaf fn 27 ":map"
+leaf fn 28 "vs.analyzer/ty-row-out"
+leaf fn 29 ":Conj"
 leaf clo-18e0bdddd626c2c5 0 "nth"
 leaf clo-e0040f14a5440fea 0 "nth"
 leaf clo-e0040f14a5440fea 1 "values-equal"
 leaf clo-e0040f14a5440fea 2 "conj"
 inline vs.analyzer/ty-any?
-inline vs.analyzer/ty-join-terms
 inline vs.analyzer/ty-key-lit
+inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-named-get
 inline vs.analyzer/ty-vmap
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted [:or :nil t4]] [:Counted t3] [:Join :string t5 t6] [:Join [:tuple] [:vec t12] [:tuple]] [:Join t10 :string t11] [:Join t7 :nil t5] [:Join t8 :nil t9] [:Join t9 :nil [:or :nil t4]] [:Seqable t1 t7] [:Seqable t12 t10] [:Seqable t2 t3] [:Seqable t3 t12] [:Seqable t5 t8]] [:fn [[t0 t1 t2] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-pred-member-out" ["h" "p" "m"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :call "vs.analyzer/ty-any?" [6 :var "m"]] [7 :var "m"] [8 :let "k" [9 :if [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :any "no-axiom ="]]] [17 :any "no-axiom nth"] [18 :const nil]] [19 :let "kl" [20 :call "vs.analyzer/ty-key-lit" [21 :var "k"]] [22 :let "kt" [23 :if [24 :any "no-axiom some?"] [25 :const :other] [26 :var "k"]] [27 :let "named?" [28 :if [29 :any "no-axiom vector?"] [30 :any "no-axiom ="] [31 :const :other]] [32 :if [33 :if [34 :any "no-axiom ="] [35 :var "named?"] [36 :const :other]] [37 :if [38 :any "no-axiom some?"] [39 :call "vs.analyzer/ty-named-get" [40 :any "no-axiom nth"] [41 :var "kl"]] [42 :call "vs.analyzer/ty-mk-or" [43 :any "vector-items"]]] [44 :if [45 :if [46 :any "no-axiom ="] [47 :if [48 :var "named?"] [49 :any "no-axiom some?"] [50 :const :other]] [51 :const :other]] [52 :any "vector-items"] [53 :if [54 :if [55 :any "no-axiom ="] [56 :if [57 :var "named?"] [58 :any "no-axiom some?"] [59 :const :other]] [60 :const :other]] [61 :any "vector-items"] [62 :if [63 :if [64 :any "no-axiom ="] [65 :if [66 :var "named?"] [67 :const :other] [68 :const :other]] [69 :const :other]] [70 :call "vs.analyzer/ty-row-out" [71 :call "vs.analyzer/ty-rows" [72 :const :other]] [73 :any "vector-items"]] [74 :if [75 :any "no-axiom ="] [76 :call "vs.analyzer/ty-row-out" [77 :call "vs.analyzer/ty-rows" [78 :var "h"]] [79 :any "vector-items"]] [80 :if [81 :any "no-axiom ="] [82 :call "vs.analyzer/ty-row-out" [83 :call "vs.analyzer/ty-rows" [84 :var "h"]] [85 :any "vector-items"]] [86 :if [87 :any "no-axiom ="] [88 :call "vs.analyzer/ty-row-out" [89 :call "vs.analyzer/ty-rows" [90 :var "h"]] [91 :any "vector-items"]] [92 :if [93 :any "no-axiom ="] [94 :call "vs.analyzer/ty-row-out" [95 :call "vs.analyzer/ty-rows" [96 :var "h"]] [97 :any "vector-items"]] [98 :call "vs.analyzer/ty-row-out" [99 :call "vs.analyzer/ty-rows" [100 :var "h"]] [101 :any "vector-items"]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

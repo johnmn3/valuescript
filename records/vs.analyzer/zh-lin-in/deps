@@ -19,5 +19,6 @@ vs.analyzer/zh-n
 vs.analyzer/zh-onto
 vs.analyzer/zh-sym
 vs.analyzer/zh-target
+vs.analyzer/zh-upd!
 vs.macros/defn-core
 vs.reader-host/sym

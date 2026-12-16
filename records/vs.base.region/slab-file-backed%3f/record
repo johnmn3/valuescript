@@ -7,8 +7,9 @@ leaf fn 0 "VS_EVE_DOORBELL"
 leaf fn 1 "System/getenv"
 leaf fn 2 "some?"
 leaf fn 3 "VS_CACHE_PATH"
+type 1 [:fn [[] :boolean]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.base.region/slab-file-backed?" [] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom some?"] [6 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

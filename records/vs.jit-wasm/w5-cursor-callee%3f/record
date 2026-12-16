@@ -11,8 +11,9 @@ leaf fn 4 "cursor-pos"
 leaf fn 5 "cursor-at-end?"
 leaf fn 6 "cursor-loc"
 leaf fn 7 "attach-loc"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-cursor-callee?" ["node"] [1 :let "cn" [2 :call "vs.jit-wasm/-wcnm" [3 :var "node"]] [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :any "no-axiom ="] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :let "or__2" [15 :any "no-axiom ="] [16 :if [17 :var "or__2"] [18 :var "or__2"] [19 :let "or__3" [20 :any "no-axiom ="] [21 :if [22 :var "or__3"] [23 :var "or__3"] [24 :let "or__4" [25 :any "no-axiom ="] [26 :if [27 :var "or__4"] [28 :var "or__4"] [29 :any "no-axiom ="]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

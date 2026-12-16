@@ -2,12 +2,17 @@ vs-record 1
 name vs.analyzer-scope/-nameset-new
 source src/vs/analyzer_scope.vs
 span sha256:b4af63569fd6b806246f64ee0b89deecf96af2abc1bd5b0f49ed317bf1b3998c 376
-module fn fn.wasm sha256:e18858cf75a95576e43e9e03aea206141a5f9c98628dfced4d4b71989cc61ba1 901 kind=1
+module fn fn.wasm sha256:4852dbb8a6dfa72c2b186c394cbaca5d9fa3cf0865e085261a5fb8752a7a7ddb 1035 kind=1
 leaf fn 0 "vs.analyzer-scope/-FORM-SET-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+typed 0 long>any fn$t0
+typed 1 double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer-scope/-nameset-new" ["cap"] [1 :let "s" [2 :call "vs.analyzer-scope/frame-create" [3 :any "op var"] [4 :any "no-axiom +"]] [5 :any "op do"]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

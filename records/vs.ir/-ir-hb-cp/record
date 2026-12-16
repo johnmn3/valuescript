@@ -2,12 +2,15 @@ vs-record 1
 name vs.ir/-ir-hb-cp
 source src/vs/ir.vs
 span sha256:e2e30d6c2522e9c51da4748c45f0421d8d04f16560b1ce00cdd4c1c51230d578 932
-module fn fn.wasm sha256:be410f167292219b348552ca764a2f26cc846c6a6211752262f8406cf0f6d1c1 2024 kind=1
+module fn fn.wasm sha256:e6ea97964f1a375bffd18c221e59214eb7e7552c13c1efc1a8bd373b2db36241 2107 kind=1
 leaf fn 0 "char"
 leaf fn 1 "str"
+leaf fn 2 "vs.core/rt-lng-bits"
 inline vs.ir/ir-hashbuf-u8
+type 1 [:fn [[:char :long] :string]]
+typed 0 any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.ir/-ir-hb-cp" ["buf" "cp"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.ir/ir-hashbuf-u8" [4 :var "buf"] [5 :var "cp"]] [6 :if [7 :any "no-axiom <"] [8 :call "vs.ir/ir-hashbuf-u8" [9 :call "vs.ir/ir-hashbuf-u8" [10 :var "buf"] [11 :any "no-axiom +"]] [12 :any "no-axiom +"]] [13 :if [14 :any "no-axiom <"] [15 :call "vs.ir/ir-hashbuf-u8" [16 :call "vs.ir/ir-hashbuf-u8" [17 :call "vs.ir/ir-hashbuf-u8" [18 :var "buf"] [19 :any "no-axiom +"]] [20 :any "no-axiom +"]] [21 :any "no-axiom +"]] [22 :call "vs.ir/ir-hashbuf-u8" [23 :call "vs.ir/ir-hashbuf-u8" [24 :call "vs.ir/ir-hashbuf-u8" [25 :call "vs.ir/ir-hashbuf-u8" [26 :var "buf"] [27 :any "no-axiom +"]] [28 :any "no-axiom +"]] [29 :any "no-axiom +"]] [30 :any "no-axiom +"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

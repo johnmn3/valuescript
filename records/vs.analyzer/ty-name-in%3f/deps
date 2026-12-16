@@ -1,6 +1,3 @@
-+
-<
-=
-count
-nth
+get
+some?
 vs.macros/defn-core

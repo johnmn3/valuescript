@@ -22,8 +22,9 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-uni-env?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-int-edge-test?" ["mb" "test" "env"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.jit-wasm/w5-uni-env?" [11 :var "env"]] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom >="] [16 :if [17 :var "and__3"] [18 :let "nm" [19 :call "vs.jit-wasm/call-core-name" [20 :var "test"]] [21 :let "a" [22 :call "vs.jit-wasm/call-arg" [23 :var "test"] [24 :const 0]] [25 :let "and__0'1" [26 :let "or__0" [27 :any "no-axiom ="] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom ="]]] [32 :if [33 :var "and__0'1"] [34 :let "and__1'1" [35 :any "no-axiom ="] [36 :if [37 :var "and__1'1"] [38 :let "and__2'1" [39 :any "no-axiom <"] [40 :if [41 :var "and__2'1"] [42 :any "no-axiom ="] [43 :var "and__2'1"]]] [44 :var "and__1'1"]]] [45 :var "and__0'1"]]]]] [46 :var "and__3"]]] [47 :var "and__2"]]] [48 :var "and__1"]]] [49 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

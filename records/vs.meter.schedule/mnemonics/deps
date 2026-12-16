@@ -1,3 +1,8 @@
-into
++
+<
+assoc
+count
+nth
 vs.core/rt-kvmap-own
+vs.core/rt-supersede
 vs.meter.schedule/instructions

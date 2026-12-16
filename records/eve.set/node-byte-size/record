@@ -36,8 +36,9 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 10 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/node-values-size
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.set/node-byte-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :op "+" ["raw" "raw" "raw"] [2 :any "op var"] [3 :op "*" ["raw" "raw"] [4 :const 4] [5 :call "eve.hamt-util/popcount32" [6 :var "node-bm"]]] [7 :call "eve.set/node-values-size" [8 :var "sio"] [9 :var "node-off"] [10 :var "data-bm"] [11 :var "node-bm"]]]]
 cost none :any 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,13 +2,18 @@ vs-record 1
 name vs.core/flat-map-key
 source src/vs/core.vs
 span sha256:51dab6b8460173e75df879a764182d56b4039135dad338219a322e6cc9eaa8f0 238
-module fn fn.wasm sha256:4e0e35b639a9de28e64548c1d6bc3ab7c12e0e5b0ff80093e74dd016a95b0e4b 1100 kind=1
+module fn fn.wasm sha256:cdeb1a25a84145b6d68dff01185898051827c147fc0eaf96e0f08f3ee0d00640 1246 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "mmap/i32"
 leaf fn 2 "vs.core/rt-struct-get"
 leaf fn 3 "vs.core/rt-ssub"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t3 t4] [:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t5 t6] [:Arith :add t1 :long t7] [:Arith :mul :long t1 t3] [:Arith :mul :long t7 t5]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-ssub"]]]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/flat-map-key" ["fm" "i" "g"] [1 :let "b" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "ko" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "kb" [6 :any "no-axiom -"] [7 :let "a" [8 :call "mmap/i32" [9 :any "no-axiom +"]] [10 :any "no-axiom vs.core/rt-ssub"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

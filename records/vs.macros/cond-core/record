@@ -13,8 +13,9 @@ leaf fn 6 "throw-error"
 leaf fn 7 "vs.macros/cond-chain"
 inline vs.macros/-throw-err
 inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/cond-core" ["clauses"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "clauses"]] [4 :if [5 :call "vs.macros/-val-eq" [6 :var "n"] [7 :const 0]] [8 :const nil] [9 :if [10 :any "no-axiom not"] [11 :call "vs.macros/-throw-err" [12 :const :other]] [13 :call "vs.macros/cond-chain" [14 :var "clauses"] [15 :const 0] [16 :var "n"]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

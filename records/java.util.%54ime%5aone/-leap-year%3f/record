@@ -5,8 +5,9 @@ span sha256:80fef8986c31f53a9cdfcdc6f06f2dabd2d521efeb3aed9a67cc627f72342e98 93
 module fn fn.wasm sha256:9ac5e962f1c27d16cf5237dfcb10197ca0f9b91aa6652905b47a19fd1adedaaa 779 kind=1 arity=65
 leaf fn 0 "mod"
 leaf fn 1 "values-equal"
+type 1 [:all [t0 t1] [[:Arith :mod t0 :long t1]] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.util.TimeZone/-leap-year?" ["y"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "or__0" [6 :any "no-axiom not"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom ="]]] [11 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/nth-list
 source src/vs/core.vs
 span sha256:ae44ca08a54baed3a4bae879f9e658d052ffbfaf055f442dcbaec4a566a92a54 210
-module fn fn.wasm sha256:11bc6c1f9dc806dae7d35af1def6e096fc77939124af1f81f7fb841b950b952e 1310 kind=1
+module fn fn.wasm sha256:0eb35ecae80e2e3800a00c07a7e4576c0c671a0b4a8548796a95adbd69e14db8 1396 kind=1
 leaf fn 0 "vs.core/__vs-listSeqArm"
 leaf fn 1 "alength"
 leaf fn 2 "less-than"
@@ -10,8 +10,11 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.core/coll-nth-oob"
 leaf fn 5 "vs.core/num-double"
 leaf fn 6 "aget"
+leaf fn 7 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1] [] [:fn [[t0 :long [:or :nil t1]] [:any :ambiguous]]]]
+typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/nth-list" ["coll" "idx" "not-found"] [1 :let "arr" [2 :any "no-axiom vs.core/__vs-listSeqArm"] [3 :let "c" [4 :any "no-axiom alength"] [5 :if [6 :let "or__0" [7 :any "no-axiom <"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom >="]]] [12 :if [13 :any "no-axiom nil?"] [14 :any "no-axiom vs.core/coll-nth-oob"] [15 :var "not-found"]] [16 :any "no-axiom aget"]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

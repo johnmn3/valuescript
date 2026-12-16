@@ -1,0 +1,11 @@
+deref
+nth
+reset!
+some?
+vs.analyzer/ty-int-lt
+vs.analyzer/ty-lo-merge
+vs.analyzer/ty-lo2
+vs.analyzer/ty-msort
+vs.analyzer/ty-ss
+vs.macros/defn-core
+vs.macros/when-core

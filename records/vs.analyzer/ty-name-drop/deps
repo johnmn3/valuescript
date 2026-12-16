@@ -1,7 +1,2 @@
-+
-<
-=
-conj
-count
-nth
+dissoc
 vs.macros/defn-core

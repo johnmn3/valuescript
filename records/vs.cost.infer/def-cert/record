@@ -29,8 +29,9 @@ leaf fn 22 "ex-info"
 leaf fn 23 "throw-error"
 leaf fn 24 "vs.core/rt-vec-lit"
 leaf fn 25 "vs.core/rt-drop-own"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t0] t3] [:Seqable t1 t4]] [:fn [[:string [:or :nil t0] t1 t2] [:tuple :string [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.cost.infer/def-cert" ["qualified" "cir" "claims" "callee-sigs"] [1 :let "text" [2 :call "vs.cost.infer/certificate" [3 :var "cir"] [4 :any "no-axiom vs.core/rt-kvmap-own"]] [5 :let "c" [6 :call "vs.cost.infer/parse-cert" [7 :var "text"] [8 :var "cir"]] [9 :let "cls" [10 :call "vs.cost.infer/v-of" [11 :var "claims"]] [12 :let "n" [13 :any "no-axiom count"] [14 :let "lu__retf191778952_0" [15 :any "op do"] [16 :any "op do"]]]]]]]
 cost none :any 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

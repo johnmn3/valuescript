@@ -6,8 +6,9 @@ module fn fn.wasm sha256:da48766d69ccfa7b0fd4288d78f0605ee6daec265d1f234a7e2868d
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-accpush"
 leaf fn 2 "vs.core/rt-acclist"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.core/rt-acclist"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog--list--8" ["a" "b" "c" "d" "e" "f" "g" "h"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :any "op do"]]]
 cost none :any 2
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

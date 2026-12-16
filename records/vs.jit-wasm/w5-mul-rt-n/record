@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-mul-rt-n
 source src/vs/jit_wasm.vs
 span sha256:f5584f7d53800132530dc73271255da2447629396621fadab76155f700855704 279
-module fn fn.wasm sha256:e488989bd2d858672abcb66eb294bf792f88e2562deea07d6ae1fe4442343652 1258 kind=1
+module fn fn.wasm sha256:2edf3ba5df3933eb5f1357d81912772bb971bd91548ade0df908c76a23519455 1289 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -13,8 +13,10 @@ leaf fn 6 "less-or-equal"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-fold-safe-int-lit?
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :long]]]
+typed 0 any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-mul-rt-n" ["node" "argc" "env"] [1 :loop [["i" [2 :const 0]] ["p" [3 :const 1]]] [4 :if [5 :any "no-axiom <"] [6 :let "a" [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :var "i"]] [10 :if [11 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [12 :var "a"]] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom *"]] [16 :const 124]]] [17 :if [18 :any "no-axiom >"] [19 :const 124] [20 :const 127]]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

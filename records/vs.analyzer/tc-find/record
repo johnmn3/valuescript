@@ -9,8 +9,9 @@ leaf fn 2 "js-nth"
 leaf fn 3 ".charAt"
 leaf fn 4 "vs.analyzer/tc-find"
 inline vs.analyzer/zh-is?
+type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[[:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/tc-find" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom form-vector?"]]] [8 :let "n" [9 :any "no-axiom form-count"] [10 :if [11 :if [12 :any "no-axiom form-list?"] [13 :if [14 :any "no-axiom ="] [15 :if [16 :call "vs.analyzer/zh-is?" [17 :any "no-axiom form-nth"] [18 :const :other]] [19 :if [20 :any "no-axiom reader-symbol?"] [21 :any "no-axiom nil?"] [22 :const :other]] [23 :const :other]] [24 :const :other]] [25 :const :other]] [26 :any "no-axiom reader-symbol-name"] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :let "r" [32 :call "vs.analyzer/tc-find" [33 :any "no-axiom form-nth"]] [34 :if [35 :any "no-axiom nil?"] [36 :recur [37 :any "no-axiom +"]] [38 :var "r"]]] [39 :const nil]]]]] [40 :const nil]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

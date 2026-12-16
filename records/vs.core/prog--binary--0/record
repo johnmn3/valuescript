@@ -5,8 +5,9 @@ span sha256:5816fce7e9bd5e33e6e8ff2cc43c1c019e17ef4553f6ab506ebfaf00245ebfaa 40
 module fn fn.wasm sha256:09973a3b1f9ab3986b80dfc5d50d63b0b9dc5823562e75abdcd26e80b91a8256 354 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.core/rt-bin-of"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-bin-of"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog--binary--0" [] [1 :any "no-axiom vs.core/rt-bin-of"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

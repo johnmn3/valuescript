@@ -281,13 +281,108 @@
                   (into acc (:caps c)))))
             #{} (:imports m))))
 
+;; ── which leaves a record's code uses as a NAME (2026-12-16) ─────────────────────────────────────────────────────────
+;; A leaf is an interned text the module imports as an i32 global `l.<text>`; a string constant and the name of a call
+;; are the same leaf, on the same `leaf <role> <n> "<text>"` line. What tells them apart is the code: a call-direct
+;; import takes its name LAST, (a0 … an-1, name) (docs/dynamic-link-abi.md §3), so a leaf whose global.get is the
+;; instruction right before a `call` of u.d<n> is a name the record reaches, and a leaf only ever pushed as an argument
+;; is data. MEASURED 2026-12-16: task-loop! pushes its boxed ms, then `global.get 21` (Thread/sleep), then `call u.d1`;
+;; vs.macros/-m08-missing-var? pushes `local.get 0`, `global.get 13` ("sleep"), `global.get 1` (vs.macros/-strict-eq),
+;; then `call u.d2`: "sleep" is the second argument of -strict-eq, a text it compares.
+
+(def call-direct-imports
+  "the function imports whose last operand is the name of the callee: u.d0 … u.d8 (THE LINK's name-last members)"
+  #{"d0" "d1" "d2" "d3" "d4" "d5" "d6" "d7" "d8"})
+
+(def name-free-modules
+  "import modules whose functions read no name: r (boxing) and k (the kernel's collection ops)"
+  #{"r" "k"})
+
+(defn- import-kinds
+  "[func-kinds global-texts] of a parsed module: func-kinds an int array, function import index -> 1 call-direct,
+   0 name-free, 2 any other (a host leg, a trampoline, a method call, an import the reading does not know); global-texts
+   a map global import index -> its text when the global is a leaf (module l)"
+  [m]
+  (let [s (:bytes m) fk (int-array (max 1 (:nimp m)))]
+    (loop [xs (:imports m) f 0 g 0 texts {}]
+      (if (empty? xs)
+        [fk texts]
+        (let [x (first xs) mo (subs s (first (:module x)) (second (:module x))) nm (subs s (first (:name x)) (second (:name x)))]
+          (cond (= 0 (:kind x))
+                (do (aset fk f (cond (and (= mo "u") (contains? call-direct-imports nm)) 1
+                                     (contains? name-free-modules mo) 0
+                                     :else 2))
+                    (recur (rest xs) (+ f 1) g texts))
+                (= 3 (:kind x)) (recur (rest xs) f (+ g 1) (if (= mo "l") (assoc texts g nm) texts))
+                :else (recur (rest xs) f g texts)))))))
+
+(defn- resolves-text?
+  "true for a callee that reads a text argument as a name at run time: a by-name kernel row
+   (vs.toolchain.caps/kernel-by-name-rows) or a dynamic name (G5)"
+  [nm]
+  (or (contains? caps/kernel-by-name-rows nm) (contains? dynamic-names nm)))
+
+(defn leaf-name-uses
+  "the leaf texts module bytes bs use as a NAME: each leaf whose global.get is the last operand of a call of a
+   call-direct import (u.d<n>). nil when the module cannot be read that exactly, so its every leaf stays a name: it does
+   not parse, or a walk meets an opcode the decoder does not carry; it calls (or takes a ref.func of) an import other
+   than r.*, k.* and u.d<n>; a call-direct's last operand is not a leaf's global.get; or a call-direct names a callee
+   that resolves a text argument (`resolves-text?`)"
+  [bs]
+  (let [m (try (wasm/parse bs) (catch Exception e nil))]
+    (when (some? m)
+      (let [s (:bytes m) [fk texts] (import-kinds m) nimp (:nimp m)]
+        (loop [f nimp names #{}]
+          (if (>= f (+ nimp (:ndef m)))
+            names
+            (let [e (wasm/body-end m f)
+                  r (loop [p (wasm/code-start m f) prev -1 names names]
+                      (if (>= p e)
+                        names
+                        (let [op (.charCodeAt s p)]
+                          (cond
+                            (or (= op 0x10) (= op 0x12) (= op 0xd2))
+                            (let [x (wasm/uleb s (+ p 1)) q (wasm/leb-end s (+ p 1))]
+                              (if (>= x nimp)
+                                (recur q -1 names)
+                                (let [k (aget fk x)]
+                                  (cond (= k 0) (if (= op 0xd2) nil (recur q -1 names))
+                                        (and (= k 1) (not= op 0xd2) (contains? texts prev))
+                                        (let [t (get texts prev)]
+                                          (if (resolves-text? t) nil (recur q -1 (conj names t))))
+                                        :else nil))))
+                            (= op 0x23)
+                            (recur (wasm/leb-end s (+ p 1)) (wasm/uleb s (+ p 1)) names)
+                            :else
+                            (let [q (wasm/instr-end s p)] (if (< q 0) nil (recur q -1 names)))))))]
+              (if (nil? r) nil (recur (+ f 1) r)))))))))
+
+(defn- reads-as-name?
+  "true for a leaf text the reading must place: a host-bound name, a dynamic name, or a name under a strict host prefix"
+  [n]
+  (or (caps/unknown-host-name? n) (contains? dynamic-names n) (some? (caps/label-of n))))
+
+(defn record-names
+  "the leaf names record r reaches: its leaves (record-leaves), less a host-bound, dynamic or strict-prefixed text that
+   its modules push only as data (`leaf-name-uses`). Every leaf stays when the record carries no module or any module
+   cannot be read exactly"
+  [r]
+  (let [lv (record-leaves (:record r))]
+    (if (or (empty? (:modules r)) (not (some reads-as-name? lv)))
+      lv
+      (let [uses (map (fn [[_ bs]] (leaf-name-uses bs)) (:modules r))]
+        (if (some nil? uses)
+          lv
+          (let [named (reduce into #{} uses)]
+            (filterv (fn [l] (or (not (reads-as-name? l)) (contains? named l))) lv)))))))
+
 (defn direct-caps
   "{:caps #{…} :cons #{…} :via {cap name} :dynamic? bool :dynamic-name <the first> :dynamic-names #{…}} of one record
-   from its leaves, deps and module imports. :caps holds the registry capabilities, :cons the constraint labels
-   (vs.toolchain.caps/constraint-labels: a ceiling may exclude them; no library caps file does today, so the verdict
-   does not read them)"
+   from its leaves (those its code uses as names: record-names), deps and module imports. :caps holds the registry
+   capabilities, :cons the constraint labels (vs.toolchain.caps/constraint-labels: a ceiling may exclude them; no
+   library caps file does today, so the verdict does not read them)"
   [rec-name r]
-  (let [names (distinct (concat (record-leaves (:record r)) (:deps r)))
+  (let [names (distinct (concat (record-names r) (:deps r)))
         hit (reduce (fn [acc n]
                       (if (caps/unknown-host-name? n)
                         (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
@@ -400,10 +495,40 @@
   [caller callee]
   (not (or (contains? dispatch-callees callee) (contains? dispatch-edges [caller callee]))))
 
+(def expander-namespaces
+  "namespaces of the language's macro expanders -> why. A record's deps are its compile's dependencies (records.vs
+   writes its Y rows there, so an expander edit re-stales the record), not its calls: a dep in one of these namespaces
+   that the record's leaves do not name and its inline rows do not list is an expander the record was COMPILED with. It
+   ran in the compiler; what it expanded to is the record's own code, whose names are the record's leaves and deps. So
+   reach does not follow that edge. A record that calls an expander when it runs (the analyzer's eval) names it in a
+   leaf, and that edge is followed. MEASURED 2026-12-16 on ts/unit-4 5e4fe638d57's 23,438 records: 17,006 deps edges
+   into vs.macros that no leaf or inline row names (vs.macros/defn-core 11,330), and the coordinator's path (b),
+   eve.deftype-proto.alloc/ctx-domain-bytes -> vs.macros/expand-by-name -> vs.macros/when-var-exists-core ->
+   vs.macros/-m08-missing-var? -> sleep, crosses one: -m08-missing-var? compares a symbol's name with the text \"sleep\"
+   at compile time, and ctx-domain-bytes never calls sleep"
+  {"vs.macros" "the expanders analyzer.vs runs on a form: expand-by-name and the *-core fns"})
+
+(defn- expander-dep?
+  "true when the deps line d names a definition in one of `expander-namespaces`"
+  [d]
+  (let [i (str/index-of d "/")]
+    (and (some? i) (contains? expander-namespaces (subs d 0 i)))))
+
+(defn- record-calls
+  "the names record text calls or inlines: its leaves and its `inline <name>` rows"
+  [text]
+  (into (set (record-leaves text))
+        (keep (fn [l] (when (str/starts-with? l "inline ") (subs l 7))) (lines text))))
+
 (defn- callees-of
-  "the resolved callee record names of record n that reach follows"
+  "the resolved callee record names of record n that reach follows: its deps, less an expander it was compiled with
+   (`expander-namespaces`)"
   [recs n]
-  (filter (fn [c] (followed? n c)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n)))))
+  (let [r (get recs n)
+        ds (:deps r)
+        calls (when (some expander-dep? ds) (record-calls (:record r)))
+        deps (if (nil? calls) ds (remove (fn [d] (and (expander-dep? d) (not (contains? calls d)))) ds))]
+    (filter (fn [c] (followed? n c)) (keep (fn [c] (resolve-callee recs c)) deps))))
 
 (defn- closure-of
   "every record name reachable from `names` through deps in recs"
@@ -814,22 +939,31 @@
 ;; so no caps file could move and still hydrate.
 
 (defn edit-bundle
-  "bundle with `edits` applied: {library {:add #{cap…} :remove #{cap…} :dynamic bool :namespaces #{ns…}}}, each key
-   optional. An edits map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a
+  "bundle with `edits` applied: {library {:add {cap reason…} :remove #{cap…} :dynamic bool :namespaces #{ns…}}}, each
+   key optional. An edits map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a
    capability outside the registry, an :add the entry already has, a :remove it does not have, a :dynamic it already
    is, or an entry with none of the keys.
+   An :add names each capability with its reason, a non-blank string, and the entry's :review keeps it: check-bundle!
+   holds every entry to a reason for exactly its :caps (G4/G5, 507c07ab831). A :remove drops the capability and its
+   reason. (2026-12-16: :add was a set and wrote no :review, so every widened bundle it made was refused by
+   check-bundle! once G4 landed, and release_test.vs walled at its first with-cap-changes.)
    A library the bundle does not hold is created by an edit that names its :namespaces: a non-empty set of namespace
    names that no library lists yet (release.vs refuses a record whose namespace no library owns, so a namespace with
-   no caps file needs one). Its :add is its caps and its :dynamic false when absent; it takes no :remove. Without
-   :namespaces such a library is refused, and an existing library's :namespaces do not move by an edit."
+   no caps file needs one). Its :add is its caps and its :review ({} when absent), its :dynamic false when absent; it
+   takes no :remove. Without :namespaces such a library is refused, and an existing library's :namespaces do not move
+   by an edit."
   [bundle edits]
   (let [bad (fn [lib msg] (fail :release/cap-change (str "caps edit " lib ": " msg) {:library lib}))
-        lister (fn [b n] (some (fn [[l x]] (when (contains? (:namespaces x) n) l)) b))]
+        lister (fn [b n] (some (fn [[l x]] (when (contains? (:namespaces x) n) l)) b))
+        reason? (fn [r] (and (string? r) (not (str/blank? r))))]
     (reduce (fn [b [lib e]]
-              (let [m (get b lib)]
+              (let [m (get b lib)
+                    add (:add e)]
                 (when-not (and (map? e) (seq e) (every? (fn [k] (contains? #{:add :remove :dynamic :namespaces} k)) (keys e)))
                   (bad lib (str (pr-str e) " is not a map of :add, :remove, :dynamic, :namespaces")))
-                (doseq [c (concat (:add e) (:remove e))]
+                (when (and (contains? e :add) (not (and (map? add) (seq add) (every? reason? (vals add)))))
+                  (bad lib (str ":add " (pr-str add) " is not a map of capability to its reason")))
+                (doseq [c (concat (keys add) (:remove e))]
                   (when-not (contains? cap/capabilities c) (bad lib (str c " is not a registry capability (vs.cap/capabilities)"))))
                 (if (nil? m)
                   (let [nss (:namespaces e)]
@@ -839,14 +973,16 @@
                     (when (contains? e :remove) (bad lib "a new library has no capability to :remove"))
                     (doseq [n (sort nss)]
                       (let [o (lister b n)] (when o (bad lib (str n " is already a namespace of library " o)))))
-                    (assoc b lib {:library lib :namespaces nss :caps (set (:add e)) :dynamic (if (contains? e :dynamic) (:dynamic e) false)}))
+                    (assoc b lib {:library lib :namespaces nss :caps (set (keys add)) :review (into {} add)
+                                  :dynamic (if (contains? e :dynamic) (:dynamic e) false)}))
                   (do
                     (when (contains? e :namespaces) (bad lib "an existing library's :namespaces do not move by a caps edit"))
-                    (doseq [c (:add e)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
+                    (doseq [c (keys add)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
                     (doseq [c (:remove e)] (when-not (contains? (:caps m) c) (bad lib (str "does not have " c))))
                     (when (and (contains? e :dynamic) (= (:dynamic e) (:dynamic m))) (bad lib (str ":dynamic is already " (:dynamic m))))
-                    (let [caps (reduce disj (into (:caps m) (:add e)) (:remove e))
-                          m2 (assoc m :caps caps :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
+                    (let [caps (reduce disj (into (:caps m) (keys add)) (:remove e))
+                          review (reduce dissoc (into (or (:review m) {}) add) (:remove e))
+                          m2 (assoc m :caps caps :review review :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
                       (when (= m2 m) (bad lib "the edit changes nothing"))
                       (assoc b lib m2))))))
             bundle (sort-by first edits))))

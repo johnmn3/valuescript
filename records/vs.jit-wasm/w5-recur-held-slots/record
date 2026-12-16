@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-recur-held-slots
 source src/vs/jit_wasm.vs
 span sha256:602eb0122ca63e2431cca41584658796248f7123f92528be4509540e039336ba 270
-module fn fn.wasm sha256:828ff592588aadc58ac9d7c053963b52a6a3c083c2460f4461d13a234769f652 4742 kind=1
+module fn fn.wasm sha256:2b426072a859c4e2bb3eabb1477c73f8d72af9d2fbeacb12d95cb65a40b53fe4 4900 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -15,12 +15,17 @@ leaf fn 8 "nth"
 leaf fn 9 "vs.jit-wasm/w5-env-get"
 leaf fn 10 "vs.jit-wasm/-acc-append"
 leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-double"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-holdmark
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t2 t5] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t6] [:Seqable [:or :nil t3] t7]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3] t4] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+typed 0 any,any,long,any,any>any fn$t0
+typed 1 any,any,double,any,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-recur-held-slots" ["env" "hf" "lid" "slots" "argc"] [1 :if [2 :any "no-axiom >="] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.jit-wasm/-vempty"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom inc"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/-vconj" [13 :var "acc"] [14 :call "vs.jit-wasm/-vnth" [15 :var "slots"] [16 :var "i"]]] [17 :var "acc"]]] [18 :var "acc"]]] [19 :call "vs.jit-wasm/-vempty"]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

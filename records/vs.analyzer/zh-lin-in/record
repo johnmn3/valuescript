@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-lin-in
 source src/vs/analyzer.vs
-span sha256:cce12ff36300edb10debafbccf230699e36733829e26636632bd2d0b29d0afde 1077
-module fn fn.wasm sha256:71b314db5dd828c84e3d42a4c92761925e8634414438df289f76f463342784f9 3032 kind=1
+span sha256:3ea6d3c4747f39176c3f48eae25d8d6dd301c5fd148f8b37e8a19db8933317a8 1105
+module fn fn.wasm sha256:a3ef14f3934fca3986c152e4ba41cfc5e45e5940a8244c4dc97d6be1ef7a6d8b 3159 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "greater-than"
@@ -11,30 +11,33 @@ leaf fn 4 "vs.analyzer/zh-n"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "reset!"
-leaf fn 8 "zh__t"
-leaf fn 9 "str"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "zh__k"
-leaf fn 12 "get"
-leaf fn 13 "clojure.core"
-leaf fn 14 "vs.analyzer/accumulator-3"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "values-equal"
-leaf fn 17 "vs.analyzer/zh-hoist"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/reader-accum-push"
-leaf fn 20 "update-in"
-leaf fn 21 "assoc-in"
-leaf fn 22 "vs.analyzer/reader-accum-new"
-leaf fn 23 "vs.analyzer/make-vector"
-leaf fn 24 "let"
-leaf fn 25 "vs.analyzer/accumulator-4"
-leaf fn 26 "assoc!"
+leaf fn 8 "vs.analyzer/zh-upd"
+leaf fn 9 "zh__t"
+leaf fn 10 "str"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "zh__k"
+leaf fn 13 "get"
+leaf fn 14 "clojure.core"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "values-equal"
+leaf fn 18 "vs.analyzer/zh-hoist"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.analyzer/reader-accum-push"
+leaf fn 21 "update-in"
+leaf fn 22 "assoc-in"
+leaf fn 23 "vs.analyzer/reader-accum-new"
+leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 25 "let"
+leaf fn 26 "vs.analyzer/accumulator-4"
+leaf fn 27 "assoc!"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
+inline vs.analyzer/zh-upd!
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :boolean :nil] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/zh-lin-in" ["x" "a" "upd" "locals" "ns"] [1 :let "p" [2 :any "no-axiom form-nth"] [3 :if [4 :if [5 :any "no-axiom form-vector?"] [6 :any "no-axiom >"] [7 :const :other]] [8 :let "t2" [9 :call "vs.analyzer/zh-target" [10 :var "x"] [11 :var "a"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :let "k" [18 :any "no-axiom +"] [19 :let "_" [20 :any "no-axiom reset!"] [21 :let "ts" [22 :call "vs.reader-host/sym" [23 :any "no-axiom str"] [24 :const nil]] [25 :let "ks" [26 :call "vs.reader-host/sym" [27 :any "no-axiom str"] [28 :const nil]] [29 :let "cur" [30 :call "vs.analyzer/zh-l" [31 :call "vs.analyzer/accumulator-3" [32 :call "vs.analyzer/zh-sym" [33 :const :other]] [34 :var "ts"] [35 :var "ks"]]] [36 :let "inner" [37 :if [38 :any "no-axiom ="] [39 :if [40 :var "upd"] [41 :call "vs.analyzer/zh-l" [42 :call "vs.analyzer/zh-onto" [43 :call "vs.analyzer/accumulator-2" [44 :call "vs.analyzer/zh-hoist" [45 :any "no-axiom form-nth"] [46 :var "locals"] [47 :var "ns"]] [48 :var "cur"]] [49 :var "x"] [50 :const 4]]] [51 :any "no-axiom form-nth"]] [52 :call "vs.analyzer/zh-l" [53 :call "vs.analyzer/zh-onto" [54 :call "vs.analyzer/accumulator-3" [55 :call "vs.analyzer/zh-sym" [56 :if [57 :var "upd"] [58 :const :other] [59 :const :other]]] [60 :var "cur"] [61 :call "vs.analyzer/make-vector" [62 :call "vs.analyzer/zh-onto" [63 :call "vs.analyzer/reader-accum-new"] [64 :var "p"] [65 :const 1]]]] [66 :var "x"] [67 :const 3]]]] [68 :call "vs.analyzer/zh-l" [69 :call "vs.analyzer/accumulator-3" [70 :call "vs.analyzer/zh-sym" [71 :const :other]] [72 :call "vs.analyzer/make-vector" [73 :call "vs.analyzer/accumulator-4" [74 :var "ts"] [75 :var "t2"] [76 :var "ks"] [77 :any "no-axiom form-nth"]]] [78 :call "vs.analyzer/zh-l" [79 :call "vs.analyzer/accumulator-4" [80 :call "vs.analyzer/zh-sym" [81 :const :other]] [82 :var "ts"] [83 :var "ks"] [84 :var "inner"]]]]]]]]]]]]] [85 :const nil]]]]
+cost cir [0 :defn "vs.analyzer/zh-lin-in" ["x" "a" "upd" "locals" "ns"] [1 :let "p" [2 :any "no-axiom form-nth"] [3 :if [4 :if [5 :any "no-axiom form-vector?"] [6 :any "no-axiom >"] [7 :const :other]] [8 :let "t2" [9 :call "vs.analyzer/zh-target" [10 :var "x"] [11 :var "a"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :let "k" [18 :any "no-axiom +"] [19 :let "_" [20 :any "no-axiom reset!"] [21 :let "_'1" [22 :call "vs.analyzer/zh-upd!"] [23 :let "ts" [24 :call "vs.reader-host/sym" [25 :any "no-axiom str"] [26 :const nil]] [27 :let "ks" [28 :call "vs.reader-host/sym" [29 :any "no-axiom str"] [30 :const nil]] [31 :let "cur" [32 :call "vs.analyzer/zh-l" [33 :call "vs.analyzer/accumulator-3" [34 :call "vs.analyzer/zh-sym" [35 :const :other]] [36 :var "ts"] [37 :var "ks"]]] [38 :let "inner" [39 :if [40 :any "no-axiom ="] [41 :if [42 :var "upd"] [43 :call "vs.analyzer/zh-l" [44 :call "vs.analyzer/zh-onto" [45 :call "vs.analyzer/accumulator-2" [46 :call "vs.analyzer/zh-hoist" [47 :any "no-axiom form-nth"] [48 :var "locals"] [49 :var "ns"]] [50 :var "cur"]] [51 :var "x"] [52 :const 4]]] [53 :any "no-axiom form-nth"]] [54 :call "vs.analyzer/zh-l" [55 :call "vs.analyzer/zh-onto" [56 :call "vs.analyzer/accumulator-3" [57 :call "vs.analyzer/zh-sym" [58 :if [59 :var "upd"] [60 :const :other] [61 :const :other]]] [62 :var "cur"] [63 :call "vs.analyzer/make-vector" [64 :call "vs.analyzer/zh-onto" [65 :call "vs.analyzer/reader-accum-new"] [66 :var "p"] [67 :const 1]]]] [68 :var "x"] [69 :const 3]]]] [70 :call "vs.analyzer/zh-l" [71 :call "vs.analyzer/accumulator-3" [72 :call "vs.analyzer/zh-sym" [73 :const :other]] [74 :call "vs.analyzer/make-vector" [75 :call "vs.analyzer/accumulator-4" [76 :var "ts"] [77 :var "t2"] [78 :var "ks"] [79 :any "no-axiom form-nth"]]] [80 :call "vs.analyzer/zh-l" [81 :call "vs.analyzer/accumulator-4" [82 :call "vs.analyzer/zh-sym" [83 :const :other]] [84 :var "ts"] [85 :var "ks"] [86 :var "inner"]]]]]]]]]]]]]] [87 :const nil]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

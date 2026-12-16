@@ -1,23 +1,27 @@
 vs-record 1
 name vs.analyzer/ty-join-out
 source src/vs/analyzer.vs
-span sha256:c0f384d02688b5de565e886b795656a4dcf195d1b8597b62e2d3bf25067d229b 237
-module fn fn.wasm sha256:1a8d8ae2e798b9d6d512acfcba25b0eb9ea7a896952f5431090ff790c0115a94 947 kind=1
-leaf fn 0 "vs.analyzer/ty-zonk"
-leaf fn 1 "values-equal"
-leaf fn 2 ":none"
-leaf fn 3 "vs.analyzer/ty-fresh"
-leaf fn 4 "vs.core/rt-win-open"
-leaf fn 5 "vs.core/rt-win-q1"
-leaf fn 6 "vs.core/rt-win-q2"
-leaf fn 7 "vs.analyzer/ty-preds"
-leaf fn 8 "lookup-value"
-leaf fn 9 "conj"
-leaf fn 10 ":Join"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "vs.core/prog-h-state-swap-stmt3"
+span sha256:205e9633430468414de0602ace3d7b1511e6a60a7fc5049220e576994a406c39 257
+module fn fn.wasm sha256:3aad6a9b400636b2c13b23e4234285957e69e97c35bd72da4b14aefe80209ade 1387 kind=1
+leaf fn 0 "vs.analyzer/ty-sub"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-zk"
+leaf fn 4 "values-equal"
+leaf fn 5 ":none"
+leaf fn 6 "vs.analyzer/ty-ctr"
+leaf fn 7 "reset!"
+leaf fn 8 "t"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/ty-preds"
+leaf fn 11 ":Join"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "conj"
+inline vs.analyzer/ty-fresh
+inline vs.analyzer/ty-zonk
+type 1 [:fn [[:none :none] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-join-out" ["a" "b"] [1 :let "za" [2 :call "vs.analyzer/ty-zonk" [3 :var "a"]] [4 :let "zb" [5 :call "vs.analyzer/ty-zonk" [6 :var "b"]] [7 :if [8 :any "no-axiom ="] [9 :var "za"] [10 :if [11 :any "no-axiom ="] [12 :var "zb"] [13 :if [14 :any "no-axiom ="] [15 :var "za"] [16 :let "r" [17 :call "vs.analyzer/ty-fresh"] [18 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

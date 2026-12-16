@@ -2,12 +2,17 @@ vs-record 1
 name vs.analyzer/sc-post-ok?
 source src/vs/analyzer.vs
 span sha256:574e1b2847503cd5d1ccbdd29f23985f26c815abf36077c59e0714bd2b25fd66 208
-module fn fn.wasm sha256:df850b04bdcbbcdde06a6dcf1771d3968c21072bf14d95629d5d46a6384cc38e 925 kind=1
+module fn fn.wasm sha256:8a194f23fe44252208dce4b99819b4da221cdc99725eadc7b90d1cb419ea5cf2 1071 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/zh-mentions?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5] [:Arith :add t3 :long t4] [:Join t5 t4 t3]] [:fn [[t0 t1 t2] :boolean]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/sc-post-ok?" ["bv" "p" "a"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :loop [["q" [4 :any "no-axiom +"]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/zh-mentions?" [9 :any "no-axiom form-nth"] [10 :var "a"]] [11 :const :other] [12 :if [13 :call "vs.analyzer/zh-mentions?" [14 :any "no-axiom form-nth"] [15 :var "a"]] [16 :const :other] [17 :recur [18 :any "no-axiom +"]]]] [19 :const :other]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

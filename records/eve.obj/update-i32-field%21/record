@@ -67,8 +67,9 @@ inline eve.obj.impl/-obj-parts
 inline eve.obj/field-info
 inline eve.slab-io/cas-i32!
 inline eve.slab-io/read-i32
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 :string [:fn [[[:any [:no-summary "mmap/load-i32"]]] t3]]] [:any [:no-summary "mmap/load-i32"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "eve.obj/update-i32-field!" ["o" "k" "types" "op" "f"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "info" [13 :call "eve.obj/field-info" [14 :var "o"] [15 :var "k"]] [16 :let "type" [17 :let "r__gdf821956322_0" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf821956322_0"]]] [23 :let "fld" [24 :op "+" ["raw" "raw"] [25 :var "data-off"] [26 :let "r__gdf821956322_1" [27 :any "no-axiom vs.core/rt-get-door"] [28 :if [29 :any "no-axiom vs.core/rt-same?"] [30 :any "no-axiom vs.core/prog--get--2"] [31 :var "r__gdf821956322_1"]]]] [32 :any "op do"]]]]]]]]]]
+cost cir [0 :defn "eve.obj/update-i32-field!" ["o" "k" "types" "op" "f"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "info" [13 :call "eve.obj/field-info" [14 :var "o"] [15 :var "k"]] [16 :let "type" [17 :let "r__gdf821956322_0" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf821956322_0"]]] [23 :let "fld" [24 :any "op + on a non-number"] [25 :any "op do"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

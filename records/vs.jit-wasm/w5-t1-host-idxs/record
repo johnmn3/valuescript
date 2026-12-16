@@ -25,8 +25,9 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-t1-k-max
+type 1 [:all [t0 t1 t2] [[:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-t1-host-idxs" ["mts" "nb"] [1 :let "as" [2 :loop [["i" [3 :const 0]] ["as'1" [4 :call "vs.jit-wasm/-vempty"]]] [5 :if [6 :any "no-axiom <"] [7 :let "t" [8 :call "vs.jit-wasm/-vnth" [9 :var "mts"] [10 :var "i"]] [11 :if [12 :any "no-axiom ="] [13 :recur [14 :any "no-axiom inc"] [15 :call "vs.jit-wasm/-vconj" [16 :var "as'1"] [17 :var "i"]]] [18 :if [19 :call "vs.jit-wasm/w5-rung-type?" [20 :var "t"]] [21 :recur [22 :any "no-axiom inc"] [23 :var "as'1"]] [24 :const nil]]]] [25 :var "as'1"]]] [26 :if [27 :let "and__0" [28 :any "no-axiom some?"] [29 :if [30 :var "and__0"] [31 :let "and__1" [32 :any "no-axiom >"] [33 :if [34 :var "and__1"] [35 :any "no-axiom <="] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :var "as"] [39 :const nil]]]]
 cost none :callee 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,11 +2,14 @@ vs-record 1
 name vs.reader/inst-field
 source src/vs/reader.vs
 span sha256:3ed3a20dee67468b0c087a52c4fb7f9b8a03edea25630dd7cfc728e585158fe9 65
-module fn fn.wasm sha256:5870d112bcdccf3d3f7ed779df2d571f9a73cdbc9711c92f51839b4e65f114aa 434 kind=1
+module fn fn.wasm sha256:d321e1be33ca6d2b616ca9f7ce0b87f3633759dbc10c436dad18e7e52fede980 521 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
+leaf fn 2 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join t3 t1 t2] [:Seqable t0 t3]] [:fn [[t0 :long t1] t2]]]
+typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.reader/inst-field" ["f" "i" "dflt"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom nth"] [4 :var "dflt"]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

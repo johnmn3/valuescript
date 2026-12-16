@@ -18,8 +18,9 @@ leaf fn 11 "vs.macros/-agg-find-site"
 inline vs.macros/-agg-head-any
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
+type 1 [:all [t0 t1 t2] [[:Join t0 :nil t1] [:Join t1 :nil t2]] [:fn [[[:any [:interop "undefined"]]] [:or :nil t0]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-agg-find-site" ["f"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "f"]] [4 :let "h" [5 :call "vs.macros/-agg-head-any" [6 :var "f"]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "f"]] [10 :if [11 :let "and__0" [12 :call "vs.macros/-val-eq" [13 :var "h"] [14 :const :other]] [15 :if [16 :var "and__0"] [17 :any "no-axiom ="] [18 :var "and__0"]]] [19 :call "vs.macros/-vec2" [20 :var "f"] [21 :const :other]] [22 :if [23 :let "and__0'1" [24 :call "vs.macros/-val-eq" [25 :var "h"] [26 :const :other]] [27 :if [28 :var "and__0'1"] [29 :any "no-axiom ="] [30 :var "and__0'1"]]] [31 :let "in" [32 :call "vs.macros/-agg-find-site" [33 :call "vs.macros/-fnth" [34 :var "f"] [35 :const 1]]] [36 :if [37 :any "no-axiom nil?"] [38 :const nil] [39 :call "vs.macros/-vec2" [40 :call "vs.macros/-fnth" [41 :var "in"] [42 :const 0]] [43 :const :other]]]] [44 :loop [["i" [45 :const 0]]] [46 :if [47 :any "no-axiom <"] [48 :let "r" [49 :call "vs.macros/-agg-find-site" [50 :call "vs.macros/-fnth" [51 :var "f"] [52 :var "i"]]] [53 :if [54 :any "no-axiom nil?"] [55 :recur [56 :any "no-axiom +"]] [57 :var "r"]]] [58 :const nil]]]]]]] [59 :if [60 :call "vs.form-runtime/isVector" [61 :var "f"]] [62 :let "n'1" [63 :call "vs.form-runtime/formCount" [64 :var "f"]] [65 :loop [["i'1" [66 :const 0]]] [67 :if [68 :any "no-axiom <"] [69 :let "r'1" [70 :call "vs.macros/-agg-find-site" [71 :call "vs.macros/-fnth" [72 :var "f"] [73 :var "i'1"]]] [74 :if [75 :any "no-axiom nil?"] [76 :recur [77 :any "no-axiom +"]] [78 :var "r'1"]]] [79 :const nil]]]] [80 :const nil]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

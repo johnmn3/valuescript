@@ -54,8 +54,9 @@ inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-table-offset
 inline eve.deftype-proto.coalesc/find-desc-by-data-offset
 inline eve.deftype-proto.coalesc/max-descs
+type 1 [:all [t0 t1] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long]] [:fn [[t0 t1] [:or :nil [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.deftype-proto.coalesc/row-of" ["region" "data-off-in-region"] [1 :let "dt-off" [2 :call "eve.deftype-proto.coalesc/desc-table-offset" [3 :var "region"]] [4 :let "max-desc" [5 :call "eve.deftype-proto.coalesc/max-descs" [6 :var "region"]] [7 :let "idx" [8 :call "eve.deftype-proto.coalesc/find-desc-by-data-offset" [9 :var "region"] [10 :var "dt-off"] [11 :var "max-desc"] [12 :var "data-off-in-region"]] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/num-not-equals"] [16 :if [17 :var "and__0"] [18 :any "no-axiom =="] [19 :var "and__0"]]] [20 :any "vector-items"] [21 :const nil]]]]]]
 cost none :callee 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

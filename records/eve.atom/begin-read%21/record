@@ -35,8 +35,9 @@ leaf fn 12 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 13 "vs.core/rt-ptc-call3"
 inline eve.atom/mmap-pin-epoch!
 inline eve.mem/-load-i32
+type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t2] [:Get t0 [:key :root-r] t3]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.atom/begin-read!" ["env" "slot-idx"] [1 :let "root-r" [2 :let "r__gdf23234376_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf23234376_0"]]] [8 :let "epoch" [9 :call "eve.mem/-load-i32" [10 :var "root-r"] [11 :any "op var"]] [12 :any "op do"]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

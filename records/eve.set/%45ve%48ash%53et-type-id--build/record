@@ -12,8 +12,9 @@ leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
 leaf fn 6 "eve.set/empty-hash-set"
 leaf fn 7 "reduce"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Seqable t1 t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.set/EveHashSet-type-id--build" ["sio__f338752446_15__auto__" "v__f338752446_16__auto__"] [1 :call "eve.set/into-hash-set" [2 :var "sio__f338752446_15__auto__"] [3 :var "v__f338752446_16__auto__"]]]
 cost none :callee 1
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

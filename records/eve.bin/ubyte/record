@@ -70,8 +70,9 @@ leaf fn 23 "throw-error"
 leaf fn 24 "vs.core/num-le"
 inline eve.bin/run-u8
 inline eve.encoding/throw-index-out-of-bounds
+type 1 [:all [t0] [] [:fn [[t0 [:or :nil :string]] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "eve.bin/ubyte" ["b" "i"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-integer?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-le"] [8 :if [9 :var "and__1"] [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :any "no-axiom vs.core/rt-field"]] [13 :var "and__1"]]] [14 :var "and__0"]]] [15 :call "eve.bin/run-u8" [16 :var "b"] [17 :op "+" ["box" "box"] [18 :any "no-axiom vs.core/rt-field"] [19 :var "i"]]] [20 :call "eve.encoding/throw-index-out-of-bounds" [21 :call "vs.interop/java-str" [22 :const :other] [23 :var "i"] [24 :const :other] [25 :any "no-axiom vs.core/rt-field"] [26 :const :other]]]]]
+cost cir [0 :defn "eve.bin/ubyte" ["b" "i"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-integer?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-le"] [8 :if [9 :var "and__1"] [10 :any "op < on a non-number"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "eve.bin/run-u8" [14 :var "b"] [15 :any "op + on a non-number"]] [16 :call "eve.encoding/throw-index-out-of-bounds" [17 :call "vs.interop/java-str" [18 :const :other] [19 :var "i"] [20 :const :other] [21 :any "no-axiom vs.core/rt-field"] [22 :const :other]]]]]
 cost none :any 3
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

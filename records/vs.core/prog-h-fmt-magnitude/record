@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-magnitude
 source src/vs/core.vs
 span sha256:9a2c6a025a376575efd3696eeebcb2cb18505cceca24ff7fa04d9dd9e815f7b8 303
-module fn fn.wasm sha256:67bae1a787c57d43b62cec26e375c5f0abb49c577a7cfa92bd4b4cbff3bab342 1317 kind=1
+module fn fn.wasm sha256:fe92d8c323462479a848b7d27a0fe8c36e37e3a3e05914bc88bb3a489b5345ab 1531 kind=1
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-fmt-group"
@@ -11,10 +11,15 @@ leaf fn 4 "greater-than"
 leaf fn 5 ""
 leaf fn 6 "0"
 leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-rep
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 [:any [:no-summary "vs.core/rt-strlen"]] t3]] [:fn [[t0 t1 :long t2] [:any [:no-summary "vs.core/rt-scat"]]]]]
+typed 0 any,any,long,long>any fn$t0
+typed 1 any,any,long,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-fmt-magnitude" ["pre" "ds" "f" "w"] [1 :let "g" [2 :if [3 :any "no-axiom vs.core/prog-h-fmt-has?"] [4 :any "no-axiom vs.core/prog-h-fmt-group"] [5 :var "ds"]] [6 :let "k" [7 :any "no-axiom -"] [8 :if [9 :if [10 :any "no-axiom >="] [11 :if [12 :any "no-axiom vs.core/prog-h-fmt-has?"] [13 :any "no-axiom >"] [14 :const :other]] [15 :const :other]] [16 :any "no-axiom vs.core/rt-scat"] [17 :any "no-axiom vs.core/rt-scat"]]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

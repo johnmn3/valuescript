@@ -2,21 +2,20 @@ vs-record 1
 name vs.analyzer/cost-sigma-note!
 source src/vs/analyzer.vs
 span sha256:bdd75004827cb6293e8c1dff1130d7dcccec8e9d73778355752770a65b3f9815 291
-module fn fn.wasm sha256:5298730ba0455b2268c379b69554281a2c7e87ab29dc6c2a92ea166d045add26 1407 kind=1
+module fn fn.wasm sha256:775c55fe43d466705554c09f2a5a89fde6cb74c07dda430e3221b8b9a2b242c0 725 kind=1
 leaf fn 0 "vs.analyzer/cost-sigma-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "string?"
 leaf fn 3 "vs.cost.infer/sigma-bound?"
 leaf fn 4 "deref"
-leaf fn 5 "count"
-leaf fn 6 "nth"
-leaf fn 7 "values-equal"
-leaf fn 8 "conj"
-leaf fn 9 "reset!"
+leaf fn 5 "assoc"
+leaf fn 6 "dissoc"
+leaf fn 7 "reset!"
 inline vs.analyzer/ty-name-add
 inline vs.analyzer/ty-name-drop
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/cost-sigma-note!" ["qualified" "cert"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

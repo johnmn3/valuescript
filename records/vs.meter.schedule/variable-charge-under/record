@@ -2,16 +2,21 @@ vs-record 1
 name vs.meter.schedule/variable-charge-under
 source src/vs/meter/schedule.vs
 span sha256:6ceef6b3f67470710b63b2976bfb801146b984fa56332130b69e5e5480f2a0b6 561
-module fn fn.wasm sha256:564d6f792d1d514684233dcbe9400e2d6c44e3f041154ebb01d60888d49ed7dc 564 kind=1
+module fn fn.wasm sha256:43d1f270af847e1295cc79365e0fe58774fced958604c48567e87b3053d8762b 713 kind=1
 leaf fn 0 "\x02:s1"
 leaf fn 1 "get"
 leaf fn 2 "\x02:s0"
 leaf fn 3 "\x02:per-unit"
 leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-double"
 inline vs.meter.schedule/cost-under
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t4 t5 t3] [:Arith :mul t6 t2 t7] [:Get t0 [:key :s0] t9] [:Get t0 [:key :s1] t10] [:Get t10 t1 [:or :nil t8]] [:Get t8 [:key :per-unit] t6] [:Get t9 t1 t4] [:Join t7 :long t5]] [:fn [[t0 t1 t2] t3]]]
+typed 0 any,any,long>long fn$t0
+typed 1 any,any,double>double fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.meter.schedule/variable-charge-under" ["sigma" "k" "n"] [1 :let "row" [2 :any "no-axiom get"] [3 :op "+" ["raw" "raw"] [4 :call "vs.meter.schedule/cost-under" [5 :var "sigma"] [6 :var "k"]] [7 :if [8 :var "row"] [9 :op "*" ["raw" "raw"] [10 :any "no-axiom get"] [11 :var "n"]] [12 :const 0]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

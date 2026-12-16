@@ -15,8 +15,9 @@ leaf fn 8 "reset!"
 leaf fn 9 "vs.core/prog-h-iatom-reset"
 inline vs.core/reset!
 inline vs.core/task-host
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/set-task-host!" ["hooks"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

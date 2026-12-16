@@ -2,13 +2,16 @@ vs-record 1
 name vs.toolchain.meter/func-imports
 source src/vs/toolchain/meter.vs
 span sha256:c7cd468bcf113b9cae68d5cef284e6b05a277e5d3c4048bf2a530660d3f8981b 247
-module fn fn.wasm sha256:ed977d12f279ec4cd51cb3d2eaddea441a4f0d0b32c915ee63f2c33b49831d59 950 kind=1
+module fn fn.wasm sha256:ed9dfe796a2850cdb9b627a33e283373547db7448785ef6d57d1c1c981e689f9 1033 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "vs.toolchain.meter/import-end"
+leaf fn 3 "vs.core/rt-lng-bits"
 inline vs.toolchain.meter/uleb
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :long t1 :long] [:Arith :add :long t2 :long] [:Arith :add t3 t4 t5] [:Arith :add t3 t8 t9] [:Arith :add t6 t4 t1] [:Arith :add t6 t8 t10] [:Arith :add t7 t4 t2] [:Arith :add t7 t8 t11] [:Arith :mul t12 :long t4] [:Arith :mul t13 :long t8] [:Arith :sub t12 :long t13] [:Join :long t10 t6] [:Join :long t11 t7] [:Join :long t9 t3] [:Seqable t0 t12]] [:fn [[t0 :long] [:any [:no-instance :Seqable "[:tuple :long :long]"]]]]]
+typed 0 any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.toolchain.meter/func-imports" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["f" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "r" [14 :call "vs.toolchain.meter/import-end" [15 :var "bs"] [16 :var "p"]] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom nth"] [20 :any "no-axiom +"]]] [21 :var "f"]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

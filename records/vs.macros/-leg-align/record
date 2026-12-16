@@ -2,10 +2,12 @@ vs-record 1
 name vs.macros/-leg-align
 source src/vs/macros.vs
 span sha256:190a66ae190ccf2239a468b5174d470b1ade68cdd2b37fe4f9fd088e079557ae 132
-module fn fn.wasm sha256:7fe8de5350f3786e1f1b3e3b40d9438191286371849e5ce9fe1d1cd7f61e9272 780 kind=1
+module fn fn.wasm sha256:af0e5871ab480e71b2a05714e14ba545bbb85498ddbc9412533555b42a6a5663 808 kind=1
 leaf fn 0 "values-equal"
+type 1 [:all [t0 t1] [[:Join t0 :long :long]] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-leg-align" ["off" "c"] [1 :let "m" [2 :if [3 :any "no-axiom ="] [4 :const 3] [5 :if [6 :any "no-axiom ="] [7 :const 0] [8 :const 7]]] [9 :loop [["o" [10 :var "off"]]] [11 :if [12 :any "no-axiom ="] [13 :var "o"] [14 :recur [15 :any "no-axiom +"]]]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -5,8 +5,9 @@ span sha256:624c4bb9db890f6ae4eb86a50ffd25f4a0468944deee8913ee974515de7ff439 58
 module fn fn.wasm sha256:2e3cd582be4bc87f827a068face8800aa01dc9f1975221027c26d9e833d7cd4a 476 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "values-equal"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-rooted?" ["a"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

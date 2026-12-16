@@ -2,12 +2,14 @@ vs-record 1
 name vs.wasm.encode/simd-binop-subop
 source src/vs/wasm/encode.vs
 span sha256:ddaf704c2c4128071af61034354c852e0a156ab19701b61b1ea658623699cd2e 108
-module fn fn.wasm sha256:d892ca25ab46f3eddfa49f190beb8e88fb640d7411bc4c2017580f1e946481fe 571 kind=1
+module fn fn.wasm sha256:5123f82416801803521218a734e246b8ec9272978674b9a056038210a778f38a 596 kind=1
 leaf fn 0 "\x01wasm\x00i8x16-eq"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00v128-or"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.encode/simd-binop-subop" ["h"] [1 :if [2 :any "no-axiom ="] [3 :const 35] [4 :if [5 :any "no-axiom ="] [6 :const 80] [7 :const 0]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

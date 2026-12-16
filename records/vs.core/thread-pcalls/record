@@ -5,8 +5,9 @@ span sha256:036c415acc8b702ebd4614b4c0a9c8d13845ab03a92f282dbafaf8de16e896cb 66
 module fn fn.wasm sha256:046dc5fe89034c94ab3fe234546bb0efb0d9de5b66b17171975cbb3201b45bd9 385 kind=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/prog-h-pcalls-of"
+type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/thread-pcalls" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

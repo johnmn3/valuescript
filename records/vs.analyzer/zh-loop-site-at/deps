@@ -30,6 +30,7 @@ vs.analyzer/zh-seed-test
 vs.analyzer/zh-site-vars
 vs.analyzer/zh-sym
 vs.analyzer/zh-tail-body
+vs.analyzer/zh-upd
 vs.macros/add-binding-locals
 vs.macros/defn-core
 vs.reader-host/sym

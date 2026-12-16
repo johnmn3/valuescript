@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-tmap
 source src/vs/analyzer.vs
 span sha256:ade400266072b51282f4fcf8899e7a366f74bf77397de6cbbe45e871788b6508 1076
-module fn fn.wasm sha256:c9d0bc9fcb1d88c22679cc4d303567dbc8310f28118b9c5f6ecc2758c46326ec 4118 kind=1
+module fn fn.wasm sha256:3ad40616c020237bfc474751477657fe4afbda35905952580f547738353e0eca 4449 kind=1
 module clo-8e934b280a8803c4 clo-8e934b280a8803c4.wasm sha256:a533b80c99270f19d94ea454bdc79cfec0c3bc7745c0a81cdd5157f8464e8fcf 385 kind=1 cid=clo-8e934b280a8803c4 capc=1 argc=1
 module clo-7b54b34c474055af clo-7b54b34c474055af.wasm sha256:ede6be71ff3306f8172a13a0287e30e45c7befd911399db8b7919bc34f01b033 951 kind=1 cid=clo-7b54b34c474055af capc=1 argc=1
 module clo-324a2888b19ca5a4 clo-324a2888b19ca5a4.wasm sha256:ab5067c7fa6c4b6150c6ba749215d11c0441c3d9f80a191604eff0aea60063ef 352 kind=1 cid=clo-324a2888b19ca5a4 capc=1 argc=1
@@ -29,7 +29,8 @@ leaf fn 18 "clo-4f97e0fd6794ce66"
 leaf fn 19 ":Call"
 leaf fn 20 "vs.analyzer/ty-tmap"
 leaf fn 21 ":or"
-leaf fn 22 "vs.analyzer/ty-mk-or"
+leaf fn 22 "vs.analyzer/ty-ms-plain?"
+leaf fn 23 "vs.analyzer/ty-mk-or-all"
 leaf clo-8e934b280a8803c4 0 "nth"
 leaf clo-8e934b280a8803c4 1 "vs.analyzer/ty-tmap"
 leaf clo-7b54b34c474055af 0 "clo-324a2888b19ca5a4"
@@ -42,9 +43,11 @@ leaf clo-7b54b34c474055af 6 "vs.analyzer/ty-tmap"
 leaf clo-324a2888b19ca5a4 0 "vs.analyzer/ty-tmap"
 leaf clo-4f97e0fd6794ce66 0 "vs.analyzer/ty-tmap"
 inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-vmap
+type 1 [:all [t0] [] [:fn [[[:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] t0]] [:any [:no-instance :Seqable "[:tuple]"]]] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-tmap" ["f" "t"] [1 :if [2 :any "no-axiom string?"] [3 :any "op call"] [4 :if [5 :any "no-axiom vector?"] [6 :let "h" [7 :any "no-axiom nth"] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :if [12 :any "no-axiom ="] [13 :any "no-axiom into"] [14 :if [15 :let "or__0" [16 :any "no-axiom ="] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "or__1" [21 :any "no-axiom ="] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :any "no-axiom ="]]]]] [26 :var "t"] [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom into"] [30 :if [31 :any "no-axiom ="] [32 :any "vector-items"] [33 :if [34 :any "no-axiom ="] [35 :call "vs.analyzer/ty-mk-or" [36 :call "vs.analyzer/ty-vmap" [37 :fn []] [38 :call "vs.analyzer/ty-drop" [39 :var "t"] [40 :const 1]]]] [41 :any "no-axiom into"]]]]]]]] [42 :var "t"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

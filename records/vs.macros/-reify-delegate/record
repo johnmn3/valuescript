@@ -26,8 +26,9 @@ inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec3
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-reify-delegate" ["m"] [1 :let "this" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :let "a" [5 :call "vs.macros/-sym" [6 :const :other]] [7 :call "vs.macros/-list3" [8 :call "vs.macros/-sym" [9 :var "m"]] [10 :call "vs.macros/-vec3" [11 :var "this"] [12 :call "vs.macros/-sym" [13 :const :other]] [14 :var "a"]] [15 :call "vs.macros/-list4" [16 :call "vs.macros/-sym" [17 :const :other]] [18 :call "vs.macros/-list3" [19 :call "vs.macros/-core-sym" [20 :const :other]] [21 :call "vs.macros/-list3" [22 :call "vs.macros/-core-sym" [23 :const :other]] [24 :var "this"] [25 :call "vs.macros/-kw" [26 :const :other]]] [27 :var "m"]] [28 :var "this"] [29 :var "a"]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

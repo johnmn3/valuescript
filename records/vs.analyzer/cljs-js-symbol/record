@@ -31,8 +31,9 @@ leaf fn 24 "vs.core/rt-drop-own"
 inline vs.analyzer/cljs-dots
 inline vs.analyzer/cljs-path-form
 inline vs.analyzer/vs-analyze
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:string [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/cljs-js-symbol" ["nm" "scope" "ns" "opts"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.analyzer/make-literal-node" [4 :const nil]] [5 :let "segs" [6 :call "vs.analyzer/cljs-dots" [7 :var "nm"]] [8 :let "lu__retf1889932102_0" [9 :call "vs.analyzer/vs-analyze" [10 :call "vs.analyzer/cljs-path-form" [11 :var "segs"] [12 :any "no-axiom count"]] [13 :var "scope"] [14 :var "ns"] [15 :var "opts"]] [16 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

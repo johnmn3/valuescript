@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:800b2ecb33f91182073a3fdaaf7efa55d5cf5c2bd84f21af4da9ff02d0f998a1 57
 module fn fn.wasm sha256:443fd17c4b0647029aec478035fb341ab8c607b837fa5132885e5ebe4a8dbb7d 356 kind=1
 leaf fn 0 "clojure.string/lower-case"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "clojure.string/lower-case"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-fmt-lower" ["s"] [1 :call "clojure.string/lower-case" [2 :var "s"]]]
 cost none :callee 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

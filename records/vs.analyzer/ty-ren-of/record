@@ -1,13 +1,12 @@
 vs-record 1
 name vs.analyzer/ty-ren-of
 source src/vs/analyzer.vs
-span sha256:439dff498da177ed59e3668555ba91db72f754a829d460fc8184ff6b33e0a920 137
-module fn fn.wasm sha256:a8778d62ff862ecbd995df16c71b57a2c386da8673fcd6869bacd0ab0e54c672 673 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
+span sha256:2ccb52b7471307d84424dc037e29332f53688e6bb639349b0127c004ab76bd85 56
+module fn fn.wasm sha256:3d51328602ecb0d3fc18f32b84568e208d78bedffdf6a3e192b259e98cf0a46f 497 kind=1
+leaf fn 0 "get"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 t1 t3] [:Join :nil t3 t2]] [:fn [[[:or :nil t0] t1] t2]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-ren-of" ["ren" "v"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :any "no-axiom nth"] [8 :recur [9 :any "no-axiom +"]]] [10 :const nil]]]]
-cost none :any 4
+cost cir [0 :defn "vs.analyzer/ty-ren-of" ["ren" "v"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :any "no-axiom get"]]]
+cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

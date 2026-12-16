@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/const!
 source src/vs/wasm/encode.vs
 span sha256:75c4ef0782e6f9c791dea835fd4a098f07b1099f5f98355bfb618cf849f08d38 263
-module fn fn.wasm sha256:3e3a3a6cf6548d25e19b2bb2b841c961d71807a644ad505f1c1234353ddb11d2 1500 kind=1
+module fn fn.wasm sha256:f5c7c9a239f91ab51f4bddd4c5e58bfc139a75e81f60d6ab876e30b5b15f2832 1646 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -25,11 +25,16 @@ leaf fn 18 "\x02:encode"
 leaf fn 19 "vs.wasm.encode: "
 leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "throw-error"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-double"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mb
+type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :double t2]] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.encode/const!" ["st" "n" "t"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit.wasm-builder/i32-const" [4 :call "vs.wasm.encode/st-mb" [5 :var "st"]] [6 :var "n"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit.wasm-builder/f64-const" [10 :call "vs.wasm.encode/st-mb" [11 :var "st"]] [12 :any "no-axiom *"]] [13 :if [14 :any "no-axiom ="] [15 :any "op do"] [16 :call "vs.wasm.encode/refuse!" [17 :any "no-axiom str"]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

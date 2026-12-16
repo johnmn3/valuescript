@@ -49,8 +49,9 @@ leaf fn 24 "vs.core/rt-lng-bits"
 inline eve.net.u64/from-int
 inline eve.net.u64/neg
 inline eve.net.xxh3/finish-mid
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Arith :mod t1 :long t6] [:Arith :quot t1 :long t7] [:Arith :sub t1 :long t2] [:Num t1] [:Num t2] [:Num t3] [:Num t4]] [:fn [[t0 t1] [:tuple [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] [:tuple :long :long]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.net.xxh3/len129to240" ["bs" "n"] [1 :let "acc" [2 :any "no-axiom reduce"] [3 :let "acc'1" [4 :any "vector-items"] [5 :let "acc'2" [6 :any "no-axiom reduce"] [7 :let "acc'3" [8 :call "eve.net.xxh3/mix32" [9 :var "acc'2"] [10 :var "bs"] [11 :op "-" ["box" "box"] [12 :var "n"] [13 :const 16]] [14 :op "-" ["box" "box"] [15 :var "n"] [16 :const 32]] [17 :const 103]] [18 :let "vec__0" [19 :call "eve.net.xxh3/finish-mid" [20 :var "acc'3"] [21 :var "n"]] [22 :let "hl" [23 :any "no-axiom clojure.core/nth"] [24 :let "hh" [25 :any "no-axiom clojure.core/nth"] [26 :any "vector-items"]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

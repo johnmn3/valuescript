@@ -8,8 +8,9 @@ leaf fn 1 "t"
 leaf fn 2 "vs.ir/reader-accum-push"
 leaf fn 3 "i"
 leaf fn 4 "vs.reader-host/makeMap"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.ir/quote-coll-wrap" ["tag" "items"] [1 :call "vs.reader-host/makeMap" [2 :call "vs.ir/reader-accum-push" [3 :call "vs.ir/reader-accum-push" [4 :call "vs.ir/reader-accum-push" [5 :call "vs.ir/reader-accum-push" [6 :call "vs.ir/reader-accum-new"] [7 :const :other]] [8 :var "tag"]] [9 :const :other]] [10 :var "items"]]]]
 cost none :callee 6
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,8 +3,9 @@ name vs.core/lazy-tag
 source src/vs/core.vs
 span sha256:281144470fbea0f65b2d4ac80651e579753562abfe8acf366152718bc9590e97 78
 module fn fn.wasm sha256:144caff8047a2dd68698888197a62f84146492635bd8213180eaf55b20014413 543 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-type-key"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/lazy-tag" ["x"] [1 :if [2 :any "no-axiom quote-not-object?"] [3 :const 0] [4 :call "vs.jit-wasm/ir-type-key" [5 :var "x"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

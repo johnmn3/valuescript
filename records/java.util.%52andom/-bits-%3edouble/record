@@ -8,8 +8,9 @@ leaf fn 1 "mod"
 leaf fn 2 "java.util.Random/-p32"
 leaf fn 3 "lookup-value"
 leaf fn 4 "values-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add :long t3 t4] [:Arith :add t5 :long t6] [:Arith :add t7 t1 t3] [:Arith :mod t0 :long t8] [:Arith :mul t4 [:or :bigint :long :ratio] t2] [:Arith :mul t8 :long t7] [:Arith :quot t0 :long t9] [:Arith :sub t11 :long t12] [:Arith :sub t9 :long t10] [:Join t10 t12 t11] [:Join t10 t6 t5]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.util.Random/-bits->double" ["hi" "lo"] [1 :let "e" [2 :any "no-axiom quot"] [3 :let "m" [4 :any "no-axiom +"] [5 :any "no-axiom *"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

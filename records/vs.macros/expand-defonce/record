@@ -21,8 +21,9 @@ inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-vec0
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/expand-defonce" ["name" "expr"] [1 :call "vs.macros/-list3" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :call "vs.macros/-list3" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :call "vs.macros/-list2" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :var "name"]] [13 :call "vs.macros/-list3" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-vec0"] [17 :var "expr"]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

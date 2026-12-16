@@ -28,8 +28,9 @@ leaf fn 21 "throw-error"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
+type 1 [:fn [[[:any :recursive-type]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/wasm-mem-base" ["mem"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/wasm-mem-scratch-base"] [4 :if [5 :any "no-axiom vs.core/rt-num?"] [6 :var "mem"] [7 :if [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :any "no-axiom vs.core/prog--contains?--2"] [11 :const :other]] [12 :any "no-axiom vs.core/-c2-get3"] [13 :any "op throw"]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

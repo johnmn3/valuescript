@@ -2,15 +2,20 @@ vs-record 1
 name vs.jit-wasm/w5-rng-env-get
 source src/vs/jit_wasm.vs
 span sha256:8f99e04a51089b9c68b2012e3ffd82648d6959a094a2b272089398e30bd1904e 299
-module fn fn.wasm sha256:5b9c8bd8388b26fcb96c743109c478d4289656c5d103ceda5e124bc08a55c12f 1027 kind=1
+module fn fn.wasm sha256:a2b16e26164556816a7bd700ea309d4d4441033506f2c54d7d650ab88fdd0da3 1167 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
 inline vs.jit-wasm/w5-rng-has-key
 inline vs.jit-wasm/w5-rng-hi-key
 inline vs.jit-wasm/w5-rng-lo-key
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1] [:or :nil [:tuple [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-rng-env-get" ["env" "slot"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom >="]]] [8 :const nil] [9 :if [10 :any "no-axiom ="] [11 :any "vector-items"] [12 :const nil]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

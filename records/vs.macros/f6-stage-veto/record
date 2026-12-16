@@ -15,8 +15,9 @@ leaf fn 8 "comp"
 leaf fn 9 "vs.form-runtime/formCount"
 leaf fn 10 "vs.macros/f6-stage-veto"
 inline vs.macros/f6-sym-named?
+type 1 [:fn [[[:any [:interop "undefined"]]] :boolean]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/f6-stage-veto" ["stage"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "stage"]] [4 :let "h" [5 :call "vs.macros/-fnth" [6 :var "stage"] [7 :const 0]] [8 :if [9 :call "vs.macros/f6-sym-named?" [10 :var "h"] [11 :const :other]] [12 :const :other] [13 :if [14 :call "vs.macros/f6-sym-named?" [15 :var "h"] [16 :const :other]] [17 :const :other] [18 :if [19 :call "vs.macros/f6-sym-named?" [20 :var "h"] [21 :const :other]] [22 :const :other] [23 :if [24 :call "vs.macros/f6-sym-named?" [25 :var "h"] [26 :const :other]] [27 :let "n" [28 :call "vs.form-runtime/formCount" [29 :var "stage"]] [30 :loop [["i" [31 :const 1]]] [32 :if [33 :any "no-axiom <"] [34 :if [35 :call "vs.macros/f6-stage-veto" [36 :call "vs.macros/-fnth" [37 :var "stage"] [38 :var "i"]]] [39 :const :other] [40 :recur [41 :any "no-axiom +"]]] [42 :const :other]]]] [43 :const :other]]]]]] [44 :const :other]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

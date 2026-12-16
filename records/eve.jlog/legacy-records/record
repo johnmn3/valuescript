@@ -62,8 +62,9 @@ inline eve.crc32/crc32
 inline eve.encoding/arraycopy
 inline eve.int32/i32
 inline eve.jlog/get-i32-be
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.jlog/legacy-records" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "magic" [4 :call "eve.int32/i32" [5 :any "op var"]] [6 :loop [["pos" [7 :const 0]] ["acc" [8 :any "no-axiom clojure.core/transient"]]] [9 :if [10 :op ">" ["raw" "raw"] [11 :op "+" ["raw" "raw"] [12 :var "pos"] [13 :const 16]] [14 :var "n"]] [15 :any "no-axiom clojure.core/persistent!"] [16 :let "len" [17 :call "eve.jlog/get-i32-be" [18 :var "b"] [19 :op "+" ["box" "box"] [20 :var "pos"] [21 :const 4]]] [22 :let "tlen" [23 :call "eve.jlog/get-i32-be" [24 :var "b"] [25 :op "+" ["box" "box"] [26 :var "pos"] [27 :const 12]]] [28 :if [29 :let "and__0" [30 :any "no-axiom =="] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :any "no-axiom =="] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom =="] [39 :if [40 :var "and__2"] [41 :let "and__3" [42 :any "no-axiom vs.core/num-le"] [43 :if [44 :var "and__3"] [45 :any "no-axiom =="] [46 :var "and__3"]]] [47 :var "and__2"]]] [48 :var "and__1"]]] [49 :var "and__0"]]] [50 :let "table" [51 :any "no-axiom clojure.core/byte-array"] [52 :any "op do"]] [53 :recur [54 :op "inc" ["raw"] [55 :var "pos"]] [56 :var "acc"]]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,129 +1,50 @@
 vs-record 1
 name vs.analyzer/ty-generalize
 source src/vs/analyzer.vs
-span sha256:62dda4310e8725ea3be80c4f67a92ec910f791a86077f0f36ac17cb25de615ce 1850
-module fn fn.wasm sha256:f734cd68e1e1369623816e0662ef941fc8c4881a6b5e006c8f9f278e7b6fa752 4263 kind=1
-module clo-6e27bf2cde50bf38 clo-6e27bf2cde50bf38.wasm sha256:d60edfbe993a5677cfd8f803fca88950afce801b53cbe63aef799587e45cfbdb 881 kind=1 cid=clo-6e27bf2cde50bf38 capc=0 argc=2
-module clo-3cf1ad5c387aa8e7 clo-3cf1ad5c387aa8e7.wasm sha256:363d50db20dda42950637678848955059cd21b105a499a2573f9535d782a496c 543 kind=1 cid=clo-3cf1ad5c387aa8e7 capc=1 argc=2
-module clo-a033e8ae9ed785ff clo-a033e8ae9ed785ff.wasm sha256:489f0c29d4549fd8a0cb90b28256ddc5233951360ba6459cdba34dbdb22f8c31 608 kind=1 cid=clo-a033e8ae9ed785ff capc=1 argc=1
-module clo-2c32068da28358fd clo-2c32068da28358fd.wasm sha256:b3e8d0d85fe9c3abb6cf6a59848478a04d9d2cda62dea495c6b43c7812abe54c 373 kind=1 cid=clo-2c32068da28358fd capc=0 argc=2
-module clo-ff670d58410fc442 clo-ff670d58410fc442.wasm sha256:1d33f488c186199434c229bc334af0550d7fc6891706037c923065b5ac8cc31a 712 kind=1 cid=clo-ff670d58410fc442 capc=1 argc=2
-module clo-26fe5f8478387dd2 clo-26fe5f8478387dd2.wasm sha256:aac9a518e594410745c66d044bf9abd4f9a77f952d681cf91a57dec86361119e 2192 kind=1 cid=clo-26fe5f8478387dd2 capc=3 argc=2
-module clo-25996a81544b8acf clo-25996a81544b8acf.wasm sha256:3161c040c64f0a92bc10ec9c83db5ebc6f3edcee0066fe9807a7de716e008629 485 kind=1 cid=clo-25996a81544b8acf capc=1 argc=2
-module clo-29b857099df638c1 clo-29b857099df638c1.wasm sha256:b2893471cd878a8991981c1f768262b7be0e471d5ff6fc2062149b01de8b09ac 689 kind=1 cid=clo-29b857099df638c1 capc=1 argc=1
-module clo-ba96a3729b8241ed clo-ba96a3729b8241ed.wasm sha256:1d33f488c186199434c229bc334af0550d7fc6891706037c923065b5ac8cc31a 712 kind=1 cid=clo-ba96a3729b8241ed capc=1 argc=2
-module clo-2f27a07b35529b47 clo-2f27a07b35529b47.wasm sha256:ed539f65a14fd2ddb5dbec2ea728162d15b2db56f7c20c8fb80b470b8bfc5bf4 440 kind=1 cid=clo-2f27a07b35529b47 capc=0 argc=2
-module clo-d6eb188271bbff81 clo-d6eb188271bbff81.wasm sha256:d2f0bd340836f6e4252f6592dbc49eb6b74804183bbc0db4e87100f33af79a0f 712 kind=1 cid=clo-d6eb188271bbff81 capc=0 argc=2
-leaf fn 0 "vs.analyzer/ty-solve-plain!"
-leaf fn 1 "vs.analyzer/ty-cycle-vars"
-leaf fn 2 "count"
-leaf fn 3 "vs.analyzer/ty-iterate!"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "vs.analyzer/ty-zonk"
-leaf fn 6 "clo-6e27bf2cde50bf38"
-leaf fn 7 "vs.analyzer/ty-preds"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "reduce"
-leaf fn 11 "vs.analyzer/ty-vars-walk"
-leaf fn 12 "identity"
-leaf fn 13 "clo-3cf1ad5c387aa8e7"
+span sha256:7c90865676fd400a21e93afbac8455e719ab55a01a7e76ab3796928386dc334b 1846
+module fn fn.wasm sha256:c53d287b0eaea0a299d2b5c5960ca30ac27d63fb296edac6af2d27832083d898 4102 kind=1
+leaf fn 0 "vs.analyzer/ty-settle!"
+leaf fn 1 "vs.analyzer/ty-gz-at"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "some?"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/ty-sub"
+leaf fn 7 "vs.analyzer/ty-zk"
+leaf fn 8 "vs.analyzer/ty-generalize-at"
+leaf fn 9 "vs.analyzer/ty-gz-pre"
+leaf fn 10 "vs.analyzer/ty-pend"
+leaf fn 11 "vs.analyzer/ty-gz-dedupe"
+leaf fn 12 "vs.analyzer/ty-vars-walk"
+leaf fn 13 "vs.analyzer/ty-live-mode"
 leaf fn 14 "values-equal"
-leaf fn 15 "clo-2c32068da28358fd"
-leaf fn 16 "into"
-leaf fn 17 "clo-ff670d58410fc442"
-leaf fn 18 "clo-26fe5f8478387dd2"
-leaf fn 19 "vs.core/rt-kvec?"
-leaf fn 20 "seq"
-leaf fn 21 "first"
-leaf fn 22 "nth"
-leaf fn 23 ":Arith"
-leaf fn 24 ":Join"
-leaf fn 25 ":Get"
-leaf fn 26 ":Assoc"
-leaf fn 27 ":Dissoc"
-leaf fn 28 ":Conj"
-leaf fn 29 ":Seqable"
-leaf fn 30 ":Reducible"
-leaf fn 31 ":Associative"
-leaf fn 32 ":Call"
-leaf fn 33 "vs.analyzer/ty-walk"
-leaf fn 34 "vs.analyzer/ty-var?"
-leaf fn 35 ":any"
-leaf fn 36 ":ambiguous"
-leaf fn 37 "vs.core/rt-vec-lit"
-leaf fn 38 "vs.analyzer/ty-sub"
-leaf fn 39 "assoc"
-leaf fn 40 ":recursive-type"
-leaf fn 41 "swap!"
-leaf fn 42 "next"
-leaf fn 43 "clo-ba96a3729b8241ed"
-leaf fn 44 "reset!"
-leaf fn 45 "vs.analyzer/ty-generalize"
-leaf fn 46 "clo-2f27a07b35529b47"
-leaf fn 47 ":all"
-leaf clo-6e27bf2cde50bf38 0 "vs.analyzer/ty-zonk"
-leaf clo-6e27bf2cde50bf38 1 "vs.analyzer/ty-vars-walk"
-leaf clo-6e27bf2cde50bf38 2 "count"
-leaf clo-6e27bf2cde50bf38 3 "values-equal"
-leaf clo-6e27bf2cde50bf38 4 "nth"
-leaf clo-6e27bf2cde50bf38 5 "conj"
-leaf clo-3cf1ad5c387aa8e7 0 "clo-a033e8ae9ed785ff"
-leaf clo-3cf1ad5c387aa8e7 1 "vs.analyzer/ty-vars-walk"
-leaf clo-3cf1ad5c387aa8e7 2 "some"
-leaf clo-3cf1ad5c387aa8e7 3 "conj"
-leaf clo-a033e8ae9ed785ff 0 "count"
-leaf clo-a033e8ae9ed785ff 1 "nth"
-leaf clo-a033e8ae9ed785ff 2 "values-equal"
-leaf clo-2c32068da28358fd 0 "vs.analyzer/ty-vars-walk"
-leaf clo-2c32068da28358fd 1 "into"
-leaf clo-ff670d58410fc442 0 "count"
-leaf clo-ff670d58410fc442 1 "nth"
-leaf clo-ff670d58410fc442 2 "values-equal"
-leaf clo-ff670d58410fc442 3 "conj"
-leaf clo-26fe5f8478387dd2 0 "nth"
-leaf clo-26fe5f8478387dd2 1 ":Arith"
-leaf clo-26fe5f8478387dd2 2 "values-equal"
-leaf clo-26fe5f8478387dd2 3 ":Join"
-leaf clo-26fe5f8478387dd2 4 ":Get"
-leaf clo-26fe5f8478387dd2 5 ":Assoc"
-leaf clo-26fe5f8478387dd2 6 ":Dissoc"
-leaf clo-26fe5f8478387dd2 7 ":Conj"
-leaf clo-26fe5f8478387dd2 8 ":Seqable"
-leaf clo-26fe5f8478387dd2 9 ":Reducible"
-leaf clo-26fe5f8478387dd2 10 ":Associative"
-leaf clo-26fe5f8478387dd2 11 ":Call"
-leaf clo-26fe5f8478387dd2 12 "clo-25996a81544b8acf"
-leaf clo-26fe5f8478387dd2 13 "reduce"
-leaf clo-26fe5f8478387dd2 14 "identity"
-leaf clo-26fe5f8478387dd2 15 "clo-29b857099df638c1"
-leaf clo-26fe5f8478387dd2 16 "vs.analyzer/ty-pred-in-vars"
-leaf clo-26fe5f8478387dd2 17 "some"
-leaf clo-26fe5f8478387dd2 18 "conj"
-leaf clo-25996a81544b8acf 0 "values-equal"
-leaf clo-25996a81544b8acf 1 "vs.analyzer/ty-vars-walk"
-leaf clo-25996a81544b8acf 2 "into"
-leaf clo-29b857099df638c1 0 "count"
-leaf clo-29b857099df638c1 1 "nth"
-leaf clo-29b857099df638c1 2 "values-equal"
-leaf clo-ba96a3729b8241ed 0 "count"
-leaf clo-ba96a3729b8241ed 1 "nth"
-leaf clo-ba96a3729b8241ed 2 "values-equal"
-leaf clo-ba96a3729b8241ed 3 "conj"
-leaf clo-2f27a07b35529b47 0 "clo-d6eb188271bbff81"
-leaf clo-2f27a07b35529b47 1 "vs.analyzer/ty-vars-walk"
-leaf clo-2f27a07b35529b47 2 "reduce"
-leaf clo-d6eb188271bbff81 0 "count"
-leaf clo-d6eb188271bbff81 1 "nth"
-leaf clo-d6eb188271bbff81 2 "values-equal"
-leaf clo-d6eb188271bbff81 3 "conj"
-inline vs.analyzer/ty-any
-inline vs.analyzer/ty-bind!
-inline vs.analyzer/ty-in?
-inline vs.analyzer/ty-out-ix
-inline vs.analyzer/ty-solve!
+leaf fn 15 "vs.analyzer/ty-exact-mode"
+leaf fn 16 "VS_TYPES_EXACT"
+leaf fn 17 "System/getenv"
+leaf fn 18 "1"
+leaf fn 19 "VS_TYPES_LIVE"
+leaf fn 20 "vs.analyzer/ty-gz-live"
+leaf fn 21 "nth"
+leaf fn 22 "count"
+leaf fn 23 "vs.analyzer/ty-stat"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.analyzer/ty-gz-twins"
+leaf fn 26 "vs.analyzer/ty-unify!"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "vs.analyzer/ty-generalize"
+leaf fn 29 "vs.analyzer/ty-gz-occ"
+leaf fn 30 "vs.analyzer/ty-gz-levels"
+leaf fn 31 "vs.analyzer/ty-gz-kept"
+leaf fn 32 "vs.analyzer/ty-gz-amb"
+leaf fn 33 "vs.analyzer/ty-gz-amb-bind!"
+leaf fn 34 "vs.analyzer/ty-gz-scheme"
+inline vs.analyzer/ty-gz-twins!
+inline vs.analyzer/ty-live?
+inline vs.analyzer/ty-stat-gz!
+inline vs.analyzer/ty-zonk-in
+type 1 [:all [t0] [] [:fn [[[:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t0]] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-generalize" ["body0" "final"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

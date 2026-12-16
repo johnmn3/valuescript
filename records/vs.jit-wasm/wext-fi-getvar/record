@@ -2,7 +2,9 @@ vs-record 1
 name vs.jit-wasm/wext-fi-getvar
 source src/vs/jit_wasm.vs
 span sha256:afa99ba98a2ac11ca3fa82925a32cdf54e427e91f01dfa2829345a250f69d245 27
-module fn fn.wasm sha256:01d9f9317beaeed22172c541b2fb2970ae99980f6dc84be397805c9e2843e3fa 315 kind=1
+module fn fn.wasm sha256:6c929e855a37f41db278bc932101b355e4661bb2e6c4670bd8aeec46197d9d9e 337 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
 cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/wext-fi-getvar" [] [1 :const 21]]
 cost lp c.1 0
@@ -13,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

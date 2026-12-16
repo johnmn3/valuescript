@@ -1,6 +1,4 @@
 deref
-get
-nil?
 vs.analyzer/ty-sub
-vs.analyzer/ty-var?
+vs.analyzer/ty-walk-in
 vs.macros/defn-core

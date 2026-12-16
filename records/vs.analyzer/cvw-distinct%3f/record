@@ -6,8 +6,9 @@ module fn fn.wasm sha256:5fb0451ab3719b95e7b88057652f46b14d54c69356b6fd8db9ce600
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/cvw-distinct?" ["names"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :loop [["j" [9 :any "no-axiom +"]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :recur [16 :any "no-axiom +"]]] [17 :const :other]]] [18 :recur [19 :any "no-axiom +"]] [20 :const :other]] [21 :const :other]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

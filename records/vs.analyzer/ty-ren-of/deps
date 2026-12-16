@@ -1,6 +1,3 @@
-+
-<
-=
-count
-nth
+get
+nil?
 vs.macros/defn-core

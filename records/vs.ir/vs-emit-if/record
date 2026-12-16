@@ -8,8 +8,9 @@ leaf fn 1 "test"
 leaf fn 2 "vs.ir/vs-emit-ir-inner"
 leaf fn 3 "then"
 leaf fn 4 "else"
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.ir/ir-if-create"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.ir/vs-emit-if" ["analyzed"] [1 :call "vs.ir/ir-if-create" [2 :call "vs.ir/vs-emit-ir-inner" [3 :any "op interop-prop"]] [4 :call "vs.ir/vs-emit-ir-inner" [5 :any "op interop-prop"]] [6 :call "vs.ir/vs-emit-ir-inner" [7 :any "op interop-prop"]]]]
 cost none :any 3
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

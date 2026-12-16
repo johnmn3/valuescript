@@ -6,6 +6,7 @@ conj
 contains?
 count
 deref
+get
 mapv
 nil?
 not
@@ -15,11 +16,11 @@ reduce
 some?
 vector?
 vs.analyzer/ty-def-multi
+vs.analyzer/ty-entry-term
+vs.analyzer/ty-env
 vs.analyzer/ty-fn-init-names
 vs.analyzer/ty-name-in?
-vs.analyzer/ty-read
 vs.analyzer/ty-rebind-names
-vs.analyzer/ty-summary
 vs.analyzer/ty-typed-any-scalar?
 vs.analyzer/ty-typed-num-vars
 vs.analyzer/ty-typed-scalar-name

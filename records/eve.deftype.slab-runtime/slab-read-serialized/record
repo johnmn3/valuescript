@@ -43,8 +43,9 @@ leaf fn 16 "vs.core/num-add"
 inline eve.codec/decode
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
+type 1 [:all [t0] [] [:fn [[:nil :long t0] [:any [:arity "vs.core/num-bor" 4]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.deftype.slab-runtime/slab-read-serialized" ["sio" "slab-off" "field-offset"] [1 :let "ser-off" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "slab-off"] [5 :var "field-offset"]] [6 :if [7 :any "no-axiom vs.core/num-not-equals"] [8 :let "data-len" [9 :call "eve.slab-io/read-i32" [10 :var "sio"] [11 :var "ser-off"] [12 :const 0]] [13 :let "raw" [14 :call "eve.slab-io/read-bytes" [15 :var "sio"] [16 :var "ser-off"] [17 :const 4] [18 :var "data-len"]] [19 :call "eve.codec/decode" [20 :var "sio"] [21 :var "raw"]]]] [22 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

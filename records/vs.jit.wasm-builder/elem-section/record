@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/elem-section
 source src/vs/jit/wasm_builder.vs
 span sha256:e50a7d58db3cf1497ec2065d97cf31ec6112be32d1b23714632616df378e9f94 754
-module fn fn.wasm sha256:0219790df86e00c59213c3a09ba818d5e860848fcff75a082b3f42ceb1e3e978 1777 kind=1
+module fn fn.wasm sha256:12c2f6c2dc481c03132f74831c6629125117a7e325fdab015f77b302f552ec04 1863 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 2 "vs.core/rt-drop-own"
@@ -11,10 +11,13 @@ leaf fn 4 "\x02:overflow"
 leaf fn 5 "values-equal"
 leaf fn 6 "nth"
 leaf fn 7 "\x02:ok"
+leaf fn 8 "vs.core/rt-lng-bits"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-uleb
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Join t2 :long :long] [:Seqable t1 t2]] [:fn [[t0 :long t1] :keyword]]]
+typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit.wasm-builder/elem-section" ["mb" "base" "funcidxs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "sz" [4 :any "no-axiom +"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

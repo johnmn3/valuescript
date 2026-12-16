@@ -2,11 +2,13 @@ vs-record 1
 name vs.analyzer-scope/-nameset-probe
 source src/vs/analyzer_scope.vs
 span sha256:fa64df1bc7e4bf4b681504f98936876fd38bc689c64edfe7a1434c0ec95787a4 402
-module fn fn.wasm sha256:5bc6315c0912735863bf309960df4f3aa44ed0588cefc9e0bd4f01432d6121e5 1209 kind=1
+module fn fn.wasm sha256:15300facdc5a554b09b4a1ba543ecaa50407a01ac5301aa490e7b3b145f9ba50 1237 kind=1
 leaf fn 0 "vs.analyzer-scope/-name-hash"
 leaf fn 1 "values-equal"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer-scope/-nameset-probe" ["s" "k"] [1 :let "m" [2 :any "no-axiom -"] [3 :loop [["j" [4 :any "no-axiom bit-and"]]] [5 :let "i" [6 :any "no-axiom +"] [7 :if [8 :any "no-axiom ="] [9 :var "i"] [10 :if [11 :any "no-axiom ="] [12 :var "i"] [13 :recur [14 :any "no-axiom bit-and"]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

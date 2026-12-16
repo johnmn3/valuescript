@@ -2,10 +2,15 @@ vs-record 1
 name vs.core/fr-u64
 source src/vs/core.vs
 span sha256:5fa710a7f16dd48b68fd472bc62d6e67f2f84aa01bae108d4f43f931874538d5 136
-module fn fn.wasm sha256:d9ef0bcfe9d239ebca4d0e19df8f1ba078e50b392ecfdc2638a6af7cb2e33b3f 593 kind=1
+module fn fn.wasm sha256:bbe88e5b2e0920210944863d8570e5f2862b25ddd733cbc55c1c895db1b4028b 733 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str-byte-at"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/fr-u64" ["s" "off"] [1 :loop [["i" [2 :const 7]] ["acc" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :var "acc"] [7 :recur [8 :any "no-axiom -"] [9 :any "no-axiom +"]]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

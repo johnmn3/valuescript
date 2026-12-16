@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ty-seen-hit
+source src/vs/analyzer.vs
+span sha256:a7ef82b29f2bbf5453c4578b985336e99368822d741e07b649339e22dc6cd9b6 271
+module fn fn.wasm sha256:dd04641858294ddc0fd8fa4e7ca8803943470a883aead5d1a2f4600db31c881b 788 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "get"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t0] [:Get t2 t4 t5] [:Join t6 :nil t3] [:Seqable t0 t6] [:Seqable t6 t4]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-seen-hit" ["cur" "m" "dead"] [1 :loop [["j" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "e" [6 :any "no-axiom nth"] [7 :if [8 :if [9 :any "no-axiom ="] [10 :any "no-axiom nil?"] [11 :const :other]] [12 :var "e"] [13 :recur [14 :any "no-axiom +"]]]] [15 :const nil]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

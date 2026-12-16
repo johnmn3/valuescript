@@ -3,8 +3,9 @@ name vs.jit.wasm-builder/-WBCT-TK
 source src/vs/jit/wasm_builder.vs
 span sha256:b00c5f34203a4a53bf73e7a02aab1879dab4be8f10aa6efd2029356406e76c88 25
 module value value.wasm sha256:c31ba7057b24a4d3be95074442779602c3be10819c7745c19e21585678e6b1e9 319 kind=2
+type 1 :long
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit.wasm-builder/-WBCT-TK" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

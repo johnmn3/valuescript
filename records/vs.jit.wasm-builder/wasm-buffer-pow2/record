@@ -2,9 +2,14 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-pow2
 source src/vs/jit/wasm_builder.vs
 span sha256:43d8eb690582fafe6f455561c41a7a0c23e6f9c71907fe1668ff63b86627ca84 189
-module fn fn.wasm sha256:1e4c941235aa9c1abbfe1249cfa51a13d30430285cd6a4f449d077daa2b6f52a 644 kind=1
+module fn fn.wasm sha256:517971c3984f7d87023ba8063eca1790b045e15779e1fc383433bd079db5e39b 782 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] :double]]]
+typed 0 long>double fn$t0
+typed 1 double>double fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-pow2" ["k"] [1 :if [2 :any "no-axiom >="] [3 :loop [["i" [4 :const 0]] ["acc" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom inc"] [10 :any "no-axiom *"]] [11 :var "acc"]]] [12 :loop [["i'1" [13 :const 0]] ["acc'1" [14 :const :other]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom inc"] [19 :any "no-axiom *"]] [20 :var "acc'1"]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-geo-feeds?
 source src/vs/jit_wasm.vs
 span sha256:4d513cf1d221345b65442f54b4f9b973153e58e1ae0d44702b3131a467951c9c 667
-module fn fn.wasm sha256:c3ead93133e1626f6d217a2dc4378267eb3841031bad57d5c2df8dee65bb7d2a 2726 kind=1
+module fn fn.wasm sha256:ed7a189c83ad9bdfe8f582247e773acca26b1f0b2634cbf948533707373a516d 2815 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
@@ -18,14 +18,17 @@ leaf fn 11 "else"
 leaf fn 12 "forms"
 leaf fn 13 "vs.jit-wasm/ir-count"
 leaf fn 14 "body"
+leaf fn 15 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[[:or :nil t0] [:or :nil t1] :long [:or :nil t2]] [:or :boolean :long]]]]
+typed 0 any,any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-rng-geo-feeds?" ["node" "slots" "j" "ec"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :let "slot" [5 :call "vs.jit-wasm/-vnth" [6 :var "slots"] [7 :var "j"]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.jit-wasm/w5-rng-geo-feed?" [11 :call "vs.jit-wasm/w5-recur-arg" [12 :var "node"] [13 :var "j"]] [14 :var "slot"] [15 :var "ec"]] [16 :if [17 :any "no-axiom ="] [18 :let "a" [19 :call "vs.jit-wasm/w5-rng-geo-feeds?" [20 :call "vs.jit-wasm/ir-if-then" [21 :var "node"]] [22 :var "slots"] [23 :var "j"] [24 :var "ec"]] [25 :let "b" [26 :call "vs.jit-wasm/w5-rng-geo-feeds?" [27 :call "vs.jit-wasm/ir-if-else" [28 :var "node"]] [29 :var "slots"] [30 :var "j"] [31 :var "ec"]] [32 :if [33 :let "or__0" [34 :any "no-axiom ="] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "no-axiom ="]]] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :const 1] [43 :var "b"]]]]] [44 :if [45 :any "no-axiom ="] [46 :let "n" [47 :call "vs.jit-wasm/forms-count" [48 :var "node"]] [49 :if [50 :any "no-axiom ="] [51 :const 0] [52 :call "vs.jit-wasm/w5-rng-geo-feeds?" [53 :call "vs.jit-wasm/forms-nth" [54 :var "node"] [55 :any "no-axiom -"]] [56 :var "slots"] [57 :var "j"] [58 :var "ec"]]]] [59 :if [60 :any "no-axiom ="] [61 :call "vs.jit-wasm/w5-rng-geo-feeds?" [62 :call "vs.jit-wasm/ir-body" [63 :var "node"]] [64 :var "slots"] [65 :var "j"] [66 :var "ec"]] [67 :const 0]]]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

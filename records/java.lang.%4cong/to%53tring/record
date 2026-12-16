@@ -30,8 +30,9 @@ leaf fn.1 9 "\x02:cause"
 leaf fn.1 10 "vs.core/rt-kvmap-own"
 leaf fn.1 11 "throw-error"
 leaf fn.1 12 "java.lang.Number/integral->string"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37] [[:Arith :add t3 t4 t5] [:Arith :add t6 t7 t8] [:Arith :div [:or :nil t0] :long t9] [:Arith :div [:or :nil t1] :long t10] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t15 :long t3] [:Arith :mul t16 :long t6] [:Arith :mul t17 t18 t19] [:Arith :mul t20 t18 t21] [:Arith :mul t22 t18 t23] [:Arith :mul t24 t18 t25] [:Arith :quot t10 :long t27] [:Arith :quot t28 t18 t17] [:Arith :quot t29 t18 t22] [:Arith :quot t5 t18 t20] [:Arith :quot t8 t18 t24] [:Arith :quot t9 :long t26] [:Arith :sub [:or :nil t0] t12 t32] [:Arith :sub [:or :nil t1] t14 t33] [:Arith :sub t26 :long t30] [:Arith :sub t27 :long t31] [:Arith :sub t28 t19 t15] [:Arith :sub t29 t23 t16] [:Arith :sub t5 t21 :long] [:Arith :sub t8 t25 :long] [:Join :long t2 t18] [:Join :nil t17 t28] [:Join :nil t20 t4] [:Join :nil t22 t29] [:Join :nil t24 t7] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t11 t32] t34] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t13 t33] t35] [:Join t30 t26 t11] [:Join t31 t27 t13] [:Seqable t34 t36] [:Seqable t35 t37]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] t2] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.Long/toString" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
