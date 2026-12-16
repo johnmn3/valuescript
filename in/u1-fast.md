@@ -357,3 +357,15 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
   files against pair-c4's, then the universe mint on/off/off/on (bar 4 twice an arm, alternated), about 80 min.
 - blocked: nothing
 - needs from C: nothing; still branching from ed63d208fcb until "landed" is posted
+
+## 8:51 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 12801ae660, pushed
+- step: bar 4 on pair-c5 6907cddd019b30a8 (four universe mints, on/off/off/on, each alone; done about 9:50 PM ET)
+- moved, measured on 6907cddd019b30a8:
+  - bar 1 (jit_wasm.vs first 500 forms, five runs an arm): on 55.1 s / off 52.4 s by the minimums = +5.3%; medians +4.2%.
+    Before (pair f6a16424fb6281cb): on 907.4 s, off 53.1 s.
+  - bar 2: 0 rows over 50 ms by the minimums (largest w5-collect-pairs +49.2 ms); w5-rung-test? +17.5 ms (was 561.4 s),
+    w5-rung-test-shape? +13.7 ms (was 52.8 s), w5-rung-intfold? +7.8, w5-rung-nilfold? +7.5.
+  - bar 3, texts: the default trace texts of the five files equal pair a00639307465ef2a's, 0 of 1,347 differ.
+- running: the mints. Then the exact-rules texts against the before pair, the u1 tests, the bar 2 copies.
+- blocked: nothing
+- needs from C: nothing; still branching from ed63d208fcb until "landed" is posted
