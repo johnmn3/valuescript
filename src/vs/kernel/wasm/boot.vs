@@ -13205,6 +13205,12 @@
          (wasm/set! r (st_find L kp kl 5 -1))
          (wasm/when (wasm/zero? r) (wasm/return -1))
          (wasm/i32-load r :offset 8)))
+     ;; the function the first row of key [$kp, $kp+$kl) and $kind names (any n: 1 a member, 3 an override), or -1
+     (wasm/defn- lk_rowfi {:raw-memory true} [L kp kl kind]
+       (wasm/let [r 0]
+         (wasm/set! r (st_find L kp kl kind -1))
+         (wasm/when (wasm/zero? r) (wasm/return -1))
+         (wasm/i32-load r :offset 8)))
      ;; the type (i32 x $k) -> i32 -> its type index ($lk_typeidx)
      (wasm/defn- lk_ityp {:raw-memory true} [L k]
        (wasm/let [t 0 j 0]
@@ -13241,7 +13247,8 @@
        (wasm/when (wasm/not= (wasm/i32-load8-u d :offset 26) 97) (wasm/return 0))   ;; 'a'
        (wasm/bit-or (wasm/= (wasm/i32-load8-u d :offset 25) 118) (wasm/= (wasm/i32-load8-u d :offset 25) 119)))   ;; 'v' 'w'
      (wasm/defn- lk_dredef {:raw-memory true} [L i n]
-       (wasm/let [c 0 a 0 k 0 rv 0 w 0 f 0 ty 0 j 0 b 0 d 0 lab 0 fi 0 na 0 r 0 cl 0 lq 0 ff -1 p 0 vr 0 pk -1 rs 0 ra -1 pp 0 vx -1]
+       (wasm/let [c 0 a 0 k 0 rv 0 w 0 f 0 ty 0 j 0 b 0 d 0 lab 0 fi 0 na 0 r 0 cl 0 lq 0 ff -1 p 0 vr 0 pk -1 rs 0 ra -1 pp 0 vx -1
+                  ab 0 a2 -1 an -1 au -1 av -1 ap2 0]
          (wasm/when (wasm/>u n 8) (wasm/return -1))
          ;; D9-16: an OPTED def's stream site (^:dynamic / ^:redef, $lk_defvar) takes the PACKED route past 3 too (4 … 8, below);
          ;; any other stream site past 3 keeps `:direct`'s binding, `:redef` links included, as before D9-16 (D10-19 F2)
@@ -13280,6 +13287,34 @@
            (wasm/i64-store k (wasm/i64-const "0x61702d6665646572"))   ;; "redef-pa"
            (wasm/i32-store16 k 27491 :offset 8)   ;; "ck"
            (wasm/set! pk (lk_legfi L k 10)))
+         ;; K6: THE MEMBER'S VAR ROUTE PAST THREE (i < 0, not rest-shaped) is Clojure's call over the args: the Var's value
+         ;; applied by the core's own `apply` (vs.core/prog--apply--2) to the args in one vector (rt-accnew, rt-accpush per
+         ;; arg, rt-accvec) — apply's rule for every value: a 'vfn ', an 'afn ', a closure's packed entry and a CORE fn value
+         ;; by its own spread (str, the fold names, the spread kinds). MEASURED before (the dev image of ab6fdf40b64, THE
+         ;; SESSION, `vs run`, scratchpad rec15): `cohost.core/str` is `(def str clojure.core/str)`, the image's core fn
+         ;; value; `(str "a" "b" "c" "d")` in a loaded record reached this member at n 4, apply-value-1 of the 'pak ' → the
+         ;; name's packed arm ($lk_pkarm), which has no arm for a core fn value past three args → "Wrong number of args (4)
+         ;; passed to a fn" at 4, 5, 6 and 8 args, while 2, 3 and 9 args (no member) and `(apply str …)` answered; every
+         ;; core alias cohost.core defines (pr-str, print-str, …) the same. A template without the four rows keeps the
+         ;; packed route
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (wasm/>u n 3)) (wasm/zero? rs))
+           (wasm/set! ab (lk_alloc L 24))
+           (wasm/i64-store ab (wasm/i64-const "0x2f65726f632e7376"))   ;; "vs.core/"
+           (wasm/i64-store ab (wasm/i64-const "0x70612d2d676f7270") :offset 8)   ;; "prog--ap"
+           (wasm/i32-store ab 762932336 :offset 16)   ;; "ply-"
+           (wasm/i32-store16 ab 12845 :offset 20)   ;; "-2"
+           (wasm/set! a2 (lk_rowfi L ab 22 1))
+           (wasm/i64-store ab (wasm/i64-const "0x656e6363612d7472") :offset 8)   ;; "rt-accne"
+           (wasm/i32-store8 ab 119 :offset 16)   ;; "w"
+           (wasm/set! an (lk_rowfi L ab 17 3))
+           (wasm/i64-store ab (wasm/i64-const "0x75706363612d7472") :offset 8)   ;; "rt-accpu"
+           (wasm/i32-store16 ab 26739 :offset 16)   ;; "sh"
+           (wasm/set! au (lk_rowfi L ab 18 3))
+           (wasm/i64-store ab (wasm/i64-const "0x65766363612d7472") :offset 8)   ;; "rt-accve"
+           (wasm/i32-store8 ab 99 :offset 16)   ;; "c"
+           (wasm/set! av (lk_rowfi L ab 17 3))
+           (wasm/set! ap2 (wasm/bit-and (wasm/bit-and (wasm/>= a2 0) (wasm/>= an 0))
+                            (wasm/bit-and (wasm/>= au 0) (wasm/>= av 0)))))
          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/<=u n 3) (wasm/zero? rs)) (wasm/bit-or (wasm/< rv 0) (wasm/< w 0)))
            (wasm/return -1))
          (wasm/set! vr (wasm/if rs (wasm/bit-and (wasm/>= rv 0) (wasm/>= pk 0))
@@ -13347,29 +13382,48 @@
            (wasm/set! d (wasm/+ d 2))
            (wasm/i32-store8 d 32)   ;; local.get v
            (wasm/set! d (put_u (wasm/+ d 1) (wasm/+ n 1)))
-           (wasm/when pp   ;; the packed call: i32.const n, then the n args and zeros to eight into redef-pack
-             (wasm/i32-store8 d 65)
-             (wasm/set! d (put_s (wasm/+ d 1) n)))
-           (wasm/set! j 0)
-           (wasm/block ad
-             (wasm/loop al
-               (wasm/br-if ad (wasm/>=u j n))
-               (wasm/i32-store8 d 32)
-               (wasm/set! d (put_u (wasm/+ d 1) j))
-               (wasm/set! j (wasm/+ j 1))
-               (wasm/br al)))
-           (wasm/when pp
-             (wasm/block zd
-               (wasm/loop zl
-                 (wasm/br-if zd (wasm/>=u j 8))
-                 (wasm/i32-store16 d 65)   ;; i32.const 0: 41 00
-                 (wasm/set! d (wasm/+ d 2))
-                 (wasm/set! j (wasm/+ j 1))
-                 (wasm/br zl)))
-             (wasm/i32-store8 d 16)   ;; call redef-pack
-             (wasm/set! d (put_u (wasm/+ d 1) pk)))
-           (wasm/i32-store8 d 16)   ;; call apply-value-n (u.W1 past 3) · D10-59: redef-apply-rest for a rest-shaped def
-           (wasm/set! d (put_u (wasm/+ d 1) (wasm/if rs ra w)))
+           (wasm/if ap2
+             (wasm/do   ;; K6 (above): apply--2(v, rt-accvec(rt-accpush(… rt-accpush(rt-accnew(), a0) …, an-1)))
+               (wasm/i32-store8 d 16)   ;; call rt-accnew
+               (wasm/set! d (put_u (wasm/+ d 1) an))
+               (wasm/set! j 0)
+               (wasm/block bd
+                 (wasm/loop bl
+                   (wasm/br-if bd (wasm/>=u j n))
+                   (wasm/i32-store8 d 32)   ;; local.get j
+                   (wasm/set! d (put_u (wasm/+ d 1) j))
+                   (wasm/i32-store8 d 16)   ;; call rt-accpush
+                   (wasm/set! d (put_u (wasm/+ d 1) au))
+                   (wasm/set! j (wasm/+ j 1))
+                   (wasm/br bl)))
+               (wasm/i32-store8 d 16)   ;; call rt-accvec
+               (wasm/set! d (put_u (wasm/+ d 1) av))
+               (wasm/i32-store8 d 16)   ;; call vs.core/prog--apply--2
+               (wasm/set! d (put_u (wasm/+ d 1) a2)))
+             (wasm/do
+               (wasm/when pp   ;; the packed call: i32.const n, then the n args and zeros to eight into redef-pack
+                 (wasm/i32-store8 d 65)
+                 (wasm/set! d (put_s (wasm/+ d 1) n)))
+               (wasm/set! j 0)
+               (wasm/block ad
+                 (wasm/loop al
+                   (wasm/br-if ad (wasm/>=u j n))
+                   (wasm/i32-store8 d 32)
+                   (wasm/set! d (put_u (wasm/+ d 1) j))
+                   (wasm/set! j (wasm/+ j 1))
+                   (wasm/br al)))
+               (wasm/when pp
+                 (wasm/block zd
+                   (wasm/loop zl
+                     (wasm/br-if zd (wasm/>=u j 8))
+                     (wasm/i32-store16 d 65)   ;; i32.const 0: 41 00
+                     (wasm/set! d (wasm/+ d 2))
+                     (wasm/set! j (wasm/+ j 1))
+                     (wasm/br zl)))
+                 (wasm/i32-store8 d 16)   ;; call redef-pack
+                 (wasm/set! d (put_u (wasm/+ d 1) pk)))
+               (wasm/i32-store8 d 16)   ;; call apply-value-n (u.W1 past 3) · D10-59: redef-apply-rest for a rest-shaped def
+               (wasm/set! d (put_u (wasm/+ d 1) (wasm/if rs ra w)))))
            (wasm/i32-store8 d 5)   ;; else
            (wasm/set! d (wasm/+ d 1)))
          ;; THE MEMBER'S CANONICAL NAME (i < 0): a loaded record's name is the session's own leaf, never the pair's baked one,
