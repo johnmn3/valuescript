@@ -1728,6 +1728,37 @@ files keep theirs. Measured on that pair, passed/failed:
 63 s. The cold-against-warm split is measured separately. Each docstring's "Red today" now reads "Red until landing #19".
 The text below is the plan as written while the files were red.
 
+**The suite's run bound times the native build on a cold box (C's order, 2026-12-16, for #20).**
+
+Measured on pair a0388bd686e1352b (4 CPUs, load 0.6–1.9, nothing else running), with
+`VS_TEST_TIMEOUT=600 bin/vs test -v u3_effect_rows_test`. "Compile" runs from the start to the module's mtime, which
+vs-aot's `.sha` entry records; "run" runs from there to the end.
+
+| run | compile | run |
+| --- | --- | --- |
+| warm | 52.9 s | 3.1 s |
+| cold (only this file's cache entries moved aside) | 60.4 s | 139.5 s |
+| warm again | 58.0 s | 3.7 s |
+
+In the cold run the module's native build fell inside the run: 513 C texts, 418 objects and a 27.8 MB `module.so`,
+about 136 of the 139.5 s.
+
+The producer is `src/vs/main/test.vs`:
+- It chose the run's argv before any build. On the interpreter tier (the default) the argv is
+  `vs-interp --promote`, whose background build is timed by the run's bound (`ftmo`).
+- The vs-aot branch's pre-build under the compile bound (`ctmo`) ran only when that argv was already vs-aot.
+- vs-interp does not wait for its build (`src/engine/aot/vs-interp.c` engine_build: "it outlives a program that ends
+  first"). So the 136 s was the interpreted run, starved by the build beside it.
+
+The fix: test.vs builds the module's native object under the compile bound BEFORE the argv is chosen. It does so on
+every tier except a file whose marker asks for `interp` (none does today). program-argv's WARM IS NATIVE then runs it
+natively from its start, as on a warm box. A build that fails leaves the module unbuilt, and the interpreter tier runs
+it as before.
+
+The pin is this table taken again on the fixed front: the cold run's run part under 120 s, the compile unchanged. The
+native build becomes a third phase, under the compile bound. `test.vs` is a row of `src/vs/main/front.sources`, so the
+fix changes the packs; it is in #20's frozen list.
+
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |
 | `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: twenty leaf callers' lines exactly — readers, an element, a new string, a new builder, a push, a seal, a builder pushed and sealed in one frame, a leaf handed to `mapv`, and core.vs's kernel rows (a constant, a test, a sum, an item, an assoc, a concatenation, the bridge's concatenation, a seq from an index, a new atom) — and a call through `vs.core/rt-call1`'s `:latent` `#{0}` with no `:any`; `a-bare-leaf-reads-its-namespaces-row`: a bare `make-vector` noted in `vs.analyzer` reads `vs.analyzer/make-vector`'s row, and in another namespace is `any`; `a-bare-core-leaf-reads-vs-cores-row`: the same for a bare `rt-passoc` in `vs.core` | steps 2, 4, 5 |
