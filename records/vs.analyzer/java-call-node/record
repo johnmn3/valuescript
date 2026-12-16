@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/java-call-node" ["fname" "lead" "form" "start" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "start"]] ["acc" [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/reader-accum-new"] [7 :var "lead"]]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.analyzer/reader-accum-push" [13 :var "acc"] [14 :call "vs.analyzer/vs-analyze-child" [15 :any "no-axiom form-nth"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"] [19 :var "i"]]]] [20 :call "vs.analyzer/make-call-node" [21 :call "vs.analyzer/make-var-node" [22 :call "vs.analyzer/__vs-internId" [23 :var "fname"]] [24 :var "fname"]] [25 :call "vs.analyzer/form-vec" [26 :var "acc"]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

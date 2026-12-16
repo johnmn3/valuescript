@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-agg-pmap-head?" ["h" "locals" "macroheads" "defs" "qprefix"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "ns" [4 :any "no-axiom reader-symbol-ns"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "and__0" [9 :call "vs.macros/-val-eq" [10 :var "nm"] [11 :const :other]] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :let "or__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :call "vs.macros/-val-eq" [21 :var "ns"] [22 :const :other]]]] [23 :if [24 :var "and__1"] [25 :let "and__2" [26 :any "no-axiom not"] [27 :if [28 :var "and__2"] [29 :let "and__3" [30 :any "no-axiom not"] [31 :if [32 :var "and__3"] [33 :any "no-axiom not"] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :const :other] [39 :const :other]]]] [40 :const :other]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

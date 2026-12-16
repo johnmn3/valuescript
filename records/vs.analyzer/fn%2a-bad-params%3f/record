@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/fn*-bad-params?" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i0" [4 :if [5 :if [6 :any "no-axiom >"] [7 :any "no-axiom reader-symbol?"] [8 :const :other]] [9 :const 2] [10 :const 1]] [11 :if [12 :any "no-axiom >="] [13 :const :other] [14 :if [15 :any "no-axiom form-vector?"] [16 :call "vs.analyzer/fn*-params-bad?" [17 :any "no-axiom form-nth"]] [18 :loop [["i" [19 :var "i0"]]] [20 :if [21 :any "no-axiom <"] [22 :let "a" [23 :any "no-axiom form-nth"] [24 :if [25 :if [26 :any "no-axiom form-list?"] [27 :if [28 :any "no-axiom >"] [29 :call "vs.analyzer/fn*-params-bad?" [30 :any "no-axiom form-nth"]] [31 :const :other]] [32 :const :other]] [33 :const :other] [34 :recur [35 :any "no-axiom +"]]]] [36 :const :other]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

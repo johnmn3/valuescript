@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/materialise-text!" ["dt"] [1 :let "cell" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "cur" [4 :any "no-axiom vs.core/rt-atom-peek"] [5 :if [6 :any "no-axiom vs.core/prog--string?--1"] [7 :var "cur"] [8 :let "leaf" [9 :any "no-axiom vs.core/fr-materialise-text"] [10 :if [11 :any "no-axiom vs.core/prog--compare-and-set!--3"] [12 :var "leaf"] [13 :let "w" [14 :any "no-axiom vs.core/rt-atom-peek"] [15 :if [16 :any "no-axiom vs.core/prog--string?--1"] [17 :var "w"] [18 :var "leaf"]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

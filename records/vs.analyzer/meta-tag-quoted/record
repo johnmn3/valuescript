@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/meta-tag-quoted" ["m"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom form-nth"] [10 :let "v" [11 :any "no-axiom form-nth"] [12 :recur [13 :any "no-axiom +"] [14 :call "vs.analyzer/reader-accum-push" [15 :call "vs.analyzer/reader-accum-push" [16 :var "acc"] [17 :var "k"]] [18 :if [19 :let "and__0" [20 :any "no-axiom reader-keyword?"] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :any "no-axiom ="] [25 :if [26 :var "and__1"] [27 :any "no-axiom reader-symbol?"] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :call "vs.analyzer/make-list" [31 :call "vs.analyzer/accumulator-2" [32 :call "vs.analyzer/reader-symbol" [33 :const :other]] [34 :var "v"]]] [35 :var "v"]]]]]] [36 :call "vs.analyzer/reader-map" [37 :var "acc"]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

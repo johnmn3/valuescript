@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/rd-text-rewrite" ["form" "ns"] [1 :let "tnm" [2 :any "no-axiom reader-symbol-name"] [3 :if [4 :if [5 :call "vs.analyzer-scope/nsc-defs-has?" [6 :var "ns"] [7 :var "tnm"]] [8 :const :other] [9 :if [10 :call "vs.analyzer/rd-binders-ok?" [11 :var "ns"]] [12 :call "vs.analyzer/rd-earlier-reads?" [13 :var "tnm"]] [14 :const :other]]] [15 :any "op do"] [16 :any "op do"]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

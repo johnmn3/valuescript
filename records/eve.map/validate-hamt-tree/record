@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.map/validate-hamt-tree" ["sio" "root-off"] [1 :let "visited" [2 :any "no-axiom clojure.core/volatile!"] [3 :let "errors" [4 :any "no-axiom clojure.core/volatile!"] [5 :let "node-count" [6 :any "no-axiom clojure.core/volatile!"] [7 :let "max-depth" [8 :any "no-axiom clojure.core/volatile!"] [9 :let "max__h8" [10 :any "op var"] [11 :let "conj__h8" [12 :any "op var"] [13 :let "inc__h8" [14 :any "op var"] [15 :loop [["queue" [16 :any "vector-items"]]] [17 :if [18 :any "no-axiom empty?"] [19 :any "no-axiom vs.core/rt-kvmap-own"] [20 :let "vec__0" [21 :any "no-axiom first"] [22 :let "off" [23 :any "no-axiom clojure.core/nth"] [24 :let "depth" [25 :any "no-axiom clojure.core/nth"] [26 :let "rest-queue" [27 :any "no-axiom rest"] [28 :any "op do"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

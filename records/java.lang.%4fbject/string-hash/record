@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.lang.Object/string-hash" ["s"] [1 :let "par__f1" [2 :fn []] [3 :let "par__i1" [4 :const 0] [5 :let "par__s1" [6 :var "s"] [7 :let "par__q1" [8 :fn []] [9 :if [10 :if [11 :any "no-axiom vs.core/prog-h-worker?"] [12 :const nil] [13 :if [14 :any "no-axiom <"] [15 :const nil] [16 :if [17 :any "no-axiom vs.core/prog-h-fold-counted?"] [18 :any "no-axiom <"] [19 :const nil]]]] [20 :any "no-axiom vs.core/prog-h-fold-site"] [21 :any "op call"]]]]]]]
 cost none :any 11
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

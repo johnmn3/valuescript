@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer-scope/nsc-refer-ns!" ["ctx" "nm" "only" "exclude"] [1 :let "cp" [2 :call "vs.analyzer-scope/carried-publics" [3 :var "nm"]] [4 :let "src" [5 :if [6 :any "no-axiom nil?"] [7 :call "vs.analyzer-scope/nsc-registered" [8 :var "nm"]] [9 :const nil]] [10 :let "ds" [11 :if [12 :any "no-axiom nil?"] [13 :const 0] [14 :call "vs.analyzer-scope/frame-slot-offset" [15 :call "vs.analyzer-scope/-nx" [16 :var "src"]] [17 :const 2]]] [18 :let "n" [19 :if [20 :any "no-axiom not"] [21 :any "no-axiom count"] [22 :if [23 :any "no-axiom ="] [24 :const 0] [25 :call "vs.analyzer-scope/frame-count" [26 :var "ds"]]]] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :any "op do"] [32 :const nil]]]]]]]]
 cost none :callee 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

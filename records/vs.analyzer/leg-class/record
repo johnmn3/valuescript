@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/leg-class" ["sns" "c" "ns"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :call "vs.analyzer-scope/nsc-defs-has?" [7 :var "ns"] [8 :any "no-axiom str"]] [9 :var "and__0"]]] [10 :var "c"] [11 :if [12 :let "and__0'1" [13 :any "no-axiom ="] [14 :if [15 :var "and__0'1"] [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :any "no-axiom ="] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :let "or__2" [27 :any "no-axiom ="] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :any "no-axiom ="] [33 :if [34 :var "or__3"] [35 :var "or__3"] [36 :any "no-axiom ="]]]]]]]]] [37 :var "and__0'1"]]] [38 :any "no-axiom str"] [39 :const nil]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

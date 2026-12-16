@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ty-self-call" ["cx" "ats"] [1 :let "ars" [2 :any "no-axiom get"] [3 :let "k" [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :call "vs.analyzer/ty-arity-pick" [8 :any "no-axiom get"] [9 :any "no-axiom count"]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom some?"] [14 :call "vs.analyzer/ty-apply-fn!" [15 :any "no-axiom get"] [16 :var "ats"] [17 :const :other]] [18 :call "vs.analyzer/ty-any" [19 :any "vector-items"]]] [20 :let "sch" [21 :any "no-axiom get"] [22 :if [23 :any "no-axiom some?"] [24 :let "inst" [25 :call "vs.analyzer/ty-inst" [26 :var "sch"]] [27 :let "r" [28 :call "vs.analyzer/ty-apply-fn!" [29 :any "no-axiom nth"] [30 :var "ats"] [31 :const :other]] [32 :any "op do"]]] [33 :call "vs.analyzer/ty-apply-fn!" [34 :any "vector-items"] [35 :var "ats"] [36 :const :other]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

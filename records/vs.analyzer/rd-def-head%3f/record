@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/rd-def-head?" ["form"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "t" [9 :any "no-axiom form-nth"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "no-axiom nil?"] [15 :any "no-axiom ="] [16 :const :other]] [17 :const :other]] [18 :if [19 :if [20 :any "no-axiom reader-symbol?"] [21 :any "no-axiom nil?"] [22 :const :other]] [23 :any "no-axiom not"] [24 :const :other]] [25 :const :other]]]] [26 :const :other]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

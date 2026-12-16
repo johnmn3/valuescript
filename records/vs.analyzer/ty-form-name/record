@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ty-form-name" ["f" "ns-name" "i"] [1 :let "x" [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :const nil]] [9 :if [10 :if [11 :any "no-axiom some?"] [12 :any "no-axiom reader-symbol?"] [13 :const :other]] [14 :any "no-axiom str"] [15 :any "no-axiom str"]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

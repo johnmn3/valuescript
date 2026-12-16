@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/f1-qname" ["s" "ns"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "sn" [4 :any "no-axiom reader-symbol-ns"] [5 :if [6 :any "no-axiom nil?"] [7 :if [8 :call "vs.analyzer-scope/nsc-defs-has?" [9 :var "ns"] [10 :var "nm"]] [11 :any "no-axiom str"] [12 :let "r" [13 :call "vs.analyzer-scope/nsc-resolve-refer" [14 :var "ns"] [15 :var "nm"]] [16 :if [17 :any "no-axiom nil?"] [18 :if [19 :call "vs.analyzer-scope/nsc-core-referred?" [20 :var "ns"] [21 :var "nm"]] [22 :any "no-axiom str"] [23 :const nil]] [24 :call "vs.analyzer/f1-core-qnorm" [25 :var "r"]]]]] [26 :if [27 :any "no-axiom ="] [28 :const nil] [29 :let "a" [30 :call "vs.analyzer-scope/nsc-resolve-alias" [31 :var "ns"] [32 :var "sn"]] [33 :let "t" [34 :if [35 :any "no-axiom nil?"] [36 :var "sn"] [37 :var "a"]] [38 :any "no-axiom str"]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

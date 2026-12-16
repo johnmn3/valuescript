@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/compare-chain" ["op" "xs"] [1 :let "x0" [2 :call "vs.macros/-fnth" [3 :var "xs"] [4 :const 0]] [5 :if [6 :call "vs.macros/-cmp-inline?" [7 :var "x0"]] [8 :call "vs.macros/-cmp-and" [9 :call "vs.macros/compare-clauses" [10 :var "op"] [11 :var "xs"] [12 :const 1] [13 :var "x0"] [14 :const 0]]] [15 :let "t" [16 :call "vs.macros/tmp-sym" [17 :const :other] [18 :const 0]] [19 :call "vs.macros/-list3" [20 :call "vs.macros/-sym" [21 :const :other]] [22 :call "vs.macros/-vec2" [23 :var "t"] [24 :var "x0"]] [25 :call "vs.macros/-cmp-and" [26 :call "vs.macros/compare-clauses" [27 :var "op"] [28 :var "xs"] [29 :const 1] [30 :var "t"] [31 :const 1]]]]]]]]
 cost none :callee 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

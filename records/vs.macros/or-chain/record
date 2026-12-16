@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/or-chain" ["forms" "i" "n"] [1 :if [2 :call "vs.macros/-val-eq" [3 :any "no-axiom -"] [4 :const 1]] [5 :call "vs.macros/-fnth" [6 :var "forms"] [7 :var "i"]] [8 :let "tmp" [9 :call "vs.macros/tmp-sym" [10 :const :other] [11 :var "n"]] [12 :call "vs.macros/-list3" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :call "vs.macros/-vec2" [16 :var "tmp"] [17 :call "vs.macros/-fnth" [18 :var "forms"] [19 :var "i"]]] [20 :call "vs.macros/-list4" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :var "tmp"] [24 :var "tmp"] [25 :call "vs.macros/or-chain" [26 :var "forms"] [27 :any "no-axiom +"] [28 :any "no-axiom +"]]]]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

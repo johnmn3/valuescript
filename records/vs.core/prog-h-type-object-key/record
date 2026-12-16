@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-type-object-key" ["nm"] [1 :let "k" [2 :any "no-axiom vs.core/rt-str-find-last"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/prog-h-class-key"] [6 :let "pkg" [7 :any "no-axiom vs.core/rt-ssub"] [8 :let "q" [9 :any "no-axiom vs.core/rt-scat"] [10 :let "a" [11 :any "no-axiom vs.core/rt-var-find"] [12 :if [13 :any "no-axiom vs.core/prog-h-host-pkg?"] [14 :any "no-axiom vs.core/prog-h-class-key"] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :any "no-axiom vs.core/prog-h-class-key"] [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :any "no-axiom vs.core/prog-h-class-key"] [21 :var "q"]]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

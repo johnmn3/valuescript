@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog-h-cs-ws" ["s" "n" "start" "end?"] [1 :loop [["i" [2 :var "start"]] ["last" [3 :var "start"]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :any "no-axiom vs.core/prog-h-cs-char-at"] [8 :let "w" [9 :any "no-axiom vs.core/rt-strlen"] [10 :let "ws" [11 :any "no-axiom vs.core/prog-h-cs-ws-cp?"] [12 :if [13 :var "end?"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :var "ws"] [18 :var "last"] [19 :any "no-axiom +"]]] [20 :if [21 :var "ws"] [22 :recur [23 :any "no-axiom +"] [24 :var "last"]] [25 :var "i"]]]]]] [26 :if [27 :var "end?"] [28 :var "last"] [29 :var "n"]]]]]
 cost none :any 5
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

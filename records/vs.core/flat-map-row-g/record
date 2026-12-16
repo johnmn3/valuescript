@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/flat-map-row-g" ["i" "g"] [1 :let "b" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "vo" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "ow" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "nc" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "d" [10 :any "no-axiom +"] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :loop [["j" [14 :const 0]] ["v" [15 :op "vector" []]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom vs.core/rt-vconj"]] [21 :var "v"]]] [22 :any "no-axiom vs.core/flat-map-rec"]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

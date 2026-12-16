@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/view-type-ok?" ["form" "field-vec" "mut" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :any "no-axiom not"] [5 :const :other]] [6 :let "names" [7 :call "vs.analyzer/leg-field-names" [8 :var "field-vec"]] [9 :let "hints" [10 :call "vs.analyzer/native-field-hints" [11 :var "field-vec"]] [12 :let "n" [13 :any "no-axiom form-count"] [14 :if [15 :if [16 :any "no-axiom >"] [17 :any "no-axiom ="] [18 :const :other]] [19 :if [20 :loop [["i" [21 :const 0]]] [22 :if [23 :any "no-axiom <"] [24 :let "h" [25 :any "no-axiom form-nth"] [26 :if [27 :if [28 :any "no-axiom nil?"] [29 :const :other] [30 :any "no-axiom ="]] [31 :recur [32 :any "no-axiom +"]] [33 :const :other]]] [34 :const :other]]] [35 :any "no-axiom not"] [36 :const :other]] [37 :const :other]]]]] [38 :const :other]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

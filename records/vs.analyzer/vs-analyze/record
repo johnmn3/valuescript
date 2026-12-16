@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-analyze" ["form" "scope" "ns" "opts"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :if [5 :any "no-axiom form-list?"] [6 :any "no-axiom nil?"] [7 :const :other]] [8 :const :other]] [9 :let "tn" [10 :call "vs.analyzer/f1-top-name" [11 :var "form"]] [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/vs-analyze-root" [15 :var "form"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"]] [19 :any "op do"]]] [20 :call "vs.analyzer/vs-analyze-root" [21 :var "form"] [22 :var "scope"] [23 :var "ns"] [24 :var "opts"]]]]
 cost none :any 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

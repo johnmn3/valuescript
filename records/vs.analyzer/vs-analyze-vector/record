@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-analyze-vector" ["form" "scope" "ns" "opts"] [1 :if [2 :if [3 :call "vs.analyzer/tuple-force?" [4 :var "form"] [5 :var "ns"]] [6 :const :other] [7 :call "vs.analyzer/tuple-lit?" [8 :var "form"] [9 :var "ns"]]] [10 :call "vs.analyzer/vs-analyze" [11 :call "vs.analyzer/tuple-lit-form" [12 :var "form"]] [13 :var "scope"] [14 :var "ns"] [15 :var "opts"]] [16 :if [17 :call "vs.analyzer/tuple-force?" [18 :var "form"] [19 :var "ns"]] [20 :any "op do"] [21 :let "n" [22 :any "no-axiom form-count"] [23 :let "items" [24 :call "vs.analyzer/reader-accum-new"] [25 :let "t" [26 :any "no-axiom deref"] [27 :any "op do"]]]]]]]
 cost none :callee 3
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

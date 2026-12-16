@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.thread.task/ordinal" ["a" "b"] [1 :loop [["x" [2 :any "no-axiom seq"]] ["y" [3 :any "no-axiom seq"]]] [4 :if [5 :let "and__0" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom nil?"] [10 :var "and__0"]]] [11 :const 0] [12 :if [13 :any "no-axiom nil?"] [14 :const -1] [15 :if [16 :any "no-axiom nil?"] [17 :const 1] [18 :let "c" [19 :any "no-axiom compare"] [20 :if [21 :any "no-axiom vs.core/num-zero?"] [22 :recur [23 :any "no-axiom next"] [24 :any "no-axiom next"]] [25 :var "c"]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1

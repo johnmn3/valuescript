@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/async-core" ["done" "body"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-form-into" [3 :call "vs.macros/-vec2" [4 :call "vs.macros/-sym" [5 :const :other]] [6 :call "vs.macros/-vec2" [7 :var "done"] [8 :call "vs.macros/-list3" [9 :call "vs.macros/-sym" [10 :const :other]] [11 :call "vs.macros/-vec0"] [12 :const nil]]]] [13 :var "body"]]]]
 cost none :callee 4
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
+minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
