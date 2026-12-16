@@ -1,3 +1,4 @@
+<
 =
 assoc
 clojure.core/<
@@ -13,6 +14,7 @@ deref
 first
 get
 inc
+nil?
 not
 nth
 reduce
