@@ -16695,9 +16695,17 @@
      ;; name's packed caller calls the raw row by that leaf, while the defn's record is named N). MEASURED before (2026-11-24,
      ;; the probe dev image aad0f92de62849c2, `session exec lazy`): `(defn v2 [a b & xs] …)` then, a later request,
      ;; `(v2 1 2 3 4)` threw `\x01vauser/v2` — the call's only leaf named no pending definition, so v2 was never framed
+     ;; … and the other way: $d is N's rest arm 0x01"va"+N and $v names N. A served multi-arity defn with a rest arm is two
+     ;; records — N (its fixed arities) and 0x01"va"+N (the rest arm, which joins N's arms when it loads, program_runtime.vs
+     ;; $lr_publish) — and a call names N alone, so the arm stayed pending: the Var held the fixed arities only and a call
+     ;; past them threw. MEASURED before (K6, dev image 75f1b14ad69faaa1-17b8dbaecf881e87, a defmacro's body in THE
+     ;; SESSION): `(+ 1 2 3)` and `(str "a" "b" "c" "d")` threw "Wrong number of args (3)" / "(4)" — cohost.core/+'s
+     ;; arm `[x y & more]` (its record m11642) emitted and never loaded; instaparse.cfg/cfg, clout.core/route-parser and
+     ;; ring.util.parsing/re-value trapped at load in usermanager's compile
      (wasm/defn- ses_nmatch [d v]
        (wasm/bit-or (wasm/bit-or (ses_teq d 0 v 0) (wasm/bit-or (ses_teq d (ses_tail d) v 0) (ses_teq d 0 v (ses_tail v))))
-         (wasm/bit-or (ses_pmatch d v) (wasm/if (ses_valeaf v) (ses_teq d 0 v 3) 0))))
+         (wasm/bit-or (wasm/bit-or (ses_pmatch d v) (wasm/if (ses_valeaf v) (ses_teq d 0 v 3) 0))
+           (wasm/if (ses_valeaf d) (ses_teq d 3 v 0) 0))))
      ;; is definition $d the core.vs `prog--` body THE LINK serves leaf $v's name with in a program or delta link ($st_pfind,
      ;; step (0b) of $st_resolve)? "vs.core/prog--" + S' (S' the name with '/' spelled "--" and '.' spelled '-'), alone or +
      ;; "--" + an arity or "&" — S the whole name, or its tail after the last '/' (an override name). The census names it, so
@@ -17010,6 +17018,7 @@
            (wasm/when (wasm/zero? exact)
              (six_inc stg ss X (six_hash p n) 1 v exact)
              (six_inc stg ss X (six_mhash p n) 2 v exact)
+             (six_inc stg ss X (six_hash p n) 3 v exact)   ;; N's rest arm, 0x01"va"+N (six_keys kind 3)
              (wasm/set! tv (ses_tail v))
              (wasm/when tv
                (six_inc stg ss X (six_hash (wasm/+ p tv) (wasm/- n tv)) 0 v exact)
@@ -18706,7 +18715,7 @@
      ;; form's K row). The index answers a name's few candidate records; each candidate is then tested by the walk's own
      ;; predicate, so every answer is the walk's. Keys, a record's name text hashed (FNV-1a): kind 0 the whole name, 1 its
      ;; tail after the last `/`, 2 (a `vs.core/prog--` name) the text after that prefix and the text before a final
-     ;; `--&` / `--<digits>` (ses_pm's rule). The index follows the table it was built from (X+0) and its count (X+4): a
+     ;; `--&` / `--<digits>` (ses_pm's rule), 3 (a rest arm's 0x01"va"+N) N, its name without the prefix. The index follows the table it was built from (X+0) and its count (X+4): a
      ;; question first adds the records appended since (rec_add only appends; a new table rebuilds it). Two blocks, made at
      ;; the session's first question and written by it alone: X (ss+1508) — +0 table · +4 records indexed · +8 entries ·
      ;; +12 the entry block · from +16 32,768 bucket heads (entry + 1; 0 none) — and the entry block, 12 B an entry: +0 the
@@ -18757,6 +18766,9 @@
          (six_put X (six_hash p n) 0 i)
          (wasm/set! t (ses_tail d))
          (wasm/when t (six_put X (six_hash (wasm/+ p t) (wasm/- n t)) 1 i))
+         ;; kind 3: a rest arm's record, named by the PRIVATE leaf 0x01"va"+N ($masplit), keyed by N too — ses_inc's
+         ;; question for N finds the arm with the name's other arities (ses_nmatch's va arm)
+         (wasm/when (ses_valeaf d) (six_put X (six_hash (wasm/+ p 3) (wasm/- n 3)) 3 i))
          (wasm/when (wasm/>u n 14)
            (wasm/when (wasm/bit-and (wasm/= (wasm/i64-load p) (wasm/i64-const "0x2f65726f632e7376"))   ;; "vs.core/"
                         (wasm/bit-and (wasm/= (wasm/i32-load p :offset 8) 1735357040)   ;; "prog"
