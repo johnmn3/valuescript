@@ -29561,7 +29561,16 @@
 (def ty-sub (atom {}))
 (def ty-preds (atom []))
 (def ty-order (atom []))      ;; session definition names, in first-definition order (ty-infer-src, ty-dump-rows)
-(def ty-order-in (atom {}))   ;; the names of ty-order as a map; ty-order's every writer keeps the two together
+(def ty-order-in (atom [0 nil {}]))   ;; [count last-name names] of the ty-order vector the names map was read from
+(defn ty-order-names []   ;; ty-order's names as a map (ty-put! asked the vector itself: a scan a put). ty-order is a
+  ;; plain vector any writer may reset (test/vs/u1_ty_order_test.vs and unit 7's tests do, to [] and back), so the map
+  ;; is trusted only while the vector has the length and the last name it was read at, and is read again otherwise.
+  (let [o (deref ty-order) m (deref ty-order-in) n (count o)]
+    (if (if (= n (nth m 0)) (if (= n 0) true (= (nth o (- n 1)) (nth m 1))) false)
+      (nth m 2)
+      (let [mp (loop [i 0 a {}] (if (< i n) (recur (+ i 1) (assoc a (nth o i) true)) a))]
+        (reset! ty-order-in [n (if (= n 0) nil (nth o (- n 1))) mp])
+        mp))))
 (def ty-deps (atom nil))      ;; the callee versions the running ty-solve-entry read (ty-resolve-calls!)
 (def ty-memo (atom nil))      ;; cost-typed-core's inference of one def node, for the root's own inference to take (ty-infer-def!)
 (def ty-memo-on (atom false))
@@ -31909,9 +31918,11 @@
   (let [v (+ (deref ty-ver) 1)]
     (reset! ty-ver v)
     (reset! ty-env (assoc (deref ty-env) name (assoc e :v v)))
-    (when (nil? (get (deref ty-order-in) name))
-      (reset! ty-order-in (assoc (deref ty-order-in) name true))
-      (reset! ty-order (conj (deref ty-order) name)))))
+    (let [mp (ty-order-names)]
+      (when (nil? (get mp name))
+        (let [o (conj (deref ty-order) name)]
+          (reset! ty-order o)
+          (reset! ty-order-in [(count o) name (assoc mp name true)]))))))
 
 (defn ty-refusal [e] (ty-text (ty-any [":refused" (let [m (str e)] (if (< 200 (count m)) (subs m 0 200) m))])))
 
@@ -32150,7 +32161,7 @@
 
 (defn ty-infer-src [src]   ;; §2.3: a whole source -> [[name text] …] in definition order, closed; a fresh env; never throws
   (let [env0 (deref ty-env) ord0 (deref ty-order) fr0 (deref ty-frames) in0 (deref ty-order-in)]
-    (reset! ty-env {}) (reset! ty-order []) (reset! ty-order-in {}) (reset! ty-ver (+ (deref ty-ver) 1))
+    (reset! ty-env {}) (reset! ty-order []) (reset! ty-order-in [0 nil {}]) (reset! ty-ver (+ (deref ty-ver) 1))
     (let [fv (try (form-vec (vs.reader/read-string-all src nil)) (catch Throwable e nil))]
       (when (some? fv)
         (loop [i 0 nsc (vs.analyzer-scope/nsc-new nil)]
