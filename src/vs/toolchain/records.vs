@@ -1374,6 +1374,46 @@
 (defn- va? "a name that begins \\x01va" [nm] (and (>= (count nm) 3) (= (.charCodeAt nm 0) 1) (= (subs nm 1 3) "va")))
 (defn- clo? [nm] (and (some? nm) (starts? nm "clo-")))
 
+(defn unit-cost-lines
+  "U7 §3 step 6: the `cost` lines the record named nm takes from the minting session's rows (costs: a name -> its
+   lines, under the name the analyzer noted the definition by). A rest arm's record takes its definition's: the arm is
+   the definition's code, its span the definition's, its certificate the definition's. The arm is named `\\x01va<q>`, or
+   `va<q>` where the 0x01 byte is lost (a variadic macro's record: records/vaeve.host/locking holds the macro's meta
+   modules and no eve.host/locking record exists); either takes q's lines when none are noted under its own name.
+   MEASURED 2026-12-15 on 4fcc07a6a26 (#16's re-minted tree): gate 22 read 91 rest arms ABSENT (76 `\\x01va`, 15 `va`)
+   and none in the tree carried a certificate, while their definitions' records did (eve.core/assoc): the rows were
+   noted under q and the unit took the rows of its own name only"
+  [costs nm]
+  (when (some? nm)
+    (or (get costs nm)
+        (when (va? nm) (get costs (subs nm 3)))
+        (when (starts? nm "va") (get costs (subs nm 2))))))
+
+(defn unit-facts!
+  "the facts a unit takes from the minting session's rows by its name — its type line (U1 §2.6, tys), its certificate's
+   `cost` lines (U7 §3 step 6, costs: unit-cost-lines) and its typed / typed-call lines (U2, xs) — onto the unit atom u
+   -> u. facts: {:tys :costs :xs} as units-of reads them. EVERY UNIT TAKES THEM, wherever the write frames it: units-of's
+   per-request units and units-every's definitions sent home alike"
+  [u facts]
+  (let [nm (:name @u)]
+    (swap! u assoc :type (get (:tys facts) nm) :cost (unit-cost-lines (:costs facts) nm)
+           :typed (get (get (:xs facts) nm) :lines []))
+    u))
+
+(defn home-unit
+  "A DEFINITION FRAMED BY REACH GOES HOME (units-every): the unit of the definition nm in its home source src, its record
+   indices ix, the request tgt, written after its form's own definitions (`order 1000000`) — and its name's facts, as
+   every unit (unit-facts!). MEASURED before (2026-12-15, gate 22 on 4fcc07a6a26, #16's re-minted tree): the unit was
+   built bare, after units-of had given every other unit its facts, so all 87 definitions eve's mint sent home wrote no
+   `cost` line and read ABSENT — 85 named (eve.mem/-load-i32 and seven more of eve.mem's methods, 47 protocols'
+   `--vs-fn`, eve.flat.chunk/col-min, ->Ctx, Ctx--vs-new …) and 2 rest arms (`\\x01va` vs.interop/construct, invoke),
+   every one `order 1000000`; the same definitions re-analyzed in a session on the same image all certify (u7-probe v2,
+   out/u7-probe2.txt, 0 THREW)"
+  [nm ix src tgt facts]
+  (unit-facts! (atom {:name nm :r0 (reduce min ix) :nr (count ix) :idxs (b/sort-ints (vec (set ix))) :s nil :e nil
+                      :deps nil :source src :req tgt :seq 1000000 :inline []})
+               facts))
+
 (defn to-int "Python's int() of a decimal field (a leading `-` too)" [s]
   (if (and (> (count s) 0) (= (.charCodeAt s 0) 45)) (- (parse-int (subs s 1))) (parse-int s)))
 
@@ -1529,8 +1569,9 @@
 (defn- req-int [u] (let [r (:req @u)] (if (number? r) r big)))
 
 (defn- units-every
-  "units_of's `every` tail (`write --forms`): a definition framed by reach goes home; a closure is its own record"
-  [result recs kinfo reqsrc rows]
+  "units_of's `every` tail (`write --forms`): a definition framed by reach goes home (home-unit, with its name's facts);
+   a closure is its own record"
+  [result recs kinfo reqsrc rows facts]
   (let [rec (fn [i] (nth recs i))
         in-req? (fn [rid] (and (some? rid) (om-has? reqsrc rid)))
         vreqs (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'"))
@@ -1614,9 +1655,7 @@
                      ex (some (fn [u] (when (= (:name @u) nm) u)) (om-get result src []))]
                  (if (some? ex)
                    (let [s (b/sort-ints (vec (set (into (idxs-of ex) ix))))] (swap! ex assoc :idxs s :r0 (first s) :nr (count s)) result)
-                   (om-put result src (conj (om-get result src [])
-                                            (atom {:name nm :r0 (reduce min ix) :nr (count ix) :idxs (b/sort-ints (vec (set ix))) :s nil :e nil
-                                                   :deps nil :source src :req tgt :seq 1000000 :inline []}))))))))
+                   (om-put result src (conj (om-get result src []) (home-unit nm ix src tgt facts))))))))
          result (sort-strs (:k @moved-out)))
         ;; A CLOSURE IS ITS OWN RECORD
         where (reduce (fn [o [src u]] (let [rq (req-int u)] (reduce (fn [o i] (om-put o i [rq src])) o (idxs-of u)))) (om) (all-units result))
@@ -1704,7 +1743,7 @@
                              st))
                          :else st)))
                    {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
-        js (:js p1) cby (:cby p1) xs (:xs p1) tys (:tys p1) costs (:costs p1)
+        js (:js p1) cby (:cby p1) facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -1823,8 +1862,8 @@
                                    units (get @late rid []))
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
-                                   (swap! u assoc :inline (get js (:r0 @u) []) :type (get tys (:name @u)) :cost (get costs (:name @u)))
-                                   (swap! u assoc :typed (get (get xs (:name @u)) :lines []))
+                                   (swap! u assoc :inline (get js (:r0 @u) []))
+                                   (unit-facts! u facts)
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
                                      (om-add o key [first-i u])))
@@ -1837,7 +1876,7 @@
                        (swap! u assoc :seq (if (= (first key) :own) rank 1000000)))))
                  (om-put result src (into (om-get result src []) units))))
              (om) targets)]
-        [(if every (units-every result recs kinfo reqsrc rows) result) recs clos]))))
+        [(if every (units-every result recs kinfo reqsrc rows facts) result) recs clos]))))
 
 ;; ── the canonical form, the record text, the marks (records.py canonical / record_text / pos_map / rel_pos) ─────
 
