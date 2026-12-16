@@ -19432,6 +19432,7 @@
   (reset! ksr-temps 0)
   (ksr-walk form ns (make-vector (reader-accum-new)) (make-vector (reader-accum-new))))
 
+(declare esc-cap-wants?)
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
@@ -19455,7 +19456,9 @@
               false
               (if (or (auto-walk-has? form) (if (f1-on?) (f1-has? form) false) (if (zh-on?) (zh-has? form) false)
                       (if (f5-on?) (or (agg-has? form) (f6-c9-has? form)) false)
-                      (if (ksr-on?) (ksr-has? form) false))
+                      (if (ksr-on?) (ksr-has? form) false)
+                      ;; U3 step 9: a callee esc-cap-top would cap (its guard needs the cap; amended 2026-12-15)
+                      (if (java-lowering? ns) (esc-cap-wants? form ns) false))
                 (not (auto-walk-off? ns))
                 false))))
         false)
@@ -20102,6 +20105,50 @@
 (defn esc-cap-top [form ns]
   (let [cs (esc-map-names form [])]
     (if (< 0 (count cs)) (do (reset! esc-cap-seen []) (esc-cap-calls form cs ns 0)) nil)))
+;; U3 step 9 (amended 2026-12-15 10:47 PM ET): would esc-cap-top cap a callee of this root form, at depth 0? A call
+;; (h … c …) that hands on bare a name c one of the form's lets binds to a keyword-keyed map literal, h a unit defn of
+;; this namespace esc-cap-callee! would cap (agg-defs, not dynamic / macro / twice defined / --vs-redef, not the form's
+;; own def: own is f1-top-name, which auto-walk-analyze puts in f1-walk-q). Read only: it makes no cap and sets nothing.
+;; auto-walk-eligible? walks such a form, so esc-cap-top runs on it and ESC's inline of h is guarded, not refused.
+(defn esc-cap-ok? [hn ns own]
+  (let [d (deref agg-defs)
+        e (if (or (nil? d) (= hn own) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
+            nil
+            (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" hn)))]
+    (if (nil? e)
+      false
+      (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+              (f6-direct-flag? (form-nth e 2) :twice-defined))
+        false
+        (not (nil? (f6-row-defn-parts (form-nth e 1))))))))
+(defn esc-cap-site? [x cs ns own]   ;; esc-cap-calls' walk, answering at the first call it would cap
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hs (if (< 0 n) (form-nth x 0) nil)
+            hn (if (reader-symbol? hs)
+                 (if (nil? (reader-symbol-ns hs))
+                   (reader-symbol-name hs)
+                   (if (= (reader-symbol-ns hs) (vs.analyzer-scope/nsc-name ns)) (reader-symbol-name hs) nil))
+                 nil)]
+        (if (if (= hn "quote") true (= hn "syntax-quote"))
+          false
+          (if (if (nil? hn)
+                false
+                (if (loop [j 1]
+                      (if (< j n)
+                        (let [a (esc-bare-name (form-nth x j))] (if (if (nil? a) false (esc-name-in? cs a)) true (recur (+ j 1))))
+                        false))
+                  (esc-cap-ok? hn ns own)
+                  false))
+            true
+            (loop [j 0] (if (< j n) (if (esc-cap-site? (form-nth x j) cs ns own) true (recur (+ j 1))) false)))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [j 0] (if (< j n) (if (esc-cap-site? (form-nth x j) cs ns own) true (recur (+ j 1))) false)))
+    :else false))
+(defn esc-cap-wants? [form ns]
+  (let [cs (esc-map-names form [])]
+    (if (< 0 (count cs)) (esc-cap-site? form cs ns (f1-top-name form)) false)))
 (defn auto-walk-analyze [form scope ns opts]
   (let [_eo (eo-note-source-def! form ns)
         _ (reset! auto-walk-busy true)

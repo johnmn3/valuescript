@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-wc-closure" ["h" "cx"] [1 :if [2 :call "vs.macros/-agg-sym?" [3 :var "h"]] [4 :let "names" [5 :call "vs.macros/-fnth" [6 :var "cx"] [7 :const 1]] [8 :let "n" [9 :call "vs.form-runtime/formCount" [10 :var "names"]] [11 :let "nm" [12 :any "no-axiom reader-symbol-name"] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.macros/-val-eq" [19 :call "vs.macros/-fnth" [20 :var "names"] [21 :var "i"]] [22 :var "nm"]] [23 :call "vs.macros/-agg-defn-parts" [24 :call "vs.macros/-fnth" [25 :call "vs.macros/-fnth" [26 :var "cx"] [27 :const 2]] [28 :var "i"]]] [29 :recur [30 :any "no-axiom +"]]] [31 :const nil]]]]]] [32 :const nil]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94

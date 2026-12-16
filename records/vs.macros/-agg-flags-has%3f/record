@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.macros/-agg-flags-has?" ["flags" "kw"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "flags"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :let "x" [10 :call "vs.macros/-fnth" [11 :var "flags"] [12 :var "i"]] [13 :if [14 :call "vs.macros/-kw-is?" [15 :var "x"] [16 :any "op interop-prop"]] [17 :const :other] [18 :call "vs.macros/-val-eq" [19 :any "no-axiom str"] [20 :any "no-axiom str"]]]] [21 :const :other] [22 :recur [23 :any "no-axiom +"]]] [24 :const :other]]]]]
 cost none :callee 2
 layout value
-minter 55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
