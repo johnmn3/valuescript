@@ -1159,7 +1159,7 @@ Gap ids (each file's `;; gaps:` line):
 | TS-U7.5 | an undeclared definition with no bound compiles, with a `cost none` certificate |
 | TS-U7.6 | every scoreboard row carries a checked claim and its pin agrees (the done bar) |
 | TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record, and holds every definition's to carry one |
-| TS-U7.8 | the σ resource: a bound and its pin (the counter: `vs.toolchain.meter`, §7 Q1) |
+| TS-U7.8 | the σ resource: a bound and its pin (the counter: `vs.toolchain.meter`, §7 Q1). Closed 2026-12-16: `u7_sigma_test.vs` 8 passed on the probe pair pmt4 (cc6e40182ee) and moved to `test/vs` |
 | TS-U7.9 | a bound covers every block the allocator counts for the call: the values' blocks and what the runtime allocates for them (THE TALLY's scope log and keep block, a carrying loop's entry, a long result's box). Found by the pins of steps 1–4, 2026-12-11 (§2.4b); closed by (a), S1–S6, the same day. (b), the kernel receipt, waits on unit 3 (§7 Q12) |
 
 | file | deftest | asserts | green at |

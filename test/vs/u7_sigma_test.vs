@@ -1,11 +1,14 @@
 ;; vs-test-timeout: 300
-;; gaps: TS-U7.8
 (ns ^{:vs/repl true} u7-sigma-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §3 step 9, §7 Q1): the σ resource. A counted loop's certificate
    carries a σ bound (σ v1 of docs/metering.md: S0 operator weights plus the S2 entry fee, over the definition's module)
    that the checker accepts, and the metered σ count of a call is at most the bound at two sizes. The namespace asks for
    certificates, so long-add's bounds σ and its module is metered (vs.toolchain.meter, the counter written in unit 7);
-   a declared ^{:sigma …} at its own bound compiles."
+   a declared ^{:sigma …} at its own bound compiles.
+
+   Green 2026-12-16 on the probe pair pmt4 (ts/unit-7 cc6e40182ee), 8 passed. It was red until the namespace's request
+   for certificates reached the analyzer (cost-form-text, bd70f338e86: cert-of #'long-add had been nil), and the
+   namespace carries :vs/repl because the second test evals."
   {:vs.cost/certs true}
   (:require [vs.cost.check :as check]
             [vs.cost.pin :as pin]
@@ -26,8 +29,8 @@
         (is (pos? (:measured p)))))))
 
 (deftest a-sigma-claim-compiles-once-the-counter-exists
-  ;; the claim is the certificate's own σ bound, each term rounded up: it holds by construction, so the only refusal
-  ;; left is the missing counter's
+  ;; the claim is the certificate's own σ bound, each term rounded up: it holds by construction, and the counter it
+  ;; needs is the thread's meter word (vs.toolchain.meter), so it compiles
   (let [sb (:sigma (check/check (check/cert-of #'long-add)))
         up (fn [[num den]] (quot (+ num (dec den)) den))
         form (list '<= (list '+ (up (:const sb)) (list '* (up (get (:coef sb) "n")) 'n)))
