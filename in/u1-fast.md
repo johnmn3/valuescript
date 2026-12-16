@@ -383,3 +383,18 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: an on/off sampled profile of whole jit_wasm.vs on 6907cddd019b30a8, alone (stopped the other three mints for it).
 - blocked: nothing
 - needs from C: nothing
+
+## 9:35 PM ET 2026-12-15 · claude/gallant-hamilton-s02kry @ 30294b48c5, pushed
+- step: bar 4: the close pass at the dump, then one more pair
+- moved:
+  - where the on arm's time is, measured alone on 6907cddd019b30a8: whole jit_wasm.vs sampled on/off, 283.1 s against
+    259.4 s; the difference is the close (2,905 samples, ~12.9 s) and first inference (2,165, ~9.6 s); emit is the same in
+    both arms. backend.vs through the mint's own launch, on/off/off/on: session 91.6 / 81.3 / 81.5 / 89.4 s, write+stamps+
+    check 14.3 / 14.0 / 14.2 / 13.8 s (so the full mint's larger write phase with types on was drift, not types).
+  - 30294b48c5: the solver's woken list. A position woken out of order rebuilt the whole list, 606 of the close's 2,905
+    samples on jit_wasm.vs plus 236 in the state write after it. Now a bag, sorted and merged once before the solver
+    reads. Dev-image session, analyzer.vs's first 784 forms from scratch: 784 texts before the close and 744 closed texts
+    byte-equal.
+- running: a sampled backend.vs session, to read its close (about 4 s of that file's 9 s difference).
+- blocked: nothing
+- needs from C: nothing
