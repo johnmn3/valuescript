@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.lang.Integer/bitCount" ["x"] [1 :loop [["v" [2 :call "java.lang.Number/unsigned->string" [3 :var "x"] [4 :const 32] [5 :const 2]]] ["k" [6 :const 0]] ["c" [7 :const 0]]] [8 :if [9 :any "no-axiom ="] [10 :var "c"] [11 :recur [12 :var "v"] [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom +"] [17 :var "c"]]]]]]
 cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

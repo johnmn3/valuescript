@@ -46,5 +46,8 @@ leaf fn 38 "java.lang/Float"
 leaf fn 39 "java.lang/Long"
 leaf fn 40 "java.lang/Integer"
 leaf fn 41 "java.lang/Boolean"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/field-class" ["rep" "types"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :any "vector-items"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :call "eve.flat.chunk/field-class" [10 :any "no-axiom vs.core/rt-field"] [11 :var "types"]] [12 :if [13 :any "no-axiom coll?"] [14 :any "vector-items"] [15 :any "vector-items"]]]]]]
+cost none :any 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

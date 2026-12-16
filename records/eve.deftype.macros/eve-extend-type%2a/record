@@ -68,5 +68,8 @@ leaf fn 41 "eve.deftype-proto.sio/extend-eve-type"
 inline eve.deftype-proto/parse-protocol-impls
 inline eve.deftype.registry/lookup-type
 inline eve.types/extend-eve-type
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype.macros/eve-extend-type*" ["env" "type-name" "body"] [1 :let "type-str" [2 :any "no-axiom name"] [3 :let "type-reg" [4 :call "eve.deftype.registry/lookup-type" [5 :var "type-str"]] [6 :let "_" [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]] [11 :let "fields" [12 :let "r__gdf353616618_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf353616618_0"]]] [18 :let "field-map" [19 :any "no-axiom into"] [20 :let "has-volatile?" [21 :call "eve.deftype-proto/has-volatile-fields?" [22 :var "fields"]] [23 :let "parsed-protos" [24 :call "eve.deftype-proto/parse-protocol-impls" [25 :var "body"]] [26 :call "eve.types/extend-eve-type" [27 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

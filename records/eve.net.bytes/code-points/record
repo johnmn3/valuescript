@@ -35,5 +35,8 @@ leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "conj!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/code-points" ["us"] [1 :let "us'1" [2 :any "no-axiom vec"] [3 :let "n" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]] ["out" [7 :any "no-axiom clojure.core/transient"]]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :any "no-axiom clojure.core/persistent!"] [11 :let "c" [12 :let "r__gdf380202526_0" [13 :any "no-axiom vs.core/rt-nth-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--nth--2"] [17 :var "r__gdf380202526_0"]]] [18 :let "d" [19 :if [20 :op "<" ["raw" "raw"] [21 :op "inc" ["raw"] [22 :var "i"]] [23 :var "n"]] [24 :let "v__gdf380202526_1" [25 :var "us'1"] [26 :let "i__gdf380202526_1" [27 :op "inc" ["raw"] [28 :var "i"]] [29 :let "r__gdf380202526_1" [30 :any "no-axiom vs.core/rt-nth-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--nth--2"] [34 :var "r__gdf380202526_1"]]]]] [35 :const nil]] [36 :if [37 :let "and__0" [38 :any "no-axiom vs.core/num-ge"] [39 :if [40 :var "and__0"] [41 :let "and__1" [42 :any "no-axiom vs.core/num-le"] [43 :if [44 :var "and__1"] [45 :let "and__2" [46 :var "d"] [47 :if [48 :var "and__2"] [49 :let "and__3" [50 :any "no-axiom vs.core/num-ge"] [51 :if [52 :var "and__3"] [53 :any "no-axiom vs.core/num-le"] [54 :var "and__3"]]] [55 :var "and__2"]]] [56 :var "and__1"]]] [57 :var "and__0"]]] [58 :recur [59 :op "+" ["raw" "raw"] [60 :var "i"] [61 :const 2]] [62 :any "no-axiom clojure.core/conj!"]] [63 :recur [64 :op "inc" ["raw"] [65 :var "i"]] [66 :any "no-axiom clojure.core/conj!"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

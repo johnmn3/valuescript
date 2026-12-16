@@ -14,4 +14,4 @@ leaf clo-88817efc04b2b7b0 7 "vs.core/num-equals"
 leaf clo-88817efc04b2b7b0 8 "name"
 leaf clo-88817efc04b2b7b0 9 "symbol"
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

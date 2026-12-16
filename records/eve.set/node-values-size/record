@@ -37,5 +37,8 @@ leaf fn 10 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/skip-value-at
 inline eve.set/values-start-off
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/node-values-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :let "dc" [2 :call "eve.hamt-util/popcount32" [3 :var "data-bm"]] [4 :let "v-off" [5 :call "eve.set/values-start-off" [6 :var "node-bm"]] [7 :loop [["i" [8 :const 0]] ["pos" [9 :var "v-off"]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :op "-" ["raw" "raw"] [13 :var "pos"] [14 :var "v-off"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :call "eve.set/skip-value-at" [19 :var "sio"] [20 :var "node-off"] [21 :var "pos"]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

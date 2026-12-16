@@ -48,5 +48,8 @@ leaf fn 22 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/read-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/collect-retire-diff-offsets" ["old-set" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :let "result" [13 :any "no-axiom clojure.core/volatile!"] [14 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -99,5 +99,8 @@ inline eve.thread.pool/->RoutedCell
 inline eve.thread.pool/cap
 inline eve.thread.pool/pool-name
 inline eve.thread.pool/routed?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/new-pool" ["kind" "n" "opts"] [1 :let "n'" [2 :call "eve.thread.pool/cap" [3 :var "n"]] [4 :let "mode" [5 :if [6 :call "eve.thread.pool/routed?" [7 :var "n'"]] [8 :const :other] [9 :const :other]] [10 :let "p" [11 :call "eve.thread.pool/->Pool" [12 :call "eve.thread.pool/pool-name" [13 :var "opts"] [14 :var "kind"]] [15 :var "kind"] [16 :var "mode"] [17 :var "n"] [18 :if [19 :any "no-axiom clojure.core/identical?"] [20 :call "eve.thread.pool/->RoutedCell"] [21 :call "eve.thread.cell/local-cell"]] [22 :any "no-axiom atom"] [23 :var "opts"]] [24 :any "op do"]]]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

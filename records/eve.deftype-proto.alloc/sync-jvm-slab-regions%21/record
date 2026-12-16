@@ -84,5 +84,8 @@ leaf fn 59 "vs.core/num-add"
 leaf fn 60 "mmap/i32"
 inline eve.mem/sync-region!
 inline eve.slab-io/domain-ctx
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/sync-jvm-slab-regions!" ["sio"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :var "sio"]] [4 :let "paths" [5 :call "eve.deftype-proto.alloc/ctx-file-paths" [6 :var "ctx"] [7 :any "no-axiom range"]] [8 :if [9 :any "no-axiom not"] [10 :any "op do"] [11 :const nil]]]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

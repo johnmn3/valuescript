@@ -31,5 +31,8 @@ leaf fn 6 "\x02:uint32"
 leaf fn 7 "\x02:float32"
 leaf fn 8 "\x02:float64"
 leaf fn 9 "\x02:serialized"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype.registry/field-size" ["type-kw"] [1 :let "case__0" [2 :var "type-kw"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-equals"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom vs.core/num-equals"]]] [10 :const 4] [11 :if [12 :let "or__0'1" [13 :any "no-axiom vs.core/num-equals"] [14 :if [15 :var "or__0'1"] [16 :var "or__0'1"] [17 :any "no-axiom vs.core/num-equals"]]] [18 :const 4] [19 :if [20 :let "or__0'2" [21 :any "no-axiom vs.core/num-equals"] [22 :if [23 :var "or__0'2"] [24 :var "or__0'2"] [25 :any "no-axiom vs.core/num-equals"]]] [26 :const 4] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const 4] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :const 8] [33 :if [34 :any "no-axiom vs.core/num-equals"] [35 :const 4] [36 :const 4]]]]]]]]]
+cost none :any 5
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

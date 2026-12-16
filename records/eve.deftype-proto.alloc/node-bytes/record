@@ -61,5 +61,8 @@ inline eve.deftype-proto.alloc/-sio-read-bytes
 inline eve.deftype-proto.alloc/node-at
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.mem/-read-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/node-bytes" ["sio" "slab-off" "field-off" "len"] [1 :loop [["sio'1" [2 :var "sio"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]] ["field-off'1" [4 :any "no-axiom vs.core/num-long"]] ["len'1" [5 :any "no-axiom vs.core/num-long"]]] [6 :let "ctx" [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :var "sio'1"] [10 :call "eve.deftype-proto.alloc/node-ctx*" [11 :var "sio'1"]]] [12 :if [13 :any "no-axiom nil?"] [14 :call "eve.deftype-proto.alloc/-sio-read-bytes" [15 :var "sio'1"] [16 :var "slab-off'1"] [17 :var "field-off'1"] [18 :var "len'1"]] [19 :let "ci" [20 :any "no-axiom vs.core/num-ushr"] [21 :call "eve.mem/-read-bytes" [22 :any "no-axiom clojure.core/aget"] [23 :call "eve.deftype-proto.alloc/node-at" [24 :var "ctx"] [25 :var "slab-off'1"] [26 :var "field-off'1"]] [27 :var "len'1"]]]]]]]
+cost none :any 3
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

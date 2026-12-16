@@ -99,5 +99,8 @@ leaf fn 73 "vs.core/num-long"
 inline eve.deftype-proto.alloc/ctx-desc-row
 inline eve.deftype-proto.alloc/domain-root
 inline eve.slab-io/domain-ctx
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/desc-row" ["sio" "slab-offset"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :call "eve.deftype-proto.alloc/domain-root" [4 :var "sio"]]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :call "eve.deftype-proto.alloc/ctx-desc-row" [8 :var "ctx"] [9 :var "slab-offset"]] [10 :let "if_let__0" [11 :call "eve.deftype-proto.alloc/host-op" [12 :const :other]] [13 :if [14 :var "if_let__0"] [15 :let "f" [16 :var "if_let__0"] [17 :any "op call"]] [18 :let "when_let__0" [19 :call "eve.deftype-proto.alloc/host-op" [20 :const :other]] [21 :if [22 :var "when_let__0"] [23 :let "f'1" [24 :var "when_let__0"] [25 :let "when_let__0'1" [26 :any "op call"] [27 :if [28 :var "when_let__0'1"] [29 :let "vec__0" [30 :var "when_let__0'1"] [31 :let "vec__1" [32 :any "no-axiom clojure.core/nth"] [33 :let "cr" [34 :any "no-axiom clojure.core/nth"] [35 :let "co" [36 :any "no-axiom clojure.core/nth"] [37 :let "vec__2" [38 :any "no-axiom clojure.core/nth"] [39 :let "fr" [40 :any "no-axiom clojure.core/nth"] [41 :let "fo" [42 :any "no-axiom clojure.core/nth"] [43 :let "vec__3" [44 :any "no-axiom clojure.core/nth"] [45 :let "pr" [46 :any "no-axiom clojure.core/nth"] [47 :let "po" [48 :any "no-axiom clojure.core/nth"] [49 :any "vector-items"]]]]]]]]]]] [50 :const nil]]]] [51 :const nil]]]]]]]]
+cost none :callee 3
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -46,5 +46,8 @@ leaf fn 14 "eve.flat.chunk/col-at"
 leaf fn 15 "lookup-value"
 leaf fn 16 "\x02:values-col"
 inline eve.flat-io/u32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/col-at-run" ["ctx" "col" "i"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["col'1" [3 :var "col"]] ["i'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "b" [6 :any "no-axiom vs.core/rt-field"] [7 :let "ends" [8 :any "no-axiom vs.core/num-long"] [9 :let "runs" [10 :any "no-axiom vs.core/num-long"] [11 :let "r" [12 :loop [["lo" [13 :const 0]] ["hi" [14 :op "dec" ["raw"] [15 :var "runs"]]]] [16 :if [17 :any "no-axiom =="] [18 :var "lo"] [19 :let "mid" [20 :op "quot" ["raw" "raw"] [21 :op "+" ["raw" "raw"] [22 :var "lo"] [23 :var "hi"]] [24 :const 2]] [25 :if [26 :op ">" ["raw" "raw"] [27 :call "eve.flat-io/u32" [28 :var "b"] [29 :op "+" ["box" "box"] [30 :var "ends"] [31 :op "*" ["box" "box"] [32 :const 4] [33 :var "mid"]]]] [34 :var "i'1"]] [35 :recur [36 :var "lo"] [37 :var "mid"]] [38 :recur [39 :op "inc" ["raw"] [40 :var "mid"]] [41 :var "hi"]]]]]] [42 :call "eve.flat.chunk/col-at" [43 :var "ctx'1"] [44 :let "r__gdf1075374217_2" [45 :any "no-axiom vs.core/rt-get-door"] [46 :if [47 :any "no-axiom vs.core/rt-same?"] [48 :any "no-axiom vs.core/prog--get--2"] [49 :var "r__gdf1075374217_2"]]] [50 :var "r"]]]]]]]]
+cost none :any 4
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

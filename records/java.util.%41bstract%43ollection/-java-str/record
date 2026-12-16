@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.util.AbstractCollection/-java-str" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom string?"] [6 :var "x"] [7 :let "f" [8 :call "java.util.AbstractCollection/-method" [9 :var "x"] [10 :const :other]] [11 :if [12 :any "no-axiom nil?"] [13 :any "no-axiom str"] [14 :any "op call"]]]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

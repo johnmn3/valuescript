@@ -68,5 +68,8 @@ leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.cell/register-pool!
 inline eve.thread.pool/->Pool
 inline eve.thread.pool/->RoutedCell
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/routed-view" ["desc"] [1 :let "p" [2 :call "eve.thread.pool/->Pool" [3 :let "r__gdf512918390_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf512918390_0"]]] [9 :let "r__gdf512918390_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf512918390_1"]]] [15 :const :other] [16 :let "r__gdf512918390_2" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf512918390_2"]]] [22 :call "eve.thread.pool/->RoutedCell"] [23 :any "no-axiom atom"] [24 :any "no-axiom vs.core/rt-kvmap-own"]] [25 :any "op do"]]]
+cost none :any 4
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

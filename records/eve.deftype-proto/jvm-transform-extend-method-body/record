@@ -41,5 +41,8 @@ leaf fn 12 "vec"
 leaf fn 13 "lookup-value"
 leaf fn 14 "\x01let"
 leaf fn 15 "apply"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto/jvm-transform-extend-method-body" ["body" "fields" "field-map" "this-sym" "type-name"] [1 :let "slab-off-sym" [2 :any "op quote"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto/jvm-field-bindings" [5 :var "fields"] [6 :var "slab-off-sym"]] [7 :let "rewritten" [8 :any "no-axiom map"] [9 :let "resolve-bindings" [10 :any "vector-items"] [11 :let "all-bindings" [12 :any "no-axiom vec"] [13 :any "no-axiom list"]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

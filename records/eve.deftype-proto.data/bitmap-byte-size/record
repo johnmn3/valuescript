@@ -27,5 +27,8 @@ leaf fn 2 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-dec"
 leaf fn 5 "vs.core/num-mul"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/bitmap-byte-size" ["total-blocks"] [1 :let "raw-bytes" [2 :op "quot" ["raw" "raw"] [3 :op "+" ["raw" "raw"] [4 :var "total-blocks"] [5 :const 7]] [6 :const 8]] [7 :let "padded" [8 :op "*" ["raw" "raw"] [9 :op "quot" ["raw" "raw"] [10 :op "+" ["raw" "raw"] [11 :var "raw-bytes"] [12 :op "dec" ["raw"] [13 :any "op var"]]] [14 :any "op var"]] [15 :any "op var"]] [16 :var "padded"]]]]
+cost none :any 13
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

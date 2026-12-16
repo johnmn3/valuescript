@@ -31,5 +31,8 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "mmap/i32"
 leaf fn 7 "vs.core/num-uint"
 inline eve.slab-io/addr
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/cas-i32!" ["s" "off" "f" "expected" "desired"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/cas-i32!" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :any "no-axiom vs.core/num-uint"] [9 :any "no-axiom vs.core/num-uint"]] [10 :call "eve.deftype-proto.alloc/-sio-cas-i32!" [11 :var "s"] [12 :var "off"] [13 :var "f"] [14 :var "expected"] [15 :var "desired"]]]]
+cost none :any 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

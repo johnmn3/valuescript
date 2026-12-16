@@ -46,5 +46,8 @@ leaf fn 20 "vs.core/rt-reset-door"
 leaf fn 21 "vs.core/prog--reset!--2"
 leaf fn 22 "eve.atom/flush-zero-queue!"
 inline eve.process/now-ms
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/try-flush-retires!" ["ds"] [1 :let "retire-q" [2 :let "r__gdf706892718_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf706892718_0"]]] [8 :let "flush-ts" [9 :let "r__gdf706892718_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf706892718_1"]]] [15 :let "flush-n" [16 :let "r__gdf706892718_2" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf706892718_2"]]] [22 :let "now" [23 :call "eve.process/now-ms"] [24 :let "n" [25 :let "volf706892718_r0" [26 :var "flush-n"] [27 :any "no-axiom clojure.core/vreset!"]] [28 :if [29 :let "or__0" [30 :op ">" ["raw" "raw"] [31 :op "-" ["raw" "raw"] [32 :var "now"] [33 :any "no-axiom deref"]] [34 :any "op var"]] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :let "q" [39 :any "count-receiver"] [40 :let "or__0'1" [41 :let "and__0" [42 :any "no-axiom vs.core/num-ge"] [43 :if [44 :var "and__0"] [45 :op ">" ["raw" "raw"] [46 :var "q"] [47 :any "op var"]] [48 :var "and__0"]]] [49 :if [50 :var "or__0'1"] [51 :var "or__0'1"] [52 :op ">" ["raw" "raw"] [53 :var "q"] [54 :any "op var"]]]]]]] [55 :any "op do"] [56 :const nil]]]]]]]]
+cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

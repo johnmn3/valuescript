@@ -44,5 +44,8 @@ leaf fn 19 "vs.core/rt-lng-bits"
 inline eve.codec/encode-sab-pointer
 inline eve.deftype-proto.data/-direct-serialize
 inline eve.deftype-proto.data/-sab-tag
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/encode-eve-pointer" ["eve-inst"] [1 :let "offset" [2 :call "eve.deftype-proto.data/-direct-serialize" [3 :var "eve-inst"]] [4 :let "tag-kw" [5 :call "eve.deftype-proto.data/-sab-tag" [6 :var "eve-inst"]] [7 :let "fast-tag" [8 :let "c__gdf1683906603_0" [9 :any "no-axiom deref"] [10 :let "k__gdf1683906603_0" [11 :var "tag-kw"] [12 :let "r__gdf1683906603_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1683906603_0"]]]]] [18 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

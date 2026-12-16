@@ -67,5 +67,8 @@ leaf fn 38 "vs.core/num-double"
 leaf fn 39 "vs.core/num-bnot"
 inline eve.encoding/utf8-string
 inline eve.obj.impl/obj-code->type-kw
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/decode-obj-schema" ["bs"] [1 :let "u8" [2 :fn []] [3 :let "n" [4 :any "op call"] [5 :loop [["i" [6 :const 0]] ["pos" [7 :const 1]] ["fm" [8 :any "no-axiom clojure.core/transient"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "nlen" [14 :any "op call"] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :op "+" ["raw" "raw" "raw"] [19 :var "pos"] [20 :const 2] [21 :var "nlen"]] [22 :let "t__tdf2138243577_0" [23 :var "fm"] [24 :let "k__tdf2138243577_0" [25 :any "no-axiom keyword"] [26 :let "x__tdf2138243577_0" [27 :call "eve.obj.impl/obj-code->type-kw" [28 :any "op call"]] [29 :let "r__tdf2138243577_0" [30 :any "no-axiom vs.core/rt-assoc-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :var "r__tdf2138243577_0"] [34 :any "no-axiom vs.core/prog--assoc!--3"]]]]]]]] [35 :any "no-axiom clojure.core/persistent!"]]]]]]
+cost none :any 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

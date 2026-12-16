@@ -32,5 +32,8 @@ leaf fn 5 "vs.core/rt-acc-set"
 leaf fn 6 "aset"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-lt"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.mem/i32-pattern-bytes" ["slots" "val"] [1 :let "bs" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "b0" [4 :any "no-axiom vs.core/num-ubyte"] [5 :let "b1" [6 :any "no-axiom vs.core/num-ubyte"] [7 :let "b2" [8 :any "no-axiom vs.core/num-ubyte"] [9 :let "b3" [10 :any "no-axiom vs.core/num-ubyte"] [11 :any "op do"]]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

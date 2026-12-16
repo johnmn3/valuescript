@@ -6,5 +6,8 @@ order 1
 module fn fn.wasm sha256:a3f20c0417d8b94837ab446cb2c05ff733eec0989c48c9a675c78f2c70b08da3 887 kind=1 arity=66
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-lng-bits"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/i64-delta" ["v" "base"] [1 :op "-" ["raw" "raw"] [2 :any "no-axiom vs.core/num-long"] [3 :any "no-axiom vs.core/num-long"]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

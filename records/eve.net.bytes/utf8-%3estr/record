@@ -54,5 +54,8 @@ leaf fn 29 "nth"
 leaf fn 30 "vs.core/num-add"
 leaf fn 31 "conj!"
 inline eve.net.bytes/bcount
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/utf8->str" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :any "no-axiom clojure.core/transient"]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :call "eve.encoding/code-points->string" [10 :any "no-axiom clojure.core/persistent!"]] [11 :let "vec__0" [12 :call "eve.net.bytes/decode-cp" [13 :var "b"] [14 :var "i"]] [15 :let "cp" [16 :any "no-axiom clojure.core/nth"] [17 :let "k" [18 :any "no-axiom clojure.core/nth"] [19 :recur [20 :op "+" ["raw" "raw"] [21 :var "i"] [22 :var "k"]] [23 :any "no-axiom clojure.core/conj!"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

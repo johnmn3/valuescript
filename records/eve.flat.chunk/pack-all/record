@@ -46,5 +46,8 @@ leaf fn 21 "vs.core/num-quot"
 leaf fn 22 "vs.core/rt-conj-door"
 leaf fn 23 "vs.core/prog--conj!--2"
 inline eve.flat.chunk/pack-rep
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/pack-all" ["values"] [1 :let "rows" [2 :any "no-axiom vec"] [3 :if [4 :any "no-axiom empty?"] [5 :any "vector-items"] [6 :let "reps" [7 :any "no-axiom mapv"] [8 :let "n" [9 :any "count-receiver"] [10 :let "fits?" [11 :fn []] [12 :loop [["from" [13 :any "no-axiom vs.core/num-long"]] ["out" [14 :any "no-axiom clojure.core/transient"]]] [15 :if [16 :any "no-axiom =="] [17 :any "no-axiom clojure.core/persistent!"] [18 :let "remaining" [19 :op "-" ["raw" "raw"] [20 :var "n"] [21 :var "from"]] [22 :let "k" [23 :any "no-axiom vs.core/num-long"] [24 :recur [25 :op "+" ["raw" "raw"] [26 :var "from"] [27 :var "k"]] [28 :let "t__tdf1909223096_0" [29 :var "out"] [30 :let "x__tdf1909223096_0" [31 :call "eve.flat.chunk/pack-rep" [32 :any "no-axiom subvec"]] [33 :let "r__tdf1909223096_0" [34 :any "no-axiom vs.core/rt-conj-door"] [35 :if [36 :any "no-axiom vs.core/rt-same?"] [37 :var "r__tdf1909223096_0"] [38 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

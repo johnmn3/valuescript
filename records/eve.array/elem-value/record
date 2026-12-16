@@ -30,5 +30,8 @@ leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-neg?"
 leaf fn 6 "vs.core/num-add"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/elem-value" ["subtype" "x"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "x"] [8 :const 127]] [9 :op "-" ["raw" "raw"] [10 :var "x"] [11 :const 256]] [12 :var "x"]] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :if [16 :op ">" ["raw" "raw"] [17 :var "x"] [18 :const 32767]] [19 :op "-" ["raw" "raw"] [20 :var "x"] [21 :const 65536]] [22 :var "x"]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :if [26 :any "no-axiom vs.core/num-neg?"] [27 :op "+" ["raw" "raw"] [28 :var "x"] [29 :any "no-axiom vs.core/rt-lng-bits"]] [30 :var "x"]] [31 :var "x"]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

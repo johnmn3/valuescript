@@ -10,7 +10,7 @@ leaf fn 3 "java.lang.StrictMath/-bexp"
 leaf fn 4 "nth"
 leaf fn 5 "java.lang.StrictMath/-pow2"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.lang.StrictMath/-zlo" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom NaN?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom ="] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom ="]]]]]]] [18 :var "x"] [19 :let "or__0" [20 :call "java.lang.StrictMath/-fabs" [21 :var "x"]] [22 :let "or__1" [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom *"] [26 :let "or__1" [27 :call "java.lang.StrictMath/-bexp" [28 :var "or__0"]] [29 :any "no-axiom *"]]] [30 :if [31 :any "no-axiom <"] [32 :any "no-axiom -"] [33 :var "or__1"]]]]]]
+cost cir [0 :defn "java.lang.StrictMath/-zlo" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom NaN?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom ="] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom ="]]]]]]] [18 :var "x"] [19 :let "a" [20 :call "java.lang.StrictMath/-fabs" [21 :var "x"]] [22 :let "r" [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom *"] [26 :let "em" [27 :call "java.lang.StrictMath/-bexp" [28 :var "a"]] [29 :any "no-axiom *"]]] [30 :if [31 :any "no-axiom <"] [32 :any "no-axiom -"] [33 :var "r"]]]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

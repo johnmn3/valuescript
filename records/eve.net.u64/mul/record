@@ -35,5 +35,8 @@ leaf fn 7 "eve.net.u64/TWO32"
 leaf fn 8 "second"
 inline eve.net.u64/mul32
 inline eve.net.u64/u32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/mul" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :let "vec__0'2" [14 :call "eve.net.u64/mul32" [15 :var "al"] [16 :var "bl"]] [17 :let "h" [18 :any "no-axiom clojure.core/nth"] [19 :let "l" [20 :any "no-axiom clojure.core/nth"] [21 :let "x" [22 :op "+" ["raw" "raw" "raw"] [23 :var "h"] [24 :any "no-axiom second"] [25 :any "no-axiom second"]] [26 :any "vector-items"]]]]]]]]]]]]
+cost none :any 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

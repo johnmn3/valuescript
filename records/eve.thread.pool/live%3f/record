@@ -34,5 +34,8 @@ leaf fn 10 "\x02:timer"
 leaf fn 11 "some?"
 leaf fn 12 "\x02:timer-done"
 inline eve.thread.cell/-claimable?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/live?" ["p"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "case__0" [4 :let "r__gdf2021762422_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf2021762422_1"]]] [10 :if [11 :any "no-axiom vs.core/num-equals"] [12 :const :other] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :let "or__0" [16 :call "eve.thread.cell/-claimable?" [17 :let "r__gdf2021762422_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf2021762422_2"]]]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "and__0" [27 :any "no-axiom some?"] [28 :if [29 :var "and__0"] [30 :any "no-axiom not"] [31 :var "and__0"]]]]] [32 :const :other]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

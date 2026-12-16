@@ -94,5 +94,8 @@ leaf fn 67 "clo-bc30b6322f0d979a"
 leaf fn 68 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/take-placed!" ["sio" "root-off"] [1 :let "root" [2 :call "eve.deftype-proto.alloc/domain-root" [3 :var "sio"]] [4 :let "lockf1225142597_r0" [5 :call "eve.host/lock!" [6 :any "op var"]] [7 :any "op try"]]]]
+cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

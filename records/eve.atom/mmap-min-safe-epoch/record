@@ -46,5 +46,8 @@ leaf fn 20 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 21 "vs.core/num-gt"
 leaf fn 22 "vs.core/num-min"
 inline eve.atom/mmap-min-safe-epoch-loop
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/mmap-min-safe-epoch" ["root-r"] [1 :call "eve.atom/mmap-min-safe-epoch-loop" [2 :var "root-r"]]]
+cost none :callee 1
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

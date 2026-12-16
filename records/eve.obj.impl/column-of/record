@@ -29,5 +29,8 @@ leaf fn 3 "vs.core/prog--nth--2"
 leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
 inline eve.obj.impl/-obj-array-parts
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj.impl/column-of" ["arr" "k"] [1 :let "c__gdf608863303_0" [2 :let "v__gdf608863303_1" [3 :call "eve.obj.impl/-obj-array-parts" [4 :var "arr"]] [5 :let "i__gdf608863303_1" [6 :const 2] [7 :let "r__gdf608863303_1" [8 :any "no-axiom vs.core/rt-nth-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--nth--2"] [12 :var "r__gdf608863303_1"]]]]] [13 :let "k__gdf608863303_0" [14 :var "k"] [15 :let "r__gdf608863303_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf608863303_0"]]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

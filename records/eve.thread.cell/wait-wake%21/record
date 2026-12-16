@@ -33,5 +33,8 @@ leaf fn 7 "\x02:eve.thread/timeout"
 leaf fn 8 "identical?"
 leaf fn 9 "eve.thread.cell/handle!"
 inline eve.thread.cell/now
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/wait-wake!" ["id" "deadline"] [1 :loop [] [2 :if [3 :call "eve.thread.cell/take-woken!" [4 :var "id"]] [5 :const :other] [6 :let "left" [7 :if [8 :var "deadline"] [9 :op "-" ["raw" "raw"] [10 :var "deadline"] [11 :call "eve.thread.cell/now"]] [12 :const nil]] [13 :if [14 :let "and__0" [15 :var "left"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vs.core/num-le"] [19 :var "and__0"]]] [20 :const :other] [21 :let "m" [22 :call "eve.thread-host/receive!" [23 :if [24 :var "left"] [25 :var "left"] [26 :const -1]]] [27 :if [28 :any "no-axiom clojure.core/identical?"] [29 :recur] [30 :any "op do"]]]]]]]]
+cost none :callee 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

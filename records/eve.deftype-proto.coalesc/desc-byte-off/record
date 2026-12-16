@@ -39,5 +39,8 @@ leaf fn 10 "vs.core/num-add"
 inline eve.deftype-proto.coalesc/desc-col-prefix
 inline eve.deftype-proto.coalesc/desc-col-sub
 inline eve.deftype-proto.coalesc/desc-col-width
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/desc-byte-off" ["dt-off" "max-desc" "idx" "field"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :var "dt-off"] [3 :op "*" ["raw" "raw"] [4 :var "max-desc"] [5 :call "eve.deftype-proto.coalesc/desc-col-prefix" [6 :var "field"]]] [7 :op "*" ["raw" "raw"] [8 :var "idx"] [9 :call "eve.deftype-proto.coalesc/desc-col-width" [10 :var "field"]]] [11 :call "eve.deftype-proto.coalesc/desc-col-sub" [12 :var "field"]]]]
+cost none :callee 5
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

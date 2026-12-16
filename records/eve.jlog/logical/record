@@ -48,5 +48,8 @@ leaf fn 23 "map"
 leaf fn 24 "eve.jlog/concat-bodies"
 leaf fn 25 "assoc"
 leaf fn 26 "persistent!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/logical" ["recs"] [1 :loop [["rs" [2 :any "no-axiom seq"]] ["acc" [3 :any "no-axiom clojure.core/transient"]]] [4 :let "if_let__0" [5 :any "no-axiom first"] [6 :if [7 :var "if_let__0"] [8 :let "rec" [9 :var "if_let__0"] [10 :let "cnt" [11 :op "bit-and" ["raw" "raw"] [12 :let "r__gdf210103907_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf210103907_0"]]] [18 :const 65535]] [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :recur [22 :any "no-axiom next"] [23 :if [24 :any "no-axiom vs.core/num-zero?"] [25 :let "r__tdf210103907_2" [26 :any "no-axiom vs.core/rt-conj-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :var "r__tdf210103907_2"] [30 :any "no-axiom vs.core/prog--conj!--2"]]] [31 :var "acc"]]] [32 :let "run" [33 :any "no-axiom vec"] [34 :let "ok?" [35 :let "and__0" [36 :any "no-axiom =="] [37 :if [38 :var "and__0"] [39 :any "no-axiom every?"] [40 :var "and__0"]]] [41 :if [42 :var "ok?"] [43 :recur [44 :any "no-axiom nthnext"] [45 :let "t__tdf210103907_13" [46 :var "acc"] [47 :let "x__tdf210103907_13" [48 :any "no-axiom assoc"] [49 :let "r__tdf210103907_13" [50 :any "no-axiom vs.core/rt-conj-door"] [51 :if [52 :any "no-axiom vs.core/rt-same?"] [53 :var "r__tdf210103907_13"] [54 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [55 :recur [56 :any "no-axiom next"] [57 :var "acc"]]]]]]]] [58 :any "no-axiom clojure.core/persistent!"]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

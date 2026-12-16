@@ -41,5 +41,8 @@ leaf fn 16 "vs.core/num-add"
 leaf fn 17 "mmap/i32"
 inline eve.slab-io/read-bytes
 inline eve.vec/deserialize-element-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.vec/read-value-block" ["sio" "val-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "val-len" [4 :call "eve.deftype-proto.alloc/node-i32" [5 :var "sio"] [6 :var "val-off"] [7 :const 0]] [8 :let "val-bs" [9 :call "eve.slab-io/read-bytes" [10 :var "sio"] [11 :var "val-off"] [12 :const 4] [13 :var "val-len"]] [14 :call "eve.vec/deserialize-element-bytes" [15 :var "val-bs"] [16 :var "sio"]]]] [17 :const nil]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

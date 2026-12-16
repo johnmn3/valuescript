@@ -27,5 +27,8 @@ leaf fn 2 "vs.core/num-uint"
 leaf fn 3 "vs.core/num-long"
 inline eve.int32/i32
 inline eve.int32/imul
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/fnv-fold" ["h" "x"] [1 :call "eve.int32/imul" [2 :op "bit-xor" ["box" "box"] [3 :var "h"] [4 :call "eve.int32/i32" [5 :var "x"]]] [6 :const 16777619]]]
+cost none :callee 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

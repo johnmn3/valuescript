@@ -70,5 +70,8 @@ inline eve.tally/fcas
 inline eve.tally/flags
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/hold-one!" ["sio" "off" "leaf?"] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "if_let__0"] [7 :let "row" [8 :var "if_let__0"] [9 :loop [] [10 :let "t" [11 :call "eve.tally/flags" [12 :var "row"]] [13 :if [14 :any "no-axiom not"] [15 :let "c" [16 :call "eve.tally/cnt" [17 :var "row"]] [18 :if [19 :any "no-axiom =="] [20 :const :other] [21 :if [22 :any "no-axiom =="] [23 :const nil] [24 :any "op do"]]]] [25 :if [26 :call "eve.deftype-proto.alloc/allocated?" [27 :var "sio"] [28 :var "off"]] [29 :let "nt" [30 :if [31 :var "leaf?"] [32 :op "bit-or" ["raw" "raw" "raw"] [33 :var "t"] [34 :any "op var"] [35 :any "op var"]] [36 :op "bit-or" ["raw" "raw"] [37 :var "t"] [38 :any "op var"]]] [39 :if [40 :any "no-axiom =="] [41 :any "op do"] [42 :recur]]] [43 :const nil]]]]]] [44 :const :other]]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

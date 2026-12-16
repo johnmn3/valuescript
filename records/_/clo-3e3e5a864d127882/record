@@ -6,4 +6,4 @@ module clo-3e3e5a864d127882 clo-3e3e5a864d127882.wasm sha256:05ce60cfdec1f445382
 leaf clo-3e3e5a864d127882 0 "vs.core/num-bnot"
 leaf clo-3e3e5a864d127882 1 "vs.core/rt-lng-bits"
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

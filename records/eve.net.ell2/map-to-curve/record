@@ -41,5 +41,8 @@ leaf fn 15 "eve.net.ell2/P-BE"
 leaf fn 16 "eve.net.ed25519/unpack25519"
 inline eve.net.ell2/affine->point
 inline eve.net.ell2/map-to-curve-elligator2-edwards25519
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/map-to-curve" ["modpow" "u"] [1 :call "eve.net.ell2/affine->point" [2 :var "modpow"] [3 :call "eve.net.ell2/map-to-curve-elligator2-edwards25519" [4 :var "modpow"] [5 :var "u"]]]]
+cost none :callee 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

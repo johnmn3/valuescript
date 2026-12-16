@@ -53,5 +53,8 @@ leaf fn 25 "vs.core/rt-str2-door"
 leaf fn 26 "vs.core/prog--str--2"
 leaf fn 27 "vs.core/prog-h-throwable"
 leaf fn 28 "throw-error"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.sio/jvm-emit-field-write" ["field-spec" "slab-off-expr" "val-expr"] [1 :let "case__0" [2 :let "r__gdf1118480157_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1118480157_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :call "eve.deftype-proto/jvm-write-fn-for-type" [11 :any "no-axiom assoc"] [12 :var "slab-off-expr"] [13 :let "r__gdf1118480157_2" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1118480157_2"]]] [19 :var "val-expr"]] [20 :if [21 :any "no-axiom vs.core/num-equals"] [22 :call "eve.deftype-proto/jvm-write-fn-for-type" [23 :any "no-axiom assoc"] [24 :var "slab-off-expr"] [25 :let "r__gdf1118480157_4" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf1118480157_4"]]] [31 :any "no-axiom list"]] [32 :if [33 :any "no-axiom vs.core/num-equals"] [34 :any "no-axiom list"] [35 :any "op throw"]]]]]]
+cost none :any 3
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -19,7 +19,7 @@ leaf fn 12 "clo-626b13be1e8031e4"
 leaf fn 13 "getCause"
 leaf fn 14 "clo-378285155d0a63b6"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.interop/object-method" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom ="] [3 :fn []] [4 :if [5 :any "no-axiom ="] [6 :fn []] [7 :if [8 :any "no-axiom ="] [9 :fn []] [10 :if [11 :any "no-axiom ="] [12 :fn []] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/prog-h-throwable?"] [16 :if [17 :var "and__0"] [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :var "and__0"]]] [25 :fn []] [26 :if [27 :let "and__0" [28 :any "no-axiom vs.core/prog-h-throwable?"] [29 :if [30 :var "and__0"] [31 :any "no-axiom ="] [32 :var "and__0"]]] [33 :fn []] [34 :const nil]]]]]]]]
+cost cir [0 :defn "vs.interop/object-method" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom ="] [3 :fn []] [4 :if [5 :any "no-axiom ="] [6 :fn []] [7 :if [8 :any "no-axiom ="] [9 :fn []] [10 :if [11 :any "no-axiom ="] [12 :fn []] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/prog-h-throwable?"] [16 :if [17 :var "and__0"] [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :var "and__0"]]] [25 :fn []] [26 :if [27 :let "and__0'1" [28 :any "no-axiom vs.core/prog-h-throwable?"] [29 :if [30 :var "and__0'1"] [31 :any "no-axiom ="] [32 :var "and__0'1"]]] [33 :fn []] [34 :const nil]]]]]]]]
 cost none :any 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

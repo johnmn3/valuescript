@@ -37,5 +37,8 @@ leaf fn 7 "eve.deftype-proto.alloc/node-i32"
 leaf fn 8 "vs.core/num-sub"
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/kv-pos-and-size" ["sio" "node-off" "data-bm" "node-bm" "data-idx"] [1 :let "kv-off" [2 :call "eve.map/kv-data-start-off" [3 :var "data-bm"] [4 :var "node-bm"]] [5 :loop [["i" [6 :const 0]] ["pos" [7 :var "kv-off"]]] [8 :if [9 :any "no-axiom =="] [10 :let "next" [11 :call "eve.map/skip-kv-at" [12 :var "sio"] [13 :var "node-off"] [14 :var "pos"]] [15 :any "vector-items"]] [16 :recur [17 :op "inc" ["raw"] [18 :var "i"]] [19 :call "eve.map/skip-kv-at" [20 :var "sio"] [21 :var "node-off"] [22 :var "pos"]]]]]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

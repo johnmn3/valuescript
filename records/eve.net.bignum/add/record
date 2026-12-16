@@ -41,5 +41,8 @@ leaf fn 18 "peek"
 leaf fn 19 "vs.core/num-zero?"
 leaf fn 20 "pop"
 inline eve.net.bignum/norm
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/add" ["a" "b"] [1 :let "n" [2 :any "no-axiom vs.core/num-max"] [3 :loop [["i" [4 :const 0]] ["carry" [5 :const 0]] ["acc" [6 :any "no-axiom clojure.core/transient"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "t" [12 :op "+" ["raw" "raw" "raw"] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :any "count-receiver"]] [17 :let "r__gdf1590571101_0" [18 :any "no-axiom vs.core/rt-nth-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--nth--2"] [22 :var "r__gdf1590571101_0"]]] [23 :const 0]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "i"] [27 :any "count-receiver"]] [28 :let "r__gdf1590571101_1" [29 :any "no-axiom vs.core/rt-nth-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--nth--2"] [33 :var "r__gdf1590571101_1"]]] [34 :const 0]] [35 :var "carry"]] [36 :recur [37 :op "inc" ["raw"] [38 :var "i"]] [39 :op "quot" ["raw" "raw"] [40 :var "t"] [41 :any "op var"]] [42 :any "no-axiom clojure.core/conj!"]]] [43 :call "eve.net.bignum/norm" [44 :any "no-axiom clojure.core/persistent!"]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

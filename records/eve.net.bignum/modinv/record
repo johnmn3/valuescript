@@ -36,5 +36,8 @@ leaf fn 10 "eve.net.bignum/modinv-limbs"
 leaf fn 11 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/bytes-len
 inline eve.net.bignum/mod-limbs
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/modinv" ["a" "n"] [1 :let "nl" [2 :call "eve.net.bignum/from-bytes-be" [3 :var "n"]] [4 :let "some__0" [5 :call "eve.net.bignum/modinv-limbs" [6 :call "eve.net.bignum/mod-limbs" [7 :call "eve.net.bignum/from-bytes-be" [8 :var "a"]] [9 :var "nl"]] [10 :var "nl"]] [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :call "eve.net.bignum/to-bytes-be" [15 :var "some__0"] [16 :call "eve.net.bignum/bytes-len" [17 :var "n"]]]]]]]
+cost none :callee 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

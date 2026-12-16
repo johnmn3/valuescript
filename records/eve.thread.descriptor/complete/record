@@ -39,5 +39,8 @@ leaf fn 10 "assoc"
 leaf fn 11 "\x02:blocked-on"
 leaf fn 12 "\x02:failed"
 leaf fn 13 "\x02:error"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.descriptor/complete" ["d" "token" "ok?" "v" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :any "no-axiom clojure.core/identical?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom clojure.core/identical?"]]] [12 :var "and__0"]]] [13 :if [14 :var "ok?"] [15 :any "no-axiom assoc"] [16 :any "no-axiom assoc"]] [17 :var "d"]]]
+cost none :any 3
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

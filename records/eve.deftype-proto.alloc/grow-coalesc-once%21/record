@@ -57,5 +57,8 @@ leaf fn 28 "clo-c9f11e2cd49d98cd"
 leaf fn 29 "clo-d617b76ee9261d68"
 leaf fn 30 "try-runtime"
 inline eve.host/lock!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/grow-coalesc-once!" ["ctx"] [1 :let "lockf2018801389_r0" [2 :call "eve.host/lock!" [3 :any "no-axiom vs.core/rt-field"]] [4 :any "op try"]]]
+cost none :any 3
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

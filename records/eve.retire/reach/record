@@ -45,5 +45,8 @@ leaf fn 19 "conj"
 leaf fn 20 "vs.core/rt-conj-door"
 leaf fn 21 "vs.core/prog--conj!--2"
 inline eve.retire/u32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/reach" ["sio" "ptr"] [1 :if [2 :any "no-axiom =="] [3 :op "vector" []] [4 :loop [["stack" [5 :any "vector-items"]] ["seen" [6 :any "no-axiom vs.core/rt-setof-own"]] ["out" [7 :any "no-axiom clojure.core/transient"]]] [8 :if [9 :any "no-axiom empty?"] [10 :any "no-axiom clojure.core/persistent!"] [11 :let "vec__0" [12 :any "no-axiom peek"] [13 :let "k" [14 :any "no-axiom clojure.core/nth"] [15 :let "o" [16 :any "no-axiom clojure.core/nth"] [17 :let "stack'1" [18 :any "no-axiom pop"] [19 :let "key" [20 :call "eve.retire/u32" [21 :var "o"]] [22 :if [23 :any "no-axiom contains?"] [24 :recur [25 :var "stack'1"] [26 :var "seen"] [27 :var "out"]] [28 :recur [29 :any "no-axiom into"] [30 :any "conj-receiver"] [31 :let "r__tdf756375094_1" [32 :any "no-axiom vs.core/rt-conj-door"] [33 :if [34 :any "no-axiom vs.core/rt-same?"] [35 :var "r__tdf756375094_1"] [36 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

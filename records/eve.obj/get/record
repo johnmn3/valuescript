@@ -33,5 +33,8 @@ leaf fn 7 "vs.core/num-add"
 leaf fn 8 "\x02:type"
 leaf fn 9 "eve.obj.impl/read-field"
 inline eve.obj.impl/field-value
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj/get" ["o" "k"] [1 :call "eve.obj.impl/field-value" [2 :var "o"] [3 :var "k"] [4 :const nil]]]
+cost none :callee 1
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

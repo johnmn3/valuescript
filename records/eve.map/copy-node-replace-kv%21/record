@@ -85,5 +85,8 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/copy-node-replace-kv!" ["sio" "src-off" "data-bm" "node-bm" "data-idx" "kh" "kb" "vb"] [1 :let "vec__0" [2 :call "eve.map/kv-pos-and-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"] [7 :var "data-idx"]] [8 :let "kv-pos" [9 :any "no-axiom clojure.core/nth"] [10 :let "old-kv-size" [11 :any "no-axiom clojure.core/nth"] [12 :let "new-kv-size" [13 :call "eve.map/calc-kv-size" [14 :var "kb"] [15 :var "vb"]] [16 :let "size-diff" [17 :op "-" ["raw" "raw"] [18 :var "new-kv-size"] [19 :var "old-kv-size"]] [20 :let "old-nsize" [21 :call "eve.map/node-byte-size" [22 :var "sio"] [23 :var "src-off"] [24 :var "data-bm"] [25 :var "node-bm"]] [26 :let "new-nsize" [27 :op "+" ["raw" "raw"] [28 :var "old-nsize"] [29 :var "size-diff"]] [30 :let "dc" [31 :call "eve.hamt-util/popcount32" [32 :var "data-bm"]] [33 :let "cc" [34 :call "eve.hamt-util/popcount32" [35 :var "node-bm"]] [36 :if [37 :any "no-axiom vs.core/num-zero?"] [38 :let "dst-off" [39 :call "eve.slab-io/alloc!" [40 :var "sio"] [41 :var "new-nsize"]] [42 :any "op do"]] [43 :let "dst-off'1" [44 :call "eve.slab-io/alloc!" [45 :var "sio"] [46 :var "new-nsize"]] [47 :let "kv-total" [48 :op "+" ["raw" "raw"] [49 :call "eve.map/node-kv-total-size" [50 :var "sio"] [51 :var "src-off"] [52 :var "data-bm"] [53 :var "node-bm"]] [54 :var "size-diff"]] [55 :let "children-end" [56 :op "+" ["raw" "raw"] [57 :any "op var"] [58 :op "*" ["raw" "raw"] [59 :const 4] [60 :var "cc"]]] [61 :any "op do"]]]]]]]]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

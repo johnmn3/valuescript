@@ -61,5 +61,8 @@ inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-store-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/claim-atom-slot!" ["root-r" "name-hash"] [1 :let "cap" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :any "op var"]] [5 :let "cap'1" [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :var "cap"] [9 :any "op var"]] [10 :let "reach" [11 :any "no-axiom vs.core/num-min"] [12 :let "hint" [13 :call "eve.mem/-load-i32" [14 :var "root-r"] [15 :any "op var"]] [16 :loop [["i" [17 :any "no-axiom vs.core/num-max"]]] [18 :any "op do"]]]]]]]
+cost none :any 4
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

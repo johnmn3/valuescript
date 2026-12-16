@@ -25,5 +25,8 @@ leaf fn 3 "vs.core/char-count"
 leaf fn 4 "vs.core/num-zero?"
 leaf fn 5 "vs.core/num-quot"
 leaf fn 6 "vs.core/rt-lng-bits"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/bit-length" ["a"] [1 :if [2 :any "no-axiom empty?"] [3 :const 0] [4 :let "top" [5 :any "no-axiom peek"] [6 :op "+" ["raw" "raw"] [7 :op "*" ["raw" "raw"] [8 :const 16] [9 :op "dec" ["raw"] [10 :any "count-receiver"]]] [11 :loop [["t" [12 :var "top"]] ["n" [13 :const 0]]] [14 :if [15 :any "no-axiom vs.core/num-zero?"] [16 :var "n"] [17 :recur [18 :op "quot" ["raw" "raw"] [19 :var "t"] [20 :const 2]] [21 :op "inc" ["raw"] [22 :var "n"]]]]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

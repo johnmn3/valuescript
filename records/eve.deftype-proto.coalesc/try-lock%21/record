@@ -48,5 +48,8 @@ leaf fn 19 "vs.core/num-mul"
 leaf fn 20 "vs.core/num-add"
 inline eve.deftype-proto.coalesc/desc-cas!
 inline eve.deftype-proto.coalesc/desc-load
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/try-lock!" ["region" "dt-off" "max-desc" "idx"] [1 :let "w" [2 :call "eve.deftype-proto.coalesc/desc-load" [3 :var "region"] [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :any "op var"]] [8 :let "and__0" [9 :any "no-axiom vs.core/num-zero?"] [10 :if [11 :var "and__0"] [12 :any "no-axiom =="] [13 :var "and__0"]]]]]
+cost none :any 7
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

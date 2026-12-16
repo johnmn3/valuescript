@@ -69,5 +69,8 @@ inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 inline eve.net.bytes/bcount
 inline eve.net.bytes/fresh
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bytes/join" ["parts"] [1 :let "parts'1" [2 :any "no-axiom vec"] [3 :let "total" [4 :any "no-axiom reduce"] [5 :let "out" [6 :call "eve.encoding/make-bytes" [7 :var "total"]] [8 :loop [["i" [9 :const 0]] ["pos" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :any "count-receiver"]] [15 :let "p" [16 :let "r__gdf115076361_0" [17 :any "no-axiom vs.core/rt-nth-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--nth--2"] [21 :var "r__gdf115076361_0"]]] [22 :let "n" [23 :call "eve.net.bytes/bcount" [24 :var "p"]] [25 :any "op do"]]] [26 :call "eve.net.bytes/fresh" [27 :var "out"] [28 :var "total"]]]]]]]]
+cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

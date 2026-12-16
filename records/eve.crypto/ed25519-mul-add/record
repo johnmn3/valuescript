@@ -45,5 +45,8 @@ leaf fn 17 "\x02:view-bytes"
 leaf fn 18 "vs.core/rt-get-door"
 leaf fn 19 "vs.core/prog--get--2"
 inline eve.crypto/out
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.crypto/ed25519-mul-add" ["a" "p" "b" "q"] [1 :let "a'1" [2 :call "eve.crypto/b1" [3 :var "a"] [4 :const :other]] [5 :let "p'1" [6 :call "eve.crypto/b1" [7 :var "p"] [8 :const :other]] [9 :let "b'1" [10 :call "eve.crypto/b1" [11 :var "b"] [12 :const :other]] [13 :let "q'1" [14 :call "eve.crypto/b1" [15 :var "q"] [16 :const :other]] [17 :if [18 :any "no-axiom every?"] [19 :call "eve.crypto/out" [20 :any "no-axiom vs.core/rt-crypto-ed25519-mul-add"]] [21 :const nil]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

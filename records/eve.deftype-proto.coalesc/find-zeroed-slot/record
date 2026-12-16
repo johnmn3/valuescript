@@ -46,5 +46,8 @@ leaf fn 17 "vs.core/num-add"
 leaf fn 18 "vs.core/num-bnot"
 leaf fn 19 "vs.core/num-inc"
 inline eve.deftype-proto.coalesc/desc-load
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/find-zeroed-slot" ["region" "dt-off" "max-desc" "hint"] [1 :loop [["i" [2 :var "hint"]] ["wrapped?" [3 :const :other]]] [4 :if [5 :let "and__0" [6 :any "no-axiom vs.core/num-ge"] [7 :if [8 :var "and__0"] [9 :any "no-axiom not"] [10 :var "and__0"]]] [11 :recur [12 :const 0] [13 :const :other]] [14 :if [15 :let "and__0'1" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0'1"] [19 :var "wrapped?"] [20 :var "and__0'1"]]] [21 :const -1] [22 :if [23 :let "and__0'2" [24 :var "wrapped?"] [25 :if [26 :var "and__0'2"] [27 :any "no-axiom vs.core/num-ge"] [28 :var "and__0'2"]]] [29 :const -1] [30 :let "status" [31 :call "eve.deftype-proto.coalesc/desc-load" [32 :var "region"] [33 :var "dt-off"] [34 :var "max-desc"] [35 :var "i"] [36 :any "op var"]] [37 :if [38 :any "no-axiom =="] [39 :var "i"] [40 :recur [41 :op "inc" ["raw"] [42 :var "i"]] [43 :var "wrapped?"]]]]]]]]]
+cost none :any 6
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

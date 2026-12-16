@@ -60,5 +60,8 @@ inline eve.jlog/sync-seqs!
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-notify-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/force-through!" ["log"] [1 :let "r" [2 :let "r__gdf804978037_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf804978037_0"]]] [8 :loop [] [9 :let "d" [10 :call "eve.mem/-load-i32" [11 :var "r"] [12 :any "op var"]] [13 :let "e" [14 :loop [["e'1" [15 :var "d"]]] [16 :if [17 :call "eve.jlog/read-record" [18 :var "log"] [19 :var "e'1"]] [20 :recur [21 :call "eve.int32/i32" [22 :op "inc" ["box"] [23 :var "e'1"]]]] [24 :var "e'1"]]] [25 :if [26 :any "no-axiom =="] [27 :var "d"] [28 :any "op do"]]]]]]]
+cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

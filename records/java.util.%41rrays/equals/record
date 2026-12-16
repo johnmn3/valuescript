@@ -11,7 +11,7 @@ leaf fn 4 "clo-f0c7540304aeaed6"
 leaf fn 5 "map"
 leaf fn 6 "every?"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.util.Arrays/equals" ["a" "b"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]] [8 :const :other] [9 :if [10 :let "and__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "and__0"] [14 :var "and__0"] [15 :any "no-axiom nil?"]]] [16 :const :other] [17 :let "and__0" [18 :any "no-axiom ="] [19 :if [20 :var "and__0"] [21 :any "no-axiom every?"] [22 :var "and__0"]]]]]]
+cost cir [0 :defn "java.util.Arrays/equals" ["a" "b"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]] [8 :const :other] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom nil?"]]] [16 :const :other] [17 :let "and__0'1" [18 :any "no-axiom ="] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom every?"] [22 :var "and__0'1"]]]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

@@ -85,5 +85,8 @@ inline eve.deftype-proto.alloc/desc-handle
 inline eve.slab-io/bitmap-free!
 inline eve.slab-io/region-add-i32!
 inline eve.slab-io/region-store-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/ctx-free!" ["ctx" "slab-offset"] [1 :let "regions" [2 :any "no-axiom vs.core/rt-field"] [3 :let "class-idx" [4 :call "eve.deftype-proto.alloc/decode-class-idx" [5 :var "slab-offset"]] [6 :if [7 :any "no-axiom =="] [8 :let "byte-off" [9 :call "eve.deftype-proto.alloc/decode-block-idx" [10 :var "slab-offset"]] [11 :let "region" [12 :any "no-axiom clojure.core/aget"] [13 :if [14 :var "region"] [15 :call "eve.deftype-proto.coalesc/coalesc-free!" [16 :var "region"] [17 :var "byte-off"]] [18 :const :other]]]] [19 :let "block-idx" [20 :call "eve.deftype-proto.alloc/decode-block-idx" [21 :var "slab-offset"]] [22 :let "bm-rgn" [23 :any "no-axiom clojure.core/aget"] [24 :let "bm-off" [25 :any "no-axiom clojure.core/aget"] [26 :let "_" [27 :let "when_let__0" [28 :call "eve.deftype-proto.alloc/desc-handle" [29 :var "ctx"] [30 :var "class-idx"] [31 :var "block-idx"]] [32 :if [33 :var "when_let__0"] [34 :let "vec__0" [35 :var "when_let__0"] [36 :let "cr" [37 :any "no-axiom clojure.core/nth"] [38 :let "co" [39 :any "no-axiom clojure.core/nth"] [40 :let "fr" [41 :any "no-axiom clojure.core/nth"] [42 :let "fo" [43 :any "no-axiom clojure.core/nth"] [44 :let "pr" [45 :any "no-axiom clojure.core/nth"] [46 :let "po" [47 :any "no-axiom clojure.core/nth"] [48 :any "op do"]]]]]]]] [49 :const nil]]] [50 :let "freed?" [51 :call "eve.slab-io/bitmap-free!" [52 :var "bm-rgn"] [53 :var "bm-off"] [54 :var "block-idx"]] [55 :any "op do"]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

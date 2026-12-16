@@ -37,5 +37,8 @@ leaf fn 10 "vs.core/rt-struct-set-mut"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-inc"
 inline eve.bin/slab-view
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/bin-at" ["sio" "off" "field-off" "vl"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom =="] [12 :if [13 :var "and__2"] [14 :any "no-axiom =="] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :loop [["i" [19 :op "+" ["raw" "raw"] [20 :var "field-off"] [21 :const 3]]] ["v" [22 :const 0]] ["sh" [23 :const 0]]] [24 :let "x" [25 :call "eve.deftype-proto.alloc/node-u8" [26 :var "sio"] [27 :var "off"] [28 :var "i"]] [29 :let "v'1" [30 :op "bit-or" ["raw" "raw"] [31 :var "v"] [32 :any "no-axiom vs.core/num-shl"]] [33 :if [34 :op "<" ["raw" "raw"] [35 :var "x"] [36 :const 128]] [37 :call "eve.bin/slab-view" [38 :var "sio"] [39 :var "off"] [40 :op "inc" ["box"] [41 :var "i"]] [42 :var "v'1"]] [43 :recur [44 :op "inc" ["raw"] [45 :var "i"]] [46 :var "v'1"] [47 :op "+" ["raw" "raw"] [48 :var "sh"] [49 :const 7]]]]]]] [50 :const nil]]]
+cost none :any 3
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8

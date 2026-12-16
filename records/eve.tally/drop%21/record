@@ -33,5 +33,8 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "eve.tally/drop-one!"
 leaf fn 7 "vs.core/num-long"
 inline eve.tally/live?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/drop!" ["sio" "off" "kind" "park!"] [1 :if [2 :call "eve.tally/live?" [3 :var "off"]] [4 :call "eve.tally/drop-one!" [5 :var "sio"] [6 :var "off"] [7 :var "kind"] [8 :var "park!"]] [9 :const nil]]]
+cost none :callee 2
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8
