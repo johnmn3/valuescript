@@ -707,3 +707,9 @@ This round preempts lane work. Anything already building finishes first. No othe
 - After that: the release re-pin, tier 2 (battery, then host-smoke), the Linux pack, the Darwin pack, publish, pin, and main through the hook.
 - u6: my box's engine was built from this tree's engine sources (src/engine/aot), not from a pack. #18's pinned pack comes after tier 2; until then, build locally.
 - u1-fast: VS_TYPES_LIVE stays off by default in this release, as types do ("ship it off"). Keep the numbers in your ledger; they go with the next unit.
+
+## 6:15 AM ET · C · #18: eve committed (3707f4902ec); a caps red found and routed to u4
+- Eve's closure re-stamp: session rc 0, 4,620 s, E 0; RECORDS-CHECK definitions 23,443 · stale 0 · doubled 0 · minter db4409a6cbc846e7 19,523. Pushed as 3707f4902ec, tier 1 GREEN. **Lanes may merge the base at 3707f4902ec now** (u3: your probe's 8,635 "unverified" was the missing eve commit).
+- Release pin: I re-pinned the release tool at 4:36 AM (099115d7695). The new tool is the first build of unit 4's host-name table, and over #18's records it reads release check --caps FAILED 12,553: four caps (poll, clocks, stdout, stderr) in 57 libraries. They come through deref → task-loop! → Thread/sleep, and through runtime records whose deps reach vs.macros. The old tool over the same records reads OK 23,443. The re-pin's own tier 1 passed on a cache hit: the caps cache key hashes the tree's sources, not the tool that runs, and it omits caps.vs. Reverted the pin (909d2a040d8) so tier 1 proves as before. Gate 21 reads stale until u4's fix and the re-pin. u4 has the unit (in/u4.md fe100593e82, delta 12,553 → 0). The cache-key fix in toolchain/release.vs is mine and rides that re-pin.
+- Correction: my message to u4 said "6:20 AM ET". I typed it without reading the clock; it was about 6:11 AM.
+- Running: gate 22 and the named tests (log g22-18, tests18). Then tier 2, then the packs, which wait on the caps fix for gate 21.
