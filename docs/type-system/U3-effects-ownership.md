@@ -931,6 +931,44 @@ summaries' source walk, §2.3; source). The coordinator ordered it (5:15 PM ET);
   - effect_rows stays 244/0, ownership 47/0 and cell_map 54/2. The five sources they walk open with a bare
     `(ns u3.…)`, with no `:require` (grep of the three test files), so they thread no alias either way.
 
+**Amended 2026-12-15, 10:47 PM ET, before the source edit: a root form ESC would cap is one auto-walk walks** (step 9,
+THE SEEN CALLEE guarded; source). The 12-14 11:09 AM ET amendment said that a form auto-walk does not walk gets no cap
+and so no inline: "a lost rewrite, never a wrong answer". It named only an `opt-allow-unresolved` that does not mark
+and a `vs.` namespace. It missed the main case. `auto-walk-eligible?` (analyzer.vs:19131) walks a root form only when
+it holds an arrow, F1, ZH, F5 / C9 or KSR site. A function whose let hands a map cell to a helper, with none of those,
+never reaches `esc-cap-top`. Its callee gets no cap, so step 9's guard refuses the inline that ESC made before step 9.
+- **Measured on #16's pair `beae6c991ce1ad03`** (the base `4fcc07a6a26`, which holds ts/unit-3 `acc8975f0`; vs-aot
+  direct compile, a fresh directory per run):
+  - escape_analysis_test is 90/1. The one failure is `a-callee-param-named-as-the-cell-inlines`: q-param-named-cell
+    10000 allocates 9,655 against its `< 100`.
+  - Probe `/var/tmp/u3/qpn/t.vs`, shipped pair `427bca2a` (no unit 3): q-param-named-cell 9 allocations, the same with
+    the callee's param named G 9, the vswap! written in place 9.
+  - The same probe on #16's pair: 15,783, 9,655 and 9.
+  - `VS_ESC_TRACE=1` on #16's pair: `inline bump-at: cap none, defs kept, entry none, parts none`.
+  - Probe `/var/tmp/u3/qel2/t.vs` on #16's pair puts the same body behind a `(do (reduce + 0 (range 1)) …)`, which
+    makes the root form eligible. The trace reads `cap made … guarded on 1 var(s)`, and the run allocates 60 (param F)
+    and 59 (param G). The unwalked twin in the same module allocates 15,783. The ~50 above the shipped 9 are the
+    reduce site's own.
+- **The edit:**
+  - `esc-cap-wants?` (new, after `esc-cap-top`) answers whether `esc-cap-top` would make a cap at depth 0: a call
+    `(h … c …)` in the form, where c is a name from `esc-map-names` handed on bare and h is a unit defn of this
+    namespace.
+  - The test on h is the one `esc-cap-callee!` makes: an `agg-defs` entry, not dynamic / macro / twice defined /
+    `--vs-redef`, and not the root form's own def (`f1-top-name`, which `auto-walk-analyze` puts in `f1-walk-q`). It
+    makes no cap and changes no state.
+  - `auto-walk-eligible?` takes `(if (java-lowering? ns) (esc-cap-wants? form ns) false)` as one more site in its
+    `or`, behind the same busy and `auto-walk-off?` tests. `java-lowering?` is ESC's own gate and `esc-cap-top`'s.
+  - No `vs.` namespace is eligible, so no corpus form changes.
+  - A program form that becomes eligible runs the walks `auto-walk-analyze` always runs. Each rewrites only its own
+    sites; the form has no arrow, F1, ZH, F5 or KSR site, or it would have been eligible already. That includes step
+    8's `eo-walk-top`: THE CONSTRUCTOR SEEN and THE OWNED CELL now also see such forms.
+- **Expected on the next pair:**
+  - `VS_ESC_TRACE=1` reads `cap made` for q-param-named-cell's bump-at;
+  - escape_analysis_test is 91/0, with q-param-named-cell near the shipped pair's 9;
+  - a-redefined-helper-runs-as-written stays green (the same guard);
+  - effect_rows 244/0, ownership 47/0, in_place 14/0 and cell_map 56/0 as on #16's pair.
+- **Not in #17** (C's 10:31 PM ET change list is frozen). It rides the build after #17.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
