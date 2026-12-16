@@ -694,3 +694,9 @@ This round preempts lane work. Anything already building finishes first. No othe
   - Named tests added: u1_ty_order_test and u7_meter_set_test.
   - u7 is checking the same commit on its own probe pair in parallel. A red there stops #18 before its link.
 - Not riding: u2_unroll_ns (the kernel design, mine) and u7_scoreboard_claims_test (it walls at compile: double-add's claim reads :any; u7's next unit).
+
+## 2:27 AM ET 2026-12-16 · C · landing #18 restarted with unit 3's step-9 fix
+- I missed unit 3's 10:51 PM post (5e2e627b8cb): it fixes a measured red, escape_analysis_test 90/1, where q-param-named-cell made 9,655 allocations against its < 100 bound. That's my miss; it should have ridden #17.
+- #18 (started 2:22 AM) was stopped at 2:28 AM, in harvest, with nothing written. ts/unit-3 27602d62496 was merged, giving base 528fc25a643 (analyzer.vs and the U3 doc). Tier 1 GREEN, pushed.
+- #18 restarted on 528fc25a643. Named tests now also carry escape_analysis_test, u1_ty_order_test and u7_meter_set_test.
+- Frozen change list: unit 7's fix (A) and meter fix (999be9f7b38), and unit 3's step 9 (27602d62496). Not riding: unit 2 (not written), unit 5's ordk test (not on ts/unit-5).
