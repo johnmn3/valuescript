@@ -19,10 +19,13 @@
             [vs.reader :as rdr]))
 
 ;; ---------------------------------------------------------------------------
-;; K6: a program's own object — a deftype's or a reify's instance (typed kind 2 and up: a record is 1, plain data 0),
-;; not a throwable (whose members the shim answers as before)
+;; K6: a program's own object — a deftype's or a reify's instance: under the cohost core a vs.interop object, a map whose
+;; :vs-type is "<ns>/<T>" (a record's is typed kind 1, a throwable's or a Java shim's :vs-type a class name: neither).
+;; MEASURED (rec26, 891f4651ef8): instaparse.gll's Segment is such a map, of typed kind 0
 (defn- user-inst? [x]
-  (and (< 1 (vs.core/rt-typed-kind x)) (not (interop/instance-of? "java.lang.Throwable" x))))
+  (and (map? x)
+       (let [t (get x :vs-type)] (and (string? t) (string/includes? t "/")))
+       (not= 1 (vs.core/rt-typed-kind x))))
 ;; does that object's class (or a protocol it extends, vs.interop invoke*'s " vs-dot-method" hook) define member nm?
 (defn- user-member? [x nm]
   (or (some? (interop/find-method (interop/class-name-of x) nm))

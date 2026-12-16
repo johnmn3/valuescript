@@ -2,20 +2,16 @@ vs-record 1
 name clo-e2803c6149423e15
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:f1f487aa2869f84ace49fba21290935e9c7409a2a2ec1471cb6c5209c54bba7d 6640
-module clo-e2803c6149423e15 clo-e2803c6149423e15.wasm sha256:aa0214697d0d35cf29282fa5f11e9b65912ede951128dfc979bf95a1924b0294 1706 kind=1 cid=clo-e2803c6149423e15 capc=0 argc=1 arity=65
-leaf clo-e2803c6149423e15 0 "vs.core/rt-typed-kind"
-leaf clo-e2803c6149423e15 1 "vs.core/num-lt"
-leaf clo-e2803c6149423e15 2 "java.lang.Throwable"
-leaf clo-e2803c6149423e15 3 "map?"
-leaf clo-e2803c6149423e15 4 "\x02:vs-type"
-leaf clo-e2803c6149423e15 5 "get"
-leaf clo-e2803c6149423e15 6 "java.lang.Class"
-leaf clo-e2803c6149423e15 7 "values-equal"
-leaf clo-e2803c6149423e15 8 "\x02:name"
-leaf clo-e2803c6149423e15 9 "vs.interop/class-name-of"
-leaf clo-e2803c6149423e15 10 "vs.interop/linearize"
-leaf clo-e2803c6149423e15 11 "empty?"
-leaf clo-e2803c6149423e15 12 "first"
-leaf clo-e2803c6149423e15 13 "rest"
+module clo-e2803c6149423e15 clo-e2803c6149423e15.wasm sha256:1b2bfa491dfeec2f223aee76c84896ae2d5f6d917502ea62b568dcba359413ad 1414 kind=1 cid=clo-e2803c6149423e15 capc=0 argc=1 arity=65
+leaf clo-e2803c6149423e15 0 "map?"
+leaf clo-e2803c6149423e15 1 "\x02:vs-type"
+leaf clo-e2803c6149423e15 2 "vs.core/rt-get-door"
+leaf clo-e2803c6149423e15 3 "vs.core/prog--get--2"
+leaf clo-e2803c6149423e15 4 "string?"
+leaf clo-e2803c6149423e15 5 "/"
+leaf clo-e2803c6149423e15 6 "vs.core/char-includes?"
+leaf clo-e2803c6149423e15 7 "vs.core/rt-typed-kind"
+leaf clo-e2803c6149423e15 8 "vs.core/rt-lng-bits"
+leaf clo-e2803c6149423e15 9 "vs.core/num-not-equals"
 layout value
 minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
