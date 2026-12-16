@@ -2,13 +2,17 @@
 ;; REVIEWED (G4/G5, release/g4-caps-g1g3, 2026-12-13): folded from g1g3's flat release/caps/eve.crypto-io.caps.edn (ts-numbers,
 ;; release G1); :caps re-derived as below.
 {:library "eve/crypto-io"
- :by "cohost-release (release/g4-caps-g1g3) for John Newman"
- :why "G4 fold: g1g3 (ts-numbers) added eve.crypto-io as a flat per-namespace file; the <group>/<lib> layout wins, so it is the library eve/crypto-io"
+ :by "ts/unit-4 (type-system unit 4) under the coordinator's 2026-12-16 ruling, for John Newman"
+ :why "Unit 4 on #18 (ts/unit-4 419b900e2c8): the one host-name table (vs.toolchain.caps) and the fixed record proof (c3e537c0b4d: a leaf is a name only from a call's name slot; deps edges into the vs.macros expanders a record was compiled with are not followed) over this tree's records; widened by cli/stderr, cli/stdout, clocks/monotonic-clock, io/poll. HUB NOTE (2026-12-16, coordinator ruling: kept as flagged static reach, as 2026-12-13): cli/stderr, cli/stdout, clocks/monotonic-clock, io/poll through task-loop! (vs.core): deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop!, which waits on the earliest timer (Thread/sleep: poll_oneoff on the monotonic clock) and reports a task's throw (rt-write). Hubs: task-loop!. Before (2026-12-13): G4 fold: g1g3 (ts-numbers) added eve.crypto-io as a flat per-namespace file; the <group>/<lib> layout wins, so it is the library eve/crypto-io"
  :namespaces #{"eve.crypto-io"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
- :review {"wasi:cli/stdin" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
+ :review {"wasi:cli/stderr" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+           "wasi:cli/stdin" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stdout" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+           "wasi:clocks/monotonic-clock" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
            "wasi:clocks/wall-clock" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
            "wasi:filesystem/preopens" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
            "wasi:filesystem/types" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/poll" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
            "wasi:io/streams" "eve.crypto-io/binary? -> eve.deftype-proto.serialize/bin? -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
  :dynamic false}
