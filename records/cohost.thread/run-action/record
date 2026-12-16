@@ -3,7 +3,7 @@ name cohost.thread/run-action
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:731a694829431e7407dc1cf9f016ac4a11774d2c9ac31831ffcf5b7268c4bf83 633
 module meta meta.wasm sha256:1b3cffed1d315ace60efc9499d8f3658bfe47354667ae0625ab344e7ae566baf 975 kind=0
-module fn fn.wasm sha256:2c9f72785a8558c5194b0d83dec069463024a5e13ffe75ab3c39af5f725d8fd7 4947 kind=1 arity=66
+module fn fn.wasm sha256:6d701d754bd77a8c8f62f0beb15368da96ee81cb47acef8be2f88495d6174125 4730 kind=1 arity=66
 leaf meta 0 "cohost.thread/run-action"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,8 +77,7 @@ leaf fn 50 "make-fn-value"
 leaf fn 51 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 52 "cohost.thread/kick!"
 leaf fn 53 "next"
-leaf fn 54 "vs.core/num-add"
 inline cohost.thread/agent-var-handle
 inline cohost.thread/release-held!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

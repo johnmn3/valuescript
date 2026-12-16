@@ -3,7 +3,7 @@ name cohost.io/buffered-writer
 source vendor/cohost/src/cohost/io.cljc
 span sha256:44ee107834fa9a316087aa6b071101f8febc711985ee1b754d8e563ae4ee1794 92
 module meta meta.wasm sha256:f690d73936e273d159b436215f64c00f865b10bd44ca6bc26d23dc2aa0e30114 742 kind=0
-module fn fn.wasm sha256:156b29333d0b2699611e001a95dd429add5c8ee7ac299baeb8d8caf6a56385d9 2716 kind=1 arity=65
+module fn fn.wasm sha256:67d765e64502850bd1ffacd52c8ea408c167f192fb41acc8ae4c09e5a2b2d143 2724 kind=1 arity=65
 leaf meta 0 "cohost.io/buffered-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 24 "cohost.io/value"
 inline cohost.io/state-of
 inline cohost.io/writer-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

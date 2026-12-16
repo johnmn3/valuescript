@@ -2,7 +2,7 @@ vs-record 1
 name clo-d488c97f4b62c6b8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
-module clo-d488c97f4b62c6b8 clo-d488c97f4b62c6b8.wasm sha256:6f67d31c52273511cb6cd676335717beb091f0fcdae94510f312e3ad4d774b3d 8646 kind=1 cid=clo-d488c97f4b62c6b8 capc=1 argc=4 arity=69
+module clo-d488c97f4b62c6b8 clo-d488c97f4b62c6b8.wasm sha256:b14a5a4ecacbdf88a2351c9d3cbe6774a5ac0bb09d18f1f75d6ca206d99c1a43 8747 kind=1 cid=clo-d488c97f4b62c6b8 capc=1 argc=4 arity=69
 leaf clo-d488c97f4b62c6b8 0 "\x01java.lang.NullPointerException"
 leaf clo-d488c97f4b62c6b8 1 "Cannot invoke \""
 leaf clo-d488c97f4b62c6b8 2 "write"
@@ -64,4 +64,4 @@ leaf clo-d488c97f4b62c6b8 57 "vs.core/rt-drop-own"
 leaf clo-d488c97f4b62c6b8 58 "vs.core/rt-vec-lit"
 leaf clo-d488c97f4b62c6b8 59 "vs.core/num-bnot"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name clo-23041a0ee32fb6f2
 source vendor/cohost/src/cohost/http.cljc
 span sha256:23e5b260516a98b13dc7c277f1337bcbc52ee1a945e1b1a68b261d667b7d0fe9 101
-module clo-23041a0ee32fb6f2 clo-23041a0ee32fb6f2.wasm sha256:c67778de4a5f0562366aa62c2afffa77ee2e67705429ecb63db2b7ef2b62aca2 2525 kind=1 cid=clo-23041a0ee32fb6f2 capc=1 argc=1 arity=66
+module clo-23041a0ee32fb6f2 clo-23041a0ee32fb6f2.wasm sha256:3f5119bb47735be34e26281dd002fc301f800a1f4a7d1f25884aca7e91988529 2533 kind=1 cid=clo-23041a0ee32fb6f2 capc=1 argc=1 arity=66
 leaf clo-23041a0ee32fb6f2 0 "nth"
 leaf clo-23041a0ee32fb6f2 1 "str"
 leaf clo-23041a0ee32fb6f2 2 "cohost.adapter/installed"
@@ -24,4 +24,4 @@ leaf clo-23041a0ee32fb6f2 17 "vs.core/prog--str--2"
 leaf clo-23041a0ee32fb6f2 18 "\x02:capability"
 leaf clo-23041a0ee32fb6f2 19 "vs.core/num-equals"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

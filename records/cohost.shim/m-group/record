@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:115a178e887d8c9433c40463ee7f19cb9e0d63f68b7586767f5e6c06e87dc9c5 263
 module meta meta.wasm sha256:1406f6a71c64b4e2f4084aa0f582c9bf37ca65abc49a5a12a425cc2877a6d8b6 816 kind=0
 module fn fn.wasm sha256:e01fd884843362db9dc6c70cc3fdd841b20f1b27ba0220ad5f01435d51cfd5e1 452 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:3e4fd738f7fef1fd0b7844b2ba9a24d1cb1ae9c991b12c97de64ee50b3d7e3d2 2031 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:3dff20c8f2106aeeea412addbb18eda1faaf5bd70e2af7b4f631d950adc7528c 2039 kind=1 arity=66
 leaf meta 0 "cohost.shim/m-group"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ leaf fn.1 26 "vs.core/prog--str--2"
 inline cohost.shim/group-index
 inline cohost.shim/m-match
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

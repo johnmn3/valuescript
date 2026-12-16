@@ -3,7 +3,7 @@ name cohost.io/reader-text+pos
 source vendor/cohost/src/cohost/io.cljc
 span sha256:67c58fcd44296e9863dc2c7b62bef28eda3c5147f85d52db02a9912d8732dd8f 436
 module meta meta.wasm sha256:51d9f80748c136697014e1f7636ff54564a382ecf89a51082666ef99c66ac01c 1032 kind=0
-module fn fn.wasm sha256:d709590f94c52aa7e5cf0b09d7f51328f7729f702319cc7a10c2025bcd9af128 3154 kind=1 arity=65
+module fn fn.wasm sha256:8cef99f625dd735a8de517b40df5b0fa8c1ae97977fe555c37fa6b1389b92dac 3162 kind=1 arity=65
 leaf meta 0 "cohost.io/reader-text+pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ inline cohost.io/is?
 inline cohost.io/state-of
 inline cohost.io/under-of
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

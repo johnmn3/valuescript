@@ -3,7 +3,7 @@ name cohost.http/call-fn
 source vendor/cohost/src/cohost/http.cljc
 span sha256:2c167a8f06b229f2eda90b0d3060e99d541d5b02b7026b0bc0574cf98fc177a5 437
 module meta meta.wasm sha256:e666e562b23fc8cd4c177058f4516fc3e79c40b2e421eca9014b27582e45302d 992 kind=0
-module fn fn.wasm sha256:2e133662a25645228c4ea3e2871b7aa8f429f218b9a80d2922a3bc34467c1d3c 3872 kind=1 arity=67
+module fn fn.wasm sha256:8d31bb6c14e4503a319b00ec5afc84fa5bec1d4c59d37cf4dbd63cd833834eb8 4163 kind=1 arity=67
 leaf meta 0 "cohost.http/call-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,10 +47,11 @@ leaf fn 19 "\x02:cohost.http/absent"
 leaf fn 20 "apply"
 leaf fn 21 "\x01java.lang.ClassCastException"
 leaf fn 22 "cohost.http: not a java.util.function."
-leaf fn 23 "vs.core/num-equals"
-leaf fn 24 "Function"
-leaf fn 25 "Consumer"
-leaf fn 26 "cohost.adapter/ex*"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/num-equals"
+leaf fn 25 "Function"
+leaf fn 26 "Consumer"
+leaf fn 27 "cohost.adapter/ex*"
 inline cohost.adapter/invoke-member
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

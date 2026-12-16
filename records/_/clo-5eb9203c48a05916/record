@@ -2,7 +2,7 @@ vs-record 1
 name clo-5eb9203c48a05916
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
-module clo-5eb9203c48a05916 clo-5eb9203c48a05916.wasm sha256:ed7dd98924d48977ec07b21ba9fdb6c6c81183e696ec1948aeedf45e6a2e89ec 4495 kind=1 cid=clo-5eb9203c48a05916 capc=0 argc=2 arity=66
+module clo-5eb9203c48a05916 clo-5eb9203c48a05916.wasm sha256:fd3b603701adb9be8eb4e74f02e07d9aae3d1a296ac011912acf7df2c3177093 4503 kind=1 cid=clo-5eb9203c48a05916 capc=0 argc=2 arity=66
 leaf clo-5eb9203c48a05916 0 "nth"
 leaf clo-5eb9203c48a05916 1 "\x01clojure.lang.Keyword"
 leaf clo-5eb9203c48a05916 2 "cohost.shim/instance-of?"
@@ -54,4 +54,4 @@ leaf clo-5eb9203c48a05916 47 "\x02:root"
 leaf clo-5eb9203c48a05916 48 "peek"
 leaf clo-5eb9203c48a05916 49 "vs.core/rt-vec-lit"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

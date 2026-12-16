@@ -3,7 +3,7 @@ name cohost.sql/rs-row
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:5750026d72eb2f92fcba835b9582237d666dd567bc3c140a40bac780f236dd1e 42
 module meta meta.wasm sha256:a4f48313f9614399f6860eef98da0e08cac61c349ce9ca3f6f2a5d3e42f30a53 727 kind=0
-module fn fn.wasm sha256:737f4374ce24c727bedf32e6c7b1a106b56b65017f2e4bdb13e0086edaa0f66a 623 kind=1 arity=65
+module fn fn.wasm sha256:0dd5a7dd7972282902fbd187cb1e6bd7371752e43965c721c37e1b93f93fecb9 631 kind=1 arity=65
 leaf meta 0 "cohost.sql/rs-row"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 3 "deref"
 leaf fn 4 "\x02:i"
 leaf fn 5 "vs.core/num-inc"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

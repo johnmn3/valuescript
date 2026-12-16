@@ -3,7 +3,7 @@ name cohost.thread/future-form-call
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:8b1b31ece8a1b50aaa4eb5840c88c35c72a6770c807c61c2880a78c98eaa5dba 547
 module meta meta.wasm sha256:1fe047b6a1bbd9267670f02c0a16fe335c8eb8c11ab2d5f45765438fa1bc93dc 1022 kind=0
-module fn fn.wasm sha256:8bbcd191799bd57ea39da9867c9b26deaa839c7efd89dafb765d283d70c9e0b9 5763 kind=1 arity=68
+module fn fn.wasm sha256:ad2205928e552a50d62003f993afe0b34b3b424687c8afd1d33cdfae43a848f2 5842 kind=1 arity=68
 leaf meta 0 "cohost.thread/future-form-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,4 +69,4 @@ inline cohost.thread/capture-bindings
 inline cohost.thread/future-call
 inline cohost.thread/new-future*
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

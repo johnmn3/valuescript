@@ -3,7 +3,7 @@ name cohost.core/assoc!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5b574ec05d5d8b7541d5d9d6d6ba1187640d1708f0f6fdd041b926b9e71b2511 556
 module meta meta.wasm sha256:5ef2cfe70a7c0ea6d9749e9028a6b67315aea661ea33ab8069905db762a569a5 1042 kind=0
-module fn fn.wasm sha256:50086edc6ee348b7e511bb11c591263abb4caeeb8a5ed5c2541a459a34fdb973 3169 kind=1 arity=67
+module fn fn.wasm sha256:9b0de043fe0e0de58bddcadfa043be084a86bb75dfa7fc56b341ed3184a902b9 3018 kind=1 arity=67
 leaf meta 0 "cohost.core/assoc!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -50,26 +50,25 @@ leaf fn 19 "cohost.shim/short-name-extra"
 leaf fn 20 "name"
 leaf fn 21 "vs.core/rt-count-raw"
 leaf fn 22 "vs.core/char-count"
-leaf fn 23 "vs.core/rt-lng-bits"
-leaf fn 24 "vs.core/num-dec"
-leaf fn 25 "."
-leaf fn 26 "vs.core/rt-nth-door"
-leaf fn 27 "vs.core/prog--nth--2"
-leaf fn 28 "str"
-leaf fn 29 "vs.core/num-equals"
-leaf fn 30 "java.lang."
-leaf fn 31 "vs.core/rt-str2-door"
-leaf fn 32 "vs.core/prog--str--2"
-leaf fn 33 "symbol"
-leaf fn 34 "vs.core/rt-win-open"
-leaf fn 35 "vs.core/rt-win-q1"
-leaf fn 36 "vs.core/rt-win-q2"
-leaf fn 37 "assoc"
-leaf fn 38 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 39 "cohost.adapter/ex*"
-leaf fn 40 "throw-error"
+leaf fn 23 "."
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/rt-nth-door"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "str"
+leaf fn 28 "vs.core/num-equals"
+leaf fn 29 "java.lang."
+leaf fn 30 "vs.core/rt-str2-door"
+leaf fn 31 "vs.core/prog--str--2"
+leaf fn 32 "symbol"
+leaf fn 33 "vs.core/rt-win-open"
+leaf fn 34 "vs.core/rt-win-q1"
+leaf fn 35 "vs.core/rt-win-q2"
+leaf fn 36 "assoc"
+leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 38 "cohost.adapter/ex*"
+leaf fn 39 "throw-error"
 inline cohost.core/cast$clojure_lang_ITransientAssociative
 inline cohost.core/nnext
 inline cohost.core/second
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

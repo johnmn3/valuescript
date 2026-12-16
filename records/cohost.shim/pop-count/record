@@ -3,7 +3,7 @@ name cohost.shim/pop-count
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b75d698684433cc1b6a36e301a6f71a4289c82fb9971f8fdd8e36d4fcc070259 111
 module meta meta.wasm sha256:ce1061cb5831e7c0b992df60b3b1bb7426a159a54f5a51a676648ec97cb9efc8 809 kind=0
-module fn fn.wasm sha256:17e8f20a97cfe39927b9b60e413c745d4df2d827e3ee7ba5b00ae38905c318d6 1798 kind=1 arity=66
+module fn fn.wasm sha256:6a0d64a9d7eba3dc0c5c3ab950156bae4ddfc632d093aa4599374d5122d2f997 1911 kind=1 arity=66
 leaf meta 0 "cohost.shim/pop-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 9 "vs.core/num-neg?"
 leaf fn 10 "vs.core/num-equals"
 inline cohost.shim/unsigned
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

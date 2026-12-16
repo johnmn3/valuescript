@@ -3,7 +3,7 @@ name cohost.shim/d2l
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:96803045a58d83197ba568b431215a7e4808fcb8fff2ec4c7bfd1ce04a1171ce 89
 module meta meta.wasm sha256:75884c045c764a288220b5f17b7e159ef5ab2173ac54ce250dcce6d10c269e1a 808 kind=0
-module fn fn.wasm sha256:176ea7218e69a4d16d31ee71e09d7ec5ecdcf3d2945f0f3afa46e6a5dbe791fb 1334 kind=1 arity=67
+module fn fn.wasm sha256:e23870fd9ec0e1474523546a74c5038b46e42d891fd7393f9ee6a64056adc0bb 1342 kind=1 arity=67
 leaf meta 0 "cohost.shim/d2l"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 2 "cohost.shim/RT-longCast"
 leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.core/num-le"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name clo-96026a9f197fbd8f
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
-module clo-96026a9f197fbd8f clo-96026a9f197fbd8f.wasm sha256:f4702f29da146afca7c131763f7089ae069e97c39518da9f194d59ad11b78570 2053 kind=1 cid=clo-96026a9f197fbd8f capc=0 argc=1 arity=65
+module clo-96026a9f197fbd8f clo-96026a9f197fbd8f.wasm sha256:edec3c45a89acf5c861ddabb992ccd65d4f8deb6f42d7b4dfece663ebb510b5a 2061 kind=1 cid=clo-96026a9f197fbd8f capc=0 argc=1 arity=65
 leaf clo-96026a9f197fbd8f 0 "cohost.shim/h-deref?"
 leaf clo-96026a9f197fbd8f 1 "lookup-value"
 leaf clo-96026a9f197fbd8f 2 "map?"
@@ -23,4 +23,4 @@ leaf clo-96026a9f197fbd8f 16 "set"
 leaf clo-96026a9f197fbd8f 17 "\x01clojure.lang.IDeref"
 leaf clo-96026a9f197fbd8f 18 "contains?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

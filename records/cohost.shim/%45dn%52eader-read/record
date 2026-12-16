@@ -3,7 +3,7 @@ name cohost.shim/EdnReader-read
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:877f8b0c0d3159dd535779957cd61fc8fa9fc2720984c17098eea382b40f7176 428
 module meta meta.wasm sha256:a0e679ad1345fb3a4042934feac0220c1190ffbdf753fb91269985bb4bdca69a 494 kind=0
-module fn fn.wasm sha256:9899f00cfc9ca8a4ad95d7f98e26add7dcc55df02ca81c8359dbd5f872aff6b9 4955 kind=1 arity=66
+module fn fn.wasm sha256:25d4a8a6184182c8ce5b784cc0a047bda1f399e46c693b57305b994c0d015747 4963 kind=1 arity=66
 leaf meta 0 "cohost.shim/EdnReader-read"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -69,4 +69,4 @@ inline cohost.adapter/edn-read-string
 inline cohost.io/is?
 inline cohost.shim/miss!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

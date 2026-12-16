@@ -3,7 +3,7 @@ name cohost.shim/PersistentArrayMap-createAsIfByAssoc
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8c60fd9e41f8b6598f17c9ea3d48f724ee0490030c7e8a077042c2623812b431 1144
 module meta meta.wasm sha256:3e11b8aad1141c1354e01d3efcecf282f7abc7ff17c5d868e53069f014b19b23 516 kind=0
-module fn fn.wasm sha256:943a7875423941e7803ffce4e69e7015d90c40067017b0f2a3897d58e123c763 2574 kind=1 arity=65
+module fn fn.wasm sha256:979b05ab4e9765904ba96f926abb8bd6c9218dc1fb7dcb444f2203208eea88f4 2582 kind=1 arity=65
 leaf meta 0 "cohost.shim/PersistentArrayMap-createAsIfByAssoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -48,4 +48,4 @@ leaf fn 37 "apply"
 inline cohost.memory/fill-on?
 inline cohost.memory/make-map
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

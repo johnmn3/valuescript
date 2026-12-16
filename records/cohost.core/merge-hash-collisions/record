@@ -3,7 +3,7 @@ name cohost.core/merge-hash-collisions
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
 module meta meta.wasm sha256:60c4c798a0eac8ca2749b58e6c4c17c5700351c876dcceddf7236b78e3d6cb47 1445 kind=0
-module fn fn.wasm sha256:6e508aab34f9e85ef67c72508f3e45df2ea70736c71d69b6caf81c90013dd6d2 7511 kind=1 arity=68
+module fn fn.wasm sha256:5e500b1d9e0dac5ed521625f3bf1864667a05b7c25cd463c1106c9c2e430fea2 7301 kind=1 arity=68
 leaf meta 0 "cohost.core/merge-hash-collisions"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,29 +67,28 @@ leaf fn 39 "cohost.shim/short-name-extra"
 leaf fn 40 "name"
 leaf fn 41 "vs.core/rt-count-raw"
 leaf fn 42 "vs.core/char-count"
-leaf fn 43 "vs.core/rt-lng-bits"
-leaf fn 44 "vs.core/num-dec"
-leaf fn 45 "."
-leaf fn 46 "vs.core/rt-nth-door"
-leaf fn 47 "vs.core/prog--nth--2"
-leaf fn 48 "str"
-leaf fn 49 "vs.core/num-equals"
-leaf fn 50 "java.lang."
-leaf fn 51 "vs.core/rt-str2-door"
-leaf fn 52 "vs.core/prog--str--2"
-leaf fn 53 "symbol"
-leaf fn 54 "vs.core/rt-win-open"
-leaf fn 55 "vs.core/rt-win-q1"
-leaf fn 56 "vs.core/rt-win-q2"
-leaf fn 57 "assoc"
-leaf fn 58 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 59 "cohost.adapter/ex*"
-leaf fn 60 "throw-error"
-leaf fn 61 "cohost.shim/RT-keys"
-leaf fn 62 "cohost.shim/RT-vals"
+leaf fn 43 "."
+leaf fn 44 "vs.core/rt-lng-bits"
+leaf fn 45 "vs.core/rt-nth-door"
+leaf fn 46 "vs.core/prog--nth--2"
+leaf fn 47 "str"
+leaf fn 48 "vs.core/num-equals"
+leaf fn 49 "java.lang."
+leaf fn 50 "vs.core/rt-str2-door"
+leaf fn 51 "vs.core/prog--str--2"
+leaf fn 52 "symbol"
+leaf fn 53 "vs.core/rt-win-open"
+leaf fn 54 "vs.core/rt-win-q1"
+leaf fn 55 "vs.core/rt-win-q2"
+leaf fn 56 "assoc"
+leaf fn 57 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 58 "cohost.adapter/ex*"
+leaf fn 59 "throw-error"
+leaf fn 60 "cohost.shim/RT-keys"
+leaf fn 61 "cohost.shim/RT-vals"
 inline cohost.core/into1
 inline cohost.core/keys
 inline cohost.core/vals
 inline cohost.shim/Util-hash
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

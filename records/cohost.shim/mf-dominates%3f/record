@@ -3,7 +3,7 @@ name cohost.shim/mf-dominates?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:24de899b371b3b8f840efbf0f47f670c5a6ba2fe2a3461c5af376a09c9ba7181 85
 module meta meta.wasm sha256:1944ee66a19569c46e2c033674b16a89737579e517cc54f916be3d17c7fae949 844 kind=0
-module fn fn.wasm sha256:5ab23fe90de345a3df83f8b511622c0b87d5b5ee3a9342929eaaf80a27be3c18 721 kind=1 arity=68
+module fn fn.wasm sha256:8e963ff4601a3f8d56e157a2a66482e65db6f11204eec37a486b81a2dfafae7d 800 kind=1 arity=68
 leaf meta 0 "cohost.shim/mf-dominates?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/mf-prefers?"
 leaf fn 1 "cohost.shim/h-isa?"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

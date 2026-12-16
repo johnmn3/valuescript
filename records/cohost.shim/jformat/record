@@ -5,7 +5,7 @@ span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 828
 module meta meta.wasm sha256:80066d45cf1b18d5d41b2b7309c5b56b9e0eb6fdba1481b18adb106370bea889 807 kind=0
 module value value.wasm sha256:94077335f87f4da27fb7d70bf7575c9c36d9e06ec1a8556048e6d1fb3c9f638f 514 kind=2
 module meta.1 meta.1.wasm sha256:fcaff9f44b25346c0e10cc124b9a114fa56c8f970c36f8a0d59c1c3a84bb2d31 690 kind=0
-module fn fn.wasm sha256:effd09de15aa7b0023dc8dcc1dfdd4d7d29183566892940d7d64f621d99c3407 18904 kind=1 arity=66
+module fn fn.wasm sha256:82f403fc8a09305c443cac957843c1d4ac07e442431a63ab470075771616927b 18912 kind=1 arity=66
 leaf meta 0 "cohost.shim/jformat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -159,4 +159,4 @@ inline cohost.shim/Long-toHexString
 inline cohost.shim/Long-toOctalString
 inline cohost.shim/radix-str
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

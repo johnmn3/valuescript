@@ -3,7 +3,7 @@ name cohost.atom/claim!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:4b3e2dd6123a1c297812f09027f6a1a898227438f7aac5625d83df6a3344be76 500
 module meta meta.wasm sha256:b10ae699e725e8b2c68250b64cbf0ad61835d612c77ba283832395afa233bef4 1006 kind=0
-module fn fn.wasm sha256:f8346371cc6273aaedc3688e3377abeda8e16484faa75d1e1d95046fa0fd20f2 1232 kind=1 arity=65
+module fn fn.wasm sha256:7703c5ecf729c2bce71801b9aa01b5066cf7baaf31050f0287edd2bc829467c8 1240 kind=1 arity=65
 leaf meta 0 "cohost.atom/claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 11 "compare-and-set!"
 leaf fn 12 "\x02:host"
 leaf fn 13 "\x02:cohost.atom/host"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

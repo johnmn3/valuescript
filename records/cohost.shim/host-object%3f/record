@@ -5,7 +5,7 @@ span sha256:257c1019898ee1d0199987b81b347ebb1c34d64f3f1489267c4bc543e70b197a 100
 module meta meta.wasm sha256:26ab9b7ba554a09fa730cf0fc646e435fc099450b4ba50dd2b62ea241bdfe332 740 kind=0
 module value value.wasm sha256:9243008f8b74bc13494c48e196db3fc1ce3050a27a292a0194a3c4e092220301 519 kind=2
 module meta.1 meta.1.wasm sha256:8dd55c9b26617f4fe1b0a744d8d84e8636e5eff8b25ae725e399dad86b975f63 700 kind=0
-module fn fn.wasm sha256:a0b75df6e9c418a8281fc8811ceaac6fbb5b3aeb8f5c38e8cd4dfd2f2b4681b7 5519 kind=1 arity=65
+module fn fn.wasm sha256:8c08f14641765830f30dc26394b960af03c94af05229a2c776ad2d80359a5b91 5527 kind=1 arity=65
 leaf meta 0 "cohost.shim/host-object?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -100,4 +100,4 @@ inline cohost.io/value?
 inline cohost.shim/type-of
 inline vs.interop/class-of
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

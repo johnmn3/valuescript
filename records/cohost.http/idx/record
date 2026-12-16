@@ -3,7 +3,7 @@ name cohost.http/idx
 source vendor/cohost/src/cohost/http.cljc
 span sha256:b1ac24ec01d343a8357d506590335884c4895787dce3a9d13d235734983cadd2 79
 module meta meta.wasm sha256:f306ea7f3f421d1b1164d68fc38094ea4824393b083a6b2f363a90dead0dfd20 796 kind=0
-module fn fn.wasm sha256:79a8bba6c3651fe12ebce6aa67e80ce2f0150bc12f380a68f12933081fa7f57f 1861 kind=1 arity=66
+module fn fn.wasm sha256:4ce5863edb249f638a96c4613cb8e6d215d31280afafbf692f1078f3317046f2 1869 kind=1 arity=66
 leaf meta 0 "cohost.http/idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 16 "\x02:capability"
 leaf fn 17 "vs.core/num-ge"
 inline cohost.adapter/index-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

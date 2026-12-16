@@ -3,7 +3,7 @@ name cohost.shim/array-kind
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:95aaa08b0111a3ac58ed249357c36c1822d9c2b9b94727543cfdf6e6f3d9efc6 289
 module meta meta.wasm sha256:236d1e2428b6b3e0048336d171933090ce3f0bec6ce68f3596f9866a59de6eb2 984 kind=0
-module fn fn.wasm sha256:0c7408801ef5306fd056c1e4ec15038b4217a1711fb87a9b48a46f3c8b1a6753 1102 kind=1 arity=65
+module fn fn.wasm sha256:6cab9e2ce27a50a5e1ac97d4baaf9a44300b6b7c56ebb9a039af187b2f784821 1110 kind=1 arity=65
 leaf meta 0 "cohost.shim/array-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 7 "\x02:chars"
 leaf fn 8 "number?"
 leaf fn 9 "\x02:bytes"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.io/read-bytes!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:b9bf50ab4b83995bfd3a504977f275652c9126f6d1a5062cf4acaf0a8f39948f 739
 module meta meta.wasm sha256:eaa2f625de2e589113faa418691984b11a1904713637d89e6e6a150e4c6f8730 931 kind=0
-module fn fn.wasm sha256:5e4b8824109bebca38d16c71c978c2d42c8b71cb8a10f269c81b36b12c8ed6c4 9603 kind=1 arity=66
+module fn fn.wasm sha256:bb79397a96e46db75164146b2b64a3be25469b839d618080c225a9c51d001b5c 9509 kind=1 arity=66
 leaf meta 0 "cohost.io/read-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,4 +69,4 @@ inline cohost.io/is?
 inline cohost.io/read-byte!
 inline cohost.io/state-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

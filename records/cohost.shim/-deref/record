@@ -3,8 +3,8 @@ name cohost.shim/-deref
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:cf431171a2c26b9ed785fb0725ad98bb02ef99b7bfb909b7b38dafbd25fd6e40 776
 module meta meta.wasm sha256:59e6f97972cd850c88d4258109f7c1d88a3710b60788b5d7feedcb77a3d63209 486 kind=0
-module fn fn.wasm sha256:59fd70c9eea54b0312f5f92d75c07e31eb47607aed2d6cf5363609f3963ecde0 3109 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4c992540795725e63de9d66bb59a4d390c1d777ada4e5c6472893667af204b03 2343 kind=1 arity=67
+module fn fn.wasm sha256:ea0b6195ec46874eec9dd1251e504ed5c7f3a40a31d33468ad341805625b7bb6 3117 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:1aaa056a1190203bd5a97836649bdeaf996020c4a3743b57ff3b799396130ec7 2351 kind=1 arity=67
 leaf meta 0 "cohost.shim/-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -63,4 +63,4 @@ inline cohost.thread/deref-blocking
 inline cohost.thread/future-value?
 inline cohost.thread/promise-value?
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

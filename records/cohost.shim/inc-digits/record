@@ -3,7 +3,7 @@ name cohost.shim/inc-digits
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:81594759587268c799d651972f68c5070c44c8de21f0f9fd482a1fa37048fdf0 236
 module meta meta.wasm sha256:655e677069be77846e6ba444a1f237eaa4f2ca1307e6fc253097b367f12689eb 797 kind=0
-module fn fn.wasm sha256:5fb0a09ac3695292b28f1768b91034ceb0dd72e46916b651cbe1b27e42cad599 1651 kind=1 arity=65
+module fn fn.wasm sha256:3e405e2b41611346a0ff243a3869171d04cda956b6fc5978a30f7e0715ae667e 1757 kind=1 arity=65
 leaf meta 0 "cohost.shim/inc-digits"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,22 +22,21 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 ""
-leaf fn 5 "1"
-leaf fn 6 "vs.core/rt-str2-door"
-leaf fn 7 "vs.core/prog--str--2"
-leaf fn 8 "vs.core/rt-nth-door"
-leaf fn 9 "vs.core/prog--nth--2"
-leaf fn 10 "cohost.shim/h-char-code"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "0"
-leaf fn 15 "vs.core/rt-text-subs3"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "str"
+leaf fn 2 ""
+leaf fn 3 "1"
+leaf fn 4 "vs.core/rt-str2-door"
+leaf fn 5 "vs.core/prog--str--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "cohost.shim/h-char-code"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "0"
+leaf fn 14 "vs.core/rt-text-subs3"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "str"
 inline cohost.shim/digit-val
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

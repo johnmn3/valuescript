@@ -3,7 +3,7 @@ name cohost.shim/f-parts
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0041c464e6e061208a3138180ef301a694c46841de498e7aa4aa827f30cbff4e 110
 module meta meta.wasm sha256:523e345adf0c70aeaa9c15480361ba25422d450b0b87a511cb6611dc6c7c46d6 802 kind=0
-module fn fn.wasm sha256:011c103e072c830f00a4d776222ddb2cf75b6633761a794c3b40de68d8b249af 5581 kind=1 arity=66
+module fn fn.wasm sha256:07da6c2a46dd1519db65f94721468960fdbf34235cf1ac00b56910f7a42d1af1 5806 kind=1 arity=66
 leaf meta 0 "cohost.shim/f-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,21 +37,20 @@ leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.core/rt-text-subs3"
 leaf fn 15 "vs.core/rt-count-raw"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-dec"
-leaf fn 18 "1"
-leaf fn 19 "vs.core/rt-str2-door"
-leaf fn 20 "vs.core/prog--str--2"
-leaf fn 21 "vs.core/num-equals"
-leaf fn 22 "0"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "str"
-leaf fn 25 "vs.core/num-gt"
-leaf fn 26 "vs.core/num-le"
-leaf fn 27 "repeat"
-leaf fn 28 "apply"
-leaf fn 29 "vs.core/rt-text-subs2"
+leaf fn 16 "1"
+leaf fn 17 "vs.core/rt-str2-door"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "0"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "str"
+leaf fn 24 "vs.core/num-gt"
+leaf fn 25 "vs.core/num-le"
+leaf fn 26 "repeat"
+leaf fn 27 "apply"
+leaf fn 28 "vs.core/rt-text-subs2"
 inline cohost.shim/fixed-parts
 inline cohost.shim/round-half-up
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

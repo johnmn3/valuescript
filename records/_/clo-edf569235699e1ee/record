@@ -2,9 +2,19 @@ vs-record 1
 name clo-edf569235699e1ee
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
-module clo-edf569235699e1ee clo-edf569235699e1ee.wasm sha256:1951f0df807ea7af0ae321d8ac7903719ecf1fb2a8168acfd33c5de24e47d60e 515 kind=1 cid=clo-edf569235699e1ee capc=0 argc=1 arity=65
+module clo-edf569235699e1ee clo-edf569235699e1ee.wasm sha256:2405d1262dfdc2730e89194b34bcf378124f82ecc5e7306839bb6d2e71b36ac5 1417 kind=1 cid=clo-edf569235699e1ee capc=0 argc=1 arity=65
 leaf clo-edf569235699e1ee 0 "java.lang/Throwable"
 leaf clo-edf569235699e1ee 1 "vs.core/prog-h-type-object"
-leaf clo-edf569235699e1ee 2 "vs.interop/instance-of?"
+leaf clo-edf569235699e1ee 2 "map?"
+leaf clo-edf569235699e1ee 3 "\x02:vs-type"
+leaf clo-edf569235699e1ee 4 "get"
+leaf clo-edf569235699e1ee 5 "java.lang.Class"
+leaf clo-edf569235699e1ee 6 "values-equal"
+leaf clo-edf569235699e1ee 7 "\x02:name"
+leaf clo-edf569235699e1ee 8 "vs.interop/class-name-of"
+leaf clo-edf569235699e1ee 9 "vs.interop/linearize"
+leaf clo-edf569235699e1ee 10 "empty?"
+leaf clo-edf569235699e1ee 11 "first"
+leaf clo-edf569235699e1ee 12 "rest"
 layout value
-minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

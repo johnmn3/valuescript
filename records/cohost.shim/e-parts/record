@@ -3,7 +3,7 @@ name cohost.shim/e-parts
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bcc0f161dda49ae23f6660a1805a16c300c50f820c74f02ac2a30878842bf4c7 324
 module meta meta.wasm sha256:b072631d5d3c0ff796ec414ff563811315ae4d79c152e894aae9c4799829bdab 904 kind=0
-module fn fn.wasm sha256:441eb2a01db66454f9ed69783e3e79a2a344b3ad736e8e761d5012d057fdbddf 4959 kind=1 arity=66
+module fn fn.wasm sha256:1c451e52184c05c6edca973c9d299deb0cc0e5e6559d9ee07ac540244171c048 4896 kind=1 arity=66
 leaf meta 0 "cohost.shim/e-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,25 +32,25 @@ leaf fn 5 "str"
 leaf fn 6 "lookup-value"
 leaf fn 7 "repeat"
 leaf fn 8 "apply"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "vs.core/rt-count-raw"
-leaf fn 12 "vs.core/char-count"
-leaf fn 13 "vs.core/rt-vec-lit"
-leaf fn 14 "vs.core/rt-nth-door"
-leaf fn 15 "vs.core/prog--nth--2"
-leaf fn 16 "cohost.shim/h-char-code"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "vs.core/rt-text-subs3"
-leaf fn 20 "vs.core/num-dec"
-leaf fn 21 "1"
-leaf fn 22 "vs.core/rt-str2-door"
-leaf fn 23 "vs.core/prog--str--2"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "cohost.shim/h-char-code"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/rt-text-subs3"
+leaf fn 19 "1"
+leaf fn 20 "vs.core/rt-str2-door"
+leaf fn 21 "vs.core/prog--str--2"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "vs.core/num-dec"
 leaf fn 24 "vs.core/num-ge"
 leaf fn 25 "vs.core/num-neg?"
 leaf fn 26 "vs.core/num-gt"
 inline cohost.shim/round-half-up
 inline cohost.shim/zeros
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

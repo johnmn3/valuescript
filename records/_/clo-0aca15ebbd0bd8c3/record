@@ -2,7 +2,7 @@ vs-record 1
 name clo-0aca15ebbd0bd8c3
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:b6210a849668237183d563065c54ff69c520455360dd69b459978332ee7e37cd 1573
-module clo-0aca15ebbd0bd8c3 clo-0aca15ebbd0bd8c3.wasm sha256:e9afecfe96c99d1170d80932e00d9a7fa9bf3573493635342d6b0e5f2fbbba3f 3205 kind=1 cid=clo-0aca15ebbd0bd8c3 capc=1 argc=0 arity=65
+module clo-0aca15ebbd0bd8c3 clo-0aca15ebbd0bd8c3.wasm sha256:24f8d68410ac439e9fcc5b4f262f4c6d92b3dbde297a6d19c219637440d5b6c7 2988 kind=1 cid=clo-0aca15ebbd0bd8c3 capc=1 argc=0 arity=65
 leaf clo-0aca15ebbd0bd8c3 0 "nth"
 leaf clo-0aca15ebbd0bd8c3 1 "\x02:eve"
 leaf clo-0aca15ebbd0bd8c3 2 "vs.core/rt-get-door"
@@ -31,11 +31,10 @@ leaf clo-0aca15ebbd0bd8c3 24 "vs.core/prog--nth--2"
 leaf clo-0aca15ebbd0bd8c3 25 "vs.core/rt-vec-lit"
 leaf clo-0aca15ebbd0bd8c3 26 "apply"
 leaf clo-0aca15ebbd0bd8c3 27 "next"
-leaf clo-0aca15ebbd0bd8c3 28 "vs.core/num-add"
-leaf clo-0aca15ebbd0bd8c3 29 "\x02:root"
-leaf clo-0aca15ebbd0bd8c3 30 "identity"
-leaf clo-0aca15ebbd0bd8c3 31 "\x02:gate"
-leaf clo-0aca15ebbd0bd8c3 32 "\x02:open"
-leaf clo-0aca15ebbd0bd8c3 33 "vs.core/rt-kvmap-own"
+leaf clo-0aca15ebbd0bd8c3 28 "\x02:root"
+leaf clo-0aca15ebbd0bd8c3 29 "identity"
+leaf clo-0aca15ebbd0bd8c3 30 "\x02:gate"
+leaf clo-0aca15ebbd0bd8c3 31 "\x02:open"
+leaf clo-0aca15ebbd0bd8c3 32 "vs.core/rt-kvmap-own"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

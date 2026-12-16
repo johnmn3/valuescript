@@ -3,7 +3,7 @@ name vacohost.core/max-key
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:f5db3c3c4304d3ac46a5cbb2c7f913d687a60a1eb803c477b68431ece9b20f50 1323 kind=1 arity=68
+module fn fn.wasm sha256:ed6cb6facae324327b48c1279e86f0e91fcfb43596e767f3e9bbf57bddc83bc3 1402 kind=1 arity=68
 leaf fn 0 "cohost.core/>"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "nth"
@@ -12,4 +12,4 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "cohost.core/>="
 leaf fn 6 "cohost.core/next"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

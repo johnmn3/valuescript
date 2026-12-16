@@ -3,7 +3,7 @@ name cohost.http/send-request
 source vendor/cohost/src/cohost/http.cljc
 span sha256:1f246e67280c8f0a3d81859d3256efa5d28cb813e37e7d43aa736276c3f7c9fd 1253
 module meta meta.wasm sha256:59003b8b2587250369a0fbede7b2149dd7eb747032a7fef0950e3e03bdd31eb4 1019 kind=0
-module fn fn.wasm sha256:13615ea53faf700a7228c595b027ee4a9b1c4aae706fa456ff58d12b0b556998 8142 kind=1 arity=67
+module fn fn.wasm sha256:3c6044375353bba6fee62987d31f6220a0e17a3d598a18b3088a864cc001dbe7 8150 kind=1 arity=67
 leaf meta 0 "cohost.http/send-request"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -90,4 +90,4 @@ inline cohost.http/input-stream
 inline cohost.http/streams
 inline cohost.http/uri-string
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

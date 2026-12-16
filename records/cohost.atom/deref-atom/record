@@ -5,7 +5,7 @@ span sha256:21b54539a73182728f91e877393ff830f0799a7f47c9091984bad4c24cecc482 274
 module meta meta.wasm sha256:18caa2ec1dde315f383f367be7a168492020226c15007548006123cef5ae06cc 736 kind=0
 module value value.wasm sha256:f48c3c2366a08343164e3fb93226159091a7e3a2fb0442c4a585a6aef4b36036 517 kind=2
 module meta.1 meta.1.wasm sha256:6ddd97c60e87d643d900496ef38273883c05257b9ef9c4aee8dc386e3acb7071 696 kind=0
-module fn fn.wasm sha256:015117e4bf25f31801a111a73dab7618975d4b1de112fcaa8ec50276666c4dcb 1439 kind=1 arity=65
+module fn fn.wasm sha256:29488e5e84606a7c9074332c90cfc4c35c6d6ea5f84deedd037e046c429a74ff 1447 kind=1 arity=65
 leaf meta 0 "cohost.atom/deref-atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 7 "\x02:root"
 leaf fn 8 "\x02:open"
 leaf fn 9 "\x02:eve"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

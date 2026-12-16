@@ -3,7 +3,7 @@ name cohost.io/utf8-encode
 source vendor/cohost/src/cohost/io.cljc
 span sha256:1983ee974e387cd2510df7a7f4d2b9fb6d3dc9a59791f1d1de840351e2ca5522 1506
 module meta meta.wasm sha256:a6c1daa230bf7de4e69f2d39d40b9e731f6e6b395dd196549e7d22d549a78489 995 kind=0
-module fn fn.wasm sha256:f2101206974eecbe541831276fca334d16a3e181d9b6deac8ff4a0dfa6e971e6 5444 kind=1 arity=65
+module fn fn.wasm sha256:99f8e11b7481550881721563cfda3eae7182327d69c211f6a1c55dd0e23c83d5 4915 kind=1 arity=65
 leaf meta 0 "cohost.io/utf8-encode"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,13 +30,12 @@ leaf fn 5 "vs.core/rt-nth-door"
 leaf fn 6 "vs.core/prog--nth--2"
 leaf fn 7 "vs.core/num-int"
 leaf fn 8 "vs.core/num-lt"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/rt-conj-door"
-leaf fn 11 "vs.core/prog--conj!--2"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.core/num-le"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "vs.core/num-add"
+leaf fn 9 "vs.core/rt-conj-door"
+leaf fn 10 "vs.core/prog--conj!--2"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-add"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

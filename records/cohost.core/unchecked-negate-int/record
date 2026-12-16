@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-negate-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:920c72a87dc241924a2473b31b8dfadc641c72de2b94fcfe3326e16618579ad8 382
-module meta meta.wasm sha256:2e59996b70c0e172f4e90b8343711a843b0476042dbedcbebe4efaf1fc2040a0 991 kind=0
-module fn fn.wasm sha256:df89e5540a82448f1c918214bde69cdb5469455af59c04f8e1e76039199bf0cf 1662 kind=1 arity=65
+module meta meta.wasm sha256:ab96ff0c1a821cfa02afd215dd37078d4de705dfdee0368975acf2d7f722f97c 991 kind=0
+module fn fn.wasm sha256:9d4d406a8a00777d032d18827341dacab0c09193e77976cddf7d4d3a671d29f1 1103 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-negate-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,14 +19,13 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the negation of x, an int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-edbedc59e8b89f35"
+leaf meta 15 "clo-c5b41f2a4603da86"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_negate
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

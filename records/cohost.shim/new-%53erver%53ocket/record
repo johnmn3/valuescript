@@ -3,10 +3,10 @@ name cohost.shim/new-ServerSocket
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:acd9e3b5f318dfcf1b09cd54e4251f39e37fa23a3acb7be3474c62bf732d9ff2 172
 module meta meta.wasm sha256:8759145ec9f5cd7d42ca270733536fdb3ec693d76f6a78341f7bcf9fdc398524 496 kind=0
-module fn fn.wasm sha256:681860f71cbfce034e55097f2593cfebbb8b3e9eeb126c9a349850ced38b253f 1467 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:8eb7581c6f0fa4c3cac7f37a623e9b4c03bf07daa370d0f36aac0442d0889ba6 2133 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:199a9454caf9729485dc7061fdc6d2d35ca11c354ea827fd2cabb7f2f475dce6 2160 kind=1 arity=66
-module fn.3 fn.3.wasm sha256:6c3ef4c0a077330a9e54730c5dc815945b5da1bcfb1afb4ec9b5377601420819 2194 kind=1 arity=67
+module fn fn.wasm sha256:766159ede7be6f844f75006c5fcfa7283ef3c1735189da7718a6512295308081 1475 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:1be63a76b272d851f044953aa5cf40cde5be76acfa02e2760843c903c44556b3 2141 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:8c4cd9d2a909b19918b6dfa8391ecaa01f92d7100fc06b0d078b627012cc83b4 2168 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:7da690032063ec16919630f442de1f49340b3a40e1a2bec21efcf77f4e8aa767 2202 kind=1 arity=67
 leaf meta 0 "cohost.shim/new-ServerSocket"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -119,4 +119,4 @@ leaf fn.3 25 "vs.core/prog-h-state-swap-stmt4"
 leaf fn.3 26 "vs.core/num-zero?"
 inline cohost.io/listen!
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

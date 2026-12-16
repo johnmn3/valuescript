@@ -3,7 +3,7 @@ name cohost.io/dispatch-class
 source vendor/cohost/src/cohost/io.cljc
 span sha256:0a68cf6dfd216569086295e41496319e13ea6b62af3e0815aa88eee74463ee2d 1344
 module meta meta.wasm sha256:3bd957fd8591a625bcfd00e8fe4a36eee81cd2559c5a9cf1f34961c6e8243a15 919 kind=0
-module fn fn.wasm sha256:eb0aa6368c2a96cb701e10723a3f862827f06da78251d4eeffe6393f08126b9b 2505 kind=1 arity=65
+module fn fn.wasm sha256:121c5c7d6681b754123d72f497f7adab39a30b2077ac5123b0349b56eacc3ee7 2513 kind=1 arity=65
 leaf meta 0 "cohost.io/dispatch-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 25 "cohost.io/SocketValue"
 leaf fn 26 "\x01java.net.ServerSocket"
 leaf fn 27 "cohost.io/ServerSocketValue"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

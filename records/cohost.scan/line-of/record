@@ -3,7 +3,7 @@ name cohost.scan/line-of
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:c5fc2b790485dbc8232f14dd54f08de375d72a3824601abfb256d168a95923d5 326
 module meta meta.wasm sha256:bc995772faa6abc48677372fecb47790e96227f867d8c23872ed386bfa35fde6 945 kind=0
-module fn fn.wasm sha256:b5ad0617fd41e5e540deb47c031bddd1ffab1a763eaae359d658497c7c20f636 2113 kind=1 arity=66
+module fn fn.wasm sha256:3bb656bbc74296ae926c5ef3cc7aced422c3a9460a0e25bd84e98a4ed1498422 1737 kind=1 arity=66
 leaf meta 0 "cohost.scan/line-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,11 +26,9 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/rt-nth-door"
-leaf fn 6 "vs.core/prog--nth--2"
-leaf fn 7 "vs.core/num-le"
-leaf fn 8 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/num-le"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

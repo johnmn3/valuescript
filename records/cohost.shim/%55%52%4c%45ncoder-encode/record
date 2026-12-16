@@ -1,12 +1,10 @@
 vs-record 1
 name cohost.shim/URLEncoder-encode
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:f9ec82d4096b5006231f9f0809412e545d21985be451f6c52ee6f838393564e9 51
+span sha256:de7f7d95defef494a76625b8c91f66974a4077e4bb4ed39959b63aa5ebefd993 1320
 module meta meta.wasm sha256:8eedd977bbb8fd17ec4a10c7ad102d37c38e0954d25f7685736123a758a78cca 497 kind=0
 module fn fn.wasm sha256:319249664535fd6d6cd4456223ba81c9edeeab5000d8e86aa539e061abab147d 471 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:d0d3627ce606cb558daff2753f6f8bd9b1f6d5d42a0d346d9cbab76e5077b066 8478 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:6e7ea2013388748f070fa07c87175a399e5761b6066c38bc8ebcba0eb2de5aac 478 kind=1 arity=66
-module meta.1 meta.1.wasm sha256:8eedd977bbb8fd17ec4a10c7ad102d37c38e0954d25f7685736123a758a78cca 497 kind=0
+module fn.1 fn.1.wasm sha256:bf35419c3b4832fdee788c462282b9f4d0fddc86291b2d23627467aee5d8d481 7898 kind=1 arity=66
 leaf meta 0 "cohost.shim/URLEncoder-encode"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -54,14 +52,12 @@ leaf fn.1 38 "vs.core/prog--nth--2"
 leaf fn.1 39 "%"
 leaf fn.1 40 "cohost.shim/hex-digits"
 leaf fn.1 41 "vs.core/num-bnot"
-leaf fn.1 42 "vs.core/num-inc"
-leaf fn.1 43 "vs.core/rt-text-subs3"
-leaf fn.1 44 "conj!"
-leaf fn.1 45 "vs.core/num-add"
-leaf fn.1 46 "nnext"
-leaf fn.2 0 "cohost.shim/url-encode"
-leaf meta.1 0 "cohost.shim/URLEncoder-encode"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "vs.core/prog-h-def-var!"
+leaf fn.1 42 "vs.core/rt-text-subs3"
+leaf fn.1 43 "conj!"
+leaf fn.1 44 "nnext"
+inline cohost.shim/char-str
+inline cohost.shim/code-of
+inline cohost.shim/need-charset
+inline cohost.shim/url-safe-char?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

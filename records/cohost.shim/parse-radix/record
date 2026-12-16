@@ -3,7 +3,7 @@ name cohost.shim/parse-radix
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:64d5def995465de52cc687faf1d5df22cab3824d34d13fa102a27d892604526b 945
 module meta meta.wasm sha256:7ba7ab2ec69a845f98971081c023a3fffe42e535080a8262eee8b87625ae5db0 997 kind=0
-module fn fn.wasm sha256:69c43e9ea41fd5c2757ad921c018f92d1ef47bbf8295e364ce79e3cf8be1e8da 7679 kind=1 arity=68
+module fn fn.wasm sha256:be97c779d9fc474be7ede8c450bba83f55a1485b85c167b097667b7a6267a901 8138 kind=1 arity=68
 leaf meta 0 "cohost.shim/parse-radix"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,14 +54,13 @@ leaf fn 25 "lookup-value"
 leaf fn 26 "vs.core/num-le"
 leaf fn 27 "vs.core/num-sub"
 leaf fn 28 "vs.core/num-lt"
-leaf fn 29 "vs.core/num-inc"
-leaf fn 30 "cohost.shim/Numbers-addP"
-leaf fn 31 "cohost.shim/Numbers-multiplyP"
-leaf fn 32 "vs.core/num-equals"
-leaf fn 33 "cohost.shim/Numbers-minusP"
-leaf fn 34 "vs.core/num-gt"
-leaf fn 35 "vs.core/rt-str2-door"
+leaf fn 29 "cohost.shim/Numbers-addP"
+leaf fn 30 "cohost.shim/Numbers-multiplyP"
+leaf fn 31 "vs.core/num-equals"
+leaf fn 32 "cohost.shim/Numbers-minusP"
+leaf fn 33 "vs.core/num-gt"
+leaf fn 34 "vs.core/rt-str2-door"
 inline cohost.shim/digit-of
 inline cohost.shim/nfe
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

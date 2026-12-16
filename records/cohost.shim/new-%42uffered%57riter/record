@@ -3,8 +3,8 @@ name cohost.shim/new-BufferedWriter
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ce2391e43f4d94dc2b53830c11a755be0cea3b46f6762d6556e922e94d507d4e 91
 module meta meta.wasm sha256:7a46ad1140f7165f56116e75292144ed7772dee4ccc22f5e54717b334fb32756 498 kind=0
-module fn fn.wasm sha256:0abbff367e6c3f8fc6a40b8892a325b3caf84271474f49553869cb001ad960af 2716 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:024395cfef14ae877e704946c64a4bb196ba1f458f600c3394334e5095a41702 2743 kind=1 arity=66
+module fn fn.wasm sha256:13a4bf454a9b0076c458b3d6e1ba22a4f6c1170bd98bdbedf2be54b92cd1e8ab 2724 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:278b808b15fb155e3ce7c94d7847451ded12bf3139a2c2e9683907f26ff1ae1f 2751 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-BufferedWriter"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -60,4 +60,4 @@ leaf fn.1 23 "\x02:state"
 leaf fn.1 24 "cohost.io/value"
 inline cohost.io/buffered-writer
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

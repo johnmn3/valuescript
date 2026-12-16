@@ -3,7 +3,7 @@ name cohost.shim/sdf-format
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c3b3853e83937352b6504af217ad182e22f0a830c39b530270153e8e3f3af50d 2146
 module meta meta.wasm sha256:7211ca46eae6949c63683afea16e46e5667ecc28aeacda74a325b47468dd04dc 1028 kind=0
-module fn fn.wasm sha256:67562e96bf053f310a9495b7eb0cd3636d6c2753ed457e6e1ff7c33b8a538b12 17123 kind=1 arity=66
+module fn fn.wasm sha256:6a37d1b3ff7e226585935cabf1c9bfd60287e613248572bd5c79e8cf26894ff6 13835 kind=1 arity=66
 leaf meta 0 "cohost.shim/sdf-format"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -92,4 +92,4 @@ inline cohost.shim/cal-fdiv
 inline cohost.shim/cal-pad
 inline cohost.shim/tz-offset-minutes
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name clo-f523c1f81b8537b4
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
-module clo-f523c1f81b8537b4 clo-f523c1f81b8537b4.wasm sha256:4c3f62e094c31e60a03bb62722bbd1008999d5b8c5db0098a21456aa685f3d1c 7575 kind=1 cid=clo-f523c1f81b8537b4 capc=2 argc=0 arity=66
+module clo-f523c1f81b8537b4 clo-f523c1f81b8537b4.wasm sha256:5899b2011ba2ee43328c4b4aacee4e3c31260664ffc8fe7fe65bd7e0ce9507f5 7318 kind=1 cid=clo-f523c1f81b8537b4 capc=2 argc=0 arity=66
 leaf clo-f523c1f81b8537b4 0 "vs.core/rt-lng-bits"
 leaf clo-f523c1f81b8537b4 1 "seq"
 leaf clo-f523c1f81b8537b4 2 "chunked-seq?"
@@ -60,12 +60,11 @@ leaf clo-f523c1f81b8537b4 53 "boolean"
 leaf clo-f523c1f81b8537b4 54 "deref"
 leaf clo-f523c1f81b8537b4 55 "vs.core/num-max"
 leaf clo-f523c1f81b8537b4 56 "chunk-append"
-leaf clo-f523c1f81b8537b4 57 "vs.core/num-add"
-leaf clo-f523c1f81b8537b4 58 "chunk"
-leaf clo-f523c1f81b8537b4 59 "chunk-rest"
-leaf clo-f523c1f81b8537b4 60 "clo-53cd038ed1b44f26"
-leaf clo-f523c1f81b8537b4 61 "chunk-cons"
-leaf clo-f523c1f81b8537b4 62 "rest"
-leaf clo-f523c1f81b8537b4 63 "cons"
+leaf clo-f523c1f81b8537b4 57 "chunk"
+leaf clo-f523c1f81b8537b4 58 "chunk-rest"
+leaf clo-f523c1f81b8537b4 59 "clo-53cd038ed1b44f26"
+leaf clo-f523c1f81b8537b4 60 "chunk-cons"
+leaf clo-f523c1f81b8537b4 61 "rest"
+leaf clo-f523c1f81b8537b4 62 "cons"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

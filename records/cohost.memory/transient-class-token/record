@@ -3,7 +3,7 @@ name cohost.memory/transient-class-token
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:9a6a9e1fd4ea12c1834e7e0ab55bc91b44df851f5d2011a95f00652f22c106e7 404
 module meta meta.wasm sha256:0b3a765500e6c3975a3c10c952e73538813f08c2ed1cf7c073dd1e09dba258bc 937 kind=0
-module fn fn.wasm sha256:d3bb2f152372ca9bc9b29ddb192c18b9731768e1574537e6c6a43f64e90c2e83 1815 kind=1 arity=65
+module fn fn.wasm sha256:189cdbb31fcbafb7c9e9ea32a0cb57e18e2bdd0cec4c6ddc1ca3e542ff542942 1823 kind=1 arity=65
 leaf meta 0 "cohost.memory/transient-class-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "\x02:set"
 leaf fn 9 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
 leaf fn 10 "\x01clojure.lang.ITransientCollection"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

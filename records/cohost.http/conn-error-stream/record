@@ -3,7 +3,7 @@ name cohost.http/conn-error-stream
 source vendor/cohost/src/cohost/http.cljc
 span sha256:854ce534f11b6d0f09e73a98592e21ce9395aede67222130724f24b8a36bdfca 115
 module meta meta.wasm sha256:83658a36fd541515e8670984e328db797b1f3cd609859d1c5439a619e8d22f72 750 kind=0
-module fn fn.wasm sha256:56e9564d8ce1c89481281124086097f9295df827c6ff88c4c305e9bc70160d41 2290 kind=1 arity=65
+module fn fn.wasm sha256:9f79a735b33bf6b893dffda4312bf6fe00f241b751e250a493c22a410bafeaa0 2298 kind=1 arity=65
 leaf meta 0 "cohost.http/conn-error-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 28 "\x02:pos"
 leaf fn 29 "atom"
 inline cohost.http/input-stream
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

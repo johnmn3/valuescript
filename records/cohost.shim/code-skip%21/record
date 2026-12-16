@@ -3,7 +3,7 @@ name cohost.shim/code-skip!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:aa8c2c190c701246fe34908badf7c2c9127d7b781f43f16a0f66facfc509fe87 386
 module meta meta.wasm sha256:73a207eac766f47767c93b44e9ff25144299db1d5cf3b1443f982a789526e55b 798 kind=0
-module fn fn.wasm sha256:9a6d2b42661af4c63be648caa9b78222e946ae78153cbab39656315fa16de23a 4505 kind=1 arity=65
+module fn fn.wasm sha256:e7aa96e2eb0bd13548fd1b208b6e711f426c719dcb5515bdc14890dd3c9b74c5 4513 kind=1 arity=65
 leaf meta 0 "cohost.shim/code-skip!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ leaf fn 44 "vs.core/num-not-equals"
 inline cohost.shim/code-peek
 inline cohost.shim/edn-ws?
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

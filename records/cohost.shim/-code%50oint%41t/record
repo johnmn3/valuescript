@@ -3,7 +3,7 @@ name cohost.shim/-codePointAt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:425861eeada9485302d05026a5ee2abe608bfed6afaaed116a9e49fe5f7ddc2e 615
 module meta meta.wasm sha256:eac556df87d74054221dc0cd6c1f1b6f5a1d4f76074652af12f7e1f16c765065 492 kind=0
-module fn fn.wasm sha256:b0eeeb53cd42829d6fe33e8d96cf5116ee7e7971172ca74d255e9a6306d0bd2c 3573 kind=1 arity=66
+module fn fn.wasm sha256:fa1db20bcff14bfe1de979daa4307202522a2c68cd58e5f0b40a7492d0c50e26 3443 kind=1 arity=66
 leaf meta 0 "cohost.shim/-codePointAt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -23,11 +23,11 @@ leaf fn 12 "lookup-value"
 leaf fn 13 "vs.core/rt-nth-door"
 leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "vs.core/num-le"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "vs.core/num-add"
-leaf fn 20 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-inc"
 inline cohost.shim/nn
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.sql/prepare-statement
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:c9cc3b3d257f5570ff52dc372f6b739db325306eb1e5da47760347d3f1edfb66 274
 module meta meta.wasm sha256:a6a2c01beb682f2cd6b345061ae9ff59cbe5aedfc999864a42f80fa5d5ad6894 932 kind=0
-module fn fn.wasm sha256:5955a65dd7c1cf8a8d210d9ab3ea8eb28e8cafdc288f02a669af9b541b8cf453 1058 kind=1 arity=67 rest=1
+module fn fn.wasm sha256:ee145fd5eba558c3c21fd0381bc12bd1f8d3515526ea06e2075e264db61ba4e6 1066 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.sql/prepare-statement"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 10 "number?"
 leaf fn 11 "boolean"
 leaf fn 12 "assoc"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

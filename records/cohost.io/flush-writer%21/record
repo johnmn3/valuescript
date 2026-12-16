@@ -3,7 +3,7 @@ name cohost.io/flush-writer!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:969d05e5faf7f457a00da59c65b54a9d30783bfdedf8dec67fa7fec79f26696d 577
 module meta meta.wasm sha256:e5869c033e09815a64ca3da532273cec116208c105666022afcdd660f38136e4 738 kind=0
-module fn fn.wasm sha256:1dc2a5fb28731e372cd9a04d6856cbc89807612b6ef080469d02b832fb49899c 5929 kind=1 arity=65
+module fn fn.wasm sha256:1ec1d0eaed938c10a1777306bd8cf3ab01abaea2f9744c88d5f9c3ff832583f3 5937 kind=1 arity=65
 leaf meta 0 "cohost.io/flush-writer!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,4 +74,4 @@ inline cohost.io/string-builder-under
 inline cohost.io/text-buf-str
 inline cohost.io/write-file-text!
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

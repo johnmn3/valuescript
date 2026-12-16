@@ -2,7 +2,7 @@ vs-record 1
 name clo-2ecc85b54e04704a
 source vendor/cohost/src/cohost/io.cljc
 span sha256:5418db64a2e05ba7c626363ae2f90ebe6f47564ef8721097d44e1d5c3247bbef 348
-module clo-2ecc85b54e04704a clo-2ecc85b54e04704a.wasm sha256:600a09a7615da36f00ab2dd6b572d147046977b23727f24073709e218dcc7bcb 2235 kind=1 cid=clo-2ecc85b54e04704a capc=2 argc=0 arity=66
+module clo-2ecc85b54e04704a clo-2ecc85b54e04704a.wasm sha256:4700d6472ee14d91fd0390330b15b8614f0ac55d7950f4ff98859fcc097b4efc 2243 kind=1 cid=clo-2ecc85b54e04704a capc=2 argc=0 arity=66
 leaf clo-2ecc85b54e04704a 0 "\x02:state"
 leaf clo-2ecc85b54e04704a 1 "vs.core/rt-get-door"
 leaf clo-2ecc85b54e04704a 2 "vs.core/prog--get--2"
@@ -32,4 +32,4 @@ leaf clo-2ecc85b54e04704a 25 "vs.core/rt-count-raw"
 leaf clo-2ecc85b54e04704a 26 "vs.core/char-count"
 leaf clo-2ecc85b54e04704a 27 "swap!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

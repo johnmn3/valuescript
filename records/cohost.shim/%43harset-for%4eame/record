@@ -3,7 +3,7 @@ name cohost.shim/Charset-forName
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e6b53d1ceb5d33902012edbce29d6324e395ba13ffacfe52853af91f01300d6d 182
 module meta meta.wasm sha256:0adfcbd9ee0f6a049c9e950b0905fb7006b1a392a82ca8ad752f4149a8aa4968 495 kind=0
-module fn fn.wasm sha256:7c72ef1cf18a85d30d8ca581a56c3d4f6ab45fa9091d24696680f7373db856ff 1777 kind=1 arity=65
+module fn fn.wasm sha256:37d3085973ebebe9ab9183b115068655af048b5d1fe1b4434a5cbfd524353a57 1785 kind=1 arity=65
 leaf meta 0 "cohost.shim/Charset-forName"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,4 +29,4 @@ leaf fn 18 "throw-error"
 inline cohost.shim/->Charset
 inline cohost.shim/charset-canonical
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

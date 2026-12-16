@@ -3,7 +3,7 @@ name cohost.thread/shutdown-agents
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:e91584cc6efc2a733c0f334b50eb2df54aef5700315a6f936297251334469ea9 183
 module meta meta.wasm sha256:4c673650e8735dd1a00fcaacd224d58949fb69bbc6b9f84fae0f8b73ea2f7c79 731 kind=0
-module fn fn.wasm sha256:11971a12ee618f5241e56dbdf92d7bd135037b224106f6e40a0c77274d8a8bd8 2332 kind=1 arity=64
+module fn fn.wasm sha256:9e888c7f2c8e5e860fa84df34cf1ede6796be44f44660ac992c49947c3b8751f 2115 kind=1 arity=64
 leaf meta 0 "cohost.thread/shutdown-agents"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -43,7 +43,6 @@ leaf fn 22 "vs.core/prog--nth--2"
 leaf fn 23 "\x02:ctl"
 leaf fn 24 "cohost.thread/signal-workers!"
 leaf fn 25 "next"
-leaf fn 26 "vs.core/num-add"
 inline cohost.thread/shutdown-executor!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

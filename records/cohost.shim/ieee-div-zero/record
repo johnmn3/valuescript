@@ -3,7 +3,7 @@ name cohost.shim/ieee-div-zero
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9e5f7a7a4310cf0983a143b1f75b031d6ba918ae7981911df0c48a640f8197fb 301
 module meta meta.wasm sha256:d0f989848572de632f891a46d65e2e0509ccd17ad36240938e5cecc69f550281 814 kind=0
-module fn fn.wasm sha256:d2d51da42c229dec90c0c306d934be27fe476f0e4521752d599caacea507f7fb 3770 kind=1 arity=66
+module fn fn.wasm sha256:a4379d26140f7138c92d995e2f45300c88b5abecd19dfdeda2286d34a57d83c5 3778 kind=1 arity=66
 leaf meta 0 "cohost.shim/ieee-div-zero"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ leaf fn 28 "Infinity"
 inline cohost.adapter/math-fns
 inline cohost.adapter/parse-double*
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

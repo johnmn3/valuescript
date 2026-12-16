@@ -3,7 +3,7 @@ name cohost.shim/neg-zero?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1f41c235dcbba026b909e730e85eb68a8eaf22785e5ffc09084cffe86dc3ecee 65
 module meta meta.wasm sha256:51c2a203ed999fddc3c5cb9b18a7aee0c8362c147b7617dd167c6712eb9ade9d 794 kind=0
-module fn fn.wasm sha256:c1e51622ca5c4ffeec278b1dfcf0770fefbeb7db3fe8572c966bea6eaf74b156 779 kind=1 arity=65
+module fn fn.wasm sha256:143279e840ae151e30d4bdcefb1d7753e1fbcbd063959ab5c31d5f03fb652767 929 kind=1 arity=65
 leaf meta 0 "cohost.shim/neg-zero?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,6 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-float?"
 leaf fn 1 "vs.core/num-zero?"
-leaf fn 2 "vs.core/rt-dbl-bits"
-leaf fn 3 "vs.core/num-div"
-leaf fn 4 "vs.core/num-neg?"
+leaf fn 2 "vs.core/num-double"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

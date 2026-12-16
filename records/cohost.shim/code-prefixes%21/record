@@ -3,7 +3,7 @@ name cohost.shim/code-prefixes!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c37a6460da76ed558b054ff1aa1262e7917005f81e6997a48e5614aecbdbe748 971
 module meta meta.wasm sha256:755acf3ae553f040b9ec4ee813e02ecf95efa40d143b815574d4e7f0e469214c 1207 kind=0
-module fn fn.wasm sha256:669827f961c475ea110a8d8905476ceb2ed7ed3f1acea92a0cb57fb789e32a86 5959 kind=1 arity=66
+module fn fn.wasm sha256:59a70549152e0b7eb7a7986049cd7c8705a5a018c07fcc02d20fee40d21b8eb4 5967 kind=1 arity=66
 leaf meta 0 "cohost.shim/code-prefixes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,4 +72,4 @@ leaf fn 45 "\x04^"
 leaf fn 46 "cohost.shim/edn-scan!"
 inline cohost.shim/code-peek
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

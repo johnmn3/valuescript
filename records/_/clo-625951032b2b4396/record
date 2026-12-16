@@ -2,7 +2,7 @@ vs-record 1
 name clo-625951032b2b4396
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f91fcbfc810138fa49fd77ec22ac1f43720d6da433d3910eb0e3a45dd48adce1 1047
-module clo-625951032b2b4396 clo-625951032b2b4396.wasm sha256:5b45de7022c0ff17099fac8d09aee30d322e110303e80b824f1cdb3ded9066dd 2841 kind=1 cid=clo-625951032b2b4396 capc=0 argc=1 arity=65
+module clo-625951032b2b4396 clo-625951032b2b4396.wasm sha256:dcf4c1fb161968c23109c4f484ccccfe8c409c36176afd025251391f7b345316 3213 kind=1 cid=clo-625951032b2b4396 capc=0 argc=1 arity=65
 leaf clo-625951032b2b4396 0 "\x01clojure.lang.IMeta"
 leaf clo-625951032b2b4396 1 "cohost.shim/instance-of?"
 leaf clo-625951032b2b4396 2 "cohost.core/dot$meta"
@@ -25,13 +25,14 @@ leaf clo-625951032b2b4396 18 "\x02:value?"
 leaf clo-625951032b2b4396 19 "boolean"
 leaf clo-625951032b2b4396 20 "cohost.memory/canonical-form-of"
 leaf clo-625951032b2b4396 21 "vs.core/num-equals"
-leaf clo-625951032b2b4396 22 "cohost.shim/Util-equals"
-leaf clo-625951032b2b4396 23 "cons"
-leaf clo-625951032b2b4396 24 "seq-rest"
-leaf clo-625951032b2b4396 25 "cohost.shim/Compiler_HostExpr-maybeSpecialTag"
-leaf clo-625951032b2b4396 26 "cohost.shim/Compiler_HostExpr-maybeClass"
-leaf clo-625951032b2b4396 27 "symbol"
-leaf clo-625951032b2b4396 28 "cohost.core/assoc"
-leaf clo-625951032b2b4396 29 "cohost.core/dot$withMeta"
+leaf clo-625951032b2b4396 22 "vs.core/rt-lng-bits"
+leaf clo-625951032b2b4396 23 "cohost.shim/Util-equals"
+leaf clo-625951032b2b4396 24 "cons"
+leaf clo-625951032b2b4396 25 "seq-rest"
+leaf clo-625951032b2b4396 26 "cohost.shim/Compiler_HostExpr-maybeSpecialTag"
+leaf clo-625951032b2b4396 27 "cohost.shim/Compiler_HostExpr-maybeClass"
+leaf clo-625951032b2b4396 28 "symbol"
+leaf clo-625951032b2b4396 29 "cohost.core/assoc"
+leaf clo-625951032b2b4396 30 "cohost.core/dot$withMeta"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name clo-69fb26ab902f2c93
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1ba8f57a267b53f25d8b305ed4dd32bbfe54263d6aaa40224101b7b6bd641b0b 192
-module clo-69fb26ab902f2c93 clo-69fb26ab902f2c93.wasm sha256:1976ff68ed1740ed5b0b5127c29c6312134f3a7b3ef5d3384458b6992f70bc7c 2172 kind=1 cid=clo-69fb26ab902f2c93 capc=0 argc=1 arity=65
+module clo-69fb26ab902f2c93 clo-69fb26ab902f2c93.wasm sha256:11b32d119642cc9c7cd91fd9e6ef6646a60ce64b7cf063466e444f099846958f 2180 kind=1 cid=clo-69fb26ab902f2c93 capc=0 argc=1 arity=65
 leaf clo-69fb26ab902f2c93 0 "\x02:path"
 leaf clo-69fb26ab902f2c93 1 "vs.core/rt-get-door"
 leaf clo-69fb26ab902f2c93 2 "vs.core/prog--get--2"
@@ -27,4 +27,4 @@ leaf clo-69fb26ab902f2c93 20 "set"
 leaf clo-69fb26ab902f2c93 21 "contains?"
 leaf clo-69fb26ab902f2c93 22 "boolean"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

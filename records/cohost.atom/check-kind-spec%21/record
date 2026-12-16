@@ -3,7 +3,7 @@ name cohost.atom/check-kind-spec!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:dcd84ab8c48dc22a62ef2cd629a05ef2a3c1f0194d6edb5eb83b82f4afca159c 537
 module meta meta.wasm sha256:e0b25228874b91ecd014bb677f931306ec57b403a62f2a3a1da54d2215bfa6bd 823 kind=0
-module fn fn.wasm sha256:97032d1b63faad921f1d5c8a32bd8958d208d36da944d8b51d6790243a49172c 4442 kind=1 arity=66
+module fn fn.wasm sha256:c1cb4e2962229a75b158c1d2ca4296b3571666696ffa4ee0522a977396e978fc 4225 kind=1 arity=66
 leaf meta 0 "cohost.atom/check-kind-spec!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,6 @@ leaf fn 39 " in its meta"
 leaf fn 40 "\x02:missing-place"
 leaf fn 41 "\x02:key"
 leaf fn 42 "next"
-leaf fn 43 "vs.core/num-add"
 inline cohost.atom/kind-error
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

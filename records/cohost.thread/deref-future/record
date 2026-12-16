@@ -5,7 +5,7 @@ span sha256:60a9fa75292915ddd0aa7ea2ea4a1e4e76ca13ea15d9ea1f1f9d2837216693b8 853
 module meta meta.wasm sha256:3f3e79b71f7c6954ddc0ead92a4b0eec20d025db4deaf1454658f18155b2ea3b 999 kind=0
 module fn fn.wasm sha256:75801a0fd159074583a8c9b5e2abb947bc096105ebaef2f90116e97b3b88f75e 481 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:f59afb95dbde22147b194fb86ad55ecc566c7503fee73a4ae6b50a0fb1525542 539 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:86fafc7e608acdb7c783a14cebb903a9b59b85bbed55c3e4708a14acb9e526ae 12548 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:4ca2ccde50b1272ee2694da1811b553b074c172ad0ff60da252447e59aa5839e 12635 kind=1 arity=68
 leaf meta 0 "cohost.thread/deref-future"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ inline cohost.thread/cancelled-ex
 inline cohost.thread/long-ms
 inline cohost.thread/now-ms
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

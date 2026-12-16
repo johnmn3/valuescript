@@ -3,7 +3,7 @@ name cohost.io/reader-value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:5bbfa54fb6c208df10d9c7b61c48522239152da3217f96bcee6360bb90f315b8 61
 module meta meta.wasm sha256:df46f85a89ddd77f6d4fc7f00be63708cf2f959e717e3b1caa8a4bd9e63c10ad 738 kind=0
-module fn fn.wasm sha256:d94c65f3df1f62b2bd7bca41760aa15b71a918141b687186cd26e30bef4857a0 2524 kind=1 arity=65
+module fn fn.wasm sha256:8a55321f245b5a2abb1620ef824f15ce91734f677bcc509a34a712a3287ff004 2532 kind=1 arity=65
 leaf meta 0 "cohost.io/reader-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 20 "\x02:kind"
 leaf fn 21 "contains?"
 inline cohost.io/kind-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

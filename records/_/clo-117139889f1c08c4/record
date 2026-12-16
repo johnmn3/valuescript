@@ -1,0 +1,14 @@
+vs-record 1
+name clo-117139889f1c08c4
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e1e5d0226f843df616172424eb4f2452133801b2415dd170ae9470d3950ec38b 497
+module clo-117139889f1c08c4 clo-117139889f1c08c4.wasm sha256:8834c76bfbe29aa7fbf621cb599da9abca21324ac791b8efedd6075b1a2ac29a 643 kind=1 cid=clo-117139889f1c08c4 capc=0 argc=2 arity=66
+leaf clo-117139889f1c08c4 0 "\x01."
+leaf clo-117139889f1c08c4 1 "list"
+leaf clo-117139889f1c08c4 2 "\x01clojure.lang.RT"
+leaf clo-117139889f1c08c4 3 "\x01cohost.core\x00aget"
+leaf clo-117139889f1c08c4 4 "\x01cohost.core\x00int"
+leaf clo-117139889f1c08c4 5 "concat"
+leaf clo-117139889f1c08c4 6 "seq"
+layout value
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

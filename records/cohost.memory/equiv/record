@@ -3,7 +3,7 @@ name cohost.memory/equiv
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:a131453f84343ef9b25c0ae5b8e673dfa074b96d1d168273cce1b4cb137de044 596
 module meta meta.wasm sha256:5bff622c322a020d9c879b21f3f1a8a9db796112f3191f9b3d3c9e8b3fb81a9d 1314 kind=0
-module fn fn.wasm sha256:29cf2bfc0161263ac2af8fc739b6095c4ca1d1cd4ea3b648b21c63e622dd8440 597 kind=1 arity=66
+module fn fn.wasm sha256:41c2405cf0bee38859531d372222eae79502058e95afe13804475926ad9b2a03 606 kind=1 arity=66
 leaf meta 0 "cohost.memory/equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 0 "cohost.memory/canonical-form-of"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:f7cd0978c6a926b4c97a11487097c840c8eeabc01aca61e454ab3af18a3a0daf 471
 module meta meta.wasm sha256:e90f6eaf0ac7b60e6ec0d0cad34afb50b23075d118e7f7ee957dd43869588752 1016 kind=0
 module fn fn.wasm sha256:e6c556f5c4f5efe258807fcd02c35a4c95aa17df9d983adc8d13e7c49d9cae41 506 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:3f161b3f062b0a4926ca141deeac7ad4b219f5d07c44ec497c6dafdcac86ca14 5761 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:4d9943cea169ff8d4f027dde2295246ee9534b20d75568ead58cb7f839be41d9 5610 kind=1 arity=66
 leaf meta 0 "cohost.core/parents"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -80,28 +80,27 @@ leaf fn.1 49 "cohost.shim/short-name-extra"
 leaf fn.1 50 "name"
 leaf fn.1 51 "vs.core/rt-count-raw"
 leaf fn.1 52 "vs.core/char-count"
-leaf fn.1 53 "vs.core/rt-lng-bits"
-leaf fn.1 54 "vs.core/num-dec"
-leaf fn.1 55 "."
-leaf fn.1 56 "vs.core/rt-nth-door"
-leaf fn.1 57 "vs.core/prog--nth--2"
-leaf fn.1 58 "str"
-leaf fn.1 59 "vs.core/num-equals"
-leaf fn.1 60 "java.lang."
-leaf fn.1 61 "vs.core/rt-str2-door"
-leaf fn.1 62 "vs.core/prog--str--2"
-leaf fn.1 63 "symbol"
-leaf fn.1 64 "vs.core/rt-win-open"
-leaf fn.1 65 "vs.core/rt-win-q1"
-leaf fn.1 66 "vs.core/rt-win-q2"
-leaf fn.1 67 "assoc"
-leaf fn.1 68 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 69 "cohost.adapter/ex*"
-leaf fn.1 70 "cohost.core/conj"
+leaf fn.1 53 "."
+leaf fn.1 54 "vs.core/rt-lng-bits"
+leaf fn.1 55 "vs.core/rt-nth-door"
+leaf fn.1 56 "vs.core/prog--nth--2"
+leaf fn.1 57 "str"
+leaf fn.1 58 "vs.core/num-equals"
+leaf fn.1 59 "java.lang."
+leaf fn.1 60 "vs.core/rt-str2-door"
+leaf fn.1 61 "vs.core/prog--str--2"
+leaf fn.1 62 "symbol"
+leaf fn.1 63 "vs.core/rt-win-open"
+leaf fn.1 64 "vs.core/rt-win-q1"
+leaf fn.1 65 "vs.core/rt-win-q2"
+leaf fn.1 66 "assoc"
+leaf fn.1 67 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 68 "cohost.adapter/ex*"
+leaf fn.1 69 "cohost.core/conj"
 inline cohost.core/bases
 inline cohost.core/class?
 inline cohost.core/get
 inline cohost.core/into1
 inline cohost.core/not-empty
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

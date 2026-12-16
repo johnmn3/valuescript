@@ -5,8 +5,8 @@ span sha256:ec1a904fee1cc1de349b134e0016020ef3906b0590318ecbc84788ba472c9893 432
 module meta meta.wasm sha256:5c896f1e90deccc5953570f764b2e20f367f47916f6fb125096acf89a73cca91 485 kind=0
 module fn fn.wasm sha256:0097377ed4430498189589d7a9d181fe7ce70ccf8db00f40cbc1569ac11c78ab 878 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:66fca9e57e44ba999a7dafe6747f1fe637cbc15b1b16a1009cb5af62287925c1 930 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:3763396290ed5f8ce35fb26748d4b4d1aa009259482185e22affe3bb357333ba 1012 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:3ad852857dac3889f578548d88a3c9d6ce17eb2cb3c65b662d51988281e68e68 1091 kind=1 arity=69
+module fn.2 fn.2.wasm sha256:b9bcb128ed8923faecfe0d9531bb90a6d3bf9256c60dc6e180bfddcacebefc57 1091 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:6f2a745b3339bb3a37c60a7420e889554ac7ea85cb29f256ce3bc04b269c1582 1184 kind=1 arity=69
 leaf meta 0 "cohost.shim/-swap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -53,4 +53,4 @@ leaf fn.3 10 "swap!"
 leaf fn.3 11 "lookup-value"
 inline cohost.atom/atom-value?
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

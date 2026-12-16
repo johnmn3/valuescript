@@ -2,7 +2,7 @@ vs-record 1
 name clo-e084173e60c6d1be
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b7fdc62bea7aec9a6f3ef501358560e3e9b373f1b634962ba0f0cfb4f9ddb4fe 438
-module clo-e084173e60c6d1be clo-e084173e60c6d1be.wasm sha256:14e73a63a6e17bb638e0d31793bb84016f41867ac1462d81c1845089fefc4fc3 3960 kind=1 cid=clo-e084173e60c6d1be capc=3 argc=1 arity=68
+module clo-e084173e60c6d1be clo-e084173e60c6d1be.wasm sha256:dca2ee8c50dad097e803e3e2286caf6855933880473fa37dd7e42e7cc11cb512 4039 kind=1 cid=clo-e084173e60c6d1be capc=3 argc=1 arity=68
 leaf clo-e084173e60c6d1be 0 "cohost.adapter/installed"
 leaf clo-e084173e60c6d1be 1 "lookup-value"
 leaf clo-e084173e60c6d1be 2 "deref"
@@ -30,4 +30,4 @@ leaf clo-e084173e60c6d1be 23 " is not available on this host"
 leaf clo-e084173e60c6d1be 24 "str"
 leaf clo-e084173e60c6d1be 25 "\x02:cohost/unsupported"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

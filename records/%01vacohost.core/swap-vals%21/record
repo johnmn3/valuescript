@@ -3,10 +3,10 @@ name vacohost.core/swap-vals!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:9d5edffe4d622088ebcf1acdde7a81c087585d238c0569e2621c4c5dbb65a5b4 691 kind=1 arity=69
+module fn fn.wasm sha256:ec33817337537055471e27f24608299de7c7e2b37aabb7296daffbf58516fd75 784 kind=1 arity=69
 leaf fn 0 "cohost.core/dot$swapVals"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-vec-lit"
 leaf fn 3 "apply"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

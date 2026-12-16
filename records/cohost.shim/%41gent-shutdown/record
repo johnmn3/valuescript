@@ -3,7 +3,7 @@ name cohost.shim/Agent-shutdown
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:03a687bb54e28bbf4528159a653954fb0bd3691329c1bc43a9330f050444e6f8 84
 module meta meta.wasm sha256:0a33947bece17d1e4da6b03a576db14a7dccd77d57dfcc487552f1fbd3699470 494 kind=0
-module fn fn.wasm sha256:154e7e7ccdc06eefed5e3d5bd0e33a6979f0b82737ac5c78e8d568239f0d364d 3522 kind=1 arity=64
+module fn fn.wasm sha256:c491fdc0f62a2fed5fbc80f0503e75a601f81c7fad0ecc12c0fb7df5b3098c37 3305 kind=1 arity=64
 leaf meta 0 "cohost.shim/Agent-shutdown"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -48,8 +48,7 @@ leaf fn 37 "vs.core/prog--nth--2"
 leaf fn 38 "\x02:ctl"
 leaf fn 39 "cohost.thread/signal-workers!"
 leaf fn 40 "next"
-leaf fn 41 "vs.core/num-add"
 inline cohost.thread/available?
 inline cohost.thread/shutdown-agents
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

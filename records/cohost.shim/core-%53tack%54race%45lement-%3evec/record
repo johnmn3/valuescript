@@ -3,7 +3,7 @@ name cohost.shim/core-StackTraceElement->vec
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1c778126b9f8ffc83e16a2a178c4fda9bd7a33b0c55e3dcb85b6ce5155e4fc0c 202
 module meta meta.wasm sha256:e8af90adee7ee0448f9f235602a539fc1ca8e7789792f927590c6be7b210c3fd 828 kind=0
-module fn fn.wasm sha256:98d44ea07ca1debabef27e3402db2381a0e43d00171a21ecde318087fbe3fba5 2063 kind=1 arity=65
+module fn fn.wasm sha256:eceef5accd4529e016bdbd6681df40fba819633e1a5ce03762b53059ae618fb7 2071 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-StackTraceElement->vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 20 "identity"
 leaf fn 21 "vs.core/rt-vec-lit"
 inline cohost.shim/ste->vec
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

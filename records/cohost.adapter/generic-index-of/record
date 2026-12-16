@@ -3,7 +3,7 @@ name cohost.adapter/generic-index-of
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ab2017dc1fd934d790d264447a8ea58807478e2bd87d9cdc17e0192f91f4a67d 206
 module meta meta.wasm sha256:8ac12f02208be85f449deb50edcb299df5c1a8c89ebc2881a159748472433f4f 843 kind=0
-module fn fn.wasm sha256:943c93bd7866f4c6cd964ef5f9cf6b319e4a80504a02d5ca7fb988b6e16a6727 2276 kind=1 arity=67
+module fn fn.wasm sha256:d8349bb75cf7f57efc099c4860c3940aeb6c631fccc2993c54fba503f89989ec 2269 kind=1 arity=67
 leaf meta 0 "cohost.adapter/generic-index-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,11 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/rt-text-subs3"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-max"
-leaf fn 8 "vs.core/num-gt"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-max"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-inc"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.shim/ascii-alnum?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:69aea82415a1812d476b7c43f77df99072053c66394c39ad9845c172642a64af 97
 module meta meta.wasm sha256:d637ca9ef1c30e96c68b861e838b28fb8065b8e1411f7d263195f72668b05616 801 kind=0
-module fn fn.wasm sha256:ad329b512a5a30c744f4623afd6d45a51d4d631ee0b7fe7f855d2d58f77a2756 1068 kind=1 arity=65
+module fn fn.wasm sha256:fd93029c3b896022443af70515471f16497854194350952c7e7c296431eb0af7 1076 kind=1 arity=65
 leaf meta 0 "cohost.shim/ascii-alnum?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 0 "cohost.shim/h-char-code"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-le"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

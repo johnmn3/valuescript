@@ -3,7 +3,7 @@ name cohost.shim/-get
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:82ffa3e91e05649410952e0c2cac35dc8e1696ab4d528ebd4daffcf949b59256 1795
 module meta meta.wasm sha256:09b34dfce8fa3936c0bd25931277a200e4bc8ffcf69fa6902c5e733ff4f4679f 484 kind=0
-module fn fn.wasm sha256:36ed7ede5923cc9bb32c966aea177df1253cdba000aae29fcc194fdc82324b40 7624 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:4ab6cd667ce08d540bb47cf06a80d4f8eddceeb912c08a0b914c8041d14318db 7632 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -98,4 +98,4 @@ inline cohost.shim/transient-value?
 inline cohost.thread/future-value?
 inline cohost.thread/promise-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

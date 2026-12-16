@@ -2,10 +2,10 @@ vs-record 1
 name clo-a77a31bd52ab3765
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
-module clo-a77a31bd52ab3765 clo-a77a31bd52ab3765.wasm sha256:010f61dc0ce29c9bf5dc197367d92383bded13c5112246867316d278bf32584b 926 kind=1 cid=clo-a77a31bd52ab3765 capc=2 argc=1 arity=67
+module clo-a77a31bd52ab3765 clo-a77a31bd52ab3765.wasm sha256:7d29f87d638fd54b78ee6afc45e5f5785b283618f95ef003b7e38640ee793402 934 kind=1 cid=clo-a77a31bd52ab3765 capc=2 argc=1 arity=67
 leaf clo-a77a31bd52ab3765 0 "vs.core/rt-nth-door"
 leaf clo-a77a31bd52ab3765 1 "vs.core/prog--nth--2"
 leaf clo-a77a31bd52ab3765 2 "str"
 leaf clo-a77a31bd52ab3765 3 "vs.core/num-lt"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

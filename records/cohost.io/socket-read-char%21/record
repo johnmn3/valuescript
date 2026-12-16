@@ -3,7 +3,7 @@ name cohost.io/socket-read-char!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:d616986831d84cf36f7b2191625a18d9a98dc8cac22f47662fb4a6eb4c15b7ac 1687
 module meta meta.wasm sha256:a6065e503039ea6f101deb75807d92bf6be37aff612389642c9d04847f96d9aa 928 kind=0
-module fn fn.wasm sha256:db777429925412f9fa89b85863a234e3222b2e0577f368da98e892f27d0dfd89 5753 kind=1 arity=65
+module fn fn.wasm sha256:f90fa0f5b6b6b3a2d8cd2817d8d644704665cd2166fb678610db11ba428d1fd7 5349 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-read-char!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,19 +44,16 @@ leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "vs.core/rt-vec-lit"
 leaf fn 21 "conj"
 leaf fn 22 "vs.core/rt-supersede"
-leaf fn 23 "vs.core/rt-lng-bits"
-leaf fn 24 "vs.core/num-dec"
-leaf fn 25 "vs.core/rt-count-raw"
-leaf fn 26 "vs.core/char-count"
-leaf fn 27 "vs.core/num-bnot"
-leaf fn 28 "vs.core/rt-nth-door"
-leaf fn 29 "vs.core/prog--nth--2"
-leaf fn 30 "vs.core/num-bor"
-leaf fn 31 "vs.core/num-gt"
-leaf fn 32 "vs.core/num-sub"
-leaf fn 33 "char"
-leaf fn 34 "vs.core/num-add"
+leaf fn 23 "vs.core/rt-count-raw"
+leaf fn 24 "vs.core/char-count"
+leaf fn 25 "vs.core/num-bnot"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.core/rt-nth-door"
+leaf fn 28 "vs.core/prog--nth--2"
+leaf fn 29 "vs.core/num-gt"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "char"
 inline cohost.io/state-of
 inline cohost.io/under-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

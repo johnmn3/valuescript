@@ -3,7 +3,7 @@ name cohost.scan/token-end
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:80ff92d8f7156ab82f1700706377b0fc226dfefbf53c44463affbf2ffb7cc122 162
 module meta meta.wasm sha256:917c7d37319ab6a8e1b0096b9ac32c3fc2c202dc9fba7ada4fb66efb10881b18 807 kind=0
-module fn fn.wasm sha256:3873740191b387b04651ae6ed187b7e3fe5a74e5db1c7a23c7f8a0dde147c293 2936 kind=1 arity=66
+module fn fn.wasm sha256:04f31662da0c0e98ebf065ceb868c63b3276decbfa99cac3dff5aa5d29ac0a45 2875 kind=1 arity=66
 leaf meta 0 "cohost.scan/token-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,8 +36,8 @@ leaf fn 11 "\x04\x0c"
 leaf fn 12 "cohost.scan/delims"
 leaf fn 13 "lookup-value"
 leaf fn 14 "contains?"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-inc"
 inline cohost.scan/ws?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

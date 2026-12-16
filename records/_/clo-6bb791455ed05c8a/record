@@ -2,7 +2,7 @@ vs-record 1
 name clo-6bb791455ed05c8a
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
-module clo-6bb791455ed05c8a clo-6bb791455ed05c8a.wasm sha256:87548ce81cb67694a6bd5987e13089a60c07ac7cf44e002c63db34c32df0dd07 2216 kind=1 cid=clo-6bb791455ed05c8a capc=1 argc=1 arity=66
+module clo-6bb791455ed05c8a clo-6bb791455ed05c8a.wasm sha256:ef12f8a2133add4a4ca9c7b1200495df644e26c0619dca1af5a96a9aad9d77eb 2224 kind=1 cid=clo-6bb791455ed05c8a capc=1 argc=1 arity=66
 leaf clo-6bb791455ed05c8a 0 "nth"
 leaf clo-6bb791455ed05c8a 1 "number?"
 leaf clo-6bb791455ed05c8a 2 "\x02:cohost.shim/eof"
@@ -30,4 +30,4 @@ leaf clo-6bb791455ed05c8a 23 "\x04_"
 leaf clo-6bb791455ed05c8a 24 "cohost.shim/h-string-builder"
 leaf clo-6bb791455ed05c8a 25 "clo-6bb791455ed05c8a"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

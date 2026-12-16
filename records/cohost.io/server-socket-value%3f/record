@@ -3,7 +3,7 @@ name cohost.io/server-socket-value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:fa2ac52c646f71f656aeb7ef4a455d1c00038888b7c5971b25e8e904c507b058 119
 module meta meta.wasm sha256:5ebd0104c9d95b76aad141fe9ce6433a7acce056e97134a6d5bccb150fcfe88f 752 kind=0
-module fn fn.wasm sha256:03392004ca330ec2519e052c10c2890104588e6be631a62713ae16df7092e69b 591 kind=1 arity=65
+module fn fn.wasm sha256:1c3395258e728736543c17459a8d94e537ea3949767e7003b9bedf6e01d2cb6b 599 kind=1 arity=65
 leaf meta 0 "cohost.io/server-socket-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

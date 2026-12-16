@@ -3,7 +3,7 @@ name vacohost.core/when-some
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:3361e7ed3f812d4e23a43f9b80b6bf1de40cd8585554b010abab0c20bbe0041b 2108 kind=1 arity=68
+module fn fn.wasm sha256:b0066a84ca945ba06b3db710ea5bb8b1122ce29ea2cb91fce2bd8d629d88b94d 2187 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -35,4 +35,4 @@ leaf fn 27 "seq"
 leaf fn 28 "\x01if"
 leaf fn 29 "\x01cohost.core\x00nil?"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.http/io-writer
 source vendor/cohost/src/cohost/http.cljc
 span sha256:9b3831f9cafacafa1a1b556d7ad1ff0971d3f1c8e6ece98b13d2bd3032900509 199
 module meta meta.wasm sha256:af5093bdd7aee2c591d7f84b0ed192f25ebfc383450464616de73c954f2d6cc5 904 kind=0
-module fn fn.wasm sha256:57ecf6a2866ae857ad5bccab2bedf5484eb474fca424725f639668868fd92a0a 1063 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:9b864c6feb006a4d633383aa80f30e6c07069e951c4bd34c863c61f551124698 1071 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.http/io-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 13 "vs.core/rt-kvmap-own"
 inline cohost.http/is?
 inline cohost.http/text-writer
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

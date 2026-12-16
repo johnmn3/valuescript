@@ -3,7 +3,7 @@ name cohost.io/captured-string
 source vendor/cohost/src/cohost/io.cljc
 span sha256:548a33be4b82e2f2a97e8a1c820e05d35a0794eeec2a5c5badfa76f7a7b71e33 286
 module meta meta.wasm sha256:26f3610ebfda17d4860e03643a45ef81816e37180d352d400a1c2f7b5ea3d4c9 910 kind=0
-module fn fn.wasm sha256:c6d023937f869e377a2f956025b796e66b58e68a98fa380eeea8b4a981728c7c 1616 kind=1 arity=65
+module fn fn.wasm sha256:9885ec952b4c9672bb04f1fb0a09480c9144622e33b9394b330a7807b8764f47 1624 kind=1 arity=65
 leaf meta 0 "cohost.io/captured-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 21 "vs.core/rt-text-subs2"
 inline cohost.io/consumed-text
 inline cohost.io/state-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

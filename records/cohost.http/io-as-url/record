@@ -3,7 +3,7 @@ name cohost.http/io-as-url
 source vendor/cohost/src/cohost/http.cljc
 span sha256:759e8f266927eb9de476bdad35cb3a354909342a7b5ea0226b647c0d87cf5fd4 318
 module meta meta.wasm sha256:cee246e0fae9b513b62de5b1b29a6ff51068015efc08313e6ad0b8ff78fe4d4d 847 kind=0
-module fn fn.wasm sha256:e9cb23beed17b89155b43ddf9fc78c5c80216bc5c89c55a0615866c4dcac8bf9 1772 kind=1 arity=65
+module fn fn.wasm sha256:d8bffa9629abdcc387d4aee91085a592b97ffac9c3e1b12c7cfa61fcf09c7f95 1780 kind=1 arity=65
 leaf meta 0 "cohost.http/io-as-url"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 18 "str"
 inline cohost.http/is?
 inline cohost.http/uri->url
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

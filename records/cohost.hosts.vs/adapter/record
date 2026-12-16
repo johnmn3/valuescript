@@ -146,5 +146,9 @@ leaf value 138 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.hosts.vs/adapter"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+inline java.lang.Double/isInfinite
+inline java.lang.Double/isNaN
+inline java.lang.Double/parseDouble
+inline vs.interop/instance-of?
 layout value
-minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

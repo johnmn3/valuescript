@@ -2,7 +2,7 @@ vs-record 1
 name clo-e60b67d078226635
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:6c74dba6e5e811db251fc4df1858991cdf0a5aa7011c6c9e4597d8baf7de0270 570
-module clo-e60b67d078226635 clo-e60b67d078226635.wasm sha256:bdae9738fffec973393827d005c65d1cfbf102ac184f5aa0e126c63fd03fba83 2794 kind=1 cid=clo-e60b67d078226635 capc=1 argc=0 arity=65
+module clo-e60b67d078226635 clo-e60b67d078226635.wasm sha256:4f19d7b6d5a0725fb2798aa819a010f851d5b50734efa1c9cf2beebe0c529848 2577 kind=1 cid=clo-e60b67d078226635 capc=1 argc=0 arity=65
 leaf clo-e60b67d078226635 0 "nth"
 leaf clo-e60b67d078226635 1 "\x02:eve"
 leaf clo-e60b67d078226635 2 "vs.core/rt-get-door"
@@ -30,6 +30,5 @@ leaf clo-e60b67d078226635 23 "vs.core/rt-nth-door"
 leaf clo-e60b67d078226635 24 "vs.core/prog--nth--2"
 leaf clo-e60b67d078226635 25 "vs.core/rt-vec-lit"
 leaf clo-e60b67d078226635 26 "next"
-leaf clo-e60b67d078226635 27 "vs.core/num-add"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

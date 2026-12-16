@@ -2,7 +2,7 @@ vs-record 1
 name clo-b9a075c301bb1a21
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d5015e36cbd80818a739b9288a01b812bca8f4fd49a28ac8d7c2d90799b2c4c4 909
-module clo-b9a075c301bb1a21 clo-b9a075c301bb1a21.wasm sha256:b89030efbc4040598661cd40246bcc559e019a567f208f19a99709140024aff9 3412 kind=1 cid=clo-b9a075c301bb1a21 capc=1 argc=4 arity=69
+module clo-b9a075c301bb1a21 clo-b9a075c301bb1a21.wasm sha256:8a0ba02a9e654e37d55cc2c3612b041fda3267c3ef915bf3eabce3bc5ce72a6c 3513 kind=1 cid=clo-b9a075c301bb1a21 capc=1 argc=4 arity=69
 leaf clo-b9a075c301bb1a21 0 "\x01java.lang.NullPointerException"
 leaf clo-b9a075c301bb1a21 1 "Cannot invoke \""
 leaf clo-b9a075c301bb1a21 2 "append"
@@ -39,4 +39,4 @@ leaf clo-b9a075c301bb1a21 32 "vs.core/rt-drop-own"
 leaf clo-b9a075c301bb1a21 33 "vs.core/rt-vec-lit"
 leaf clo-b9a075c301bb1a21 34 "apply"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

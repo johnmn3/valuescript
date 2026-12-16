@@ -3,7 +3,7 @@ name cohost.http/slurp*
 source vendor/cohost/src/cohost/http.cljc
 span sha256:390ea23d029f68b70b0aaba29ae93ddd321e2ce6245c51efcbea6aca97b70258 909
 module meta meta.wasm sha256:2be05d5afcd1bf1fdca36b8df76f947320026f1151ecee1c1eb540587943e41d 1049 kind=0
-module fn fn.wasm sha256:34245cd9a75359edc18cd55f3cdd21abc4c5ce4366b5444db5fa734773860024 4336 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:465631ad53b0f7d2664a181fed054492a665f689beaab957738120375adcbd85 4626 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.http/slurp*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,24 +47,25 @@ leaf fn 20 "vs.core/rt-str2-door"
 leaf fn 21 "vs.core/prog--str--2"
 leaf fn 22 "\x02:capability"
 leaf fn 23 "cohost.io/read-char!"
-leaf fn 24 "vs.core/num-equals"
-leaf fn 25 "str"
-leaf fn 26 "\x02:sb-append!"
-leaf fn 27 "cohost.io/input-stream-value?"
-leaf fn 28 "cohost.io/stream-text"
-leaf fn 29 "\x02:cohost.io/file"
-leaf fn 30 "cohost.io/is?"
-leaf fn 31 "cohost.io/file-text"
-leaf fn 32 "string?"
-leaf fn 33 "\x02:slurp"
-leaf fn 34 "\x01java.lang.IllegalArgumentException"
-leaf fn 35 "Cannot open <"
-leaf fn 36 "pr-str"
-leaf fn 37 "> as an InputStream."
-leaf fn 38 "cohost.adapter/ex*"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-equals"
+leaf fn 26 "str"
+leaf fn 27 "\x02:sb-append!"
+leaf fn 28 "cohost.io/input-stream-value?"
+leaf fn 29 "cohost.io/stream-text"
+leaf fn 30 "\x02:cohost.io/file"
+leaf fn 31 "cohost.io/is?"
+leaf fn 32 "cohost.io/file-text"
+leaf fn 33 "string?"
+leaf fn 34 "\x02:slurp"
+leaf fn 35 "\x01java.lang.IllegalArgumentException"
+leaf fn 36 "Cannot open <"
+leaf fn 37 "pr-str"
+leaf fn 38 "> as an InputStream."
+leaf fn 39 "cohost.adapter/ex*"
 inline cohost.adapter/sb-append!
 inline cohost.adapter/slurp-file
 inline cohost.adapter/string-builder
 inline cohost.http/value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

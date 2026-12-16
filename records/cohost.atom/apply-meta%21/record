@@ -3,7 +3,7 @@ name cohost.atom/apply-meta!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:e8ff17b163fde9207cf079c4770b37a8c514fa3af379d61b27bd0a70dc2bc60a 870
 module meta meta.wasm sha256:95e394af52983adf870fb3f86aea289568711d8edd50e059a8950299d69106d5 811 kind=0
-module fn fn.wasm sha256:fd0551ccd49c23e4bb417e2f1d4781014fec3080dfe40f89429019d16edc78eb 4079 kind=1 arity=66
+module fn fn.wasm sha256:22462de5ac64d2acd46949425bf3ee0f3ac13fb951fbd8e21afad5ddec0e8f93 4087 kind=1 arity=66
 leaf meta 0 "cohost.atom/apply-meta!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ leaf fn 46 "cohost.atom/promote!"
 inline cohost.atom/kind-error
 inline cohost.atom/kind-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

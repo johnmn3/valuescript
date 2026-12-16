@@ -3,7 +3,7 @@ name cohost.shim/instance-fn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0f5352744e2d2b2cc01b5f760c9c7f65788d0b93321dbe97851e214f9cc0ede5 418
 module meta meta.wasm sha256:aa018ac5d3b74dde5e7da74b499c398625818bd18b39d972530614599a4e995c 905 kind=0
-module fn fn.wasm sha256:b9c7f95cf0ac1d0597ed9af633ea5cabe69dd176cef594adb69a1431789f2f27 3174 kind=1 arity=65
+module fn fn.wasm sha256:a63950188c1ba8bdfa168de9af12384de81c2f3f36cbf86827b86f41b4543ca7 3023 kind=1 arity=65
 leaf meta 0 "cohost.shim/instance-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,24 +39,23 @@ leaf fn 13 "cohost.shim/short-name-extra"
 leaf fn 14 "name"
 leaf fn 15 "vs.core/rt-count-raw"
 leaf fn 16 "vs.core/char-count"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "vs.core/num-dec"
-leaf fn 19 "."
-leaf fn 20 "vs.core/rt-nth-door"
-leaf fn 21 "vs.core/prog--nth--2"
-leaf fn 22 "str"
-leaf fn 23 "vs.core/num-equals"
-leaf fn 24 "java.lang."
-leaf fn 25 "vs.core/rt-str2-door"
-leaf fn 26 "vs.core/prog--str--2"
-leaf fn 27 "symbol"
-leaf fn 28 "vs.core/rt-win-open"
-leaf fn 29 "vs.core/rt-win-q1"
-leaf fn 30 "vs.core/rt-win-q2"
-leaf fn 31 "assoc"
-leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 33 "identity"
-leaf fn 34 "clo-14e73da3029e1621"
+leaf fn 17 "."
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/rt-nth-door"
+leaf fn 20 "vs.core/prog--nth--2"
+leaf fn 21 "str"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "java.lang."
+leaf fn 24 "vs.core/rt-str2-door"
+leaf fn 25 "vs.core/prog--str--2"
+leaf fn 26 "symbol"
+leaf fn 27 "vs.core/rt-win-open"
+leaf fn 28 "vs.core/rt-win-q1"
+leaf fn 29 "vs.core/rt-win-q2"
+leaf fn 30 "assoc"
+leaf fn 31 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 32 "identity"
+leaf fn 33 "clo-14e73da3029e1621"
 inline cohost.shim/canon
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

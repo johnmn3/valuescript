@@ -3,7 +3,7 @@ name cohost.shim/-next
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8a66642b2b7b4cdf7c8a03fffe78242365b1278ab3332fce694f67eb73f766df 114
 module meta meta.wasm sha256:3c8f90f61701268343835f9aae58000df9b7e7abd28b9b71857049e51317bb04 485 kind=0
-module fn fn.wasm sha256:d09c46aff0cbdefccba8524561e401401577253cb0cdd82a784fdcfdffb68da3 3887 kind=1 arity=65
+module fn fn.wasm sha256:1b91eb1f0c92438e7f191d8db950c53743f27af45cbead059f5c3694f657a773 3895 kind=1 arity=65
 leaf meta 0 "cohost.shim/-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -56,4 +56,4 @@ inline cohost.adapter/iter?
 inline cohost.sql/result-set?
 inline cohost.sql/rs-next!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

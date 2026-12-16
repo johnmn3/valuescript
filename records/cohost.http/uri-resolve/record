@@ -3,7 +3,7 @@ name cohost.http/uri-resolve
 source vendor/cohost/src/cohost/http.cljc
 span sha256:8ff7104927ab96eb3aecd2b3e45d8eba68b1d659a5066c3e70b144d9c9612df7 568
 module meta meta.wasm sha256:32162441aaa8a987c16c8f68977b4e4cf07ff63cf674fe413a62633223642235 934 kind=0
-module fn fn.wasm sha256:d1761c78c1ecb276724962bbd487352f293f5f4b37fe23e09ddb29a3cb097b75 3662 kind=1 arity=66
+module fn fn.wasm sha256:af9d0fb2c18c0315764535e63a0f8351f94c7163da04506aa10027e610f3df67 3866 kind=1 arity=66
 leaf meta 0 "cohost.http/uri-resolve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,13 +41,11 @@ leaf fn 15 "@"
 leaf fn 16 "vs.core/rt-str2-door"
 leaf fn 17 "vs.core/prog--str--2"
 leaf fn 18 "\x02:port"
-leaf fn 19 "vs.core/num-not-equals"
-leaf fn 20 "\x02:path"
-leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/num-dec"
-leaf fn 23 "vs.core/num-inc"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-not-equals"
+leaf fn 21 "\x02:path"
 inline cohost.http/authority
 inline cohost.http/last-slash
 inline cohost.http/starts-with?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

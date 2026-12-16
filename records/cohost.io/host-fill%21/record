@@ -3,7 +3,7 @@ name cohost.io/host-fill!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:c6617007533d3f0360a6530a4ea87c0a7957a2a088a81ce40f8134ce8304f220 569
 module meta meta.wasm sha256:9d14801435ebdfa9a0829e450e1254bcaad654c5800287bc6be59c2662188029 946 kind=0
-module fn fn.wasm sha256:583545e9a744c894856d2dfa8d3013058c8cc892cb8cf7b5c31a02465601246e 2687 kind=1 arity=65
+module fn fn.wasm sha256:0f4494ad485180563ce052a251595aeeb526a3a45ea6fe09166f047c5987c1e9 2695 kind=1 arity=65
 leaf meta 0 "cohost.io/host-fill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ leaf fn 34 "vs.interop/java-str"
 inline cohost.adapter/io-read-line
 inline cohost.io/state-of
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

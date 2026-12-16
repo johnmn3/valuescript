@@ -3,7 +3,7 @@ name cohost.shim/int-bits
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7297ec1a58baf33943f23eec0b5be39179d46a9e080d4d8ec7fd44a792cb1d9a 175
 module meta meta.wasm sha256:6d13c8306269220892256a20c43ce344832e2ea2da3a07e37b0c7d9f29844851 792 kind=0
-module fn fn.wasm sha256:12697d704f38ea85260b5f9b1a45687a807913918513bd9d967d7d4fed3a7547 1241 kind=1 arity=65
+module fn fn.wasm sha256:4845f68beb6b7dcf1d1452f3d180a63a2357a579f44940ea4290d6597f16c364 1249 kind=1 arity=65
 leaf meta 0 "cohost.shim/int-bits"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "vs.core/num-le"
 leaf fn 8 "cohost.shim/RT-longCast"
 inline cohost.shim/d2l
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

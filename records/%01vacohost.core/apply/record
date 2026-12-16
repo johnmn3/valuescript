@@ -3,10 +3,10 @@ name vacohost.core/apply
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f967f60cf1b8cc336d2c434f6af5569bd2edd1855b9da9c4b92e0634b669bd16 644
 order 1000000
-module fn fn.wasm sha256:5d7902ba717c18bccd4b884d9a040bea43be8f703171cf4a11c551bb651ff5f4 802 kind=1 arity=70
+module fn fn.wasm sha256:ccc32459f6ec433b6c4ab988a7b558f819b6922cfe15ed05d1f503f4f598892c 909 kind=1 arity=70
 leaf fn 0 "cohost.core/dot$applyTo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/cons"
 leaf fn 3 "cohost.core/spread"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

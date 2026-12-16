@@ -2717,7 +2717,6 @@
 (def -getScheme (http-member "getScheme" {:cohost.http/uri (fn [u] (:scheme u))}))
 (def -getProtocol (http-member "getProtocol" {:cohost.http/url (fn [u] (:scheme u))}))
 (def -getHost (http-member "getHost" (http-locator (fn [u] (if (= :cohost.http/url (:cohost/kind u)) (or (:host u) "") (:host u))))))
-(def -getPort (http-member "getPort" (http-locator (fn [u] (:port u)))))
 ;; a lookup, not a case: jank 0.1 cannot compile a case on string constants
 ;; with a default whose branches are integer literals -- each branch assigns a
 ;; C++ int to the case's oref result ("no viable overloaded '='",
@@ -2815,48 +2814,6 @@
           (string? x) (host/try-all (fn [] (http/new-url x))
                                     (fn [_] (http/new-url (file-url-string x))))
           :else (miss! [:static 'clojure.lang.RT 'toUrl]))))
-
-(defn- url-encode
-  "URLEncoder.encode(s, \"UTF-8\"): the JVM's form encoding."
-  [s]
-  (let [sb (h-string-builder)]
-    (doseq [c (str s)]
-      (let [code (code-of c)]
-        (cond (or (<= 48 code 57) (<= 65 code 90) (<= 97 code 122)
-                  (contains? #{\. \- \* \_} c))
-              (h-sb-append! sb c)
-              (= c \space) (h-sb-append! sb \+)
-              :else (doseq [b (io/utf8-encode (str c))]
-                      (h-sb-append! sb \%)
-                      (h-sb-append! sb (nth "0123456789ABCDEF" (bit-shift-right b 4)))
-                      (h-sb-append! sb (nth "0123456789ABCDEF" (bit-and b 15)))))))
-    (h-sb-str sb)))
-
-(defn- hex-val [c]
-  (let [code (code-of c)]
-    (cond (<= 48 code 57) (- code 48)
-          (<= 65 code 70) (+ 10 (- code 65))
-          (<= 97 code 102) (+ 10 (- code 97))
-          :else -1)))
-
-(defn- url-decode
-  "URLDecoder.decode(s, \"UTF-8\")."
-  [s]
-  (let [s (str s) n (count s)]
-    (loop [i 0 bytes []]
-      (if (>= i n)
-        (io/utf8-decode bytes)
-        (let [c (nth s i)]
-          (cond (= c \+) (recur (inc i) (conj bytes 32))
-                (and (= c \%) (< (+ i 2) n)
-                     (not (neg? (hex-val (nth s (inc i)))))
-                     (not (neg? (hex-val (nth s (+ i 2))))))
-                (recur (+ i 3) (conj bytes (+ (* 16 (hex-val (nth s (inc i))))
-                                              (hex-val (nth s (+ i 2))))))
-                :else (recur (inc i) (into bytes (io/utf8-encode (str c))))))))))
-
-(def URLEncoder-encode (fn [s _cs] (url-encode s)))
-(def URLDecoder-decode (fn [s _cs] (url-decode s)))
 
 (defn- as-file-value
   "A File value from a File value, a path string, or a host's own file
@@ -3042,7 +2999,6 @@
 
 ;; the boot's class loader (io/resource): the standin answers every
 ;; lookup with nil -- not found, as stock answers an absent name.
-(def -getContextClassLoader (fn [_] io/class-loader))
 (def -getResource (http-member "getResource" {:cohost.io/class-loader (fn [_ _] nil)}))
 (def -getResourceAsStream (http-member "getResourceAsStream" {:cohost.io/class-loader (fn [_ _] nil)}))
 (def -toByteArray
@@ -3094,16 +3050,17 @@
 (def -setUseCaches (http-member "setUseCaches" {:cohost.http/connection (fn [c v] (http/conn-set! c :use-caches (boolean v)))}))
 (def -connect (http-member "connect" {:cohost.http/connection (fn [c] (http/conn-response c) nil)}))
 (def -disconnect (http-member "disconnect" {:cohost.http/connection (fn [_c] nil)}))
-(def -getOutputStream (http-member "getOutputStream" {:cohost.http/connection http/conn-output-stream}))
 (def -getResponseCode (http-member "getResponseCode" {:cohost.http/connection (fn [c] (:status (http/conn-response c)))}))
 (def -getResponseMessage (http-member "getResponseMessage" {:cohost.http/connection (fn [c] (get http/reason-phrases (:status (http/conn-response c))))}))
 (def -getInputStream (http-member "getInputStream" {:cohost.http/connection http/conn-input-stream
                                                      :cohost.io/socket (fn [s] (io/socket-input s))}))
-(def -getOutputStream (http-member "getOutputStream" {:cohost.io/socket (fn [s] (io/socket-output s))}))
+(def -getOutputStream (http-member "getOutputStream" {:cohost.http/connection http/conn-output-stream
+                                                       :cohost.io/socket (fn [s] (io/socket-output s))}))
 (def -accept (http-member "accept" {:cohost.io/server-socket (fn [s] (io/accept! s))}))
 (def -getLocalPort (http-member "getLocalPort" {:cohost.io/server-socket (fn [s] (io/server-port s))
                                                 :cohost.io/socket (fn [s] (io/socket-local-port s))}))
-(def -getPort (http-member "getPort" {:cohost.io/socket (fn [s] (io/socket-port s))}))
+(def -getPort (http-member "getPort" (assoc (http-locator (fn [u] (:port u)))
+                                            :cohost.io/socket (fn [s] (io/socket-port s)))))
 (def -isClosed (http-member "isClosed" {:cohost.io/server-socket (fn [s] (io/server-closed? s))
                                         :cohost.io/socket (fn [s] (io/socket-closed? s))
                                         :cohost.sql/connection sql/connection-closed?
@@ -4290,8 +4247,13 @@
   (fn ([] {:cohost/kind :cohost.shim/classloader :parent nil})
       ([parent] {:cohost/kind :cohost.shim/classloader :parent parent})))
 (def ^:private context-classloaders (atom {}))
+;; a thread's context class loader: the one set on it, else the boot's
+;; standin (io/class-loader), as stock answers the app loader by default;
+;; any other target answers the standin too
 (def -getContextClassLoader
-  (http-member "getContextClassLoader" {:cohost.thread/thread (fn [x] (get @context-classloaders x))}))
+  (fn [x] (if (= :cohost.thread/thread (:cohost/kind x))
+            (get @context-classloaders x io/class-loader)
+            io/class-loader)))
 (def -setContextClassLoader
   (http-member "setContextClassLoader" {:cohost.thread/thread (fn [x ccl] (swap! context-classloaders assoc x ccl) nil)}))
 (def -atLineStart (http-member "atLineStart" {:cohost.io/pushback-reader (fn [_] true)}))

@@ -5,7 +5,7 @@ span sha256:4dfaaebb481b012247b4408b444cfc852cb98085e4b7a1e57f51949b86d55e28 298
 module meta meta.wasm sha256:49eacd254735780eaae10d061f68c787694cf55c409052fb13ba940256931d1b 805 kind=0
 module value value.wasm sha256:ac64beb875425b86ca4f9c25f386cac46d4a42455ff5683645d1f9b701201335 521 kind=2
 module meta.1 meta.1.wasm sha256:1bfbb62f39c1009d2a2907428cfbfded71dd72b20215c2b286f3ef4e00ae7743 704 kind=0
-module fn fn.wasm sha256:912aa0890162845ec0d82aa45c890308306067aee48328e016ee1a62fa7c5290 1434 kind=1 arity=65
+module fn fn.wasm sha256:43482cccc81b0b0dd78ab4a99ac4d5742e1a80298cf90604df24695d426c93c4 1442 kind=1 arity=65
 leaf meta 0 "cohost.io/read-byte-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ leaf fn 20 "vs.core/num-inc"
 leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.io/state-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

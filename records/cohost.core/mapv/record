@@ -3,9 +3,9 @@ name cohost.core/mapv
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:de9acec32a02f939a730f83ad5ca6172952c4f2d597f6fbdf8a07da1adb55e86 672
 module meta meta.wasm sha256:9e60a106aee2648cc35f3f2f5234b1b25b4fb5f58517001e0d903cb7175bd196 1204 kind=0
-module fn fn.wasm sha256:1bb679707fe0988df925556d02ffecf6037b739271bd2b113ac38d81d5edb988 3317 kind=1 arity=66
+module fn fn.wasm sha256:d993174acf95c6551457fc1f012e48d27cd18b79e0f4b97a65912b35073e5cd0 3166 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:bd0f6c051ab3371495dc9945da521c5218db8eadf4ce342ac71e4ad8876dd8a2 602 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:cd76af84260d726c971fe6049faca6ca25946643f45228f2bf1ff750b86001d5 719 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:4b4320a4bddad200ec42d771c8ad06f8fa22791bd7eb3690d3bcbfd7421d3875 798 kind=1 arity=68
 leaf meta 0 "cohost.core/mapv"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -57,24 +57,23 @@ leaf fn 22 "cohost.shim/short-name-extra"
 leaf fn 23 "name"
 leaf fn 24 "vs.core/rt-count-raw"
 leaf fn 25 "vs.core/char-count"
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 "vs.core/num-dec"
-leaf fn 28 "."
-leaf fn 29 "vs.core/rt-nth-door"
-leaf fn 30 "vs.core/prog--nth--2"
-leaf fn 31 "str"
-leaf fn 32 "vs.core/num-equals"
-leaf fn 33 "java.lang."
-leaf fn 34 "vs.core/rt-str2-door"
-leaf fn 35 "vs.core/prog--str--2"
-leaf fn 36 "symbol"
-leaf fn 37 "vs.core/rt-win-open"
-leaf fn 38 "vs.core/rt-win-q1"
-leaf fn 39 "vs.core/rt-win-q2"
-leaf fn 40 "assoc"
-leaf fn 41 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 42 "cohost.adapter/ex*"
-leaf fn 43 "throw-error"
+leaf fn 26 "."
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "vs.core/rt-nth-door"
+leaf fn 29 "vs.core/prog--nth--2"
+leaf fn 30 "str"
+leaf fn 31 "vs.core/num-equals"
+leaf fn 32 "java.lang."
+leaf fn 33 "vs.core/rt-str2-door"
+leaf fn 34 "vs.core/prog--str--2"
+leaf fn 35 "symbol"
+leaf fn 36 "vs.core/rt-win-open"
+leaf fn 37 "vs.core/rt-win-q1"
+leaf fn 38 "vs.core/rt-win-q2"
+leaf fn 39 "assoc"
+leaf fn 40 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 41 "cohost.adapter/ex*"
+leaf fn 42 "throw-error"
 leaf fn.1 0 "cohost.core/into"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "cohost.core/map"
@@ -86,4 +85,4 @@ leaf fn.2 4 "apply"
 inline cohost.core/persistent!
 inline cohost.core/transient
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

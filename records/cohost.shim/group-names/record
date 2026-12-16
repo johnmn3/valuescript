@@ -3,7 +3,7 @@ name cohost.shim/group-names
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:533a7fb86524b007dba1fd8e8efd0ba54d2d0d77c52b097beee0f57b921b60b9 1700
 module meta meta.wasm sha256:5cb6c599e23123daf8a91263dde9620989b57a856be168786f482014f06a5c08 981 kind=0
-module fn fn.wasm sha256:ec639c0bcafdab8cc836c849ff8b145fdffa37841701c747548869f83240a6ce 5471 kind=1 arity=65
+module fn fn.wasm sha256:6b0448cb2275128ed69b85f148833c734ad54f02c4523d95d176e1abe896b348 5113 kind=1 arity=65
 leaf meta 0 "cohost.shim/group-names"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,24 +60,23 @@ leaf fn 34 "\\E"
 leaf fn 35 "vs.core/num-add"
 leaf fn 36 "vs.core/num-neg?"
 leaf fn 37 "["
-leaf fn 38 "vs.core/rt-lng-bits"
-leaf fn 39 "]"
-leaf fn 40 "vs.core/num-dec"
-leaf fn 41 "("
-leaf fn 42 "?"
-leaf fn 43 "<"
-leaf fn 44 "="
-leaf fn 45 "!"
-leaf fn 46 "set"
-leaf fn 47 ">"
-leaf fn 48 "vs.core/rt-text-subs3"
-leaf fn 49 "vs.core/rt-assoc-door"
-leaf fn 50 "vs.core/prog--assoc!--3"
-leaf fn 51 "vs.core/rt-win-open"
-leaf fn 52 "vs.core/rt-win-q1"
-leaf fn 53 "vs.core/rt-win-q2"
-leaf fn 54 "assoc"
-leaf fn 55 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 38 "]"
+leaf fn 39 "("
+leaf fn 40 "?"
+leaf fn 41 "<"
+leaf fn 42 "="
+leaf fn 43 "!"
+leaf fn 44 "set"
+leaf fn 45 ">"
+leaf fn 46 "vs.core/rt-text-subs3"
+leaf fn 47 "vs.core/rt-lng-bits"
+leaf fn 48 "vs.core/rt-assoc-door"
+leaf fn 49 "vs.core/prog--assoc!--3"
+leaf fn 50 "vs.core/rt-win-open"
+leaf fn 51 "vs.core/rt-win-q1"
+leaf fn 52 "vs.core/rt-win-q2"
+leaf fn 53 "assoc"
+leaf fn 54 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.adapter/re-source
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

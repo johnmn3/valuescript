@@ -2,7 +2,7 @@ vs-record 1
 name clo-c885d9300c51e49c
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b341f99d0268b0030124cb2880502c15ea238335f1efbb95b86fcc2e779bd244 477
-module clo-c885d9300c51e49c clo-c885d9300c51e49c.wasm sha256:ad09a242b91fa8ddc6ca441d435fc8c588683df7ea8ed025b011c805e3c1f4c9 2228 kind=1 cid=clo-c885d9300c51e49c capc=1 argc=0 arity=65
+module clo-c885d9300c51e49c clo-c885d9300c51e49c.wasm sha256:6b336823092740a59de3f43f3825c7e8ff7f9d749250f21eec9af0a101325022 2236 kind=1 cid=clo-c885d9300c51e49c capc=1 argc=0 arity=65
 leaf clo-c885d9300c51e49c 0 "cohost.shim/live-locals"
 leaf clo-c885d9300c51e49c 1 "lookup-value"
 leaf clo-c885d9300c51e49c 2 "deref"
@@ -30,4 +30,4 @@ leaf clo-c885d9300c51e49c 23 "vs.core/rt-reset-door"
 leaf clo-c885d9300c51e49c 24 "vs.core/rt-same?"
 leaf clo-c885d9300c51e49c 25 "vs.core/prog--reset!--2"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

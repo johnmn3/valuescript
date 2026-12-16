@@ -3,7 +3,7 @@ name cohost.core/shift-mask
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fc73728570bed845d764d2d65b9d6716be474408ffdd86244acedf0246e2221a 144
 module meta meta.wasm sha256:f13a47f9ee0912e584d32ea1b7d54bd6b3a543aeef058c7faced35140c99e605 782 kind=0
-module fn fn.wasm sha256:48add4287199af48e661bdde594213b6477e94643c9a1546d9d15f632694b92f 958 kind=1 arity=67
+module fn fn.wasm sha256:eace4513bdd9c344ce784dc248ae86811bad0fe694bf06078d9931a5be66f233 966 kind=1 arity=67
 leaf meta 0 "cohost.core/shift-mask"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "cohost.core/bit-and"
 inline cohost.core/bit-shift-right
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,8 +2,8 @@ vs-record 1
 name clo-aff2ebc7c3e8dd32
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:5ae0daacc9d02c5a67c6f02f14cc4d2416571ce49a79304b562a606e50db6017 1467
-module clo-aff2ebc7c3e8dd32 clo-aff2ebc7c3e8dd32.wasm sha256:8c1d05b512113538e1a77b4871abb7354ce5ac55a800baf8d056512c506dcab2 577 kind=1 cid=clo-aff2ebc7c3e8dd32 capc=1 argc=1 arity=66
+module clo-aff2ebc7c3e8dd32 clo-aff2ebc7c3e8dd32.wasm sha256:353a6135e68ed2a1b5ded27d31cdcae3c265c4b61679323424481ca1720cc473 585 kind=1 cid=clo-aff2ebc7c3e8dd32 capc=1 argc=1 arity=66
 leaf clo-aff2ebc7c3e8dd32 0 "nth"
 leaf clo-aff2ebc7c3e8dd32 1 "vs.core/num-add"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

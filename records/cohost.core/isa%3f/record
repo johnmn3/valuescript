@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:4735828cd916be4fc64e853b4493569aa26f15861f11873169b9796e7ff47e45 1666
 module meta meta.wasm sha256:24a47b97cf7d14bafe0bb446615548c6031948ea097b195a248e1789e2632810 1083 kind=0
 module fn fn.wasm sha256:8e50cbb5dde01b99fcc22219c31cb3127352779f07f66fab2d7f960c16ff56fd 532 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:06ba21af413d4d24e7451452ce730ea00f53f95c9422540335cb48d8be99c903 4862 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:630c9b1b0c4df049ffe37b32b190006a7e39acf094a253d46e0f3d331f957e41 4711 kind=1 arity=67
 leaf meta 0 "cohost.core/isa?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -52,30 +52,29 @@ leaf fn.1 20 "cohost.shim/short-name-extra"
 leaf fn.1 21 "name"
 leaf fn.1 22 "vs.core/rt-count-raw"
 leaf fn.1 23 "vs.core/char-count"
-leaf fn.1 24 "vs.core/rt-lng-bits"
-leaf fn.1 25 "vs.core/num-dec"
-leaf fn.1 26 "."
-leaf fn.1 27 "vs.core/rt-nth-door"
-leaf fn.1 28 "vs.core/prog--nth--2"
-leaf fn.1 29 "str"
-leaf fn.1 30 "vs.core/num-equals"
-leaf fn.1 31 "java.lang."
-leaf fn.1 32 "vs.core/rt-str2-door"
-leaf fn.1 33 "vs.core/prog--str--2"
-leaf fn.1 34 "symbol"
-leaf fn.1 35 "vs.core/rt-win-open"
-leaf fn.1 36 "vs.core/rt-win-q1"
-leaf fn.1 37 "vs.core/rt-win-q2"
-leaf fn.1 38 "assoc"
-leaf fn.1 39 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 40 "vs.core/rt-setof-own"
-leaf fn.1 41 "cohost.core/set"
-leaf fn.1 42 "cohost.core/seq"
-leaf fn.1 43 "cohost.core/some"
-leaf fn.1 44 "\x01clojure.lang.IPersistentVector"
-leaf fn.1 45 "cohost.core/count"
-leaf fn.1 46 "cohost.core/isa?"
-leaf fn.1 47 "cohost.shim/Numbers-inc"
+leaf fn.1 24 "."
+leaf fn.1 25 "vs.core/rt-lng-bits"
+leaf fn.1 26 "vs.core/rt-nth-door"
+leaf fn.1 27 "vs.core/prog--nth--2"
+leaf fn.1 28 "str"
+leaf fn.1 29 "vs.core/num-equals"
+leaf fn.1 30 "java.lang."
+leaf fn.1 31 "vs.core/rt-str2-door"
+leaf fn.1 32 "vs.core/prog--str--2"
+leaf fn.1 33 "symbol"
+leaf fn.1 34 "vs.core/rt-win-open"
+leaf fn.1 35 "vs.core/rt-win-q1"
+leaf fn.1 36 "vs.core/rt-win-q2"
+leaf fn.1 37 "assoc"
+leaf fn.1 38 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 39 "vs.core/rt-setof-own"
+leaf fn.1 40 "cohost.core/set"
+leaf fn.1 41 "cohost.core/seq"
+leaf fn.1 42 "cohost.core/some"
+leaf fn.1 43 "\x01clojure.lang.IPersistentVector"
+leaf fn.1 44 "cohost.core/count"
+leaf fn.1 45 "cohost.core/isa?"
+leaf fn.1 46 "cohost.shim/Numbers-inc"
 inline cohost.core/class?
 inline cohost.core/contains?
 inline cohost.core/inc
@@ -83,4 +82,4 @@ inline cohost.core/not
 inline cohost.core/supers
 inline cohost.core/vector?
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

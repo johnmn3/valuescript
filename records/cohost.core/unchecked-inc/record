@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-inc
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3c6b846161de5f41c28a87684d3efaced4b2b39584721f22b11226bf3a5be4ff 364
-module meta meta.wasm sha256:20c8d67f3bae493192e1441f8b595096ad39d5342aa487a779703eb9289f2160 987 kind=0
+module meta meta.wasm sha256:43574f0587bfbd8c35c0bff6d918ab57fcbe6fa2cefc000d492a78ded481c24a 987 kind=0
 module fn fn.wasm sha256:82c32d41c362b7b5b840b3ca73a0da33b41b1c721bae14e055c587bfea1ba770 512 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-inc"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one greater than x, a long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-3fce2fc913425501"
+leaf meta 15 "clo-c21820688dbbdec8"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -27,4 +27,4 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_inc"
 leaf fn 1 "lookup-value"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.thread/new-executor
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:ac5f49a2c66201a6162d58821db926dd8544531f0624a8f1ea844fc22c94eb84 364
 module meta meta.wasm sha256:216fb1f32c678cdb9b94f8d549bb53cd3228e100c1576a5ed0b317b6d9eecc03 956 kind=0
-module fn fn.wasm sha256:6378e5ea4f6f1c578d2488d39c433012796eff200c410b1fdfa7bcc302503488 3280 kind=1 arity=66
+module fn fn.wasm sha256:ef9f1fe94762a7c924f3999ccad994630bab11f36fde4cc50194bf8adb9223cf 3288 kind=1 arity=66
 leaf meta 0 "cohost.thread/new-executor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ leaf fn 35 "vs.core/rt-vec-lit"
 inline cohost.adapter/doorbell
 inline cohost.thread/empty-queue
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:b8e48aa191aa220aec51b5f1ef4f0c7c5a27266e9f073dbf82ffedf06c939832 384
 module meta meta.wasm sha256:ae70aafcf97b94a791ca6c09dcc218cd8831aa70cc57c8692d379107edd95a7e 995 kind=0
 module fn fn.wasm sha256:57e2516ac2a1b6d32de32e4ee96ef5e9e8ca2fcc6df4eb83a6c1b5df4b732556 393 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:c91b60e8dd1b709073bca78bb92a2178b94aaaa220357581bcd96f88e1ed9d33 3015 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:893c4eea9f4965472a9314a5916564fe4b63fef133944833c31716f70bd66ced 2864 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:4c174ff9693afa1142c50c2d452c13059203fd5ebca971a65ae07cbf5df89850 531 kind=1 arity=66
 leaf meta 0 "cohost.core/+"
 leaf meta 1 "vs.core/rt-var-of"
@@ -54,25 +54,24 @@ leaf fn.1 19 "cohost.shim/short-name-extra"
 leaf fn.1 20 "name"
 leaf fn.1 21 "vs.core/rt-count-raw"
 leaf fn.1 22 "vs.core/char-count"
-leaf fn.1 23 "vs.core/rt-lng-bits"
-leaf fn.1 24 "vs.core/num-dec"
-leaf fn.1 25 "."
-leaf fn.1 26 "vs.core/rt-nth-door"
-leaf fn.1 27 "vs.core/prog--nth--2"
-leaf fn.1 28 "str"
-leaf fn.1 29 "vs.core/num-equals"
-leaf fn.1 30 "java.lang."
-leaf fn.1 31 "vs.core/rt-str2-door"
-leaf fn.1 32 "vs.core/prog--str--2"
-leaf fn.1 33 "symbol"
-leaf fn.1 34 "vs.core/rt-win-open"
-leaf fn.1 35 "vs.core/rt-win-q1"
-leaf fn.1 36 "vs.core/rt-win-q2"
-leaf fn.1 37 "assoc"
-leaf fn.1 38 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 39 "throw-error"
+leaf fn.1 23 "."
+leaf fn.1 24 "vs.core/rt-lng-bits"
+leaf fn.1 25 "vs.core/rt-nth-door"
+leaf fn.1 26 "vs.core/prog--nth--2"
+leaf fn.1 27 "str"
+leaf fn.1 28 "vs.core/num-equals"
+leaf fn.1 29 "java.lang."
+leaf fn.1 30 "vs.core/rt-str2-door"
+leaf fn.1 31 "vs.core/prog--str--2"
+leaf fn.1 32 "symbol"
+leaf fn.1 33 "vs.core/rt-win-open"
+leaf fn.1 34 "vs.core/rt-win-q1"
+leaf fn.1 35 "vs.core/rt-win-q2"
+leaf fn.1 36 "assoc"
+leaf fn.1 37 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 38 "throw-error"
 leaf fn.2 0 "cohost.shim/Numbers-add"
 leaf fn.2 1 "lookup-value"
 inline cohost.core/cast
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.atom/publish-frames!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:2a2981e9cffd0c2e184df742b0af318269025ac2b650f7e0cf6cb26a5652431c 578
 module meta meta.wasm sha256:31d3482e5f251b4507185b634dc8ed2b30927526074334480cbb1dc8b7f7730c 806 kind=0
-module fn fn.wasm sha256:3321fddb10b8ef9df881d60e5c24fa4cad37cac3f3e7654d38ac4dbf0b27d01c 5041 kind=1 arity=65
+module fn fn.wasm sha256:322af8340ce0452c38a58742bf4f9ac9d782430e5b6d4921c3111fe5d77e5f7d 4620 kind=1 arity=65
 leaf meta 0 "cohost.atom/publish-frames!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,14 +64,13 @@ leaf fn 40 "update"
 leaf fn 41 "clo-b78c1dde56fe4dc9"
 leaf fn 42 "vswap!"
 leaf fn 43 "next"
-leaf fn 44 "vs.core/num-add"
-leaf fn 45 "vs.core/rt-win-open"
-leaf fn 46 "vs.core/rt-win-q1"
-leaf fn 47 "vs.core/rt-win-q2"
-leaf fn 48 "cohost.atom/frame-handle"
-leaf fn 49 "clo-926d2cf62b6de4c7"
-leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 44 "vs.core/rt-win-open"
+leaf fn 45 "vs.core/rt-win-q1"
+leaf fn 46 "vs.core/rt-win-q2"
+leaf fn 47 "cohost.atom/frame-handle"
+leaf fn 48 "clo-926d2cf62b6de4c7"
+leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
 inline cohost.atom/conveying?
 inline cohost.atom/kind-error
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

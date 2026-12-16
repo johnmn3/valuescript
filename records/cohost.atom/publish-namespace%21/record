@@ -3,7 +3,7 @@ name cohost.atom/publish-namespace!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:3f6db120ae792f7e099bc26354973783bddb78eccea2b38a6e9592a2764d47ca 857
 module meta meta.wasm sha256:9aca8dca78b5dadd3773e781e1bf2252476da6abce056a2ebe1acc4b12ea838a 1322 kind=0
-module fn fn.wasm sha256:344316ab3da7fb652fae0397220c85e296b2a8b66de5654ab6279305e610fd12 4795 kind=1 arity=65
+module fn fn.wasm sha256:69a687c4cb2f1499c3fc186be5fdad59f97655fe7781112010ed66dcdedd3008 4578 kind=1 arity=65
 leaf meta 0 "cohost.atom/publish-namespace!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,10 +67,9 @@ leaf fn 42 "zipmap"
 leaf fn 43 "identity"
 leaf fn 44 "swap!"
 leaf fn 45 "next"
-leaf fn 46 "vs.core/num-add"
 inline cohost.adapter/var-bound?
 inline cohost.adapter/var-root
 inline cohost.atom/fill-active?
 inline cohost.atom/publish-var-root!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

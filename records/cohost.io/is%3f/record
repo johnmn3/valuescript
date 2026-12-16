@@ -3,7 +3,7 @@ name cohost.io/is?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:44d7c25a45b27ec41f1f025fd89f39aaa11454decd30201ef7b841e804ea6b1b 34
 module meta meta.wasm sha256:18a2c729c2853693b97b0ff4747e46073d5070c5c7b4e6e2c9e305d77b057f29 731 kind=0
-module fn fn.wasm sha256:4a6b4a1da85d2b4cd02360da8267e7df26d89473958aa7c015aab655a08dfa73 2504 kind=1 arity=66
+module fn fn.wasm sha256:cc1d7551086662c08a89eed8546c6df3fa9a194e20f4a661fe996b50c4dc7c41 2512 kind=1 arity=66
 leaf meta 0 "cohost.io/is?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 18 "vs.core/prog--get--2"
 leaf fn 19 "\x02:kind"
 inline cohost.io/kind-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

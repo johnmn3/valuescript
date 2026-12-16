@@ -3,7 +3,7 @@ name cohost.shim/Math-toIntExact
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:71e4043e93d87f7a2c40a632811097ce235df0fa42fe475b7a220e241ae14167 208
 module meta meta.wasm sha256:c82864e023b7faa0c17783df0e9f4c5b3256563b72fa4a0129c05e4bf01c3cf0 495 kind=0
-module fn fn.wasm sha256:dc7bf06bae187301fb72ece81fbbca83665bd714e3a4244d47f17c744940010a 798 kind=1 arity=65
+module fn fn.wasm sha256:aabddac696e01e565b7d3bc67ccc2263d16988694820831dad57765afddb99a1 806 kind=1 arity=65
 leaf meta 0 "cohost.shim/Math-toIntExact"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,4 +14,4 @@ leaf fn 3 "integer overflow"
 leaf fn 4 "cohost.adapter/ex*"
 leaf fn 5 "throw-error"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

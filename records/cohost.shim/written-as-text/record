@@ -5,7 +5,7 @@ span sha256:09346590f550469e9e2017ce4d341ad5f1fb9b005260105d208d3352fc165088 649
 module meta meta.wasm sha256:2cfe394f19426350a9f137a8ba4b5a7e268ed159ef79f8417d4e2e4665f1c01d 1028 kind=0
 module value value.wasm sha256:d88d72bac56675e8032774f61bd89b351f51db4a5013dd6824c1a27209c12995 522 kind=2
 module meta.1 meta.1.wasm sha256:7e44865916ea2e7166fbbb12144263f6cdd27b10679e36248cc4a8495cebfa52 706 kind=0
-module fn fn.wasm sha256:5afa4b1e27f3d47d06751c49038666f79591a55615404c1697626e763721e64e 4213 kind=1 arity=66
+module fn fn.wasm sha256:f9ee8f7ba7034cbfb0b0f72677b9acc17f18e97c6c20233c5ac75e20f8e433c2 4221 kind=1 arity=66
 leaf meta 0 "cohost.shim/written-as-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,4 +75,4 @@ leaf fn 30 "vs.core/num-bnot"
 inline cohost.shim/array-kind
 inline cohost.shim/char-str
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

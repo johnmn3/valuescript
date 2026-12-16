@@ -3,7 +3,7 @@ name cohost.shim/-compareToIgnoreCase
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:eafac7c7b690dad1c332f934350c3da47ad811362d0dfda0aa04596b968881f9 440
 module meta meta.wasm sha256:659cfb5c5a5a3827b52bc6d6941f07a7eba45be44cf306dd05947521fc7c0ed8 500 kind=0
-module fn fn.wasm sha256:1c36763de95378421771cbb0a3fc2f9ba59521d9f02a1fadb6d1d2515e84863d 2309 kind=1 arity=66
+module fn fn.wasm sha256:de8da0ef224fceba54aebe11b682a708b5d72d2594ee8d2a7491f8eac5e731d4 2125 kind=1 arity=66
 leaf meta 0 "cohost.shim/-compareToIgnoreCase"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -23,9 +23,8 @@ leaf fn 12 "cohost.shim/h-upper-case"
 leaf fn 13 "str"
 leaf fn 14 "first"
 leaf fn 15 "vs.core/num-equals"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-sub"
 inline cohost.shim/char-fold
 inline cohost.shim/nn
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

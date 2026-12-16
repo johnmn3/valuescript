@@ -3,7 +3,7 @@ name cohost.shim/-getTag
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:a2aa373db5f6b3aa09411fea37636ac30dcfb295cd02ea67daf12ada51050776 243
 module meta meta.wasm sha256:bdac2a83ef3745c5185e4ef80a3f3e1d58158323c361a0da1de16d09d61db5ab 487 kind=0
-module fn fn.wasm sha256:dc6d60853bb79e6cc26800a18885ab4a85abcf3f1e6b4ad7ae130a28f66463a8 3933 kind=1 arity=65
+module fn fn.wasm sha256:c2419e17fbecd9f93c051c651d72ffff56da324c4b5e55334963b5202c130126 3782 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getTag"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -39,20 +39,19 @@ leaf fn 28 "cohost.shim/short-name-extra"
 leaf fn 29 "name"
 leaf fn 30 "vs.core/rt-count-raw"
 leaf fn 31 "vs.core/char-count"
-leaf fn 32 "vs.core/rt-lng-bits"
-leaf fn 33 "vs.core/num-dec"
-leaf fn 34 "."
-leaf fn 35 "vs.core/rt-nth-door"
-leaf fn 36 "vs.core/prog--nth--2"
-leaf fn 37 "str"
-leaf fn 38 "vs.core/num-equals"
-leaf fn 39 "java.lang."
-leaf fn 40 "vs.core/rt-win-open"
-leaf fn 41 "vs.core/rt-win-q1"
-leaf fn 42 "vs.core/rt-win-q2"
-leaf fn 43 "assoc"
-leaf fn 44 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 32 "."
+leaf fn 33 "vs.core/rt-lng-bits"
+leaf fn 34 "vs.core/rt-nth-door"
+leaf fn 35 "vs.core/prog--nth--2"
+leaf fn 36 "str"
+leaf fn 37 "vs.core/num-equals"
+leaf fn 38 "java.lang."
+leaf fn 39 "vs.core/rt-win-open"
+leaf fn 40 "vs.core/rt-win-q1"
+leaf fn 41 "vs.core/rt-win-q2"
+leaf fn 42 "assoc"
+leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.adapter/var-meta
 inline cohost.shim/canon
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

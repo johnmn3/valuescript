@@ -3,7 +3,7 @@ name cohost.atom/swap-atom!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:be45b5a4c5e2144480b5af9dbd21a98894ae5597b3ae982b09ebff8836d76d5b 640
 module meta meta.wasm sha256:7fbe1463dcfa24a37898c0e3e497de04f53946776419dd88bd1df5058de4504f 776 kind=0
-module fn fn.wasm sha256:534ef220644cda9cc44a9a8571b0d4ecac69fe87a055089beec1a40530efcd40 4816 kind=1 arity=67 rest=1
+module fn fn.wasm sha256:ccd10d4b3bb4bb9e71fb6b0f67d03ad644d8d35ab08fab38146a7cecf2adbbff 4599 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.atom/swap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,22 +60,21 @@ leaf fn 35 "vs.core/prog--nth--2"
 leaf fn 36 "nth"
 leaf fn 37 "vs.core/rt-vec-lit"
 leaf fn 38 "next"
-leaf fn 39 "vs.core/num-add"
-leaf fn 40 "cohost.atom/swap-claimed!"
-leaf fn 41 "vs.core/num-inc"
-leaf fn 42 "\x02:open"
-leaf fn 43 "\x02:readers"
-leaf fn 44 "update"
-leaf fn 45 "clo-c05767c5dfc885fe"
-leaf fn 46 "clo-7c193c7a13417b36"
-leaf fn 47 "try-runtime"
-leaf fn 48 "\x02:cohost.atom/transition"
-leaf fn 49 "cohost.atom/transition!"
-leaf fn 50 "cohost.atom/swap-atom!"
-leaf fn 51 "make-fn-value"
-leaf fn 52 "make-variadic-fn"
+leaf fn 39 "cohost.atom/swap-claimed!"
+leaf fn 40 "vs.core/num-inc"
+leaf fn 41 "\x02:open"
+leaf fn 42 "\x02:readers"
+leaf fn 43 "update"
+leaf fn 44 "clo-c05767c5dfc885fe"
+leaf fn 45 "clo-7c193c7a13417b36"
+leaf fn 46 "try-runtime"
+leaf fn 47 "\x02:cohost.atom/transition"
+leaf fn 48 "cohost.atom/transition!"
+leaf fn 49 "cohost.atom/swap-atom!"
+leaf fn 50 "make-fn-value"
+leaf fn 51 "make-variadic-fn"
 inline cohost.atom/claim-reader!
 inline cohost.atom/swap-host!
 inline cohost.atom/tiered?
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

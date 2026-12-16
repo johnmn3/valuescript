@@ -3,7 +3,7 @@ name cohost.shim/Agent-releasePendingSends
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7df571d299436a0ed5d6f30a923f1413ffd3a97836580c85ffc8ecdd1a49ac1f 97
 module meta meta.wasm sha256:4dd10aa1cf4287cd551330701bbfe29df58075908e90659b4548e5c0faf66b04 505 kind=0
-module fn fn.wasm sha256:c1cdee7bb6977107fa905546aade947de6488d19b7fd1a3d2fad10bbb946327e 3432 kind=1 arity=64
+module fn fn.wasm sha256:10c67d58434614f800d4f62a306397a5331ff5e1356041dbf384f34128b8946f 3215 kind=1 arity=64
 leaf meta 0 "cohost.shim/Agent-releasePendingSends"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -47,8 +47,7 @@ leaf fn 36 "make-fn-value"
 leaf fn 37 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 38 "cohost.thread/kick!"
 leaf fn 39 "next"
-leaf fn 40 "vs.core/num-add"
 inline cohost.thread/available?
 inline cohost.thread/release-pending-sends
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

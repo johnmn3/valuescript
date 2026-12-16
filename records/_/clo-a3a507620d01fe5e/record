@@ -2,7 +2,7 @@ vs-record 1
 name clo-a3a507620d01fe5e
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:79636f860f5330a8164ece7e1fd45f6097dbf928ae4cb4837b3176c759c71d46 293
-module clo-a3a507620d01fe5e clo-a3a507620d01fe5e.wasm sha256:9876e9d46ea46d4df9ba505b962c78a8cca7e0269ab7f1c707625e1eb6c28637 1540 kind=1 cid=clo-a3a507620d01fe5e capc=0 argc=1 arity=65
+module clo-a3a507620d01fe5e clo-a3a507620d01fe5e.wasm sha256:9355b814aa06766fbf0b4dee195ead46f005d0d5e6e2354448692c8dad8cabec 1830 kind=1 cid=clo-a3a507620d01fe5e capc=0 argc=1 arity=65
 leaf clo-a3a507620d01fe5e 0 "\x02:state"
 leaf clo-a3a507620d01fe5e 1 "vs.core/rt-get-door"
 leaf clo-a3a507620d01fe5e 2 "vs.core/prog--get--2"
@@ -21,8 +21,9 @@ leaf clo-a3a507620d01fe5e 14 "lookup-value"
 leaf clo-a3a507620d01fe5e 15 "vs.core/num-inc"
 leaf clo-a3a507620d01fe5e 16 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-a3a507620d01fe5e 17 "vs.core/rt-text-subs3"
-leaf clo-a3a507620d01fe5e 18 "vs.core/num-equals"
-leaf clo-a3a507620d01fe5e 19 "number?"
-leaf clo-a3a507620d01fe5e 20 "cohost.shim/h-char-code"
+leaf clo-a3a507620d01fe5e 18 "vs.core/rt-lng-bits"
+leaf clo-a3a507620d01fe5e 19 "vs.core/num-equals"
+leaf clo-a3a507620d01fe5e 20 "number?"
+leaf clo-a3a507620d01fe5e 21 "cohost.shim/h-char-code"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

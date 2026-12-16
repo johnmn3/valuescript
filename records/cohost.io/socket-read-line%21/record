@@ -3,7 +3,7 @@ name cohost.io/socket-read-line!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:601130200f74e00decccc85faf679f8768c3604dee88b4d7bc0f60225653c785 566
 module meta meta.wasm sha256:5517c7eb5671b79a2f161377f4b0c85f320fb82fca1dd06fc3194e2a074df296 841 kind=0
-module fn fn.wasm sha256:197457b1c9672b9b02441ddabacc230a445be5a4de1fed214c972dfa692d0d69 1814 kind=1 arity=65
+module fn fn.wasm sha256:222b099ce7513c18d4ab7da03eed285f7ce9a770d25536fb4acde28823d53015 1822 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-read-line!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ inline cohost.io/lb-str
 inline cohost.io/line-buffer
 inline cohost.io/state-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

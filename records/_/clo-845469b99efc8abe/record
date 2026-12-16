@@ -2,7 +2,7 @@ vs-record 1
 name clo-845469b99efc8abe
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
-module clo-845469b99efc8abe clo-845469b99efc8abe.wasm sha256:fdb9e4689092adc9587851b7dd85c1124cc6c6de5dd09438797f6d41e48e1a30 3260 kind=1 cid=clo-845469b99efc8abe capc=2 argc=0 arity=66
+module clo-845469b99efc8abe clo-845469b99efc8abe.wasm sha256:cbe5393a4dd954b291a42af4beae432e2536e796492591943dfb917da43e2d45 3268 kind=1 cid=clo-845469b99efc8abe capc=2 argc=0 arity=66
 leaf clo-845469b99efc8abe 0 "number?"
 leaf clo-845469b99efc8abe 1 "str"
 leaf clo-845469b99efc8abe 2 "\x02:cohost.io/pushback-reader"
@@ -40,4 +40,4 @@ leaf clo-845469b99efc8abe 33 "cons"
 leaf clo-845469b99efc8abe 34 "seq-rest"
 leaf clo-845469b99efc8abe 35 "swap!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

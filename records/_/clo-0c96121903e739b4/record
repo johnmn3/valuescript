@@ -1,8 +1,0 @@
-vs-record 1
-name clo-0c96121903e739b4
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
-module clo-0c96121903e739b4 clo-0c96121903e739b4.wasm sha256:5b4e76dd0b00f8d8b5c2c10e7d2c2b65f4f529fc2c8b03de76618dfb17f22f8c 449 kind=1 cid=clo-0c96121903e739b4 capc=1 argc=0 arity=65
-leaf clo-0c96121903e739b4 0 "clo-322b965281f9b447"
-layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

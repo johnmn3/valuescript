@@ -3,7 +3,7 @@ name cohost.adapter/iter-has-next?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:749bc01195829fb24ef9c4f0dda79f8ba0f474a5a24d9dfd62aa07a953575371 113
 module meta meta.wasm sha256:c7376f21843cc77c36e8ca1d328a50586e0ff7bad2ae580056996fd4609f60af 751 kind=0
-module fn fn.wasm sha256:67ea06f3ccaf22d4058b5bb10cacff4bb6e0328f549ac6d654e48b0d94bbd5f9 1942 kind=1 arity=65
+module fn fn.wasm sha256:81e306916dba5c0799f77a1e66091820625734af14064ff049602b36a29ddc94 1950 kind=1 arity=65
 leaf meta 0 "cohost.adapter/iter-has-next?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 24 "boolean"
 inline cohost.adapter/cap
 inline cohost.adapter/stand-in-iter?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

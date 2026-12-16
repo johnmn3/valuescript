@@ -1,32 +1,24 @@
 vs-record 1
 name cohost.shim/-getPort
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:273231ef96652f049be17ea3b35083cab1ad4cc8fcb008c9581fc71af770bce8 86
-module value value.wasm sha256:0d9a6c19a6f0520e1928e122be196bca98fbb3f71238d22cdf2f89c417f64a0e 647 kind=2
+span sha256:ad461e1df3a0bba0f693713b232c65223cba8b876f4ed18605469ce6b4e570ea 170
+module value value.wasm sha256:1197d4cd8ac77a5deb3d6fb553d344c490bb0fe0e00713edbf11e7eb6abf9cc2 782 kind=2
 module meta meta.wasm sha256:a6e481359768a75dbef77ec92bcca2e0e090a178c2673696e5b5f2ba8a41bd45 485 kind=0
-module value.1 value.1.wasm sha256:9dd88bba3d3f7a9822e07072433a57b4e771fcfc1ab450e16dfcedc293673589 693 kind=2
-module meta.1 meta.1.wasm sha256:a6e481359768a75dbef77ec92bcca2e0e090a178c2673696e5b5f2ba8a41bd45 485 kind=0
 leaf value 0 "cohost.shim/-getPort"
 leaf value 1 "getPort"
-leaf value 2 "\x02:cohost.io/socket"
-leaf value 3 "clo-e2d92bee8a1b0b76"
-leaf value 4 "vs.core/rt-kvmap-own"
-leaf value 5 "cohost.shim/http-member"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 2 "clo-bef821907099210b"
+leaf value 3 "\x02:cohost.http/uri"
+leaf value 4 "\x02:cohost.http/url"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:cohost.io/socket"
+leaf value 7 "clo-e2d92bee8a1b0b76"
+leaf value 8 "assoc"
+leaf value 9 "cohost.shim/http-member"
+leaf value 10 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-getPort"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf value.1 0 "cohost.shim/-getPort"
-leaf value.1 1 "getPort"
-leaf value.1 2 "clo-bef821907099210b"
-leaf value.1 3 "\x02:cohost.http/uri"
-leaf value.1 4 "\x02:cohost.http/url"
-leaf value.1 5 "vs.core/rt-kvmap-own"
-leaf value.1 6 "cohost.shim/http-member"
-leaf value.1 7 "vs.core/rt-def-set!"
-leaf meta.1 0 "cohost.shim/-getPort"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "vs.core/prog-h-def-var!"
 inline cohost.io/socket-port
+inline cohost.shim/http-locator
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

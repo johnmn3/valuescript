@@ -3,8 +3,8 @@ name cohost.shim/-reset
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7913c6939b12057d09bbc6cf3b0ffe24f061540272bf7b81660ebc15cb8542db 360
 module meta meta.wasm sha256:d5789438d1caedbe63112992f55ab16b322de245170ed3a2cd747d1bf2176c3e 486 kind=0
-module fn fn.wasm sha256:bccd72c9e05a073da03ad0fe74a1323a34346adf02806ac6ab17db652ff858f6 1265 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:bb7ade7117101b5ac31ece466f259fabb12561fba78129b75489efc2481c8ce1 1390 kind=1 arity=66
+module fn fn.wasm sha256:c203ea82db6439c19c3f78904989db26db8bbea2fe061737798c2138af4a4d10 1273 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:c9aa42f4fb7d31508727c963381df0095f9693ae7b4a22ea793f6e5c672a3b39 1398 kind=1 arity=66
 leaf meta 0 "cohost.shim/-reset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -51,4 +51,4 @@ inline cohost.shim/m-reset
 inline cohost.shim/matcher?
 inline cohost.shim/mf-state
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

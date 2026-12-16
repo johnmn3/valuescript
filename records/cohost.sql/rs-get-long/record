@@ -3,7 +3,7 @@ name cohost.sql/rs-get-long
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:e1877e469ee4dbf7884076ce75da227c2579840b41d7e9e389ef3c3f9899943b 121
 module meta meta.wasm sha256:2cb11b3680f0e11c8b868711e1c109817b73f77426676b64e9db9acb11887757 750 kind=0
-module fn fn.wasm sha256:6bcbe4ea3e121421e5e72f7607e5d57c9366a4ab11937250a70fd2ea8391e79e 1969 kind=1 arity=66
+module fn fn.wasm sha256:fa16d0ab0bf2d224de70ee770d102bf40742daea75b447162902bcaff2296c13 1977 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-get-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 19 "vs.core/prog--str--2"
 leaf fn 20 "\x02:capability"
 inline cohost.adapter/parse-long*
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

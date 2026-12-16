@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/aget
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1e5d0226f843df616172424eb4f2452133801b2415dd170ae9470d3950ec38b 497
-module meta meta.wasm sha256:00138b9ddcaf0214aa6dc0261fa3fd5ceff35dfca0c70eedb895128b24898eea 990 kind=0
-module fn fn.wasm sha256:4f2bcd0e78b8d3e646dd20f7bd2aa7e0624c2c7f621382bb01d4a8b189d0e102 1476 kind=1 arity=66
+module meta meta.wasm sha256:d4608eb64834c8fd5557155afc6e91378a19544bca5942deff43b4939862b188 990 kind=0
+module fn fn.wasm sha256:f27f496200eb7c6828bc61e399b75683703d6dfe9c5fca1b5015c2639ed453e3 1484 kind=1 arity=66
 leaf meta 0 "cohost.core/aget"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,7 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Returns the value at the index/indices. Works on Java arrays of all\x0a  types."
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-70a8fe42008d06ad"
+leaf meta 18 "clo-117139889f1c08c4"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"
@@ -48,4 +48,4 @@ inline cohost.core/class
 inline cohost.shim/Array-get
 inline cohost.shim/Reflector-prepRet
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

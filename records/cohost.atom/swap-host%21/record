@@ -3,7 +3,7 @@ name cohost.atom/swap-host!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:260bb7de853763afb984294874a529755d6759bedeb50a2a6f954ba90fe36e4f 323
 module meta meta.wasm sha256:40ed0d33880b0dcfb0aa5171b21330f637c632899ded3b7472166578032a917f 823 kind=0
-module fn fn.wasm sha256:5a03ba1ccc6a5a4296c1ca86fb7899d89450bb812e72afddd07b40202d807254 2631 kind=1 arity=67
+module fn fn.wasm sha256:dd78201c7750a92935f9cc470d95b96a969548343080700afcea43e35ceaa828 2414 kind=1 arity=67
 leaf meta 0 "cohost.atom/swap-host!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,8 +47,7 @@ leaf fn 21 "vs.core/prog--nth--2"
 leaf fn 22 "nth"
 leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "next"
-leaf fn 25 "vs.core/num-add"
 inline cohost.atom/fire-watches!
 inline cohost.atom/validate!
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

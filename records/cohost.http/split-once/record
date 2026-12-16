@@ -3,7 +3,7 @@ name cohost.http/split-once
 source vendor/cohost/src/cohost/http.cljc
 span sha256:06362378e2a5a95eb4c91750b426b07c4b0c8bbdfab752747b04b86c344184e3 157
 module meta meta.wasm sha256:fe11894db3f61c37464f428efc916d9eb68dc47f07dc74774c049b16770ffe01 895 kind=0
-module fn fn.wasm sha256:e654ef8d5b5ae3cd790f56b1218dc977cfa5f2acebb27cfad8aaa78a55628fe9 2122 kind=1 arity=66
+module fn fn.wasm sha256:73f3d99e6b684e20d846a9a5e1a27f072bec5b175606d5cca39166bbbd5564c8 2130 kind=1 arity=66
 leaf meta 0 "cohost.http/split-once"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 21 "vs.core/rt-text-subs2"
 leaf fn 22 "vs.core/rt-vec-lit"
 inline cohost.http/idx
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

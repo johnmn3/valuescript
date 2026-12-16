@@ -1,10 +1,10 @@
 vs-record 1
 name clo-bef821907099210b
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:273231ef96652f049be17ea3b35083cab1ad4cc8fcb008c9581fc71af770bce8 86
+span sha256:ad461e1df3a0bba0f693713b232c65223cba8b876f4ed18605469ce6b4e570ea 170
 module clo-bef821907099210b clo-bef821907099210b.wasm sha256:fd2c5a0310ff64ffcab3f74b23aba578a2340a3f3af64c361daab08f4405769c 529 kind=1 cid=clo-bef821907099210b capc=0 argc=1 arity=65
 leaf clo-bef821907099210b 0 "\x02:port"
 leaf clo-bef821907099210b 1 "vs.core/rt-get-door"
 leaf clo-bef821907099210b 2 "vs.core/prog--get--2"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

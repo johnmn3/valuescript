@@ -3,7 +3,7 @@ name cohost.shim/digit-val
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:de65125f2ee515e1135a2a725285a835e415d23fa76185a66cd6cf519e07d4f5 44
 module meta meta.wasm sha256:53381a131109003e15c987718be47c9af037c9b723d74dcfbdbce60e61def26e 794 kind=0
-module fn fn.wasm sha256:f66925b1c8a13c00268fe071f99845f590cbe29be2d426c0fe344c311fffa944 545 kind=1 arity=65
+module fn fn.wasm sha256:9d6bf7d975fcbaa533ee6927b0ec06baa9d3a3a0a0e0aef2f4a3a4be0c09f0c4 553 kind=1 arity=65
 leaf meta 0 "cohost.shim/digit-val"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 0 "cohost.shim/h-char-code"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-sub"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

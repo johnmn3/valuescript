@@ -3,7 +3,7 @@ name cohost.sql/meta-column-label
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:307fe88568c852a6c1046b8fa099dde3d5a2885ce1b8c7b6eb837fdfa318cc5d 61
 module meta meta.wasm sha256:2a0694bb0bffe79e6d1c890354874dbf511fe15705a0e80b565a0a71d69f5684 761 kind=0
-module fn fn.wasm sha256:962c4803b6767fe3a83fbb98201e1650a60482ee2aa93c7f9556d5a8c856b6e7 1322 kind=1 arity=66
+module fn fn.wasm sha256:9f1f5bdc04ff30ed0dd9979d1e58305b47dbf5444c4186eb3be2cd036a01ef83 1171 kind=1 arity=66
 leaf meta 0 "cohost.sql/meta-column-label"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,8 @@ leaf fn 0 "\x02:cols"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-dec"
-leaf fn 5 "vs.core/rt-nth-door"
-leaf fn 6 "vs.core/prog--nth--2"
-leaf fn 7 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/num-long"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

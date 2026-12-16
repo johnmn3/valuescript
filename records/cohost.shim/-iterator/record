@@ -3,7 +3,7 @@ name cohost.shim/-iterator
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:38327d564bd4fa3ece56c001377ab9294730f937e5f30d26a9ebc72630aa766c 69
 module meta meta.wasm sha256:89244a0e979386ea814875021a6425002a42accabda28b6f506cef565447e682 489 kind=0
-module fn fn.wasm sha256:022053b96df5317d451e092ffc88e6165a46e60caf4de7f0a11a85a6b07bf614 3139 kind=1 arity=65
+module fn fn.wasm sha256:a5a60137fe4c160843537748bcbf6ab5d3589bc1d74a88c6bca0cfe5b8293092 3147 kind=1 arity=65
 leaf meta 0 "cohost.shim/-iterator"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -42,4 +42,4 @@ leaf fn 31 "vs.core/rt-struct-set-mut"
 inline cohost.adapter/mlist?
 inline cohost.shim/RT-iter
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

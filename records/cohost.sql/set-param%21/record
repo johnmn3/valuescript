@@ -3,7 +3,7 @@ name cohost.sql/set-param!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:4377cd8afdb245f63cd97cf76f03c380955a83c1fb6307d414909150b2779f33 86
 module meta meta.wasm sha256:cd89ebd0dcf72e10b60085235c225806b606100805c0084ba03bb0a73f99b621 762 kind=0
-module fn fn.wasm sha256:45b29b52b89b088047b2d0b1e677aa8d2acb19ac3ba841bd39ce0965697b045d 719 kind=1 arity=67
+module fn fn.wasm sha256:fb63c41d061078c8563ffb09541e0ba9555f12670fa2fb2e0e440d5d2cb97946 727 kind=1 arity=67
 leaf meta 0 "cohost.sql/set-param!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "assoc"
 leaf fn 7 "vs.core/num-long"
 leaf fn 8 "swap!"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

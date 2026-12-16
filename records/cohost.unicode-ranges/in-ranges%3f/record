@@ -3,7 +3,7 @@ name cohost.unicode-ranges/in-ranges?
 source vendor/cohost/src/cohost/unicode_ranges.cljc
 span sha256:b6308783f6f7e84f3a597dc1d280bbe1c5a847ad080f0f6b4f3fdb48721fb778 353
 module meta meta.wasm sha256:2eab220df259ab7908c65cc780183f4f1610dde856abab8d4c36d1f749ef37a0 886 kind=0
-module fn fn.wasm sha256:e9099c0da412d539d23fc259c7e3404de3839edf45a0bce36f3a6a3bdb21f129 2665 kind=1 arity=66
+module fn fn.wasm sha256:27eed87ffd818fcdc215cbe7dbee019112785a9386ddda7c5e19629a8573480e 1992 kind=1 arity=66
 leaf meta 0 "cohost.unicode-ranges/in-ranges?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,11 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-dec"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "vs.core/rt-nth-door"
-leaf fn 7 "vs.core/prog--nth--2"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-gt"
-leaf fn 11 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-gt"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

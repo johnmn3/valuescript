@@ -3,7 +3,7 @@ name cohost.io/utf8-decode
 source vendor/cohost/src/cohost/io.cljc
 span sha256:f026f43a8fa8ab599ab382c01ee50b3b1535d48d842d11df92a79e2388a91180 1473
 module meta meta.wasm sha256:afb13c1a0f5e3499cc5dc8d6c5a78310309b8a4e0acdfca33f333c9c7c68e177 899 kind=0
-module fn fn.wasm sha256:d3a0f0c1a8e18b8f09304cc77bd9f7190c13c5033e4833b09dae9bd0ccd96f0d 6536 kind=1 arity=65
+module fn fn.wasm sha256:43be90669100e3726239ae2559da10f0fe4caf575ab8fc1ccb1e654623510870 4663 kind=1 arity=65
 leaf meta 0 "cohost.io/utf8-decode"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,12 +32,8 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/rt-nth-door"
 leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "vs.core/num-lt"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "conj"
-leaf fn 13 "vs.core/num-le"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "vs.core/num-bor"
-leaf fn 17 "vs.core/num-sub"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/num-le"
+leaf fn 13 "vs.core/num-bnot"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

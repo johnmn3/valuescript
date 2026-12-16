@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:382f0d992f0b154b0fd62dd99c9f4e80e2a4e936cbcbd157c9fb07438134cf47 248
 module meta meta.wasm sha256:a93c223223e75f0aa6d996d3c68946a76230ef738c4e43b26b1e1a6a709bfcff 887 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:de330f1397cec07c5dac056b1243449d4ca89ecb26dcca5e8949fd4e6357f662 1236 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:2687531bfac0162f1239705dd84ab67073db8a44ae4ded7f487e4decc86e0082 1244 kind=1 arity=66
 leaf meta 0 "cohost.core/min"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "vs.core/num-lt"
 inline cohost.shim/Numbers-min
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

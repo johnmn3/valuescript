@@ -3,7 +3,7 @@ name cohost.shim/fixed-parts
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7c4323bdbc5ed3278430ce1c9944d78cb49d5479294fc4f274536ebb74a095e8 470
 module meta meta.wasm sha256:4984262de87a3dba6fe0de3f4dc5f4763099ee7d6ad3adf90623fe5ef507e610 935 kind=0
-module fn fn.wasm sha256:20d3900baa0113a8aaadadc43c895c942eaf01ffe509193ba8ebfa884b2d6bea 3187 kind=1 arity=67
+module fn fn.wasm sha256:90577799c355326525f02501839676aed0183f51156a61bc9b8afddff251c4e2 3458 kind=1 arity=67
 leaf meta 0 "cohost.shim/fixed-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,25 +25,25 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 ""
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "0"
-leaf fn 3 "vs.core/rt-count-raw"
-leaf fn 4 "vs.core/char-count"
-leaf fn 5 "vs.core/rt-text-subs3"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "str"
-leaf fn 9 "lookup-value"
-leaf fn 10 "repeat"
-leaf fn 11 "apply"
-leaf fn 12 "vs.core/rt-str2-door"
-leaf fn 13 "vs.core/rt-same?"
-leaf fn 14 "vs.core/prog--str--2"
-leaf fn 15 "vs.core/rt-str2-door-l"
-leaf fn 16 "vs.core/rt-text-subs2"
-leaf fn 17 "vs.core/num-le"
-leaf fn 18 "vs.core/num-ge"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "0"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 "str"
+leaf fn 8 "lookup-value"
+leaf fn 9 "repeat"
+leaf fn 10 "apply"
+leaf fn 11 "vs.core/rt-str2-door"
+leaf fn 12 "vs.core/rt-same?"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "vs.core/rt-str2-door-l"
+leaf fn 15 "vs.core/rt-text-subs2"
+leaf fn 16 "vs.core/num-le"
+leaf fn 17 "vs.core/num-ge"
+leaf fn 18 "vs.core/num-sub"
 leaf fn 19 "vs.core/num-gt"
 inline cohost.shim/zeros
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

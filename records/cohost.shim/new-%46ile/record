@@ -3,8 +3,8 @@ name cohost.shim/new-File
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2490cd21c52a77e3282471bbcd92c35ffea8dd9e32761bf8a7eb712814e2e81e 399
 module meta meta.wasm sha256:c397dec37e0a725700fac830c97f44bb7075aa2da258e46c0e626bb4e8cc62e9 488 kind=0
-module fn fn.wasm sha256:e1139955571b875ed5296ec99bbfee3236517af70a657196a56403baee56d74f 3269 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1088938eaea3b01ef750b835f861d536829a5338d9ee88e8881522731ba4e720 2926 kind=1 arity=66
+module fn fn.wasm sha256:146c9a358c808eb1d53cde6e9a6f3fa89a3a3c68aee41186cf646cbe8a519627 3277 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:cb0142ad90d290dac728a0a3d8fcf270b066849f0c0cf861ca6495845d75e0de 2934 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-File"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -77,4 +77,4 @@ inline cohost.io/file
 inline cohost.io/file-path
 inline cohost.io/is?
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

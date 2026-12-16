@@ -2,9 +2,9 @@ vs-record 1
 name clo-0b7362b7a9954069
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
-module clo-0b7362b7a9954069 clo-0b7362b7a9954069.wasm sha256:05302a1746e90fe8b6903ffa816a44e40ae5073246352fc101a5a6ac9c7e80c8 579 kind=1 cid=clo-0b7362b7a9954069 capc=0 argc=1 arity=65
+module clo-0b7362b7a9954069 clo-0b7362b7a9954069.wasm sha256:f4a7bb2bff7a310603c9d5a6a5f2f8d127ed0ef2375e12f60733b1d9f1e511f7 565 kind=1 cid=clo-0b7362b7a9954069 capc=0 argc=1 arity=65
 leaf clo-0b7362b7a9954069 0 "number?"
 leaf clo-0b7362b7a9954069 1 "double"
-leaf clo-0b7362b7a9954069 2 "java.lang.Double/isNaN"
+leaf clo-0b7362b7a9954069 2 "NaN?"
 layout value
-minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

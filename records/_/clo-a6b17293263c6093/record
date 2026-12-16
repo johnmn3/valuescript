@@ -2,7 +2,7 @@ vs-record 1
 name clo-a6b17293263c6093
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:e5e99c451c70e215e795ec03226d7dc5620c4672fec9ccaf85ef1b5a35898ee5 379
-module clo-a6b17293263c6093 clo-a6b17293263c6093.wasm sha256:e8a2f0a7f80e624a19ee540f33d369becf810b79b734b1fbda7a0ea4587e3ea6 1025 kind=1 cid=clo-a6b17293263c6093 capc=0 argc=2 arity=66
+module clo-a6b17293263c6093 clo-a6b17293263c6093.wasm sha256:7584d64a6fb12601a652494e2281e1bb99b9dae6f968baa783823128cafb9281 1033 kind=1 cid=clo-a6b17293263c6093 capc=0 argc=2 arity=66
 leaf clo-a6b17293263c6093 0 "vs.core/rt-count-raw"
 leaf clo-a6b17293263c6093 1 "vs.core/char-count"
 leaf clo-a6b17293263c6093 2 "vs.core/rt-text-subs3"
@@ -11,4 +11,4 @@ leaf clo-a6b17293263c6093 4 "vs.core/rt-str2-door"
 leaf clo-a6b17293263c6093 5 "vs.core/prog--str--2"
 leaf clo-a6b17293263c6093 6 "vs.core/num-gt"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

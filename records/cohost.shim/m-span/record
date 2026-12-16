@@ -3,7 +3,7 @@ name cohost.shim/m-span
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:38026987f83b9ed130af154d44cebb16f4c7b8607b4f054f545da738015041b3 407
 module meta meta.wasm sha256:5e51a59dd42fec2cfa20dd7a0df0e4a60573c0ae04932f15c1af68ba911ec256 813 kind=0
-module fn fn.wasm sha256:0093149b3f12327f2ec049554029882994b6c34716f9f5a8ac3967f977111756 4315 kind=1 arity=67
+module fn fn.wasm sha256:0075bcfe2d4ea50cf0a2f756ed45dd59938821a2e662def8eb584758fd1a8cd4 4254 kind=1 arity=67
 leaf meta 0 "cohost.shim/m-span"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,10 +51,10 @@ leaf fn 25 "vs.core/rt-str2-door"
 leaf fn 26 "vs.core/prog--str--2"
 leaf fn 27 "vs.core/num-zero?"
 leaf fn 28 "nth"
-leaf fn 29 "vs.core/num-dec"
-leaf fn 30 "Matcher.start(group)"
-leaf fn 31 "cohost.shim/unsupported"
+leaf fn 29 "Matcher.start(group)"
+leaf fn 30 "cohost.shim/unsupported"
+leaf fn 31 "vs.core/num-dec"
 inline cohost.shim/group-index
 inline cohost.shim/m-match
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

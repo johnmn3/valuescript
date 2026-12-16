@@ -3,7 +3,7 @@ name cohost.shim/small-int
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:85a090a90c82d95df727feb9f14a1e8533d1a2558d1d90e27517be336241a498 185
 module meta meta.wasm sha256:f6d5df948cf4c8daf874af80244c64a843b8325acfc3f4f9ac2321df565cafaf 794 kind=0
-module fn fn.wasm sha256:7137f50f840d051e412986d562969fa93252b50b4a5f9fcab40d149f1608aa40 939 kind=1 arity=65
+module fn fn.wasm sha256:3ebdc1ccfeefb41ada2e53f032aa59e803c35ecb1176b49d8ad30e5e2af1abe0 947 kind=1 arity=65
 leaf meta 0 "cohost.shim/small-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "clo-f8accc28556ead3a"
 leaf fn 8 "reduce"
 leaf fn 9 "vs.core/num-mul"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

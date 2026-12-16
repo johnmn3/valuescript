@@ -2,7 +2,7 @@ vs-record 1
 name clo-f422ec2e455711e8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1eaf58f13f71e1ff9381541f0ca627e3b78f484544a3d019c23415d8ed3039fe 1001
-module clo-f422ec2e455711e8 clo-f422ec2e455711e8.wasm sha256:e77c55d5f041392f34befff2b4e3e088882af5ae9af3b039d2c564a73bbedb25 4273 kind=1 cid=clo-f422ec2e455711e8 capc=0 argc=1 arity=65
+module clo-f422ec2e455711e8 clo-f422ec2e455711e8.wasm sha256:a5d9fdc32023f1cedf14de3c54e500fa4888d631958648fdea8f109d3ff51182 4281 kind=1 cid=clo-f422ec2e455711e8 capc=0 argc=1 arity=65
 leaf clo-f422ec2e455711e8 0 "cohost.adapter/installed"
 leaf clo-f422ec2e455711e8 1 "lookup-value"
 leaf clo-f422ec2e455711e8 2 "deref"
@@ -51,4 +51,4 @@ leaf clo-f422ec2e455711e8 44 ""
 leaf clo-f422ec2e455711e8 45 "identity"
 leaf clo-f422ec2e455711e8 46 "vs.core/rt-vec-lit"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

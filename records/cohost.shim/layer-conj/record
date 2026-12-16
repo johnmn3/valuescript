@@ -3,7 +3,7 @@ name cohost.shim/layer-conj
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4cea227e9eb46632da09d8ea4608a5fab95db9315d81bba637f354d9e7391532 378
 module meta meta.wasm sha256:98d443b74fc3eb66e3c7de4ba4fbb0f0116bb31797b1579000c02f2dc041b8ab 811 kind=0
-module fn fn.wasm sha256:a2e0fdfcd1c271bccda8a8053be14c7a850c12d0083acb02f4b80504599a5507 3354 kind=1 arity=66
+module fn fn.wasm sha256:36c928faec626d14588d327ef469df790ca5a550ef71eb798b17fab56287383d 3362 kind=1 arity=66
 leaf meta 0 "cohost.shim/layer-conj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ inline cohost.memory/eve-backed?
 inline cohost.memory/transient-class-token
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

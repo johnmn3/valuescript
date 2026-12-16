@@ -3,7 +3,7 @@ name cohost.shim/type-name
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:87917dc4427524abcf02d0525537fa6be9294f63d12ad5451cf970e4dcf6841b 235
 module meta meta.wasm sha256:dd9c9c46d4b04c6ec4fe536216c79b75f514c17e1b980a58e9290358f2e19519 905 kind=0
-module fn fn.wasm sha256:e4b3c9508ec4633378720f604d0f195b13d1090b69b8eece28341079d531cf14 1297 kind=1 arity=65
+module fn fn.wasm sha256:31f4afed6f320982b982247605dc0b7c4400afd338a62d13006799c4cd92f304 1080 kind=1 arity=65
 leaf meta 0 "cohost.shim/type-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,6 @@ leaf fn 4 "vs.core/rt-text-subs3"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "'>"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-sub"
-leaf fn 9 "vs.core/rt-text-subs2"
+leaf fn 8 "vs.core/rt-text-subs2"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

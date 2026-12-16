@@ -3,7 +3,7 @@ name cohost.core/into1
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:696480d1755595adb90de1e2b7cec5f40d35bf6205d8141f532cd81d3652244b 330
 module meta meta.wasm sha256:669d5f4f566322c681379830cffa04638a68dbdf8a7c7ab5c12752aaffe7f215 927 kind=0
-module fn fn.wasm sha256:3564736124868240fc8f19fe70fc92f10f23c162d9a4015c637ce46eabc54822 3430 kind=1 arity=66
+module fn fn.wasm sha256:96dbbd02871bb77ad6625073556cc54ea1048131fbe86cd8947069bb5547f02a 3279 kind=1 arity=66
 leaf meta 0 "cohost.core/into1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,27 +53,26 @@ leaf fn 24 "cohost.shim/short-name-extra"
 leaf fn 25 "name"
 leaf fn 26 "vs.core/rt-count-raw"
 leaf fn 27 "vs.core/char-count"
-leaf fn 28 "vs.core/rt-lng-bits"
-leaf fn 29 "vs.core/num-dec"
-leaf fn 30 "."
-leaf fn 31 "vs.core/rt-nth-door"
-leaf fn 32 "vs.core/prog--nth--2"
-leaf fn 33 "str"
-leaf fn 34 "vs.core/num-equals"
-leaf fn 35 "java.lang."
-leaf fn 36 "vs.core/rt-str2-door"
-leaf fn 37 "vs.core/prog--str--2"
-leaf fn 38 "symbol"
-leaf fn 39 "vs.core/rt-win-open"
-leaf fn 40 "vs.core/rt-win-q1"
-leaf fn 41 "vs.core/rt-win-q2"
-leaf fn 42 "assoc"
-leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 44 "cohost.adapter/ex*"
-leaf fn 45 "throw-error"
-leaf fn 46 "cohost.core/conj"
+leaf fn 28 "."
+leaf fn 29 "vs.core/rt-lng-bits"
+leaf fn 30 "vs.core/rt-nth-door"
+leaf fn 31 "vs.core/prog--nth--2"
+leaf fn 32 "str"
+leaf fn 33 "vs.core/num-equals"
+leaf fn 34 "java.lang."
+leaf fn 35 "vs.core/rt-str2-door"
+leaf fn 36 "vs.core/prog--str--2"
+leaf fn 37 "symbol"
+leaf fn 38 "vs.core/rt-win-open"
+leaf fn 39 "vs.core/rt-win-q1"
+leaf fn 40 "vs.core/rt-win-q2"
+leaf fn 41 "assoc"
+leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 43 "cohost.adapter/ex*"
+leaf fn 44 "throw-error"
+leaf fn 45 "cohost.core/conj"
 inline cohost.core/is$clojure_lang_IEditableCollection
 inline cohost.core/persistent!
 inline cohost.core/transient
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -5,7 +5,7 @@ span sha256:542e76927db0db6a904d9bd809707ad78d338d96f22dd5d01228e10db02bafae 127
 module meta meta.wasm sha256:5a9e590a76c99fd1a91d69d3907a61cce3f3e3dfa17968fb0242c37f503584e2 732 kind=0
 module value value.wasm sha256:c8902f0b8c972b77d2106b59593a58b2b088d3a50eb0e011df87be447c7af05e 515 kind=2
 module meta.1 meta.1.wasm sha256:9d279cb94f23529bd3c17dac049217dd88b041542527313a3a32f3af7baf5c15 692 kind=0
-module fn fn.wasm sha256:245e78933adc9ae181a86a38908d49dbc7308d9d1d7a2f84bb6aaae06b5ec238 583 kind=1 arity=65
+module fn fn.wasm sha256:32bb0e995b71b3e9053c6d2e8b6f8a21c78122aa43d24c9e3d8552765e966cba 591 kind=1 arity=65
 leaf meta 0 "cohost.shim/dateval?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

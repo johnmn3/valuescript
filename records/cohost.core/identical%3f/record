@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/identical?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:413b1c65b620a290dfe0cc06cbc1ea991ef758754d602321e92f90c3173e1ab3 314
-module meta meta.wasm sha256:73e9ff74d7d44a9d4f181cbf24daac8c714a01c4c2c9ba4a373e9d6c1288efb2 928 kind=0
+module meta meta.wasm sha256:efef7a6b4c69f3faad508fe3c17bf7e1e25f61ed351c767f265c25fcbdebe2b5 928 kind=0
 module fn fn.wasm sha256:cd6227513d6dc55319f968bb0ed880fc738e16e0176661922c07d7cff3b60da5 534 kind=1 arity=66
 leaf meta 0 "cohost.core/identical?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Tests if 2 arguments are the same object"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-6734cced08dc2d6b"
+leaf meta 16 "clo-e42124610dcd1ebc"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -28,4 +28,4 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
 leaf fn 1 "lookup-value"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

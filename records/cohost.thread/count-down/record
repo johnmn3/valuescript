@@ -3,7 +3,7 @@ name cohost.thread/count-down
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:a059d07e544165181609a5e43364563757a77a24f1bf691e3c7c0f617991548a 215
 module meta meta.wasm sha256:c141710f0f7b5fd0eabe4655906cf21525705b549a95d8496fa5bcd5fd0e4f10 859 kind=0
-module fn fn.wasm sha256:d01d6ab88f4f50eddf191bb5644869d47b563fc321d7ba19e25945ea59c81d26 2058 kind=1 arity=65
+module fn fn.wasm sha256:596e36f5254cae5449e24358792ba92ab95b4f0d855b590df06d33132904e010 2066 kind=1 arity=65
 leaf meta 0 "cohost.thread/count-down"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 21 "vs.core/prog--str--2"
 leaf fn 22 "\x02:capability"
 inline cohost.adapter/doorbell-signal
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

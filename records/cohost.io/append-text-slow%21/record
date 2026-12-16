@@ -3,7 +3,7 @@ name cohost.io/append-text-slow!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:b4c6c9b819af7dc509c162bccebf1b2c60859d3deb3b2e6c0ede7448e0a3a67c 890
 module meta meta.wasm sha256:2e605e2acc3674869744841e5f6f283e83803c82988a5f02ef44feac8f52d3bb 818 kind=0
-module fn fn.wasm sha256:c1c8aed28d0e467f9181f8d41831461f51ebccf8380506e40a6365e5dd33a626 4513 kind=1 arity=66
+module fn fn.wasm sha256:8632879551f3452c8f211b913cd8e01f84e725676f4f5fd514c22add666ac73f 4296 kind=1 arity=66
 leaf meta 0 "cohost.io/append-text-slow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,10 +71,9 @@ leaf fn 46 "\x02:bytes"
 leaf fn 47 "conj"
 leaf fn 48 "vs.core/num-bnot"
 leaf fn 49 "next"
-leaf fn 50 "vs.core/num-add"
-leaf fn 51 "\x02:text"
+leaf fn 50 "\x02:text"
 inline cohost.adapter/io-write!
 inline cohost.io/append-bytes!
 inline cohost.io/writer-state-atom
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

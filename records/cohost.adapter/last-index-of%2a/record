@@ -3,7 +3,7 @@ name cohost.adapter/last-index-of*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:d8b808b2ced228fdc37b2ab32a4632f6a45103204edc2468a0a2dbfd9fd66331 143
 module meta meta.wasm sha256:f57a749619f31156dbf20adf449af50a67c52a7c9c2f4a2502f1c4202de118d4 848 kind=0
-module fn fn.wasm sha256:7fbf2eddf268172daf625a34bff24a40f5096f46971463439c3d946b13de6a9e 1870 kind=1 arity=66
+module fn fn.wasm sha256:f658acefad9f07a657f0b3b644806bdc6f0336b9c50dbd1e09d8fe4d044365ff 1878 kind=1 arity=66
 leaf meta 0 "cohost.adapter/last-index-of*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 17 "\x02:capability"
 leaf fn 18 "vs.core/num-neg?"
 inline cohost.adapter/index-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

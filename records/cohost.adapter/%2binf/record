@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/+inf
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:8fb41c6e9f455b09ee3f6f5674c83e2aecb2df592a8b5352a0e5f84efc874f2e 272
-module value value.wasm sha256:c506c2048a1690e5643ef349944e765ef28fec16b94f9169b341782a69b0ff71 529 kind=2
+module value value.wasm sha256:477f574decd047ad5ad464f4da1bd7f185a4af3ede40190946fe4dceab32de18 537 kind=2
 module meta meta.wasm sha256:b7fc32c82d306b3da2348a2da79bb434d1f51821f0a4a5e7452b3e35ae2cd2d0 686 kind=0
 leaf value 0 "cohost.adapter/+inf"
 leaf value 1 "vs.core/num-double"
@@ -20,4 +20,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

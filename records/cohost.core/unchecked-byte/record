@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-byte
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f54c8fed2eef121b8365c38ede675d5cd7c6a8573a9533a0ff5f945184aae1a2 313
-module meta meta.wasm sha256:baf5512031b37f19cbebcb43c8acac7d90e76e5b746c8faf738e471614eb5ac5 939 kind=0
-module fn fn.wasm sha256:5eb7a50ccb4d71ad72d512f52c93afab24bf1fe642b9441d1468362036659921 2220 kind=1 arity=65
+module meta meta.wasm sha256:0beed00bc76c135f0f52b61e9581e358ab63368851a1e30d03987853528146e2 939 kind=0
+module fn fn.wasm sha256:f98d733a2c890bd6a5188d7140aeb50cfe9a1d54a14121d3952e65ca40302ee6 2105 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-byte"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to byte. Subject to rounding or truncation."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-5806bcf6df6d28ff"
+leaf meta 15 "clo-58ae74c92173dc00"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.3"
 leaf meta 18 "merge"
@@ -39,8 +39,7 @@ leaf fn 11 "vs.core/num-le"
 leaf fn 12 "cohost.shim/RT-longCast"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "vs.core/num-add"
+leaf fn 15 "vs.core/num-add"
 inline cohost.shim/RT-uncheckedByteCast
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

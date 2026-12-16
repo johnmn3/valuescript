@@ -2,7 +2,7 @@ vs-record 1
 name clo-5ff2ad18a4e3c1e2
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
-module clo-5ff2ad18a4e3c1e2 clo-5ff2ad18a4e3c1e2.wasm sha256:279dcb03c2129fa83073468dd7b83d01a37e753d43206c1d6bda9308a28e16a7 921 kind=1 cid=clo-5ff2ad18a4e3c1e2 capc=1 argc=1 arity=66
+module clo-5ff2ad18a4e3c1e2 clo-5ff2ad18a4e3c1e2.wasm sha256:de2ea0aeed4f2483cd75088ad3d928cc8cd7e2f10ea1d782fe091ca454a8cd98 929 kind=1 cid=clo-5ff2ad18a4e3c1e2 capc=1 argc=1 arity=66
 leaf clo-5ff2ad18a4e3c1e2 0 "vs.core/num-equals"
 leaf clo-5ff2ad18a4e3c1e2 1 "\x01java.lang.Object"
 leaf clo-5ff2ad18a4e3c1e2 2 "cohost.shim/token-ancestors"
@@ -12,4 +12,4 @@ leaf clo-5ff2ad18a4e3c1e2 5 "vs.core/rt-get-door"
 leaf clo-5ff2ad18a4e3c1e2 6 "vs.core/prog--get--3"
 leaf clo-5ff2ad18a4e3c1e2 7 "contains?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

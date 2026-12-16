@@ -2,9 +2,19 @@ vs-record 1
 name clo-af52fcd27a66ffde
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:18e30eb6c9e94acd78e9fc2aac4b52048c663e3ee3c55ec56a2e47cda56ebd55 5715
-module clo-af52fcd27a66ffde clo-af52fcd27a66ffde.wasm sha256:4eacde085bda324d57e357a2daa95dfa3b27da8ed3a24d6935119b720c6cc9cf 516 kind=1 cid=clo-af52fcd27a66ffde capc=0 argc=1 arity=65
+module clo-af52fcd27a66ffde clo-af52fcd27a66ffde.wasm sha256:ba499766104e4617be228b146b8d3f6df40056eb53bd48d14196502eb8368318 1418 kind=1 cid=clo-af52fcd27a66ffde capc=0 argc=1 arity=65
 leaf clo-af52fcd27a66ffde 0 "clojure.lang/LazySeq"
 leaf clo-af52fcd27a66ffde 1 "vs.core/prog-h-type-object"
-leaf clo-af52fcd27a66ffde 2 "vs.interop/instance-of?"
+leaf clo-af52fcd27a66ffde 2 "map?"
+leaf clo-af52fcd27a66ffde 3 "\x02:vs-type"
+leaf clo-af52fcd27a66ffde 4 "get"
+leaf clo-af52fcd27a66ffde 5 "java.lang.Class"
+leaf clo-af52fcd27a66ffde 6 "values-equal"
+leaf clo-af52fcd27a66ffde 7 "\x02:name"
+leaf clo-af52fcd27a66ffde 8 "vs.interop/class-name-of"
+leaf clo-af52fcd27a66ffde 9 "vs.interop/linearize"
+leaf clo-af52fcd27a66ffde 10 "empty?"
+leaf clo-af52fcd27a66ffde 11 "first"
+leaf clo-af52fcd27a66ffde 12 "rest"
 layout value
-minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.shim/io-write-fn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:506ea93097390ad28106712f490bf396ea4c1e3012941d576ce7bd2f904aa5e5 633
 module meta meta.wasm sha256:e6c57c74a811347c98407cfe8ab1f31885475f4e62bd9e556475aae7397dd561 926 kind=0
-module fn fn.wasm sha256:e3de29005c22c5e571a702692f4b58dbfc1082e33c1ed8c6ce25c8c1b00e6a03 7861 kind=1 arity=67 rest=1
+module fn fn.wasm sha256:553b31a9165c25484e4c0ccabc79f7fad9a2a5a076e3f4e06ac3f16f41311e2b 7665 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.shim/io-write-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -104,4 +104,4 @@ inline cohost.io/output-stream-value?
 inline cohost.io/writer-value?
 inline cohost.shim/miss!
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

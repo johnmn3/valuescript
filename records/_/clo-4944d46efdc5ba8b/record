@@ -2,7 +2,7 @@ vs-record 1
 name clo-4944d46efdc5ba8b
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d7211ed4d9420d282d87b3d1849ad0ce48ed7875a4f82ea9fa28cfaddd6e029 313
-module clo-4944d46efdc5ba8b clo-4944d46efdc5ba8b.wasm sha256:bcd9159bc25b7982ba30b783c50f49bf9258612f1c0f0cfaced4c090ab191f47 3424 kind=1 cid=clo-4944d46efdc5ba8b capc=0 argc=2 arity=66
+module clo-4944d46efdc5ba8b clo-4944d46efdc5ba8b.wasm sha256:89c70c04db445ef76672fe94b449669dff5f2f04fdb98af41a4338a2d22be97d 3432 kind=1 cid=clo-4944d46efdc5ba8b capc=0 argc=2 arity=66
 leaf clo-4944d46efdc5ba8b 0 "first"
 leaf clo-4944d46efdc5ba8b 1 "number?"
 leaf clo-4944d46efdc5ba8b 2 "cohost.shim/RT-charCast"
@@ -46,4 +46,4 @@ leaf clo-4944d46efdc5ba8b 39 "cons"
 leaf clo-4944d46efdc5ba8b 40 "seq-rest"
 leaf clo-4944d46efdc5ba8b 41 "swap!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

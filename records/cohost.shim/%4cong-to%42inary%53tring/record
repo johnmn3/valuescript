@@ -3,7 +3,7 @@ name cohost.shim/Long-toBinaryString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2d11c0355752199e64317fbe49e305a03a36bba70015622135d6be467a2ed700 64
 module meta meta.wasm sha256:f629d7d58c7e836849a1fd114fbdc3bfcb4b696763d9b15d4fa682da1340a585 499 kind=0
-module fn fn.wasm sha256:5c7295e2e1c11dd96df0da703a4a22f2f4d5dcf759958697b9f3134f32a19ec8 2477 kind=1 arity=65
+module fn fn.wasm sha256:1bb118a52033e86030916b1c89b576c52a6b3969acd6e732ca7b4db37b2e6b94 2485 kind=1 arity=65
 leaf meta 0 "cohost.shim/Long-toBinaryString"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,4 +29,4 @@ leaf fn 18 "vs.core/prog--nth--2"
 inline cohost.shim/radix-str
 inline cohost.shim/unsigned
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

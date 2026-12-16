@@ -3,7 +3,7 @@ name cohost.io/writer-value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:795a510724a41cdce56d903266154d567d269fbd24b9cd10578c4b083c7b6d0e 300
 module meta meta.wasm sha256:83eb0531065c53a4d155d7b2dab7062701bd4764d19742172ca3734efd2b13f1 738 kind=0
-module fn fn.wasm sha256:da7d8b71d3028b37f8d73163ca676d0e766a2756c51f216a94a4976e5a4a79b4 2524 kind=1 arity=65
+module fn fn.wasm sha256:140561883e2b0eb61f2b6ba1ca2c6e6538d20a7b9bbff44f9dc814a1634eb3c4 2532 kind=1 arity=65
 leaf meta 0 "cohost.io/writer-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 20 "\x02:kind"
 leaf fn 21 "contains?"
 inline cohost.io/kind-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

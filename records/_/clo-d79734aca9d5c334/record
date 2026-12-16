@@ -2,7 +2,7 @@ vs-record 1
 name clo-d79734aca9d5c334
 source vendor/cohost/src/cohost/http.cljc
 span sha256:198d6cc4588822c2724602d046cc996fc2d90a9900e95222b83e45983d1d5101 164
-module clo-d79734aca9d5c334 clo-d79734aca9d5c334.wasm sha256:22a111a27a9fccebb5b2fef4f7944cbc2e279ec2fd8351c9e997107ebabd0133 2502 kind=1 cid=clo-d79734aca9d5c334 capc=2 argc=0 arity=66
+module clo-d79734aca9d5c334 clo-d79734aca9d5c334.wasm sha256:0c91f3197313e9c9bf10662a0f1255b48805fd7e05e18a7180c0f97c61b3842e 2510 kind=1 cid=clo-d79734aca9d5c334 capc=2 argc=0 arity=66
 leaf clo-d79734aca9d5c334 0 "cohost.http/stage-value"
 leaf clo-d79734aca9d5c334 1 "fn?"
 leaf clo-d79734aca9d5c334 2 "vs.core/rt-vec-lit"
@@ -32,4 +32,4 @@ leaf clo-d79734aca9d5c334 25 "Function"
 leaf clo-d79734aca9d5c334 26 "Consumer"
 leaf clo-d79734aca9d5c334 27 "cohost.adapter/ex*"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

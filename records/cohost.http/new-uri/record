@@ -3,7 +3,7 @@ name cohost.http/new-uri
 source vendor/cohost/src/cohost/http.cljc
 span sha256:0429c866f9eb80ab1b77c19b6c8f5facba524327632602a8544795b38f4fbaeb 773
 module meta meta.wasm sha256:2d3a0e028212617111692cea6e5b378c03f2513c7132196521f255f423ed5093 922 kind=0
-module fn fn.wasm sha256:1617ff3dc4e3552f80fde122b342bed0e7b8d6ff3f1d5196875f7286fa1145f8 9522 kind=1 arity=65
+module fn fn.wasm sha256:21aff6b77586561f5ac4470e7666f93c2efe33cb64b3231a14bb8f2d1fb7150c 9530 kind=1 arity=65
 leaf meta 0 "cohost.http/new-uri"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ inline cohost.http/includes?
 inline cohost.http/parse
 inline cohost.http/split-once
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,8 +3,8 @@ name cohost.shim/-substring
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9c67417664326c05c42bf79ac3f740ed341bcdef384434e02d02df389f767205 458
 module meta meta.wasm sha256:75847c3b2e8a13a0383a3981a30bcc7d53d3f1f7301c92e1a4669f682b15f72b 490 kind=0
-module fn fn.wasm sha256:f9a21deaa8b997ef37aae7378e5a355e080069254c9942fb121a18661c32a5a5 1822 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:f602f2eb190172fdfb1fd7a66b560b255d62f11e6fedeec1a399008ba2e19105 1925 kind=1 arity=67
+module fn fn.wasm sha256:1e46fa5000c996454665f52da0f1040f18e0d96ba13156f8461e61682cf3779b 1830 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:5849bc3af39a128bcbe61c45127d3027eb4802977dd9110b046c28d72d97229c 1933 kind=1 arity=67
 leaf meta 0 "cohost.shim/-substring"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -55,4 +55,4 @@ leaf fn.1 21 "\x01java.lang.StringIndexOutOfBoundsException"
 inline cohost.shim/as-string
 inline cohost.shim/sioobe
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

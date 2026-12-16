@@ -3,7 +3,7 @@ name cohost.sql/rs-get
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:06d54e69034037c8dc493a9bfe64a6e1ed6b5e67b87e2f5248a06ae1221240e8 297
 module meta meta.wasm sha256:2a935e26328dc75425e43d3eb0821ec64667fc3f4c6b616c53f63d2c957d4b35 830 kind=0
-module fn fn.wasm sha256:30d939b808d9114afae71a8927603237a2cd3734b59a59358eadcb50f63a068e 3492 kind=1 arity=66
+module fn fn.wasm sha256:b9eaf31e8479ae099684bd3ab519aeee91504cef2bf9ec8726559476db448cea 3341 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,26 +34,25 @@ leaf fn 8 "str"
 leaf fn 9 "cohost.adapter/ex*"
 leaf fn 10 "throw-error"
 leaf fn 11 "number?"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-dec"
-leaf fn 14 "\x02:cols"
-leaf fn 15 "vs.core/rt-count-raw"
-leaf fn 16 "vs.core/char-count"
-leaf fn 17 "The column index is out of range: "
-leaf fn 18 "vs.core/rt-str2-door-l"
-leaf fn 19 "vs.core/prog--str--2"
-leaf fn 20 "vs.core/rt-nth-door"
-leaf fn 21 "vs.core/prog--nth--2"
-leaf fn 22 "vs.core/rt-win-open"
-leaf fn 23 "vs.core/rt-win-q1"
-leaf fn 24 "vs.core/rt-win-q2"
-leaf fn 25 "assoc"
-leaf fn 26 "lookup-value"
-leaf fn 27 "\x02:was-null?"
-leaf fn 28 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 29 "vs.core/num-long"
-leaf fn 30 "vs.core/rt-str2-door"
+leaf fn 12 "\x02:cols"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "The column index is out of range: "
+leaf fn 16 "vs.core/rt-str2-door-l"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "vs.core/rt-nth-door"
+leaf fn 20 "vs.core/prog--nth--2"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "lookup-value"
+leaf fn 26 "\x02:was-null?"
+leaf fn 27 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 28 "vs.core/num-long"
+leaf fn 29 "vs.core/rt-str2-door"
 inline cohost.sql/column-label
 inline cohost.sql/sql-error
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

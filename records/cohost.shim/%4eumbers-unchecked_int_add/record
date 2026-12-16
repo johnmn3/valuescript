@@ -3,14 +3,12 @@ name cohost.shim/Numbers-unchecked_int_add
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:065f5ed3a7fd25b48b48504bfac3959d9082628ed4c2054547b82cf075253fc5 77
 module meta meta.wasm sha256:bf84fc2526d735ce5c0d3e94caf266d6825ca88d8f42a3f0963158b22380550a 505 kind=0
-module fn fn.wasm sha256:670e4d28260af8acf6e1a49d3fac0fc234ff24c7cd759bda19dd0a613d566038 2344 kind=1 arity=66
+module fn fn.wasm sha256:c286cf2e60986febb090e75837fbf41412c3cc0d3b590154f189e56bcb647a56 1494 kind=1 arity=66
 leaf meta 0 "cohost.shim/Numbers-unchecked_int_add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-bnot"
 inline cohost.shim/wrap32
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

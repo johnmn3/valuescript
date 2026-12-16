@@ -3,7 +3,7 @@ name cohost.shim/-pattern
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:04ae718fc68894ee6d41abadf1d1969eff2624ea11291bcbe8efebb880661c97 68
 module meta meta.wasm sha256:bb0a1de6fc879f2a91c97ed323e77bd1def6325fdddd91d6da0f448670d3bd8d 488 kind=0
-module fn fn.wasm sha256:72f50c69ae697c1314612b0d9dfb1e6c238a2a0b3544c94ac494d1c1f80a257a 1894 kind=1 arity=65
+module fn fn.wasm sha256:6584424affacd03d6a8ccd158bfa7fbf0438cd5ac84b175ece66a1824c1deff7 1902 kind=1 arity=65
 leaf meta 0 "cohost.shim/-pattern"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -33,4 +33,4 @@ leaf fn 22 "\x02:capability"
 inline cohost.adapter/re-source
 inline cohost.shim/matcher?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

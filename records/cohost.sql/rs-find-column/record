@@ -3,7 +3,7 @@ name cohost.sql/rs-find-column
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:25318c9fdc0b1a3ffb1ad236642f3945d41c0d9a13a91c6fbe235b7ab74b208c 178
 module meta meta.wasm sha256:7e7bbf614b8395243d41d9a2382a505130d721f25c7f0ddff46b19d11f447603 760 kind=0
-module fn fn.wasm sha256:acea6c7202dfba4613600543eb68651a008d535b94bf54fe9b31c2254a7270af 1016 kind=1 arity=66
+module fn fn.wasm sha256:efba49680b70c1014c304b6f91c5b56909293bb733789c0c579ade50ed6cf907 1024 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-find-column"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 12 "cohost.adapter/ex*"
 leaf fn 13 "throw-error"
 inline cohost.sql/sql-error
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

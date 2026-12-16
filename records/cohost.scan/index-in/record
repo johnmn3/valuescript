@@ -3,7 +3,7 @@ name cohost.scan/index-in
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:20684e7720e0d7438c5c96af8e4cd2fbaad679b4cdfdd95f2c8526ef2bf0f97c 256
 module meta meta.wasm sha256:a762febd889942ec61840ffd550f63b9244c34e71db2d4585d8caa8fbb144a18 824 kind=0
-module fn fn.wasm sha256:c9e1473915f5b81bcb72e6cff8a1d745fc9f7a9a06962ca00b5df61fcd952080 3925 kind=1 arity=67
+module fn fn.wasm sha256:57d52eccd72c741c095ac9f8d42331a530f477832babe5b7f5bed9ad6479c693 3567 kind=1 arity=67
 leaf meta 0 "cohost.scan/index-in"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,23 +30,22 @@ leaf fn 4 "\x02:text"
 leaf fn 5 "vs.core/rt-count-raw"
 leaf fn 6 "vs.core/char-count"
 leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "\x04\x0a"
-leaf fn 11 "vs.core/rt-nth-door"
-leaf fn 12 "vs.core/prog--nth--2"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "conj"
-leaf fn 15 "vs.core/rt-win-open"
-leaf fn 16 "vs.core/rt-win-q1"
-leaf fn 17 "vs.core/rt-win-q2"
-leaf fn 18 "assoc"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 21 "number?"
-leaf fn 22 "vs.core/num-dec"
-leaf fn 23 "vs.core/num-add"
-leaf fn 24 "vs.core/num-le"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "number?"
+leaf fn 21 "vs.core/num-dec"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "vs.core/num-le"
 inline cohost.scan/line-starts
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.shim/Numbers-num
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f49e4433534fe71f647c9af6c0cc521618a7b9f93b52a49a22809fc65cc52236 129
 module meta meta.wasm sha256:ebb53e7735d75ade1af523e12610b9c51f8e333f6ba39542da6c5e0142da18f7 491 kind=0
-module fn fn.wasm sha256:7209350efcb94c87b2d1eb83c8b852f55ae0a2ef89ce30cef3e70cfc48867274 2853 kind=1 arity=65
+module fn fn.wasm sha256:8a2a8b5571eb8af30de0aa52869e141f17af95731230ea9f5f9fe37941fe0786 2702 kind=1 arity=65
 leaf meta 0 "cohost.shim/Numbers-num"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,24 +29,23 @@ leaf fn 18 "cohost.shim/short-name-extra"
 leaf fn 19 "name"
 leaf fn 20 "vs.core/rt-count-raw"
 leaf fn 21 "vs.core/char-count"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.core/num-dec"
-leaf fn 24 "."
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "str"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "java.lang."
-leaf fn 30 "vs.core/rt-str2-door"
-leaf fn 31 "vs.core/prog--str--2"
-leaf fn 32 "symbol"
-leaf fn 33 "vs.core/rt-win-open"
-leaf fn 34 "vs.core/rt-win-q1"
-leaf fn 35 "vs.core/rt-win-q2"
-leaf fn 36 "assoc"
-leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 38 "cohost.adapter/ex*"
-leaf fn 39 "throw-error"
+leaf fn 22 "."
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/rt-nth-door"
+leaf fn 25 "vs.core/prog--nth--2"
+leaf fn 26 "str"
+leaf fn 27 "vs.core/num-equals"
+leaf fn 28 "java.lang."
+leaf fn 29 "vs.core/rt-str2-door"
+leaf fn 30 "vs.core/prog--str--2"
+leaf fn 31 "symbol"
+leaf fn 32 "vs.core/rt-win-open"
+leaf fn 33 "vs.core/rt-win-q1"
+leaf fn 34 "vs.core/rt-win-q2"
+leaf fn 35 "assoc"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 37 "cohost.adapter/ex*"
+leaf fn 38 "throw-error"
 inline cohost.shim/cast-message
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

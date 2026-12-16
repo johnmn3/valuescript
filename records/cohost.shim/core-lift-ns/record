@@ -3,7 +3,7 @@ name cohost.shim/core-lift-ns
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7c3afcc942b8253820c2d1f173f9131c97fa4e8c61828ce6d70c0b59c1a28731 658
 module meta meta.wasm sha256:abd0f44356bace00037da530c1b487e5cd045f323a659c1fd15f580804f1e709 833 kind=0
-module fn fn.wasm sha256:7ee6270a8cac72fa419e0cbec6c8a991d85f46493a37a8917aba720a51624f7d 2015 kind=1 arity=65
+module fn fn.wasm sha256:cf01c9ff6e456fdef0e46f0bf0efae0995f3080ab896cb223ad740e84f13df2a 2023 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-lift-ns"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 14 "conj"
 leaf fn 15 "vs.core/rt-vec-lit"
 inline cohost.shim/strip-ns
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

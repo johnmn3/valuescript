@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-divide-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6230d1aa31ad8fe7e039233cc38abe0db4eccd617c25dd1e974cfe6fccd3951a 424
-module meta meta.wasm sha256:905e42feead455cf1b229ffc0a2f7fc9f066778ed2470a88519b9d87974b9048 1010 kind=0
-module fn fn.wasm sha256:689ba29ed9a07502ada93313a2fa4a4a75999c091ad30fa47ed48f3a67a0bc73 2351 kind=1 arity=66
+module meta meta.wasm sha256:bbb1bfec00c8b297dd3d0946e0522139252e8e1b9dd677000120f93f36b65162 1010 kind=0
+module fn fn.wasm sha256:26be19299a7987bd05a307e6f82f395a3ffac3cac9291872ca33bf81094ded20 1718 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-divide-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,15 +20,14 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the division of x by y, both int.\x0a  Note - uses a primitive operator subject to truncation."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-8a721f087ce5d7b6"
+leaf meta 16 "clo-3a4e2d705b815865"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-quot"
-leaf fn 3 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_divide
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

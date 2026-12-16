@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:2ccffc9ab790070890f696f310cb94e568fe65a2645dee688ef37eff2253a3b1 428
 module meta meta.wasm sha256:1a0b5f09d8f8263e37ff69a297be634737fe57d913573bb714c3118f15d14d03 946 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:f6cc8b6d97c96eb74b9f2f6e8674560f2cf695c043fdb921c7384e237cb63707 3127 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:0d4ffdf44ad187805a9d5550d3e3043b50ba2803dadcd073c709deaf5e081b94 2976 kind=1 arity=66
 leaf meta 0 "cohost.core/disj!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -50,24 +50,23 @@ leaf fn.1 19 "cohost.shim/short-name-extra"
 leaf fn.1 20 "name"
 leaf fn.1 21 "vs.core/rt-count-raw"
 leaf fn.1 22 "vs.core/char-count"
-leaf fn.1 23 "vs.core/rt-lng-bits"
-leaf fn.1 24 "vs.core/num-dec"
-leaf fn.1 25 "."
-leaf fn.1 26 "vs.core/rt-nth-door"
-leaf fn.1 27 "vs.core/prog--nth--2"
-leaf fn.1 28 "str"
-leaf fn.1 29 "vs.core/num-equals"
-leaf fn.1 30 "java.lang."
-leaf fn.1 31 "vs.core/rt-str2-door"
-leaf fn.1 32 "vs.core/prog--str--2"
-leaf fn.1 33 "symbol"
-leaf fn.1 34 "vs.core/rt-win-open"
-leaf fn.1 35 "vs.core/rt-win-q1"
-leaf fn.1 36 "vs.core/rt-win-q2"
-leaf fn.1 37 "assoc"
-leaf fn.1 38 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 39 "cohost.adapter/ex*"
-leaf fn.1 40 "throw-error"
+leaf fn.1 23 "."
+leaf fn.1 24 "vs.core/rt-lng-bits"
+leaf fn.1 25 "vs.core/rt-nth-door"
+leaf fn.1 26 "vs.core/prog--nth--2"
+leaf fn.1 27 "str"
+leaf fn.1 28 "vs.core/num-equals"
+leaf fn.1 29 "java.lang."
+leaf fn.1 30 "vs.core/rt-str2-door"
+leaf fn.1 31 "vs.core/prog--str--2"
+leaf fn.1 32 "symbol"
+leaf fn.1 33 "vs.core/rt-win-open"
+leaf fn.1 34 "vs.core/rt-win-q1"
+leaf fn.1 35 "vs.core/rt-win-q2"
+leaf fn.1 36 "assoc"
+leaf fn.1 37 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 38 "cohost.adapter/ex*"
+leaf fn.1 39 "throw-error"
 inline cohost.core/cast$clojure_lang_ITransientSet
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

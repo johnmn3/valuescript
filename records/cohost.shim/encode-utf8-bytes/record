@@ -3,7 +3,7 @@ name cohost.shim/encode-utf8-bytes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:49f637806513461189153f1b458633df22068329b5e602f9db7d03a1d77a2ff3 1329
 module meta meta.wasm sha256:c73f7c26aa48c5a7c6150a6d8453134f55a72d53098d73e0be43bec7042673a1 810 kind=0
-module fn fn.wasm sha256:84a119567c569adb3110b050464f57eb650d48ef9d0adf84153ba80cb7273979 4939 kind=1 arity=65
+module fn fn.wasm sha256:0bbf48191b19cfc7eaf8c04636d0b7e9817e7d5c06b614ec1ddce12dcc35f009 4641 kind=1 arity=65
 leaf meta 0 "cohost.shim/encode-utf8-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,10 +33,10 @@ leaf fn 9 "conj"
 leaf fn 10 "vs.core/rt-supersede"
 leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/num-le"
-leaf fn 15 "second"
-leaf fn 16 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "second"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-add"
 leaf fn 17 "nnext"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

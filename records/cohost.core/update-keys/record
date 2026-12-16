@@ -3,7 +3,7 @@ name cohost.core/update-keys
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:b601fd4f8717f66a61ad0077b8c602c519c10348982b9e8f1ed83101590c5c71 485
 module meta meta.wasm sha256:9638775a30eb7e6989161c1ced54958dc06b18c8ad35238da5ebd8cf0ba3ac54 1052 kind=0
-module fn fn.wasm sha256:c82e3908a29d7049eafb4b787c72a6cf284e645e6a7f213fd478d89dbd48a263 3567 kind=1 arity=66
+module fn fn.wasm sha256:580791be81ba28b753d5eb3621ba3be8b8c41a4bf82ed4acd5a5429abf93fdb2 3416 kind=1 arity=66
 leaf meta 0 "cohost.core/update-keys"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -50,31 +50,30 @@ leaf fn 23 "cohost.shim/short-name-extra"
 leaf fn 24 "name"
 leaf fn 25 "vs.core/rt-count-raw"
 leaf fn 26 "vs.core/char-count"
-leaf fn 27 "vs.core/rt-lng-bits"
-leaf fn 28 "vs.core/num-dec"
-leaf fn 29 "."
-leaf fn 30 "vs.core/rt-nth-door"
-leaf fn 31 "vs.core/prog--nth--2"
-leaf fn 32 "str"
-leaf fn 33 "vs.core/num-equals"
-leaf fn 34 "java.lang."
-leaf fn 35 "vs.core/rt-str2-door"
-leaf fn 36 "vs.core/prog--str--2"
-leaf fn 37 "symbol"
-leaf fn 38 "vs.core/rt-win-open"
-leaf fn 39 "vs.core/rt-win-q1"
-leaf fn 40 "vs.core/rt-win-q2"
-leaf fn 41 "assoc"
-leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 43 "cohost.adapter/ex*"
-leaf fn 44 "throw-error"
-leaf fn 45 "\x01clojure.lang.IMeta"
-leaf fn 46 "cohost.core/dot$meta"
-leaf fn 47 "cohost.core/dot$withMeta"
+leaf fn 27 "."
+leaf fn 28 "vs.core/rt-lng-bits"
+leaf fn 29 "vs.core/rt-nth-door"
+leaf fn 30 "vs.core/prog--nth--2"
+leaf fn 31 "str"
+leaf fn 32 "vs.core/num-equals"
+leaf fn 33 "java.lang."
+leaf fn 34 "vs.core/rt-str2-door"
+leaf fn 35 "vs.core/prog--str--2"
+leaf fn 36 "symbol"
+leaf fn 37 "vs.core/rt-win-open"
+leaf fn 38 "vs.core/rt-win-q1"
+leaf fn 39 "vs.core/rt-win-q2"
+leaf fn 40 "assoc"
+leaf fn 41 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 42 "cohost.adapter/ex*"
+leaf fn 43 "throw-error"
+leaf fn 44 "\x01clojure.lang.IMeta"
+leaf fn 45 "cohost.core/dot$meta"
+leaf fn 46 "cohost.core/dot$withMeta"
 inline cohost.core/meta
 inline cohost.core/persistent!
 inline cohost.core/reduce-kv
 inline cohost.core/transient
 inline cohost.core/with-meta
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

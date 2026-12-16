@@ -3,7 +3,7 @@ name cohost.thread/send-off-executor
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:4614a47245af1d179374a3a5fbe34f31cbb116e4ab7914e75db67bc2a60e4015 318
 module meta meta.wasm sha256:c498a6c8bd068d7f566b1c4144c184dc57c01bc1fc9c1afd93b7c09b91238abe 902 kind=0
-module fn fn.wasm sha256:bb946ae4270eec75ab5e0f45b2e5314c5524807d3aa36ec1490e128520015b02 3734 kind=1 arity=64
+module fn fn.wasm sha256:2823fd0e63bb592afee15cfa2687bc5d3e3ab2191789dcdd2aae1f76c0f39279 3742 kind=1 arity=64
 leaf meta 0 "cohost.thread/send-off-executor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ leaf fn 42 "assoc"
 leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.thread/new-executor
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

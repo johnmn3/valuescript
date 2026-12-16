@@ -2,7 +2,7 @@ vs-record 1
 name clo-f82f6409ba15dc6c
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d63884569156eb6a62d71f5ccf4651021a9d294bac997b94438aeff62b4d6bc3 94
-module clo-f82f6409ba15dc6c clo-f82f6409ba15dc6c.wasm sha256:684ccfb7677911f7261427995a5015c36d0709f425031d66ea9ceb8d023c90ff 2139 kind=1 cid=clo-f82f6409ba15dc6c capc=1 argc=0 arity=65
+module clo-f82f6409ba15dc6c clo-f82f6409ba15dc6c.wasm sha256:a73f69f163e0c2fa1d0b1c7fd0ec8bf33fd33841fc214b14456bf1089c6f0ec3 2147 kind=1 cid=clo-f82f6409ba15dc6c capc=1 argc=0 arity=65
 leaf clo-f82f6409ba15dc6c 0 "vs.core/num-long"
 leaf clo-f82f6409ba15dc6c 1 "vs.core/rt-lng-bits"
 leaf clo-f82f6409ba15dc6c 2 "atom"
@@ -30,4 +30,4 @@ leaf clo-f82f6409ba15dc6c 23 "\x02:count"
 leaf clo-f82f6409ba15dc6c 24 "\x02:bell"
 leaf clo-f82f6409ba15dc6c 25 "vs.core/rt-vec-lit"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

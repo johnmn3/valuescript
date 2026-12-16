@@ -4,9 +4,9 @@ source src/vs/interop.vs
 span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
 module fn fn.wasm sha256:684ac2a0477d6905e1491f1247aab420ef29ee765a9387871d9f2c75e37364bb 943 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:0e540ea6f94b7bbc809eaff20929c35f8c5861973abf03d5950112b9d1aa51a3 1007 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:455bab69990af0f3d097b48d28c8c3b403a33573b3c15fcd28166ec4d1df44d4 1085 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:480854d9841b2ed63894a23fb477a358f5569593163cbbdd4505746b3e70befc 1103 kind=1 arity=69
-module fn.4 fn.4.wasm sha256:38e13b24a0ee3a21786216f31f8caad9356332acc51905a58a4533b97fc89012 671 kind=1 arity=70
+module fn.2 fn.2.wasm sha256:5b1fa27a5c991e64d55b9f5b206bcd5371a774f12fa136f289b08ed3f63d710b 1164 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:974b01b24860e2a3f646d01a0e6d93f43b3e4e23151f2405d3975645e295bc2a 1196 kind=1 arity=69
+module fn.4 fn.4.wasm sha256:dc86dfd2f51be97b801f6e1d437a193b1f5721853f3b8f6949ababa4cf285c79 778 kind=1 arity=70
 leaf fn 0 "vs.interop/-calls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -38,4 +38,4 @@ leaf fn.3 7 "apply"
 leaf fn.4 0 "vs.core/rt-vec-lit"
 leaf fn.4 1 "vs.interop/invoke*"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

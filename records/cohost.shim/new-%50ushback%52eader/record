@@ -3,8 +3,8 @@ name cohost.shim/new-PushbackReader
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f2ff64c5f8364a1837e0bfbe117cc0472874e6248fcdbf51df65ffa17603d56a 91
 module meta meta.wasm sha256:1acd0a2cbb4abec8b617495ea2147b8c6b6075984e8c791a89e42d331d1a3cbb 498 kind=0
-module fn fn.wasm sha256:236563e5d6fce5684fe424909286ce4f4bfb74ba3436d139165c321ecf2e08b2 2955 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:b2d74bd9b468b3cd55bc674064de9f8d8cd4173b03aa574a22c72e4a7a5b1f36 2982 kind=1 arity=66
+module fn fn.wasm sha256:78a5cc57aa959c320f7c04f4f92a52e1b738e3718ef81e60dca5516b6a5e619b 2963 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:ebdc75c812c9bdc6cf58e56b1888492961f57870fa842cd49779485214bb7bd8 2990 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-PushbackReader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -72,4 +72,4 @@ leaf fn.1 29 "vs.core/rt-same?"
 leaf fn.1 30 "assoc"
 inline cohost.io/pushback-reader
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

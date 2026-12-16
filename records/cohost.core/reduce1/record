@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:c561610f2afbc07812a9790d5c756f9a8f10348b746eae879cd298488d24f059 357
 module meta meta.wasm sha256:8ae5783b182123c195a3476d9ae7316ca880294f03500b0784062ccb8ae3c468 807 kind=0
 module fn fn.wasm sha256:75ceb384bcd6d0010b7a7d9dae3a2e5732179556a88f8dceb774b0ea5f0b59aa 725 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:c3b32fd7528c86bc128a4eefa14d2032d7d0b0f81a1678745a671cd73f9bae44 1741 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:32e14e8384d314b894c3cf49cad670cffaa9f1d8403dd37061bcfbe182ee252c 1659 kind=1 arity=67
 leaf meta 0 "cohost.core/reduce1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,10 +38,9 @@ leaf fn.1 6 "vs.core/rt-lng-bits"
 leaf fn.1 7 "vs.core/rt-nth-door"
 leaf fn.1 8 "vs.core/prog--nth--2"
 leaf fn.1 9 "reduced?"
-leaf fn.1 10 "vs.core/num-inc"
-leaf fn.1 11 "cohost.core/chunk-next"
-leaf fn.1 12 "cohost.core/first"
-leaf fn.1 13 "cohost.core/next"
+leaf fn.1 10 "cohost.core/chunk-next"
+leaf fn.1 11 "cohost.core/first"
+leaf fn.1 12 "cohost.core/next"
 inline cohost.shim/chunk-reduce
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

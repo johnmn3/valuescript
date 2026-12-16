@@ -1,11 +1,9 @@
 vs-record 1
 name cohost.shim/hex-val
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:72925ff7272c0686c414047727ec05c1e636ff961a38d5232a1342626d8b8950 195
-module meta meta.wasm sha256:0450329857041606efed1c8eae97ca871f6131715bef97571f11fd09f6bfd4d2 790 kind=0
-module fn fn.wasm sha256:e5ad65e3d222f85c2ebad4b5a09849326da251c92f8cb16136e063aab14bdae0 1339 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e5ad65e3d222f85c2ebad4b5a09849326da251c92f8cb16136e063aab14bdae0 1339 kind=1 arity=65
-module meta.1 meta.1.wasm sha256:e9c57f6bcd68bfe13d83351c7d531e951e1c93f57c5b6abb22d39b9e8ee2686a 791 kind=0
+span sha256:fd4ad501d073731e4b3711b908877f754e9735017d8a7634bf2d364c1fdbb202 176
+module meta meta.wasm sha256:e9c57f6bcd68bfe13d83351c7d531e951e1c93f57c5b6abb22d39b9e8ee2686a 791 kind=0
+module fn fn.wasm sha256:0d85465db1b7db9a9876cb23900f2c3265fd146ad4106413172b56c2f038939d 1347 kind=1 arity=65
 leaf meta 0 "cohost.shim/hex-val"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01hex-val"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
+leaf meta 9 "\x01ch"
 leaf meta 10 "vs.core/rt-vec-lit"
 leaf meta 11 "\x02:private"
 leaf meta 12 "zipmap"
@@ -28,28 +26,6 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-le"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-add"
-leaf fn.1 0 "number?"
-leaf fn.1 1 "cohost.shim/h-char-code"
-leaf fn.1 2 "lookup-value"
-leaf fn.1 3 "vs.core/num-le"
-leaf fn.1 4 "vs.core/num-sub"
-leaf fn.1 5 "vs.core/num-add"
-leaf meta.1 0 "cohost.shim/hex-val"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "cohost.shim"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01hex-val"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:arglists"
-leaf meta.1 9 "\x01ch"
-leaf meta.1 10 "vs.core/rt-vec-lit"
-leaf meta.1 11 "\x02:private"
-leaf meta.1 12 "zipmap"
-leaf meta.1 13 "list"
-leaf meta.1 14 "merge"
-leaf meta.1 15 "vs.core/prog-h-def-meta!"
 inline cohost.shim/code-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

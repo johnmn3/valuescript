@@ -2,7 +2,7 @@ vs-record 1
 name clo-ad6ddb2c3b627858
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b536888ddce0e47cde4602459419e63bbe9ac966a8cc8c58f495a4f0fb140c8a 381
-module clo-ad6ddb2c3b627858 clo-ad6ddb2c3b627858.wasm sha256:87258c077935ad5ecff144bb4c27d73ea87c05de8f1d6cb77ca7b95ef102e975 4466 kind=1 cid=clo-ad6ddb2c3b627858 capc=0 argc=3 arity=67
+module clo-ad6ddb2c3b627858 clo-ad6ddb2c3b627858.wasm sha256:f212fff7128af6a0a595611d3c42f905f6b6e0a4a4d9197fdf29ca50b03a6c4b 4474 kind=1 cid=clo-ad6ddb2c3b627858 capc=0 argc=3 arity=67
 leaf clo-ad6ddb2c3b627858 0 "nth"
 leaf clo-ad6ddb2c3b627858 1 "string?"
 leaf clo-ad6ddb2c3b627858 2 "vs.core/num-add"
@@ -41,4 +41,4 @@ leaf clo-ad6ddb2c3b627858 34 "\x02:text"
 leaf clo-ad6ddb2c3b627858 35 "swap!"
 leaf clo-ad6ddb2c3b627858 36 "vs.core/num-bnot"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

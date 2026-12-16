@@ -2,7 +2,7 @@ vs-record 1
 name clo-5aa7eecbd99b26d7
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8f5c848a92713a1c7469eeb458ad1faff439892f7722c68a7ecdaff9c4bac12b 313
-module clo-5aa7eecbd99b26d7 clo-5aa7eecbd99b26d7.wasm sha256:b6af1911c5fc0e2c6cc19265c807e181cd13fc2e437e16e61f8a3a5d868eacf2 1025 kind=1 cid=clo-5aa7eecbd99b26d7 capc=1 argc=1 arity=66
+module clo-5aa7eecbd99b26d7 clo-5aa7eecbd99b26d7.wasm sha256:c89727c164ab71e15099ceba633d1e279acd88fbe0899ad9f3a9058ba608d83b 1033 kind=1 cid=clo-5aa7eecbd99b26d7 capc=1 argc=1 arity=66
 leaf clo-5aa7eecbd99b26d7 0 "file:"
 leaf clo-5aa7eecbd99b26d7 1 "vs.core/rt-count-raw"
 leaf clo-5aa7eecbd99b26d7 2 "vs.core/char-count"
@@ -16,4 +16,4 @@ leaf clo-5aa7eecbd99b26d7 9 ""
 leaf clo-5aa7eecbd99b26d7 10 "str"
 leaf clo-5aa7eecbd99b26d7 11 "cohost.http/new-url"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

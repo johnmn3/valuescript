@@ -3,7 +3,7 @@ name cohost.shim/read-one
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dcf8a01306219f8483fb4e2480f86dee9617848ddcb1c0d08c87ee30b1e51cec 408
 module meta meta.wasm sha256:65fae4eafc3b04fc6fb52cc9a8f38990bdd68f20f776a545dc2bf06007106a92 931 kind=0
-module fn fn.wasm sha256:5fc30958654f85465587d5bbe51780c902270ee1ad3b903d0560c17ecf4210af 4847 kind=1 arity=65
+module fn fn.wasm sha256:f42036133fad153a52472fef037656fd633abc4157b85b4725675a2e61abaf3e 4855 kind=1 arity=65
 leaf meta 0 "cohost.shim/read-one"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -86,4 +86,4 @@ leaf fn 60 "identity"
 inline cohost.adapter/capability
 inline cohost.shim/code-peek
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

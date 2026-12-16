@@ -3,7 +3,7 @@ name cohost.shim/wrap32
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e297108e3ddeaab72d3a65c2fd8470a1e4dff947ba7e53353942ee3eab28d55e 94
 module meta meta.wasm sha256:8bd627a8b51f1193f818ae4628d7fc3aac236afbc2ec32f3b8f73d863f40684c 788 kind=0
-module fn fn.wasm sha256:47f7b8aedb350bf0c7bb41432c821400016f9c882cdfb205246e05c2b6a3e7ce 1202 kind=1 arity=65
+module fn fn.wasm sha256:9b4a5c390f888b978cadf95b5e514fa8428b601f1ee90be851acbad794afbde3 985 kind=1 arity=65
 leaf meta 0 "cohost.shim/wrap32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,6 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.core/num-bnot"
+leaf fn 1 "vs.core/num-bnot"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

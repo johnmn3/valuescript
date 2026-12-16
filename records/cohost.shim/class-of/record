@@ -3,7 +3,7 @@ name cohost.shim/class-of
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 3510
 module meta meta.wasm sha256:b51d709313dd3ab910a52c41515c7afff23feb84a4530627bee5bb921e2ec4fd 829 kind=0
-module fn fn.wasm sha256:ef53bd3950e6647867a06151b2f6f4a47241bec8c44bc8a059fcc68ef80c1709 21960 kind=1 arity=65
+module fn fn.wasm sha256:b82954b10018099b749f7f17bfdb388316b5c8fcf33e63c127e80a4c9391fe84 21777 kind=1 arity=65
 leaf meta 0 "cohost.shim/class-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -189,20 +189,19 @@ leaf fn 164 "cohost.shim/short-name"
 leaf fn 165 "vs.core/rt-same?"
 leaf fn 166 "cohost.shim/short-name-extra"
 leaf fn 167 "name"
-leaf fn 168 "vs.core/num-dec"
-leaf fn 169 "."
-leaf fn 170 "vs.core/rt-nth-door"
-leaf fn 171 "vs.core/prog--nth--2"
-leaf fn 172 "java.lang."
-leaf fn 173 "vs.core/rt-win-open"
-leaf fn 174 "vs.core/rt-win-q1"
-leaf fn 175 "vs.core/rt-win-q2"
-leaf fn 176 "assoc"
-leaf fn 177 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 178 "\x01clojure.lang.AFunction"
-leaf fn 179 "cohost.adapter/Iter"
-leaf fn 180 "\x02:iterator?"
-leaf fn 181 "\x01java.util.Iterator"
+leaf fn 168 "."
+leaf fn 169 "vs.core/rt-nth-door"
+leaf fn 170 "vs.core/prog--nth--2"
+leaf fn 171 "java.lang."
+leaf fn 172 "vs.core/rt-win-open"
+leaf fn 173 "vs.core/rt-win-q1"
+leaf fn 174 "vs.core/rt-win-q2"
+leaf fn 175 "assoc"
+leaf fn 176 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 177 "\x01clojure.lang.AFunction"
+leaf fn 178 "cohost.adapter/Iter"
+leaf fn 179 "\x02:iterator?"
+leaf fn 180 "\x01java.util.Iterator"
 inline cohost.adapter/ex-info?
 inline cohost.adapter/exception-class
 inline cohost.adapter/iter?
@@ -221,4 +220,4 @@ inline cohost.shim/multifn?*
 inline cohost.shim/proxy-value?
 inline cohost.shim/type-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

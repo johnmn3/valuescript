@@ -3,7 +3,7 @@ name cohost.http/includes?
 source vendor/cohost/src/cohost/http.cljc
 span sha256:c4e19921c8a674444fc675c962724e8edb6d37a6ec1292cdf591d8d294135035 45
 module meta meta.wasm sha256:6c601046f7a714b2740bf8a6646cb07ee4c3d6a678b22c48a8ff3b0fce156786 808 kind=0
-module fn fn.wasm sha256:93a71552b4cca354900ecbcbb895bca05adbe7e31b145b3870c23f3cf327b4c2 1876 kind=1 arity=66
+module fn fn.wasm sha256:d313ed5619c11de9269a25b9d0da58348dda16a2159083aeec184936a89dd581 1884 kind=1 arity=66
 leaf meta 0 "cohost.http/includes?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 17 "vs.core/num-ge"
 leaf fn 18 "some?"
 inline cohost.http/idx
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

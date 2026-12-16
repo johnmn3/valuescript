@@ -3,7 +3,7 @@ name cohost.shim/io-read-fn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9cd8b3962ae7705b19457a3ab386cffdbfee399bab21b448af1d59bcc134d273 945
 module meta meta.wasm sha256:d8a2cc09830d24269487c0975034e5869a384ddcdbd858f679c47e129a44f5aa 915 kind=0
-module fn fn.wasm sha256:228b4f8edfea3391ad4ee0fbdf3ba0380bfc67ab05640b77746fcd95c426bebd 9034 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:fa9684a0b2b95cc72aa27f1bd0d808fba005bbb7a0c885c4fed4bc076400f670 10275 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/io-read-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,20 +48,20 @@ leaf fn 20 "\x02:kind"
 leaf fn 21 "contains?"
 leaf fn 22 "empty?"
 leaf fn 23 "cohost.io/read-char!"
-leaf fn 24 "number?"
-leaf fn 25 "cohost.shim/h-char-code"
-leaf fn 26 "vs.core/rt-count-raw"
-leaf fn 27 "vs.core/char-count"
-leaf fn 28 "first"
-leaf fn 29 "nth"
-leaf fn 30 "cohost.io/read-chars!"
-leaf fn 31 "vs.core/num-pos?"
-leaf fn 32 "vs.core/rt-lng-bits"
-leaf fn 33 "vs.core/num-lt"
-leaf fn 34 "vs.core/num-add"
-leaf fn 35 "vs.core/rt-nth-door"
-leaf fn 36 "vs.core/prog--nth--2"
-leaf fn 37 "aset"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "number?"
+leaf fn 26 "cohost.shim/h-char-code"
+leaf fn 27 "vs.core/rt-count-raw"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "first"
+leaf fn 30 "nth"
+leaf fn 31 "cohost.io/read-chars!"
+leaf fn 32 "vs.core/num-pos?"
+leaf fn 33 "vs.core/num-add"
+leaf fn 34 "vs.core/rt-nth-door"
+leaf fn 35 "vs.core/prog--nth--2"
+leaf fn 36 "aset"
+leaf fn 37 "vs.core/num-lt"
 leaf fn 38 "cohost.io/input-stream-kinds"
 leaf fn 39 "\x02:cohost.io/socket-input"
 leaf fn 40 "cohost.io/socket-read-byte!"
@@ -94,4 +94,4 @@ inline cohost.io/reader-value?
 inline cohost.shim/code-of
 inline cohost.shim/miss!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

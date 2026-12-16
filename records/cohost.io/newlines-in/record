@@ -3,7 +3,7 @@ name cohost.io/newlines-in
 source vendor/cohost/src/cohost/io.cljc
 span sha256:ac30e2d19e22db36d6b504f63b0b7cac01a47959326d1fc56607b654e1309a26 133
 module meta meta.wasm sha256:8b062e8bdd7d2dedda51203b7854a5fe526ebe0d27f45d4c1083ecc396252cd7 794 kind=0
-module fn fn.wasm sha256:fab16d3d3bf988046aa34d8e9d24388c0519f121b0117262bbfeaa99f4e98c80 1985 kind=1 arity=65
+module fn fn.wasm sha256:ee0ed13550c7491f377ec37a0a0d1dc0e4c33da5102cbea090717f0038d83fac 1924 kind=1 arity=65
 leaf meta 0 "cohost.io/newlines-in"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 19 "vs.core/rt-lng-bits"
 leaf fn 20 "vs.core/num-inc"
 inline cohost.adapter/index-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

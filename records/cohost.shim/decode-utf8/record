@@ -3,7 +3,7 @@ name cohost.shim/decode-utf8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8d1b8bddf2c888fc74c7a1cb2b69d982c6374ddc2986fb2c9d27728b577e25e6 3346
 module meta meta.wasm sha256:0025294d13f44f3938320559ff383496d56e0b46fa677d6465e62309efbcf591 827 kind=0
-module fn fn.wasm sha256:70619f2b3a3cd2afdb6ef3373b3df669930df76238029a2b7cf7eff60ddb5ea2 32551 kind=1 arity=67
+module fn fn.wasm sha256:1b416573d8cce9710402299127e5add5b0361b09196560da9356bfea37158110 27121 kind=1 arity=67
 leaf meta 0 "cohost.shim/decode-utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,27 +23,27 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "str"
-leaf fn 4 "lookup-value"
-leaf fn 5 "persistent!"
-leaf fn 6 "apply"
-leaf fn 7 "vs.core/rt-nth-door"
-leaf fn 8 "vs.core/prog--nth--2"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "number?"
-leaf fn 12 "cohost.shim/RT-charCast"
-leaf fn 13 "vs.core/rt-conj-door"
-leaf fn 14 "vs.core/prog--conj!--2"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "vs.core/num-le"
-leaf fn 17 "vs.core/num-ge"
+leaf fn 1 "str"
+leaf fn 2 "lookup-value"
+leaf fn 3 "persistent!"
+leaf fn 4 "apply"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "number?"
+leaf fn 10 "cohost.shim/RT-charCast"
+leaf fn 11 "vs.core/rt-conj-door"
+leaf fn 12 "vs.core/prog--conj!--2"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-inc"
 inline cohost.shim/char-str
 inline cohost.shim/cont-byte?
 inline cohost.shim/emit-cp!
 inline cohost.shim/emit-replacement!
 inline cohost.shim/ubyte
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

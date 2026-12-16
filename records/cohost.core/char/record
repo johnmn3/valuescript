@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/char
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:176f4723096079e8ade761d995538e701e426cc785a631ea22867acf178e6047 333
-module meta meta.wasm sha256:1feb0a67b759d9e9e050293c36e50939c30eb281a6374974142bf690ab7dbe6f 880 kind=0
+module meta meta.wasm sha256:82b8616f1589bf62c0da8e2b2ecd39cda14c1d8df7cb79d8dcc6c9bda2ae2b08 880 kind=0
 module fn fn.wasm sha256:13983731a1827af7de7346e7ba3d79cff1b5f0b0463a3484206895140ac664a4 433 kind=1 arity=65
 leaf meta 0 "cohost.core/char"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,11 +19,11 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to char"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-16101274ae28a516"
+leaf meta 15 "clo-73b467550e6e992f"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.1"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "char"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

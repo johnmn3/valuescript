@@ -3,7 +3,7 @@ name cohost.shim/ubyte
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:70047e7726ba6feacaa06bb290d281b00bf3030777d3c5ecb208daa9bd3d76a3 46
 module meta meta.wasm sha256:d757a1deccdf3ca58ca816127e26652473eb33425dd5eeee5e79b0f2836f1fea 799 kind=0
-module fn fn.wasm sha256:53676913a574ab9561ddbf55322eae5706703ac85f301d5b92653944cc7b08b4 799 kind=1 arity=66
+module fn fn.wasm sha256:d2af6dbb3ba3c50b6b558a933a1d57a740771adb76254b3d13a6601f18ccee88 807 kind=1 arity=66
 leaf meta 0 "cohost.shim/ubyte"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Number/decode-integral!
 source src/java/lang/Number.vs
 span sha256:d5bf47aeb0349491b6c4a561b534995e457c767087dad19dc67277a95e39fda5 1630
-module fn fn.wasm sha256:d12664a034c8ab6736d64e8645f009f68aca8e2f32b52b9919a5c59f2699441c 4210 kind=1 arity=69
+module fn fn.wasm sha256:d43efcda53f51e26dd04b4fd0e98e7ed70f76f8193aeb038d26ccdc572ebdbfa 4303 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -42,4 +42,4 @@ leaf fn 35 "For input string: \""
 leaf fn 36 "\""
 leaf fn 37 "\" under radix "
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

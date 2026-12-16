@@ -3,7 +3,7 @@ name cohost.shim/Integer-toBinaryString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:de91fc0e087a27a86185c0a25cc98b6fc2e4df1cb5e17ea23b1d503c1c183d05 67
 module meta meta.wasm sha256:0835ce490a018a539dc99b7120ece24062c5a8bfd41367cba4015c3483a3d09c 502 kind=0
-module fn fn.wasm sha256:6bec0bd2bd38a4a8c54e183d0b248f0841c6244ca6e3f38297e67050712f5d61 2475 kind=1 arity=65
+module fn fn.wasm sha256:a824760d998d3760851d540df26a1a4e49ecb36e8f3d8392f3dcd6197bf781f0 2483 kind=1 arity=65
 leaf meta 0 "cohost.shim/Integer-toBinaryString"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,4 +29,4 @@ leaf fn 18 "vs.core/prog--nth--2"
 inline cohost.shim/radix-str
 inline cohost.shim/unsigned
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

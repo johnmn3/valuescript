@@ -2,7 +2,7 @@ vs-record 1
 name clo-3d44175cf5525115
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
-module clo-3d44175cf5525115 clo-3d44175cf5525115.wasm sha256:aab0be403b1573abd864e8c393424f0080ad41677a88a20fca1e3a93d420ea1c 8728 kind=1 cid=clo-3d44175cf5525115 capc=1 argc=2 arity=67
+module clo-3d44175cf5525115 clo-3d44175cf5525115.wasm sha256:000ad6e82ffbb3e13ad24769bc07ad6910b62e19f3f3f2c2fbc708bd800115b9 8736 kind=1 cid=clo-3d44175cf5525115 capc=1 argc=2 arity=67
 leaf clo-3d44175cf5525115 0 "\x01java.lang.NullPointerException"
 leaf clo-3d44175cf5525115 1 "Cannot invoke \""
 leaf clo-3d44175cf5525115 2 "write"
@@ -64,4 +64,4 @@ leaf clo-3d44175cf5525115 57 "cohost.io/append-text-slow!"
 leaf clo-3d44175cf5525115 58 "vs.core/rt-drop-own"
 leaf clo-3d44175cf5525115 59 "vs.core/num-bnot"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

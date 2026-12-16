@@ -3,7 +3,7 @@ name cohost.shim/decode-bytes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:830474753de57fef51bb5137b45fc39f54c2d155204908c13e76134f06bac6ed 933
 module meta meta.wasm sha256:ad34f53cd8821624468430474313a2e894dc362352ce7d7a4047cf96ef239160 943 kind=0
-module fn fn.wasm sha256:b09d491dd03449e96fc886e6ca69d229d4d7966fe034dc6841aa6f3726fc95f6 6142 kind=1 arity=68
+module fn fn.wasm sha256:a0d38f8f5366356127d12a80afae0cb74fabee932a5e1b75459f4b0a16788f15 6561 kind=1 arity=68
 leaf meta 0 "cohost.shim/decode-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,24 +37,24 @@ leaf fn 8 "vs.core/rt-nth-door"
 leaf fn 9 "vs.core/prog--nth--2"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "US-ASCII"
-leaf fn 16 "str"
-leaf fn 17 "lookup-value"
-leaf fn 18 "clo-4849850325c3f1ad"
-leaf fn 19 "range"
-leaf fn 20 "map"
-leaf fn 21 "apply"
-leaf fn 22 "ISO-8859-1"
-leaf fn 23 "clo-f46e0bb91e244d85"
-leaf fn 24 "java.lang.IllegalArgumentException"
-leaf fn 25 "No matching clause: "
-leaf fn 26 "vs.core/rt-str2-door"
-leaf fn 27 "vs.core/prog--str--2"
-leaf fn 28 "vs.core/prog-h-throwable"
-leaf fn 29 "throw-error"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "US-ASCII"
+leaf fn 14 "str"
+leaf fn 15 "lookup-value"
+leaf fn 16 "clo-4849850325c3f1ad"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "range"
+leaf fn 19 "map"
+leaf fn 20 "apply"
+leaf fn 21 "ISO-8859-1"
+leaf fn 22 "clo-f46e0bb91e244d85"
+leaf fn 23 "java.lang.IllegalArgumentException"
+leaf fn 24 "No matching clause: "
+leaf fn 25 "vs.core/rt-str2-door"
+leaf fn 26 "vs.core/prog--str--2"
+leaf fn 27 "vs.core/prog-h-throwable"
+leaf fn 28 "throw-error"
+leaf fn 29 "vs.core/num-inc"
 inline cohost.shim/ubyte
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

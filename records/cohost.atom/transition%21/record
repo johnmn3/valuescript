@@ -3,7 +3,7 @@ name cohost.atom/transition!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:53ebddb99fe9b58124ed52d648f00c28b8a11fba2448a99bb51b0a879802648e 764
 module meta meta.wasm sha256:f074f55e1328554489cc055895d5d2f6785a8adebc064b8f796e7c8d6365a4b3 1141 kind=0
-module fn fn.wasm sha256:09b9590400a0f372b35511f3ed7294e03925231a07de013db8aca4a2c578861d 3896 kind=1 arity=67
+module fn fn.wasm sha256:26f34a4bffaee8bc78efc0e9bcbc2b05dd75068f9b6ec11a6beef34d28ac9b4a 3679 kind=1 arity=67
 leaf meta 0 "cohost.atom/transition!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,13 +58,12 @@ leaf fn 30 "vs.core/prog--nth--2"
 leaf fn 31 "nth"
 leaf fn 32 "vs.core/rt-vec-lit"
 leaf fn 33 "next"
-leaf fn 34 "vs.core/num-add"
-leaf fn 35 "volatile!"
-leaf fn 36 "vector"
-leaf fn 37 "clo-6c943d35821b4237"
-leaf fn 38 "clo-bf0249b4eb0d3283"
-leaf fn 39 "try-runtime"
+leaf fn 34 "volatile!"
+leaf fn 35 "vector"
+leaf fn 36 "clo-6c943d35821b4237"
+leaf fn 37 "clo-bf0249b4eb0d3283"
+leaf fn 38 "try-runtime"
 inline cohost.atom/claim!
 inline cohost.atom/swap-host!
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

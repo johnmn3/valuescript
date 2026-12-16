@@ -3,7 +3,7 @@ name vacohost.core/with-local-vars
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:a3a7a427abd73aec98e88a535493145367ca228cd91a1fec5599295c669a71dc 2406 kind=1 arity=68
+module fn fn.wasm sha256:406d86ce448cb4d438b84a4d2ddd00d63a4ae6c120d0e4bff24e27ed3a9d15bd 2485 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -45,4 +45,4 @@ leaf fn 37 "\x01try"
 leaf fn 38 "\x01finally"
 leaf fn 39 "\x01cohost.core\x00popThreadBindings"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

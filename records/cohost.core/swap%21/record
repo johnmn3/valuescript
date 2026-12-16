@@ -5,7 +5,7 @@ span sha256:ccfdeff104697f92fda53a69527fea153b47943cbc2589b0fa4a1049f9bbff01 498
 module meta meta.wasm sha256:53e057597f0a757bb4dc2535983871be3ed90f81ff579f98f9fb7fa3bc43194f 1093 kind=0
 module fn fn.wasm sha256:6fa139c29839d920149508740003815789cc829d193da33f7e45f92d392c9a57 534 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:42f45ae9a882e5bdd226243518a36816600ffcb80323e7b19949172c25e043ee 571 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:f985e2781ada0424f74c8592884d27a58b5b7d95f53be9131738818659feae37 660 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:5c8a64ccdcc25df42a1a947d44aebce38a7f337a814a49b4edf30bd1a261e3b4 739 kind=1 arity=68
 leaf meta 0 "cohost.core/swap!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn.2 1 "lookup-value"
 leaf fn.2 2 "vs.core/rt-vec-lit"
 leaf fn.2 3 "apply"
 layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

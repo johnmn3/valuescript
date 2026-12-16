@@ -3,7 +3,7 @@ name cohost.io/read-line-chars!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:3196aaf86877ef454d6aac7ff01741ba4c8518bbf1d29528dfbbe50ccbadb870 569
 module meta meta.wasm sha256:0535715b4923e48767569c6471c78f663baef8c96327557632e9f9370ac011ee 974 kind=0
-module fn fn.wasm sha256:a8e8f193e61640e77066eaf05fcdc136906277760191a2cdcbecf9f5ef738bcd 1613 kind=1 arity=65
+module fn fn.wasm sha256:285c62fce387f31729833f3ed46c9bde5a9272d7b2f0fb9ca4e2f4a3ac017cf6 1621 kind=1 arity=65
 leaf meta 0 "cohost.io/read-line-chars!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ inline cohost.io/lb-append!
 inline cohost.io/lb-str
 inline cohost.io/line-buffer
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

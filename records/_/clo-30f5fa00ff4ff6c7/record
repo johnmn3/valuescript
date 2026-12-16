@@ -2,7 +2,7 @@ vs-record 1
 name clo-30f5fa00ff4ff6c7
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
-module clo-30f5fa00ff4ff6c7 clo-30f5fa00ff4ff6c7.wasm sha256:a2169869b54648e15f53ccf6b8040314917dbeb5f4c3ffcb9e39f5646b363dbe 3653 kind=1 cid=clo-30f5fa00ff4ff6c7 capc=2 argc=3 arity=69
+module clo-30f5fa00ff4ff6c7 clo-30f5fa00ff4ff6c7.wasm sha256:a9680713127df68ae14e575b4706cf53a8011a0dd309970f30ad6ffdfb4f1f34 3388 kind=1 cid=clo-30f5fa00ff4ff6c7 capc=2 argc=3 arity=69
 leaf clo-30f5fa00ff4ff6c7 0 "("
 leaf clo-30f5fa00ff4ff6c7 1 "contains?"
 leaf clo-30f5fa00ff4ff6c7 2 "-"
@@ -14,10 +14,10 @@ leaf clo-30f5fa00ff4ff6c7 7 "vs.core/rt-lng-bits"
 leaf clo-30f5fa00ff4ff6c7 8 "0"
 leaf clo-30f5fa00ff4ff6c7 9 "vs.core/rt-count-raw"
 leaf clo-30f5fa00ff4ff6c7 10 "vs.core/char-count"
-leaf clo-30f5fa00ff4ff6c7 11 "vs.core/num-sub"
-leaf clo-30f5fa00ff4ff6c7 12 "str"
-leaf clo-30f5fa00ff4ff6c7 13 "lookup-value"
-leaf clo-30f5fa00ff4ff6c7 14 "repeat"
-leaf clo-30f5fa00ff4ff6c7 15 "apply"
+leaf clo-30f5fa00ff4ff6c7 11 "str"
+leaf clo-30f5fa00ff4ff6c7 12 "lookup-value"
+leaf clo-30f5fa00ff4ff6c7 13 "repeat"
+leaf clo-30f5fa00ff4ff6c7 14 "apply"
+leaf clo-30f5fa00ff4ff6c7 15 "vs.core/num-sub"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

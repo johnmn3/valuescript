@@ -7,7 +7,7 @@ module fn fn.wasm sha256:7323104b72a66372866968a1ed6ab539faa84df0d3fe943dd41dcd8
 module fn.1 fn.1.wasm sha256:17ba6a5572ecdedd80cfbd6d861bf4b37c6b1b445ae2494ac17b3109413a4d20 1750 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:74d0fa5baa853bc81f376f7a67a11b5dd685d98403cdd025a2d7d30590b3068b 480 kind=1 arity=65
 module fn.3 fn.3.wasm sha256:29583bf8e7d147c5098caa118ea00bd94e4b8473d9f5420e67084f5eedd9110e 542 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:1fcf8db46482be1b41223b0132bf4168214465548eca9c51684414d6f61944ab 1277 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:55d3a9ee0d3b9e2c2112ce5bc525f49ff8635ea4e1060174da9573954f89039a 1356 kind=1 arity=68
 leaf meta 0 "cohost.shim/layer-read+string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ leaf fn.4 7 "cohost.adapter/ex*"
 leaf fn.4 8 "throw-error"
 leaf fn.4 9 "vs.core/rt-vec-lit"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

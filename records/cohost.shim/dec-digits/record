@@ -3,7 +3,7 @@ name cohost.shim/dec-digits
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:448b9c2e8f51bbe3a2978553ee1872c9710fc84a194ab6c368ab6de177e7974f 746
 module meta meta.wasm sha256:efd49f7dd01f48ed3930b71808eb27e8b700ed02d0191c5c12c2be739ebf102f 987 kind=0
-module fn fn.wasm sha256:1b0bb3ecd40c22d7bea49dd846beda1efebd261d8dd64b42925e159fa9f548bf 5236 kind=1 arity=65
+module fn fn.wasm sha256:20d2c2c7a6278d10857fdb593dc5af3c86e1e655c8d8b442693e84a3257196ca 4492 kind=1 arity=65
 leaf meta 0 "cohost.shim/dec-digits"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,14 +48,13 @@ leaf fn 22 "unreduced"
 leaf fn 23 "identity"
 leaf fn 24 "vs.core/rt-range-parts"
 leaf fn 25 "vs.core/num-long"
-leaf fn 26 "vs.core/num-mul"
-leaf fn 27 "vs.core/num-add"
-leaf fn 28 "seq"
-leaf fn 29 "first"
-leaf fn 30 "next"
-leaf fn 31 "clo-03dfd14950a315c3"
-leaf fn 32 "reverse"
-leaf fn 33 "take-while"
-leaf fn 34 "vs.core/num-sub"
+leaf fn 26 "seq"
+leaf fn 27 "first"
+leaf fn 28 "next"
+leaf fn 29 "clo-03dfd14950a315c3"
+leaf fn 30 "reverse"
+leaf fn 31 "take-while"
+leaf fn 32 "vs.core/num-add"
+leaf fn 33 "vs.core/num-sub"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

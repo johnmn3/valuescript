@@ -3,7 +3,7 @@ name cohost.sql/connection?
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:d9bd318c65e43d6ce431f24e41addb349ce998099e7119b055b4e02b9a36d0b0 45
 module meta meta.wasm sha256:991528a9f22cfe7e0a16dd80d4deb2623ec13f61700ea5193ec504fdb8c138a7 736 kind=0
-module fn fn.wasm sha256:1a41493d5534b77bebf54676cd77d3fc0817969d255a4790a20b7d146d499aee 711 kind=1 arity=65
+module fn fn.wasm sha256:f56b1bbc0cc4a32ede652695570c531650462f596830f2ba82f788b20f45ad25 719 kind=1 arity=65
 leaf meta 0 "cohost.sql/connection?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "vs.core/num-equals"
 inline cohost.sql/kind?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

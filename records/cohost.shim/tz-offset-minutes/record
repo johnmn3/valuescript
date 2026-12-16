@@ -3,7 +3,7 @@ name cohost.shim/tz-offset-minutes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:17e55d22244b4b8820e2bf9fd06f7b42a26e6ef296d41487be1da86507e7d6d7 70
 module meta meta.wasm sha256:77f3ee35b49d8fcc28c288ea4e65f77fe6cf0d3f27d1ac776aebbd2da24405c5 811 kind=0
-module fn fn.wasm sha256:03ad06c179e6fbefdf31b2aff06e5a6d6fff6f61e3160b01a1efb2bbaf5ca9e4 779 kind=1 arity=65
+module fn fn.wasm sha256:8c242028c447bc351ccfc088492db70048ec1ba7d12d6efaae39dba2ac3a4a8b 787 kind=1 arity=65
 leaf meta 0 "cohost.shim/tz-offset-minutes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "vs.core/rt-get-door"
 leaf fn 7 "vs.core/prog--get--2"
 inline cohost.shim/tzval?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

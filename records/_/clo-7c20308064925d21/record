@@ -2,7 +2,7 @@ vs-record 1
 name clo-7c20308064925d21
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 3510
-module clo-7c20308064925d21 clo-7c20308064925d21.wasm sha256:d98d728f6b26c6dc38d01c2379d6e3d036907c694005ad6aede13e463078c09e 4407 kind=1 cid=clo-7c20308064925d21 capc=2 argc=0 arity=66
+module clo-7c20308064925d21 clo-7c20308064925d21.wasm sha256:12f6d7b886c853084d88c89fba8237863a870b784ddb7127d7caa50b1a5df845 3644 kind=1 cid=clo-7c20308064925d21 capc=2 argc=0 arity=66
 leaf clo-7c20308064925d21 0 "vs.core/rt-indexed?"
 leaf clo-7c20308064925d21 1 "vs.core/rt-count-raw"
 leaf clo-7c20308064925d21 2 "vs.core/char-count"
@@ -15,13 +15,10 @@ leaf clo-7c20308064925d21 8 "contains?"
 leaf clo-7c20308064925d21 9 "reduced"
 leaf clo-7c20308064925d21 10 "reduced?"
 leaf clo-7c20308064925d21 11 "unreduced"
-leaf clo-7c20308064925d21 12 "vs.core/num-inc"
-leaf clo-7c20308064925d21 13 "vs.core/rt-range-parts"
-leaf clo-7c20308064925d21 14 "vs.core/num-long"
-leaf clo-7c20308064925d21 15 "vs.core/num-mul"
-leaf clo-7c20308064925d21 16 "vs.core/num-add"
-leaf clo-7c20308064925d21 17 "seq"
-leaf clo-7c20308064925d21 18 "first"
-leaf clo-7c20308064925d21 19 "next"
+leaf clo-7c20308064925d21 12 "vs.core/rt-range-parts"
+leaf clo-7c20308064925d21 13 "vs.core/num-long"
+leaf clo-7c20308064925d21 14 "seq"
+leaf clo-7c20308064925d21 15 "first"
+leaf clo-7c20308064925d21 16 "next"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

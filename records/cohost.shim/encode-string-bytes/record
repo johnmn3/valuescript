@@ -3,7 +3,7 @@ name cohost.shim/encode-string-bytes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:21e743c0faa30249b912b5c4acce057dc20dd5a133ae4ba641004aff449a3a5f 706
 module meta meta.wasm sha256:50f910a4ed0a1074241f3f354ad89d3cd5e749974cd1b832d63afe6d9bc59f6b 927 kind=0
-module fn fn.wasm sha256:9bdef1d6a27bf88935ba617bf29c8cf3d17f8b074f34adad0d3b05ca822f2696 11708 kind=1 arity=66
+module fn fn.wasm sha256:7a7382b1c9a43f9e26622796f6028675f6aa796f5d26d773b611d3c0fb1f04dc 12724 kind=1 arity=66
 leaf meta 0 "cohost.shim/encode-string-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,8 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "UTF-8"
+leaf fn 0 "UTF-8"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "cohost.shim/code-of"
 leaf fn 4 "make-fn-value"
@@ -38,10 +38,10 @@ leaf fn 11 "next"
 leaf fn 12 "conj"
 leaf fn 13 "vs.core/rt-supersede"
 leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "vs.core/num-le"
-leaf fn 17 "second"
-leaf fn 18 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "second"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-add"
 leaf fn 19 "nnext"
 leaf fn 20 "UTF-16"
 leaf fn 21 "UTF-16BE"
@@ -66,4 +66,4 @@ leaf fn 39 "throw-error"
 leaf fn 40 "vs.core/rt-str2-door"
 inline cohost.shim/encode-utf8-bytes
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

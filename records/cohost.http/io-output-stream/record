@@ -3,7 +3,7 @@ name cohost.http/io-output-stream
 source vendor/cohost/src/cohost/http.cljc
 span sha256:540f81e5d3a5c0ba63c0b70e068bb54748ade635f2ce54be4c18e23a29ce223b 279
 module meta meta.wasm sha256:6efbd5a6e994f0956dbd18d5a65070fbf2189f6cefa2ad0ceded23eda68c7d48 928 kind=0
-module fn fn.wasm sha256:f0188338b271636f4abe522332f0e95e3049b2987039df7a7fa29b61dc434e57 1308 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:0cb2a958869545ab3dd3ef18abfe43036cac935d81e073e261725c21c40b9d2c 1316 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.http/io-output-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 16 "throw-error"
 inline cohost.http/cannot-open
 inline cohost.http/is?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

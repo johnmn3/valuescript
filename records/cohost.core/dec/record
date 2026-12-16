@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/dec
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:90152950fa53a7d88271d28806fb7dbdf42f2a5ec493b1fa3999fa2a5e57dbb5 404
-module meta meta.wasm sha256:78a1aed96fbcfbb60bbb58b19d23a54db410f03eca360b79daa5e19617577643 969 kind=0
+module meta meta.wasm sha256:ec6e248d11af62f8ac1406bd73b0c29e3f8bbb691adab3408904b9e7dba5daaf 969 kind=0
 module fn fn.wasm sha256:fc403b7925a914ea10eb0ac3d097d39af5ec5cc92c731f587efc949b43a2cdc7 502 kind=1 arity=65
 leaf meta 0 "cohost.core/dec"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a number one less than num. Does not auto-promote\x0a  longs, will throw on overflow. See also: dec'"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-7910de13fcb216f9"
+leaf meta 15 "clo-75c930f2189b2db8"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.2"
 leaf meta 18 "merge"
@@ -27,4 +27,4 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-dec"
 leaf fn 1 "lookup-value"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

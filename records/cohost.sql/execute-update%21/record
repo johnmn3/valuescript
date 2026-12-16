@@ -3,7 +3,7 @@ name cohost.sql/execute-update!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:ca93cc47c60e68b93ef0ddcfae33c39bfb677c9749daa715cbf1fc98d5ae94f2 129
 module meta meta.wasm sha256:9238b9d468cdf587bba641c594760d4a700daa2fd0b5fa1217c17a3b7a6c7a43 798 kind=0
-module fn fn.wasm sha256:6a2609012b76bf803aa9cc252d8aac4aed2d436c5d5dfdee10ec8a1ae716d277 909 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:51d73fa998a07e0281474a4544f6e1f4c0c2394ca0ead83bce5359aa001884ec 917 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.sql/execute-update!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 9 "deref"
 leaf fn 10 "\x02:update-count"
 leaf fn 11 "vs.core/num-max"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

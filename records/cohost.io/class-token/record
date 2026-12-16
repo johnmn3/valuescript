@@ -3,7 +3,7 @@ name cohost.io/class-token
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9a8315968401f06b41055d2e201bc5f1f69e55604e87dc8362c741af85840019 46
 module meta meta.wasm sha256:9f4e07b3bdc94a8887e849543d7d178a37cadd4a6d31b33601a7407b655640b4 734 kind=0
-module fn fn.wasm sha256:dd3d9e73395541312f495e0ec46bb9ff067e96875fab9f554912272ad208cc7e 2535 kind=1 arity=65
+module fn fn.wasm sha256:f3511aaa7b5b551f1bd4fe31979f412c8a92e13ad05d34487be66cd9307df1dc 2543 kind=1 arity=65
 leaf meta 0 "cohost.io/class-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 19 "vs.core/prog--get--2"
 leaf fn 20 "\x02:kind"
 inline cohost.io/kind-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

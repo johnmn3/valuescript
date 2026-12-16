@@ -5,7 +5,7 @@ span sha256:7b07a512f5fca7c6602ae1a38ba7094913834c8bf3bc8079778fd852f6d1edfe 246
 module meta meta.wasm sha256:1fbf8ef6e2634ae9fe4027eda67885fc83909af782f109a8bdd0e4db7833ad1a 804 kind=0
 module value value.wasm sha256:d724b756b06cf72a7f500c278e545b765ee7f7954f5a6292e695ce4842010e2c 521 kind=2
 module meta.1 meta.1.wasm sha256:686ad74def33683959c4e1a11a2cd87df7d1923a024a0a5e134510edc9e57558 704 kind=0
-module fn fn.wasm sha256:d16d2b4b644a2ce2910550817fe081568bd0d3a56651dad2f60dc48f17da6219 1008 kind=1 arity=65
+module fn fn.wasm sha256:ff8e3c1cb3cd9e81d0ccf36a7133137457ca0e117742dffd1f9317731556af48 1016 kind=1 arity=65
 leaf meta 0 "cohost.io/read-char-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 9 "cohost.io/reader-advance!"
 leaf fn 10 "vs.core/rt-nth-door"
 leaf fn 11 "vs.core/prog--nth--2"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

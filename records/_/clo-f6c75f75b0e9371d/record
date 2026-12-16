@@ -2,7 +2,7 @@ vs-record 1
 name clo-f6c75f75b0e9371d
 source vendor/cohost/src/cohost/http.cljc
 span sha256:d260def18e0e722d3fc56aa5a258967b242fa6d5ec81cdce4f98a58d824608ed 503
-module clo-f6c75f75b0e9371d clo-f6c75f75b0e9371d.wasm sha256:f1df827c7b5299e9f72e40ee6b7af1dae002095f6ae977a4974a0c49c1f34081 747 kind=1 cid=clo-f6c75f75b0e9371d capc=1 argc=1 arity=66
+module clo-f6c75f75b0e9371d clo-f6c75f75b0e9371d.wasm sha256:7fd8439c0ad58135f3983b0b4cbb6e8cc9f42c6597d60a9eea798ed1677a9f49 755 kind=1 cid=clo-f6c75f75b0e9371d capc=1 argc=1 arity=66
 leaf clo-f6c75f75b0e9371d 0 "\x02:out"
 leaf clo-f6c75f75b0e9371d 1 "assoc"
 leaf clo-f6c75f75b0e9371d 2 "GET"
@@ -12,4 +12,4 @@ leaf clo-f6c75f75b0e9371d 5 "vs.core/prog--get--2"
 leaf clo-f6c75f75b0e9371d 6 "vs.core/num-equals"
 leaf clo-f6c75f75b0e9371d 7 "POST"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

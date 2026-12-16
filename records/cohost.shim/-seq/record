@@ -3,8 +3,8 @@ name cohost.shim/-seq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:320ac8305c8350b89d5d90869935392c61714dc4daab8494d9f940939dce558b 1053
 module meta meta.wasm sha256:acb9080ed08772001f25c31f7f7b9e072b4629cdf2da9b6c3edae401c08ddcd7 484 kind=0
-module fn fn.wasm sha256:7a5464675302f6fd9b34a2bb1c259e69f60f6592489879fad196ce5424bd2ab3 2549 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0878f4f018f3b91ab7cb8670a77d2a255e065443ee4d8a78a77aeb66b9684b7f 3001 kind=1 arity=66
+module fn fn.wasm sha256:735eb67ce49d443edfe34ad69f14230291d1f868d11b83e0e7b112bc8263439a 2557 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:fea0ba0851fb2ac143c797909df16f8de9bd1b8e2e5807a35e4b680ac9f57f1f 3009 kind=1 arity=66
 leaf meta 0 "cohost.shim/-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -66,4 +66,4 @@ inline cohost.memory/eve-backed?
 inline cohost.memory/transient-class-token
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

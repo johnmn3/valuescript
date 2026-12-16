@@ -5,7 +5,7 @@ span sha256:0d3c841ee35b7dcb24e8638ad1d09c3c6eeceedf9b3f3d1bfbbb537d37bd79c5 112
 module meta meta.wasm sha256:c94918c9f024c08c62ce42987ed1e4bc922a1d30c90dbf05de936ea2f21cda39 907 kind=0
 module value value.wasm sha256:158b09251ab92ff62284d2a1885d4da8db2ff618e0ac6e93c93c67cea771ed94 515 kind=2
 module meta.1 meta.1.wasm sha256:cde7f6316985ce79ad29af528f451a4ef399ece82cc0456e29731d2cb77db04e 692 kind=0
-module fn fn.wasm sha256:39a6d04cda790fe07de85043cfc331bf90f995d090555236bcf7d7d61e43959e 7310 kind=1 arity=66
+module fn fn.wasm sha256:8dc5ab678b0e18be6a0f2b42a34be8806ef5901e484b451161b1b983bf45ec0c 7318 kind=1 arity=66
 leaf meta 0 "cohost.scan/resolve*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -92,4 +92,4 @@ inline cohost.scan/string-end
 inline cohost.scan/token-end
 inline cohost.scan/ws?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

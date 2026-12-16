@@ -3,7 +3,7 @@ name cohost.shim/RT-canSeq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:78181d72f71f148b597a73f5369945df46425277dc11d2bb1038fcec3405b5d3 341
 module meta meta.wasm sha256:eef37ffb8c7fb94606ab7e1d734d3f37081e0846421c5d6a9c396182565ffd71 489 kind=0
-module fn fn.wasm sha256:6570f72028f3dca0a085dcf590a464e272af2399aab20fc356ab4ef3c94af02b 4590 kind=1 arity=65
+module fn fn.wasm sha256:9b1daf4f9b6b3a9b6d3a7307e38f238a63c3bbdde4da96e62c98fd5d8789171b 4598 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-canSeq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -48,4 +48,4 @@ inline cohost.adapter/mlist?
 inline cohost.adapter/seqable?*
 inline cohost.shim/builtin?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

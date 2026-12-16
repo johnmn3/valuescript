@@ -3,7 +3,7 @@ name cohost.shim/-count
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:cec517537d903763fcf57141622c1bd56458d7ed1d65843fa8fa8e78e62f3aca 172
 module meta meta.wasm sha256:c8826abd3d791ad610cfa7040708af703be61c3ad151d833ea995a8e04cf2627 486 kind=0
-module fn fn.wasm sha256:2b46c5081bed5c917a7b6a9d75c59d56d4c0476dd6e71b98e199308d523de3ec 2551 kind=1 arity=65
+module fn fn.wasm sha256:785d2076b6a33853dea6abaf2d7582b5411bc5c9eaea4cbf503fa370028f3c74 2559 kind=1 arity=65
 leaf meta 0 "cohost.shim/-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -46,4 +46,4 @@ inline cohost.adapter/mlist?
 inline cohost.memory/t-count
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

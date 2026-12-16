@@ -3,7 +3,7 @@ name cohost.adapter/generic-error-message
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:e5e99c451c70e215e795ec03226d7dc5620c4672fec9ccaf85ef1b5a35898ee5 379
 module meta meta.wasm sha256:7ff22d80f46ed28ace47d1fecb697b4e61be625b225306600aab7c7a77fa2925 824 kind=0
-module fn fn.wasm sha256:6d9c1eb98548767b5345e5c6fadb5825876080a353ec75a88271c63da165e3e5 3134 kind=1 arity=65
+module fn fn.wasm sha256:28f29918c4f84d677bf4e5b75c2acdded3fde0d75e5fc5a18db1867286374f7b 2958 kind=1 arity=65
 leaf meta 0 "cohost.adapter/generic-error-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,19 +21,17 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "ex-cause"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-inc"
-leaf fn 3 "clo-a6b17293263c6093"
-leaf fn 4 "ex-message"
-leaf fn 5 "str"
-leaf fn 6 "vs.core/rt-count-raw"
-leaf fn 7 "vs.core/char-count"
-leaf fn 8 "vs.core/rt-text-subs3"
-leaf fn 9 " ..."
-leaf fn 10 "vs.core/rt-str2-door"
-leaf fn 11 "vs.core/prog--str--2"
-leaf fn 12 "identical?"
-leaf fn 13 "  (outer: "
-leaf fn 14 ")"
+leaf fn 1 "clo-a6b17293263c6093"
+leaf fn 2 "ex-message"
+leaf fn 3 "str"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 " ..."
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "identical?"
+leaf fn 11 "  (outer: "
+leaf fn 12 ")"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

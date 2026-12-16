@@ -2,7 +2,7 @@ vs-record 1
 name clo-f46e0bb91e244d85
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:830474753de57fef51bb5137b45fc39f54c2d155204908c13e76134f06bac6ed 933
-module clo-f46e0bb91e244d85 clo-f46e0bb91e244d85.wasm sha256:77ddc05de26779aae553f3afa9c5199b099968440fa21cd35a7039aa9469360d 1070 kind=1 cid=clo-f46e0bb91e244d85 capc=1 argc=1 arity=66
+module clo-f46e0bb91e244d85 clo-f46e0bb91e244d85.wasm sha256:9b221a5ebb327d05e7dcad75f6f741d8a53ea65e64612ff92ff9cd4b482fb7de 1078 kind=1 cid=clo-f46e0bb91e244d85 capc=1 argc=1 arity=66
 leaf clo-f46e0bb91e244d85 0 "vs.core/rt-nth-door"
 leaf clo-f46e0bb91e244d85 1 "vs.core/prog--nth--2"
 leaf clo-f46e0bb91e244d85 2 "vs.core/num-bnot"
@@ -12,4 +12,4 @@ leaf clo-f46e0bb91e244d85 5 "cohost.shim/RT-charCast"
 leaf clo-f46e0bb91e244d85 6 "lookup-value"
 leaf clo-f46e0bb91e244d85 7 "str"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

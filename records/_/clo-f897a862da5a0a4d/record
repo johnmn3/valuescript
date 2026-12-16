@@ -2,7 +2,7 @@ vs-record 1
 name clo-f897a862da5a0a4d
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b341f99d0268b0030124cb2880502c15ea238335f1efbb95b86fcc2e779bd244 477
-module clo-f897a862da5a0a4d clo-f897a862da5a0a4d.wasm sha256:2368e3f3218e0e74222e8cc30a20c206da563c3010ceff394d4b9e11e5cda7ae 1886 kind=1 cid=clo-f897a862da5a0a4d capc=1 argc=2 arity=67
+module clo-f897a862da5a0a4d clo-f897a862da5a0a4d.wasm sha256:cbc34c7b6de209042082ff50efc6a469fb24004a05480cb99ed04efb914bbbb3 1894 kind=1 cid=clo-f897a862da5a0a4d capc=1 argc=2 arity=67
 leaf clo-f897a862da5a0a4d 0 "nth"
 leaf clo-f897a862da5a0a4d 1 "cohost.adapter/installed"
 leaf clo-f897a862da5a0a4d 2 "lookup-value"
@@ -24,4 +24,4 @@ leaf clo-f897a862da5a0a4d 17 "\x02:capability"
 leaf clo-f897a862da5a0a4d 18 "vs.core/num-inc"
 leaf clo-f897a862da5a0a4d 19 "cohost.shim/locals-ns"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

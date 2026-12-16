@@ -3,7 +3,7 @@ name cohost.http/read-char!
 source vendor/cohost/src/cohost/http.cljc
 span sha256:2e9d63c8011e2137a2636656e79f2bed7b611bef785917d76a3c13d0ff53530a 312
 module meta meta.wasm sha256:1c019cbfb65b7a3cd749057e44151085f449a5a3fd545e55fdfb3470d54878d2 913 kind=0
-module fn fn.wasm sha256:cff74b13075ae5dea4f8a710170a8c8c75cc0799a4015698e1c935a16f214186 1240 kind=1 arity=65
+module fn fn.wasm sha256:0a6ba4415291652e85628c35c074cdfadf37492b5ba5a0deebc72c230f25b34f 1248 kind=1 arity=65
 leaf meta 0 "cohost.http/read-char!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 15 "vs.core/num-inc"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 17 "vs.core/rt-text-subs3"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

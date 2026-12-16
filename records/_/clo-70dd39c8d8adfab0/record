@@ -2,11 +2,11 @@ vs-record 1
 name clo-70dd39c8d8adfab0
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:370d438c55b3d3bb07d4f732c6e5c5594cdd008d8cbf51577963941a7623ad8f 329
-module clo-70dd39c8d8adfab0 clo-70dd39c8d8adfab0.wasm sha256:dbda748360d6aa4638a88a037ca838e7b2eca0aa05d3f66e35228f627ef78ca9 664 kind=1 cid=clo-70dd39c8d8adfab0 capc=1 argc=1 arity=66
+module clo-70dd39c8d8adfab0 clo-70dd39c8d8adfab0.wasm sha256:53d2e5efe983a9f504a824b93675ee31abcea427b2109ae34590d803be0973a8 672 kind=1 cid=clo-70dd39c8d8adfab0 capc=1 argc=1 arity=66
 leaf clo-70dd39c8d8adfab0 0 "cohost.shim/h-char-code"
 leaf clo-70dd39c8d8adfab0 1 "lookup-value"
 leaf clo-70dd39c8d8adfab0 2 "vs.core/rt-nth-door"
 leaf clo-70dd39c8d8adfab0 3 "vs.core/prog--nth--2"
 leaf clo-70dd39c8d8adfab0 4 "vs.core/num-le"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

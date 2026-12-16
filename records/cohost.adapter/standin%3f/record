@@ -3,7 +3,7 @@ name cohost.adapter/standin?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:7accc6f4786b92a398a499568b2b33821a8636b12ecd9642914f7fa730268a06 70
 module meta meta.wasm sha256:6e1b836b228a32c3f0339e04b391e07a6b1fa8130dcccb088e2661c7cc882182 753 kind=0
-module fn fn.wasm sha256:a06a39c80b7b066c303fb6834fb0a3eab29b315669adcd2fdf77ae2b3df02122 712 kind=1 arity=66
+module fn fn.wasm sha256:3648ae7f0ac6130578c0ff729ed76cda3de7fe81c0b9f1847879b44866ee20d6 720 kind=1 arity=66
 leaf meta 0 "cohost.adapter/standin?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 2 "vs.core/rt-get-door"
 leaf fn 3 "vs.core/prog--get--2"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=f85f387dd511fc85db8b139040fec4bc71cdcb1b0a601778544bd82b5d337972,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

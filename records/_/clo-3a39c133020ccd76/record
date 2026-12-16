@@ -2,7 +2,7 @@ vs-record 1
 name clo-3a39c133020ccd76
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
-module clo-3a39c133020ccd76 clo-3a39c133020ccd76.wasm sha256:ee375aea6b494168bcfd8c0f3174b3e069f82d0f69a8da6e1b5708a01224f4df 1271 kind=1 cid=clo-3a39c133020ccd76 capc=1 argc=1 arity=66
+module clo-3a39c133020ccd76 clo-3a39c133020ccd76.wasm sha256:0309376a76191900829f09719e8a31e543360e5687dbe9a8315ef602cdabdb32 1279 kind=1 cid=clo-3a39c133020ccd76 capc=1 argc=1 arity=66
 leaf clo-3a39c133020ccd76 0 "vs.core/num-equals"
 leaf clo-3a39c133020ccd76 1 "name"
 leaf clo-3a39c133020ccd76 2 "cohost.shim/h-index-of"
@@ -16,4 +16,4 @@ leaf clo-3a39c133020ccd76 9 "cohost.shim/h-upper-case"
 leaf clo-3a39c133020ccd76 10 "cohost.shim/interface-class-tokens"
 leaf clo-3a39c133020ccd76 11 "contains?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

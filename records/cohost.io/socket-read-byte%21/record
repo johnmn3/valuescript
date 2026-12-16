@@ -3,7 +3,7 @@ name cohost.io/socket-read-byte!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:5033e4bac1a3ed8994f8f8e190c583fe5e72e5ed6f39b842e27e276a590c767f 463
 module meta meta.wasm sha256:88aba4bd1ea5626705ddf750c7b3d0f4d7023865a3eeda5d53ef77004e2f3d3f 852 kind=0
-module fn fn.wasm sha256:86aad75453155f77c499f2dfc318a46205d030b8f1f94cca426786cb64b32fbb 3743 kind=1 arity=65
+module fn fn.wasm sha256:509d94e10f6d6072fedfa245d16c3f5212c1a083395901350b4e33e1068b36a1 3751 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-read-byte!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ leaf fn 37 "vs.core/rt-drop-own"
 inline cohost.io/state-of
 inline cohost.io/wait-brief!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

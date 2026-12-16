@@ -2,9 +2,9 @@ vs-record 1
 name clo-1bb70f2d51103851
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:c951440a333a0841eef10751b0dbaa35fb00bcb8ec40f47725f21b0ad81200bf 100
-module clo-1bb70f2d51103851 clo-1bb70f2d51103851.wasm sha256:abbc2383c0e23d1ba4b72a2baed21be8faad4375aa0886fa87db77377d79dadc 648 kind=1 cid=clo-1bb70f2d51103851 capc=2 argc=1 arity=67
+module clo-1bb70f2d51103851 clo-1bb70f2d51103851.wasm sha256:bcdc9ba393ece1e84af25c4d8bf95fcad94f8c27a957ea42c207683b58c8adcc 656 kind=1 cid=clo-1bb70f2d51103851 capc=2 argc=1 arity=67
 leaf clo-1bb70f2d51103851 0 "vs.core/rt-get-door"
 leaf clo-1bb70f2d51103851 1 "vs.core/prog--get--2"
 leaf clo-1bb70f2d51103851 2 "vs.core/num-equals"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

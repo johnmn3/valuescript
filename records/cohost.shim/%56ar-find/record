@@ -3,7 +3,7 @@ name cohost.shim/Var-find
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:453683c6f0c2ece93ce979616d1980b15140975a5cce7576047591883d58f691 1292
 module meta meta.wasm sha256:a5e8a72439e1104956b26300c7fe739ee1d5b942a07f83aa26735f22bac9a3ab 488 kind=0
-module fn fn.wasm sha256:a7fa6658159eb2bade74eb54e6ebed9dffc417a9beb9f4a576b55170323be3e9 5131 kind=1 arity=65
+module fn fn.wasm sha256:d78df3319a5a7f8f71723ddc4cdc318d73ce667ddfc2a81bd43868db10f9dee6 5139 kind=1 arity=65
 leaf meta 0 "cohost.shim/Var-find"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -45,4 +45,4 @@ inline cohost.adapter/ns-name*
 inline cohost.adapter/var-ns
 inline cohost.shim/host-fn
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

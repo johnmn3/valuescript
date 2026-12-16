@@ -5,7 +5,7 @@ span sha256:f73c7f2542616bb99725bc81bb5756e980630ec123607f46acbae1648d0022a5 344
 module meta meta.wasm sha256:d22084833913e9fdc5e3f7c1ff51040b17826b42840935f0f1b201ca405c36b4 953 kind=0
 module fn fn.wasm sha256:5b7ba754dd83fe9b09ba5e49de6b98e699b783fe82a2eae0c1d2b45f2584c11c 496 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:7b99f3f4408fa4f3b9ce671c9379dac90e4fc44bf25226db79045a9acd14e678 3131 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:b5d59bcf995f058e5849978853819cf20906ffd122fa67616af42e7d855c8d07 2980 kind=1 arity=66
 leaf meta 0 "cohost.core/conj!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -51,25 +51,24 @@ leaf fn.2 19 "cohost.shim/short-name-extra"
 leaf fn.2 20 "name"
 leaf fn.2 21 "vs.core/rt-count-raw"
 leaf fn.2 22 "vs.core/char-count"
-leaf fn.2 23 "vs.core/rt-lng-bits"
-leaf fn.2 24 "vs.core/num-dec"
-leaf fn.2 25 "."
-leaf fn.2 26 "vs.core/rt-nth-door"
-leaf fn.2 27 "vs.core/prog--nth--2"
-leaf fn.2 28 "str"
-leaf fn.2 29 "vs.core/num-equals"
-leaf fn.2 30 "java.lang."
-leaf fn.2 31 "vs.core/rt-str2-door"
-leaf fn.2 32 "vs.core/prog--str--2"
-leaf fn.2 33 "symbol"
-leaf fn.2 34 "vs.core/rt-win-open"
-leaf fn.2 35 "vs.core/rt-win-q1"
-leaf fn.2 36 "vs.core/rt-win-q2"
-leaf fn.2 37 "assoc"
-leaf fn.2 38 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.2 39 "cohost.adapter/ex*"
-leaf fn.2 40 "throw-error"
+leaf fn.2 23 "."
+leaf fn.2 24 "vs.core/rt-lng-bits"
+leaf fn.2 25 "vs.core/rt-nth-door"
+leaf fn.2 26 "vs.core/prog--nth--2"
+leaf fn.2 27 "str"
+leaf fn.2 28 "vs.core/num-equals"
+leaf fn.2 29 "java.lang."
+leaf fn.2 30 "vs.core/rt-str2-door"
+leaf fn.2 31 "vs.core/prog--str--2"
+leaf fn.2 32 "symbol"
+leaf fn.2 33 "vs.core/rt-win-open"
+leaf fn.2 34 "vs.core/rt-win-q1"
+leaf fn.2 35 "vs.core/rt-win-q2"
+leaf fn.2 36 "assoc"
+leaf fn.2 37 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.2 38 "cohost.adapter/ex*"
+leaf fn.2 39 "throw-error"
 inline cohost.core/cast$clojure_lang_ITransientCollection
 inline cohost.core/transient
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

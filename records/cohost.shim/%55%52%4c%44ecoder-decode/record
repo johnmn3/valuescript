@@ -1,12 +1,10 @@
 vs-record 1
 name cohost.shim/URLDecoder-decode
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:d7a5691e2490810abed3855f91e977e9c57390d3f12d84023ef39956aa48c265 51
+span sha256:45b6248da0163685c199c30d06a1c16c81743433c718052cf9af6656ced685ea 1214
 module meta meta.wasm sha256:0d3f7a95ccc2cb66b9832345a956552b7ec0cf6b3e8c0049681ad7e90ae79d8b 497 kind=0
 module fn fn.wasm sha256:36c7e6ab720e2d357294f489f4176ec285b2835cda59cd432e6aec984c96291e 471 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:6ab857f03797a84d9deaee75ce33f1ab0866802278214b053b5f1f4b58c9ec26 6130 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:a46d44b5c1882a3df695164169ddf3070fc01bb342fc65fc29f70108176c46ba 478 kind=1 arity=66
-module meta.1 meta.1.wasm sha256:0d3f7a95ccc2cb66b9832345a956552b7ec0cf6b3e8c0049681ad7e90ae79d8b 497 kind=0
+module fn.1 fn.1.wasm sha256:3abbdecf42299a1735c3a6b404cbc022406ec16590147dbc6c5e52919d7f6f0d 5604 kind=1 arity=66
 leaf meta 0 "cohost.shim/URLDecoder-decode"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -43,20 +41,19 @@ leaf fn.1 27 "vs.core/prog--nth--2"
 leaf fn.1 28 "number?"
 leaf fn.1 29 "cohost.shim/h-char-code"
 leaf fn.1 30 "=="
-leaf fn.1 31 "vs.core/num-inc"
-leaf fn.1 32 "vs.core/num-le"
-leaf fn.1 33 "vs.core/num-sub"
-leaf fn.1 34 "vs.core/num-add"
-leaf fn.1 35 "vs.core/num-ge"
-leaf fn.1 36 "vs.core/num-bnot"
-leaf fn.1 37 "conj"
-leaf fn.1 38 "\x01java.lang.IllegalArgumentException"
-leaf fn.1 39 "URLDecoder: Illegal trailing escape (%) pattern"
-leaf fn.1 40 " "
-leaf fn.1 41 "cohost.shim/RT-charCast"
-leaf fn.2 0 "cohost.shim/url-decode"
-leaf meta.1 0 "cohost.shim/URLDecoder-decode"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "vs.core/prog-h-def-var!"
+leaf fn.1 31 "vs.core/num-le"
+leaf fn.1 32 "vs.core/num-sub"
+leaf fn.1 33 "vs.core/num-add"
+leaf fn.1 34 "vs.core/num-ge"
+leaf fn.1 35 "vs.core/num-bnot"
+leaf fn.1 36 "conj"
+leaf fn.1 37 "\x01java.lang.IllegalArgumentException"
+leaf fn.1 38 "URLDecoder: Illegal trailing escape (%) pattern"
+leaf fn.1 39 " "
+leaf fn.1 40 "cohost.shim/RT-charCast"
+inline cohost.shim/char-str
+inline cohost.shim/code-of
+inline cohost.shim/hex-val
+inline cohost.shim/need-charset
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

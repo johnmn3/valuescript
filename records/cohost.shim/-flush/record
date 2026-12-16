@@ -3,7 +3,7 @@ name cohost.shim/-flush
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0b1df4dbf2707fa8121d06a187c2ae8e33bc0ed7ad2f0314366142314ec29666 181
 module meta meta.wasm sha256:00e3836694904aaf508a917f0ea6fe508217e013cf6059a3fa13d16d0143d68f 486 kind=0
-module fn fn.wasm sha256:bb45ce11522b491460745f6f41f485b09e19a9c91e66a82e5135293736d9005a 5677 kind=1 arity=65
+module fn fn.wasm sha256:dcace096875afa5717e877c87dba95725717de6ad13fda4e438e3cce1c41fc8e 5685 kind=1 arity=65
 leaf meta 0 "cohost.shim/-flush"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -54,4 +54,4 @@ inline cohost.io/flush-output!
 inline cohost.io/output-stream-value?
 inline cohost.io/writer-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

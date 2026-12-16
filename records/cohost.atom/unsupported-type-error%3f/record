@@ -3,7 +3,7 @@ name cohost.atom/unsupported-type-error?
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:7263228aa7febec50d69763dd5f567fc18bb81b4ec84c3005ea30749aabc0ed2 144
 module meta meta.wasm sha256:810edfab9c02c985b92c096a3b702bfdcd3e9633bb294dc226639e708b1ec66c 822 kind=0
-module fn fn.wasm sha256:ffb1bed26501f9174acf550ffe4aea23f4fcb538c583bb2063496b959f76acdd 2575 kind=1 arity=65
+module fn fn.wasm sha256:2e6af007e12b00ef2f8098b890d487763bdaeb558ce4bd2eebe20f68de012c15 2583 kind=1 arity=65
 leaf meta 0 "cohost.atom/unsupported-type-error?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 20 "vs.core/num-neg?"
 inline cohost.adapter/error-message
 inline cohost.adapter/index-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

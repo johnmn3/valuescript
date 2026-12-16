@@ -3,7 +3,7 @@ name cohost.atom/publish-refused-error?
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:7b51242915fe5def8316c29e7f7c58059b64ab0fa54246d137ff99fd2c1ce483 468
 module meta meta.wasm sha256:3549d4f19de85dfd04d070c65300ae03a6cb10c154f12762b28fc7cf6a4c59ff 1093 kind=0
-module fn fn.wasm sha256:7327909b70e640a464c0065e4c1e17b69a4b785d8d8f01d0770bd636b5797b05 3477 kind=1 arity=65
+module fn fn.wasm sha256:a202a80477a7cb9ccfab35e2e446bf41483b9a41614134fdec1697730350bb2e 3485 kind=1 arity=65
 leaf meta 0 "cohost.atom/publish-refused-error?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 21 "different slab domain"
 inline cohost.adapter/error-message
 inline cohost.adapter/index-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

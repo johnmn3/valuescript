@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:3bcac816c18b6f0c3d1c6661fe637947316712ca864500676c3ed4a3446547d4 605
 module meta meta.wasm sha256:d102cedb16124b640e9ea61effd80bda09420ef09eaf2426425c1421fa09313f 1033 kind=0
 module fn fn.wasm sha256:fa6958410d59a0a637585c36d5abbaf45e0db775de2f7ea2fe2b30a1aace9d7f 508 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:7f6625a5cddae9281b124c753d0375fbf76031b0f7d5d487cce1af60945277f7 5407 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a40d40462d22d9685d21af04bc545134e15a3aaa7fd6ad1b5c5606ad261d9b16 5256 kind=1 arity=66
 leaf meta 0 "cohost.core/ancestors"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -67,34 +67,33 @@ leaf fn.1 36 "cohost.shim/short-name-extra"
 leaf fn.1 37 "name"
 leaf fn.1 38 "vs.core/rt-count-raw"
 leaf fn.1 39 "vs.core/char-count"
-leaf fn.1 40 "vs.core/rt-lng-bits"
-leaf fn.1 41 "vs.core/num-dec"
-leaf fn.1 42 "."
-leaf fn.1 43 "vs.core/rt-nth-door"
-leaf fn.1 44 "vs.core/prog--nth--2"
-leaf fn.1 45 "str"
-leaf fn.1 46 "vs.core/num-equals"
-leaf fn.1 47 "java.lang."
-leaf fn.1 48 "vs.core/rt-str2-door"
-leaf fn.1 49 "vs.core/prog--str--2"
-leaf fn.1 50 "symbol"
-leaf fn.1 51 "vs.core/rt-win-open"
-leaf fn.1 52 "vs.core/rt-win-q1"
-leaf fn.1 53 "vs.core/rt-win-q2"
-leaf fn.1 54 "assoc"
-leaf fn.1 55 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 56 "vs.core/rt-setof-own"
-leaf fn.1 57 "cohost.core/set"
-leaf fn.1 58 "cohost.core/seq"
-leaf fn.1 59 "cohost.core/into1"
-leaf fn.1 60 "make-fn-value"
-leaf fn.1 61 "cohost.core/cons"
-leaf fn.1 62 "cohost.core/map"
-leaf fn.1 63 "clo-510ff4d53ff4dae3"
-leaf fn.1 64 "cohost.core/reduce1"
+leaf fn.1 40 "."
+leaf fn.1 41 "vs.core/rt-lng-bits"
+leaf fn.1 42 "vs.core/rt-nth-door"
+leaf fn.1 43 "vs.core/prog--nth--2"
+leaf fn.1 44 "str"
+leaf fn.1 45 "vs.core/num-equals"
+leaf fn.1 46 "java.lang."
+leaf fn.1 47 "vs.core/rt-str2-door"
+leaf fn.1 48 "vs.core/prog--str--2"
+leaf fn.1 49 "symbol"
+leaf fn.1 50 "vs.core/rt-win-open"
+leaf fn.1 51 "vs.core/rt-win-q1"
+leaf fn.1 52 "vs.core/rt-win-q2"
+leaf fn.1 53 "assoc"
+leaf fn.1 54 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 55 "vs.core/rt-setof-own"
+leaf fn.1 56 "cohost.core/set"
+leaf fn.1 57 "cohost.core/seq"
+leaf fn.1 58 "cohost.core/into1"
+leaf fn.1 59 "make-fn-value"
+leaf fn.1 60 "cohost.core/cons"
+leaf fn.1 61 "cohost.core/map"
+leaf fn.1 62 "clo-510ff4d53ff4dae3"
+leaf fn.1 63 "cohost.core/reduce1"
 inline cohost.core/class?
 inline cohost.core/get
 inline cohost.core/not-empty
 inline cohost.core/supers
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

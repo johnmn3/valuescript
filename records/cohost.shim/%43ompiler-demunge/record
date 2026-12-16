@@ -3,7 +3,7 @@ name cohost.shim/Compiler-demunge
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4fd166dce961ed3c7fae46cbe3944187b1a5b346638a4dc306257cc99d56a5f3 391
 module meta meta.wasm sha256:0f49510369fc8042a783caf481d99ce0143a4dd0dfa973a378fc9a2ead56cdb0 496 kind=0
-module fn fn.wasm sha256:a84133eeaca4b6d93d50cc39f1866a8754a968890f9256921032c3c3205bb893 1555 kind=1 arity=65
+module fn fn.wasm sha256:e9669b94f89a5d843198c6c390344a0b61f600f73425e63dd24cd7494e13b105 1563 kind=1 arity=65
 leaf meta 0 "cohost.shim/Compiler-demunge"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -28,4 +28,4 @@ leaf fn 17 "vs.core/prog--conj!--2"
 leaf fn 18 "vs.core/num-inc"
 leaf fn 19 "vs.core/rt-text-subs3"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

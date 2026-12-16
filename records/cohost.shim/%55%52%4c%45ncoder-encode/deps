@@ -10,7 +10,6 @@ cohost.shim/code-of
 cohost.shim/encode-string-bytes
 cohost.shim/hex-digits
 cohost.shim/need-charset
-cohost.shim/url-encode
 cohost.shim/url-safe-char?
 conj!
 first

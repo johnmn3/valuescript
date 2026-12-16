@@ -2,17 +2,17 @@ vs-record 1
 name clo-c8e0c24f727989bd
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:94202ac264c052e84b9d7f2f5f4fac3bb672c3a7ef15e74ce9838914e11fd534 66
-module clo-c8e0c24f727989bd clo-c8e0c24f727989bd.wasm sha256:d5e8934135621d12799f66247755b2d0ea26e00e1ce7f4cc1d8ad7f713873754 1529 kind=1 cid=clo-c8e0c24f727989bd capc=0 argc=2 arity=66
+module clo-c8e0c24f727989bd clo-c8e0c24f727989bd.wasm sha256:e2cf3db2dc40cc6cc4830698dc4de1f9c74b9cb91cc252d4655051e6afc9bf7a 1435 kind=1 cid=clo-c8e0c24f727989bd capc=0 argc=2 arity=66
 leaf clo-c8e0c24f727989bd 0 "vs.core/rt-lng-bits"
-leaf clo-c8e0c24f727989bd 1 "vs.core/num-add"
-leaf clo-c8e0c24f727989bd 2 "cohost.shim/long-min"
-leaf clo-c8e0c24f727989bd 3 "lookup-value"
-leaf clo-c8e0c24f727989bd 4 "vs.core/num-lt"
-leaf clo-c8e0c24f727989bd 5 "cohost.shim/long-max"
-leaf clo-c8e0c24f727989bd 6 "vs.core/num-gt"
-leaf clo-c8e0c24f727989bd 7 "\x01java.lang.ArithmeticException"
-leaf clo-c8e0c24f727989bd 8 "long overflow"
-leaf clo-c8e0c24f727989bd 9 "cohost.adapter/ex*"
-leaf clo-c8e0c24f727989bd 10 "throw-error"
+leaf clo-c8e0c24f727989bd 1 "cohost.shim/long-min"
+leaf clo-c8e0c24f727989bd 2 "lookup-value"
+leaf clo-c8e0c24f727989bd 3 "vs.core/num-lt"
+leaf clo-c8e0c24f727989bd 4 "cohost.shim/long-max"
+leaf clo-c8e0c24f727989bd 5 "vs.core/num-gt"
+leaf clo-c8e0c24f727989bd 6 "\x01java.lang.ArithmeticException"
+leaf clo-c8e0c24f727989bd 7 "long overflow"
+leaf clo-c8e0c24f727989bd 8 "cohost.adapter/ex*"
+leaf clo-c8e0c24f727989bd 9 "throw-error"
+leaf clo-c8e0c24f727989bd 10 "vs.core/num-add"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

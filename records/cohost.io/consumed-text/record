@@ -3,7 +3,7 @@ name cohost.io/consumed-text
 source vendor/cohost/src/cohost/io.cljc
 span sha256:076bcf4aac4c19124f2448cac8d3403cb9144dc40c3d362e89439a11275622a6 345
 module meta meta.wasm sha256:177d0fa834e6e45a35238eac53d9ab9d133ad575ad3c201c2ff9c97b3fc37e11 959 kind=0
-module fn fn.wasm sha256:4b9294d0244b03be95d992d4a9f15ad28dd6aae1239f2f8561e953dc98e2b427 1107 kind=1 arity=65
+module fn fn.wasm sha256:36d4d4c19344e370ee1f63a36948dcff40884af83aaaed038c48d8d68cb47c3f 1115 kind=1 arity=65
 leaf meta 0 "cohost.io/consumed-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 12 "vs.core/rt-text-subs3"
 inline cohost.io/state-of
 inline cohost.io/under-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

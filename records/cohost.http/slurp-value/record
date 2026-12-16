@@ -3,7 +3,7 @@ name cohost.http/slurp-value
 source vendor/cohost/src/cohost/http.cljc
 span sha256:e9580a184006e68a502a5f64c80437799eaf6fc449b819e8ce9817201788666a 503
 module meta meta.wasm sha256:f2df8f57c177e4a7a8f1f54b7937850c47f54f080d33e8042b481d8a9813f7d2 1034 kind=0
-module fn fn.wasm sha256:4829e3c8d42b2e909d4a0d025c85095c3eca057662d378fac31235bbb706c55e 5967 kind=1 arity=65
+module fn fn.wasm sha256:91ea9baa09e04d37f134ae7cb22a869036304af7176a8a075e284b550a13c8bc 5975 kind=1 arity=65
 leaf meta 0 "cohost.http/slurp-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -80,4 +80,4 @@ inline cohost.http/stream->text
 inline cohost.http/stream-drain!
 inline cohost.http/uri->url
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/thread.cljc
 span sha256:c131fa5650b92001163856afc835834bf3201c58b4d2069f53c50423f9ee6020 579
 module meta meta.wasm sha256:e175c724adf6b42b33b1af469d63f0931fc9a381521ec6296ee2a9cdd133b1b7 919 kind=0
 module fn fn.wasm sha256:a1f5b8dbe21ebceefb59a84841679ef3628c8d266f64a09fc8c2e0ae0dd0e762 477 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e3bf127b4546f6fabb4083a4cb8222aeb7ce9b26aa1eb5cf7e005efeeb2a67cd 8216 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:0ef66ee25a39ed36ff198381b9f3d05cf4dcb14e7d6fe370ae3a45587866890e 8224 kind=1 arity=66
 leaf meta 0 "cohost.thread/await-latch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ inline cohost.adapter/doorbell-wait
 inline cohost.thread/long-ms
 inline cohost.thread/now-ms
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

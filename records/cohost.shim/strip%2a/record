@@ -3,7 +3,7 @@ name cohost.shim/strip*
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:013f0513b759bcea59c2bb286a04c7acafdc675e1b739945caa978ce64c9f17c 301
 module meta meta.wasm sha256:8c9d647f637f59de4640a0a5f7fa4413955828568b4dfe3433193c911b1c663d 821 kind=0
-module fn fn.wasm sha256:1b978589b69414ea3a584afd958fd62fbcba997c77d5c97656439f402db75e3a 2379 kind=1 arity=67
+module fn fn.wasm sha256:677de5fe961f50b1627020a0ad97ba8acc5293281470c4553240a67ccbe31c5f 2138 kind=1 arity=67
 leaf meta 0 "cohost.shim/strip*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,10 +35,8 @@ leaf fn 9 "lookup-value"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/rt-nth-door"
 leaf fn 12 "vs.core/prog--nth--2"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "vs.core/num-gt"
-leaf fn 15 "vs.core/num-dec"
-leaf fn 16 "vs.core/rt-text-subs3"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "vs.core/rt-text-subs3"
 inline cohost.shim/nn
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -9,7 +9,6 @@ cohost.shim/code-of
 cohost.shim/decode-bytes
 cohost.shim/hex-val
 cohost.shim/need-charset
-cohost.shim/url-decode
 conj
 persistent!
 seq

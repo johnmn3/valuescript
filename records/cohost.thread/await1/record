@@ -3,7 +3,7 @@ name cohost.thread/await1
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:59a954ec1102867d6a20e6a36e1304b16322868dd409c7263b609246eaef149e 401
 module meta meta.wasm sha256:0a8e1c224f8e5ee9229e7258bf3d05f9a00403ea85b34b1187ff7dcc3f1e1b20 916 kind=0
-module fn fn.wasm sha256:3f7db98d0320f03adc4216856e21316b0b063b6a1adbaf132938e740092f3416 2472 kind=1 arity=65
+module fn fn.wasm sha256:8495fc5f255f5fbf04879d37d350d8321afac19099d906947ec017aa571a26ef 2480 kind=1 arity=65
 leaf meta 0 "cohost.thread/await1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ leaf fn 40 "cohost.thread/kick!"
 inline cohost.thread/enqueue-action!
 inline cohost.thread/new-latch
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -3,7 +3,7 @@ name cohost.scan/line-starts
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:3c76931e59793310e956fb60aed22351387437cecb6bb7c64d3a1bec98b0a5c0 170
 module meta meta.wasm sha256:54fe69233226c7814061c5104241ae775a16e814365b3ed2ea1625e3692da6b6 801 kind=0
-module fn fn.wasm sha256:9e5e5f77f9d31d3d5d3c348db283c9afb69c62a1b99ac85697289c1c89126006 1242 kind=1 arity=65
+module fn fn.wasm sha256:c106cbd25c868e4f0ebdbe6052c065e1b1d79827c6492eb6080d48ee070ba664 1091 kind=1 arity=65
 leaf meta 0 "cohost.scan/line-starts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,12 +23,11 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "\x04\x0a"
-leaf fn 6 "vs.core/rt-nth-door"
-leaf fn 7 "vs.core/prog--nth--2"
-leaf fn 8 "vs.core/num-equals"
-leaf fn 9 "conj"
+leaf fn 3 "\x04\x0a"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "conj"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

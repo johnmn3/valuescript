@@ -3,7 +3,7 @@ name cohost.shim/RT-aset
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:33c98eb37574be96498cd9799b2cab0e67ccf1f6a786c7f1da1b59377253d6c3 46
 module meta meta.wasm sha256:f8ba49feebc0ab16763623eb19402563a49882f16d8b82314bd54ca2ab0c352b 487 kind=0
-module fn fn.wasm sha256:b3e733e7eadf120933d9350e9d5898d184971c043a048de9c2d4ab06d66b4728 2058 kind=1 arity=67
+module fn fn.wasm sha256:8c9c86250b974a4cd609bd259ab53774d5ffa6ec9772b3e8f36f3998a1f79747 2066 kind=1 arity=67
 leaf meta 0 "cohost.shim/RT-aset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -23,4 +23,4 @@ leaf fn 12 "cohost.adapter/ex*"
 leaf fn 13 "throw-error"
 inline cohost.shim/Array-set
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

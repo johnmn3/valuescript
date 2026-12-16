@@ -3,7 +3,7 @@ name cohost.http/parse
 source vendor/cohost/src/cohost/http.cljc
 span sha256:37f693a2db085434377c7e2e7a467d24a3c7a6daefa4c84d86063d207e8bf659 342
 module meta meta.wasm sha256:ecf49feb0934fa94a0a6b8604780862070c401396b94a7341dfee4021190137f 786 kind=0
-module fn fn.wasm sha256:9cc11fde869472ee130d085edf8f48e021d0fdb9e5ababc1fc5edcf90b2fdd47 2616 kind=1 arity=65
+module fn fn.wasm sha256:1cde567686115b0a2331910f1fdd5ffe4fc56bdd75091cc591dc66294b2b2ac7 2624 kind=1 arity=65
 leaf meta 0 "cohost.http/parse"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ leaf fn 29 "\x02:fragment"
 leaf fn 30 "\x02:raw"
 inline cohost.adapter/parse-long*
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

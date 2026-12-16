@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/num
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7f32628ee1cb8d8f3522fc2d97201f47234473df2889c29a700e2f3d98894046 239
-module meta meta.wasm sha256:98952b76912d042acf33a0e252f6f81c3878a753bee3f93a055ed4926bc76513 880 kind=0
-module fn fn.wasm sha256:dfcd3b0c5bdba0b8d53e0cdb70e639339e05c47c409d7e1ac459bac40e2ca949 2853 kind=1 arity=65
+module meta meta.wasm sha256:8cb5a3d7fc3042f784ccc2c354a854789bb339795197fedabcb45d2b82f396e7 880 kind=0
+module fn fn.wasm sha256:0bd5a9beff076b4a227c2aeda16cf742919bf14d9be7723513d459199c8e1e99 2702 kind=1 arity=65
 leaf meta 0 "cohost.core/num"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to Number"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-f33deda5ea4edd3a"
+leaf meta 15 "clo-f8190aa0cf90d04b"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -46,24 +46,23 @@ leaf fn 18 "cohost.shim/short-name-extra"
 leaf fn 19 "name"
 leaf fn 20 "vs.core/rt-count-raw"
 leaf fn 21 "vs.core/char-count"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.core/num-dec"
-leaf fn 24 "."
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "str"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "java.lang."
-leaf fn 30 "vs.core/rt-str2-door"
-leaf fn 31 "vs.core/prog--str--2"
-leaf fn 32 "symbol"
-leaf fn 33 "vs.core/rt-win-open"
-leaf fn 34 "vs.core/rt-win-q1"
-leaf fn 35 "vs.core/rt-win-q2"
-leaf fn 36 "assoc"
-leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 38 "cohost.adapter/ex*"
-leaf fn 39 "throw-error"
+leaf fn 22 "."
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/rt-nth-door"
+leaf fn 25 "vs.core/prog--nth--2"
+leaf fn 26 "str"
+leaf fn 27 "vs.core/num-equals"
+leaf fn 28 "java.lang."
+leaf fn 29 "vs.core/rt-str2-door"
+leaf fn 30 "vs.core/prog--str--2"
+leaf fn 31 "symbol"
+leaf fn 32 "vs.core/rt-win-open"
+leaf fn 33 "vs.core/rt-win-q1"
+leaf fn 34 "vs.core/rt-win-q2"
+leaf fn 35 "assoc"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 37 "cohost.adapter/ex*"
+leaf fn 38 "throw-error"
 inline cohost.shim/Numbers-num
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

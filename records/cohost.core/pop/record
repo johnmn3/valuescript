@@ -3,7 +3,7 @@ name cohost.core/pop
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:cbee22d5a43ecce98d590363cb6dec0f9dc4a23f06daacb882eb44c39115b08c 349
 module meta meta.wasm sha256:ffed584d82a93c6e56851e3de3ec61c0215ffb9eec5caf098cc6daba1e9a61e9 1017 kind=0
-module fn fn.wasm sha256:5a6f65a1400347345b37a6e6732f4ba3c63ae4c6b60d40fa5b71b88b71cc855f 2563 kind=1 arity=65
+module fn fn.wasm sha256:01e6c608477121370d4b947642e0773a4a2dc99a74a185df4fc8268db17c1e9d 2571 kind=1 arity=65
 leaf meta 0 "cohost.core/pop"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 22 "throw-error"
 leaf fn 23 "pop"
 inline cohost.shim/RT-pop
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

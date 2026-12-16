@@ -3,7 +3,7 @@ name cohost.sql/rs-next!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:73df0c9291f5d6611e592bfc641d3256960beedb5e0c4d1a228a6f1533d5e2fb 117
 module meta meta.wasm sha256:f1ceb2cf15d954f72664a7250ddc501ecffb682dba88d17febdbcaf742804d2e 731 kind=0
-module fn fn.wasm sha256:e3ed30cd7597c9d0bb68f73944924a826d2f8843064bce69c4bc6ca0040eb0b5 934 kind=1 arity=65
+module fn fn.wasm sha256:a5c523f57d864c9daeea75dd83b117eadfd00d9c35432403a9c3c70e27f718be 942 kind=1 arity=65
 leaf meta 0 "cohost.sql/rs-next!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 12 "\x02:rows"
 leaf fn 13 "vs.core/char-count"
 leaf fn 14 "vs.core/num-lt"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

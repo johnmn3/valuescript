@@ -3,7 +3,7 @@ name cohost.http/stream->text
 source vendor/cohost/src/cohost/http.cljc
 span sha256:01651bddfd9362d0112cad9e6c4ae6597ea260a3a44afb7e617258e85b24bba5 193
 module meta meta.wasm sha256:fac4b221f586bcafdbd86d21838fcdb5e622e4840662912ab0a8210926d886fb 800 kind=0
-module fn fn.wasm sha256:dafb27f74047044f218a3a2fe9ea90e3d529908c7c8d0dfdc2761dec7a94ed2b 1626 kind=1 arity=65
+module fn fn.wasm sha256:c3f0f5cb9fa070433729e211c7c27ea8ffc20fb0b0a18be4349bc3c492d270cb 1634 kind=1 arity=65
 leaf meta 0 "cohost.http/stream->text"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 23 "throw-error"
 inline cohost.http/is?
 inline cohost.http/stream-drain!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

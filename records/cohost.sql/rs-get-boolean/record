@@ -3,7 +3,7 @@ name cohost.sql/rs-get-boolean
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:d15acd86a47c26cc17ee54a7fe73d9d10e70cd0371db8b070600a7a2b44d261f 137
 module meta meta.wasm sha256:1f9bd6481337be611efd8fc8328ee3bfe4e9833bece2d1be2b8e384c8b14879d 756 kind=0
-module fn fn.wasm sha256:0d728561242d21471307234cc74f959651e36d8b806056cbfd768f6d4cd3237d 950 kind=1 arity=66
+module fn fn.wasm sha256:fe5b22e1fd0664ca35afea34a8167ce23157527d4ebec9515e705c80be62e3b4 1322 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-get-boolean"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,11 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.sql/rs-get"
 leaf fn 1 "number?"
-leaf fn 2 "vs.core/num-not-equals"
-leaf fn 3 "boolean?"
-leaf fn 4 "true"
-leaf fn 5 "str"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-not-equals"
+leaf fn 4 "boolean?"
+leaf fn 5 "true"
+leaf fn 6 "str"
+leaf fn 7 "vs.core/num-equals"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

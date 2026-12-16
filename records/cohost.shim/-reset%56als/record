@@ -3,7 +3,7 @@ name cohost.shim/-resetVals
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b19f21a03f327ca9a310fa0b75417402aa75544b19ef2faf4067fc940e6ab44b 222
 module meta meta.wasm sha256:e9a439d55a6855795a2f949a094d275056e40c5981770f7c8f285bad50c5d1f6 490 kind=0
-module fn fn.wasm sha256:bc4732064cd31e2977646b6bf3d5f5f6e317cd27588be30a65e231c786741364 2093 kind=1 arity=66
+module fn fn.wasm sha256:810bfad00c8d62e7d7f563850a81a04029a6332337292c8a3d262d288085e834 2101 kind=1 arity=66
 leaf meta 0 "cohost.shim/-resetVals"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -27,4 +27,4 @@ leaf fn 16 "compare-and-set!"
 inline cohost.atom/atom-value?
 inline cohost.atom/reset-vals-atom!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

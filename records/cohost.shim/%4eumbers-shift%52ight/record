@@ -3,11 +3,11 @@ name cohost.shim/Numbers-shiftRight
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:34e971ae7c2475a0a34e39fd89fd4cb331c37d9d21f5b45caffb302705a7bdac 57
 module meta meta.wasm sha256:9a504b91592095ae60886e9db0003374c24b71a32b1f18761947392bc73fc837 498 kind=0
-module fn fn.wasm sha256:4d5599a997406d621783acd53b0ae52c2270c3c8aaaeda2765c2f71f95084acd 885 kind=1 arity=66
+module fn fn.wasm sha256:ba49f87f93a8a1579ecfe8c501ca4daae42e0625fb9465443543a5e4c050d09e 893 kind=1 arity=66
 leaf meta 0 "cohost.shim/Numbers-shiftRight"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

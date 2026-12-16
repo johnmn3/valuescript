@@ -3,7 +3,7 @@ name cohost.shim/cal-civil-from-days
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:db6d80fe85a10974001aae855bd12809a8b8ee6c6cdf9b740388fdad9e4e54d1 530
 module meta meta.wasm sha256:8ffb907ca47b2fe5933475a932a44c0d651711c32ace636304bbf66cfc8a9948 907 kind=0
-module fn fn.wasm sha256:06bf83a14d7e763e5ad2a2264c4fa2c9c934d1437f02938fd3aba8370be5ffdf 5299 kind=1 arity=65
+module fn fn.wasm sha256:6faec793dc895dee97ac5b44efcb62e54ef661ab761494fe3ca951507f54fa67 2834 kind=1 arity=65
 leaf meta 0 "cohost.shim/cal-civil-from-days"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,16 +23,16 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/num-rem"
-leaf fn 3 "vs.core/num-quot"
-leaf fn 4 "vs.core/num-dec"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "vs.core/num-neg?"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-le"
+leaf fn 1 "vs.core/num-rem"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-neg?"
+leaf fn 5 "vs.core/num-dec"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/num-inc"
 inline cohost.shim/cal-fdiv
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

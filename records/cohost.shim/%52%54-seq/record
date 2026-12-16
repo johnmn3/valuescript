@@ -3,7 +3,7 @@ name cohost.shim/RT-seq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:aa6eb8ca905b09759adc1a749373fce45eee99af79ca8412ac5f91ff6139e302 327
 module meta meta.wasm sha256:e56f9be8fc5cbcad33a2369b3a98b06edaf445ca74fd21b0067533ee079755c2 486 kind=0
-module fn fn.wasm sha256:7a5464675302f6fd9b34a2bb1c259e69f60f6592489879fad196ce5424bd2ab3 2549 kind=1 arity=65
+module fn fn.wasm sha256:735eb67ce49d443edfe34ad69f14230291d1f868d11b83e0e7b112bc8263439a 2557 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -34,4 +34,4 @@ leaf fn 23 "seq"
 inline cohost.memory/transient-class-token
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

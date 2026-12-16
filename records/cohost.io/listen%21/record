@@ -3,7 +3,7 @@ name cohost.io/listen!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2d2cfbc92c4764f765b6a1ed2866952b3c26cf8b5246ef168eff2b1858fecaf0 537
 module meta meta.wasm sha256:c3cd06efb0bbce42595a19de009ef4680ef6fbc6f6b0d327c4188019165b0121 837 kind=0
-module fn fn.wasm sha256:6a4e4a5de1f9f2f4f1e3be194cf484b7eceb14105642363dc04304ea6067132d 2133 kind=1 arity=65
+module fn fn.wasm sha256:5e281242eb00234346834793312167614f55e0bbea08fdb378e547992b744db5 2141 kind=1 arity=65
 leaf meta 0 "cohost.io/listen!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 24 "assoc"
 leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 26 "vs.core/num-zero?"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name clo-87ab8c10ff5df984
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:69ee95f7a6117a71a956b6fc9a88595b79b9ece4a7c06d024118a9aa1bc5a10b 926
-module clo-87ab8c10ff5df984 clo-87ab8c10ff5df984.wasm sha256:a089172c668adcb7ca2172a3d414aebcc1c9113ccc13c1154b15d493f9a98e41 2998 kind=1 cid=clo-87ab8c10ff5df984 capc=1 argc=1 arity=66
+module clo-87ab8c10ff5df984 clo-87ab8c10ff5df984.wasm sha256:ecac88e440889783206a064b32c3db5b5373e851db1501240fe29e0db9934a07 3006 kind=1 cid=clo-87ab8c10ff5df984 capc=1 argc=1 arity=66
 leaf clo-87ab8c10ff5df984 0 "cohost.shim/h-sorted?"
 leaf clo-87ab8c10ff5df984 1 "lookup-value"
 leaf clo-87ab8c10ff5df984 2 "map?"
@@ -33,4 +33,4 @@ leaf clo-87ab8c10ff5df984 26 "boolean"
 leaf clo-87ab8c10ff5df984 27 "seq"
 leaf clo-87ab8c10ff5df984 28 "reverse"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

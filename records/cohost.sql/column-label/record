@@ -3,7 +3,7 @@ name cohost.sql/column-label
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:99e33e783ad40e2180250323db203797e3491b231d51ad2f4042882e23fa4cff 214
 module meta meta.wasm sha256:546c21734d9858e7f0a6e63ab287824440dca67719a0f77f5184010c6e1d189c 811 kind=0
-module fn fn.wasm sha256:4992944ac93ea50d5a968ad321d255447aa6795b4d007f14634ee59895eb1731 2293 kind=1 arity=66
+module fn fn.wasm sha256:b708399399c4f662237dc35f74c741cf3e742ffe42439c751dc0348db50e1b81 2142 kind=1 arity=66
 leaf meta 0 "cohost.sql/column-label"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,24 +22,23 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-dec"
-leaf fn 3 "\x02:cols"
-leaf fn 4 "vs.core/rt-get-door"
-leaf fn 5 "vs.core/prog--get--2"
-leaf fn 6 "vs.core/rt-count-raw"
-leaf fn 7 "vs.core/char-count"
-leaf fn 8 "The column index is out of range: "
-leaf fn 9 "vs.core/rt-str2-door-l"
-leaf fn 10 "vs.core/prog--str--2"
-leaf fn 11 "\x01java.sql.SQLException"
-leaf fn 12 "str"
-leaf fn 13 "cohost.adapter/ex*"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/rt-nth-door"
-leaf fn 16 "vs.core/prog--nth--2"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/rt-str2-door"
+leaf fn 1 "\x02:cols"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "The column index is out of range: "
+leaf fn 7 "vs.core/rt-str2-door-l"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x01java.sql.SQLException"
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/rt-str2-door"
 inline cohost.sql/sql-error
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

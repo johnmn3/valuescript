@@ -3,8 +3,8 @@ name vacohost.core/dotimes
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:f5eb6cde1edceb4af099ffbb6c7a71b3134e336d591f7f68b5d94e050e1784db 1225 kind=1 arity=68
-module fn.1 fn.1.wasm sha256:3803cccb40491d5269eb772c70ed616e0f1439c85d490f9dd832d66836403b6e 2337 kind=1 arity=68
+module fn fn.wasm sha256:fef8f893c6395a5887cb9797be612c4a6a5668121202e2d9fd67e9feecc8b67d 1304 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:f0a7e990b23efb2b5942b18e44d1eb53525ec6d7c4e9f2e0b844d24cbfe795e7 2416 kind=1 arity=68
 leaf fn 0 "cohost.core/first"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/next"
@@ -57,4 +57,4 @@ leaf fn.1 32 "\x01cohost.core\x00<"
 leaf fn.1 33 "\x01recur"
 leaf fn.1 34 "\x01cohost.core\x00unchecked-inc"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

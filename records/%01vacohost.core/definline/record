@@ -3,7 +3,7 @@ name vacohost.core/definline
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:f18381eb939001d3920da5e07175246223dfe50962920876bfec8593908bb19c 1352 kind=1 arity=68
+module fn fn.wasm sha256:4566ffb89b957d71386d818b9a67acf59ec547dd40caf8451633ed55c791fa92 1431 kind=1 arity=68
 leaf fn 0 "cohost.core/comp"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/not"
@@ -27,4 +27,4 @@ leaf fn 19 "\x01var"
 leaf fn 20 "\x01cohost.core\x00assoc"
 leaf fn 21 "\x02:inline"
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -2,7 +2,7 @@ vs-record 1
 name clo-e2a537634f33e751
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8a65883cb7edb5620ece0cb0be107530fe9ac8c311662cf7d589ae9e3aaf2764 131
-module clo-e2a537634f33e751 clo-e2a537634f33e751.wasm sha256:03b347f1f1498a740b6ebc50fade3ff06689bb3e3e8d02b8080c4c6101208c51 3267 kind=1 cid=clo-e2a537634f33e751 capc=1 argc=0 arity=65
+module clo-e2a537634f33e751 clo-e2a537634f33e751.wasm sha256:f6d052b6163f2d8bf88e10be5870351845679b083bbf25ea0ad15c3280f06564 3275 kind=1 cid=clo-e2a537634f33e751 capc=1 argc=0 arity=65
 leaf clo-e2a537634f33e751 0 "\x02:cohost/kind"
 leaf clo-e2a537634f33e751 1 "\x02:cohost.thread/executor"
 leaf clo-e2a537634f33e751 2 "\x02:kind"
@@ -41,4 +41,4 @@ leaf clo-e2a537634f33e751 34 "\x02:shutdown"
 leaf clo-e2a537634f33e751 35 "\x02:bell"
 leaf clo-e2a537634f33e751 36 "vs.core/rt-vec-lit"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

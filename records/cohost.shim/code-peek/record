@@ -3,7 +3,7 @@ name cohost.shim/code-peek
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ae18bc631015fc09ae3580606bef010acf65c54933f23e7d6c0a54cafeecf2d9 103
 module meta meta.wasm sha256:032b971b76298fe2cdac0b8b0ec717a728ac8df5485367ff740bc8c4bb077fa3 796 kind=0
-module fn fn.wasm sha256:e89ec112f4e838f5c35a9c1dee9a71099633d141c5f33b1de29fb2e9b7bb5069 3254 kind=1 arity=65
+module fn fn.wasm sha256:34eb9d49ecfb4222a57c7aa487eb22daae3939210397f7c0f3cfe55debb39693 3262 kind=1 arity=65
 leaf meta 0 "cohost.shim/code-peek"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ leaf fn 35 "swap!"
 leaf fn 36 "vs.core/rt-drop-own"
 inline cohost.io/unread!
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

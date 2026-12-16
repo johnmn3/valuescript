@@ -3,7 +3,7 @@ name cohost.thread/release-pending-sends
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:bcf230ffd7061ee5a80d883d5bfb66f84f26ae632930ba2409cecc3f443a0b4d 345
 module meta meta.wasm sha256:3fc14a457eb57e7426dd57fcbe710a86b299eb5c307a52ab677b46ab51430c13 958 kind=0
-module fn fn.wasm sha256:da6ffe81f34dbc00b2e59f1d3cb449078c2ef7dca17714eda681ae9347468530 2238 kind=1 arity=64
+module fn fn.wasm sha256:21894b4f158e3e52d84a680544c192a09af269f2dbd6fd74eca86e42f7660042 2021 kind=1 arity=64
 leaf meta 0 "cohost.thread/release-pending-sends"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -45,7 +45,6 @@ leaf fn 21 "make-fn-value"
 leaf fn 22 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 23 "cohost.thread/kick!"
 leaf fn 24 "next"
-leaf fn 25 "vs.core/num-add"
 inline cohost.thread/release-held!
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

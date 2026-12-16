@@ -3,7 +3,7 @@ name cohost.shim/RT-dissoc
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4dba0a8035b8de199ff53d3a0e41068ba95c1eeba94f6f9a166081fc021f938c 852
 module meta meta.wasm sha256:3d498ac7364d872617133faa1f4825b1ca0868e22232b02528f398fff4ebffe3 489 kind=0
-module fn fn.wasm sha256:909d9f8612e6edcf89fa6830e8696278e00ce2289666163ea754d54b2a9c89be 2605 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:f7467c1502a80e1f976eb6a0e35b465721b1d183881c35de4586666a0fcb5412 2613 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/RT-dissoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -35,4 +35,4 @@ leaf fn 24 "apply"
 inline cohost.memory/transient-class-token
 inline cohost.shim/transient-value?
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

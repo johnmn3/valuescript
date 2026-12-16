@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:0a99df7fada94cf9a25773756325d616bc3b0eea4878b1ea7da633d106699b95 796
 module meta meta.wasm sha256:5af4b1e6fc3eeae1677ef5778fa15602509120196e3dcaef82d1f80a7237ec14 484 kind=0
 module fn fn.wasm sha256:00b3964900c2f44022bdf134b7f74044925b1934642827e10e3abe580fa94a6c 4545 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:67b895b84805c2c5fc9737d5fadab888adb9eb9b73d2511b96cafc96d7ec4171 1301 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:da93cb666b7ac0a5e7e53875b9dadc98b9184bee3b131a21fff60a6e925a7f26 1309 kind=1 arity=67
 leaf meta 0 "cohost.shim/-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -76,4 +76,4 @@ inline cohost.shim/gregcal?
 inline cohost.shim/h-atom?
 inline cohost.shim/tx-write!
 layout value collection
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

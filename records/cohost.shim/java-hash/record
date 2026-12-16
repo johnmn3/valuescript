@@ -5,7 +5,7 @@ span sha256:bc530e8f6b87b7f0721495cc5945e5b02ce24171a30b730e0f00bc95ee5e23df 327
 module meta meta.wasm sha256:dde51e69ffbe5d348ee29f7965092025c7119f3ae805b4871081a5fd73917241 906 kind=0
 module value value.wasm sha256:538e1fc082471be17e106b4025c08a86d38334b159eada845adeb706975653ab 516 kind=2
 module meta.1 meta.1.wasm sha256:553aa8f284c658e90562198bb43e7d01488f4a4b105a23cc320f228ae23e9506 694 kind=0
-module fn fn.wasm sha256:3a54b03fdf7de47c09b168467a185453a93e18e177ae1bf99aee61ec6763e219 2890 kind=1 arity=65
+module fn fn.wasm sha256:d36dcd72da1a0d6c7e8036b8e05ac8ffd7617d364b4aa35ef2dc051f4aaa7cdc 2523 kind=1 arity=65
 leaf meta 0 "cohost.shim/java-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,10 +45,10 @@ leaf fn 1 "clo-910d6ef17d852e6f"
 leaf fn 2 "reduce"
 leaf fn 3 "vs.core/num-integer?"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-sub"
-leaf fn 6 "hash"
-leaf fn 7 "vs.core/num-le"
-leaf fn 8 "vs.core/num-bnot"
+leaf fn 5 "hash"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.core/num-sub"
 inline cohost.shim/wrap32
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

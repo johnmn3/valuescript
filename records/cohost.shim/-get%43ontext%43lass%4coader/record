@@ -1,25 +1,21 @@
 vs-record 1
 name cohost.shim/-getContextClassLoader
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:0ecb48b92e6d859b427c1e2c3d1711c05f46c88465304c759521e7dd48e0134f 131
-module value value.wasm sha256:82897c671c1fb997c0b3cb606349a25b4f6e378aaa7ddabb93deb4c2b7c348fb 693 kind=2
-module meta meta.wasm sha256:efe32aafb52732425dc7985703dd57e552448f63100b78a51b285293c31f89be 499 kind=0
-module fn fn.wasm sha256:23570652233c754589f76271d8145b8dc7faa4d2d16faee037129a1d64beee26 469 kind=1 arity=65
-module meta.1 meta.1.wasm sha256:70d1b42563a6031c6b7b4b26c25ae138fa2ce0f5acb799957f6336428ed2d3db 502 kind=0
-leaf value 0 "cohost.shim/-getContextClassLoader"
-leaf value 1 "getContextClassLoader"
-leaf value 2 "\x02:cohost.thread/thread"
-leaf value 3 "clo-8ec063b236385f24"
-leaf value 4 "vs.core/rt-kvmap-own"
-leaf value 5 "cohost.shim/http-member"
-leaf value 6 "vs.core/rt-def-set!"
+span sha256:4f2f635ecd21f42b1d4dbf579098025ff1eb509b74027054ddbb9a23bf99ec72 173
+module meta meta.wasm sha256:70d1b42563a6031c6b7b4b26c25ae138fa2ce0f5acb799957f6336428ed2d3db 502 kind=0
+module fn fn.wasm sha256:7740edb7232a22258966487dc7860c38371ece13a9b2125171990fa40df89414 856 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getContextClassLoader"
-leaf meta 1 "vs.core/rt-var-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.io/class-loader"
-leaf fn 1 "lookup-value"
-leaf meta.1 0 "cohost.shim/-getContextClassLoader"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost.thread/thread"
+leaf fn 1 "\x02:cohost/kind"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "identical?"
+leaf fn 5 "cohost.shim/context-classloaders"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "cohost.io/class-loader"
+leaf fn 9 "vs.core/prog--get--3"
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

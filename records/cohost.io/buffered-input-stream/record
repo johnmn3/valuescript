@@ -3,7 +3,7 @@ name cohost.io/buffered-input-stream
 source vendor/cohost/src/cohost/io.cljc
 span sha256:15fb008a15384ab857a90dfd352d0053f6a2da4f13a12ff9c0cc19e94d4bd159 231
 module meta meta.wasm sha256:3b75af4a62b3845a88d08328e90f66ec526b39d6d659cc9fa1ff1493b3fe1b14 907 kind=0
-module fn fn.wasm sha256:6fe66b7088a13bda000c4b8eb3ebe68b94cbfbb184c97ddc07045fc014aff357 2728 kind=1 arity=65
+module fn fn.wasm sha256:59b315edf935d81d15221418846a6b1f9593e593feb70f482efd4f635a56f9b7 2736 kind=1 arity=65
 leaf meta 0 "cohost.io/buffered-input-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 24 "cohost.io/value"
 inline cohost.io/input-stream-value?
 inline cohost.io/state-of
 layout value
-minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
