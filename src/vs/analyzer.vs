@@ -29472,6 +29472,35 @@
 ;; 0 bodies changed, inference 100.4 s -> 43.2 s, and a one-line caller of ty-ready-in? (186 -> 59 predicates)
 ;; 1,260 ms -> 386 ms. With the twins: 2,345 -> 478, 600 -> 301, 12,054 -> 927, ty-ready-in? 11 predicates and its
 ;; caller 97 ms, 0 of 984 bodies changed.
+;; THE COUNTS (VS_TYPES_STAT=1; off by default). One line a definition as its inference ends:
+;;   VS_TYPES_STAT <name> fresh <variables made> inst <predicates copied from callees' summaries> gz <generalizations>
+;;   pend <pending predicates the largest one read> kept <of those, kept by the live cut> cyc <closed-set reads>
+;;   cycn <pending predicates those read> solve <solves of an unsettled state> imp <improvement passes>
+;;   impn <pending predicates those read> out <the summary's predicates>
+;; The session's T row has the definition's time; these say what the time was spent over.
+(def ty-stat-mode (atom 0))   ;; VS_TYPES_STAT read once: 0 unread · 1 off · 2 on
+(def ty-stat (atom nil))      ;; [inst gz pend kept cyc cycn solve imp impn] of the definition being inferred, nil when off
+(defn ty-stat? []
+  (let [m (deref ty-stat-mode)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_TYPES_STAT") "1")]
+        (reset! ty-stat-mode (if b 2 1))
+        b)
+      (= m 2))))
+(defn ty-stat-add! [i n]
+  (let [s (deref ty-stat)] (when (some? s) (reset! ty-stat (assoc s i (+ (nth s i) n))))))
+(defn ty-stat-gz! [pend kept]
+  (let [s (deref ty-stat)]
+    (when (some? s)
+      (reset! ty-stat (if (< (nth s 2) pend)
+                        (assoc (assoc (assoc s 1 (+ (nth s 1) 1)) 2 pend) 3 kept)
+                        (assoc s 1 (+ (nth s 1) 1)))))))
+(defn ty-stat-line! [name nf term]   ;; term: the summary's term (ty-scheme-out's second), nil where it has no predicates or none the reader lists
+  (let [s (deref ty-stat)]
+    (when (some? s)
+      (let [out (if (vector? term) (if (= (nth term 0) ":all") (count (nth term 2)) 0) 0)]
+        (println (str "VS_TYPES_STAT " name " fresh " nf " inst " (nth s 0) " gz " (nth s 1) " pend " (nth s 2) " kept " (nth s 3)
+                      " cyc " (nth s 4) " cycn " (nth s 5) " solve " (nth s 6) " imp " (nth s 7) " impn " (nth s 8) " out " out))))))
 (def ty-live-mode (atom 0))   ;; VS_TYPES_LIVE read once: 0 unread · 1 off · 2 on
 (defn ty-live? []
   (let [m (deref ty-live-mode)]
@@ -29936,6 +29965,7 @@
       ;; appended by plain conj: the linked builder serves no `into` value (TRIP!-into; MEASURED 2026-12-15, every session
       ;; form whose inference reached a `(swap! ty-preds into …)` here was an `E … 2 … into` row), and an append keeps ty-ss
       (when (< 0 (count ps))
+        (ty-stat-add! 0 (count ps))
         (reset! ty-preds (loop [i 0 acc (deref ty-preds)] (if (< i (count ps)) (recur (+ i 1) (conj acc (nth ps i))) acc))))
       [(ty-subst (nth t 3) m) (loop [i 0 acc []] (if (< i (count qv)) (recur (+ i 1) (conj acc (get m (nth qv i)))) acc)) ps])
     [t [] []]))
@@ -30624,6 +30654,8 @@
         fired (let [st (deref ty-ss)] (if (nil? st) {} (nth st 4)))
         pd (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get fired i)) (conj a i) a)) a))
         m (count pd)
+        _ (ty-stat-add! 4 1)
+        _ (ty-stat-add! 5 m)
         g (loop [k 0 ins {} outs {} mk {} wat {} cl {}]
             (if (< k m)
               (let [i (nth pd k)
@@ -30693,6 +30725,7 @@
 
 (defn ty-solve! []
   (when (not (ty-quiet?))
+    (ty-stat-add! 6 1)
     (when (if (ty-exact?)
             (ty-solve-all!)
             (loop [n 0]
@@ -30849,7 +30882,9 @@
 ;; ── improvement: a predicate's output is a function of its other positions, so two pending predicates equal but for
 ;; their outputs have one output (the functional-dependency improvement rule); the copy is then dropped as a repeat.
 (defn ty-improve-once! []   ;; -> how many pairs were merged
-  (let [sub (deref ty-sub) pend (ty-pend-view)]
+  (let [sub (deref ty-sub) pend (ty-pend-view)
+        _ (ty-stat-add! 7 1)
+        _ (ty-stat-add! 8 (count pend))]
     (if (< (count pend) 2)
       0
       (loop [i 0 seen {} n 0]   ;; seen: head and first input (when a leaf) -> [[the predicate without its output, the output] …]
@@ -30961,8 +30996,10 @@
 (defn ty-gz-live-ix [dd bvars]   ;; [ps vss] -> the indices (ascending) of the live predicates. One is dropped only where
   ;; firing it could bind nothing but its own output: that output is a bare variable it alone makes, which the
   ;; body lacks and no kept predicate reads. Kept from the start: one whose output is not a bare variable (fired, it is
-  ;; met with the answer and can bind what the inputs hold) or is a variable with a second maker (the two answers meet),
-  ;; and every pending call (the close resolves it against its callee, which binds its arguments too).
+  ;; met with the answer and can bind what the inputs hold; and one of ground output, which fired binds nothing, still
+  ;; gives its output to a caller's predicate of equal inputs through the improvement rule) or is a variable
+  ;; with a second maker (the two answers meet), and every pending call (the close resolves it against its callee,
+  ;; which binds its arguments too).
   (let [ps (nth dd 0) n (count ps)
         mk (loop [i 0 m {}]
              (if (< i n)
@@ -31133,12 +31170,17 @@
             pre (deref ty-gz-pre)
             dd0 (if (nil? pre) (ty-gz-dedupe sub (ty-pend)) (do (reset! ty-gz-pre nil) pre))
             bvars (ty-vars-walk body [])
-            tw (if (ty-live?) (ty-gz-twins dd0 bvars) [])]
+            ;; the live cut first, the twins among what it keeps: a live predicate reads only live makers' outputs, so the
+            ;; classes of the kept variables are the same with the dropped predicates there or not, and the refinement
+            ;; reads the survivors alone (MEASURED 2026-12-16, pair 648309cec2926fa5, toolchain/meter.vs with the switch
+            ;; on: 95 of 532 inference samples in ty-gz-twins over every pending predicate)
+            dd (if (ty-live?) (ty-gz-live dd0 bvars) dd0)
+            _ (ty-stat-gz! (count (nth dd0 0)) (count (nth dd 0)))
+            tw (if (ty-live?) (ty-gz-twins dd bvars) [])]
         (if (< 0 (count tw))
           (do (ty-gz-twins! tw)
               (ty-generalize body final))
-          (let [dd (if (ty-live?) (ty-gz-live dd0 bvars) dd0)
-                ps0 (nth dd 0) vss (nth dd 1)
+          (let [ps0 (nth dd 0) vss (nth dd 1)
                 occ (ty-gz-occ vss)
                 lv (ty-gz-levels bvars vss occ)
                 vl (nth lv 0)
@@ -31902,6 +31944,7 @@
           (let [c0 (deref ty-ctr) v0 (deref ty-ver)
                 cs (do (ty-set-state! {} [])
                        (reset! ty-live nil)
+                       (reset! ty-stat (if (ty-stat?) [0 0 0 0 0 0 0 0 0] nil))
                        (if (if (some? init) (= (.-op init) "fn") false) (ty-fn-cs name init proto) (ty-expr-cs init proto)))
                 live (deref ty-live)
                 res (if (nil? live) (ty-solve-entry cs) (do (reset! ty-live nil) (ty-solve-live live)))
@@ -31912,6 +31955,7 @@
             (ty-put! name entry)
             (reset! ty-frames (assoc (deref ty-frames) name frames))
             (when (ty-trace?) (println line))
+            (ty-stat-line! name (- (deref ty-ctr) c0) (nth res 2))
             (when (deref ty-memo-on)
               (reset! ty-memo {:name name :ver v0 :proto proto :entry entry :frames frames :line line :nf (- (deref ty-ctr) c0)}))
             1))))))
