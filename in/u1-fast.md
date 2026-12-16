@@ -554,3 +554,11 @@ needs from C: one ruling. Unit 1 (in/u1.md, 9:58 and 10:20 AM ET) is on the same
 - running: the copy probes on pair-c6 (a tighter read of bar 2's largest rows).
 - blocked: nothing
 - needs from C: "landed" for #17; and the ruling on bar 3's default texts.
+
+## 12:16 AM ET 2026-12-16 · claude/gallant-hamilton-s02kry @ 9b4cbe0257 (pushed)
+- step: after READY (b6f7e6b14d, the flip, measured on pair 6bd617d7716f9322). One more commit is on the branch, behind a switch that is off by default: 9b4cbe0257, VS_TYPES_LIVE=1. It changes no text and no cost unless the switch is set. C can land b6f7e6b14d or 9b4cbe0257; with the switch unset they compile the same.
+- moved: 9b4cbe0257 makes a definition's summary smaller, so a caller copies and solves less. Dev-image session, switch on against off: vs.analyzer/ty-ready-in? 186 pending predicates -> 11; a one-line caller of it 1,260 ms -> 97 ms; analyzer.vs's first 744 definitions 600 closed predicates -> 301; 0 of 984 bodies changed. Not yet measured on a pair.
+- moved: what it is for. On pair 6bd617d7 the 500-form probe has 0 rows over 50 ms, but the whole corpus has 223 of 17,831 (25.3 s of the 66.4 s inference adds), largest vs.toolchain.meter/inject +708 ms. A copy probe of jit_wasm.vs's heavy rows: 33 of 798 rows over 50 ms, largest +108 ms.
+- running: merging the base 3b599375a8e into the branch (two conflicts: cost-record-note! against u7's fix 2, and vsm_typing_test's counts; both sides kept). Then one pair of the merged tree, and on it: the 500-form probe, bar 2 over the whole corpus with the switch on and off, the mints as a concurrent pair, u7_one_inference_test and the u1 tests.
+- blocked: nothing.
+- needs from C: "landed" for #17 (I merged 3b599375a8e ahead of it; if the landed commit differs I merge again). The ruling on bar 3's default texts is still open.
