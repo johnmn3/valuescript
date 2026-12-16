@@ -43,8 +43,9 @@ inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-interned
 inline vs.wasm.backend/gap!
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.backend/d-host-operand-c" ["cx" "node" "env" "canon?"] [1 :if [2 :call "vs.jit-wasm/w6-string-literal?" [3 :var "node"]] [4 :call "vs.wasm.backend/d-interned" [5 :var "node"]] [6 :let "r" [7 :call "vs.wasm.backend/d-emit-typed" [8 :var "cx"] [9 :var "node"] [10 :var "env"]] [11 :let "form" [12 :call "vs.compiler-utils/pair-form" [13 :var "r"]] [14 :let "mt" [15 :call "vs.compiler-utils/pair-mt" [16 :var "r"]] [17 :if [18 :any "no-axiom ="] [19 :var "form"] [20 :if [21 :any "no-axiom ="] [22 :var "form"] [23 :if [24 :any "no-axiom ="] [25 :let "k" [26 :if [27 :let "and__0" [28 :var "canon?"] [29 :if [30 :var "and__0"] [31 :call "vs.jit-wasm/boolbox-abi" [32 :call "vs.wasm.backend/cx-mb" [33 :var "cx"]]] [34 :var "and__0"]]] [35 :call "vs.jit-wasm/w5-nilbool-kind" [36 :var "node"] [37 :var "env"]] [38 :const 0]] [39 :if [40 :any "no-axiom >"] [41 :call "vs.wasm.backend/canon-box-form" [42 :var "cx"] [43 :var "form"] [44 :var "k"]] [45 :call "vs.wasm.backend/call-fi" [46 :var "cx"] [47 :call "vs.jit-wasm/wh-fi-box-i32"] [48 :call "vs.compiler-utils/dsl-list1" [49 :var "form"]]]]] [50 :if [51 :any "no-axiom ="] [52 :if [53 :call "vs.jit-wasm/uni-flag" [54 :call "vs.wasm.backend/cx-mb" [55 :var "cx"]]] [56 :call "vs.wasm.backend/box-num-runtime-form" [57 :var "cx"] [58 :var "form"]] [59 :call "vs.wasm.backend/call-fi" [60 :var "cx"] [61 :call "vs.jit-wasm/wh-fi-box-f64"] [62 :call "vs.compiler-utils/dsl-list1" [63 :var "form"]]]] [64 :call "vs.wasm.backend/gap!" [65 :const :other]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

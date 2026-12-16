@@ -18,8 +18,9 @@ leaf fn 11 "vs.form-runtime/formCount"
 leaf fn 12 "vs.macros/-transducer-arity?"
 inline vs.macros/-core-head-name
 inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/is-transducible?" ["form"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :call "vs.macros/-val-eq" [7 :any "no-axiom reader-symbol-name"] [8 :const :other]] [9 :var "and__0"]]] [10 :const :other] [11 :if [12 :let "and__0'1" [13 :call "vs.form-runtime/isList" [14 :var "form"]] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom reader-symbol?"] [18 :var "and__0'1"]]] [19 :let "hd" [20 :call "vs.macros/-fnth" [21 :var "form"] [22 :const 0]] [23 :let "hns" [24 :any "no-axiom reader-symbol-ns"] [25 :let "h" [26 :call "vs.macros/-core-head-name" [27 :if [28 :any "no-axiom nil?"] [29 :any "no-axiom reader-symbol-name"] [30 :any "no-axiom str"]]] [31 :if [32 :any "no-axiom nil?"] [33 :const :other] [34 :let "and__0'2" [35 :call "vs.macros/-transducible-head?" [36 :var "h"]] [37 :if [38 :var "and__0'2"] [39 :call "vs.macros/-transducer-arity?" [40 :var "h"] [41 :any "no-axiom -"]] [42 :var "and__0'2"]]]]]]] [43 :const :other]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

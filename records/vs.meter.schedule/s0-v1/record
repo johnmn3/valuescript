@@ -1,25 +1,20 @@
 vs-record 1
 name vs.meter.schedule/s0-v1
 source src/vs/meter/schedule.vs
-span sha256:63608da78568bd21c704edc4697f6e9c701805da7f57065e664c6fb100e3d158 164
-module value value.wasm sha256:fb7dd96447515b6217f030b2a288bd53da9287459da5bb188ca561e0afe8ec02 527 kind=2
-module clo-95ac3d0d5e32887f clo-95ac3d0d5e32887f.wasm sha256:eff4613b80d5191decc78d2a95b2f5ac012233ff77c48c81da14d6af7aa5975f 642 kind=1 cid=clo-95ac3d0d5e32887f capc=0 argc=1
-module clo-9fd74cec4e4f325a clo-9fd74cec4e4f325a.wasm sha256:7bc9e73def8045e3a7817b68314beb0397cdbe06550ba8ed0038c7bba2c5f239 345 kind=1 cid=clo-9fd74cec4e4f325a capc=1 argc=1
+span sha256:cd526b3c5819388d767d76870c48c2d2e62156c5fe7317e5838f155b59caec57 377
+module value value.wasm sha256:0f8e55a198d58dc4388c20a5f8d3628c1af08bdb5b3da6ed8231648835cb5cbd 1107 kind=2
 leaf value 0 "vs.core/rt-kvmap-own"
-leaf value 1 "clo-95ac3d0d5e32887f"
-leaf value 2 "vs.meter.schedule/instructions"
-leaf value 3 "lookup-value"
-leaf value 4 "map"
-leaf value 5 "into"
-leaf clo-95ac3d0d5e32887f 0 "nth"
-leaf clo-95ac3d0d5e32887f 1 "identity"
-leaf clo-95ac3d0d5e32887f 2 "clo-9fd74cec4e4f325a"
-leaf clo-95ac3d0d5e32887f 3 "vs.meter.schedule/zero-weight"
-leaf clo-95ac3d0d5e32887f 4 "lookup-value"
-leaf clo-95ac3d0d5e32887f 5 "some"
-leaf clo-9fd74cec4e4f325a 0 "values-equal"
+leaf value 1 "vs.meter.schedule/instructions"
+leaf value 2 "lookup-value"
+leaf value 3 "count"
+leaf value 4 "nth"
+leaf value 5 "vs.meter.schedule/zero-weight"
+leaf value 6 "values-equal"
+leaf value 7 "assoc"
+leaf value 8 "vs.core/rt-supersede"
+type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.meter.schedule/s0-v1" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

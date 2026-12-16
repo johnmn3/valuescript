@@ -5,8 +5,9 @@ span sha256:1f343934418a6759bcf8bc49967f7eb93e9dfd6e6370add1b6c485b53d42fbd9 162
 module fn fn.wasm sha256:384257646fa5631fc199070a713aa1a7d09b7b9670a3226e173717246a4b230d 758 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "NaN?"
+type 1 [:all [t0 t1] [[:Join t0 :double t1]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.StrictMath/-signum" ["d"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom NaN?"]]] [8 :var "d"] [9 :if [10 :any "no-axiom >"] [11 :const :other] [12 :const :other]]]]
 cost none :any 3
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

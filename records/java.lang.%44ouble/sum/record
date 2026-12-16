@@ -4,8 +4,9 @@ source src/java/lang/Double.vs
 span sha256:9b107bb84a9c95437d2e4d6996b1313e4953932428e2ff3c997855e032e33b4f 37
 module fn fn.wasm sha256:b4c8cb27293a2fe9af75e9aefd668e8786bfaa15894329f6cf8dd73cb9fa21cb 582 kind=1 arity=66
 leaf fn 0 "vs.core/rt-dbl"
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.Double/sum" ["a" "b"] [1 :call "java.lang.Number/->double" [2 :any "no-axiom +"]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

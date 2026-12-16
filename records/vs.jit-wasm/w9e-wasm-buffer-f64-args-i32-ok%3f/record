@@ -2,11 +2,16 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?
 source src/vs/jit_wasm.vs
 span sha256:f35ea41d2398ce1ae1e1f21712ecbf455ec5873c5bb1a40859a1d6138c3b71e8 199
-module fn fn.wasm sha256:34b95b9b52984e05846e1293af60e86fcbc1e9fd8bcc51c11b61a8c67040e969 787 kind=1
+module fn fn.wasm sha256:9145dadc4778700ec45c432e70b537866e1067208cf511bfe5e2005623089f21 933 kind=1
 leaf fn 0 "vs.jit-wasm/w9e-wasm-buffer-f64-arg-i32-ok?"
 leaf fn 1 "vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double :long] [:Num t1]] [:fn [[[:or :nil t0] t1 t2] :boolean]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?" ["args" "i" "argc"] [1 :if [2 :any "no-axiom >="] [3 :const :other] [4 :if [5 :call "vs.jit-wasm/w9e-wasm-buffer-f64-arg-i32-ok?" [6 :call "vs.jit-wasm/ir-nth" [7 :var "args"] [8 :var "i"]]] [9 :call "vs.jit-wasm/w9e-wasm-buffer-f64-args-i32-ok?" [10 :var "args"] [11 :any "no-axiom inc"] [12 :var "argc"]] [13 :const :other]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

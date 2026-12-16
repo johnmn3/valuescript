@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-long-checked
 source src/vs/jit_wasm.vs
 span sha256:349f5660269829c437f9ed1215cdc4c6a48ca9548554b33a6a7f40be88360ce9 1216
-module fn fn.wasm sha256:944752ca2a0a2c1e9230ed822c5382cd4d18197b3e227f46a96bb94e5005d78b 3235 kind=1
+module fn fn.wasm sha256:fdb509c22f7909833a25f6777ff0d64129cb911b215f20990b0debfe1274e448 3399 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "vs.jit-wasm/emit-gap"
@@ -33,11 +33,16 @@ leaf fn 26 "vs.jit-wasm/wu-fi-d2"
 leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-drop"
 leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/num-double"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t5 t6] [:Join t6 t5 t7]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-emit-long-checked" ["mb" "node" "op" "sargc" "ks" "kv"] [1 :let "s0" [2 :call "vs.jit-wasm/w5-rung-s" [3 :var "mb"] [4 :const 0]] [5 :let "s1" [6 :call "vs.jit-wasm/w5-rung-s" [7 :var "mb"] [8 :const 1]] [9 :let "s2" [10 :call "vs.jit-wasm/w5-rung-s" [11 :var "mb"] [12 :const 2]] [13 :let "noff" [14 :call "vs.jit-wasm/-wcoff" [15 :var "node"]] [16 :if [17 :any "no-axiom <"] [18 :call "vs.jit-wasm/emit-gap"] [19 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

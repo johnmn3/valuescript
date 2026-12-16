@@ -1,5 +1,4 @@
 +
--
 <
 =
 assoc
@@ -7,13 +6,8 @@ conj
 count
 deref
 get
-min
 nil?
 nth
 reset!
-vs.analyzer/ty-scc-get
-vs.analyzer/ty-scc-put!
-vs.analyzer/ty-take
-vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

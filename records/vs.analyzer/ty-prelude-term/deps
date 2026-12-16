@@ -1,6 +1,13 @@
+assoc
+deref
+get
+nil?
+nth
+reset!
 some?
 subs
 vs.analyzer/ty-prelude-scheme
+vs.analyzer/ty-prelude-terms
 vs.analyzer/ty-starts?
 vs.analyzer/ty-term
 vs.macros/cond-core

@@ -1,0 +1,11 @@
+=
+count
+deref
+nth
+println
+some?
+str
+vector?
+vs.analyzer/ty-stat
+vs.macros/defn-core
+vs.macros/when-core

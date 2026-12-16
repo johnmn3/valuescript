@@ -5,8 +5,9 @@ span sha256:0262b8279d4fc73483de43083a856f070e6367cbee1ee906615af92b61b1f7df 73
 module fn fn.wasm sha256:cad33d9c10dfc67858c2fed860b54dd60c8be433fb5ccf013e924df486347ee5 386 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.reader/vs-read-form"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :string]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.reader/read-string" ["input" "opts"] [1 :call "vs.reader/vs-read-form" [2 :call "vs.reader/make-reader" [3 :var "input"] [4 :var "opts"]]]]
 cost none :callee 2
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,20 +1,14 @@
 vs-record 1
 name vs.analyzer/ty-sort-texts
 source src/vs/analyzer.vs
-span sha256:0223b124b6a00522021d3ca10b0be861b3b05d4c8d747bf75ce3a9c5342eb1b8 372
-module fn fn.wasm sha256:64144d126cb2c6eb1a422bbf45bfc44b1bf763abaf85ee201536de9e4385ba47 418 kind=1
-module clo-5f194c6ed2a390c5 clo-5f194c6ed2a390c5.wasm sha256:8394ae59ab899f177bdaef72eb7b7c7b435ec83d1a1c783762f64a6da9351731 1004 kind=1 cid=clo-5f194c6ed2a390c5 capc=0 argc=2
-leaf fn 0 "clo-5f194c6ed2a390c5"
-leaf fn 1 "reduce"
-leaf clo-5f194c6ed2a390c5 0 "count"
-leaf clo-5f194c6ed2a390c5 1 "nth"
-leaf clo-5f194c6ed2a390c5 2 "vs.analyzer/ty-str-lt"
-leaf clo-5f194c6ed2a390c5 3 "conj"
-leaf clo-5f194c6ed2a390c5 4 "vs.core/rt-supersede"
-leaf clo-5f194c6ed2a390c5 5 "into"
-inline vs.analyzer/ty-drop
+span sha256:26e67285939b56478af110e0dd55ed7bee5e155983ab1a4f082dd9afbab88050 90
+module fn fn.wasm sha256:55eee37ac56e01587809ee674724303879a8bea6a497ae788226a61acdfb7e02 403 kind=1
+leaf fn 0 "vs.analyzer/ty-str-lt"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "vs.analyzer/ty-msort"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t3 t4] [:Conj t2 t5 t8] [:Conj t5 t6 t7] [:Conj t9 [:tuple t6 t6] t10] [:Conj t9 [:tuple t6] t11] [:Counted t0] [:Counted t12] [:Counted t3] [:Counted t6] [:Join [:tuple] t10 t9] [:Join [:tuple] t7 t16] [:Join [:tuple] t8 t2] [:Join t0 t3 t1] [:Join t11 t9 t13] [:Join t13 t14 t12] [:Join t15 t7 t5] [:Join t16 t7 t17] [:Join t17 t7 t15] [:Join t4 t2 t14] [:Seqable t0 t6] [:Seqable t12 t3] [:Seqable t3 t6]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-sort-texts" ["v"] [1 :any "no-axiom reduce"]]
-cost none :any 1
-layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+cost cir [0 :defn "vs.analyzer/ty-sort-texts" ["v"] [1 :call "vs.analyzer/ty-msort" [2 :var "v"] [3 :any "op var"]]]
+cost none :any 3
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,11 +2,13 @@ vs-record 1
 name vs.core/prog-h-lzpartvec
 source src/vs/core.vs
 span sha256:8948620a2547b5d3508ebbd568c50f7022985fa94b320ed958ee699d270fe7ea 263
-module fn fn.wasm sha256:8f26b4894c0411c31a41bfd167b04723bd1eb020bb8ab84db1f9a9ce38f579f5 433 kind=1
+module fn fn.wasm sha256:54b624361db0c8073387849225b516dc6f3594f5ffe6a9e54bc2aa75db81691c 648 kind=1
 module clo-14c8e3f85a7e31c4 clo-14c8e3f85a7e31c4.wasm sha256:1c50765e1f18c67f47c038e8c708c46c8e8de1750eb65eb1ad4681e605452df5 1071 kind=1 cid=clo-14c8e3f85a7e31c4 capc=4 argc=0
-module clo-55a2cabe153ac2a2 clo-55a2cabe153ac2a2.wasm sha256:b4500c7e1e6c8b95144275b33d08a7d7ba9cb53bd7173f779b238d299877853c 359 kind=1 cid=clo-55a2cabe153ac2a2 capc=3 argc=0
+module clo-55a2cabe153ac2a2 clo-55a2cabe153ac2a2.wasm sha256:9f6583dc1bfaf573c098969818c2f19e7e6d0170a292e5fd8f5117799d222aa7 401 kind=1 cid=clo-55a2cabe153ac2a2 capc=3 argc=0
 leaf fn 0 "clo-14c8e3f85a7e31c4"
 leaf fn 1 "vs.core/lazy-seq*"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
 leaf clo-14c8e3f85a7e31c4 0 "identity"
 leaf clo-14c8e3f85a7e31c4 1 "clo-55a2cabe153ac2a2"
 leaf clo-14c8e3f85a7e31c4 2 "vs.core/lazy-seq-gen-w"
@@ -15,8 +17,11 @@ leaf clo-14c8e3f85a7e31c4 4 "vs.core/frame-create"
 leaf clo-14c8e3f85a7e31c4 5 "vs.core/rt-nil"
 leaf clo-55a2cabe153ac2a2 0 "vs.core/prog-h-lzpvcells"
 inline vs.core/lazy-cell
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t0 t3] [:Join t3 t2 :long]] [:fn [[t0 t1 :long t2] [:any [:no-summary "vs.core/frame-create"]]]]]
+typed 0 long,any,long,any>any fn$t0
+typed 1 double,any,long,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-lzpartvec" ["n" "v" "i" "cnt"] [1 :any "no-axiom vs.core/lazy-seq*"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-deps-same?
+source src/vs/analyzer.vs
+span sha256:76977ac399347dc5a2713ba98673a27fb261932c12a6bc460b24af5cb618ae46 362
+module fn fn.wasm sha256:440d6bd4825b306cd1106c2eced24d3db578cdb6559b434f7087abcb645631f9 685 kind=1
+module clo-c79d531631b6350e clo-c79d531631b6350e.wasm sha256:8be0d8c955e5d16f2e2ce08e972505dddce8303c0d17728c1f3a5fab74035700 806 kind=1 cid=clo-c79d531631b6350e capc=1 argc=2
+leaf fn 0 "\x02:deps"
+leaf fn 1 "get"
+leaf fn 2 "vs.analyzer/ty-env"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "identity"
+leaf fn 6 "clo-c79d531631b6350e"
+leaf fn 7 "reduce"
+leaf clo-c79d531631b6350e 0 "nth"
+leaf clo-c79d531631b6350e 1 "get"
+leaf clo-c79d531631b6350e 2 "\x02:v"
+leaf clo-c79d531631b6350e 3 "values-equal"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :deps] [:or :nil t1]] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-deps-same?" ["e"] [1 :let "deps" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :const :other] [6 :let "env" [7 :any "no-axiom deref"] [8 :any "no-axiom reduce"]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

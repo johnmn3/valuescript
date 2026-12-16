@@ -15,8 +15,9 @@ leaf fn 8 "vs.core/rt-scat"
 inline vs.core/prog-h-clf-p
 inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-pp-w
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-scat"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-clf-pad" ["s" "vs" "left?"] [1 :let "mincol" [2 :any "no-axiom vs.core/prog-h-clf-p"] [3 :let "colinc" [4 :any "no-axiom vs.core/prog-h-clf-p"] [5 :let "minpad" [6 :any "no-axiom vs.core/prog-h-clf-p"] [7 :let "pc" [8 :any "no-axiom vs.core/prog-h-str1"] [9 :let "w" [10 :any "no-axiom vs.core/prog-h-pp-w"] [11 :let "need" [12 :loop [["k" [13 :var "minpad"]]] [14 :if [15 :if [16 :any "no-axiom <"] [17 :any "no-axiom >"] [18 :const :other]] [19 :recur [20 :any "no-axiom +"]] [21 :var "k"]]] [22 :let "pad" [23 :any "no-axiom vs.core/prog-h-clf-rep"] [24 :if [25 :var "left?"] [26 :any "no-axiom vs.core/rt-scat"] [27 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

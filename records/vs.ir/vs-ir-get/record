@@ -6,8 +6,9 @@ module fn fn.wasm sha256:0e6956b385d20041470c918fa262f109c066d976f2730eb98c248a3
 leaf fn 0 "vs.ir/host-type-of"
 leaf fn 1 "vs.ir/__vs-irTdFind"
 leaf fn 2 "vs.ir/type-def-get"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.ir/type-def-get"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.ir/vs-ir-get" ["node" "field"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :let "td" [4 :call "vs.ir/__vs-irTdFind" [5 :call "vs.ir/host-type-of" [6 :var "node"]]] [7 :if [8 :var "td"] [9 :call "vs.ir/type-def-get" [10 :var "td"] [11 :var "node"] [12 :var "field"]] [13 :const nil]]] [14 :const nil]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -14,8 +14,9 @@ leaf fn 7 "vs.jit-wasm/-acc-append"
 leaf fn 8 "conj"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t4] :long t5] [:Seqable [:or :nil t1] t6] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :nil t4]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-cx-positions" ["hf" "fl" "mts" "nb"] [1 :loop [["i" [2 :const 0]] ["v" [3 :call "vs.jit-wasm/-vempty"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :if [9 :call "vs.jit-wasm/w5-hold-loop-slot?" [10 :var "hf"] [11 :var "fl"] [12 :var "mts"] [13 :var "i"]] [14 :call "vs.jit-wasm/-vconj" [15 :var "v"] [16 :var "i"]] [17 :var "v"]]] [18 :var "v"]]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,16 @@
++
+<
+=
+assoc
+count
+deref
+get
+nil?
+nth
+reset!
+vs.analyzer/ty-preds
+vs.analyzer/ty-resolve-call!
+vs.analyzer/ty-solve-plain!
+vs.analyzer/ty-ss
+vs.macros/defn-core
+vs.macros/when-core

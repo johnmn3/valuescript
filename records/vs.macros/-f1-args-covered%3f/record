@@ -6,8 +6,9 @@ module fn fn.wasm sha256:5719e53c364bcaf54d6ec96edb6741be151cbf5b619e8b2b2fc30de
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-f1-covered?"
+type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] :long t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-f1-args-covered?" ["f" "from" "nm" "chain"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "f"]] [4 :loop [["i" [5 :var "from"]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.macros/-f1-covered?" [10 :call "vs.macros/-fnth" [11 :var "f"] [12 :var "i"]] [13 :var "nm"] [14 :var "chain"]] [15 :recur [16 :any "no-axiom +"]] [17 :const :other]] [18 :const :other]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

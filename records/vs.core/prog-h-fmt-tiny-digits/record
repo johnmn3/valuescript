@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-tiny-digits
 source src/vs/core.vs
 span sha256:c3dec2fdfe9ecc558b5777c1e0bd03e1397f15617c449d496f9241aa28dccd42 285
-module fn fn.wasm sha256:982db2f529f20dda255fcf04a8631a49956f0a9c8ba8d1f110cfe866f3eed59f 1855 kind=1
+module fn fn.wasm sha256:8f47a4eeb7dc781516bac471df62ed095ab25f5a657e0a772536a3d1df4d029b 1989 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "vs.core/rt-floor-div"
 leaf fn 2 "vs.core/rt-accnew"
@@ -16,10 +16,15 @@ leaf fn 9 "identity"
 leaf fn 10 "vs.core/rt-strlen"
 leaf fn 11 "vs.core/rt-str-byte?"
 leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-double"
 inline vs.core/prog-h-fmt-radix
 inline vs.core/prog-h-fmt-strip0
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double t2] [:Arith :mul t0 :double t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-accnew"]]]]]
+typed 0 long>any fn$t0
+typed 1 double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-fmt-tiny-digits" ["t"] [1 :let "small" [2 :any "no-axiom <="] [3 :let "dd" [4 :any "no-axiom vs.core/rt-floor-div"] [5 :let "o" [6 :any "no-axiom vs.core/rt-accnew"] [7 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

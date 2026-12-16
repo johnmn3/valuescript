@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bad-flags
 source src/vs/core.vs
 span sha256:69780b6ee47509685dbd8c7ce9fde01c2d42f6504b6c3bb924df0ccf71e0ecad 188
-module fn fn.wasm sha256:e67fbd793ad74e0c4bba2ab901f7222dafb2aca867656664d0d0d86ee4ffc04b 580 kind=1
+module fn fn.wasm sha256:3eb45bc4dd45142c8cac9b8459c639cadfca7ae57239aa6003fd22824bf75f95 660 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-flags-str"
 leaf fn 1 "Flags = '"
 leaf fn 2 "vs.core/rt-scat"
@@ -13,9 +13,12 @@ leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "\x02:flags"
 leaf fn 8 "vs.core/rt-passoc"
 leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-fmt-ex
+type 1 [:fn [[:long] :none]]
+typed 0 long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-fmt-bad-flags" ["f"] [1 :let "fs" [2 :any "no-axiom vs.core/prog-h-fmt-flags-str"] [3 :any "op throw"]]]
 cost none :any 2
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

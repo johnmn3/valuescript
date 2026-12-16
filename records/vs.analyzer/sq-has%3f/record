@@ -11,8 +11,9 @@ leaf fn 4 "clojure.core"
 leaf fn 5 "vs.analyzer/form-set?"
 leaf fn 6 "vs.analyzer/sq-has?"
 inline vs.analyzer/sq-nested?
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/sq-has?" ["x"] [1 :if [2 :call "vs.analyzer/sq-nested?" [3 :var "x"]] [4 :const :other] [5 :if [6 :let "or__0" [7 :any "no-axiom form-list?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "no-axiom form-vector?"] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "or__2" [17 :any "no-axiom form-map?"] [18 :if [19 :var "or__2"] [20 :var "or__2"] [21 :call "vs.analyzer/form-set?" [22 :var "x"]]]]]]]] [23 :let "n" [24 :any "no-axiom form-count"] [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom <"] [29 :if [30 :call "vs.analyzer/sq-has?" [31 :any "no-axiom form-nth"]] [32 :const :other] [33 :recur [34 :any "no-axiom +"]]] [35 :const :other]]]] [36 :const :other]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

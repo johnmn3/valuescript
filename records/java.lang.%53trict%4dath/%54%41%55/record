@@ -5,8 +5,9 @@ span sha256:9dca0d8f5f972f1cec86e0b9306a7df27cbfcfe18675c9dd2bc8584a00401d46 27
 module value value.wasm sha256:520861bc86cb355e3ec977fbdafb4f30b05bb5e55ff1d7b2df974aff8dea91d4 514 kind=2
 leaf value 0 "java.lang.StrictMath/TAU"
 leaf value 1 "vs.core/rt-def-set!"
+type 1 :double
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.StrictMath/TAU" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -4,8 +4,9 @@ source src/vs/jit/wasm_builder.vs
 span sha256:173d046c289bb9139e11c8ff07b5ce75fd45e099a29d7e23d664354638d268bb 57
 module fn fn.wasm sha256:32735be800b7857766ce24b80c4c15305088f4f215f0da056cc8e9f667a39a9d 393 kind=1
 inline vs.jit.wasm-builder/-wasm-buffer-slab-len
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-length" ["mb"] [1 :call "vs.jit.wasm-builder/-wasm-buffer-slab-len" [2 :var "mb"]]]
 cost none :callee 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

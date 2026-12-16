@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-record
 source src/vs/analyzer.vs
 span sha256:f15fb26f01bbdf176753eff2e206f7aadaaa5cc03631eff6779eeaa9d4149bee 768
-module fn fn.wasm sha256:d7bff38eeeb09b1351a7e526512a312bc94f4da42899782ab37a069f2204d94e 2991 kind=1
+module fn fn.wasm sha256:c9add15b50f8eab077b8820ad26300e7d0014567842af6c36bca4c12dca8489f 3137 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "vs.analyzer/wit-expect"
@@ -18,6 +18,8 @@ leaf fn 11 ":"
 leaf fn 12 "vs.analyzer/wit-parse-type"
 leaf fn 13 ","
 leaf fn 14 "field"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-double"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-match
@@ -26,8 +28,11 @@ inline vs.analyzer/wit-parse-pos
 inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-text
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/wit-parse-record" ["toks" "pos" "fnm"] [1 :let "name" [2 :call "vs.analyzer/wit-token-text" [3 :call "vs.analyzer/wit-token" [4 :var "toks"] [5 :var "pos"]]] [6 :let "pos1" [7 :call "vs.analyzer/wit-expect" [8 :var "toks"] [9 :call "vs.analyzer/wit-expect" [10 :var "toks"] [11 :var "pos"] [12 :const :other] [13 :const nil] [14 :var "fnm"]] [15 :const :other] [16 :const :other] [17 :var "fnm"]] [18 :loop [["pos'1" [19 :var "pos1"]] ["fields" [20 :call "vs.analyzer/reader-accum-new"]]] [21 :if [22 :let "or__0" [23 :call "vs.analyzer/wit-at?" [24 :var "toks"] [25 :var "pos'1"] [26 :const :other] [27 :const :other]] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :call "vs.analyzer/wit-at?" [32 :var "toks"] [33 :var "pos'1"] [34 :const :other] [35 :const nil]]]] [36 :call "vs.analyzer/wit-parse-result" [37 :call "vs.analyzer/accumulator-3" [38 :const :other] [39 :var "name"] [40 :var "fields"]] [41 :call "vs.analyzer/wit-expect" [42 :var "toks"] [43 :var "pos'1"] [44 :const :other] [45 :const :other] [46 :var "fnm"]]] [47 :let "fname" [48 :call "vs.analyzer/wit-token-text" [49 :call "vs.analyzer/wit-token" [50 :var "toks"] [51 :var "pos'1"]]] [52 :let "pos2" [53 :call "vs.analyzer/wit-expect" [54 :var "toks"] [55 :call "vs.analyzer/wit-expect" [56 :var "toks"] [57 :var "pos'1"] [58 :const :other] [59 :const nil] [60 :var "fnm"]] [61 :const :other] [62 :const :other] [63 :var "fnm"]] [64 :let "tp" [65 :call "vs.analyzer/wit-parse-type" [66 :var "toks"] [67 :var "pos2"] [68 :var "fnm"]] [69 :let "pos3" [70 :call "vs.analyzer/wit-match" [71 :var "toks"] [72 :call "vs.analyzer/wit-parse-pos" [73 :var "tp"]] [74 :const :other] [75 :const :other]] [76 :recur [77 :var "pos3"] [78 :call "vs.analyzer/reader-accum-push" [79 :var "fields"] [80 :call "vs.analyzer/accumulator-3" [81 :const :other] [82 :var "fname"] [83 :call "vs.analyzer/wit-parse-node" [84 :var "tp"]]]]]]]]]]]]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,9 +2,9 @@ vs-record 1
 name vs.analyzer/ty-arith-out
 source src/vs/analyzer.vs
 span sha256:708a0601fa24242fed4ebde88e24a790ae76d585f23ac07d973eb384d8bd1c49 837
-module fn fn.wasm sha256:91129aadca3cb7e5a53091bbed7dd121d6d0a4ca73491bc0e577200a95ebee63 1483 kind=1
+module fn fn.wasm sha256:3342b468ef105f45e3e2f4356a9ffdeda8936f3ed5514753ce483e9f296fa6ce 988 kind=1
 module clo-4eef1f1ba3e68945 clo-4eef1f1ba3e68945.wasm sha256:019ced88ad6727b769a1a4e29394b040e2fd40bb6289e2f7bc226a6dc61f9b9b 949 kind=1 cid=clo-4eef1f1ba3e68945 capc=2 argc=2
-module clo-e4aaf319cb5e9ec5 clo-e4aaf319cb5e9ec5.wasm sha256:3421f8fddfa7f19aeb20669cd56bee6c54deae465aaabe9a76a125ca7ec9019a 2313 kind=1 cid=clo-e4aaf319cb5e9ec5 capc=2 argc=2
+module clo-e4aaf319cb5e9ec5 clo-e4aaf319cb5e9ec5.wasm sha256:b9c82a3bf630be2789f05f70bfac2b379bd4154aee51eb32cef52bb5666ecef4 2219 kind=1 cid=clo-e4aaf319cb5e9ec5 capc=2 argc=2
 leaf fn 0 "clo-4eef1f1ba3e68945"
 leaf fn 1 "vector?"
 leaf fn 2 "nth"
@@ -15,12 +15,7 @@ leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "vs.core/rt-vec-lit"
 leaf fn 9 "reduce"
-leaf fn 10 ":none"
-leaf fn 11 "vs.analyzer/ty-ground?"
-leaf fn 12 "make-fn-value"
-leaf fn 13 "every?"
-leaf fn 14 "vs.analyzer/ty-join-t"
-leaf fn 15 "vs.analyzer/ty-mk-or"
+leaf fn 10 "vs.analyzer/ty-join-terms"
 leaf clo-4eef1f1ba3e68945 0 "clo-e4aaf319cb5e9ec5"
 leaf clo-4eef1f1ba3e68945 1 "vector?"
 leaf clo-4eef1f1ba3e68945 2 "nth"
@@ -43,20 +38,18 @@ leaf clo-e4aaf319cb5e9ec5 8 ":bigint"
 leaf clo-e4aaf319cb5e9ec5 9 ":bigdec"
 leaf clo-e4aaf319cb5e9ec5 10 "vs.core/rt-vec-lit"
 leaf clo-e4aaf319cb5e9ec5 11 "count"
-leaf clo-e4aaf319cb5e9ec5 12 ":no-instance"
-leaf clo-e4aaf319cb5e9ec5 13 ":Num"
-leaf clo-e4aaf319cb5e9ec5 14 "vs.analyzer/ty-print"
-leaf clo-e4aaf319cb5e9ec5 15 ":Arith"
-leaf clo-e4aaf319cb5e9ec5 16 "vs.analyzer/ty-rows"
-leaf clo-e4aaf319cb5e9ec5 17 "vs.analyzer/ty-row-out"
-leaf clo-e4aaf319cb5e9ec5 18 "conj"
+leaf clo-e4aaf319cb5e9ec5 12 ":Num"
+leaf clo-e4aaf319cb5e9ec5 13 "vs.analyzer/ty-no-instance"
+leaf clo-e4aaf319cb5e9ec5 14 ":Arith"
+leaf clo-e4aaf319cb5e9ec5 15 "vs.analyzer/ty-rows"
+leaf clo-e4aaf319cb5e9ec5 16 "vs.analyzer/ty-row-out"
+leaf clo-e4aaf319cb5e9ec5 17 "conj"
 inline vs.analyzer/ty-any?
-inline vs.analyzer/ty-join-terms
 inline vs.analyzer/ty-members
-inline vs.analyzer/ty-no-instance
 inline vs.analyzer/ty-num-ground?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Counted t1] [:Counted t2] [:Join [:tuple] t5 t3] [:Join [:tuple] t8 t6] [:Join t3 [:tuple t2] t10] [:Join t6 [:tuple t1] t9] [:Seqable t1 t7] [:Seqable t10 [:any [:no-instance :Seqable "[:tuple]"]]] [:Seqable t2 t4] [:Seqable t9 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[t0 t1 t2] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-arith-out" ["op" "a" "b"] [1 :let "outs" [2 :any "no-axiom reduce"] [3 :call "vs.analyzer/ty-join-terms" [4 :var "outs"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

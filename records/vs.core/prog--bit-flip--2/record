@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--bit-flip--2
 source src/vs/core.vs
 span sha256:d4037c90d031fd525fd400af1fa18875119f9e17557be3cefa7a0fb7b884700d 77
-module fn fn.wasm sha256:6425a65781db681ca07f3a113b4eb2157be9ff3c45e1684b20338d8a53b9abcb 1399 kind=1
+module fn fn.wasm sha256:f3ac1c3add55e0b428850a4e3852d178816b5953cadfd0ee6ae43875208e721f 1514 kind=1
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "bit operation not supported for: "
@@ -14,10 +14,13 @@ leaf fn 7 "vs.core/rt-num?"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "java.lang.NullPointerException"
 leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-bit-num
 inline vs.core/prog-h-bit-of
+type 1 [:fn [[:long :long] :long]]
+typed 0 long,long>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog--bit-flip--2" ["x" "n"] [1 :any "no-axiom bit-xor"]]
 cost none :any 1
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,13 @@
++
+<
+<=
+=
+count
+nil?
+nth
+some?
+vector?
+vs.analyzer/ty-distinct-vars?
+vs.analyzer/ty-gr?
+vs.core/rt-kvmap-own
+vs.macros/defn-core

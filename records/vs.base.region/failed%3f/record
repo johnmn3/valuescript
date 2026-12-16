@@ -5,8 +5,9 @@ span sha256:418fca9876c44d76263a2f1451e70d6c3f0feacf27b3b5d91e01a81f6c77a11a 82
 module fn fn.wasm sha256:e3a9b5b5b90c6137435f2e563aecbdaae356795fb6fb525d77507393266cb313 556 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "less-than"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.base.region/failed?" ["x"] [1 :let "and__0" [2 :any "no-axiom number?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom <"] [6 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

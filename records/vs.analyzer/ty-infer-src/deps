@@ -20,8 +20,10 @@ vs.analyzer/ty-frames
 vs.analyzer/ty-infer-root-now!
 vs.analyzer/ty-ns-form?
 vs.analyzer/ty-order
+vs.analyzer/ty-order-in
 vs.analyzer/ty-put!
 vs.analyzer/ty-refusal
+vs.analyzer/ty-ver
 vs.analyzer/vs-analyze
 vs.core/prog-h-catch?
 vs.core/rt-kvmap-own

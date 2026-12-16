@@ -25,8 +25,9 @@ leaf clo-a2f2756ffa93c010 0 "conj"
 leaf clo-a2f2756ffa93c010 1 "vs.cost.infer/fresh-src?"
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/scalar
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :axioms] t4] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 t1 :none [:any [:no-instance :Seqable ":keyword"]]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.cost.infer/fresh-src?" ["ctx" "src" "seen" "p__3"] [1 :let "vec__0" [2 :var "p__3"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "case__0" [12 :var "k"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/num-integer?"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom ="] [19 :if [20 :any "no-axiom ="] [21 :let "or__0" [22 :call "vs.cost.infer/in?" [23 :var "seen"] [24 :var "a"]] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :let "and__0" [29 :call "vs.cost.infer/m-has?" [30 :var "src"] [31 :var "a"]] [32 :if [33 :var "and__0"] [34 :call "vs.cost.infer/v-every?" [35 :fn []] [36 :any "no-axiom get"]] [37 :var "and__0"]]]]] [38 :const :other]]]]]]]]]]]
 cost none :any 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

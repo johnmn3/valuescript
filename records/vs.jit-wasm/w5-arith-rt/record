@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arith-rt
 source src/vs/jit_wasm.vs
 span sha256:bfef1a1cb98bc2fd83851dd4d56f473b9855d5e7b1409ed872dbc6f01938676b 107
-module fn fn.wasm sha256:ac714c4b01a99addb204a6458507d064675fd6b32ae143569838eeff69642c7e 1379 kind=1
+module fn fn.wasm sha256:883a8e9bbefd5375e105cb36160571dbe76b57e6ccbd260cb2925d25031a29ca 1410 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,8 +10,10 @@ leaf fn 3 "value"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] :long]]]
+typed 0 any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-arith-rt" ["a0" "a1" "env"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [4 :var "a0"]] [5 :if [6 :var "and__0"] [7 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [8 :var "a1"]] [9 :var "and__0"]]] [10 :const 127] [11 :const 124]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -4,8 +4,9 @@ source src/vs/cost/axioms.vs
 span sha256:48ea74bd63aa7aeb0c43b48f41d283178483d13c20b8d236847d6a483ab3d56c 38
 module value value.wasm sha256:50818f1b45a93f68413fb1d67d3e72b6e692da26457ed7d16c7d42910457fecc 335 kind=2
 leaf value 0 "0123456789abcdef"
+type 1 :string
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.cost.axioms/hex" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,12 +2,15 @@ vs-record 1
 name vs.core/comp-step
 source src/vs/core.vs
 span sha256:c4fe851f0667ffd89afcb46844f27b3f73b46b96f245d715ea2fa1d2cbaac992 239
-module fn fn.wasm sha256:eb6222c8fdd65cf6703c3e42726a912c1b8be236b2a42d4b57523a5eb979c42c 1117 kind=1
+module fn fn.wasm sha256:fc159b0fe7433a3e53255df6655975137c642e4583ea9cba521a8dbaf0f22ffd 1203 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "aget"
+leaf fn 3 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]
+typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/comp-step" ["fns" "i" "x"] [1 :if [2 :any "no-axiom <"] [3 :var "x"] [4 :recur [5 :var "fns"] [6 :any "no-axiom -"] [7 :any "op call"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

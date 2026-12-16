@@ -2,7 +2,9 @@ vs-record 1
 name vs.jit-wasm/wext-fi-box-bool
 source src/vs/jit_wasm.vs
 span sha256:0c4687b2070f5a8dd6c26da6a8cc14ed7e9a3b8fa6146e343853f820f47d88b4 29
-module fn fn.wasm sha256:c9bfa7255d09b731dbdb728069f653b27cbfb5cb709b19d1441afd1d7ed1eeb9 315 kind=1
+module fn fn.wasm sha256:b5fdafc17efaf2acaee6af9d166ebfb34add13387f8823188945eea4dd7bc1bb 337 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
 cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/wext-fi-box-bool" [] [1 :const 24]]
 cost lp c.1 0
@@ -13,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

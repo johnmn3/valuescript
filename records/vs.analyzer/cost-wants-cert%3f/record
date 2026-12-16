@@ -6,8 +6,9 @@ module fn fn.wasm sha256:9dbb2c8b51158368626e1e5d7c889b20c5c09000711496890fe44bb
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/cost-form-claims?"
 leaf fn 2 "vs.analyzer-scope/nsc-meta"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/cost-wants-cert?" ["name-sym" "dmeta" "ns"] [1 :let "or__0" [2 :call "vs.analyzer/cost-form-claims?" [3 :call "vs.analyzer/reader-symbol-meta-form" [4 :var "name-sym"]]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :call "vs.analyzer/cost-form-claims?" [10 :var "dmeta"]] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :call "vs.analyzer/cost-form-claims?" [15 :call "vs.analyzer-scope/nsc-meta" [16 :var "ns"]]]]]]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

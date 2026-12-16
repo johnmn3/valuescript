@@ -44,8 +44,9 @@ leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "eve.thread.cell/settle!"
 inline eve.thread-host/error-data
 inline eve.thread.cell/find-pool
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get t0 [:key :claim] t8] [:Get t0 [:key :pool] t9] [:Get t0 [:key :state] t10] [:Get t0 [:key :work] t2] [:Get t2 [:key :args] t3] [:Get t2 [:key :conveyed] t4] [:Get t2 [:key :fargs] t5] [:Get t2 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t2 [:key :form] [:or :nil t6]] [:Get t2 [:key :frame] t7] [:Get t2 [:key :hash] :string] [:Get t2 [:key :task] :string] [:Join :nil [:tuple t0 t0] [:or :nil t11]] [:Seqable t11 t12] [:Seqable t13 t14] [:Seqable t4 t13]] [:fn [[[:atom t0] t1] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.thread.cell/run-claimed!" ["e" "token"] [1 :let "dd" [2 :any "no-axiom deref"] [3 :let "pool" [4 :call "eve.thread.cell/find-pool" [5 :let "r__gdf122031569_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf122031569_0"]]]] [11 :let "ls" [12 :any "op var"] [13 :let "vec__0" [14 :call "eve.thread-host/attempt" [15 :fn []]] [16 :let "ok?" [17 :any "no-axiom clojure.core/nth"] [18 :let "v" [19 :any "no-axiom clojure.core/nth"] [20 :call "eve.thread.cell/settle!" [21 :var "e"] [22 :var "token"] [23 :var "ok?"] [24 :if [25 :var "ok?"] [26 :var "v"] [27 :call "eve.thread-host/error-data" [28 :var "v"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

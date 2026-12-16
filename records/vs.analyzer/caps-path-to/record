@@ -7,8 +7,9 @@ leaf fn 0 "vs.analyzer/eo-self"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-vec-lit"
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/caps-path-to" ["via"] [1 :let "self" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :any "vector-items"] [6 :any "vector-items"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

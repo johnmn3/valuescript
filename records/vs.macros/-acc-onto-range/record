@@ -5,8 +5,9 @@ span sha256:9b1443e5451e0ba4180f75f2e7f10e24dd6961d131809b8233a0bdce70d591d7 157
 module fn fn.wasm sha256:7144e75648178b1532ba40c0e9740bf67841cff7e0f2e16d5898ece1bc14f3e2 634 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5] [:Join t2 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-acc-onto-range" ["acc" "coll" "k" "end"] [1 :loop [["i" [2 :var "k"]] ["a" [3 :var "acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.kernel-collections/reader_accum_push" [9 :var "a"] [10 :call "vs.macros/-fnth" [11 :var "coll"] [12 :var "i"]]]] [13 :var "a"]]]]
 cost none :any 5
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

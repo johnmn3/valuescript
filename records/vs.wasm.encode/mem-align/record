@@ -2,10 +2,12 @@ vs-record 1
 name vs.wasm.encode/mem-align
 source src/vs/wasm/encode.vs
 span sha256:4c6c84f1203b61d06953404e2282c36081196f7e059a9e0930b9d0355869583f 272
-module fn fn.wasm sha256:f73579c4296d2c0d580eaa641d520385169f556f9e00e8ebb700354016cf34f4 2033 kind=1
+module fn fn.wasm sha256:f7534dcc163a572eebddc74069e40c62802b9ef8e402b9235efbb5f9d9fc88f8 2058 kind=1
 leaf fn 0 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.encode/mem-align" ["op"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom ="] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom ="] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :let "or__3" [18 :any "no-axiom ="] [19 :if [20 :var "or__3"] [21 :var "or__3"] [22 :let "or__4" [23 :any "no-axiom ="] [24 :if [25 :var "or__4"] [26 :var "or__4"] [27 :let "or__5" [28 :any "no-axiom ="] [29 :if [30 :var "or__5"] [31 :var "or__5"] [32 :any "no-axiom ="]]]]]]]]]]]]] [33 :const 2] [34 :if [35 :let "or__0'1" [36 :any "no-axiom ="] [37 :if [38 :var "or__0'1"] [39 :var "or__0'1"] [40 :let "or__1'1" [41 :any "no-axiom ="] [42 :if [43 :var "or__1'1"] [44 :var "or__1'1"] [45 :let "or__2'1" [46 :any "no-axiom ="] [47 :if [48 :var "or__2'1"] [49 :var "or__2'1"] [50 :any "no-axiom ="]]]]]]] [51 :const 3] [52 :if [53 :let "or__0'2" [54 :any "no-axiom ="] [55 :if [56 :var "or__0'2"] [57 :var "or__0'2"] [58 :let "or__1'2" [59 :any "no-axiom ="] [60 :if [61 :var "or__1'2"] [62 :var "or__1'2"] [63 :let "or__2'2" [64 :any "no-axiom ="] [65 :if [66 :var "or__2'2"] [67 :var "or__2'2"] [68 :let "or__3'1" [69 :any "no-axiom ="] [70 :if [71 :var "or__3'1"] [72 :var "or__3'1"] [73 :let "or__4'1" [74 :any "no-axiom ="] [75 :if [76 :var "or__4'1"] [77 :var "or__4'1"] [78 :any "no-axiom ="]]]]]]]]]]] [79 :const 1] [80 :const 0]]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

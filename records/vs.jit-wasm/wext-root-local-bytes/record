@@ -24,8 +24,9 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w6-valtype
 inline vs.jit-wasm/wext-root-env
+type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/wext-root-local-bytes" ["node"] [1 :let "pairs" [2 :call "vs.jit-wasm/w5-collect-pairs" [3 :var "node"] [4 :call "vs.jit-wasm/wext-root-env" [5 :var "node"]] [6 :op "vector" []]] [7 :let "raw" [8 :call "vs.jit-wasm/w4-body-local-bytes" [9 :var "pairs"] [10 :const 0]] [11 :loop [["i" [12 :const 0]] ["v" [13 :op "vector" []]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :call "vs.jit-wasm/-vconj" [19 :var "v"] [20 :call "vs.jit-wasm/w6-valtype" [21 :call "vs.jit-wasm/-vnth" [22 :var "raw"] [23 :var "i"]]]]] [24 :var "v"]]]]]]
 cost none :callee 4
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

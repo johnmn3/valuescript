@@ -2,15 +2,17 @@ vs-record 1
 name vs.analyzer/f6-fwd-count-sym
 source src/vs/analyzer.vs
 span sha256:af344952dacc30997cda1a393ff347a5401aee72b1910fd59fdea50b2d184c35 1059
-module fn fn.wasm sha256:5f560270e3f23c13856914fe37563e2657be8935380df05d8928b222369b6129 2880 kind=1
+module fn fn.wasm sha256:fe22a350bf4f25b19d47acfddd5e98156fdd5797872f26be56bd3cf84b31493b 2908 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
 leaf fn 3 "quote"
 leaf fn 4 "syntax-quote"
 leaf fn 5 "vs.analyzer/f6-fwd-count-sym"
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/f6-fwd-count-sym" ["form" "sym"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :let "and__0" [5 :any "no-axiom nil?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom ="] [9 :var "and__0"]]] [10 :const 1] [11 :const 0]] [12 :if [13 :any "no-axiom form-list?"] [14 :let "h" [15 :if [16 :any "no-axiom >"] [17 :any "no-axiom form-nth"] [18 :const nil]] [19 :let "hn" [20 :if [21 :if [22 :any "no-axiom nil?"] [23 :const :other] [24 :any "no-axiom reader-symbol?"]] [25 :if [26 :any "no-axiom nil?"] [27 :any "no-axiom reader-symbol-name"] [28 :const nil]] [29 :const nil]] [30 :if [31 :let "or__0" [32 :any "no-axiom ="] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :any "no-axiom ="]]] [37 :const 0] [38 :loop [["i" [39 :const 0]] ["acc" [40 :const 0]]] [41 :if [42 :any "no-axiom <"] [43 :recur [44 :any "no-axiom +"] [45 :any "no-axiom +"]] [46 :var "acc"]]]]]] [47 :if [48 :any "no-axiom form-vector?"] [49 :loop [["i'1" [50 :const 0]] ["acc'1" [51 :const 0]]] [52 :if [53 :any "no-axiom <"] [54 :recur [55 :any "no-axiom +"] [56 :any "no-axiom +"]] [57 :var "acc'1"]]] [58 :if [59 :any "no-axiom form-map?"] [60 :loop [["i'2" [61 :const 0]] ["acc'2" [62 :const 0]]] [63 :if [64 :any "no-axiom <"] [65 :recur [66 :any "no-axiom +"] [67 :any "no-axiom +"]] [68 :var "acc'2"]]] [69 :const 0]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

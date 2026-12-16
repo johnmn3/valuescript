@@ -1,19 +1,18 @@
 vs-record 1
 name vs.analyzer/ty-var?
 source src/vs/analyzer.vs
-span sha256:b2cfe761a54d274299718d38d87227a62aa9c8b05d207cf60d2694b5d8df6a83 311
-module fn fn.wasm sha256:26d53af8b443e93c11d1b47c651de661a525928cd4c35f49d4f0defd4f23e0ed 998 kind=1
-leaf fn 0 "string?"
-leaf fn 1 "count"
-leaf fn 2 "subs"
-leaf fn 3 "t"
+span sha256:1e7e65289b5565ef6f74f1f51208d66b2266d2e9ca603c97f4bb9a3e8bfaf42f 561
+module fn fn.wasm sha256:39563e11d184e739836967afd2a6d0517b4169a4d1552415fcf24e8344a5c268 986 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "string?"
+leaf fn 2 "count"
+leaf fn 3 "charCodeAt"
 leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-scope-open-mark"
-leaf fn 6 "charCodeAt"
-leaf fn 7 "less-or-equal"
+leaf fn 5 "less-or-equal"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-var?" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :loop [["i" [8 :const 1]]] [9 :if [10 :any "no-axiom <"] [11 :let "c" [12 :any "op interop"] [13 :if [14 :if [15 :any "no-axiom <="] [16 :any "no-axiom <="] [17 :const :other]] [18 :recur [19 :any "no-axiom +"]] [20 :const :other]]] [21 :const :other]]] [22 :const :other]] [23 :const :other]] [24 :const :other]]]
+cost cir [0 :defn "vs.analyzer/ty-var?" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :let "n" [8 :any "no-axiom count"] [9 :loop [["i" [10 :const 1]]] [11 :if [12 :any "no-axiom <"] [13 :let "c" [14 :any "op interop"] [15 :if [16 :if [17 :any "no-axiom <="] [18 :any "no-axiom <="] [19 :const :other]] [20 :recur [21 :any "no-axiom +"]] [22 :const :other]]] [23 :const :other]]]] [24 :const :other]] [25 :const :other]] [26 :const :other]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -181,6 +181,19 @@
         (is (within? row x 0) (str n " trips: " x " blocks for the carry"))
         (is (pos? x) (str n " trips: the carry scope's keep block is read"))))))
 
+;; U3 step 7's fresh seed (docs/type-system/U3-effects-ownership.md, amended 2026-12-16): THE OWNED LOOP ACCUMULATOR is
+;; one the loop updates. carry only carries the vector its seed call answers, so it opens no builder for it; grows conjs
+;; onto it and opens one, the builder's handle in class 3 as scope-builder-seeded reads it. On landing #18, scope-carry
+;; read x 5 where its row is 1: the 4 blocks of a builder carry never writes, the handle among them.
+(defn grows [n a] (loop [i 0 s (kv a)] (if (< i n) (recur (inc i) (conj s i)) (count s))))
+
+(deftest scope-carry-opens-no-builder
+  (let [a (nth [3] 0)
+        k3 (class-of (pin/measure (call-of kv a)) 3)]
+    (doseq [n [0 1 1000]]
+      (is (= k3 (class-of (pin/measure (fn [] (carry n a))) 3)) (str n " trips: the carried vector gets no builder handle")))
+    (is (= (+ k3 1) (class-of (pin/measure (fn [] (grows (nth [1] 0) a))) 3)) "a loop that conjs onto it gets one")))
+
 (deftest scope-builder-empty
   (let [row (axioms/row "scope/builder" [])
         m (pin/measure (call-of mk (nth [0] 0)))
@@ -224,6 +237,24 @@
         sinks (- (c4 (nth [n] 0)) (c4 (nth [0] 0)) n)]  ;; class 4 a trip, less the conj's staging slot
     (is (<= sinks (* n (:blocks row))) (str sinks " sinks over " n " trips"))
     (is (pos? sinks) "the supersession's sink is read")))
+
+;; U3 step 7 binds a fresh seed call once, in front of the loop (docs/type-system/U3-effects-ownership.md, amended
+;; 2026-12-16); where ZH's run-time test sends the seed down the loop as written (a set: no builder), A2 still reads the
+;; binding as fresh and supersedes, as on main. The reference is the same loop over a set it does not own (a
+;; parameter), which A2 never supersedes; the difference, each at 1,000 trips less 0, is the supersession's sink, one
+;; class-4 block a trip (u7 read 2,000 class-4 blocks per 1,000 trips on #18's probe pair against main's 3,000)
+(defn set0 [] #{})
+(defn set-owned [n] (loop [i 0 v (set0)] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+(defn set-lent [s n] (loop [i 0 v s] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+
+(deftest scope-supersede-set-seed
+  (let [n 1000
+        c4 (fn [f] (class-of (pin/measure f) 4))
+        owned (- (c4 (fn [] (set-owned (nth [n] 0)))) (c4 (fn [] (set-owned (nth [0] 0)))))
+        lent (- (c4 (fn [] (set-lent #{} (nth [n] 0)))) (c4 (fn [] (set-lent #{} (nth [0] 0)))))
+        x (- owned lent)]
+    (is (<= (- n 1) x) (str x " sinks over " n " trips: the seed's supersession is read"))
+    (is (<= x n) (str x " sinks over " n " trips: one a trip at most"))))
 
 ;; S6's box is the body's: a long on one branch meets a heap value on the other, so the definition answers in a handle
 ;; and boxes the long where the branches meet, called by name as through a fn value. A definition that answers raw

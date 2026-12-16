@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/lazy-seq-gen-w
 source src/vs/core.vs
 span sha256:361f9990b23b8d68ae3fe16060d8ebef0d896da6bfe5586717d23b3b040a141b 804
-module fn fn.wasm sha256:9002567acbdc37200b2c39838017f8954506327e07c00cd0ffd9e16e4e5f61ec 1969 kind=1
+module fn fn.wasm sha256:0d647d0f92f88813e08ca61d7938c1a2f6dd557d85807b7bd0ed274732f88d17 2126 kind=1
 module clo-2d75ab0faad7f52f clo-2d75ab0faad7f52f.wasm sha256:aba90a92248d669b7ab4ccb6b4ddfced575f308eee954801977e7a78e45a53da 349 kind=1 cid=clo-2d75ab0faad7f52f capc=2 argc=0
 leaf fn 0 "vs.core/frame-create"
 leaf fn 1 "vs.core/rt-u1-lazy-off"
@@ -12,10 +12,13 @@ leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "identity"
 leaf fn 6 "clo-2d75ab0faad7f52f"
 leaf fn 7 "vs.core/rt-addr"
+leaf fn 8 "vs.core/rt-lng-bits"
 leaf clo-2d75ab0faad7f52f 0 "vs.core/lazy-force"
 inline vs.core/prog-h-gen-force
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 :long t2 :long :long] [:any [:no-summary "vs.core/frame-create"]]]]]
+typed 0 any,any,long,any,long,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/lazy-seq-gen-w" ["thunk" "cname" "kind" "u" "p" "q"] [1 :let "b" [2 :any "no-axiom vs.core/frame-create"] [3 :let "a" [4 :any "no-axiom vs.core/rt-atom-new"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

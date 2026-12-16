@@ -14,8 +14,9 @@ leaf fn 7 "min"
 leaf fn 8 "-readChars"
 leaf fn 9 "vs.interop/invoke"
 leaf fn 10 "count"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :min t3 :long t4] [:Arith :sub t1 t3 t6] [:Arith :sub t3 :long t5] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t7] [:Join t1 t5 t3] [:Join t1 t6 t2]] [:fn [[[:or :nil t0] t1] t2]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.io.Reader/-skip" ["this" "n"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:e77cd9a2d2169648067851600db54e8226cd860469f7b4be02f6ae98ff6f05e1 45
 module fn fn.wasm sha256:7894001800a5fdf08bc4a624390d1a65754ea5c764f9f66538e689dc47caaa54 353 kind=1
 leaf fn 0 "System/currentTimeMillis"
+type 1 [:fn [[] [:any [:no-summary "System/currentTimeMillis"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/task-now" [] [1 :call "System/currentTimeMillis"]]
 cost none :callee 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

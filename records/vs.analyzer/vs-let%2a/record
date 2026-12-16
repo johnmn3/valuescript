@@ -18,8 +18,9 @@ leaf fn 11 "str"
 leaf fn 12 "vs.analyzer/ns-op-throw"
 inline vs.analyzer/let*-bad-binding
 inline vs.analyzer/vs-let
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/vs-let*" ["form" "scope" "nsc" "opts"] [1 :let "bad" [2 :call "vs.analyzer/let*-bad-binding" [3 :any "no-axiom polymorphic-nth"]] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/vs-let" [7 :var "form"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"]] [11 :call "vs.analyzer/vs-analyze" [12 :call "vs.analyzer/ns-op-throw" [13 :const :other] [14 :any "no-axiom str"]] [15 :var "scope"] [16 :var "nsc"] [17 :var "opts"]]]]]
 cost none :any 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

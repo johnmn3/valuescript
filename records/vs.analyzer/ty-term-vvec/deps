@@ -1,0 +1,9 @@
+<
+=
+count
+string?
+vs.analyzer/ty-cyc-vec
+vs.analyzer/ty-vset-into
+vs.analyzer/ty-vvec-into
+vs.core/rt-kvmap-own
+vs.macros/defn-core

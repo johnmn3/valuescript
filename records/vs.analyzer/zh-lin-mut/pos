@@ -1,12 +1,14 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 12 2 37
-b0+27 2 2 3 3 75
+b0+27 2 2 3 3 90
 b0+29 2 3 9 3 18
-b0+166 2 3 5 3 74
-b0+173 2 3 53 3 63 vs.analyzer/zh-sym
-b0+181 2 3 38 3 67
-b0+187 2 3 29 3 72 vs.analyzer/zh-onto
-b0+459 2 3 23 3 73 vs.analyzer/zh-l
-b0+467 2 3 5 3 74
-b0+468 0 0 0 0 0
+b0+166 2 3 5 3 89
+b0+173 2 3 27 3 36 vs.analyzer/zh-upd!
+b0+274 2 3 23 3 88
+b0+275 2 3 67 3 77 vs.analyzer/zh-sym
+b0+283 2 3 52 3 81
+b0+289 2 3 43 3 86 vs.analyzer/zh-onto
+b0+561 2 3 37 3 87 vs.analyzer/zh-l
+b0+569 2 3 5 3 89
+b0+570 0 0 0 0 0

@@ -25,8 +25,9 @@ leaf fn 18 "vs.compiler-utils/dsl-list4"
 leaf fn 19 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
+type 1 [:fn [[:string :string] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.backend/d-guard-unbox-one" ["p" "a"] [1 :let "lp" [2 :call "vs.wasm.backend/lsym" [3 :var "p"]] [4 :call "vs.compiler-utils/dsl-list3" [5 :any "op quote"] [6 :call "vs.wasm.backend/lsym" [7 :var "a"]] [8 :call "vs.compiler-utils/dsl-list6" [9 :any "op quote"] [10 :const :other] [11 :const :other] [12 :call "vs.compiler-utils/dsl-list3" [13 :any "op quote"] [14 :var "lp"] [15 :call "vs.wasm.backend/int-form" [16 :const 65536]]] [17 :call "vs.compiler-utils/dsl-list2" [18 :any "op quote"] [19 :var "lp"]] [20 :call "vs.compiler-utils/dsl-list2" [21 :any "op quote"] [22 :call "vs.compiler-utils/dsl-list4" [23 :any "op quote"] [24 :var "lp"] [25 :const :other] [26 :const 16]]]]]]]
 cost none :callee 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

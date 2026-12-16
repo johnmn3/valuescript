@@ -18,8 +18,9 @@ leaf fn 11 "vs.reader/reader-error!"
 leaf fn 12 "vs.macros/-form-conj"
 inline vs.macros/-vec0
 inline vs.macros/case-see
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/case-check-dupes" ["clauses" "np"] [1 :loop [["i" [2 :const 0]] ["seen" [3 :call "vs.macros/-vec0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "t" [7 :call "vs.macros/-fnth" [8 :var "clauses"] [9 :var "i"]] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :call "vs.form-runtime/isList" [14 :var "t"]] [15 :let "m" [16 :call "vs.form-runtime/formCount" [17 :var "t"]] [18 :loop [["j" [19 :const 0]] ["s2" [20 :var "seen"]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.macros/case-see" [26 :var "s2"] [27 :call "vs.macros/-fnth" [28 :var "t"] [29 :var "j"]]]] [30 :var "s2"]]]] [31 :call "vs.macros/case-see" [32 :var "seen"] [33 :var "t"]]]]] [34 :var "seen"]]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

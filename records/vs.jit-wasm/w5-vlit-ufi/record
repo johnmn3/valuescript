@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-vlit-ufi
 source src/vs/jit_wasm.vs
 span sha256:4fefb8a7b3f64dd6755300981bbca08c839ff705fac7c409874d254338fb2d2d 203
-module fn fn.wasm sha256:ce23e1dd0a1b816c53f5555058bdc8f22892dd19cadf71f266e32d84ad54623c 823 kind=1
+module fn fn.wasm sha256:d44809517c930b9cf4e2e8d9557224c1411b745dc038f2e4f265cc8c94e2f698 848 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit-wasm/wu-fi-d1
 inline vs.jit-wasm/wu-fi-d2
@@ -10,8 +10,10 @@ inline vs.jit-wasm/wu-fi-d3
 inline vs.jit-wasm/wu-fi-d4
 inline vs.jit-wasm/wu-fi-d5
 inline vs.jit-wasm/wu-fi-d6
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-vlit-ufi" ["n"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit-wasm/wu-fi-d1"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit-wasm/wu-fi-d2"] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit-wasm/wu-fi-d3"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wu-fi-d4"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit-wasm/wu-fi-d5"] [16 :call "vs.jit-wasm/wu-fi-d6"]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

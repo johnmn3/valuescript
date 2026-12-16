@@ -5,8 +5,9 @@ span sha256:e2257198248f513b1a5ed4db65399cb30031de540df5552b7bb6fb03a6aceb84 34
 module fn fn.wasm sha256:319a8370ba07868c69881a9bc9e770eb1b979d5e3fb98a9f4fe2ad7be50f9281 343 kind=1
 leaf fn 0 "\x0a"
 leaf fn 1 "str"
+type 1 [:fn [[:string] :string]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/caps-key" ["nm"] [1 :any "no-axiom str"]]
 cost none :any 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

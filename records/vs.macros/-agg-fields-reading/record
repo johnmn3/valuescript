@@ -21,8 +21,9 @@ inline vs.macros/-agg-head
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-val-eq
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.macros/-agg-fields-reading" ["branch" "s"] [1 :if [2 :if [3 :call "vs.form-runtime/isList" [4 :var "branch"]] [5 :if [6 :call "vs.macros/-val-eq" [7 :call "vs.macros/-agg-head" [8 :var "branch"]] [9 :const :other]] [10 :if [11 :any "no-axiom ="] [12 :if [13 :call "vs.form-runtime/isVector" [14 :call "vs.macros/-fnth" [15 :var "branch"] [16 :const 1]]] [17 :any "no-axiom ="] [18 :const :other]] [19 :const :other]] [20 :const :other]] [21 :const :other]] [22 :let "p" [23 :call "vs.macros/-fnth" [24 :call "vs.macros/-fnth" [25 :var "branch"] [26 :const 1]] [27 :const 0]] [28 :let "x" [29 :call "vs.macros/-fnth" [30 :call "vs.macros/-fnth" [31 :var "branch"] [32 :const 1]] [33 :const 1]] [34 :if [35 :if [36 :call "vs.macros/-agg-plain-pattern?" [37 :var "p"]] [38 :if [39 :any "no-axiom reader-symbol?"] [40 :call "vs.macros/-val-eq" [41 :any "no-axiom reader-symbol-name"] [42 :any "no-axiom reader-symbol-name"]] [43 :const :other]] [44 :const :other]] [45 :loop [["j" [46 :const 0]] ["e" [47 :call "vs.macros/-fnth" [48 :var "branch"] [49 :const 2]]]] [50 :if [51 :any "no-axiom <"] [52 :recur [53 :any "no-axiom +"] [54 :call "vs.macros/-agg-subst" [55 :var "e"] [56 :call "vs.macros/-fnth" [57 :var "p"] [58 :var "j"]] [59 :call "vs.macros/-list3" [60 :call "vs.macros/-sym" [61 :const :other]] [62 :var "s"] [63 :var "j"]]]] [64 :var "e"]]] [65 :var "branch"]]]] [66 :var "branch"]]]
 cost none :callee 3
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

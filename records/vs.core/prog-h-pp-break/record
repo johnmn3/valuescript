@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-break
 source src/vs/core.vs
 span sha256:06fda3f2fd7be24073a1de17f15360723ce9b787f130679d4ac96821707dec53 853
-module fn fn.wasm sha256:585a38ca03cd3d1d246dfc2bee616076aa6addc4c5e8360774858a672450eaeb 1743 kind=1
+module fn fn.wasm sha256:7bfddacc351855303322b68e7a42355d221f209c9927c6e7b4842b0a5560d517 1938 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 " "
 leaf fn 2 "values-equal"
@@ -15,10 +15,15 @@ leaf fn 8 "vs.core/rt-vcount"
 leaf fn 9 "vs.core/rt-accpush"
 leaf fn 10 "vs.core/prog-h-pp-render"
 leaf fn 11 "\x0a"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-double"
 inline vs.core/prog-h-pp-spaces
 inline vs.core/prog-h-pp-w
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] :none :long t0 t1] :none]]]
+typed 0 any,long,long,any,any>any fn$t0
+typed 1 any,double,double,any,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-pp-break" ["b" "col" "trail" "o" "rm"] [1 :let "pre" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "suf" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "items" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "sep" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "sept" [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :any "no-axiom vs.core/rt-ssub"]] [14 :let "ind" [15 :any "no-axiom +"] [16 :let "pad" [17 :any "no-axiom vs.core/prog-h-pp-spaces"] [18 :let "n" [19 :any "no-axiom vs.core/rt-vcount"] [20 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

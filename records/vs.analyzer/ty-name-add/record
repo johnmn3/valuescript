@@ -1,15 +1,12 @@
 vs-record 1
 name vs.analyzer/ty-name-add
 source src/vs/analyzer.vs
-span sha256:720f3d8d168aee53606359adb4cc724bcf1466c384bfdd1d480f652f5eb7e9c7 60
-module fn fn.wasm sha256:d2f0bd340836f6e4252f6592dbc49eb6b74804183bbc0db4e87100f33af79a0f 712 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "conj"
-inline vs.analyzer/ty-name-in?
+span sha256:77301e7047130fd3d6c8786e92f92cf3c7c659d80393068ff9fa79fed5119aea 41
+module fn fn.wasm sha256:ffcbd1db391f4c1a5fdf478bd6693b979ad4191c5fe0bea186a25803d827e192 356 kind=1
+leaf fn 0 "assoc"
+type 1 [:all [t0 t1 t2] [[:Assoc t0 t1 :boolean t2]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-name-add" ["v" "x"] [1 :if [2 :call "vs.analyzer/ty-name-in?" [3 :var "v"] [4 :var "x"]] [5 :var "v"] [6 :any "conj-receiver"]]]
-cost none :callee 2
-layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+cost cir [0 :defn "vs.analyzer/ty-name-add" ["m" "x"] [1 :any "no-axiom assoc"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

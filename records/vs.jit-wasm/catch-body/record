@@ -5,8 +5,9 @@ span sha256:7e0abafe0a700ef46624d760aaa310d7b7a182ae6420bac6cf71adc008d0a882 47
 module fn fn.wasm sha256:4c679cbc7786eb394cd83caddc7a33c89773ef6d371a6591252bebbbff37271a 361 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/catch-body" ["cnode"] [1 :call "vs.jit-wasm/ir-get" [2 :var "cnode"] [3 :const :other]]]
 cost none :callee 1
 layout none
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

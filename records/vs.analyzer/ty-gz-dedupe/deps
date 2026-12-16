@@ -1,0 +1,15 @@
++
+-
+<
+=
+assoc
+conj
+count
+get
+nil?
+nth
+vs.analyzer/ty-vars-walk
+vs.analyzer/ty-zonk-in
+vs.core/rt-kvmap-own
+vs.core/rt-supersede
+vs.macros/defn-core

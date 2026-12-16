@@ -5,8 +5,9 @@ span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
 order 1
 module fn fn.wasm sha256:cc30a1449e0a320a625636f32ff4a4d6b574031a72255da3531822d178442c3d 481 kind=1 arity=66
 leaf fn 0 "eve.set/set->host-value"
+type 1 [:fn [[:nil :long] [:any [:no-summary "vs.core/rt-setof-own"]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.set/EveHashSet-type-id--from-header" ["sio__f338752446_0__auto__" "header-off__f338752446_1__auto__"] [1 :call "eve.set/set->host-value" [2 :var "sio__f338752446_0__auto__"] [3 :var "header-off__f338752446_1__auto__"]]]
 cost none :callee 1
 layout value
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

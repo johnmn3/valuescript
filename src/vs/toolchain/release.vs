@@ -939,22 +939,31 @@
 ;; so no caps file could move and still hydrate.
 
 (defn edit-bundle
-  "bundle with `edits` applied: {library {:add #{cap…} :remove #{cap…} :dynamic bool :namespaces #{ns…}}}, each key
-   optional. An edits map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a
+  "bundle with `edits` applied: {library {:add {cap reason…} :remove #{cap…} :dynamic bool :namespaces #{ns…}}}, each
+   key optional. An edits map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a
    capability outside the registry, an :add the entry already has, a :remove it does not have, a :dynamic it already
    is, or an entry with none of the keys.
+   An :add names each capability with its reason, a non-blank string, and the entry's :review keeps it: check-bundle!
+   holds every entry to a reason for exactly its :caps (G4/G5, 507c07ab831). A :remove drops the capability and its
+   reason. (2026-12-16: :add was a set and wrote no :review, so every widened bundle it made was refused by
+   check-bundle! once G4 landed, and release_test.vs walled at its first with-cap-changes.)
    A library the bundle does not hold is created by an edit that names its :namespaces: a non-empty set of namespace
    names that no library lists yet (release.vs refuses a record whose namespace no library owns, so a namespace with
-   no caps file needs one). Its :add is its caps and its :dynamic false when absent; it takes no :remove. Without
-   :namespaces such a library is refused, and an existing library's :namespaces do not move by an edit."
+   no caps file needs one). Its :add is its caps and its :review ({} when absent), its :dynamic false when absent; it
+   takes no :remove. Without :namespaces such a library is refused, and an existing library's :namespaces do not move
+   by an edit."
   [bundle edits]
   (let [bad (fn [lib msg] (fail :release/cap-change (str "caps edit " lib ": " msg) {:library lib}))
-        lister (fn [b n] (some (fn [[l x]] (when (contains? (:namespaces x) n) l)) b))]
+        lister (fn [b n] (some (fn [[l x]] (when (contains? (:namespaces x) n) l)) b))
+        reason? (fn [r] (and (string? r) (not (str/blank? r))))]
     (reduce (fn [b [lib e]]
-              (let [m (get b lib)]
+              (let [m (get b lib)
+                    add (:add e)]
                 (when-not (and (map? e) (seq e) (every? (fn [k] (contains? #{:add :remove :dynamic :namespaces} k)) (keys e)))
                   (bad lib (str (pr-str e) " is not a map of :add, :remove, :dynamic, :namespaces")))
-                (doseq [c (concat (:add e) (:remove e))]
+                (when (and (contains? e :add) (not (and (map? add) (seq add) (every? reason? (vals add)))))
+                  (bad lib (str ":add " (pr-str add) " is not a map of capability to its reason")))
+                (doseq [c (concat (keys add) (:remove e))]
                   (when-not (contains? cap/capabilities c) (bad lib (str c " is not a registry capability (vs.cap/capabilities)"))))
                 (if (nil? m)
                   (let [nss (:namespaces e)]
@@ -964,14 +973,16 @@
                     (when (contains? e :remove) (bad lib "a new library has no capability to :remove"))
                     (doseq [n (sort nss)]
                       (let [o (lister b n)] (when o (bad lib (str n " is already a namespace of library " o)))))
-                    (assoc b lib {:library lib :namespaces nss :caps (set (:add e)) :dynamic (if (contains? e :dynamic) (:dynamic e) false)}))
+                    (assoc b lib {:library lib :namespaces nss :caps (set (keys add)) :review (into {} add)
+                                  :dynamic (if (contains? e :dynamic) (:dynamic e) false)}))
                   (do
                     (when (contains? e :namespaces) (bad lib "an existing library's :namespaces do not move by a caps edit"))
-                    (doseq [c (:add e)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
+                    (doseq [c (keys add)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
                     (doseq [c (:remove e)] (when-not (contains? (:caps m) c) (bad lib (str "does not have " c))))
                     (when (and (contains? e :dynamic) (= (:dynamic e) (:dynamic m))) (bad lib (str ":dynamic is already " (:dynamic m))))
-                    (let [caps (reduce disj (into (:caps m) (:add e)) (:remove e))
-                          m2 (assoc m :caps caps :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
+                    (let [caps (reduce disj (into (:caps m) (keys add)) (:remove e))
+                          review (reduce dissoc (into (or (:review m) {}) add) (:remove e))
+                          m2 (assoc m :caps caps :review review :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
                       (when (= m2 m) (bad lib "the edit changes nothing"))
                       (assoc b lib m2))))))
             bundle (sort-by first edits))))

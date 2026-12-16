@@ -56,8 +56,9 @@ leaf fn 27 "mmap/i32"
 inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Arith :sub t1 :long :long]] [:fn [[t0 :long [:any [:no-summary "vs.core/num-ulong"]] t1] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "eve.vec/pop-tail" ["sio" "shift" "node-off" "cnt"] [1 :let "idx" [2 :op "bit-and" ["raw" "raw"] [3 :any "no-axiom vs.core/num-ushr"] [4 :any "op var"]] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "shift"] [8 :any "op var"]] [9 :let "child-off" [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node-off"] [13 :var "idx"]] [14 :let "new-child" [15 :call "eve.vec/pop-tail" [16 :var "sio"] [17 :op "-" ["box" "box"] [18 :var "shift"] [19 :any "op var"]] [20 :var "child-off"] [21 :var "cnt"]] [22 :if [23 :let "and__0" [24 :any "no-axiom =="] [25 :if [26 :var "and__0"] [27 :any "no-axiom vs.core/num-zero?"] [28 :var "and__0"]]] [29 :any "op var"] [30 :let "new-node-off" [31 :call "eve.vec/clone-node!" [32 :var "sio"] [33 :var "node-off"]] [34 :any "op do"]]]]] [35 :if [36 :any "no-axiom vs.core/num-zero?"] [37 :any "op var"] [38 :let "new-node-off'1" [39 :call "eve.vec/clone-node!" [40 :var "sio"] [41 :var "node-off"]] [42 :any "op do"]]]]]]
 cost none :any 3
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

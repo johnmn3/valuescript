@@ -10,6 +10,7 @@ reduce
 string?
 vector?
 vs.analyzer/ty-drop
+vs.analyzer/ty-has-var?
 vs.analyzer/ty-in?
 vs.analyzer/ty-print
 vs.analyzer/ty-str-lt

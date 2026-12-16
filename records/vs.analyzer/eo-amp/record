@@ -2,13 +2,15 @@ vs-record 1
 name vs.analyzer/eo-amp
 source src/vs/analyzer.vs
 span sha256:400d0e6d4a621131287f7d9134c65fd1198752356aa321eb6ff4977a9e74aea4 293
-module fn fn.wasm sha256:b6c9c141c26175b9dc6ef59f488d6b2d5019ea1348f30841e77c0e6723c4c330 959 kind=1
+module fn fn.wasm sha256:74297794e880f4466dfcd12a5f353f9e3b83a35ef97b62acb3ee3a65f70d8148 984 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "&"
 leaf fn 3 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-amp" ["params"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "p" [8 :any "no-axiom form-nth"] [9 :if [10 :if [11 :any "no-axiom reader-symbol?"] [12 :any "no-axiom ="] [13 :const :other]] [14 :var "i"] [15 :recur [16 :any "no-axiom +"]]]] [17 :const -1]]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

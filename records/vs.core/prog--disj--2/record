@@ -19,8 +19,9 @@ leaf fn 12 "vs.core/prog--str--2"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/rt-call2"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog--disj--2" ["c" "x"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :any "no-axiom vs.core/rt-nil"] [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :let "flagged" [11 :any "no-axiom vs.core/rt-set?"] [12 :let "r" [13 :any "no-axiom vs.core/rt-coll-map-dissoc"] [14 :if [15 :var "flagged"] [16 :any "no-axiom vs.core/rt-set-flag"] [17 :var "r"]]]] [18 :any "op throw"]]] [19 :any "no-axiom vs.core/rt-call2"]]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

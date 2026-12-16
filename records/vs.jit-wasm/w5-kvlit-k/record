@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-kvlit-k
 source src/vs/jit_wasm.vs
 span sha256:75245cd82ad0b8713ada84d061d9cc55432004cbfdde3ff1f45cf9c8664d6a8d 824
-module fn fn.wasm sha256:1742df95135ad7b294708f4b8448485feedd95dbab3a2c68a6422535e367ce30 1878 kind=1
+module fn fn.wasm sha256:9261f8783d1d13bb4611f320d97c334bdaf1ba8178ef5e01a10313d2007e7067 1903 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -17,8 +17,10 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-kvlit-k" ["node"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :let "a" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :if [10 :any "no-axiom ="] [11 :let "n" [12 :call "vs.jit-wasm/ir-vec-count" [13 :var "a"]] [14 :if [15 :let "and__0" [16 :any "no-axiom >="] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom <="] [21 :if [22 :var "and__1"] [23 :let "and__2" [24 :any "no-axiom ="] [25 :if [26 :var "and__2"] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :call "vs.jit-wasm/w5-ah-cand-kind?" [33 :call "vs.jit-wasm/vec-item" [34 :var "a"] [35 :var "i"]]] [36 :const :other] [37 :recur [38 :any "no-axiom inc"]]] [39 :const :other]]] [40 :var "and__2"]]] [41 :var "and__1"]]] [42 :var "and__0"]]] [43 :any "no-axiom bit-shift-right"] [44 :const 0]]] [45 :const 0]]] [46 :const 0]] [47 :const 0]]]
 cost none :any 2
 layout value
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
