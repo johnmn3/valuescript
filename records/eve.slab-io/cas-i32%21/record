@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "eve.slab-io/cas-i32!" ["s" "off" "f" "expected" "desired"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/cas-i32!" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :any "no-axiom vs.core/num-uint"] [9 :any "no-axiom vs.core/num-uint"]] [10 :call "eve.deftype-proto.alloc/-sio-cas-i32!" [11 :var "s"] [12 :var "off"] [13 :var "f"] [14 :var "expected"] [15 :var "desired"]]]]
 cost none :any 2
 layout value collection
-minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1
+minter beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8 cutoff=55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
