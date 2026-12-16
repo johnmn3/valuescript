@@ -1,6 +1,5 @@
 clojure.core/merge
 list
-map?
 string?
 vs.core/char-includes?
 vs.core/num-not-equals

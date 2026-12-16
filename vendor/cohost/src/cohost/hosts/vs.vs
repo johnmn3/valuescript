@@ -23,8 +23,9 @@
 ;; :vs-type is "<ns>/<T>" (a record's is typed kind 1, a throwable's or a Java shim's :vs-type a class name: neither).
 ;; MEASURED (rec26, 891f4651ef8): instaparse.gll's Segment is such a map, of typed kind 0
 (defn- user-inst? [x]
-  (and (map? x)
-       (let [t (get x :vs-type)] (and (string? t) (string/includes? t "/")))
+  ;; not `map?`: MEASURED (scratchpad rec27, d110fee30b8) (map? seg) is false for such an object, its (get seg :vs-type)
+  ;; "instaparse.gll/Segment"
+  (and (let [t (get x :vs-type)] (and (string? t) (string/includes? t "/")))
        (not= 1 (vs.core/rt-typed-kind x))))
 ;; does that object's class (or a protocol it extends, vs.interop invoke*'s " vs-dot-method" hook) define member nm?
 (defn- user-member? [x nm]
