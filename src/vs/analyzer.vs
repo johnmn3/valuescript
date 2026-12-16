@@ -30835,45 +30835,136 @@
 (defn ty-back-settled! [s0 p0 st]   ;; back to a state taken after ty-settle! (st: it was settled then)
   (ty-set-state! s0 p0)
   (when st (let [g (ty-state-sig)] (reset! ty-quiet g) (reset! ty-settled g))))
+;; ── THE GROUP'S WALKS (default rules). ty-close-now! generalizes every member of a mutually recursive group from one
+;; settled state. A member's walk from there is: the predicates its body reaches (kept), those no instantiation can fire
+;; (amb), their outputs bound, the rest solved again, and the same from the state that leaves. The state a step leaves
+;; is a function of the state it starts from and of (kept, amb) alone, and the members of a group mostly take the same
+;; steps (MEASURED 2026-12-15, dev-image session, analyzer.vs's first 744 definitions: the 29 eo- walkers hold 725 pending
+;; predicates; each member kept 526-528 of 529 and bound 20, then kept 421-423 of 427 and bound 4, and was left with 0-2:
+;; 83.5 s of the close's 104 s, 3.5 s a member, the same two solves 29 times). So the states are kept as they are
+;; reached: ty-gz-trie is a vector of nodes [sub preds dedupe occ kids], node 0 the group's settled state; kids holds
+;; [body-variables kept amb child fresh kept-set amb-set], child the node that step leads to (-1: no step, the member's
+;; scheme is read here) and fresh the variables the step took, so the counter moves for a member that reuses it as its
+;; own walk would move it. A member whose body has the variables of an earlier one takes that one's kept and amb unread;
+;; one that keeps and binds the same predicates takes its state.
+;; The same predicates, not the same vectors: kept is in the order of the member's own levels (the scheme's order), and
+;; the 19 different bodies of that group gave 18 orders of 2 sets and ONE set of 20 to bind. So on a group's walk the
+;; predicates a step leaves pending stay in the node's own order (kept-set, amb-set: the indices ascending), which makes
+;; the state a step leaves a function of the node and the two sets. The scheme still reads kept by the member's levels.
+;; Both atoms are nil outside ty-close-now!'s loop over a group's members.
+(def ty-gz-trie (atom nil))
+(def ty-gz-at (atom nil))     ;; the node the solver's state is, where ty-generalize is entered on one; else nil
+(defn ty-gz-kid-bv [kids bvars]   ;; the entry of a member whose body had these variables
+  (loop [i 0] (if (< i (count kids)) (if (= (nth (nth kids i) 0) bvars) (nth kids i) (recur (+ i 1))) nil)))
+(defn ty-gz-kid-ka [kids ks as]   ;; an entry that leads to a node by this kept-set and amb-set
+  (loop [i 0]
+    (if (< i (count kids))
+      (let [k (nth kids i)]
+        (if (if (< -1 (nth k 3)) (if (= (nth k 6) as) (= (nth k 5) ks) false) false) k (recur (+ i 1))))
+      nil)))
+(defn ty-gz-asc [n pl]   ;; the reached predicates' indices, ascending
+  (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get pl i)) a (conj a i))) a)))
+(defn ty-gz-asc-of [ks amb]   ;; those of ks (ascending) that amb names
+  (let [m (loop [k 0 m {}] (if (< k (count amb)) (recur (+ k 1) (assoc m (nth amb k) true)) m))]
+    (loop [k 0 a []] (if (< k (count ks)) (recur (+ k 1) (if (nil? (get m (nth ks k))) a (conj a (nth ks k)))) a))))
+(defn ty-gz-kid-put! [at e]   ;; one more entry on node at
+  (let [tr (deref ty-gz-trie) nd (nth tr at)]
+    (reset! ty-gz-trie (assoc tr at (assoc nd 4 (conj (nth nd 4) e))))))
+(defn ty-gz-body-levels [bvars]   ;; the body's variables at level 0: what the ambiguity rule and the quantifier order read of the levels
+  (loop [i 0 m {}] (if (< i (count bvars)) (recur (+ i 1) (assoc m (nth bvars i) 0)) m)))
+(defn ty-gz-amb-bind! [ps0 kept amb]   ;; §2.7: each ambiguous predicate's output is [:any :ambiguous]; the kept ones that are left become the pending set
+  (let [ambs (loop [k 0 m {}] (if (< k (count amb)) (recur (+ k 1) (assoc m (nth amb k) true)) m))]
+    (loop [k 0]
+      (when (< k (count amb))
+        (let [p (nth ps0 (nth amb k)) ix (ty-out-ix (nth p 0))]
+          (when (some? ix)
+            (let [o (ty-walk (nth p ix))] (when (ty-var? o) (ty-bind! o (ty-any ":ambiguous"))))))
+        (recur (+ k 1))))
+    (ty-set-preds! (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (if (nil? (get ambs (nth kept k))) (conj a (nth ps0 (nth kept k))) a)) a)))))
+(defn ty-gz-amb [ps0 kept vl occ]   ;; the kept predicates the ambiguity rule names (§2.7), by the rules in force
+  (if (ty-exact?)
+    (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (if (ty-gz-amb? (nth ps0 (nth kept k)) vl occ) (conj a (nth kept k)) a)) a))
+    (ty-gz-stuck ps0 kept vl)))
+(defn ty-gz-scheme [ps0 vss kept vl bvars body]   ;; the scheme term: the body's variables, then each kept predicate's new ones, in order
+  (let [keep (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (conj a (nth ps0 (nth kept k)))) a))
+        qv (loop [k 0 seen vl q bvars]
+             (if (< k (count kept))
+               (let [vs (nth vss (nth kept k))
+                     st (loop [j 0 sn seen qq q]
+                          (if (< j (count vs))
+                            (let [v (nth vs j)]
+                              (if (= -1 (get sn v)) (recur (+ j 1) sn qq) (if (= 0 (get sn v)) (recur (+ j 1) sn qq) (recur (+ j 1) (assoc sn v -1) (conj qq v)))))
+                            [sn qq]))]
+                 (recur (+ k 1) (nth st 0) (nth st 1)))
+               q))]
+    (if (= 0 (count qv)) body [":all" qv keep body])))
+(declare ty-generalize)
+(defn ty-generalize-at [at body final]   ;; ty-generalize where the solver's state is node at of ty-gz-trie (settled, final rules)
+  (let [nd (nth (deref ty-gz-trie) at)
+        bvars (ty-vars-walk body [])
+        hit (ty-gz-kid-bv (nth nd 4) bvars)]
+    (if (some? hit)
+      (let [dd (nth nd 2) kept (nth hit 1) amb (nth hit 2) child (nth hit 3)]
+        (if (< -1 child)
+          (let [c (nth (deref ty-gz-trie) child)]
+            (ty-back-settled! (nth c 0) (nth c 1) true)
+            (reset! ty-ctr (+ (deref ty-ctr) (nth hit 4)))
+            (ty-generalize-at child (ty-zonk-in (nth c 0) body) final))
+          (if (< 0 (count amb))
+            (do (ty-gz-amb-bind! (nth dd 0) (nth hit 5) (nth hit 6))   ;; a step that left no settled state: walked again, off the trie
+                (ty-generalize body final))
+            (ty-gz-scheme (nth dd 0) (nth dd 1) kept (ty-gz-body-levels bvars) bvars body))))
+      (let [dd (if (nil? (nth nd 2)) (ty-gz-dedupe (nth nd 0) (nth nd 1)) (nth nd 2))
+            ps0 (nth dd 0) vss (nth dd 1)
+            occ (if (nil? (nth nd 3)) (ty-gz-occ vss) (nth nd 3))
+            _ (when (nil? (nth nd 3)) (reset! ty-gz-trie (assoc (deref ty-gz-trie) at [(nth nd 0) (nth nd 1) dd occ (nth nd 4)])))
+            lv (ty-gz-levels bvars vss occ)
+            vl (nth lv 0)
+            kept (ty-gz-kept (count ps0) (nth lv 1))
+            amb (if final (ty-gz-amb ps0 kept vl occ) [])]
+        (if (< 0 (count amb))
+          (let [ks (ty-gz-asc (count ps0) (nth lv 1))
+                as (ty-gz-asc-of ks amb)
+                e (ty-gz-kid-ka (nth (nth (deref ty-gz-trie) at) 4) ks as)]
+            (if (some? e)
+              (let [child (nth e 3) c (nth (deref ty-gz-trie) child)]
+                (ty-gz-kid-put! at [bvars kept amb child (nth e 4) ks as])
+                (ty-back-settled! (nth c 0) (nth c 1) true)
+                (reset! ty-ctr (+ (deref ty-ctr) (nth e 4)))
+                (ty-generalize-at child (ty-zonk-in (nth c 0) body) final))
+              (let [c0 (deref ty-ctr)]
+                (ty-gz-amb-bind! ps0 ks as)
+                (ty-settle!)
+                (if (ty-settled?)
+                  (let [s1 (deref ty-sub) p1 (ty-pend) child (count (deref ty-gz-trie))]
+                    (reset! ty-gz-trie (conj (deref ty-gz-trie) [s1 p1 nil nil []]))
+                    (ty-gz-kid-put! at [bvars kept amb child (- (deref ty-ctr) c0) ks as])
+                    (ty-generalize-at child (ty-zonk-in s1 body) final))
+                  (do (ty-gz-kid-put! at [bvars kept amb -1 0 ks as])
+                      (ty-generalize body final))))))
+          (do (ty-gz-kid-put! at [bvars kept amb -1 0 nil nil])
+              (ty-gz-scheme ps0 vss kept vl bvars body)))))))
 (defn ty-generalize [body0 final]   ;; the pending predicates and a body -> the scheme term; final: the ambiguity rule applies (§2.7)
   (ty-settle!)
-  (let [sub (deref ty-sub)
-        body (ty-zonk-in sub body0)
-        pre (deref ty-gz-pre)
-        dd (if (nil? pre) (ty-gz-dedupe sub (ty-pend)) (do (reset! ty-gz-pre nil) pre))
-        ps0 (nth dd 0) vss (nth dd 1)
-        bvars (ty-vars-walk body [])
-        occ (ty-gz-occ vss)
-        lv (ty-gz-levels bvars vss occ)
-        vl (nth lv 0)
-        kept (ty-gz-kept (count ps0) (nth lv 1))
-        amb (if final
-              (if (ty-exact?)
-                (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (if (ty-gz-amb? (nth ps0 (nth kept k)) vl occ) (conj a (nth kept k)) a)) a))
-                (ty-gz-stuck ps0 kept vl))
-              [])]
-    (if (< 0 (count amb))
-      (let [ambs (loop [k 0 m {}] (if (< k (count amb)) (recur (+ k 1) (assoc m (nth amb k) true)) m))]
-        (loop [k 0]
-          (when (< k (count amb))
-            (let [p (nth ps0 (nth amb k)) ix (ty-out-ix (nth p 0))]
-              (when (some? ix)
-                (let [o (ty-walk (nth p ix))] (when (ty-var? o) (ty-bind! o (ty-any ":ambiguous"))))))
-            (recur (+ k 1))))
-        (ty-set-preds! (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (if (nil? (get ambs (nth kept k))) (conj a (nth ps0 (nth kept k))) a)) a)))
-        (ty-generalize body final))
-      (let [keep (loop [k 0 a []] (if (< k (count kept)) (recur (+ k 1) (conj a (nth ps0 (nth kept k)))) a))
-            qv (loop [k 0 seen vl q bvars]   ;; the body's variables, then each kept predicate's new ones, in order
-                 (if (< k (count kept))
-                   (let [vs (nth vss (nth kept k))
-                         st (loop [j 0 sn seen qq q]
-                              (if (< j (count vs))
-                                (let [v (nth vs j)]
-                                  (if (= -1 (get sn v)) (recur (+ j 1) sn qq) (if (= 0 (get sn v)) (recur (+ j 1) sn qq) (recur (+ j 1) (assoc sn v -1) (conj qq v)))))
-                                [sn qq]))]
-                     (recur (+ k 1) (nth st 0) (nth st 1)))
-                   q))]
-        (if (= 0 (count qv)) body [":all" qv keep body])))))
+  (let [at (deref ty-gz-at)]
+    (if (some? at)
+      (do (reset! ty-gz-at nil)   ;; the walk holds its own place; anything else that generalizes meanwhile is off the trie
+          (ty-generalize-at at (ty-zonk-in (deref ty-sub) body0) final))
+      (let [sub (deref ty-sub)
+            body (ty-zonk-in sub body0)
+            pre (deref ty-gz-pre)
+            dd (if (nil? pre) (ty-gz-dedupe sub (ty-pend)) (do (reset! ty-gz-pre nil) pre))
+            ps0 (nth dd 0) vss (nth dd 1)
+            bvars (ty-vars-walk body [])
+            occ (ty-gz-occ vss)
+            lv (ty-gz-levels bvars vss occ)
+            vl (nth lv 0)
+            kept (ty-gz-kept (count ps0) (nth lv 1))
+            amb (if final (ty-gz-amb ps0 kept vl occ) [])]
+        (if (< 0 (count amb))
+          (do (ty-gz-amb-bind! ps0 kept amb)
+              (ty-generalize body final))
+          (ty-gz-scheme ps0 vss kept vl bvars body))))))
 
 ;; ── constraint generation over the analyzed node (§2.7's table)
 (defn ty-ground-call! [inst]   ;; §2.7 ground-call: a scheme variable no argument determined and no predicate outputs is :none
@@ -31731,16 +31822,24 @@
                     ;; 677 samples were ty-gz-dedupe here, once a member). Only from a settled state: ty-generalize's
                     ;; own ty-settle! then moves nothing.
                     dd0 (if st (if (< 1 (count grp)) (ty-gz-dedupe s0 p0) nil) nil)
+                    ;; THE GROUP'S WALKS: from a settled state, by the default rules, the members share the steps they
+                    ;; have in common (ty-generalize-at); node 0 is this state
+                    walks (if (nil? dd0) false (not (ty-exact?)))
+                    _ (when walks (reset! ty-gz-trie [[s0 p0 dd0 nil []]]))
                     outs (loop [i 0 a {}]
                            (if (< i (count grp))
                              (let [nm (nth grp i)]
                                (ty-back-settled! s0 p0 st)
-                               (reset! ty-gz-pre dd0)
+                               (if walks (reset! ty-gz-at 0) (reset! ty-gz-pre dd0))
                                (recur (+ i 1) (assoc a nm (ty-scheme-out (ty-generalize (get mono nm) true)))))
                              a))]
+                (reset! ty-gz-at nil)
+                (reset! ty-gz-trie nil)
                 (doseq [nm grp] (ty-env-text! nm (nth (get outs nm) 0) (nth (get outs nm) 1) nil nil))))))
         (catch Throwable e
           (reset! ty-gz-pre nil)
+          (reset! ty-gz-at nil)
+          (reset! ty-gz-trie nil)
           (doseq [nm grp] (ty-env-text! nm (ty-refusal e) nil nil nil)))))
     (count names)))
 
