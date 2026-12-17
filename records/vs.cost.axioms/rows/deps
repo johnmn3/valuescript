@@ -5,6 +5,7 @@ vs.cost.axioms/arith-why
 vs.cost.axioms/bit-box-why
 vs.cost.axioms/bit-why
 vs.cost.axioms/box-around
+vs.cost.axioms/box-result
 vs.cost.axioms/builder-why
 vs.cost.axioms/compare-box-why
 vs.cost.axioms/compare-why

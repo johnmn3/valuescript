@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lines-source
 source src/vs/core.vs
 span sha256:77a2215e2440edbccc0cb8a9212fc6c08b1405d57b4523538eb2f13a713244a5 152
-module fn fn.wasm sha256:5e0dea56772d6cd297e031b0fc7fce0aaf07966271c1be0b3a088424601221dc 471 kind=1
+module fn fn.wasm sha256:d61a5389f162d92b729ac777af71b8c1a73e8bd06f42b7b14c9ce165ea9ebc6d 446 kind=1
 module clo-ea4943d96b459899 clo-ea4943d96b459899.wasm sha256:7c75dc9fb284cedf456ef8e83aef79d8d2da6021887e374790b39e1dad2fd67f 546 kind=1 cid=clo-ea4943d96b459899 capc=2 argc=0
 leaf fn 0 "clo-ea4943d96b459899"
 leaf fn 1 "vs.core/lazy-seq-gen-v"

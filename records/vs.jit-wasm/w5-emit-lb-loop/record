@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-lb-loop
 source src/vs/jit_wasm.vs
 span sha256:52fa560dc17004d1f6402c8a14b5c0c569c4ed433d5cbe11eaaaf3dc332ff8eb 760
-module fn fn.wasm sha256:6a5456230ebd7046b102c2e716487efe622c08c1292430a2b7e594eb668ca626 1543 kind=1
+module fn fn.wasm sha256:5b54eeb85853162f11384831c63af8f1580c71626f64bc191ddd1da22c62974a 1515 kind=1
 leaf fn 0 "vs.jit-wasm/w5-lb-rmt"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
@@ -16,13 +16,12 @@ leaf fn 9 "vs.jit-wasm/w5-emit-lng-of"
 leaf fn 10 "vs.jit.wasm-builder/local-set"
 leaf fn 11 "vs.jit-wasm/w5-t1-remap-on"
 leaf fn 12 "vs.jit-wasm/w5-env-set"
-leaf fn 13 "vs.jit-wasm/w5-env-put"
-leaf fn 14 "vs.jit-wasm/w5-emit-loop-at2"
-leaf fn 15 "vs.jit-wasm/w5-t1-remap-off"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-br"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-double"
+leaf fn 13 "vs.jit-wasm/w5-emit-loop-at2"
+leaf fn 14 "vs.jit-wasm/w5-t1-remap-off"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-br"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-double"
 inline vs.jit-wasm/w5-emit-loop-at1
 inline vs.jit-wasm/w5-lb-env
 inline vs.jit-wasm/w5-op

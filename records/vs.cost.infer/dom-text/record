@@ -1,0 +1,34 @@
+vs-record 1
+name vs.cost.infer/dom-text
+source src/vs/cost/infer.vs
+span sha256:24fe2739e24ba7c27db595dab383b95205f4136e516929d699eb9c7b0fd9f25f 328
+module fn fn.wasm sha256:e31cbb825ad26f6156081e32d0b89affb992214cd676e2b1e19f8f1ade90a44f 1093 kind=1
+module clo-ceca37981a6b0090 clo-ceca37981a6b0090.wasm sha256:cc7f9352f6b8ec5cc9b47c656dfadaf5d145dab8a39cde548e62671f132a9c58 680 kind=1 cid=clo-ceca37981a6b0090 capc=0 argc=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 ""
+leaf fn 3 " for "
+leaf fn 4 "clo-ceca37981a6b0090"
+leaf fn 5 "vs.cost.infer/v-map"
+leaf fn 6 "vs.cost.infer/v-of"
+leaf fn 7 "nth"
+leaf fn 8 "str"
+leaf fn 9 " and "
+leaf fn 10 "vs.core/rt-drop-own"
+leaf clo-ceca37981a6b0090 0 "nth"
+leaf clo-ceca37981a6b0090 1 "atom"
+leaf clo-ceca37981a6b0090 2 "count"
+leaf clo-ceca37981a6b0090 3 "less-or-equal"
+leaf clo-ceca37981a6b0090 4 "subs"
+leaf clo-ceca37981a6b0090 5 "values-equal"
+leaf clo-ceca37981a6b0090 6 " an "
+leaf clo-ceca37981a6b0090 7 " a "
+leaf clo-ceca37981a6b0090 8 "str"
+inline vs.cost.infer/s-starts?
+inline vs.cost.infer/v-join
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :string]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/dom-text" ["dm"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :any "str of other than a text and a raw number"]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

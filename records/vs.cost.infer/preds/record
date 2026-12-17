@@ -1,0 +1,16 @@
+vs-record 1
+name vs.cost.infer/preds
+source src/vs/cost/infer.vs
+span sha256:80f4e1c28c4d2c472a20615819aac40219d1930a4c73df669eaced94544b08a0 84
+module value value.wasm sha256:526bb321ca85c339c60ee2078b507268478f45c033a1465fc7929b8455308add 428 kind=2
+leaf value 0 "clojure.core/vector?"
+leaf value 1 "vs.core/rt-map?"
+leaf value 2 "vector?"
+leaf value 3 "rt-map?"
+leaf value 4 "zipmap"
+type 1 [:map :string :string]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/preds" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

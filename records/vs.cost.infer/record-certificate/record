@@ -1,32 +1,32 @@
 vs-record 1
 name vs.cost.infer/record-certificate
 source src/vs/cost/infer.vs
-span sha256:675f3714a0722544d8daab48a80611bfcc6072a5a15eeb7f56b2d0cfdc6ede2e 721
-module fn fn.wasm sha256:6b0595d29da23e4ab98ee8b0fbdba0bb79095a7518849a79979aa1dd4991de89 457 kind=1
-module clo-e28dcb59232ba126 clo-e28dcb59232ba126.wasm sha256:fe0c681aa08f050cf84d3214596d8bfc763c7014f6968a0d6f6f1909d3466139 1070 kind=1 cid=clo-e28dcb59232ba126 capc=2 argc=0
+span sha256:4c61b64ee9c7f52498baa74c99eeb3b49246f086677030b695205d7586d56fc7 744
+module fn fn.wasm sha256:58f17812de767bdc3681f460d5b7d2e6e60f626fa8d2a21812db0c0712d6a8a4 457 kind=1
+module clo-b41a07904773e228 clo-b41a07904773e228.wasm sha256:17c07ddc855582ff746746bd08a642e140f8d34c12aad0a697a05ffedf3df824 1087 kind=1 cid=clo-b41a07904773e228 capc=2 argc=0
 module clo-8fd0da4fee359008 clo-8fd0da4fee359008.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-8fd0da4fee359008 capc=2 argc=1
 module clo-1b84f2f2e5b9a992 clo-1b84f2f2e5b9a992.wasm sha256:0b425a37548925b0f912723a6d6fbe39c34567a8a1b02e7b328993f398311593 510 kind=1 cid=clo-1b84f2f2e5b9a992 capc=0 argc=1
-leaf fn 0 "clo-e28dcb59232ba126"
+leaf fn 0 "clo-b41a07904773e228"
 leaf fn 1 "clo-1b84f2f2e5b9a992"
 leaf fn 2 "try-runtime"
-leaf clo-e28dcb59232ba126 0 "vs.cost.infer/cir-of"
-leaf clo-e28dcb59232ba126 1 "\x02:defn"
-leaf clo-e28dcb59232ba126 2 "\x02:any"
-leaf clo-e28dcb59232ba126 3 "no typed core"
-leaf clo-e28dcb59232ba126 4 "vs.core/rt-vec-lit"
-leaf clo-e28dcb59232ba126 5 "vs.cost.infer/session-sigs"
-leaf clo-e28dcb59232ba126 6 "lookup-value"
-leaf clo-e28dcb59232ba126 7 "deref"
-leaf clo-e28dcb59232ba126 8 "vs.cost.infer/def-cert"
-leaf clo-e28dcb59232ba126 9 "nth"
-leaf clo-e28dcb59232ba126 10 "vs.cost.infer/sig-of-cert"
-leaf clo-e28dcb59232ba126 11 "identity"
-leaf clo-e28dcb59232ba126 12 "vs.core/rt-win-open"
-leaf clo-e28dcb59232ba126 13 "vs.core/rt-win-q1"
-leaf clo-e28dcb59232ba126 14 "vs.core/rt-win-q2"
-leaf clo-e28dcb59232ba126 15 "clo-8fd0da4fee359008"
-leaf clo-e28dcb59232ba126 16 "vs.core/prog-h-state-swap-stmt2"
-leaf clo-e28dcb59232ba126 17 "vs.core/rt-drop-own"
+leaf clo-b41a07904773e228 0 "vs.cost.infer/session-sigs"
+leaf clo-b41a07904773e228 1 "lookup-value"
+leaf clo-b41a07904773e228 2 "deref"
+leaf clo-b41a07904773e228 3 "vs.cost.infer/cir-of-in"
+leaf clo-b41a07904773e228 4 "\x02:defn"
+leaf clo-b41a07904773e228 5 "\x02:any"
+leaf clo-b41a07904773e228 6 "no typed core"
+leaf clo-b41a07904773e228 7 "vs.core/rt-vec-lit"
+leaf clo-b41a07904773e228 8 "vs.cost.infer/def-cert"
+leaf clo-b41a07904773e228 9 "nth"
+leaf clo-b41a07904773e228 10 "vs.cost.infer/sig-of-cert"
+leaf clo-b41a07904773e228 11 "identity"
+leaf clo-b41a07904773e228 12 "vs.core/rt-win-open"
+leaf clo-b41a07904773e228 13 "vs.core/rt-win-q1"
+leaf clo-b41a07904773e228 14 "vs.core/rt-win-q2"
+leaf clo-b41a07904773e228 15 "clo-8fd0da4fee359008"
+leaf clo-b41a07904773e228 16 "vs.core/prog-h-state-swap-stmt2"
+leaf clo-b41a07904773e228 17 "vs.core/rt-drop-own"
 leaf clo-8fd0da4fee359008 0 "assoc"
 leaf clo-1b84f2f2e5b9a992 0 "java.lang.Throwable"
 leaf clo-1b84f2f2e5b9a992 1 "vs.core/prog-h-catch?"

@@ -15,7 +15,7 @@ leaf fn 8 "vs.core/prog-h-arr-coerce"
 leaf fn 9 "vs.core/rt-accpush"
 leaf fn 10 "vs.core/prog--next"
 inline vs.core/prog-h-vector-of
-type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--vector-of--&" ["v"] [1 :any "no-axiom vs.core/prog-h-vector-of"]]
 cost none :any 1

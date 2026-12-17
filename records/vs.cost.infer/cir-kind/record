@@ -1,0 +1,31 @@
+vs-record 1
+name vs.cost.infer/cir-kind
+source src/vs/cost/infer.vs
+span sha256:fc4babc5a7571bafd407a865281f8d39ee670eca7f8ebc957f0f943393d69153 501
+module fn fn.wasm sha256:8b00e11ec7074c8536373fc9e389223503d943d8eb05a6bb13f96b4227bfb54a 1490 kind=1
+leaf fn 0 "second"
+leaf fn 1 "\x02:var"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:dom"
+leaf fn 4 "get"
+leaf fn 5 "nth"
+leaf fn 6 "\x02:op"
+leaf fn 7 "vector"
+leaf fn 8 "map"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.cost.infer/in?"
+leaf fn 11 "deref-atom"
+leaf fn 12 "count"
+leaf fn 13 "less-than"
+leaf fn 14 "vs.cost.infer/cir-kind"
+leaf fn 15 "string?"
+leaf fn 16 "atom/"
+leaf fn 17 "less-or-equal"
+leaf fn 18 "subs"
+inline vs.cost.infer/s-starts?
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :dom] t1] [:Get t1 :none t2] [:Join t2 [:or :nil :string] :string]] [:fn [[t0 :none] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/cir-kind" ["ctx" "x"] [1 :let "case__0" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom get"] [6 :if [7 :any "no-axiom ="] [8 :if [9 :call "vs.cost.infer/in?" [10 :any "vector-items"] [11 :any "no-axiom nth"]] [12 :any "no-axiom nth"] [13 :if [14 :let "and__0" [15 :any "no-axiom ="] [16 :if [17 :var "and__0"] [18 :any "no-axiom <"] [19 :var "and__0"]]] [20 :let "y" [21 :call "vs.cost.infer/cir-kind" [22 :var "ctx"] [23 :any "no-axiom nth"]] [24 :if [25 :let "and__0'1" [26 :any "no-axiom string?"] [27 :if [28 :var "and__0'1"] [29 :call "vs.cost.infer/s-starts?" [30 :var "y"] [31 :const :other]] [32 :var "and__0'1"]]] [33 :any "no-axiom subs"] [34 :const nil]]] [35 :const nil]]] [36 :const nil]]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

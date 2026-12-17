@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-mul-k-side
 source src/vs/jit_wasm.vs
 span sha256:2508db719440eeb5a2285e08a0358358b32231cd891d40c4c78b74724746b057 283
-module fn fn.wasm sha256:dc7f270782f7d714d759b7f06be0f032b0da8eac3c30eedfaaec23a6af0e8be1 1857 kind=1
+module fn fn.wasm sha256:56e927e0262424448036a91dd9cfe22894540078a781a0d4a33eb3ea39599ed3 1974 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,10 +10,13 @@ leaf fn 3 "kind"
 leaf fn 4 "value"
 leaf fn 5 "greater-or-equal"
 leaf fn 6 "less-or-equal"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0 t1 t2] [[:Arith :add t2 :double :long]] [:fn [[[:or :nil t0] t1 t2] :long]]]
-typed 0 any,any,any>long fn$t0
+typed 0 any,any,long>long fn$t0
+typed 1 any,any,double>long fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-mul-k-side" ["node" "op" "i"] [1 :if [2 :any "no-axiom not"] [3 :const -1] [4 :if [5 :call "vs.jit-wasm/w5-lit-i32?" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :var "i"]]] [9 :const 1] [10 :if [11 :let "and__0" [12 :any "no-axiom ="] [13 :if [14 :var "and__0"] [15 :call "vs.jit-wasm/w5-lit-i32?" [16 :call "vs.jit-wasm/call-arg" [17 :var "node"] [18 :const 0]]] [19 :var "and__0"]]] [20 :const 0] [21 :const -1]]]]]
 cost none :any 2

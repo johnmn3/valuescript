@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lztake
 source src/vs/core.vs
 span sha256:d2ce5c3104afbbeaac30139f25f1e02cbb6a3097f7e7cd7d752bfa3638a6c5e3 410
-module fn fn.wasm sha256:3acad2b8b05d6b06286b092877cfe763297765f2d74ce1f811fa9e74c934de5a 1679 kind=1
+module fn fn.wasm sha256:994ac8cc6b76eeafb5584eab8db3c146b7688d569bb5174bb405c185af1eb6d6 1220 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-lzv"
@@ -12,15 +12,10 @@ leaf fn 5 "vs.core/rt-cell-first"
 leaf fn 6 "vs.core/rt-accpush"
 leaf fn 7 "vs.core/rt-cell-rest"
 leaf fn 8 "vs.core/prog-h-takedrop"
-leaf fn 9 "vs.core/rt-items"
-leaf fn 10 "vs.core/rt-lix"
-leaf fn 11 "vs.core/rt-seqkind"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/rt-seqn"
-leaf fn 14 "vs.core/rt-seqat"
-leaf fn 15 "vs.core/rt-seq-from"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-double"
+leaf fn 9 "vs.core/rt-acc-cat"
+leaf fn 10 "vs.core/rt-seq-from"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-double"
 inline vs.core/prog-h-cat
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]]] [:any [:no-summary "vs.core/rt-seq-from"]]]]
 typed 0 any,long>any fn$t0

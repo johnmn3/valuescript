@@ -3,7 +3,7 @@ name vs.core/prog-h-c9-vsum
 source src/vs/core.vs
 span sha256:70aeccf2592875473bfc0eeb6389a86b7a97619530d93b8702e3606f84d0b547 1019
 module fn fn.wasm sha256:12f12545015cdd0f0619325a286773536e47f96249d70710930dacd97085e2e6 2400 kind=1
-module clo-d85722d13f351ff0 clo-d85722d13f351ff0.wasm sha256:402e478ae328de2c376c5f2db2b61651b554f7a7dc92d098f6dbe05fe56a772e 429 kind=1 cid=clo-d85722d13f351ff0 capc=0 argc=2
+module clo-d85722d13f351ff0 clo-d85722d13f351ff0.wasm sha256:9f9b1108d6f6efa85ebfe8c46e43473777e708742e92fea41669f6ebe9018c7e 429 kind=1 cid=clo-d85722d13f351ff0 capc=0 argc=2
 module clo-e301b0522c137ea4 clo-e301b0522c137ea4.wasm sha256:c0d11d2e254deda2971c61b53c23c58be4150e2fab96dda796e4edd7de1ce259 1328 kind=1 cid=clo-e301b0522c137ea4 capc=3 argc=1
 module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
 leaf fn 0 "vs.core/rt-vec?"
@@ -55,7 +55,7 @@ inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-small?
 inline vs.core/prog-h-fold-deopt!
 inline vs.core/prog-h-vd-los
-type 1 [:all [t0] [[:Counted t0]] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "mmap/i32"]]]]]
+type 1 [:all [t0] [[:Counted t0]] [:fn [[[:any :call-any] t0] [:any [:no-summary "mmap/i32"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-c9-vsum" ["init" "v"] [1 :if [2 :any "no-axiom vs.core/rt-vec?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :let "w" [6 :if [7 :any "no-axiom <"] [8 :const 1] [9 :any "no-axiom vs.core/prog--available-processors--0"]] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom vs.core/prog-h-vd-sum-range"] [13 :if [14 :any "no-axiom vs.core/prog-h-c9-small?"] [15 :let "k" [16 :any "no-axiom vs.core/prog-h-vd-k"] [17 :let "r" [18 :any "no-axiom vs.core/prog-h-fold-site"] [19 :if [20 :any "no-axiom vs.core/rt-ident?"] [21 :const :other] [22 :var "r"]]]] [23 :const :other]]]]] [24 :if [25 :if [26 :any "no-axiom vs.core/rt-kroot?"] [27 :any "no-axiom vs.core/rt-klist?"] [28 :const :other]] [29 :any "no-axiom vs.core/prog-h-ld-sum"] [30 :const :other]]]]
 cost none :any 2

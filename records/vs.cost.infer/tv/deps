@@ -1,0 +1,13 @@
+<
+=
+count
+get
+nil?
+nth
+second
+vs.cost.infer/cir-kind
+vs.cost.infer/in?
+vs.macros/case-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

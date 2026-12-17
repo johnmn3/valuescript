@@ -1,11 +1,3 @@
-atom
-clojure.core/nth
-nth
 vs.core/rt-kvmap-own
-vs.cost.infer/bind-name!
-vs.cost.infer/cir-walk
-vs.cost.infer/m-of
-vs.cost.infer/v-map
-vs.cost.infer/v-map2
-vs.cost.infer/vec-exit?
+vs.cost.infer/cir-of-in
 vs.macros/defn-core

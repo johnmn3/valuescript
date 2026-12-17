@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/core-size
+source src/vs/cost/infer.vs
+span sha256:a4f7292f9730ae1e1dccdb501586b2f790785ff1f32ea760562ffed7ce531db5 244
+module fn fn.wasm sha256:2d0acc1d3928b3a165b506088fd2d847805b0d69cec6b1ee015213b1df393a44 877 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "count"
+leaf fn 2 "first"
+leaf fn 3 "keyword?"
+leaf fn 4 "nth"
+leaf fn 5 "vs.cost.infer/core-size"
+type 1 [:fn [[:none] :long]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/core-size" ["x"] [1 :if [2 :any "no-axiom vector?"] [3 :let "n" [4 :any "no-axiom count"] [5 :loop [["k" [6 :const 0]] ["t" [7 :if [8 :any "no-axiom keyword?"] [9 :const 1] [10 :const 0]]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom inc"] [15 :any "no-axiom +"]] [16 :var "t"]]]] [17 :const 0]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

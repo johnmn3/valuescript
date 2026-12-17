@@ -1,0 +1,11 @@
+<
+=
+count
+nil?
+nth
+subs
+vs.cost.infer/kind-of
+vs.cost.infer/s-long
+vs.cost.infer/v-every?
+vs.macros/and-core
+vs.macros/defn-core

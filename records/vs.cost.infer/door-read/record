@@ -1,0 +1,35 @@
+vs-record 1
+name vs.cost.infer/door-read
+source src/vs/cost/infer.vs
+span sha256:bd5ad9fdd55831050361219332f45585508be64e5be71400b46cf2a140d62ee7 529
+module fn fn.wasm sha256:9138451ad48ce224236819537214d1c9e791ee00818946a60eead20bbfd47df9 1074 kind=1
+module clo-e03641ce3208bd8f clo-e03641ce3208bd8f.wasm sha256:96e4390e483a7de7da8877d99a1c2e56c394aab49f4e0cd74b199e8b04b41df9 1352 kind=1 cid=clo-e03641ce3208bd8f capc=0 argc=1
+module clo-1418325893cc54af clo-1418325893cc54af.wasm sha256:b362dcfbab0b5469b844b5f6d0b00618f946b0d3dc6a421e0726b2f854a686fc 355 kind=1 cid=clo-1418325893cc54af capc=1 argc=1
+leaf fn 0 "vs.cost.infer/door"
+leaf fn 1 "second"
+leaf fn 2 "identity"
+leaf fn 3 "some?"
+leaf fn 4 "count"
+leaf fn 5 "less-than"
+leaf fn 6 "clo-e03641ce3208bd8f"
+leaf fn 7 "vs.cost.infer/v-every?"
+leaf fn 8 "nth"
+leaf fn 9 "vs.cost.infer/unlet"
+leaf fn 10 "\x02:call"
+leaf fn 11 "clo-1418325893cc54af"
+leaf fn 12 "vs.cost.infer/v-map"
+leaf clo-e03641ce3208bd8f 0 "nth"
+leaf clo-e03641ce3208bd8f 1 "count"
+leaf clo-e03641ce3208bd8f 2 "__gd"
+leaf clo-e03641ce3208bd8f 3 "subs"
+leaf clo-e03641ce3208bd8f 4 "values-equal"
+leaf clo-e03641ce3208bd8f 5 "some?"
+leaf clo-e03641ce3208bd8f 6 "__rd"
+leaf clo-1418325893cc54af 0 "vs.cost.infer/door-sub"
+inline vs.cost.infer/s-find
+type 1 [:all [t0] [[:Seqable t0 :none]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/door-read" ["n"] [1 :let "d" [2 :call "vs.cost.infer/door" [3 :var "n"]] [4 :let "bs" [5 :any "no-axiom second"] [6 :if [7 :any "no-axiom some?"] [8 :var "d"] [9 :if [10 :let "and__0" [11 :any "no-axiom <"] [12 :if [13 :var "and__0"] [14 :call "vs.cost.infer/v-every?" [15 :fn []] [16 :var "bs"]] [17 :var "and__0"]]] [18 :let "d2" [19 :call "vs.cost.infer/door" [20 :call "vs.cost.infer/unlet" [21 :any "no-axiom nth"]]] [22 :if [23 :var "d2"] [24 :any "vector-items"] [25 :const nil]]] [26 :const nil]]]]]]
+cost none :callee 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

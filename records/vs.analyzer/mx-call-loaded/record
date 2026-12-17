@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/prog-h-cpr"
 leaf fn 8 "vs.reader/read-string-all"
 leaf fn 9 "values-equal"
 leaf fn 10 "vs.analyzer/rt-loc-unplace"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-fnth"]] [:any [:no-summary "vs.core/rt-fnth"]]] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/mx-call-loaded" ["f" "form" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "args" [4 :loop [["i" [5 :const 1]] ["v" [6 :any "vector-items"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :any "conj-receiver"]] [12 :var "v"]]] [13 :let "r" [14 :any "no-axiom vs.core/prog--apply--2"] [15 :let "acc" [16 :call "vs.reader/read-string-all" [17 :any "no-axiom vs.core/prog-h-cpr"] [18 :const nil]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :call "vs.analyzer/rt-loc-unplace" [23 :any "no-axiom form-nth"]]]]]]]]
 cost none :any 2

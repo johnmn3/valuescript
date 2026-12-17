@@ -1,0 +1,13 @@
+=
+count
+first
+get
+nth
+second
+string?
+subs
+vs.cost.infer/s-starts?
+vs.macros/and-core
+vs.macros/case-core
+vs.macros/cond-core
+vs.macros/defn-core

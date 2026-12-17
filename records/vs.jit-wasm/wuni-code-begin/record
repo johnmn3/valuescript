@@ -9,7 +9,7 @@ leaf fn 2 "vs.jit-wasm/w5-emit-local-decls"
 leaf fn 3 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/wasm-buffer-length
 inline vs.jit-wasm/wuni-reserve5
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:tuple [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]]]]]]
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:tuple [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/wuni-code-begin" ["mb" "local-bytes"] [1 :any "op do"]]
 cost none :any 1

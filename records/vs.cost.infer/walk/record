@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/walk
 source src/vs/cost/infer.vs
-span sha256:e9b85e04a2182482ed1de9b552dd914a9f4d0b5ad523395bea3988bb0a2bea48 2673
-module fn fn.wasm sha256:0245a2b2fe546d26dce346cf61de1b3ab34ecbbc25536914b84c4f7c984b4375 6884 kind=1
+span sha256:a34eb30aee7322a46ee699448a371413257c9c1f5e9af3cff5623eb8a84edb13 2766
+module fn fn.wasm sha256:66f4da7d34d90d7f6b79c7d19e9ed3ea2c8603c1797bac604e690c0a01b03d6d 7514 kind=1
 module clo-5d6874a1f1354285 clo-5d6874a1f1354285.wasm sha256:ab0fa1b42dcba48b73ff797d57cf124ba9d8cf0b1d39e1bb078a245a615ca910 375 kind=1 cid=clo-5d6874a1f1354285 capc=1 argc=1
 module clo-ee6851b6cc25eca7 clo-ee6851b6cc25eca7.wasm sha256:7a793e325e3160bf88ce3592e47b67bc1c2898434462f9cc4b982601a3e6b02e 445 kind=1 cid=clo-ee6851b6cc25eca7 capc=1 argc=1
 module clo-2deda8e08b2c768c clo-2deda8e08b2c768c.wasm sha256:f6b6ec23999e0b87027452478dca60dbe436dcf2393161cdd7af0895577f2bf0 372 kind=1 cid=clo-2deda8e08b2c768c capc=1 argc=1
@@ -11,14 +11,15 @@ module clo-b96dc0ebe6432dab clo-b96dc0ebe6432dab.wasm sha256:49442d37eb2c5324536
 module clo-bdb3501f72034431 clo-bdb3501f72034431.wasm sha256:da448fa81b434a914a31980a3ed1744c4ada9db8d705dd12e0409d4a7030044d 361 kind=1 cid=clo-bdb3501f72034431 capc=3 argc=3
 module clo-aa31dad77b7f99b8 clo-aa31dad77b7f99b8.wasm sha256:0b1e9ff6e70bae1f54b03cd67dd484acdf81c31e144e99d6ed8844e7946cbad5 419 kind=1 cid=clo-aa31dad77b7f99b8 capc=2 argc=1
 module clo-d9ad577ea5ee0fed clo-d9ad577ea5ee0fed.wasm sha256:1f5e01279dc6641425d633bc18a7f35198dc3a3a44b4d93c78aa5f10cde8137f 354 kind=1 cid=clo-d9ad577ea5ee0fed capc=2 argc=1
+module clo-e01a9d402712d300 clo-e01a9d402712d300.wasm sha256:256e0d24b3786233a7fe7a25183500ff615df9d1c57cdd0aea4174f9de64d5b6 401 kind=1 cid=clo-e01a9d402712d300 capc=3 argc=2
 module clo-ece17f66ccb934be clo-ece17f66ccb934be.wasm sha256:d5c115bf555d0dd4ae21bcc1bcf3a02889e08eaf55bd0f488962fdf284dfd4ea 336 kind=1 cid=clo-ece17f66ccb934be capc=0 argc=1
 module clo-90ee6ca8a4ca4bf3 clo-90ee6ca8a4ca4bf3.wasm sha256:8ad3fcca31410234b839cb9c774c15e7df68b33596ea3bf621ead74436bd325e 337 kind=1 cid=clo-90ee6ca8a4ca4bf3 capc=0 argc=1
 module clo-099d90382ddf194c clo-099d90382ddf194c.wasm sha256:2878816921dcc0cd8a79e2109294bb5d7ffc53e896a80507ab3f0407c5c00000 416 kind=1 cid=clo-099d90382ddf194c capc=1 argc=2
 module clo-344305111eb3c3cd clo-344305111eb3c3cd.wasm sha256:b7437476f5867687ab1043485d9e7f1441a6f160aa3adf3aca1c855ab0db360e 351 kind=1 cid=clo-344305111eb3c3cd capc=0 argc=2
 leaf fn 0 "nth"
-leaf fn 1 "\x02:res"
-leaf fn 2 "get"
-leaf fn 3 "identity"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:res"
+leaf fn 3 "get"
 leaf fn 4 "\x02:params"
 leaf fn 5 "clo-5d6874a1f1354285"
 leaf fn 6 "clo-ee6851b6cc25eca7"
@@ -49,58 +50,62 @@ leaf fn 30 "vs.cost.infer/walk"
 leaf fn 31 "conj"
 leaf fn 32 "\x02:R3"
 leaf fn 33 "\x02:if"
-leaf fn 34 "\x02:R4"
-leaf fn 35 "\x02:recur"
-leaf fn 36 "count"
-leaf fn 37 "vs.core/rt-supersede"
-leaf fn 38 "\x02:R6"
-leaf fn 39 "\x02:op"
-leaf fn 40 "vs.cost.infer/v-cat"
-leaf fn 41 "\x02:R2"
-leaf fn 42 "\x02:call"
-leaf fn 43 "\x02:self"
-leaf fn 44 "assoc"
-leaf fn 45 "vs.cost.infer/zero"
-leaf fn 46 "lookup-value"
-leaf fn 47 "\x02:R12"
-leaf fn 48 "\x02:callees"
-leaf fn 49 "\x02:name"
-leaf fn 50 "vs.cost.infer/callee"
-leaf fn 51 "\x02:R5"
-leaf fn 52 "\x02:loop"
-leaf fn 53 "clo-ece17f66ccb934be"
-leaf fn 54 "vs.cost.infer/v-map"
-leaf fn 55 "clo-90ee6ca8a4ca4bf3"
-leaf fn 56 "clo-099d90382ddf194c"
-leaf fn 57 "clo-344305111eb3c3cd"
-leaf fn 58 "vs.cost.infer/v-of"
-leaf fn 59 "vs.core/rt-drop-own"
-leaf fn 60 "reduce"
-leaf fn 61 "vs.cost.infer/counted"
-leaf fn 62 "values-not-equal"
-leaf fn 63 "vs.cost.infer/recurs-into"
-leaf fn 64 "\x02:p"
-leaf fn 65 "first"
-leaf fn 66 "sigma/node"
-leaf fn 67 "\x02:rows"
-leaf fn 68 "\x02:rule"
-leaf fn 69 "\x02:node"
-leaf fn 70 "\x02:lhs"
-leaf fn 71 "\x02:rhs"
-leaf fn 72 "vs.core/rt-kvmap-own"
-leaf fn 73 "\x02:sol"
-leaf fn 74 "vs.cost.infer/total"
-leaf fn 75 "vs.cost.infer/lf-max"
-leaf fn 76 "\x02:coef"
-leaf fn 77 "\x02:mul"
-leaf fn 78 "second"
-leaf fn 79 "some?"
-leaf fn 80 "vs.cost.infer/lf<="
-leaf fn 81 "\x02:R9"
-leaf fn 82 "\x02:zero"
-leaf fn 83 "java.lang.IllegalArgumentException"
-leaf fn 84 "No matching clause: "
-leaf fn 85 "vs.core/prog-h-throwable"
+leaf fn 34 "second"
+leaf fn 35 "vs.cost.infer/tv"
+leaf fn 36 "\x02:true"
+leaf fn 37 "\x02:false"
+leaf fn 38 "vs.cost.infer/kids"
+leaf fn 39 "count"
+leaf fn 40 "vs.core/rt-supersede"
+leaf fn 41 "vs.cost.infer/v-cat"
+leaf fn 42 "clo-e01a9d402712d300"
+leaf fn 43 "reduce"
+leaf fn 44 "\x02:recur"
+leaf fn 45 "\x02:R6"
+leaf fn 46 "\x02:op"
+leaf fn 47 "\x02:R2"
+leaf fn 48 "\x02:call"
+leaf fn 49 "\x02:self"
+leaf fn 50 "assoc"
+leaf fn 51 "vs.cost.infer/zero"
+leaf fn 52 "lookup-value"
+leaf fn 53 "\x02:R12"
+leaf fn 54 "\x02:callees"
+leaf fn 55 "\x02:name"
+leaf fn 56 "vs.cost.infer/callee"
+leaf fn 57 "\x02:R5"
+leaf fn 58 "\x02:loop"
+leaf fn 59 "clo-ece17f66ccb934be"
+leaf fn 60 "vs.cost.infer/v-map"
+leaf fn 61 "clo-90ee6ca8a4ca4bf3"
+leaf fn 62 "clo-099d90382ddf194c"
+leaf fn 63 "clo-344305111eb3c3cd"
+leaf fn 64 "vs.cost.infer/v-of"
+leaf fn 65 "vs.core/rt-drop-own"
+leaf fn 66 "vs.cost.infer/counted"
+leaf fn 67 "values-not-equal"
+leaf fn 68 "vs.cost.infer/recurs-into"
+leaf fn 69 "\x02:p"
+leaf fn 70 "first"
+leaf fn 71 "sigma/node"
+leaf fn 72 "\x02:rows"
+leaf fn 73 "\x02:rule"
+leaf fn 74 "\x02:node"
+leaf fn 75 "\x02:lhs"
+leaf fn 76 "\x02:rhs"
+leaf fn 77 "vs.core/rt-kvmap-own"
+leaf fn 78 "\x02:sol"
+leaf fn 79 "vs.cost.infer/total"
+leaf fn 80 "vs.cost.infer/lf-max"
+leaf fn 81 "\x02:coef"
+leaf fn 82 "\x02:mul"
+leaf fn 83 "some?"
+leaf fn 84 "vs.cost.infer/lf<="
+leaf fn 85 "\x02:R9"
+leaf fn 86 "\x02:zero"
+leaf fn 87 "java.lang.IllegalArgumentException"
+leaf fn 88 "No matching clause: "
+leaf fn 89 "vs.core/prog-h-throwable"
 leaf clo-5d6874a1f1354285 0 "\x02:c"
 leaf clo-5d6874a1f1354285 1 "get"
 leaf clo-5d6874a1f1354285 2 "first"
@@ -115,12 +120,15 @@ leaf clo-bdb3501f72034431 0 "vs.cost.infer/row-at"
 leaf clo-aa31dad77b7f99b8 0 "clo-d9ad577ea5ee0fed"
 leaf clo-aa31dad77b7f99b8 1 "vs.cost.infer/v-map"
 leaf clo-d9ad577ea5ee0fed 0 "vs.cost.infer/sized"
+leaf clo-e01a9d402712d300 0 "\x02:R4"
+leaf clo-e01a9d402712d300 1 "vs.core/rt-vec-lit"
 leaf clo-ece17f66ccb934be 0 "first"
 leaf clo-90ee6ca8a4ca4bf3 0 "second"
 leaf clo-099d90382ddf194c 0 "nth"
 leaf clo-099d90382ddf194c 1 "vs.cost.infer/walk"
 leaf clo-344305111eb3c3cd 0 "vs.core/rt-vec-lit"
 inline vs.cost.infer/add
+inline vs.cost.infer/arms
 inline vs.cost.infer/conj-at
 inline vs.cost.infer/lf-zero?
 inline vs.cost.infer/none!
@@ -128,9 +136,9 @@ inline vs.cost.infer/recurs
 inline vs.cost.infer/scopes
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-map2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89 t90 t91 t92 t93 t94 t95 t96 t97 t98 t99 t100 t101 t102 t103 t104 t105 t106 t107 t108 t109 t110 t111 t112 t113 t114 t115] [[:Arith :quot :long t1 t2] [:Arith :quot :long t11 t12] [:Arith :quot :long t13 t14] [:Arith :quot :long t15 t16] [:Arith :quot :long t3 t4] [:Arith :quot :long t5 t6] [:Arith :quot :long t7 t8] [:Arith :quot :long t9 t10] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t25] t26] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t27] t28] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t29] t30] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t31] t32] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t33] t34] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t35] t36] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t37] t38] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t39] t40] [:Arith :quot [:or :nil t25] [:or :nil t25] t41] [:Arith :quot [:or :nil t27] [:or :nil t27] t42] [:Arith :quot [:or :nil t29] [:or :nil t29] t43] [:Arith :quot [:or :nil t31] [:or :nil t31] t44] [:Arith :quot [:or :nil t33] [:or :nil t33] t45] [:Arith :quot [:or :nil t35] [:or :nil t35] t46] [:Arith :quot [:or :nil t37] [:or :nil t37] t47] [:Arith :quot [:or :nil t39] [:or :nil t39] t48] [:Arith :quot t1 t1 t17] [:Arith :quot t11 t11 t22] [:Arith :quot t13 t13 t23] [:Arith :quot t15 t15 t24] [:Arith :quot t3 t3 t18] [:Arith :quot t5 t5 t19] [:Arith :quot t7 t7 t20] [:Arith :quot t9 t9 t21] [:Arith :rem [:or :nil t25] [:any [:no-summary "second"]] t57] [:Arith :rem [:or :nil t27] [:any [:no-summary "second"]] t58] [:Arith :rem [:or :nil t29] [:any [:no-summary "second"]] t59] [:Arith :rem [:or :nil t31] [:any [:no-summary "second"]] t60] [:Arith :rem [:or :nil t33] [:any [:no-summary "second"]] t61] [:Arith :rem [:or :nil t35] [:any [:no-summary "second"]] t62] [:Arith :rem [:or :nil t37] [:any [:no-summary "second"]] t63] [:Arith :rem [:or :nil t39] [:any [:no-summary "second"]] t64] [:Arith :rem t1 :long t49] [:Arith :rem t11 :long t54] [:Arith :rem t13 :long t55] [:Arith :rem t15 :long t56] [:Arith :rem t3 :long t50] [:Arith :rem t5 :long t51] [:Arith :rem t7 :long t52] [:Arith :rem t9 :long t53] [:Get t0 [:key :axioms] t84] [:Get t0 [:key :boxed] t86] [:Get t0 [:key :callees] t66] [:Get t0 [:key :heap] t87] [:Get t0 [:key :held] t88] [:Get t0 [:key :params] t89] [:Get t0 [:key :raws] t90] [:Get t0 [:key :res] t77] [:Get t0 [:key :self] t91] [:Get t0 [:key :src] t65] [:Get t65 :nil :keyword] [:Get t66 :nil t67] [:Get t67 t68 t69] [:Get t69 [:key :coef] t76] [:Get t69 [:key :const] t79] [:Get t70 t71 t72] [:Get t70 t75 [:or :nil t1]] [:Get t70 t75 [:or :nil t3]] [:Get t70 t75 [:or :nil t7]] [:Get t73 [:key :answers] t78] [:Get t73 [:key :holds] t82] [:Get t73 t71 t74] [:Get t73 t75 [:or :nil t5]] [:Get t76 [:any [:no-instance :Seqable "[:tuple]"]] [:tuple :long :long]] [:Get t77 [:key :A] t75] [:Get t77 [:key :B] t71] [:Get t77 [:key :c] :nil] [:Get t77 [:key :c] [:any [:no-instance :Seqable "[:tuple :nil :nil]"]]] [:Get t77 [:key :name] t68] [:Get t77 [:key :p] :nil] [:Get t80 [:key :fresh] t81] [:Get t80 [:key :holds] t83] [:Get t84 [:tuple :nil :nil] t73] [:Get t84 [:tuple :none :none] t85] [:Get t84 [:tuple :string [:tuple]] t70] [:Join :boolean t81 t93] [:Join :boolean t87 t92] [:Join [:tuple :long :long] t100 t101] [:Join [:tuple :long :long] t102 t103] [:Join [:tuple :long :long] t104 t105] [:Join [:tuple :long :long] t106 t107] [:Join [:tuple :long :long] t108 t109] [:Join [:tuple :long :long] t94 t95] [:Join [:tuple :long :long] t96 t97] [:Join [:tuple :long :long] t98 t99] [:Join [:tuple t17 t2] [:tuple t41 t26] t94] [:Join [:tuple t18 t4] [:tuple t42 t28] t96] [:Join [:tuple t19 t6] [:tuple t43 t30] t98] [:Join [:tuple t20 t8] [:tuple t44 t32] t100] [:Join [:tuple t21 t10] [:tuple t45 t34] t102] [:Join [:tuple t22 t12] [:tuple t46 t36] t104] [:Join [:tuple t23 t14] [:tuple t47 t38] t106] [:Join [:tuple t24 t16] [:tuple t48 t40] t108] [:Join t85 :nil t80] [:Seqable t1 t25] [:Seqable t11 t35] [:Seqable t114 t115] [:Seqable t13 t37] [:Seqable t15 t39] [:Seqable t3 t27] [:Seqable t5 t29] [:Seqable t7 t31] [:Seqable t72 [:or :nil t11]] [:Seqable t72 [:or :nil t15]] [:Seqable t72 [:or :nil t9]] [:Seqable t74 [:or :nil t13]] [:Seqable t76 t114] [:Seqable t86 t110] [:Seqable t88 t111] [:Seqable t89 t112] [:Seqable t9 t33] [:Seqable t90 t113]] [:fn [[t0 [:any [:arity "assoc" 5]] :nil :nil] [:any [:arity "assoc" 5]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89 t90 t91 t92 t93 t94 t95 t96 t97 t98 t99 t100 t101 t102 t103 t104 t105 t106 t107 t108 t109 t110 t111 t112 t113 t114 t115 t116 t117 t118 t119 t120 t121 t122 t123] [[:Arith :quot :long t1 t2] [:Arith :quot :long t11 t12] [:Arith :quot :long t13 t14] [:Arith :quot :long t15 t16] [:Arith :quot :long t3 t4] [:Arith :quot :long t5 t6] [:Arith :quot :long t7 t8] [:Arith :quot :long t9 t10] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t25] t26] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t27] t28] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t29] t30] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t31] t32] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t33] t34] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t35] t36] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t37] t38] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t39] t40] [:Arith :quot [:or :nil t25] [:or :nil t25] t41] [:Arith :quot [:or :nil t27] [:or :nil t27] t42] [:Arith :quot [:or :nil t29] [:or :nil t29] t43] [:Arith :quot [:or :nil t31] [:or :nil t31] t44] [:Arith :quot [:or :nil t33] [:or :nil t33] t45] [:Arith :quot [:or :nil t35] [:or :nil t35] t46] [:Arith :quot [:or :nil t37] [:or :nil t37] t47] [:Arith :quot [:or :nil t39] [:or :nil t39] t48] [:Arith :quot t1 t1 t17] [:Arith :quot t11 t11 t22] [:Arith :quot t13 t13 t23] [:Arith :quot t15 t15 t24] [:Arith :quot t3 t3 t18] [:Arith :quot t5 t5 t19] [:Arith :quot t7 t7 t20] [:Arith :quot t9 t9 t21] [:Arith :rem [:or :nil t25] [:any [:no-summary "second"]] t57] [:Arith :rem [:or :nil t27] [:any [:no-summary "second"]] t58] [:Arith :rem [:or :nil t29] [:any [:no-summary "second"]] t59] [:Arith :rem [:or :nil t31] [:any [:no-summary "second"]] t60] [:Arith :rem [:or :nil t33] [:any [:no-summary "second"]] t61] [:Arith :rem [:or :nil t35] [:any [:no-summary "second"]] t62] [:Arith :rem [:or :nil t37] [:any [:no-summary "second"]] t63] [:Arith :rem [:or :nil t39] [:any [:no-summary "second"]] t64] [:Arith :rem t1 :long t49] [:Arith :rem t11 :long t54] [:Arith :rem t13 :long t55] [:Arith :rem t15 :long t56] [:Arith :rem t3 :long t50] [:Arith :rem t5 :long t51] [:Arith :rem t7 :long t52] [:Arith :rem t9 :long t53] [:Get t0 [:key :axioms] t89] [:Get t0 [:key :boxed] t90] [:Get t0 [:key :callees] t66] [:Get t0 [:key :dom] t68] [:Get t0 [:key :heap] t91] [:Get t0 [:key :held] t92] [:Get t0 [:key :params] t93] [:Get t0 [:key :raws] t94] [:Get t0 [:key :res] t79] [:Get t0 [:key :self] t95] [:Get t0 [:key :src] t65] [:Get t65 :nil :keyword] [:Get t66 :nil t67] [:Get t67 t70 t71] [:Get t68 :none t69] [:Get t71 [:key :coef] t78] [:Get t71 [:key :const] t81] [:Get t72 t73 t74] [:Get t72 t77 [:or :nil t1]] [:Get t72 t77 [:or :nil t3]] [:Get t72 t77 [:or :nil t7]] [:Get t75 [:key :answers] t80] [:Get t75 [:key :holds] t86] [:Get t75 t73 t76] [:Get t75 t77 [:or :nil t5]] [:Get t78 [:any [:no-instance :Seqable "[:tuple]"]] [:tuple :long :long]] [:Get t79 [:key :A] t77] [:Get t79 [:key :B] t73] [:Get t79 [:key :c] :nil] [:Get t79 [:key :c] [:any [:no-instance :Seqable "[:tuple :nil :nil]"]]] [:Get t79 [:key :name] t70] [:Get t79 [:key :p] :nil] [:Get t82 [:key :false-of] [:or :nil t83]] [:Get t82 [:key :true-of] [:or :nil t88]] [:Get t84 [:key :fresh] t85] [:Get t84 [:key :holds] t87] [:Get t89 [:tuple :nil :nil] t75] [:Get t89 [:tuple :none :none] t82] [:Get t89 [:tuple :string [:tuple]] t72] [:Join :boolean t85 t97] [:Join :boolean t91 t96] [:Join [:tuple :long :long] t100 t101] [:Join [:tuple :long :long] t102 t103] [:Join [:tuple :long :long] t104 t105] [:Join [:tuple :long :long] t106 t107] [:Join [:tuple :long :long] t108 t109] [:Join [:tuple :long :long] t110 t111] [:Join [:tuple :long :long] t112 t113] [:Join [:tuple :long :long] t114 t115] [:Join [:tuple t17 t2] [:tuple t41 t26] t100] [:Join [:tuple t18 t4] [:tuple t42 t28] t102] [:Join [:tuple t19 t6] [:tuple t43 t30] t104] [:Join [:tuple t20 t8] [:tuple t44 t32] t106] [:Join [:tuple t21 t10] [:tuple t45 t34] t108] [:Join [:tuple t22 t12] [:tuple t46 t36] t110] [:Join [:tuple t23 t14] [:tuple t47 t38] t112] [:Join [:tuple t24 t16] [:tuple t48 t40] t114] [:Join t69 [:or :nil :string] :string] [:Join t82 :nil t84] [:Join t83 [:tuple] t98] [:Join t88 [:tuple] t99] [:Seqable t1 t25] [:Seqable t11 t35] [:Seqable t122 t123] [:Seqable t13 t37] [:Seqable t15 t39] [:Seqable t3 t27] [:Seqable t5 t29] [:Seqable t7 t31] [:Seqable t74 [:or :nil t11]] [:Seqable t74 [:or :nil t15]] [:Seqable t74 [:or :nil t9]] [:Seqable t76 [:or :nil t13]] [:Seqable t78 t122] [:Seqable t9 t33] [:Seqable t90 t116] [:Seqable t92 t117] [:Seqable t93 t118] [:Seqable t94 t119] [:Seqable t98 t120] [:Seqable t99 t121]] [:fn [[t0 [:any [:arity "assoc" 5]] :nil :nil] [:any [:arity "assoc" 5]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/walk" ["ctx" "st" "sh" "n"] [1 :let "vec__0" [2 :var "n"] [3 :let "i" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "res" [14 :any "no-axiom get"] [15 :let "params" [16 :any "no-axiom get"] [17 :let "cv" [18 :fn []] [19 :let "vars" [20 :fn []] [21 :let "down" [22 :fn []] [23 :let "row" [24 :fn []] [25 :let "sizes" [26 :fn []] [27 :let "case__0" [28 :var "k"] [29 :if [30 :let "or__0" [31 :any "no-axiom ="] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom ="]]] [36 :any "op call"] [37 :if [38 :any "no-axiom ="] [39 :call "vs.cost.infer/none!" [40 :const :other] [41 :var "i"]] [42 :if [43 :any "no-axiom ="] [44 :any "op call"] [45 :if [46 :any "no-axiom ="] [47 :any "op call"] [48 :if [49 :any "no-axiom ="] [50 :let "st'1" [51 :any "op call"] [52 :any "op call"]] [53 :if [54 :any "no-axiom ="] [55 :let "xs" [56 :call "vs.cost.infer/v-from" [57 :var "n"] [58 :const 2]] [59 :any "op call"]] [60 :if [61 :any "no-axiom ="] [62 :let "xs'1" [63 :call "vs.cost.infer/v-from" [64 :var "n"] [65 :const 4]] [66 :any "op call"]] [67 :if [68 :any "no-axiom ="] [69 :let "xs'2" [70 :call "vs.cost.infer/v-from" [71 :var "n"] [72 :const 3]] [73 :let "st'2" [74 :any "op call"] [75 :if [76 :any "no-axiom ="] [77 :any "op call"] [78 :any "op call"]]]] [79 :if [80 :any "no-axiom ="] [81 :let "names" [82 :call "vs.cost.infer/v-map" [83 :fn []] [84 :var "a"]] [85 :let "inits" [86 :call "vs.cost.infer/v-map" [87 :fn []] [88 :var "a"]] [89 :let "st'3" [90 :any "no-axiom reduce"] [91 :let "st'4" [92 :call "vs.cost.infer/walk" [93 :var "ctx"] [94 :var "st'3"] [95 :call "vs.cost.infer/v-cat" [96 :var "sh"] [97 :var "names"]] [98 :var "b"]] [99 :let "vec__0'1" [100 :var "b"] [101 :let "_" [102 :any "no-axiom clojure.core/nth"] [103 :let "bk" [104 :any "no-axiom clojure.core/nth"] [105 :let "g" [106 :any "no-axiom clojure.core/nth"] [107 :let "x" [108 :any "no-axiom clojure.core/nth"] [109 :let "y" [110 :any "no-axiom clojure.core/nth"] [111 :let "t" [112 :call "vs.cost.infer/counted" [113 :var "params"] [114 :var "sh"] [115 :var "n"]] [116 :let "vec__0'2" [117 :if [118 :any "no-axiom not="] [119 :any "vector-items"] [120 :if [121 :any "no-axiom ="] [122 :any "vector-items"] [123 :if [124 :any "no-axiom ="] [125 :any "vector-items"] [126 :any "vector-items"]]]] [127 :let "z" [128 :any "no-axiom clojure.core/nth"] [129 :let "e" [130 :any "no-axiom clojure.core/nth"] [131 :if [132 :var "t"] [133 :let "p" [134 :any "str of other than a text and a raw number"] [135 :let "st'5" [136 :call "vs.cost.infer/add" [137 :var "st'4"] [138 :any "no-axiom first"] [139 :var "i"] [140 :var "p"] [141 :any "conj-receiver"]] [142 :any "op do"]]] [143 :any "op do"]]]]]]]]]]]]]]]] [144 :any "op throw"]]]]]]]]]]]]]]]]]]]]]]]]]
+cost cir [0 :defn "vs.cost.infer/walk" ["ctx" "st" "sh" "n"] [1 :let "vec__0" [2 :var "n"] [3 :let "i" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "res" [14 :any "no-axiom get"] [15 :let "params" [16 :any "no-axiom get"] [17 :let "cv" [18 :fn []] [19 :let "vars" [20 :fn []] [21 :let "down" [22 :fn []] [23 :let "row" [24 :fn []] [25 :let "sizes" [26 :fn []] [27 :let "case__0" [28 :var "k"] [29 :if [30 :let "or__0" [31 :any "no-axiom ="] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom ="]]] [36 :any "op call"] [37 :if [38 :any "no-axiom ="] [39 :call "vs.cost.infer/none!" [40 :const :other] [41 :var "i"]] [42 :if [43 :any "no-axiom ="] [44 :any "op call"] [45 :if [46 :any "no-axiom ="] [47 :any "op call"] [48 :if [49 :any "no-axiom ="] [50 :let "xs" [51 :call "vs.cost.infer/v-from" [52 :call "vs.cost.infer/arms" [53 :var "ctx"] [54 :var "n"]] [55 :const 1]] [56 :let "st'1" [57 :any "op call"] [58 :any "no-axiom reduce"]]] [59 :if [60 :any "no-axiom ="] [61 :let "xs'1" [62 :call "vs.cost.infer/v-from" [63 :var "n"] [64 :const 2]] [65 :any "op call"]] [66 :if [67 :any "no-axiom ="] [68 :let "xs'2" [69 :call "vs.cost.infer/v-from" [70 :var "n"] [71 :const 4]] [72 :any "op call"]] [73 :if [74 :any "no-axiom ="] [75 :let "xs'3" [76 :call "vs.cost.infer/v-from" [77 :var "n"] [78 :const 3]] [79 :let "st'2" [80 :any "op call"] [81 :if [82 :any "no-axiom ="] [83 :any "op call"] [84 :any "op call"]]]] [85 :if [86 :any "no-axiom ="] [87 :let "names" [88 :call "vs.cost.infer/v-map" [89 :fn []] [90 :var "a"]] [91 :let "inits" [92 :call "vs.cost.infer/v-map" [93 :fn []] [94 :var "a"]] [95 :let "st'3" [96 :any "no-axiom reduce"] [97 :let "st'4" [98 :call "vs.cost.infer/walk" [99 :var "ctx"] [100 :var "st'3"] [101 :call "vs.cost.infer/v-cat" [102 :var "sh"] [103 :var "names"]] [104 :var "b"]] [105 :let "vec__0'1" [106 :var "b"] [107 :let "_" [108 :any "no-axiom clojure.core/nth"] [109 :let "bk" [110 :any "no-axiom clojure.core/nth"] [111 :let "g" [112 :any "no-axiom clojure.core/nth"] [113 :let "x" [114 :any "no-axiom clojure.core/nth"] [115 :let "y" [116 :any "no-axiom clojure.core/nth"] [117 :let "t" [118 :call "vs.cost.infer/counted" [119 :var "params"] [120 :var "sh"] [121 :var "n"]] [122 :let "vec__0'2" [123 :if [124 :any "no-axiom not="] [125 :any "vector-items"] [126 :if [127 :any "no-axiom ="] [128 :any "vector-items"] [129 :if [130 :any "no-axiom ="] [131 :any "vector-items"] [132 :any "vector-items"]]]] [133 :let "z" [134 :any "no-axiom clojure.core/nth"] [135 :let "e" [136 :any "no-axiom clojure.core/nth"] [137 :if [138 :var "t"] [139 :let "p" [140 :any "str of other than a text and a raw number"] [141 :let "st'5" [142 :call "vs.cost.infer/add" [143 :var "st'4"] [144 :any "no-axiom first"] [145 :var "i"] [146 :var "p"] [147 :any "conj-receiver"]] [148 :any "op do"]]] [149 :any "op do"]]]]]]]]]]]]]]]] [150 :any "op throw"]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

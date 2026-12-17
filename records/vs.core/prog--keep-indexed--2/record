@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--keep-indexed--2
 source src/vs/core.vs
 span sha256:fb094d3f41d4c4c8cddcc97dcd6b92f11fa3c61f158657e49d9e48eb7e5d6a3d 72
-module fn fn.wasm sha256:9423f8585775f2df0531fb9d022bc15cf50c73964b7674e7a3f7542015426921 391 kind=1
+module fn fn.wasm sha256:bf972fb0a4c500b6b1212077f604119c443210af1c2a1517364e3f48c06249d7 414 kind=1
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-lzhof"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[[:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]

@@ -1,0 +1,34 @@
+vs-record 1
+name vs.cost.infer/door
+source src/vs/cost/infer.vs
+span sha256:35b3af4aba6a0e5dd2df00c1ad168404145612021c53618ba7f3065c37ecc228 864
+module fn fn.wasm sha256:dcc7381b1bdd6b47f3f03bf58dc322c77d59c989c309ab74a072acdb6010029b 2213 kind=1
+module clo-8d1989ffcb1e1602 clo-8d1989ffcb1e1602.wasm sha256:1d922e9a8cecbbd5b4e78feb6e493491e91af3f66ef8d4d4c58a0e0b36109507 482 kind=1 cid=clo-8d1989ffcb1e1602 capc=1 argc=1
+leaf fn 0 "second"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "first"
+leaf fn 4 "nth"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:call"
+leaf fn 7 "clo-8d1989ffcb1e1602"
+leaf fn 8 "vs.cost.infer/doors"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.cost.infer/v-some"
+leaf fn 11 "\x02:if"
+leaf fn 12 "vs.core/rt-same?"
+leaf fn 13 "\x02:lit"
+leaf fn 14 "null"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "conj"
+leaf fn 17 "vs.core/rt-supersede"
+leaf clo-8d1989ffcb1e1602 0 "nth"
+leaf clo-8d1989ffcb1e1602 1 "second"
+leaf clo-8d1989ffcb1e1602 2 "values-equal"
+inline vs.cost.infer/v-take
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/door" ["n"] [1 :let "bs" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom ="] [5 :let "init" [6 :any "no-axiom nth"] [7 :let "body" [8 :any "no-axiom nth"] [9 :let "d" [10 :if [11 :any "no-axiom ="] [12 :call "vs.cost.infer/v-some" [13 :fn []] [14 :any "op var"]] [15 :const nil]] [16 :let "as" [17 :if [18 :var "d"] [19 :any "no-axiom nth"] [20 :op "vector" []]] [21 :if [22 :let "and__0" [23 :var "d"] [24 :if [25 :var "and__0"] [26 :let "and__1" [27 :any "no-axiom ="] [28 :if [29 :var "and__1"] [30 :let "and__2" [31 :any "no-axiom ="] [32 :if [33 :var "and__2"] [34 :let "and__3" [35 :any "no-axiom ="] [36 :if [37 :var "and__3"] [38 :let "and__4" [39 :any "no-axiom ="] [40 :if [41 :var "and__4"] [42 :let "and__5" [43 :any "no-axiom ="] [44 :if [45 :var "and__5"] [46 :any "no-axiom ="] [47 :var "and__5"]]] [48 :var "and__4"]]] [49 :var "and__3"]]] [50 :var "and__2"]]] [51 :var "and__1"]]] [52 :var "and__0"]]] [53 :if [54 :any "no-axiom ="] [55 :if [56 :any "no-axiom ="] [57 :any "vector-items"] [58 :const nil]] [59 :any "vector-items"]] [60 :const nil]]]]]] [61 :const nil]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

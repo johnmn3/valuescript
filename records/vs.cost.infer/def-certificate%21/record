@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/def-certificate!
 source src/vs/cost/infer.vs
-span sha256:a43a34d3163120f4a206d0a8c4e24ec761b45b5e387381750f8f36798f9e9326 542
-module fn fn.wasm sha256:a3595d839e488afc57b332206d67a0c1d4e18428472a764ab882f51ed01cb7f8 376 kind=1
+span sha256:cfce56c0dedc189da4d8385a53e364d117c8e8763a769c5dfbe07c3cbb834bd2 545
+module fn fn.wasm sha256:203d243407cb2c5081719d3cd7c66cbeb2485b65d3ae6f889282d0fa38e7c068 378 kind=1
 leaf fn 0 "vs.cost.infer/def-cert"
 leaf fn 1 "nth"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t0] t3] [:Seqable t1 t4]] [:fn [[:string [:or :nil t0] t1 t2] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]

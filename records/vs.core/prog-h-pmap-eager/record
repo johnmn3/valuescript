@@ -26,7 +26,7 @@ leaf clo-3460088ab712e5c8 1 "vs.core/prog-h-hof-each"
 leaf clo-3460088ab712e5c8 2 "vs.core/rt-accvec"
 inline vs.core/prog--mapv
 inline vs.core/prog-h-hof-cat
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-pmap-eager" ["f" "c"] [1 :let "v" [2 :any "no-axiom vs.core/prog--vec--1"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :let "parts" [6 :any "no-axiom vs.core/prog--thread-pmap-chunks--2"] [7 :let "k" [8 :any "no-axiom vs.core/rt-vcount"] [9 :loop [["i" [10 :const 0]] ["acc" [11 :any "no-axiom vs.core/rt-accnew"]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom vs.core/prog-h-hof-cat"]] [17 :any "no-axiom vs.core/rt-accvec"]]]]]]]]
 cost none :any 2
