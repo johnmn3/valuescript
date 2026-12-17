@@ -31,8 +31,8 @@ leaf fn 24 "contains?"
 leaf fn 25 "apply"
 leaf fn 26 "java.util.AbstractMap/-put!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t3] [:Counted t4] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t7]] [:Get t10 [:or :nil t1] t14] [:Get t5 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t6]]]] [:Get t5 [:key :es] t3] [:Get t5 [:key :m] t9] [:Get t5 [:key :sorted] t11] [:Get t7 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t8]]]] [:Get t7 [:key :es] t4] [:Get t7 [:key :m] t10] [:Get t7 [:key :sorted] t12] [:Get t9 [:or :nil t1] t13] [:Join :long t15 t17] [:Join :long t16 t18] [:Join :long t6 t15] [:Join :long t8 t16] [:Join [:tuple [:or :nil t1] t13] :nil t23] [:Join [:tuple [:or :nil t1] t14] :nil t25] [:Join t19 :nil t20] [:Join t20 t23 t24] [:Join t21 :nil t22] [:Join t22 t25 t26] [:Seqable t19 t1] [:Seqable t21 t1] [:Seqable t3 t19] [:Seqable t4 t21]] [:fn [[t0 [:or :nil t1] [:fn [[[:or :nil t1]] t2]]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-compute-if-absent!" ["this" "k" "f"] [1 :let "old" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom nil?"] [5 :let "nv" [6 :call "java.util.AbstractCollection/-fn1" [7 :var "f"] [8 :var "k"] [9 :const :other]] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :any "op do"]]] [14 :var "old"]]]]
 cost none :any 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

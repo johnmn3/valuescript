@@ -7,8 +7,8 @@ leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/agg-defn-tail-from" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "a2" [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "i" [9 :if [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom js-string?"] [14 :any "no-axiom not"] [15 :const :other]] [16 :const :other]] [17 :const 3] [18 :const 2]] [19 :if [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom form-map?"] [23 :const :other]] [24 :any "no-axiom +"] [25 :var "i"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

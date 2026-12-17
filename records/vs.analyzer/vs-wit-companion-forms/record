@@ -47,8 +47,8 @@ leaf clo-131191a39cbc459e 2 "result"
 leaf clo-131191a39cbc459e 3 "values-equal"
 inline vs.analyzer/vs-kw
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-wit-companion-forms" ["iface"] [1 :let "mk-list" [2 :fn []] [3 :let "mk-vec" [4 :fn []] [5 :let "sym-fn" [6 :fn []] [7 :let "out" [8 :call "vs.analyzer/reader-accum-new"] [9 :let "types" [10 :call "vs.analyzer/wit-types" [11 :var "iface"]] [12 :let "ntypes" [13 :if [14 :any "no-axiom nil?"] [15 :const 0] [16 :any "no-axiom form-count"]] [17 :let "fns" [18 :call "vs.analyzer/wit-functions" [19 :var "iface"]] [20 :any "op do"]]]]]]]]]
 cost none :callee 8
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -41,8 +41,8 @@ inline eve.net.ed25519/fsub
 inline eve.net.ell2/cmov
 inline eve.net.ell2/fe=
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:any [:arity "mapv" 3]] [:any [:arity "mapv" 3]]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ell2/map-to-curve-elligator2-edwards25519" ["modpow" "u"] [1 :let "vec__0" [2 :call "eve.net.ell2/map-to-curve-elligator2-curve25519" [3 :var "modpow"] [4 :var "u"]] [5 :let "xmn" [6 :any "no-axiom clojure.core/nth"] [7 :let "xmd" [8 :any "no-axiom clojure.core/nth"] [9 :let "ymn" [10 :any "no-axiom clojure.core/nth"] [11 :let "ymd" [12 :any "no-axiom clojure.core/nth"] [13 :let "xn" [14 :call "eve.net.ed25519/fmul" [15 :var "xmn"] [16 :var "ymd"]] [17 :let "xn'1" [18 :call "eve.net.ed25519/fmul" [19 :var "xn"] [20 :any "op var"]] [21 :let "xd" [22 :call "eve.net.ed25519/fmul" [23 :var "xmd"] [24 :var "ymn"]] [25 :let "yn" [26 :call "eve.net.ed25519/fsub" [27 :var "xmn"] [28 :var "xmd"]] [29 :let "yd" [30 :call "eve.net.ed25519/fadd" [31 :var "xmn"] [32 :var "xmd"]] [33 :let "tv1" [34 :call "eve.net.ed25519/fmul" [35 :var "xd"] [36 :var "yd"]] [37 :let "e" [38 :call "eve.net.ell2/fe=" [39 :var "tv1"] [40 :any "op var"]] [41 :any "vector-items"]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -13,8 +13,8 @@ leaf fn 6 "fn"
 leaf fn 7 "fn*"
 leaf fn 8 "vs.analyzer/cljs-has-recur?"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cljs-has-recur?" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom ="] [8 :var "and__0"]]] [9 :if [10 :let "and__0'1" [11 :any "no-axiom form-list?"] [12 :if [13 :var "and__0'1"] [14 :let "and__1" [15 :any "no-axiom >"] [16 :if [17 :var "and__1"] [18 :let "and__2" [19 :any "no-axiom reader-symbol?"] [20 :if [21 :var "and__2"] [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "or__1" [28 :any "no-axiom ="] [29 :if [30 :var "or__1"] [31 :var "or__1"] [32 :any "no-axiom ="]]]]] [33 :var "and__2"]]] [34 :var "and__1"]]] [35 :var "and__0'1"]]] [36 :const :other] [37 :if [38 :let "or__0'1" [39 :any "no-axiom form-list?"] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :any "no-axiom form-vector?"]]] [44 :loop [["i" [45 :const 0]]] [46 :if [47 :any "no-axiom <"] [48 :if [49 :call "vs.analyzer/cljs-has-recur?" [50 :any "no-axiom form-nth"]] [51 :const :other] [52 :recur [53 :any "no-axiom +"]]] [54 :const :other]]] [55 :const :other]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

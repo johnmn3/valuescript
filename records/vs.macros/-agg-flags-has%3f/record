@@ -13,8 +13,8 @@ leaf fn 6 ":"
 leaf fn 7 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.macros/-agg-flags-has?" ["flags" "kw"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "flags"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :let "x" [10 :call "vs.macros/-fnth" [11 :var "flags"] [12 :var "i"]] [13 :if [14 :call "vs.macros/-kw-is?" [15 :var "x"] [16 :any "op interop-prop"]] [17 :const :other] [18 :call "vs.macros/-val-eq" [19 :any "no-axiom str"] [20 :any "no-axiom str"]]]] [21 :const :other] [22 :recur [23 :any "no-axiom +"]]] [24 :const :other]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.macros/-agg-flags-has?" ["flags" "kw"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "flags"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :let "x" [10 :call "vs.macros/-fnth" [11 :var "flags"] [12 :var "i"]] [13 :if [14 :call "vs.macros/-kw-is?" [15 :var "x"] [16 :any "op interop-prop"]] [17 :const :other] [18 :call "vs.macros/-val-eq" [19 :any "no-axiom str"] [20 :any "str of other than a text and a raw number"]]]] [21 :const :other] [22 :recur [23 :any "no-axiom +"]]] [24 :const :other]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

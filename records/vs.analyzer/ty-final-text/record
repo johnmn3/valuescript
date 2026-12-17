@@ -6,8 +6,8 @@ module fn fn.wasm sha256:587004d2b0645ed6112c94f0d4d92672974ad8a22969409b4adb390
 leaf fn 0 "vs.analyzer/ty-print"
 inline vs.analyzer/ty-text
 type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-final-text" ["t"] [1 :let "s" [2 :call "vs.analyzer/ty-text" [3 :var "t"]] [4 :var "s"]]]
 cost none :callee 2
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

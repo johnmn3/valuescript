@@ -44,8 +44,8 @@ leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "clo-a0bf8237ec896313"
 leaf fn 4 "swap!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Assoc t1 [:key :state] :keyword t2] [:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :live] t3] [:Get t1 [:key :state] t4] [:Get t1 [:key :timer-done] t5] [:Get t1 [:key :timer] t6] [:Join :boolean t5 t7] [:Join t2 t1 t1] [:Join t7 :boolean t8] [:Join t8 :boolean t9]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/terminate-if-done!" ["p"] [1 :any "no-axiom swap!"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

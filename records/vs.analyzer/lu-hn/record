@@ -7,8 +7,8 @@ leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-hn" ["f"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom >"] [7 :var "and__0"]]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :let "and__0'1" [12 :any "no-axiom reader-symbol?"] [13 :if [14 :var "and__0'1"] [15 :any "no-axiom nil?"] [16 :var "and__0'1"]]] [17 :any "no-axiom reader-symbol-name"] [18 :const nil]]] [19 :const nil]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
