@@ -9,8 +9,8 @@
    cost is an upper bound, one-directional as its values are). A row carries the compiled fn and its form, so no eval
    is needed. NEGATIVE: a deliberately wrong model (:mutant) must read model-bug > 0 — a check that cannot fail is no
    check — and a long overflow wraps on both sides (PLAN §3a: + is i64.add), :agree, never :throws. The wrap rows and
-   the seed rows' wrap edges agree only after unit N: today's compiler throws on long overflow. Red today:
-   src/vs/vsm/ does not exist."
+   the seed rows' wrap edges agree since unit N's L1 made an unmarked definition's long overflow wrap. Moved from
+   test/xfail/type-system/u6/ on 2026-12-17, green on main f7957e9f391 (40 passed, 0 failed)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is]]
             [vs.vsm.check :as chk]
@@ -75,7 +75,7 @@
     (is (pos? (:model-bug c)))))
 
 (deftest overflow-wraps-on-both-sides
-  ;; green after unit N. quot of -2^63 by -1 answers -2^63 on both sides: the JVM's answer and the wrapping (- a)'s,
+  ;; green since unit N's L1. quot of -2^63 by -1 answers -2^63 on both sides: the JVM's answer and the wrapping (- a)'s,
   ;; decided (UN-one-number-system.md §2.1, the "quot at the edge" row; U6 §7 Q11)
   (let [row {:fn (fn [x] (+ x 1)) :form '(fn [x] (+ x 1)) :params '[[x :long]] :runs 1
              :inputs [[9223372036854775807]] :max-no-claim 0.0}
