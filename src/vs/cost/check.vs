@@ -170,43 +170,42 @@
         (and (op? init "seq" 1) (par sh (nth init 4)) (me? g) (steps? "next"))
         [:R8 (lf [0 1] {(par sh (nth init 4)) [1 1]})]))))
 
-;; ── what the runtime allocates for a call (§2.4b): S1-S6 ────────────────────────────────────────────────────────
+;; ── what the runtime allocates for a call (§2.4b): S1-S7 ────────────────────────────────────────────────────────
 (defn- leaves [[_ k _ b c :as n]]               ;; the nodes whose value may be n's (a :recur has none)
   (case k :if (concat (leaves b) (leaves c)) :let (leaves c) :loop (leaves b) :recur nil [n]))
-
 (defn- num? [ctx [_ k a b]]                     ;; may answer a number from raw flight (S6)
   (case k :const (and (integer? a) (not (<= -1024 a 65535))) :var (not (contains? (:held ctx) a))
           :op (= "number" (:answers (axioms/row a b))) false))
-
 (defn- heap? [ctx [_ k a b]]                    ;; may answer a heap value, which a closing scope keeps (S1)
   (case k (:const :recur) false :var (not (contains? (:raws ctx) a)) :op (nil? (:answers (axioms/row a b)))
           :call (not= a (:self ctx)) true))
-
 ;; whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row
 ;; answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args — a local bound to a
 ;; parameter may answer its box, §5 probes 14-15); a self call answers what the rest do. Its box is the call shape's (§2.7)
-(defn- raw? [c ns body]
-  (let [add (fn [m [nm x]] (update m nm conj x))
-        src (reduce (fn [m [_ k a b]] (case k :let (add m [a b]) :loop (reduce add (reduce add m a)
-                                                                         (mapcat (fn [r] (map (fn [[nm] x] [nm x]) a (drop 2 r))) (recurs b))) m)) {} ns)
-        f (fn f [seen [_ k a b]] (case k :const (integer? a) :op (= "number" (:answers (axioms/row a b)))
-                                   :var (or (contains? seen a) (and (contains? src a) (every? (fn [x] (f (conj seen a) x)) (get src a)))) false))
-        ls (remove (fn [[_ k a]] (and (= :call k) (= a (:self c)))) (leaves body))] (boolean (and (seq ls) (every? (fn [n] (f #{} n)) ls)))))
-;; ctx and what S1-S6 read: :held, the parameters and the names an op takes in a handle or as anything; :raws, those some
-;; op takes raw and none holds; :raw, raw?; :boxed, unless :raw, the leaves that may answer a raw number; :heap
+(defn- fresh? [src seen [_ k a b]]
+  (case k :const (integer? a) :op (= "number" (:answers (axioms/row a b)))
+          :var (or (contains? seen a) (and (contains? src a) (every? (fn [x] (fresh? src (conj seen a) x)) (get src a)))) false))
+(defn- raw? [c body] (let [ls (remove (fn [[_ k a]] (and (= :call k) (= a (:self c)))) (leaves body))] (boolean (and (seq ls) (every? (fn [n] (fresh? (:src c) #{} n)) ls)))))
+(defn- arg? [ctx [_ k :as x]]                   ;; may call argument x be a raw number its call boxes for the callee (S7)
+  (case k :const (num? ctx x) :var (and (num? ctx x) (fresh? (:src ctx) #{} x)) false))
+;; ctx and what S1-S7 read: :held, the parameters and the names an op takes in a handle or as anything; :raws, those
+;; some op takes raw and none holds; :src, each local's sources; :raw, raw?; :boxed, unless :raw, the leaves that may answer a raw number; :heap
 (defn- facts [ctx ns body]
   (let [at (fn [rs] (set (for [[_ k _ reps & xs] ns :when (= :op k) [r [_ xk nm]] (map vector reps xs)
                                :when (and (contains? rs r) (= :var xk))] nm)))
-        c (assoc ctx :held (into (at #{"any" "box"}) (:params ctx)))
+        add (fn [m [nm x]] (update m nm conj x))
+        src (reduce (fn [m [_ k a b]] (case k :let (add m [a b]) :loop (reduce add (reduce add m a)
+                                                                         (mapcat (fn [r] (map (fn [[nm] x] [nm x]) a (drop 2 r))) (recurs b))) m)) {} ns)
+        c (assoc ctx :held (into (at #{"any" "box"}) (:params ctx)) :src src)
         c (assoc c :raws (reduce disj (at #{"raw"}) (:held c)))
-        c (assoc c :raw (raw? c ns body))]
+        c (assoc c :raw (raw? c body))]
     (assoc c :boxed (if (:raw c) #{} (set (map first (filter (fn [n] (num? c n)) (leaves body)))))
              :heap (some (fn [n] (heap? c n)) (leaves body)))))
 (defn raw-result? [cir] (:raw (facts {:params (set (nth cir 3)) :self (nth cir 2)} (nodes cir) (nth cir 4))))   ;; vs.cost.pin's
 ;; the S-rule terms node n's rows carry: S1 a kept value's share of a keep block (an op whose result holds its args, a
 ;; call, a loop that may answer a heap value), S2 a loop's carry scope, S3 the in-place builder of a held local seeded by
-;; [] or a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 a raw number's box in the body; σ (U7 §7
-;; Q1) `sigma/node` at every node, `sigma/entry` at the root
+;; [] or a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 a raw number's box in the body, S7 a raw
+;; number's box as a call's argument (arg?); σ (U7 §7 Q1) `sigma/node` at every node, `sigma/entry` at the root
 (defn- scope [ctx sh [i k a b :as n]]
   (let [ax (fn [op reps & s] [:ax (axioms/row op reps) (vec s)])
         row-of (fn [[_ xk o r]] (when (= :op xk) (axioms/row o r)))
@@ -215,12 +214,13 @@
       [(ax "sigma/node" [])] (when (= 1 i) [(ax "sigma/entry" [])]) (when (contains? (:boxed ctx) i) [(ax "scope/box" [])])
       (case k
         :op (when (:holds (axioms/row a b)) [(ax "scope/keep" [])])
-        :call (when (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [])])
+        :call (concat (when (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [])])
+                      (for [x (drop 3 n) :when (arg? ctx x)] (ax "scope/box" [])))
         :let (when (or (= :call (second b)) (:fresh (row-of b))) [(ax "scope/drop" [])])
         :recur (for [x (drop 2 n) :when (:holds (row-of x))] (ax "scope/supersede" []))
         :loop (concat (when (some held a) [(ax "scope/carry" [])])
-                      (for [[_ [_ xk xa xr :as x] :as p] a :when (and (held p) (or (= :var xk) (= ["vector" []] [xa xr])))]
-                        (if (= :var xk) (ax "scope/builder" ["any"] (size (:params ctx) sh x)) (ax "scope/builder" [])))
+                      (for [[_ [_ xk xa xr :as x] :as p] a :when (and (held p) (or (= :var xk) (#{["vector" []] ["map" []]} [xa xr])))]
+                        (cond (= :var xk) (ax "scope/builder" ["any"] (size (:params ctx) sh x)) (= "map" xa) (ax "scope/map-builder" []) :else (ax "scope/builder" [])))
                       (when (some (fn [m] (heap? ctx m)) (leaves n)) [(ax "scope/keep" [])]))
         nil))))
 

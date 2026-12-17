@@ -23,8 +23,8 @@ leaf fn 16 "\x02:vs-type"
 leaf fn 17 "java.util.UUID"
 leaf fn 18 "assoc"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :mod t6 :long :long] [:Arith :mod t7 :long :long] [:Arith :mod t8 :long :long] [:Arith :mod t9 :long :long] [:Arith :mul t11 :long t12] [:Arith :mul t14 :long t15] [:Arith :mul t2 :long t10] [:Arith :mul t4 :long t13] [:Arith :quot t0 :long t11] [:Arith :quot t1 :long t14] [:Arith :quot t6 :long t16] [:Arith :quot t7 :long t17] [:Arith :quot t8 :long t18] [:Arith :quot t9 :long t19] [:Arith :sub t0 t10 t22] [:Arith :sub t1 t13 t23] [:Arith :sub t11 :long t20] [:Arith :sub t14 :long t21] [:Join t20 t11 t2] [:Join t21 t14 t4] [:Join t22 t16 t6] [:Join t23 t17 t7] [:Join t24 t18 t8] [:Join t25 t19 t9] [:Join t3 t2 t24] [:Join t5 t4 t25]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.UUID/-of-longs" ["msb" "lsb"] [1 :let "m" [2 :call "java.util.UUID/-long->hex16" [3 :var "msb"]] [4 :let "l" [5 :call "java.util.UUID/-long->hex16" [6 :var "lsb"]] [7 :call "java.util.UUID/-of-text" [8 :any "no-axiom str"]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

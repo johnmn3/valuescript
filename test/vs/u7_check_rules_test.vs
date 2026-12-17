@@ -252,6 +252,33 @@
     ;; sig-of: a certificate as its callers read it
     (is (= {"blocks" (lf [5 2] {"$0" [3 1]}) "c15" (lf [0 1] {}) "kept" (lf [1 1] {})} (infer/sig-of cert)))))
 
+;; S7 (U7 §2.4b): a number in raw flight passed as a call's argument is boxed on its way into the callee's generic
+;; entry, at the box's row (3 blocks); a parameter is its own box and a constant in -1024..65535 a permanent one. MEASURED
+;; 2026-12-16 on the probe pair pmt4: (defn down3 [n] (if (< n 1) 0 (let [m (dec n)] (down3 m)))) was certified bound 0
+;; and read 68,899 blocks at n = 100,000. (defn hand-on [n] (let [m (inc n)] (t/id <arg>))), t/id allocating nothing
+(def id-sig {"t/id" {"blocks" (lf [0 1] {}) "c15" (lf [0 1] {}) "kept" (lf [0 1] {})}})
+(defn- hand-on [arg] [0 :defn "t/hand-on" ["n"] [1 :let "m" [2 :op "inc" ["raw"] [3 :var "n"]] [4 :call "t/id" arg]]])
+(def down3
+  [0 :defn "t/down3" ["n"]
+   [1 :if [2 :op "<" ["raw" "raw"] [3 :var "n"] [4 :const 1]]
+    [5 :const 0]
+    [6 :let "m" [7 :op "dec" ["raw"] [8 :var "n"]] [9 :call "t/down3" [10 :var "m"]]]]])
+
+(deftest s7-a-raw-argument-is-boxed-into-its-callee
+  (let [cert (fn [arg] (infer/certificate (hand-on arg) {:callees id-sig}))
+        b (fn [arg] (let [r (check/check (cert arg))] (is (:ok r) (pr-str (:refused r))) (:bound r)))
+        [n1 d1] (:const (b [5 :var "m"]))
+        [n0 d0] (:const (b [5 :const 1]))]
+    (is (= (* n1 d0) (* (+ n0 (* 3 d0)) d1)) "the box of m, 3 blocks over the same call with a permanent constant")
+    (is (= (b [5 :const 1]) (b [5 :var "n"])) "a parameter is its own box")
+    (is (= (b [5 :var "m"]) (b [5 :const 100000])) "a constant past 65,535 is boxed as m is")
+    (is (contains? (whys (swap-line (cert [5 :var "m"]) "cost lp c.4 " (line (cert [5 :const 1]) "cost lp c.4 ")))
+                   :constraint)
+        "a certificate that leaves the box out is refused"))
+  (let [cert (infer/certificate down3 {})]
+    (is (= "cost none :recursion 9" (line cert "cost none ")) "the box at the self call makes the recursion allocate")
+    (is (:ok (check/check cert)))))
+
 (deftest what-the-checker-will-not-compute-with
   (let [cert (infer/certificate branchy {})]
     (is (contains? (whys (swap-line cert "cost lp c.2 " "cost lp c.2 -1")) :negative))

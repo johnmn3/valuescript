@@ -93,8 +93,8 @@ inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/host-bytes?
 type 1 [:fn [[[:or :nil :ratio]] [:any [:no-summary "binary"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/scalar-body" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :call "eve.encoding/make-bytes" [4 :const 1]] [5 :if [6 :call "eve.flat.chunk/host-bytes?" [7 :var "x"]] [8 :let "n" [9 :call "eve.flat.chunk/byte-len" [10 :var "x"]] [11 :let "w" [12 :call "eve.flat-io/buf" [13 :const 4]] [14 :any "op do"]]] [15 :let "bs" [16 :call "eve.flat.chunk/flat-bytes-of-plain" [17 :var "x"]] [18 :let "c" [19 :call "eve.flat-io/chunk" [20 :var "bs"]] [21 :let "n'1" [22 :call "eve.flat-io/chunk-len" [23 :var "c"]] [24 :let "strip" [25 :if [26 :let "and__0" [27 :op ">" ["raw" "raw"] [28 :var "n'1"] [29 :const 2]] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom =="] [34 :if [35 :var "and__1"] [36 :any "no-axiom =="] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :const 2] [40 :const 0]] [41 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -6,8 +6,8 @@ module fn fn.wasm sha256:119ed5ce7f06a85b12344c4009a094c5f6cf79294dc6dbc9fbd6f1e
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "_numboxScratch"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-raw-sv" ["mb" "vt"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom +"] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom +"] [7 :call "vs.jit-wasm/numbox-scratch" [8 :var "mb"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

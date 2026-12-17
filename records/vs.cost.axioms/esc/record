@@ -24,8 +24,8 @@ leaf fn 17 "_"
 leaf fn 18 "vs.cost.axioms/hex"
 inline vs.cost.axioms/index-in
 type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.cost.axioms/esc" ["s"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["out" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "ch" [9 :any "no-axiom subs"] [10 :recur [11 :any "no-axiom inc"] [12 :if [13 :any "no-axiom some?"] [14 :any "no-axiom str"] [15 :let "j" [16 :call "vs.cost.axioms/index-in" [17 :any "op var"] [18 :var "ch"]] [19 :any "op do"]]]]] [20 :var "out"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.axioms/esc" ["s"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["out" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "ch" [9 :any "no-axiom subs"] [10 :recur [11 :any "no-axiom inc"] [12 :if [13 :any "no-axiom some?"] [14 :any "str of other than a text and a raw number"] [15 :let "j" [16 :call "vs.cost.axioms/index-in" [17 :any "op var"] [18 :var "ch"]] [19 :any "op do"]]]]] [20 :var "out"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

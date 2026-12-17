@@ -125,8 +125,8 @@ leaf fn.4 17 "apply"
 leaf fn.4 18 "java.nio.charset.Charset/-decode-part"
 leaf fn.4 19 "first"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add :long t4 :long] [:Arith :add :long t6 :long] [:Counted [:or :nil t2]] [:Counted [:or :nil t7]] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :name] t8] [:Get [:or :nil t2] [:key :vs-type] t9] [:Get [:or :nil t7] :keyword :keyword] [:Get [:or :nil t7] [:key :name] t10] [:Get [:or :nil t7] [:key :vs-type] t11] [:Join t11 :boolean t13] [:Join t9 :boolean t12] [:Seqable t1 t14] [:Seqable t3 t15] [:Seqable t5 t16]] [:fn [[] :string] [[[:or :nil [:vec t0]]] [:any :apply-unknown]] [[t1 [:or :nil t2]] [:any [:no-instance :Seqable "[:tuple [:any :apply-unknown] :long]"]]] [[t3 :long t4] [:any :apply-unknown]] [[t5 :long t6 [:or :nil t7]] [:any [:no-instance :Seqable "[:tuple [:any :apply-unknown] :long]"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/new-string" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

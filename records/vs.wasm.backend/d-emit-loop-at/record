@@ -17,8 +17,8 @@ leaf fn 10 "vs.wasm.backend/d-emit-lb-loop"
 leaf fn 11 "vs.wasm.backend/d-emit-loop-at1"
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.jit-wasm/w5-lb-rmt"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-loop-at" ["cx" "node" "env" "rt"] [1 :let "cs" [2 :call "vs.jit-wasm/w5-idoor-cands" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]] [5 :var "node"] [6 :var "env"]] [7 :if [8 :let "and__0" [9 :any "no-axiom >"] [10 :if [11 :var "and__0"] [12 :any "no-axiom ="] [13 :var "and__0"]]] [14 :call "vs.wasm.backend/d-emit-idoor" [15 :var "cx"] [16 :var "node"] [17 :var "env"] [18 :var "rt"] [19 :var "cs"]] [20 :let "a" [21 :call "vs.jit-wasm/w5-t1-plan" [22 :call "vs.wasm.backend/cx-mb" [23 :var "cx"]] [24 :var "node"] [25 :var "env"] [26 :var "rt"]] [27 :if [28 :any "no-axiom >="] [29 :call "vs.wasm.backend/d-emit-t1-loop" [30 :var "cx"] [31 :var "node"] [32 :var "env"] [33 :var "a"]] [34 :let "b" [35 :call "vs.jit-wasm/w5-lb-plan" [36 :call "vs.wasm.backend/cx-mb" [37 :var "cx"]] [38 :var "node"] [39 :var "env"] [40 :var "rt"]] [41 :if [42 :any "no-axiom >="] [43 :call "vs.wasm.backend/d-emit-lb-loop" [44 :var "cx"] [45 :var "node"] [46 :var "env"] [47 :var "rt"] [48 :var "b"]] [49 :call "vs.wasm.backend/d-emit-loop-at1" [50 :var "cx"] [51 :var "node"] [52 :var "env"] [53 :var "rt"]]]]]]]]]
 cost none :callee 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

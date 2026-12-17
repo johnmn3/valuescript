@@ -42,8 +42,8 @@ leaf fn 34 "vs.core/num-dec"
 leaf fn 35 "vs.core/num-ge"
 leaf fn 36 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:or :nil t0] :long t2] [:Arith :add t2 :long t3]] [:fn [[[:or :nil t0] :long :long :long :long t1 :long [:or :nil :ratio]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.vec/vec-assoc-n-impl" ["sio" "cnt" "shift" "root" "tail" "tail-len" "n" "v"] [1 :let "val-bytes" [2 :call "eve.vec/serialize-element-bytes" [3 :var "sio"] [4 :var "v"]] [5 :let "val-off" [6 :call "eve.vec/make-value-block!" [7 :var "sio"] [8 :var "val-bytes"]] [9 :let "toff" [10 :call "eve.vec/tail-offset-calc" [11 :var "cnt"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :let "new-tail" [15 :call "eve.vec/clone-node!" [16 :var "sio"] [17 :var "tail"]] [18 :any "op do"]] [19 :let "new-root" [20 :call "eve.vec/do-assoc" [21 :var "sio"] [22 :var "shift"] [23 :var "root"] [24 :var "n"] [25 :var "val-off"]] [26 :call "eve.vec/make-vec-impl" [27 :var "sio"] [28 :var "cnt"] [29 :var "shift"] [30 :var "new-root"] [31 :var "tail"] [32 :var "tail-len"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

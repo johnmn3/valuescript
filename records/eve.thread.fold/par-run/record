@@ -65,8 +65,8 @@ inline eve.thread.fold/call-bindings
 inline eve.thread.pool/pool-for
 inline eve.thread.pool/pool-name-of
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t2 [:key :spec] t3] [:Get t2 [:key :tfn] t4] [:Get t2 [:key :xf] [:fn [[] t5]]] [:Join [:map :keyword t6] t0 t2] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] [:or :nil t9]] [:Join t1 [:or :nil [:seq t10]] [:vec t7]] [:Seqable [:or :nil t9] t8] [:Seqable t0 [:tuple :keyword t6]] [:Seqable t1 t10] [:Seqable t11 :nil] [:Seqable t3 t11]] [:fn [[t0 t1] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/par-run" ["p__0" "in"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "xf" [9 :let "r__gdf225031677_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf225031677_0"]]] [15 :let "spec" [16 :let "r__gdf225031677_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf225031677_1"]]] [22 :let "tfn" [23 :let "r__gdf225031677_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf225031677_2"]]] [29 :let "p" [30 :call "eve.thread.pool/pool-for" [31 :const :other]] [32 :let "n" [33 :any "op var"] [34 :let "on-plan" [35 :any "op var"] [36 :let "b" [37 :call "eve.thread.fold/call-bindings"] [38 :let "base" [39 :any "no-axiom vs.core/rt-kvmap-own"] [40 :any "no-axiom lazy-seq*"]]]]]]]]]]]]
 cost none :any 5
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

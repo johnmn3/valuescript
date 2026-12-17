@@ -1,0 +1,12 @@
+=
+clojure.core/nth
+reduce
+vs.core/rt-kvmap-own
+vs.cost.infer/all-nodes
+vs.cost.infer/conj-at
+vs.cost.infer/recurs
+vs.cost.infer/v-from
+vs.cost.infer/v-map2
+vs.cost.infer/v-mapcat
+vs.macros/case-core
+vs.macros/defn-core

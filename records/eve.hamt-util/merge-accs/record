@@ -47,8 +47,8 @@ inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Join t2 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6] [:Seqable t6 t7]] [:fn [[t0 t1 t2] [:tuple :long :long]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/merge-accs" ["acc" "sec-off" "start"] [1 :call "eve.hamt-util/xxh3-avalanche" [2 :loop [["i" [3 :const 0]] ["result" [4 :var "start"]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 4]] [9 :recur [10 :op "inc" ["raw"] [11 :var "i"]] [12 :call "eve.hamt-util/add64" [13 :var "result"] [14 :call "eve.hamt-util/mul128-fold64" [15 :call "eve.hamt-util/xor64" [16 :let "v__gdf1581649888_0" [17 :var "acc"] [18 :let "i__gdf1581649888_0" [19 :op "*" ["raw" "raw"] [20 :var "i"] [21 :const 2]] [22 :let "r__gdf1581649888_0" [23 :any "no-axiom vs.core/rt-nth-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--nth--2"] [27 :var "r__gdf1581649888_0"]]]]] [28 :call "eve.hamt-util/s64" [29 :op "+" ["box" "box"] [30 :var "sec-off"] [31 :op "*" ["box" "box"] [32 :var "i"] [33 :const 16]]]]] [34 :call "eve.hamt-util/xor64" [35 :let "v__gdf1581649888_1" [36 :var "acc"] [37 :let "i__gdf1581649888_1" [38 :op "inc" ["raw"] [39 :op "*" ["raw" "raw"] [40 :var "i"] [41 :const 2]]] [42 :let "r__gdf1581649888_1" [43 :any "no-axiom vs.core/rt-nth-door"] [44 :if [45 :any "no-axiom vs.core/rt-same?"] [46 :any "no-axiom vs.core/prog--nth--2"] [47 :var "r__gdf1581649888_1"]]]]] [48 :call "eve.hamt-util/s64" [49 :op "+" ["box" "box" "box"] [50 :var "sec-off"] [51 :op "*" ["box" "box"] [52 :var "i"] [53 :const 16]] [54 :const 8]]]]]]] [55 :var "result"]]]]]
 cost none :any 23
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

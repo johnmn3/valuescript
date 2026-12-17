@@ -36,8 +36,8 @@ leaf fn 7 "vs.core/num-add"
 inline eve.deftype.slab-runtime/ref-stored!
 inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5] [:Conj t6 [:any :ambiguous] t7] [:Join [:tuple [:tuple [:any [:no-summary "mmap/load-i32"]] t3]] t8 [:or :nil t6]] [:Join t7 t6 t8] [:Seqable [:or :nil t6] t10] [:Seqable [:or :nil t9] t11] [:Seqable t6 t9]] [:fn [[t0 :long t1 t2 t3] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype.slab-runtime/slab-stored!" ["sio" "inst" "field-offset" "old" "kind"] [1 :call "eve.deftype.slab-runtime/ref-stored!" [2 :var "sio"] [3 :var "inst"] [4 :var "old"] [5 :call "eve.slab-io/read-i32" [6 :var "sio"] [7 :var "inst"] [8 :var "field-offset"]] [9 :var "kind"]]]
 cost none :callee 5
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

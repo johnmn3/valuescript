@@ -11,8 +11,8 @@ leaf fn 4 "vs.core/rt-int32?"
 leaf fn 5 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.macros/-agg-add-ok?" ["ops" "inis"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "ops"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "o" [9 :call "vs.macros/-fnth" [10 :call "vs.macros/-fnth" [11 :var "ops"] [12 :var "i"]] [13 :const 1]] [14 :let "v" [15 :call "vs.macros/-fnth" [16 :var "inis"] [17 :var "i"]] [18 :if [19 :if [20 :any "no-axiom reader-keyword?"] [21 :if [22 :call "vs.macros/-kw-is?" [23 :var "o"] [24 :const :other]] [25 :call "vs.macros/-kw-is?" [26 :var "v"] [27 :const :other]] [28 :const :other]] [29 :if [30 :any "no-axiom vs.core/rt-int32?"] [31 :if [32 :any "no-axiom vs.core/rt-int32?"] [33 :call "vs.macros/-val-eq" [34 :var "o"] [35 :var "v"]] [36 :const :other]] [37 :const :other]]] [38 :recur [39 :any "no-axiom +"]] [40 :const :other]]]] [41 :const :other]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

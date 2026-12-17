@@ -27,8 +27,8 @@ leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "mmap/store-i64!"
 leaf fn 5 "mmap/i64!"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 t1 :long]] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/region-store-i64!" ["r" "off" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw"] [5 :var "r"] [6 :var "off"]] [7 :any "op do"]] [8 :call "eve.mem/-store-i64!" [9 :var "r"] [10 :var "off"] [11 :var "v"]]]]
 cost none :any 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
