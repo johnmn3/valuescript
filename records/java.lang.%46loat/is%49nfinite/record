@@ -5,8 +5,8 @@ span sha256:3d261faf43b6d04668c86aea83ac551799c74a06c60a6b25f00812d18b3e5d2d 51
 module fn fn.wasm sha256:4c942bafcafed232f58f76b42d237ae7fd4d0f74506a6471f02c125051ce93e2 653 kind=1 arity=65
 leaf fn 0 "values-equal"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Float/isInfinite" ["f"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

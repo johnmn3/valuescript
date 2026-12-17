@@ -5,8 +5,8 @@ span sha256:48ea74bd63aa7aeb0c43b48f41d283178483d13c20b8d236847d6a483ab3d56c 38
 module value value.wasm sha256:50818f1b45a93f68413fb1d67d3e72b6e692da26457ed7d16c7d42910457fecc 335 kind=2
 leaf value 0 "0123456789abcdef"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.cost.axioms/hex" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

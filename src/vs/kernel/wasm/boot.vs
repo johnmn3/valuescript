@@ -195,6 +195,7 @@
      (wasm/import program/clolift [:i32 :i32])
      (wasm/import program/leg!sintern [:i32 :i32])   ;; pairlink: a record's name / leaf bytes -> this process's leaf (never the keyword mark: UP1 A1)
      (wasm/import program/leg!intern [:i32 :i32])   ;; THE INSTALL under THE MACROS POSTURE: a marked keyword / char leaf -> its canonical block (ses_install)
+     (wasm/import program/leg!stext [:i32 :i32])   ;; THE INSTALL: a type-table text at any length (ses_install tag 11)
      ;; f1's per-def pass over one form's IR roots just before that form emits (the IR
      ;; transforms: wide / rest-param reframing, the defmulti rename; its mark calls re-set
      ;; the def-index's marks to the same values). The whole-file $premark is uncalled
@@ -17718,7 +17719,9 @@
                (wasm/drop (vars/vr-set (ses_key stg ss 544502560 nm 0) (runtime/runtime_box_i32 1)))   ;; " st "
                (wasm/br L))
              ;; tag 11: THE TYPE TABLE (U1 §2.6) — 11 · namelen · name · textlen · text: a definition's summary into
-             ;; ty-env as written, not re-inferred (vs.analyzer/ty-install!)
+             ;; ty-env as written, not re-inferred (vs.analyzer/ty-install!). The text through program-runtime's
+             ;; leg!stext, a leaf at any length: kernel string_intern answers -1 past 10,216 B, and that -1 was the text
+             ;; (MEASURED 2026-12-16 on pair a0388bd6: every harvest over #19's records threw at `inst`)
              (wasm/when (wasm/= t 11)
                (wasm/set! nl (lk_rdu lv p))
                (wasm/set! p (wasm/i32-load lv :offset 88))
@@ -17726,7 +17729,7 @@
                (wasm/set! p (wasm/+ p nl))
                (wasm/set! ll (lk_rdu lv p))
                (wasm/set! p (wasm/i32-load lv :offset 88))
-               (wasm/drop (compiler/vs.analyzer/ty-install! nm (kernel/string_intern p ll)))
+               (wasm/drop (compiler/vs.analyzer/ty-install! nm (program/leg!stext p ll)))
                (wasm/set! p (wasm/+ p ll))
                (wasm/br L))
              (wasm/set! bad (wasm/+ bad 1000))   ;; a tag unknown here: the rest is not read

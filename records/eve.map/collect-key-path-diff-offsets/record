@@ -51,8 +51,8 @@ leaf fn 24 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0 t1] [] [:fn [[t0 t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :any "op call"]] ["n" [13 :any "op call"]] ["shift" [14 :const 0]] ["out" [15 :any "vector-items"]]] [16 :if [17 :let "or__0" [18 :any "no-axiom =="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom =="]]] [23 :var "out"] [24 :recur [25 :any "op call"] [26 :any "op call"] [27 :op "+" ["raw" "raw"] [28 :var "shift"] [29 :any "op var"]] [30 :op "conj" ["any" "box"] [31 :var "out"] [32 :var "o"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

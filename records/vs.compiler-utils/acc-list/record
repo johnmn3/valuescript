@@ -5,8 +5,8 @@ span sha256:d2f0f185bfd440ff401475a62922e6f8c00fbaf3103f60628c8cfa691b48b5cd 92
 module fn fn.wasm sha256:09919ec416bb6b9c8627f5dc8d6fb1a6414581b4880f9e406f036d0d43909840 355 kind=1
 leaf fn 0 "vs.form-runtime/makeList"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.compiler-utils/acc-list" ["a"] [1 :call "vs.form-runtime/makeList" [2 :var "a"]]]
 cost none :callee 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

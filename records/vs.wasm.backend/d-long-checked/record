@@ -49,8 +49,8 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-long-checked" ["cx" "node" "op" "a" "b" "sargc" "ks" "kv"] [1 :let "s0" [2 :call "vs.wasm.backend/rung-s" [3 :var "cx"] [4 :const 0]] [5 :let "s1" [6 :call "vs.wasm.backend/rung-s" [7 :var "cx"] [8 :const 1]] [9 :let "s2" [10 :call "vs.wasm.backend/rung-s" [11 :var "cx"] [12 :const 2]] [13 :let "noff" [14 :call "vs.jit-wasm/-wcoff" [15 :var "node"]] [16 :any "op do"]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

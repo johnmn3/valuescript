@@ -6,8 +6,8 @@ module value value.wasm sha256:8b36d117e080869e8f016601424393a9af3a232438fb16173
 leaf value 0 "vs.base.region/OP_EXTEND"
 leaf value 1 "vs.core/rt-def-set!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/OP_EXTEND" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

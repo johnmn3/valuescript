@@ -52,8 +52,8 @@ inline vs.analyzer/eo-site-root!
 inline vs.analyzer/eo-split
 inline vs.analyzer/eo-unt?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t1] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Counted t6] [:Join [:tuple [:tuple :long :long :string]] t7 t8] [:Join [:tuple [:tuple :long :long :string]] t8 t9] [:Join [:tuple] t9 t2] [:Join t3 [:tuple [:tuple :long :long :string]] t4] [:Join t4 [:vec [:tuple :long :long :string]] t5] [:Join t5 [:tuple [:tuple :long :long :string]] t6] [:Join t5 [:vec [:tuple :long :long :string]] t7] [:Seqable t0 :long] [:Seqable t1 t3] [:Seqable t10 :long] [:Seqable t11 :long] [:Seqable t12 :long] [:Seqable t13 :long] [:Seqable t14 t15] [:Seqable t2 t14] [:Seqable t3 t10] [:Seqable t4 t11] [:Seqable t5 t12] [:Seqable t6 t13]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-apply-vals" ["e" "args"] [1 :let "nfix" [2 :any "no-axiom nth"] [3 :let "lab" [4 :any "no-axiom nth"] [5 :let "cells" [6 :any "no-axiom nth"] [7 :let "modes" [8 :any "no-axiom nth"] [9 :let "res" [10 :any "no-axiom nth"] [11 :let "x" [12 :call "vs.analyzer/eo-site-root!" [13 :const 1]] [14 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -36,8 +36,8 @@ leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "apply"
 leaf fn 11 "first"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t1] [:Get t0 [:key :shapes] t3] [:Get t0 [:key :types] t7] [:Get t3 [:tuple :nil [:vec [:any :call-any]]] t4] [:Get t3 [:tuple t5 [:vec [:any :call-any]]] t6] [:Get t7 [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] [:or :nil t5]] [:Join [:or :nil t11] :nil t9] [:Join t10 t8 t11] [:Join t4 :nil t8] [:Join t6 t8 t10] [:Join t9 :nil t2] [:Seqable t1 t12] [:Seqable t12 [:tuple [:or :nil :ratio] t15]] [:Seqable t12 [:tuple t13 t14]]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/columnable-map-rows?" ["cx" "rows"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :any "no-axiom every?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom every?"]]] [12 :var "and__0"]]] [13 :let "idxs" [14 :any "no-axiom map"] [15 :if [16 :let "and__0'1" [17 :any "no-axiom every?"] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom apply"] [21 :var "and__0'1"]]] [22 :any "no-axiom first"] [23 :const nil]]] [24 :const nil]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

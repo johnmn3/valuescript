@@ -55,8 +55,8 @@ leaf fn 30 "vs.core/num-add"
 leaf fn 31 "conj!"
 inline eve.net.bytes/bcount
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "eve.net.bytes/utf8->str" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :any "no-axiom clojure.core/transient"]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :call "eve.encoding/code-points->string" [10 :any "no-axiom clojure.core/persistent!"]] [11 :let "vec__0" [12 :call "eve.net.bytes/decode-cp" [13 :var "b"] [14 :var "i"]] [15 :let "cp" [16 :any "no-axiom clojure.core/nth"] [17 :let "k" [18 :any "no-axiom clojure.core/nth"] [19 :recur [20 :any "op + on a non-number"] [21 :any "no-axiom clojure.core/conj!"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.net.bytes/utf8->str" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :call "eve.encoding/code-points->string" [10 :var "out"]] [11 :let "vec__0" [12 :call "eve.net.bytes/decode-cp" [13 :var "b"] [14 :var "i"]] [15 :let "cp" [16 :any "no-axiom clojure.core/nth"] [17 :let "k" [18 :any "no-axiom clojure.core/nth"] [19 :recur [20 :any "op + on a non-number"] [21 :op "conj" ["any" "any"] [22 :var "out"] [23 :var "cp"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -26,8 +26,10 @@
      scoreboard: STORED GEOMEAN VS÷JVM ×<g> · <n> rows · <K> processes a side · answers <agree>/<n>
    They are never part of the headline geomean; an answer that differs there fails the run all the same. In --out's
    TSV the last column, `table`, is `rows` or `stored`.
-   A row whose VS median reads 0.0 ns has no ratio (the clock resolved no work); it is printed as such, counted on the
-   geomean line as `unrated`, and kept out of the geomean.
+   A row whose VS median reads 0.0 ns measured nothing: the run FAILS, naming it, and prints no geomean. The table is the
+   same 31 rows every run or there is no headline (John 2026-12-16: "I'd like the bench to actually be a bench"; from
+   2026-12-08 such a row was counted `unrated` and left out of the geomean, so the headline averaged fewer rows unseen —
+   after landing #19, 25 of 31).
    THE OVERFLOW MODE (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a): --long-overflow throw runs
    every VS process as `vs run --long-overflow throw <file> <n>` — the rows compiled with + - * inc dec throwing past
    the long range, as the JVM's do — and the VS line of the receipt shows the command; the default (wrap) adds nothing
@@ -279,11 +281,15 @@
                            ratios (keep :ratio rs)
                            unrated (count (filter :unrated rs))
                            agree (count (filter :agree rs))]
-                       {:agree? (= agree (count (:names t)))
-                        :line (str "scoreboard: " what " VS÷JVM ×" (f1 (geomean ratios)) " · "
-                                   (count ratios) " rows"
-                                   (if (> unrated 0) (str " (" unrated " unrated: VS read 0 ns)") "")
-                                   " · " k " processes a side · answers " agree "/" (count (:names t)))}))]
+                       (if (> unrated 0)
+                         {:agree? false
+                          :line (str "scoreboard: " what " FAILED · " unrated " of " (count (:names t))
+                                     " rows read 0 ns on VS, so measured nothing: "
+                                     (str/join " " (filter (fn [nm] (:unrated (get (:rated t) nm))) (:names t))))}
+                         {:agree? (= agree (count (:names t)))
+                          :line (str "scoreboard: " what " VS÷JVM ×" (f1 (geomean ratios)) " · "
+                                     (count ratios) " rows"
+                                     " · " k " processes a side · answers " agree "/" (count (:names t)))})))]
       (println (str "scoreboard: " pns " (" prog ") ·") at)
       (println "  machine:" (machine) "· load" load0 "→" load1)
       (println "  tree:" commit "· builder" (digest16 builder) (if pair "(VALUESCRIPT_PATH)" "(the tree's shipped pair)") "·" jv)

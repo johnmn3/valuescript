@@ -8,8 +8,8 @@ leaf fn 1 "turn value of the transducer. If retf\x0a  is not supplied, the input
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 ".core/infinite?\x1ff\x1f([num])\x1fReturns true if num is negative or positive infinity, else false\x1f\x1f\x1eclojure.core/init-proxy\x1ff\x1f([proxy mappings])\x1fTakes a proxy instance and a map of strings (which must\x0a  correspond to methods of the proxy superclass/superinterfaces) to\x0a  fns (which must take arguments matching the corresponding method,\x0a  plus an additional (explicit) first arg corresponding to this, and\x0a  sets the proxy's fn map.  Returns the proxy.\x1f\x1f\x1eclojure.core/inst-ms\x1ff\x1f([inst])\x1fReturn the number of milliseconds since January 1, 1970, 00:00:00 GMT\x1f\x1f\x1eclojure.core/inst-ms*\x1ff\x1f([inst])\x1f\x1f\x1f\x1eclojure.core/inst?\x1ff\x1f([x])\x1fReturn true if x satisfies Inst\x1f\x1f\x1eclojure.core/instance?\x1ff\x1f([c x])\x1fEvaluates x and tests if it is an instance of the class\x0a    c. Returns true or false\x1f\x1f\x1eclojure.core/int\x1ff\x1f([x])\x1fCoerce to int\x1f\x1f\x1eclojure.core/int-array\x1ff\x1f([size-or-seq] [size init-val-or-seq])\x1fCreates an array of ints\x1f\x1f\x1eclojure.core/int?\x1ff\x1f([x])\x1fReturn true if x is a fixed precision integer\x1f\x1f"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-doc-chunk-10" [] [1 :any "no-axiom vs.core/rt-scat"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

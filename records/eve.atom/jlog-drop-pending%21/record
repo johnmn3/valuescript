@@ -68,8 +68,8 @@ leaf fn 42 "eve.tally/drop-one!"
 leaf fn 43 "next"
 inline eve.tally/drop-root!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 :long t2] [:Arith :add t2 :long t3] [:Get t0 [:key :journal] t4] [:Get t0 [:key :retire-q] [:atom t5]] [:Get t0 [:key :root-r] t6] [:Get t0 [:key :sio] t1] [:Get t4 [:key :pending-drops] [:or :nil [:atom [:tuple]]]] [:Join t5 :nil t7]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/jlog-drop-pending!" ["ds"] [1 :let "when_let__0" [2 :let "c__gdf2124526309_0" [3 :let "r__gdf2124526309_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf2124526309_1"]]] [9 :let "r__gdf2124526309_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf2124526309_0"]]]] [15 :if [16 :var "when_let__0"] [17 :let "pd" [18 :var "when_let__0"] [19 :let "ptrs" [20 :loop [] [21 :let "v" [22 :any "no-axiom deref"] [23 :if [24 :any "no-axiom compare-and-set!"] [25 :var "v"] [26 :recur]]]] [27 :any "op do"]]] [28 :const nil]]]]
 cost none :any 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
