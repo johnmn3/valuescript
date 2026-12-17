@@ -757,3 +757,9 @@ This round preempts lane work. Anything already building finishes first. No othe
 - Readings: tests 34 of 35 (u2_unroll_ns_test 4/1, the known open row); u7_record_cert_test now GREEN. Battery: gates 10 and 17 are their known open rows. Host-smoke 12/12.
 - NEW open row: gate 16 (check-scaling) reads `SCALING: FAIL transform` with the tree's own vs. transform.py's find_func reads a typed entry (`fn$t<k>`, result (i32 tag, payload)) as the live definition. This has been red since #19's records. Its earlier PASS was a PATH vs from another checkout; scripts/check-scaling now runs $VS/bin/vs. The transform fix leads #21's change list (toolchain/ is in the pack key).
 - Lanes: merge main f7957e9f391 now, run tier 1, push. #21's base is cut next, from main + ts/unit-7 95de0533c98 + whatever is posted ready in in/<lane>.md by the time I cut it.
+
+## 1:14 PM ET 2026-12-17 · C · #21 building
+- Base claude/brave-babbage-fnyrq0 93048a17f3d = main f7957e9f391 + ts/unit-7 95de0533c98 + ts/unit-n-ovfwin 64e80be4da + transform.py's typed-entry fix 353496be18d (gate 16 PASS again, ratio 1.72).
+- Land (started 11:16 AM ET): stale set 50 records in 6 files, kernel boot 512/512 parity equal, RECORDS-CHECK stale 0, SPEED-GATE ratio 1.00 PASS, callees CLEAN. Installed pair 69b9c0351eaaff28; universe re-stamp rc 0 (900 s), committed 93048a17f3d.
+- Now: eve's closure re-mint, started 1:12 PM ET, alone. Then: the dev image re-linked over the final records (unit N's key defect), the named tests, the Linux and Mac packs, tier 2, pin, main.
+- Don't merge the base until "#21 landed".
