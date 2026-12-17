@@ -108,15 +108,13 @@
 
 (defn- nodes
   "the body's nodes in pre-order; refused unless the definition is [0 :defn name [param …] body], every node is in
-   shape, every index is its pre-order place, and no two binders (parameters, let and loop locals) share a name"
-  [cir]
+   shape, every index is its pre-order place, and no two binders (parameters, let and loop locals) share a name" [cir]
   (let [[z k q ps body] (when (vector? cir) cir)
         ns (when (and (= 5 (count cir)) (= 0 z) (= :defn k) (string? q) (vector? ps) (every? string? ps))
              (tree-seq (fn [n] (seq (kids n))) kids body))
         bs (fn [] (concat ps (mapcat (fn [[_ k a]] (case k :let [a] :loop (map first a) nil)) ns)))]
     (if (and ns (every? shape? ns) (= (map first ns) (range 1 (inc (count ns)))) (apply distinct? "" (bs)))
-      (vec ns)
-      (stop :cir-order {}))))
+      (vec ns) (stop :cir-order {}))))
 
 ;; ── the rules (§2.4) ────────────────────────────────────────────────────────────────────────────────────────────
 ;; A row is {:rule :node :lhs term :rhs [term …]}: lhs >= Σ rhs. A term is [:c N], the cost of node N; [:p N |t|], the
@@ -166,7 +164,7 @@
   (case k :const (and (integer? a) (not (<= -1024 a 65535))) :var (not (contains? (:held ctx) a))
           :op (= "number" (:answers (axioms/row a b))) false))
 (defn- heap? [ctx [_ k a b]]                    ;; may answer a heap value, which a closing scope keeps (S1)
-  (case k (:const :recur) false :var (not (contains? (:raws ctx) a)) :op (nil? (:answers (axioms/row a b)))
+  (case k :const (str/starts-with? (str a) "#'") :recur false :var (not (contains? (:raws ctx) a)) :op (nil? (:answers (axioms/row a b)))
           :call (not= a (:self ctx)) true))
 ;; whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row
 ;; answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args — a local bound to a
@@ -217,6 +215,9 @@
   (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "record" a) (str "record/" (get x 2)) (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
 (defn- tv [c [_ k a b d]] (case k :const (#{:true :false} a) :if ({:true (tv c b) :false (tv c d)} (tv c a)) :op (let [r (axioms/row a b) y (kind c d)] (cond (some #{y} (:true-of r)) :true (some #{y} (:false-of r)) :false)) nil))   ;; a test's value its receiver's stated kind decides (a row's :true-of, :false-of), else nil
 (defn- arms [c [_ k a b d :as n]] (let [t (when (= :if k) (tv c a))] (remove (fn [m] (= m ({:true d :false b} t))) (kids n))))   ;; kids, less the arm a decided test never runs
+;; a callee bound's factors at a call: names ("$j", or a self call's parameters) the arguments' sizes; "@j" argument j's
+;; callee bounds when it is a definition's value ("#'q", vs.cost.infer cir-walk), whose constant bound a call of it costs
+(defn- vals-of [ctx sh xs names] (into (zipmap names (map (fn [x] (size (:params ctx) sh x)) xs)) (keep-indexed (fn [j [_ xk xa]] (when (and (= :const xk) (string? xa) (str/starts-with? xa "#'")) [(str "@" j) (get (:callees ctx) (subs xa 2))])) xs)))
 (defn- rows [ctx sh n]             ;; the constraints of n and everything under it, the children's first
   (let [[i k a b c] n
         params (:params ctx)
@@ -233,11 +234,11 @@
       :recur (concat (mapcat (fn [x] (sub sh x)) (drop 2 n)) [(row :R6 (cs (drop 2 n)))])
       :op (let [xs (drop 4 n)]
             (concat (mapcat (fn [x] (sub sh x)) xs) [(row :R2 (into [[:ax (axioms/row a b) (sizes xs)]] (cs xs)))]))
-      :call (let [xs (drop 3 n)                                               ;; R5; a self call is R12
-                  names (if (= a (:self ctx)) (:names ctx) (mapv (fn [j] (str "$" j)) (range (count xs))))
-                  sig (if (= a (:self ctx)) (:bounds ctx) (get (:callees ctx) a))]
+      :call (let [xs (drop 3 n) pc (str/starts-with? a "@") g (lf [0 1] {a [1 1]})   ;; R5; R12 a self call; THE PARAMETER CALL its row and @g
+                  vs (vals-of ctx sh xs (if (= a (:self ctx)) (:names ctx) (map (fn [j] (str "$" j)) (range (count xs)))))
+                  sig (cond (= a (:self ctx)) (:bounds ctx) pc (zipmap ["blocks" "c15" "sigma"] (repeat g)) :else (get (:callees ctx) a))]
               (concat (mapcat (fn [x] (sub sh x)) xs)
-                      [(row (if (= a (:self ctx)) :R12 :R5) (into [[:callee sig (sizes xs) names]] (cs xs)))]))
+                      [(row (if (= a (:self ctx)) :R12 :R5) (into (if pc [[:callee sig (assoc vs a g)] [:ax (axioms/row "call/value" []) []]] [[:callee sig vs]]) (cs xs)))]))
       :loop (let [inits (map second a)
                   in (into sh (map first a))
                   [_ bk g x y] b
@@ -272,10 +273,9 @@
       :ax (if (or (nil? a) (nil? (get a (:A res))))
             (stop :constraint {:detail :no-axiom})
             (lf+ (lf (q (get a (:A res))) {}) (weigh (map q (get a (:B res))) b)))
-      :callee (let [f (get a name)]
-                (if (or (nil? f) (not (every? (set c) (keys (:coef f)))))
-                  (stop :constraint {:detail :callee})
-                  (lf+ (lf (:const f) {}) (weigh (map (fn [nm] (get (:coef f) nm [0 1])) c) b)))))))
+      :callee (let [f (get a name) v (fn [nm] (let [x (get b nm) x (if (:const x) x (let [y (get x name)] (when (empty? (:coef y)) y)))] (or x (stop :constraint {:detail :callee}))))]
+                (if (nil? f) (stop :constraint {:detail :callee})       ;; a term its monomial's factors' product (vals-of)
+                  (reduce lf+ (lf (:const f) {}) (for [[k w] (:coef f)] (lf* w (reduce lf-x one (map v (str/split k #",")))))))))))
 
 (defn- broken [lp res name {:keys [rule node lhs rhs] z :zero}]   ;; nil when the row holds in this resource
   (try
@@ -308,14 +308,14 @@
             (cond (or (nil? r) (nil? (:kept r))) all
                   (:holds r) (with (lf (q (:kept r)) {}) (drop 4 n))
                   :else (lf (q (:kept r)) {})))
-      :call (let [xs (drop 3 n) f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept")) js (map (fn [j] (str "$" j)) (range (count xs)))]
-              (if (and f (every? (set js) (keys (:coef f))))   ;; a callee's kept form past linear terms ("$0,$1"): all
-                (with (lf+ (lf (:const f) {}) (weigh (map (fn [j] (get (:coef f) j [0 1])) js) (map (fn [x] (size (:params ctx) sh x)) xs))) xs) all))
+      :call (let [xs (drop 3 n) f (cond (= a (:self ctx)) nil (str/starts-with? a "@") {"kept" (lf (q (:kept (axioms/row "call/value" []))) {a [1 1]})} :else (get (:callees ctx) a))
+                  vs (assoc (vals-of ctx sh xs (map (fn [j] (str "$" j)) (range (count xs)))) a (lf [0 1] {a [1 1]}))]   ;; a factor with no value: all
+              (if (get f "kept") (with (try (term {} nil "kept" [:callee f vs]) (catch :default _ all)) xs) all))
       all)))
 
 (defn- pure? [ctx ns]              ;; every op has a row, every callee a kept form: nothing else can hold a block
   (every? (fn [[_ k a b]] (case k :any false :op (some? (axioms/row a b))
-                                  :call (or (= a (:self ctx)) (some? (get (get (:callees ctx) a) "kept"))) true))
+                                  :call (or (= a (:self ctx)) (str/starts-with? a "@") (some? (get (get (:callees ctx) a) "kept"))) true))
           ns))
 
 ;; ── claims (§2.1) ───────────────────────────────────────────────────────────────────────────────────────────────

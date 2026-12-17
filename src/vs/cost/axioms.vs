@@ -265,6 +265,10 @@
    ["sum-list" ["any" "raw"]] {:blocks 13 :size [[2 1] [0 1]] :c15 696 :c15-size [[16 1] [0 1]] :kept 1 :answers "number" :of "list" :dom true :pin "u7_axiom_pins_test/sum-list-raw" :why sum-list-why}
    ["sum-list" ["any" "box"]] {:blocks 13 :size [[2 1] [0 1]] :c15 696 :c15-size [[16 1] [0 1]] :kept 1 :answers "number" :of "list" :dom true :pin "u7_axiom_pins_test/sum-list-box" :why sum-list-why}
    ["sum-list" ["any" "any"]] {:blocks 13 :size [[2 1] [0 1]] :c15 696 :c15-size [[16 1] [0 1]] :kept 1 :answers "number" :of "list" :dom true :pin "u7_axiom_pins_test/sum-list-any" :why sum-list-why}
+   ;; THE PARAMETER CALL (vs.cost.infer cir-walk :lcall of a parameter): a call through a fn value, beside what the
+   ;; callee's own bound charges (@g, filled by the caller); PROVISIONAL until st18 is read
+   ["call/value" []] {:blocks 1 :c15 0 :sigma 0 :kept 1 :pin "u7_axiom_pins_test/call-value"
+                      :why "PROVISIONAL"}
    ;; S1-S6 (U7 §2.4b)
    ["scope/keep" []] {:sigma 0 :blocks [1 2] :c15 0 :pin "u7_axiom_pins_test/scope-keep"
                       :why "src/vs/kernel/wasm/tally.vs:4126 tally_scope_close keeps a closing scope's heap value into the open scope (:4206 -> :3624 tl_keep_in_owned): the first in the frame's inline word, the second a class-5 keep block of 26 slots (:3640 -> :3154 tl_keep_block, :328-329), a full block a chained class-14 block of 2,553 more (:3655); so k values kept into one scope make 0 blocks at k = 1 and 1 + ceil((k - 26) / 2553) past it, at most k/2. Freed at the scope's toss (:3964)"}

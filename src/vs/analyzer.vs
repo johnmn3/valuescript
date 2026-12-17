@@ -34540,6 +34540,9 @@
                 (if (= (.-op f) "local") (< (.-slot f) 0) false) [:self as]
                 (= (.-op f) "local") [:lcall (.-slot f) as]
                 :else [:other "call"]))
+        ;; a var's value (a definition passed as a value, hof-call): its name, which vs.cost.infer reads as "#'q" — the
+        ;; bounds a callee's parameter call takes (U7, THE PARAMETER CALL)
+        (= op "var") [:other "var" (.-name n)]
         :else [:other op]))))
 (defn cost-core-of [qn fnnode]   ;; nil for a multi-arity or variadic fn (one CIR an arity is a later unit)
   (let [n (cost-anode fnnode)]

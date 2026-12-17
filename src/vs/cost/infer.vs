@@ -431,10 +431,33 @@
       (none! :no-axiom node)
       (lf+ (lf (q (get r (:A res))) {}) (weigh node (v-map (fn [x] (q x)) (get r (:B res))) sizes)))))
 
-(defn- callee [node f sizes]
-  (let [names (v-map (fn [j] (str "$" j)) (v-range (count (v-of sizes))))]
-    (when (or (nil? f) (not (v-every? (fn [nm] (in? names nm)) (m-keys (:coef f))))) (none! :callee node))
-    (lf+ (lf (:const f) {}) (weigh node (v-map (fn [nm] (get (:coef f) nm [0 1])) names) sizes))))
+(defn- fn-arg
+  "@j's value at a call: argument x a definition's value (\"#'q\", cir-walk :other) whose `r` bound in callees is a
+   constant, that constant; else nil"
+  [x callees r]
+  (let [a (nth x 2)
+        b (if (and (= :const (nth x 1)) (string? a) (s-starts? a "#'")) (get (get callees (subs a 2)) r) nil)]
+    (if (and (some? b) (= 0 (count (m-keys (:coef b))))) (lf (:const b) {}) nil)))
+
+(defn- factor
+  "a callee bound's factor at a call (cx {:xs :sizes :callees :r}): $j the size of argument j, @j the cost of a call of
+   argument j (fn-arg); nil when it has none"
+  [nm cx]
+  (let [j (s-long (subs nm 1)) xs (v-of (:xs cx))]
+    (cond (or (nil? j) (< j 0) (<= (count xs) j)) nil
+          (s-starts? nm "$") (nth (v-of (:sizes cx)) j)
+          (s-starts? nm "@") (fn-arg (nth xs j) (:callees cx) (:r cx))
+          :else nil)))
+
+;; a callee's bound f at a call: each term's monomial is its factors' product (factor); a factor with no value, no bound
+(defn- callee [node f xs sizes callees r]
+  (when (nil? f) (none! :callee node))
+  (let [cx {:xs xs :sizes sizes :callees (m-of callees) :r r}]
+    (reduce (fn [acc [k w]]
+              (let [vs (v-map (fn [nm] (factor nm cx)) (s-split k "," 0))]
+                (when (v-some (fn [v] (nil? v)) vs) (none! :callee node))
+                (lf+ acc (lf* w (reduce (fn [p v] (lf-x p v)) (lf [1 1] {}) vs)))))
+            (lf (:const f) {}) (v-of (:coef f)))))
 
 ;; ── what the runtime allocates for a call (§2.4b): S1-S6 ────────────────────────────────────────────────────────
 (defn- results
@@ -466,7 +489,8 @@
   "may node n answer a heap value, which a closing scope keeps (S1): a local no op takes raw, an op that answers no
    scalar, a call of another definition, a closure, anything unknown; a self call is judged by the other results"
   [ctx [_ k a b]]
-  (cond (or (= :const k) (= :recur k)) false
+  (cond (= :const k) (and (string? a) (s-starts? a "#'"))   ;; a definition's value ("#'q"): a heap value a scope may keep
+        (= :recur k) false
         (= :var k) (not (in? (:raws ctx) a))
         (= :op k) (nil? (scalar ctx a b))
         (= :call k) (not= a (:self ctx))
@@ -632,7 +656,10 @@
                   st (down st sh xs)]
               (if (= a (:self ctx))                                                       ;; R12: solved at zero
                 (row (conj-at st :self i) :R12 (v-cat [[:lf zero]] (vars xs)))
-                (row st :R5 (v-cat [[:lf (callee i (get (get (:callees ctx) a) (:name res)) (sizes xs))]] (vars xs)))))
+                (row st :R5 (v-cat [[:lf (if (s-starts? a "@")                                   ;; THE PARAMETER CALL
+                                           (lf+ (axiom ctx i "call/value" [] []) (lf [0 1] {a [1 1]}))
+                                           (callee i (get (get (:callees ctx) a) (:name res)) xs (sizes xs) (:callees ctx) (:name res)))]]
+                                   (vars xs)))))
       :loop (let [names (v-map (fn [p] (first p)) a)
                   inits (v-map (fn [p] (second p)) a)
                   st (reduce (fn [st [x s]] (walk ctx st s x)) st (v-map2 (fn [x s] [x s]) inits (scopes sh names)))
@@ -720,11 +747,14 @@
             (cond (or (nil? r) (nil? (:kept r))) all
                   (:holds r) (with (lf (q (:kept r)) {}) (v-from n 4))
                   :else (lf (q (:kept r)) {})))
-      :call (let [f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept"))
-                  xs (v-from n 3)]
-              (if f
-                (with (callee (first n) f (v-map (fn [x] (sized (:params ctx) sh x)) xs)) xs)
-                all))
+      :call (let [xs (v-from n 3)
+                  pc (s-starts? a "@")   ;; THE PARAMETER CALL: the answer's box (call/value's :kept) and what g's call keeps
+                  f (cond (= a (:self ctx)) nil
+                          pc (lf (q (:kept (get (:axioms ctx) ["call/value" []]))) {a [1 1]})
+                          :else (get (get (:callees ctx) a) "kept"))]
+              (cond (nil? f) all
+                    pc (with f xs)
+                    :else (with (callee (first n) f xs (v-map (fn [x] (sized (:params ctx) sh x)) xs) (:callees ctx) "kept") xs)))
       all)))
 
 (defn- pure? [ctx ns]
@@ -732,7 +762,7 @@
               (case k
                 :any false
                 :op (some? (get (:axioms ctx) [a b]))
-                :call (or (= a (:self ctx)) (some? (get (get (:callees ctx) a) "kept")))
+                :call (or (= a (:self ctx)) (s-starts? a "@") (some? (get (get (:callees ctx) a) "kept")))
                 true))
             ns))
 
@@ -777,7 +807,11 @@
                [_ _ self ps body] cir
                ns (all-nodes body)
                ctx (with-facts {:params (vec ps) :self self :axioms table :callees callees :dom dm} body)
-               called (v-sort (v-distinct (v-keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
+               ;; and each definition passed as a value ("#'q"), whose bounds a parameter call of the callee takes (@j)
+               called (v-sort (v-distinct (v-keep (fn [[_ k a]] (cond (and (= :call k) (not= a self) (not (s-starts? a "@"))) a
+                                                                      (and (= :const k) (string? a) (s-starts? a "#'")) (subs a 2)
+                                                                      :else nil))
+                                                  ns)))
                ;; S8: a body that stores a value into an argument (an op whose row :stores, reset-atom) may leave any
                ;; block it allocated reachable from that argument, so what it keeps is all it allocates
                st? (v-some (fn [x] (and (= :op (nth x 1)) (:stores (get table [(nth x 2) (nth x 3)])))) ns)
@@ -870,7 +904,10 @@
 (defn- sig-of-cert [c]
   (let [ps (v-of (nth (:cir c) 3))
         pos (m-of (v-map2 (fn [p j] [p (str "$" j)]) ps (v-range (count ps))))
-        by-pos (fn [x] (when x (lf (:const x) (m-of (v-map (fn [[k v]] [(get pos k) v]) (:coef x))))))]
+        ;; a monomial's factors by position, sorted: "l,n" -> "$0,$1"; @g, the cost of a call of g, -> "@0"
+        mono-at (fn [k] (v-join "," (v-sort (v-map (fn [f] (if (s-starts? f "@") (str "@" (subs (get pos (subs f 1) "$?") 1)) (get pos f f)))
+                                                   (s-split k "," 0)))))
+        by-pos (fn [x] (when x (lf (:const x) (m-of (v-map (fn [[k v]] [(mono-at k) v]) (:coef x))))))]
     (when (:bound c)
       (m-of (v-remove (fn [[_ v]] (nil? v))
                       [["blocks" (by-pos (:bound c))] ["c15" (by-pos (:c15 c))] ["sigma" (by-pos (:sigma c))]
@@ -1411,11 +1448,17 @@
       :fn (leaf [i :fn []])   ;; its making (R10); a let-bound one's body is walked where it is called (:lcall)
       ;; a let-bound fn literal's call, as the kernel inlines it (THE INLINED CLOSURE read back, above)
       :lcall (let [e (get env (second n)) fb (if (nil? e) nil (:fnb e)) as (nth n 2) ps (if (nil? fb) [] (second fb))]
-               (if (or (nil? fb) (some? (get env -4)) (not= (count ps) (count as)) (< 8 (count ps)) (< 32 (core-size (nth fb 2))) (self-ref? (nth fb 2))
+               (cond
+                 ;; a call of a parameter g, THE PARAMETER CALL: what g costs a call is @g, each resource's (a caller
+                 ;; fills it from the definition it passes, vs.cost.check callee), and the call through a value its row
+                 (and (some? e) (:param e)) (let [[cs j] (args as (inc i) false)] [(v-cat [i :call (str "@" (:name e))] cs) j])
+                 (or (nil? fb) (some? (get env -4)) (not= (count ps) (count as)) (< 8 (count ps)) (< 32 (core-size (nth fb 2))) (self-ref? (nth fb 2))
                        (slot-clash? (nth fb 2) ps false) (slot-clash? as ps true))
                  (leaf [i :any "lcall"])
-                 (cir-walk st (assoc env -4 {:inline true}) [:let (v-map2 (fn [p a] [(nth p 0) (nth p 1) nil a]) ps as) (nth fb 2)] i raw?)))
-      :other (leaf [i :any (str "op " (second n))])
+                 :else (cir-walk st (assoc env -4 {:inline true}) [:let (v-map2 (fn [p a] [(nth p 0) (nth p 1) nil a]) ps as) (nth fb 2)] i raw?)))
+      ;; a var's value as written (analyzer cost-core [:other "var" q]): the var's root read, nothing allocated; a constant
+      ;; "#'q", whose bounds a callee's parameter call takes (@j, vs.cost.check callee) when q is a definition with them
+      :other (if (and (= "var" (second n)) (string? (nth n 2 nil))) (leaf [i :const (str "#'" (nth n 2))]) (leaf [i :any (str "op " (second n))]))
       :call (let [f (second n) xs (nth n 2) op (get num-ops f)]
               ;; never the bare "vs.core/rt-supersede": an override row's name as a constant keys its closure row in the
               ;; core's link (analyzer.vs ty-redef-name's note, base 697bfb3208f)
@@ -1536,7 +1579,7 @@
         st (atom {::self-name q ::self-vec (vec-exit? q body) ::sigs sigs})
         pnames (v-map (fn [p] (bind-name! st (nth p 1))) params)
         kd (fn [nm] (v-some (fn [d] (when (= (nth d 0) nm) (nth d 1))) dm))
-        env (m-of (v-map2 (fn [[s nm ty] pn] [s {:name pn :type ty :raw false :dom (kd nm)}]) params pnames))
+        env (m-of (v-map2 (fn [[s nm ty] pn] [s {:name pn :type ty :raw false :dom (kd nm) :param true}]) params pnames))
         _ (swap! st (fn [m] (assoc m ::dom-pos (v-keep (fn [j] (let [k (kd (nth (nth params j) 1))] (when k [j k])))
                                                        (v-range (count params))))))
         [cb _] (cir-walk st env body 1 true)]   ;; the result position is consumed: the caller takes it raw where its rep is (§2.10 row 22)

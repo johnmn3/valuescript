@@ -1065,7 +1065,10 @@ pmt12. The other three are the next unit (below).
     the passed definition's bounds, when they are constants. That needs the var's name in the core, a row for a call
     through a value, and check.vs's callee arm reading monomials.
     That code is written but neither measured nor run. It is kept in ts/mailbox as `in/u7-probes/g3a-hof-call.patch`
-    (infer.vs, check.vs, axioms.vs; it applies to ts/unit-7's tip, and check.vs stays at 400 lines). Still to do: its
+    (infer.vs, check.vs, axioms.vs; it applies to ts/unit-7's tip, and check.vs stays at 400 lines).
+    APPLIED 2026-12-17 by C, NOT BUILT, NOT TESTED (John's order: every lane implemented, no testing): the patch, with
+    one fix (check.vs's `:callee` arm closed one form too many), the analyzer's `(= op "var") [:other "var" (.-name n)]`
+    in `cost-core`, and `^:balanced` on apply-f and hof-call in the board's claims file. Still to do: its
     `["call/value" []]` row is a placeholder (`:why "PROVISIONAL"`, 1 block, kept 1), awaiting the measurement
     `.work/st/st18.vs` (written, not run), a real :why and a pin. The analyzer's cost core must name a var
     (`(= op "var") [:other "var" (.-name n)]`), and the board and the claims test must claim `^:balanced` on apply-f and
