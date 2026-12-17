@@ -2,8 +2,8 @@ vs-record 1
 name clo-8efa7705dab50aea
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:07baee1783fca584d4c5633d4d9085c211f8828ff7e3e9535d4db3c1fffc26b6 351
-module clo-8efa7705dab50aea clo-8efa7705dab50aea.wasm sha256:5bafcc7918f60216c4999695e2ca7d2df8530039d497ac6d30315e45fae9e2bb 663 kind=1 cid=clo-8efa7705dab50aea capc=1 argc=4 arity=69
+module clo-8efa7705dab50aea clo-8efa7705dab50aea.wasm sha256:ae7685103404ac78dfcee74722c8a0951b711809a5b4d181edd698d3024c72ce 756 kind=1 cid=clo-8efa7705dab50aea capc=1 argc=4 arity=69
 leaf clo-8efa7705dab50aea 0 "vs.core/rt-vec-lit"
 leaf clo-8efa7705dab50aea 1 "apply"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,7 +2,7 @@ vs-record 1
 name clo-616b9fd7d9ba9c19
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:70dffa9245b30958d9430edfe2484983dc9b2ce6de4db9d8ee31a3125e1d91c3 470
-module clo-616b9fd7d9ba9c19 clo-616b9fd7d9ba9c19.wasm sha256:7891f46116d05ce059cc74b21ad0a07a8ccc81041d9b8cff86571a494ff5fe4b 4962 kind=1 cid=clo-616b9fd7d9ba9c19 capc=3 argc=1 arity=68
+module clo-616b9fd7d9ba9c19 clo-616b9fd7d9ba9c19.wasm sha256:13e71b746d7c534bf9e39909a1e85abc0c18059615e969db50171a897e7581da 5041 kind=1 cid=clo-616b9fd7d9ba9c19 capc=3 argc=1 arity=68
 leaf clo-616b9fd7d9ba9c19 0 "cohost.shim/class-of"
 leaf clo-616b9fd7d9ba9c19 1 "cohost.shim/token-isa?"
 leaf clo-616b9fd7d9ba9c19 2 "coll?"
@@ -53,4 +53,4 @@ leaf clo-616b9fd7d9ba9c19 46 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-616b9fd7d9ba9c19 47 "cohost.adapter/ex*"
 leaf clo-616b9fd7d9ba9c19 48 "throw-error"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

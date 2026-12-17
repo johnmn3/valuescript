@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:4d5232f3f7dc0ef7bb01d4def8f9d72475d08b89af1c09ac9f90d84e990a1c9c 392
 module meta meta.wasm sha256:f2c0a479397b580d7ba59031ca2f7826ddfae694e08eabca02e4e17ac57aacfe 960 kind=0
 module fn fn.wasm sha256:ee47daf304c9c046fb2c59be85002aee44e56b0c0a4302b3fd42976c81eb85aa 556 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:80feb9c9589f433fc84b0f2c3aaa434e5c813092a17b7963046f5d1a82258e09 641 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:50a310e87788206693b0b1f315fe8b9177d81a928a62cc01587f0504e6bf3daf 720 kind=1 arity=68
 leaf meta 0 "cohost.core/stream-transduce!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/stream-transduce!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

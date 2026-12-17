@@ -5,8 +5,8 @@ span sha256:3caad0f04ff2e36d7d0d4a874f1c0431d1313b283ea2962db271eef9b301609b 507
 module meta meta.wasm sha256:7b93191dd4521fa812c63d7566a283585ff294070b40cf47f0e31315ce114877 1026 kind=0
 module fn fn.wasm sha256:512ab4af3cdb409191514d6e576ee429efb3a66dff4fa01234104fb47607cf88 570 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:90bbe4260f33d6e4fbbf511780be6243c664d6a62f4d1f47a5d658792fc34490 601 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:a09476d958f964c2306e6d7cc82ddbb8edcfaf51b3aebff06b2d738cb60e55d0 677 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:5ab29d503cd2f2bb3a43f8f22571a1b5936eb67ff1d7427f84b72c12e1c83686 704 kind=1 arity=69
+module fn.2 fn.2.wasm sha256:6718a1f1431afecce396905a6cbf804434d886eadcd7d3074e74dcd1b26d7788 756 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:b7d39462f6db8feee1530cccbf9bff220804ee0d7aa4a038886670f87aaf6fc8 797 kind=1 arity=69
 leaf meta 0 "cohost.core/apply"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/apply" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

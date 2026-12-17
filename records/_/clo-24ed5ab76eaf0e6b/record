@@ -2,7 +2,7 @@ vs-record 1
 name clo-24ed5ab76eaf0e6b
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2d08ae3145e22acfdc491454b99514cb3324529cfce101e7272db09373a36d70 587
-module clo-24ed5ab76eaf0e6b clo-24ed5ab76eaf0e6b.wasm sha256:827b2813bdb7927d45c5f277425cd08e492bf892d5a619de5148f834c00a6b58 2678 kind=1 cid=clo-24ed5ab76eaf0e6b capc=2 argc=3 arity=69
+module clo-24ed5ab76eaf0e6b clo-24ed5ab76eaf0e6b.wasm sha256:649556292233335dc6865d555260adaa428dbd1318e07fca063a71ea21b0ca90 2771 kind=1 cid=clo-24ed5ab76eaf0e6b capc=2 argc=3 arity=69
 leaf clo-24ed5ab76eaf0e6b 0 "vs.core/num-ge"
 leaf clo-24ed5ab76eaf0e6b 1 "lookup-value"
 leaf clo-24ed5ab76eaf0e6b 2 "vs.core/num-le"
@@ -30,4 +30,4 @@ leaf clo-24ed5ab76eaf0e6b 23 "drop-while"
 leaf clo-24ed5ab76eaf0e6b 24 "clo-d7ed0a0fc9e27a25"
 leaf clo-24ed5ab76eaf0e6b 25 "rseq"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

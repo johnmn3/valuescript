@@ -9,4 +9,4 @@ leaf clo-4c7e1c5ed5bb34ce 2 "\x02:ns-interns"
 leaf clo-4c7e1c5ed5bb34ce 3 "vs.core/rt-get-door"
 leaf clo-4c7e1c5ed5bb34ce 4 "vs.core/prog--get--2"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

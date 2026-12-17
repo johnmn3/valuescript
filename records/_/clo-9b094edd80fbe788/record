@@ -2,7 +2,7 @@ vs-record 1
 name clo-9b094edd80fbe788
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
-module clo-9b094edd80fbe788 clo-9b094edd80fbe788.wasm sha256:d7a00024cea47d0599db0e3abbae54cea6dd201d9f1d3efee5003a27d1dbc8fc 962 kind=1 cid=clo-9b094edd80fbe788 capc=1 argc=5 arity=70
+module clo-9b094edd80fbe788 clo-9b094edd80fbe788.wasm sha256:e0bc186c3bf8f2b586e813183b230e4e72d80306fb163d6018760a2e749f5ab1 1069 kind=1 cid=clo-9b094edd80fbe788 capc=1 argc=5 arity=70
 leaf clo-9b094edd80fbe788 0 "\x01java.lang.NullPointerException"
 leaf clo-9b094edd80fbe788 1 "Cannot invoke \""
 leaf clo-9b094edd80fbe788 2 "write"
@@ -12,4 +12,4 @@ leaf clo-9b094edd80fbe788 5 "cohost.adapter/ex*"
 leaf clo-9b094edd80fbe788 6 "throw-error"
 leaf clo-9b094edd80fbe788 7 "apply"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

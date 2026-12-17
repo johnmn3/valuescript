@@ -7,7 +7,7 @@ module fn fn.wasm sha256:5e10c9e9234eb53103451385decacaf43b516f4f965b8cfb8418de7
 module fn.1 fn.1.wasm sha256:1944d6b21734aea30c630e63769fb58ed503d8ff4fb4d40db9904c3cbb91fb25 1707 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:917fcbecd17bb5db8620ba29fdfcb3eacb36839f1a891bd3e7716bc77b2f0936 473 kind=1 arity=65
 module fn.3 fn.3.wasm sha256:3644c016fcd5991df492e77a06ba913a036132bbe3a7c9157813676e6320cc21 535 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:93435884c48d34a7d83f683e64b6f722eccea9769b0380166aa7246eb28cb609 1241 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:b537ae4bf57d9702c08ea21960d0dc1ae02e770f6b59b035a417407d4fbe4fae 1320 kind=1 arity=68
 leaf meta 0 "cohost.shim/layer-read"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/layer-read" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

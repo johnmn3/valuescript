@@ -2,7 +2,7 @@ vs-record 1
 name clo-f83c5dc1cd81ddf1
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
-module clo-f83c5dc1cd81ddf1 clo-f83c5dc1cd81ddf1.wasm sha256:e3e669c529ee8a0ece74fc49c06d31da3103776ef055ba5e30b112a6955d652b 2434 kind=1 cid=clo-f83c5dc1cd81ddf1 capc=3 argc=1 arity=68
+module clo-f83c5dc1cd81ddf1 clo-f83c5dc1cd81ddf1.wasm sha256:506a0672f88c6d09352979769f817f9fe8e2dd83b1ff5a1d7c6968fb7904bb33 2513 kind=1 cid=clo-f83c5dc1cd81ddf1 capc=3 argc=1 arity=68
 leaf clo-f83c5dc1cd81ddf1 0 "seq"
 leaf clo-f83c5dc1cd81ddf1 1 "first"
 leaf clo-f83c5dc1cd81ddf1 2 "next"
@@ -33,4 +33,4 @@ leaf clo-f83c5dc1cd81ddf1 26 "\x01cohost.core\x00concat"
 leaf clo-f83c5dc1cd81ddf1 27 "\x02:else"
 leaf clo-f83c5dc1cd81ddf1 28 "\x01cohost.core\x00cons"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

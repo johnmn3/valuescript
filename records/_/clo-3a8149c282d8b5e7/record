@@ -2,7 +2,7 @@ vs-record 1
 name clo-3a8149c282d8b5e7
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
-module clo-3a8149c282d8b5e7 clo-3a8149c282d8b5e7.wasm sha256:44920e8cef218bd16f397c89cf075a16a6a8247fca5c0e45f4c4e22a392678b1 2231 kind=1 cid=clo-3a8149c282d8b5e7 capc=4 argc=4 arity=72
+module clo-3a8149c282d8b5e7 clo-3a8149c282d8b5e7.wasm sha256:dbdbf59620382d468800974592f89ed4f1a4d925ba993bb7d5b4d1e6bff8d823 2366 kind=1 cid=clo-3a8149c282d8b5e7 capc=4 argc=4 arity=72
 leaf clo-3a8149c282d8b5e7 0 "apply"
 leaf clo-3a8149c282d8b5e7 1 "cohost.shim/h-mm-hit"
 leaf clo-3a8149c282d8b5e7 2 "lookup-value"
@@ -21,4 +21,4 @@ leaf clo-3a8149c282d8b5e7 14 "vs.core/rt-reset-door"
 leaf clo-3a8149c282d8b5e7 15 "vs.core/prog--reset!--2"
 leaf clo-3a8149c282d8b5e7 16 "vs.core/rt-kvmap-own"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

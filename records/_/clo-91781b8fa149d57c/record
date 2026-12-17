@@ -2,6 +2,6 @@ vs-record 1
 name clo-91781b8fa149d57c
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
-module clo-91781b8fa149d57c clo-91781b8fa149d57c.wasm sha256:0fac03fa5598b2c1261e50e004adabd847bcc21114f51655d08e6186c0ed6ead 547 kind=1 cid=clo-91781b8fa149d57c capc=0 argc=4 arity=68
+module clo-91781b8fa149d57c clo-91781b8fa149d57c.wasm sha256:1be08d5f508493e118732d97cb3f41b7924ff88620f6e8f033c50aceaeb18aa3 626 kind=1 cid=clo-91781b8fa149d57c capc=0 argc=4 arity=68
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

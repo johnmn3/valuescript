@@ -3,7 +3,7 @@ name vacohost.core/apply
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f967f60cf1b8cc336d2c434f6af5569bd2edd1855b9da9c4b92e0634b669bd16 644
 order 1000000
-module fn fn.wasm sha256:5d7902ba717c18bccd4b884d9a040bea43be8f703171cf4a11c551bb651ff5f4 802 kind=1 arity=70
+module fn fn.wasm sha256:ccc32459f6ec433b6c4ab988a7b558f819b6922cfe15ed05d1f503f4f598892c 909 kind=1 arity=70
 leaf fn 0 "cohost.core/dot$applyTo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/cons"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/apply" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -25,4 +25,4 @@ leaf clo-d6cf3c11fa2a3a66 18 "\x02:capability"
 leaf clo-d6cf3c11fa2a3a66 19 "cohost.io/utf8-encode"
 leaf clo-d6cf3c11fa2a3a66 20 "vs.core/char-count"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

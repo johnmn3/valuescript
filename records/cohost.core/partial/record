@@ -6,7 +6,7 @@ module meta meta.wasm sha256:284e3f8a99d3f7ce0c6349cbda692e966c6bfd80f2972bedd70
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:e94116a2570321170f64cfc4456db021d95e5d539d97e2082b68195f75bb2b7b 916 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:56a3317968820243dfaec3519fd10c2b4efb46dec43c0f2f9232f0f8233b4de6 960 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:c7625fb4a52a7562265c3e2ec42f71191ff04d2adb81026cf7b434fc17e9cee3 1044 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:90040ee4ae0b4f480432bca2e748e187964c80c806173bd6de10adf241d7bb8e 1123 kind=1 arity=68
 leaf meta 0 "cohost.core/partial"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/partial" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

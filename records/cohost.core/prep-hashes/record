@@ -3,7 +3,7 @@ name cohost.core/prep-hashes
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e5be4656da6baa6c52d257640abf806a8db21d6e682aa3d75627d5fc036703d2 1406
 module meta meta.wasm sha256:dff6ae3c9a58dfbd10dfbd312691f0f6318c7bd5962a508e36e69e6a8d0175a1 1230 kind=0
-module fn fn.wasm sha256:5aabf3faa76880416b4c68c784e28a407e6cc6ed1801e03722e4cf0df1945832 6915 kind=1 arity=68
+module fn fn.wasm sha256:ac2c773a3ebc50e0bdc7e40caea826c755f1272e1d766a3a852f50197d486ee9 6994 kind=1 arity=68
 leaf meta 0 "cohost.core/prep-hashes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -106,4 +106,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/prep-hashes" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

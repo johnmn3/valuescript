@@ -3,7 +3,7 @@ name cohost.io/ReaderValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:f4d70d61d9f88e6f111822710d54137d93ae674b569d4608a1dc36892fbe47b6 129
 order 1000000
-module fn fn.wasm sha256:2d7f58523f26f9f9606105dad35746804fde0fe2813ec69ca572fea3426ee1cf 825 kind=1 arity=69
+module fn fn.wasm sha256:1e5e6aab0d9921646bb04ac0a8e3bcd8838fb8f15aefc2e120cc9ec1edb8fc09 918 kind=1 arity=69
 leaf fn 0 "cohost.io/ReaderValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1939236336"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.io/ReaderValue--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

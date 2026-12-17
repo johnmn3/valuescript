@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-resetVals" ["a" "x"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/reset-vals-atom!" [5 :var "a"] [6 :var "x"]] [7 :loop [] [8 :let "old" [9 :any "no-axiom deref"] [10 :if [11 :any "no-axiom compare-and-set!"] [12 :any "vector-items"] [13 :recur]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

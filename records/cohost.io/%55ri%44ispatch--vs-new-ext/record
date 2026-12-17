@@ -3,7 +3,7 @@ name cohost.io/UriDispatch--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:e3ebe7dc22bae5f1daf1ffd5fc3c858e820a6f5cfd30616d0e52ad024396f441 65
 order 1000000
-module fn fn.wasm sha256:a63974d855776dcc234f2adeccd4d1cab56431fecc035770cb7cc28f40ba48e2 824 kind=1 arity=69
+module fn fn.wasm sha256:2cb640e4c0e0a45efec6699d1a259cb6e377aa557c924f2bd34b83c97e9b71cd 917 kind=1 arity=69
 leaf fn 0 "cohost.io/UriDispatch--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-420087248"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.io/UriDispatch--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

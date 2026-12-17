@@ -2,7 +2,7 @@ vs-record 1
 name clo-6f756283e510b9f8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:788e663e836689860fbdf1d9956f5ee762bcb583f7b153b5d2cba570561f194a 1207
-module clo-6f756283e510b9f8 clo-6f756283e510b9f8.wasm sha256:26c7499359d4ce8653ccc6ef792ed30a248a35625c8462fc599ed6420b871464 4656 kind=1 cid=clo-6f756283e510b9f8 capc=2 argc=3 arity=69
+module clo-6f756283e510b9f8 clo-6f756283e510b9f8.wasm sha256:d04d6f2da12613b0a80b45ad6e94ed3c624dae70d405ea7396e85869a28ba18b 4749 kind=1 cid=clo-6f756283e510b9f8 capc=2 argc=3 arity=69
 leaf clo-6f756283e510b9f8 0 "symbol?"
 leaf clo-6f756283e510b9f8 1 "\x01java.lang.ClassCastException"
 leaf clo-6f756283e510b9f8 2 "class "
@@ -64,4 +64,4 @@ leaf clo-6f756283e510b9f8 57 "zipmap"
 leaf clo-6f756283e510b9f8 58 "identity"
 leaf clo-6f756283e510b9f8 59 "swap!"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

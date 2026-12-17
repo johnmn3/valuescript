@@ -3,7 +3,7 @@ name vacohost.core/partial
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:245facdf010a9cbc5c6529099577908557e228cdfa588471af9de4783f204dc0 747 kind=1 arity=69
+module fn fn.wasm sha256:eb54c3240ccc4704347b398224507a199993399cd891f8fabbfbcadcddaf10f1 840 kind=1 arity=69
 leaf fn 0 "vector"
 leaf fn 1 "identity"
 leaf fn 2 "clo-c58d4093067f04cb"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/partial" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

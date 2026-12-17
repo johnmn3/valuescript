@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.thread/q-empty?" ["q"] [1 :if [2 :call "cohost.thread/queue-value?" [3 :var "q"]] [4 :let "and__0" [5 :any "no-axiom empty?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom empty?"] [9 :var "and__0"]]] [10 :any "no-axiom empty?"]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

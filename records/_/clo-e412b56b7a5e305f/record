@@ -2,7 +2,7 @@ vs-record 1
 name clo-e412b56b7a5e305f
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ad1f4ff91e0362d826296bd60d439122c01f2f547c1645d02493ff3f38fb2d84 935
-module clo-e412b56b7a5e305f clo-e412b56b7a5e305f.wasm sha256:fa92cfb3fdbef4637355394ccf7af910ed871d9a8d73b4c2c3fef9b5a141965c 2381 kind=1 cid=clo-e412b56b7a5e305f capc=3 argc=2 arity=69
+module clo-e412b56b7a5e305f clo-e412b56b7a5e305f.wasm sha256:3499ae4354efb23b1c48978a920b20b6204e1f5582fceea08f70084220f072f0 2474 kind=1 cid=clo-e412b56b7a5e305f capc=3 argc=2 arity=69
 leaf clo-e412b56b7a5e305f 0 "cohost.core/dot$add"
 leaf clo-e412b56b7a5e305f 1 "lookup-value"
 leaf clo-e412b56b7a5e305f 2 "cohost.core/dot$size"
@@ -31,4 +31,4 @@ leaf clo-e412b56b7a5e305f 24 "\x02:vector"
 leaf clo-e412b56b7a5e305f 25 "vec"
 leaf clo-e412b56b7a5e305f 26 "cohost.core/dot$clear"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

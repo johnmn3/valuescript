@@ -3,7 +3,7 @@ name cohost.io/ServerSocketValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:513dad2a95b27df205d682f090337cee4d998de8e4e7ee4a0d58f769e08a9ff4 147
 order 1000000
-module fn fn.wasm sha256:7067257746faa17439b50780dbbbe6628f9528e5b768b266575ea66a17f7f957 830 kind=1 arity=69
+module fn fn.wasm sha256:e2299faef7e286a0c02d2d79a17d509f746c156e23129f999792d33b5ca78836 923 kind=1 arity=69
 leaf fn 0 "cohost.io/ServerSocketValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-317352684"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.io/ServerSocketValue--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

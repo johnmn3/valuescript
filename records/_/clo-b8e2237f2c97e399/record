@@ -2,9 +2,9 @@ vs-record 1
 name clo-b8e2237f2c97e399
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
-module clo-b8e2237f2c97e399 clo-b8e2237f2c97e399.wasm sha256:bd96a4076aaf45e0b3657d9d8feae4a920114bf87ee92c47a032d4aa3cd7dae7 833 kind=1 cid=clo-b8e2237f2c97e399 capc=2 argc=4 arity=70
+module clo-b8e2237f2c97e399 clo-b8e2237f2c97e399.wasm sha256:8aaee47e83123a061d1dab90c83b30adf06b8f97a0f3530737b0d0938e18cb43 940 kind=1 cid=clo-b8e2237f2c97e399 capc=2 argc=4 arity=70
 leaf clo-b8e2237f2c97e399 0 "cohost.shim/Util-identical"
 leaf clo-b8e2237f2c97e399 1 "lookup-value"
 leaf clo-b8e2237f2c97e399 2 "cohost.core/apply"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

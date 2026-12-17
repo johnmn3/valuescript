@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-containsKey" ["x" "k"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "x"]] [4 :call "cohost.memory/t-contains?" [5 :var "x"] [6 :var "k"]] [7 :if [8 :call "cohost.memory/eve-backed?" [9 :var "x"]] [10 :call "cohost.memory/lookup-contains?" [11 :var "x"] [12 :var "k"]] [13 :any "no-axiom contains?"]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

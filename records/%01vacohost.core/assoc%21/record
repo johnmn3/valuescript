@@ -3,7 +3,7 @@ name vacohost.core/assoc!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:6bfb1389a5e27066bee92d64d83bfbe8c983952855782478b6bdfdfe817b7cb0 3395 kind=1 arity=68
+module fn fn.wasm sha256:51bfd2e62c2776a22fb0403c27bc5c4223de2d79daf323d8d569352d2f210ac5 3474 kind=1 arity=68
 leaf fn 0 "cohost.core/dot$assoc"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01clojure.lang.ITransientAssociative"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/assoc!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

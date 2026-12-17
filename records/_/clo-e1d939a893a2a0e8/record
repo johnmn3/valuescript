@@ -2,7 +2,7 @@ vs-record 1
 name clo-e1d939a893a2a0e8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2fe17ee9609b714212cff00a9d08efc4e1330bc45fc9df935c497d9878ae75aa 335
-module clo-e1d939a893a2a0e8 clo-e1d939a893a2a0e8.wasm sha256:40fd95709ac062f85b12d50f9f861f4420252f7c5063cc67e883f41337065bf8 600 kind=1 cid=clo-e1d939a893a2a0e8 capc=3 argc=1 arity=68
+module clo-e1d939a893a2a0e8 clo-e1d939a893a2a0e8.wasm sha256:c5245bf0ca07b30fccf72e11823afe0c07ddb9fe4d382c8c08f631e0a8157314 679 kind=1 cid=clo-e1d939a893a2a0e8 capc=3 argc=1 arity=68
 leaf clo-e1d939a893a2a0e8 0 "cohost.shim/mf-prefers?"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

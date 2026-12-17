@@ -2,7 +2,7 @@ vs-record 1
 name clo-60f94844d841478f
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
-module clo-60f94844d841478f clo-60f94844d841478f.wasm sha256:432429590027fbdd0727d80f8b71b23fce26d1e8177b04288d1b4fd3c63df235 1853 kind=1 cid=clo-60f94844d841478f capc=4 argc=1 arity=69
+module clo-60f94844d841478f clo-60f94844d841478f.wasm sha256:5e28910741182ccdd301c4fb829cd7351c92aa3cf5586a3c40fb1c7e01a9a499 1946 kind=1 cid=clo-60f94844d841478f capc=4 argc=1 arity=69
 leaf clo-60f94844d841478f 0 "seq"
 leaf clo-60f94844d841478f 1 "first"
 leaf clo-60f94844d841478f 2 "next"
@@ -26,4 +26,4 @@ leaf clo-60f94844d841478f 19 "\x02:else"
 leaf clo-60f94844d841478f 20 "\x01do"
 leaf clo-60f94844d841478f 21 "\x01cohost.core\x00chunk-append"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

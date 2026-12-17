@@ -2,10 +2,10 @@ vs-record 1
 name clo-b78c1dde56fe4dc9
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:2a2981e9cffd0c2e184df742b0af318269025ac2b650f7e0cf6cb26a5652431c 578
-module clo-b78c1dde56fe4dc9 clo-b78c1dde56fe4dc9.wasm sha256:9fb7271b0d669690cb963fd320b923d743194a04ca844c18376330146bd54015 904 kind=1 cid=clo-b78c1dde56fe4dc9 capc=3 argc=1 arity=68
+module clo-b78c1dde56fe4dc9 clo-b78c1dde56fe4dc9.wasm sha256:6d35f62da75b3a877a8c410616cec8f208442e07c0105672a041735696276cd3 983 kind=1 cid=clo-b78c1dde56fe4dc9 capc=3 argc=1 arity=68
 leaf clo-b78c1dde56fe4dc9 0 "nth"
 leaf clo-b78c1dde56fe4dc9 1 "vs.core/rt-kvmap-own"
 leaf clo-b78c1dde56fe4dc9 2 "cohost.atom/var-qsym"
 leaf clo-b78c1dde56fe4dc9 3 "assoc"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

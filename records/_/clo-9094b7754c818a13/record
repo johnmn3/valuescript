@@ -2,7 +2,7 @@ vs-record 1
 name clo-9094b7754c818a13
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:817d23dfc8945e3306ba098e445f1b002313ec7e2006aa43968fffda5d32d2bf 822
-module clo-9094b7754c818a13 clo-9094b7754c818a13.wasm sha256:25a15013cd05c7ecb87c6e0fca2f28466d5d62f610c9f27e0ba115792b25771f 1109 kind=1 cid=clo-9094b7754c818a13 capc=3 argc=2 arity=69
+module clo-9094b7754c818a13 clo-9094b7754c818a13.wasm sha256:0f8fa8af2826591aa26b091a5b2fe822747993507f8197346b53c42f03d1376e 1202 kind=1 cid=clo-9094b7754c818a13 capc=3 argc=2 arity=69
 leaf clo-9094b7754c818a13 0 "\x01clojure.lang.IDeref"
 leaf clo-9094b7754c818a13 1 "cohost.shim/instance-of?"
 leaf clo-9094b7754c818a13 2 "cohost.core/dot$deref"
@@ -10,4 +10,4 @@ leaf clo-9094b7754c818a13 3 "lookup-value"
 leaf clo-9094b7754c818a13 4 "cohost.core/dot$get"
 leaf clo-9094b7754c818a13 5 "cohost.core/dot$reset"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
