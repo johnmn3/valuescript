@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/leg_ifnp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2edb753a15d367f9d1de312a7f2a8f1813f8869a1a0df98a95e833b016c6e5ea 513
-module kbody k1.body sha256:f909e45442a74b90c29b0932b39126188a5a2adec870d0d61bf1da2409f0dfa3 65 mode=k1
+module kbody k1.body sha256:a8d2b5c63246b9bee400e43c5db373eeb136c768504b270a650737a516f3862d 65 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

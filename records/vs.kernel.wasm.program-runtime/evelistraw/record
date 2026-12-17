@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/evelistraw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:aaf660052744d337f223879b39deec1b2a7d61674a4f2790c498e12e39e6110c 882
-module kbody k1.body sha256:eae4f3d89ae39fa940f5182c6614f75f0ddf0528eee970c2cb8b2acdada88b7a 139 mode=k1
+module kbody k1.body sha256:e06c23c753e36705f4491aa21ae8e113f844762f72f8b520ae3b601e7637f927 139 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

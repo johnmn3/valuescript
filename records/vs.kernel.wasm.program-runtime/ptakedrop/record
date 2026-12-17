@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptakedrop
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:efe71403d39a06c370fe81760f7be2e1d3f73136d4fa3235cf8b011b83ca5bb2 978
-module kbody k1.body sha256:6c2ad876eb4993d3fbbf7eef900dfbbfa3979b4fca7fad9a5779848a2ef97015 154 mode=k1
+module kbody k1.body sha256:092fde10e41d9c99179830ee132108d6b6377774c8b9da63ed72d6aff700fedd 154 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

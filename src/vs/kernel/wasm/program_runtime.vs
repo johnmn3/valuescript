@@ -29566,6 +29566,58 @@
      ;; leaves the registry keeps, nothing else: no arena, no scratch (rule 12)
      (wasm/defn- lr_key [tag k]
        (intern_leaf (scat (mklit (wasm/i64-extend-i32-u tag) 0 4) (ntext (cbox_i32 k)))))
+     ;; THE LOOKUP KEY (K6, 2026-12-17): the bytes lr_key / key_intern would intern, in a leaf made for ONE registry read
+     ;; and freed after it. vr-find-str is content-keyed (vars.vs vr_lookup: a string leaf is its own key; the identity
+     ;; cache and a binding slot miss a fresh leaf and fall through to it), so a read interns nothing and keeps nothing.
+     ;; MEASURED before (usermanager-example run 21, dev image 49864fb6, 2026-12-17 2:13 PM ET): the session's dump read
+     ;; every record's arms through lr_key — interned keys a record (a leaf kept for the run, a path copy of the intern
+     ;; table) and the scat / mklit / ntext pieces; at 30,721 pages the slab ran out on the 19,501st of 23,328 records,
+     ;; pg_string_intern answered its sentinel and intern_leaf trapped (`unreachable`): the compile produced no p.rec
+     (wasm/defn- find_key [b n]
+       (wasm/let [s 0 v 0]
+         (wasm/drop (kernel/tally_quiet_begin))
+         (wasm/set! s (kernel/string_create b n))
+         (wasm/drop (kernel/tally_quiet_end))
+         (wasm/when (wasm/< s 0) (wasm/unreachable))
+         (wasm/set! v (vars/vr-find-str s))
+         (wasm/drop (kernel/free_block_off s))
+         v))
+     ;; lr_key's registry read: tag's four bytes, then k's decimal digits (ntext's text of a k >= 0; a negative k reads
+     ;; through lr_key as before)
+     (wasm/defn- lr_find [tag k]
+       (wasm/let [b 0 n 1 q 0 i 0 v 0]
+         (wasm/when (wasm/< k 0) (wasm/return (vars/vr-find-str (lr_key tag k))))
+         (wasm/set! q k)
+         (wasm/block c
+           (wasm/loop l
+             (wasm/set! q (wasm/div-u q 10))
+             (wasm/br-if c (wasm/zero? q))
+             (wasm/set! n (wasm/+ n 1))
+             (wasm/br l)))
+         (wasm/set! b (alloc_sized 17))
+         (wasm/i32-store b tag)
+         (wasm/set! q k)
+         (wasm/set! i (wasm/+ 4 n))
+         (wasm/block d
+           (wasm/loop w
+             (wasm/set! i (wasm/- i 1))
+             (wasm/i32-store8 (wasm/+ b i) (wasm/+ 48 (wasm/rem-u q 10)))
+             (wasm/set! q (wasm/div-u q 10))
+             (wasm/br-if w (wasm/>u i 4))))
+         (wasm/set! v (find_key b (wasm/+ n 4)))
+         (free_sized b 17)
+         v))
+     ;; key_intern's registry read: the prefix word pw, then nm's text
+     (wasm/defn- key_find [pw nm]
+       (wasm/let [s 0 n 0 b 0 v 0]
+         (wasm/set! s (coerce_str nm))
+         (wasm/set! n (kernel/string_length s))
+         (wasm/set! b (alloc_sized (wasm/+ n 5)))
+         (wasm/i32-store b pw)
+         (copy_str_bytes (wasm/+ b 4) s 0 n)
+         (wasm/set! v (find_key b (wasm/+ n 4)))
+         (free_sized b (wasm/+ n 5))
+         v))
      ;; THE PUBLICATION'S MARK (Act 3 Lane F, 2026-10-31): the loader runs a def's fn record — and so this publication —
      ;; BEFORE the def's form record (vs-embed.c: every fn definition's record first, then the forms), and the form's
      ;; `def_store(name, fnval(name))` ($f1019, `leg:def.set`) replaced the root with the BY-NAME fn value. MEASURED (dev
@@ -94350,12 +94402,12 @@
      ;; boot.vs $lk_dres) for callers compiled without its analysis (eve served from its records)
      (wasm/defn rowarity_get [k]
        (wasm/let [a 0 nm 0]
-         (wasm/set! a (vars/vr-find-str (lr_key 979464705 k)))   ;; "\x01ra:"
+         (wasm/set! a (lr_find 979464705 k))   ;; "\x01ra:"
          (wasm/set! a (wasm/if a (runtime/runtime_unbox_i32 a) 0))
          (wasm/when a
-           (wasm/set! nm (vars/vr-find-str (lr_key 980316673 k)))   ;; "\x01rn:": the record's definition's name
+           (wasm/set! nm (lr_find 980316673 k))   ;; "\x01rn:": the record's definition's name
            (wasm/when (wasm/bit-and (wasm/>=u nm 65536) (wasm/not= (kernel/string_is_string nm) 0))
-             (wasm/when (vars/vr-find-str (va_key nm)) (wasm/set! a (wasm/bit-or a 65536)))))
+             (wasm/when (key_find 979465729 nm) (wasm/set! a (wasm/bit-or a 65536)))))   ;; va_key's "va:"
          a))
      ;; … and a REST def's shape (a | 65536: a single-arity variadic defn, the session's A row): its name registered under
      ;; va:+name -> its param count, as $va_mark registers a rest def the session analyzes — so a later request's call of
