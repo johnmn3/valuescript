@@ -823,27 +823,51 @@
 
 (defn- delta-jar
   "a delta jar's bytes: its entries, its delta.manifest and the caps entry carrying the verdict v"
-  [{:keys [base parent library owner-grants ents touches mtext v bundle]}]
+  [{:keys [base parent library owner-grants ents touches mtext v bundle cap-changes]}]
   (let [caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs (reduce into #{} (vals (:reach v)))})
                                     :image {:delta true :base base :parent parent :library library :owner-grants (into #{} owner-grants)
+                                            :cap-changes (or cap-changes #{})
                                             :files (count ents) :touches touches
                                             :reach (into {} (filter (fn [[n _]] (contains? touches n)) (:reach v)))
                                             :cap-verdict {:ok true :checked (:checked v) :against (bundle-sha bundle)}}))]
     (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs}) (assoc ents meta-caps caps meta-delta mtext)))))
 
+(defn delta-widenings
+  "U4 2.10 (G6): [[record cap published-row] …], one for each touched record whose new `caps` line holds a capability
+   its published row (the pre-delta image's `caps` line) does not. A record with no `caps` line on either side publishes
+   no row here (records minted before unit 4's lines), and is held by the library check alone"
+  [before image touches]
+  (vec (mapcat (fn [nm]
+                 (let [pub (caps/record-row (:record (get before nm)))
+                       now (caps/record-row (:record (get image nm)))]
+                   (when (and (some? pub) (some? now))
+                     (map (fn [c] [nm c (:caps pub)]) (sort (remove (fn [c] (contains? (:caps pub) c)) (:caps now)))))))
+               (sort (keys touches)))))
+
 (defn cut-delta
   "a delta jar's bytes over base / parent (shas), for `library`, from {entry bytes} and delta.manifest rows
-   [[entry kind name basis]…]; the cap proof runs first over the post-delta image (the touched records and every
-   record whose closure contains one) against bundle, and refuses a record of another library without an owner grant.
-   base-ents and prior are the base's entries and the chain below (load-delta maps)."
-  [{:keys [base parent library owner-grants base-ents prior bundle ents rows]}]
+   [[entry kind name basis]…]; the cap proof runs first over the post-delta image against bundle, and refuses a record
+   of another library without an owner grant. A delta whose touched records stay within their published rows (their
+   `caps` lines in the image below it) checks only those records; one that widens a record's row is refused unless
+   `cap-changes` (a set of record names, written into the delta's :image) names it, and then every record whose
+   closure contains a touched one is re-checked (U4 2.10, G6). base-ents and prior are the base's entries and the
+   chain below (load-delta maps)."
+  [{:keys [base parent library owner-grants base-ents prior bundle ents rows cap-changes]}]
   (let [touches (delta-touches library owner-grants bundle rows)
         mtext (delta-mtext rows)
         provisional {:ents (assoc ents meta-delta mtext)}
+        before (image-records (fold base-ents (vec prior)))
         image (image-records (fold base-ents (conj (vec prior) provisional)))
-        v (verdict bundle image (reverse-closure image (keys touches)))]
-    (delta-jar {:base base :parent parent :library library :owner-grants owner-grants :ents ents :touches touches
-                :mtext mtext :v v :bundle bundle})))
+        wide (delta-widenings before image touches)
+        allowed (set cap-changes)]
+    (doseq [[nm c pub] wide]
+      (when-not (contains? allowed nm)
+        (fail :release/cap-refused (str "CAP REFUSED: the delta for " library " redefines " nm ", widening its published row "
+                                        (pr-str (into (sorted-set) pub)) " by " c "; a :cap-change row is required")
+              {:record nm :capability c :library library})))
+    (let [v (verdict bundle image (if (seq wide) (reverse-closure image (keys touches)) (keys touches)))]
+      (delta-jar {:base base :parent parent :library library :owner-grants owner-grants :ents ents :touches touches
+                  :mtext mtext :v v :bundle bundle :cap-changes (into (sorted-set) (map first wide))}))))
 
 (defn refreeze
   "the next base: base + chain folded into one ZIP64 jar, re-proven whole against bundle. Returns {:bytes :verdict}"

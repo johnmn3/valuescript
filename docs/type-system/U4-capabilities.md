@@ -8,6 +8,9 @@ Every file, line and name below was read in this tree. "NOT VERIFIED" marks what
 implemented; §2.1, §2.2 and §3 below say what was built and where it differs from this skeleton. Steps 3–12 wait for
 units 1 and 3 on main.
 
+**Status (2026-12-17, by C): steps 3 (its lines) through 11 WRITTEN, NOT BUILT, NOT TESTED; step 12 (the landing) not
+run.** §3.3 names what each step's code is and what is not written.
+
 ## 0. The unit
 
 Unit 4 makes the capability registry part of the type system. Every capability name in `vs.cap/capabilities` becomes a
@@ -848,6 +851,52 @@ readers look it up), `4072c740b93` (unit 3's `eo-source-run!` threads the ns for
   `a-protocol-method-and-a-frame-op-carry-their-labels`, `a-comparator-is-a-reach`, `rows-are-in-records`) move to
   `test/vs/u4_labels_test.vs`, as step 1's did, and `test/xfail/type-system/u4/u4_labels_test.vs` is deleted: TS-U4.2
   is closed.
+
+### 3.3 Steps 3 (lines) through 11, written 2026-12-17 by C — NOT BUILT, NOT TESTED
+
+John's order of 2026-12-17: implement every lane's remaining work, in sequence, with no testing. So none of this has
+been compiled, linked or run; every line below is "written", none is "measured".
+
+- **Step 3, the record lines** (`analyzer.vs`): `caps-record-note!` (from `vs-def-core`, gated on `cost-minting?`) keeps
+  each definition's `caps …`, `caps-direct <cap> <host-name>`, `caps-path <cap> <q…> <host-name>` and `cons …` lines in
+  `caps-cert-rows`; `caps-dump-onto` adds them to `ty-dump-rows`. `records.vs` routes them as facts (`:capsl`) and
+  `record-text` writes them after the cost lines.
+- **Step 4, the compile-time check** (`analyzer.vs`): `caps-compile-check` checks each definition at four levels — its
+  own `^{:vs/caps …}`, its namespace's, its library's, the program's `:vs/grant` — and each literal path under `:under`.
+  The refusals read `CAP REFUSED: <q> reaches <c> outside its ceiling (<src>); path a -> b` and `CONSTRAINT REFUSED: <q>'s
+  call of "<p>" is outside :under [..] (<src>)`. A rebinding of a host-bound Var is refused at the form.
+- **Step 5, the narrowing** (`analyzer.vs`): a definition under its own or its namespace's ceiling that reaches eval gets
+  its fn bodies wrapped in `(binding [vs.cap/*ceiling* (vs.cap/narrow vs.cap/*ceiling* (vs.cap/ceiling 'cf))] …)`
+  (`caps-narrow-sites`, `caps-wrap-defn`).
+- **Step 6, published rows and stores** (`core.vs`, `analyzer.vs`): a Var's row is its meta `:vs/caps` (a Var with a
+  root and none publishes `#{}`). `admit-var!` refuses a Var whose row leaves the ceiling in force; `find-var` and
+  `ns-resolve` go through it. `alter-var-root` and `var-set` are rewritten to pass `admit-store!` first, `intern` to
+  `vs.core/caps-intern`; a store that widens a published row, or stores a value of unknown row, is refused. A nil
+  ceiling (no narrowing frame entered) admits.
+- **Step 7, the startup check** (`analyzer.vs`): a namespace with a `:vs/grant` gets `[vs.host.roots]` required and its
+  first form after the ns wrapped as `(do (vs.host.roots/start! nil 'g) form)`.
+- **Step 8, eval** (`analyzer.vs`, `repl/session.vs`): `caps-admit-form!` checks a form's row against the ceiling in force
+  before the session analyses it; a def's row is checked for a widening store before it runs and published after.
+  `eval-value` admits the whole form. The session's `resolve` goes through `admit-var!`.
+- **Step 9, libraries and deltas**: `toolchain/vs-lib.vs`'s `:caps` budget is the inferred row of the scaffold's source
+  (`vs-baseline` is deleted); `release.vs`'s `cut-delta` refuses a redefinition that widens its published row unless the
+  delta's `:cap-changes` names it, and verifies the reverse closure only then.
+- **Step 10, the example**: `docs/examples/caps` grants `{:clock :system :random :system :stdio true}` in its ns, and its
+  README shows the compile's refusal.
+- **Step 11, the tests**: `test/vs/vs_lib_caps_test.vs` and `test/release/vs_lib_env_gate.sh` are rewritten for the
+  inferred budget.
+
+Not written, each named:
+- `release check`'s verdict, the records check and `check-caps-drift`'s records mode do not call `vs.toolchain.caps/check-rows!`.
+  The tree's records carry no `caps` lines until the landing re-mints them, and `check-rows!` refuses a record without
+  one, so wiring it before that re-mint would make `release check` red. It is wired at the landing, with the re-mint.
+- `check-examples` does not run the example's refusal: it needs the refusal's exit code, measured.
+- `with-redefs` stores, and store sites inside map and set literals, are not checked.
+- `start!` is called with a nil row, so the family check does not run from the prelude.
+- `caps-checks` counts checks; it keeps no time.
+- NOT VERIFIED: whether the REPL evaluator's `binding` frames are what `vs.core/rt-var-find` reads.
+- The new core functions (`admit-var!`, `admit-store!`, `caps-intern`) may need rows in `toolchain/core-set.tsv` at the
+  landing.
 
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 

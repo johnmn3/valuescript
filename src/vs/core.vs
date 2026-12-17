@@ -13390,6 +13390,114 @@
     (if (vs.core/rt-nil? m) v (do (vs.core/rt-var-meta! v m) v))))
 (defn prog--intern--2 [x sym] (prog-h-intern x sym false (vs.core/rt-nil)))
 (defn prog--intern--3 [x sym root] (prog-h-intern x sym true root))
+;; ── unit 4 step 6: the resolver and store checks (U4 2.8; written 2026-12-17 by C, NOT BUILT, NOT TESTED) ──
+;; core.vs cannot require vs.cap, so it reads the ceiling in force by name (rt-var-find answers the binding on this
+;; thread, as " vs-repl" is read). A nil ceiling admits: no narrowing frame can be entered without vs.cap/narrow,
+;; which refuses a nil ceiling itself, so nil here means no frame narrowed this thread and the startup check's root is
+;; the program's whole registry. vs.cap/top (read by name) admits at one identity test and no metadata read.
+;; A Var's published row is its :vs/caps metadata (test/xfail/type-system/u4/u4_redef_test.vs
+;; the-published-row-is-the-first-definitions): the row its first definition's compile inferred, written there when
+;; it is not empty, or the ceiling its definition declared (the row is within it, so its names over-approximate). A
+;; Var with a root and no :vs/caps publishes the empty row; a Var with no root publishes none (a fresh intern).
+(defn prog-h-caps-ceiling [] (vs.core/rt-var-find "vs.cap/*ceiling*"))
+(defn prog-h-caps-open? [c]
+  (if (vs.core/rt-nil? c)
+    true
+    (let [t (vs.core/rt-var-find "vs.cap/top")]
+      (if (identical? c t) true (if (= (prog--count--1 c) (prog--count--1 t)) (= c t) false)))))
+(defn prog-h-caps-names [x]   ;; a set of names, or a ceiling map's string keys, as a vector; nil for nil
+  (if (vs.core/rt-nil? x)
+    (vs.core/rt-nil)
+    (if (vs.core/rt-set? x)
+      (prog--vec--1 x)
+      (let [ks (prog--vec--1 (prog--keys--1 x))]
+        (loop [i 0 out []]
+          (if (< i (prog--count--1 ks))
+            (let [k (prog--nth--2 ks i)] (recur (+ i 1) (if (vs.core/rt-str? k) (conj out k) out)))
+            out))))))
+(defn prog-h-caps-row [v]   ;; v's published row as a vector of names; [] for a Var with a root and none; nil for none
+  (let [m (prog-h-var-meta v)
+        d (if (vs.core/rt-nil? m) (vs.core/rt-nil) (prog--get--2 m :vs/caps))]
+    (if (vs.core/rt-nil? d) (if (prog-h-has-root? v) [] (vs.core/rt-nil)) (prog-h-caps-names d))))
+(defn prog-h-caps-outside [names c]   ;; the first name of names c does not hold, else nil
+  (loop [i 0]
+    (if (< i (prog--count--1 names))
+      (let [k (prog--nth--2 names i)] (if (prog--contains?--2 c k) (recur (+ i 1)) k))
+      (vs.core/rt-nil))))
+(defn prog-h-caps-join [names]   ;; "\"a\" \"b\"": names printed, space-separated (an empty row prints #{})
+  (loop [i 0 out ""]
+    (if (< i (prog--count--1 names))
+      (recur (+ i 1) (str out (if (= i 0) "" " ") (prog--pr-str--1 (prog--nth--2 names i))))
+      out)))
+(defn prog-h-caps-refuse [msg cap where]
+  (throw (prog--ex-info--2 msg {:vs/refused :capability :capability cap :where where})))
+;; admit-var!: v, when its published row is within the ceiling in force; else the refusal, thrown (never nil)
+(defn admit-var! [v where]
+  (let [c (prog-h-caps-ceiling)]
+    (if (prog-h-caps-open? c)
+      v
+      (let [row (prog-h-caps-row v)
+            nm (vs.core/rt-ssub-r (vs.core/rt-var-text v) 2 0)
+            in-force (prog--pr-str--1 (prog--set--1 (prog-h-caps-names c)))]
+        (if (vs.core/rt-nil? row)
+          (prog-h-caps-refuse (str "CAP REFUSED: " where " of " nm " (row unknown: it publishes none) under the ceiling in force " in-force)
+                              (vs.core/rt-nil) where)
+          (let [bad (prog-h-caps-outside row c)]
+            (if (vs.core/rt-nil? bad)
+              v
+              (prog-h-caps-refuse (str "CAP REFUSED: " where " of " nm " (row " (prog--pr-str--1 (prog--set--1 row))
+                                       ") under the ceiling in force " in-force)
+                                  bad where))))))))
+;; admit-store!: a store into v of a value whose row is `row` (a set of names the analyzer passes as a constant at the
+;; store site; nil when it cannot know it, which is the whole registry). Within v's published row, it stores. A Var
+;; that publishes none (no root yet) publishes row, which must be within the ceiling in force (an empty row is not
+;; written). An unknown row into a Var that publishes a row is refused. Answers v; called before the store, so a
+;; refused store stores nothing
+(defn admit-store! [v row where]
+  (let [pub (prog-h-caps-row v)
+        nm (vs.core/rt-ssub-r (vs.core/rt-var-text v) 2 0)
+        rv (if (vs.core/rt-nil? row) (vs.core/rt-nil) (prog--vec--1 row))]
+    (cond
+      (vs.core/rt-nil? pub)
+        (let [c (prog-h-caps-ceiling)]
+          (if (prog-h-caps-open? c)
+            (do (when (if (vs.core/rt-nil? rv) false (> (prog--count--1 rv) 0)) (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv))) v)
+            (let [bad (if (vs.core/rt-nil? rv) "an unknown row" (prog-h-caps-outside rv c))]
+              (if (vs.core/rt-nil? bad)
+                (do (when (> (prog--count--1 rv) 0) (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv))) v)
+                (prog-h-caps-refuse (str "CAP REFUSED: " where " stores into " nm " a value reaching " bad
+                                         " outside the ceiling in force")
+                                    bad where)))))
+      (vs.core/rt-nil? rv)
+        (prog-h-caps-refuse (str "CAP REFUSED: " where " stores into " nm " a value of unknown row; its published row #{" (prog-h-caps-join pub) "}")
+                            (vs.core/rt-nil) where)
+      :else
+        (let [bad (prog-h-caps-outside rv (prog--set--1 pub))]
+          (if (vs.core/rt-nil? bad)
+            v
+            (prog-h-caps-refuse (str "CAP REFUSED: " where " widens " nm " by " bad "; its published row #{" (prog-h-caps-join pub) "}")
+                                bad where))))))
+;; intern with a root, through the store check: over an existing Var a redefinition (admit-store!), else a fresh
+;; Var that publishes the stored row (row nil: unknown, refused unless the ceiling in force is open). The analyzer
+;; rewrites (intern ns sym v) to (vs.core/caps-intern ns sym v '<row> "intern")
+(defn caps-intern [x sym root row where]
+  (let [n (prog--the-ns--1 x)
+        nm (vs.core/rt-ns-name n)
+        old (prog-h-ns-own nm (prog--name--1 sym))]
+    (if (if (vs.core/rt-nil? old) false (prog-h-has-root? old))
+      (do (admit-store! old row where) (prog--intern--3 x sym root))
+      (let [c (prog-h-caps-ceiling)
+            rv (if (vs.core/rt-nil? row) (vs.core/rt-nil) (prog--vec--1 row))
+            bad (if (prog-h-caps-open? c) (vs.core/rt-nil) (if (vs.core/rt-nil? rv) "an unknown row" (prog-h-caps-outside rv c)))]
+        (if (vs.core/rt-nil? bad)
+          (let [v (prog--intern--3 x sym root)]
+            (when (if (vs.core/rt-nil? rv) false (> (prog--count--1 rv) 0)) (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv)))
+            v)
+          (prog-h-caps-refuse (str "CAP REFUSED: " where " of " nm "/" (prog--name--1 sym) " stores a value reaching " bad
+                                   " outside the ceiling in force")
+                              bad where))))))
+(defn prog-h-caps-admit-found [v where]   ;; a resolver's answer: a Var admitted (admit-var!), anything else as it is
+  (if (vs.core/rt-var? v) (admit-var! v where) v))
 ;; find-var: Clojure's Var.find — a qualified symbol (else IllegalArgumentException "Symbol must be
 ;; namespace-qualified") of a namespace that exists ("No such namespace: <ns>"); the var it interns, else nil
 (defn prog--find-var--1 [sym]
@@ -13398,14 +13506,14 @@
     (if (vs.core/rt-nil? q)
       (throw (prog-h-throwable "java.lang.IllegalArgumentException" "Symbol must be namespace-qualified"))
       (if (prog-h-ns-known? q)
-        (prog-h-ns-own q (prog--name--1 s))
+        (prog-h-caps-admit-found (prog-h-ns-own q (prog--name--1 s)) "find-var")   ;; U4 2.8: by-name reach is held
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" (vs.core/rt-scat "No such namespace: " q)))))))
 ;; resolve / ns-resolve: nil when env binds sym, else Compiler.maybeResolveIn (a nil sym a NullPointerException)
 (defn prog-h-ns-resolve [x env sym]
   (let [nm (prog-h-ns-of x)]
     (if (if (vs.core/rt-nil? env) false (prog--contains?--2 env sym))
       (vs.core/rt-nil)
-      (if (vs.core/rt-sym? sym) (prog-h-resolve-in nm sym) (prog-h-cast-error sym)))))
+      (if (vs.core/rt-sym? sym) (prog-h-caps-admit-found (prog-h-resolve-in nm sym) "resolve") (prog-h-cast-error sym)))))
 (defn prog--ns-resolve--2 [x sym] (prog-h-ns-resolve x (vs.core/rt-nil) sym))
 (defn prog--ns-resolve--3 [x env sym] (prog-h-ns-resolve x env sym))
 (defn prog--resolve--1 [sym] (prog-h-ns-resolve (vs.core/rt-ns-cur (prog-h-load-ns)) (vs.core/rt-nil) sym))

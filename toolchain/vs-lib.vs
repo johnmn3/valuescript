@@ -27,7 +27,8 @@
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.build-jar :as jar]
-            [vs.toolchain.sha256 :as sha]))
+            [vs.toolchain.sha256 :as sha]
+            [vs.analyzer :as an]))
 
 ;; `vs run` preopens the working directory as `/`: the library's root
 (def ^:private root "")
@@ -84,17 +85,20 @@
     "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types"
     "wasi:io/poll" "wasi:io/streams" "wasi:random/random"})
 
-;; vs-baseline: what a new library's :caps budget starts from. Environment, filesystem and random are NOT in it: a library
-;; that needs one declares it in its own bazel.vs.edn :caps (D2 then refuses a library whose proven set passes its budget),
-;; as the records-image libraries do in release/caps/<group>/<lib>.caps.edn.
-(def ^:private vs-baseline
-  #{"wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
-    "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:io/poll" "wasi:io/streams"})
+;; A new library's :caps budget is its source's inferred row (U4 §2.10 G4, step 10): the union of every definition's
+;; row in the compile's own row inference (vs.analyzer/caps-compile-check's :ns-row), so the scaffold's pure template
+;; starts from the empty set. A library that comes to need a capability declares it in its bazel.vs.edn :caps, and D2
+;; refuses one whose proven set passes it. (vs-baseline, the fixed eight-name set every library was given, is deleted.)
+(defn- inferred-row [src] (set (:caps (:ns-row (an/caps-compile-check src {})))))
 
 ;; ── new ──────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- edn-set-lines [s indent]
   (str "#{" (str/join (str "\n" indent "  ") (map pr-str (sort s))) "}"))
+
+(defn- template-src [lib ns-name]   ;; the scaffold's source: one pure definition
+  (str "(ns " ns-name "\n  \"" lib ": a ValueScript library.\")\n\n"
+       "(defn greeting\n  \"A greeting for `who`.\"\n  [who]\n  (str \"Hello, \" who \"!\"))\n"))
 
 (defn- new! [lib ns-name]
   (when (some? (read-bytes "bazel.vs.edn"))
@@ -103,7 +107,8 @@
     (throw (ex-info (str "library name " (pr-str lib) " is not <group>/<name>") {})))
   (when-not (re-matches #"[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)+" ns-name)
     (throw (ex-info (str "namespace " (pr-str ns-name) " is not a dotted lowercase name (e.g. acme.greet)") {})))
-  (let [label (ns-label ns-name)]
+  (let [label (ns-label ns-name)
+        src (template-src lib ns-name)]
     (write! "deps.edn"
             (str ";; deps.edn — this library as a deps.edn dependency: a consumer names it by git coordinate\n"
                  ";;   {" lib " {:git/url \"<this repo>\" :git/sha \"<commit>\"}}\n"
@@ -117,7 +122,7 @@
                  " :paths [\"src\"]\n"
                  " :sisters {:vs {:runtime :wasmtime :version \"45.0.1\"}}\n"
                  " :targets [{:label " (pr-str label) " :sisters [:vs]\n"
-                 "            :caps {:vs " (edn-set-lines vs-baseline "                       ") "}}]}\n"))
+                 "            :caps {:vs " (edn-set-lines (inferred-row src) "                       ") "}}]}\n"))
     (write! "caps.inferred.edn"
             (str ";; caps.inferred.edn — Layer-1 inferred sets {label {sister #{…}}}. :vs is the VS runtime's import\n"
                  ";; runtime link set (every `vs compile` module imports it), as test/fixtures/build/mini states it, until a VS\n"
@@ -127,9 +132,7 @@
             (str ";; caps.modules.edn — the built leg modules {label {sister \"path\"}}: `vs compile` writes them,\n"
                  ";; vs-lib build proves them. out/ is not committed; the jar carries the module.\n"
                  (model/render-edn {label {:vs (ns-module ns-name)}}) "\n"))
-    (write! (ns-src ns-name)
-            (str "(ns " ns-name "\n  \"" lib ": a ValueScript library.\")\n\n"
-                 "(defn greeting\n  \"A greeting for `who`.\"\n  [who]\n  (str \"Hello, \" who \"!\"))\n"))
+    (write! (ns-src ns-name) src)
     (write! ".gitignore" "out/\n")
     ;; `vs compile -o` does not create the output directory (a CLI gap, proposed to R1): make it here
     (mkdirs! "out/vs")

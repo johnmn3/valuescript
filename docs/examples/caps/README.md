@@ -39,6 +39,29 @@ http: refused wasi:http/outgoing-handler (missing-grant)
 The first line lists the grant's capabilities. The request for clocks and randomness passes. The HTTP request is
 refused by name before anything runs, and the exit code is 3.
 
+## The grant is the compile's too
+
+The ns form declares the same grant, `^{:vs/grant {:clock :system :random :system :stdio true}}`. The compile holds
+every definition of the program to it (`docs/type-system/U4-capabilities.md` §2.5), so a definition that reaches the
+HTTP client is a compile error, not a run-time refusal. Add one to a copy of the program:
+
+```clojure
+(ns ^{:vs/grant {:clock :system :random :system :stdio true}} caps.main
+  (:require [clojure.string :as str]
+            [vs.host.roots :as roots]
+            [vs.cap :as cap]))
+…
+(defn get-page [c req] (cap/send-request c req))
+```
+
+and `vs compile` refuses it, naming the definition, the capability, the ceiling and the path to it:
+
+```
+CAP REFUSED: caps.main/get-page reaches wasi:http/outgoing-handler outside its ceiling (grant of caps.main); path caps.main/get-page -> vs.cap/send-request
+```
+
+The program as written compiles: asking `check-world!` for a capability passes data, and asking is not reaching.
+
 ## The lockfile
 
 ```console

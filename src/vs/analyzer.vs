@@ -35,6 +35,7 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
+(declare caps-record-note! caps-dump-onto)   ;; U4 2.3: the caps lines, beside unit 7's certificate (vs-def-core, ty-dump-rows)
 (declare cost-def-cert cost-meta-with-cert cost-wants-cert? cost-record-note! cost-dump-onto cost-sigma-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
 (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
 (declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
@@ -2003,7 +2004,8 @@
             cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
             _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
             vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
-            _rc (cost-record-note! qualified dnode init ns cert)]   ;; U7 §3 step 6: a minting session's record certificate, every namespace
+            _rc (cost-record-note! qualified dnode init ns cert)   ;; U7 §3 step 6: a minting session's record certificate, every namespace
+            _cp (caps-record-note! qualified)]   ;; U4 2.3: a minting session's caps lines for the same record
         (if (or (not (user-def-meta? ns)) (not (nil? lazy)))
           dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
@@ -10674,16 +10676,722 @@
         (recur (+ k 1) (nth r 0) (nth r 1) (nth r 2) (nth r 3)))
       {:caps caps :direct direct :path path :cons cons})))
 (defn caps-row [nsc qname] (caps-row-of (eo-entries-of qname)))   ;; this compile's row of qname (nsc: unit 1's, unread)
-(defn caps-compile-check [src opts]   ;; {:rows {qname row}} of every definition of src, in a fresh compile
-  (let [saved (deref eo-table)]
-    (reset! eo-table nil)
-    (let [qs (eo-source-run! src)
-          rows (loop [i 0 m {}]
-                 (if (< i (count qs))
-                   (let [q (nth qs i)] (recur (+ i 1) (vs.core/rt-passoc m q (caps-row-of (eo-entries-of q)))))
-                   m))]
-      (reset! eo-table saved)
-      {:rows rows})))
+;; ── unit 4 step 3, the record lines (U4 2.3; written 2026-12-17 by C, NOT BUILT, NOT TESTED). A minting session notes
+;; each definition's row as its record's caps lines, in vs.toolchain.caps/record-lines' text (the analyzer cannot
+;; require vs.toolchain.caps, so the writer is its own copy): `caps` always, bare for an empty row; `caps-direct <cap>
+;; <host>` for a cap its own code reaches; `caps-path <cap> <q> … <host>`; `cons <label> …` when it holds one. They ride
+;; the facts channel unit 7's `cost` lines ride (ty-dump-rows: "<name> <text>" rows), and records.vs writes them into
+;; the record after its cost lines. Noted at the def (vs-def-core, beside cost-record-note!), so a callee defined
+;; later in the file is in the row only through its own record's line (check-rows! closes over deps).
+(def caps-cert-rows (atom []))   ;; "<name> <line>" rows, in the order noted (rule 11: an atom, swap!/reset!)
+(defn caps-sort-strs [v] (ty-sort-texts v))   ;; v's strings in byte order (the analyzer's own sort)
+(defn caps-record-lines [row]   ;; vs.toolchain.caps/record-lines, as a vector of lines
+  (let [cs (caps-sort-strs (vec (get row (keyword "caps"))))
+        dir (get row (keyword "direct"))
+        path (get row (keyword "path"))
+        cons (caps-sort-strs (loop [i 0 v (vec (get row (keyword "cons"))) out []]
+                               (if (< i (count v)) (recur (+ i 1) v (conj out (name (nth v i)))) out)))
+        l0 (loop [i 0 s "caps"] (if (< i (count cs)) (recur (+ i 1) (str s " " (nth cs i))) s))
+        ld (loop [i 0 out []]
+             (if (< i (count cs))
+               (let [c (nth cs i) h (get dir c)] (recur (+ i 1) (if (nil? h) out (conj out (str "caps-direct " c " " h)))))
+               out))
+        lp (loop [i 0 out []]
+             (if (< i (count cs))
+               (let [c (nth cs i) p (get path c)]
+                 (recur (+ i 1) (if (if (nil? p) true (= (count p) 0)) out
+                                  (conj out (loop [k 0 s (str "caps-path " c)] (if (< k (count p)) (recur (+ k 1) (str s " " (nth p k))) s))))))
+               out))
+        lc (if (= (count cons) 0) [] [(loop [i 0 s "cons"] (if (< i (count cons)) (recur (+ i 1) (str s " " (nth cons i))) s))])]
+    (into (into (into [l0] ld) lp) lc)))
+(defn caps-record-note! [qualified]   ;; a minting session's caps lines for the definition just analysed; never throws
+  (when (cost-minting?)
+    (try
+      (let [ls (caps-record-lines (caps-row-of (eo-entries-of qualified)))]
+        (reset! caps-cert-rows (loop [i 0 a (deref caps-cert-rows)] (if (< i (count ls)) (recur (+ i 1) (conj a (str qualified " " (nth ls i)))) a))))
+      (catch Throwable e nil)))
+  nil)
+(defn caps-dump-onto [rows]   ;; ty-dump-rows' rows (cost's included), then every definition's caps lines
+  (let [cr (deref caps-cert-rows)]
+    (loop [i 0 a rows] (if (< i (count cr)) (recur (+ i 1) (conj a (nth cr i))) a))))
+;; ── unit 4 step 4: declared ceilings and the static check (U4 2.4, 2.5; written 2026-12-17 by C, NOT BUILT, NOT
+;; TESTED). vs.cap is not corpus, so the compile's ceiling is its own small form: {:names #{registry names} :alloc
+;; bool :src "where it was declared"}, nil for a level that declares none (it does not narrow). Refinements (:under,
+;; :hosts) are run-time guards (vs.cap/admit-path!), so the compile reads a capability's presence only; a literal
+;; path's prefix check is not written here.
+(defn caps-in? [x v] (loop [i 0] (if (< i (count v)) (if (= (nth v i) x) true (recur (+ i 1))) false)))   ;; x is one of vector v
+(defn caps-form-data [v]   ;; a constant form -> its value (a set, map, vector, keyword, string, number, symbol)
+  (cond
+    (nil? v) nil
+    (= v true) true
+    (= v false) false
+    (js-string? v) v
+    (vs.analyzer/js-number? v) v
+    (reader-keyword? v) (let [kns (vs.reader/keyword-ns v)] (if (nil? kns) (keyword (.-name v)) (keyword kns (.-name v))))
+    (form-set? v) (loop [i 0 s #{}] (if (< i (form-count v)) (recur (+ i 1) (vs.core/rt-set-assoc s (caps-form-data (form-nth v i)))) s))
+    (form-vector? v) (loop [i 0 out []] (if (< i (form-count v)) (recur (+ i 1) (conj out (caps-form-data (form-nth v i)))) out))
+    (form-map? v) (loop [i 0 m {}]
+                    (if (< (+ i 1) (form-count v))
+                      (recur (+ i 2) (vs.core/rt-passoc m (caps-form-data (form-nth v i)) (caps-form-data (form-nth v (+ i 1)))))
+                      m))
+    :else v))
+(defn caps-meta-get [mf nm]   ;; the value form of :vs/<nm> in metadata map form mf, nil when absent
+  (if (if (nil? mf) false (form-map? mf))
+    (loop [i 0]
+      (if (< (+ i 1) (form-count mf))
+        (let [k (form-nth mf i)]
+          (if (if (reader-keyword? k) (if (= (vs.reader/keyword-ns k) "vs") (= (.-name k) nm) false) false)
+            (form-nth mf (+ i 1))
+            (recur (+ i 2))))
+        nil))
+    nil))
+(defn caps-ceiling [f src]   ;; a declared :vs/caps form (a set, or a map of name -> true / refinement) -> the ceiling
+  (let [m? (form-map? f)
+        step (if m? 2 1)]
+    (if (if (form-set? f) true m?)
+      (loop [i 0 names #{} alloc false under {}]
+        (if (< i (form-count f))
+          (let [k (form-nth f i)
+                v (if m? (form-nth f (+ i 1)) true)
+                on (not (= false v))
+                uf (if (if m? (form-map? v) false) (caps-form-data v) nil)
+                pre (if (map? uf) (get uf (keyword "under")) nil)]
+            (cond (js-string? k) (recur (+ i step) (if on (vs.core/rt-set-assoc names k) names) alloc
+                                        (if (nil? pre) under (vs.core/rt-passoc under k pre)))
+                  (if (reader-keyword? k) (if (= (vs.reader/keyword-ns k) "vs") (= (.-name k) "no-alloc") false) false)
+                    (recur (+ i step) names on under)
+                  :else (throw (ex-info (str "CAP REFUSED: " src " names " (pr-str (caps-form-data k)) ", which is no capability or constraint")
+                                        {:vs/refused :syntax :where src}))))
+          {:names names :alloc alloc :under under :src src}))
+      (throw (ex-info (str "CAP REFUSED: " src " declares " (pr-str (caps-form-data f)) ", which is no ceiling (a set or a map of capabilities)")
+                      {:vs/refused :syntax :where src})))))
+(defn caps-dot-name [s] (loop [i 0 out ""] (if (< i (count s)) (let [c (subs s i (+ i 1))] (recur (+ i 1) (str out (if (= c "/") "." c)))) out)))
+;; vs.cap/grant->ceiling's names, the :wasi family's (cap.vs: the same rule as vs.host.roots/roots-from-grant)
+(defn caps-grant-names [g]
+  (let [frame? (= (get g (keyword "family")) (keyword "frame"))
+        has? (fn [k] (contains? g (keyword k)))
+        add (fn [s xs] (loop [i 0 s s] (if (< i (count xs)) (recur (+ i 1) (vs.core/rt-set-assoc s (nth xs i))) s)))
+        s0 #{}
+        s1 (if (has? "dirs") (add s0 ["wasi:filesystem/types" "wasi:filesystem/preopens"]) s0)
+        s2 (if (has? "net") (add s1 ["wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp"
+                                       "wasi:sockets/tcp-create-socket" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"
+                                       "wasi:sockets/ip-name-lookup"]) s1)
+        s3 (if (if (has? "env") (not frame?) false) (add s2 ["wasi:cli/environment"]) s2)
+        s4 (if (has? "clock") (add s3 ["wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"]) s3)
+        s5 (if (has? "random") (add s4 (if frame? ["wasi:random/random"] ["wasi:random/random" "wasi:random/insecure" "wasi:random/insecure-seed"])) s4)
+        s6 (if (has? "stdio") (add s5 ["wasi:cli/stdin" "wasi:cli/stdout" "wasi:cli/stderr" "wasi:io/streams"]) s5)
+        s7 (if (if (has? "stdio") (not frame?) false)
+             (add s6 ["wasi:cli/exit" "wasi:cli/terminal-input" "wasi:cli/terminal-output" "wasi:cli/terminal-stdin"
+                      "wasi:cli/terminal-stdout" "wasi:cli/terminal-stderr"])
+             s6)
+        http (get g (keyword "http"))]
+    (if (if (map? http) (get http (keyword "outgoing")) false) (add s7 ["wasi:http/types" "wasi:http/outgoing-handler"]) s7)))
+(defn caps-library-ceiling [bundle ns-name]   ;; the ceiling of the library whose :namespaces hold ns-name; throws for none
+  (let [libs (vec (keys bundle))]
+    (loop [i 0]
+      (if (< i (count libs))
+        (let [lib (nth libs i) e (get bundle lib)]
+          (if (contains? (get e (keyword "namespaces")) ns-name)
+            {:names (get e (keyword "caps")) :alloc false :src (str "library " lib " (release/caps/" (caps-dot-name lib) ".caps.edn)")}
+            (recur (+ i 1))))
+        (throw (ex-info (str "CAP REFUSED: namespace " ns-name " is in no library of the bundle")
+                        {:vs/refused :library :where ns-name}))))))
+(defn caps-path-text [p] (loop [i 0 out ""] (if (< i (count p)) (recur (+ i 1) (if (= i 0) (str (nth p i)) (str out " -> " (nth p i)))) out)))
+;; caps-check-def! q row levels: levels are the lexical ceilings that enclose q, narrowest first (its fn literal or
+;; definition, its ns, its library, the program grant), nil where a level declares none. The first capability of the
+;; row a level leaves out is refused, naming that level (the narrowest that excludes it) and the row's path to it;
+;; then a row that allocates under a level declaring :vs/no-alloc. nil when the row is within every level
+(defn caps-check-def! [q row levels]
+  (let [cs (vec (get row (keyword "caps")))]
+    (loop [i 0]
+      (if (< i (count cs))
+        (let [c (nth cs i)
+              bad (loop [j 0] (if (< j (count levels))
+                                (let [lv (nth levels j)] (if (if (nil? lv) false (not (contains? (get lv (keyword "names")) c))) lv (recur (+ j 1))))
+                                nil))]
+          (if (nil? bad)
+            (recur (+ i 1))
+            (let [p (get (get row (keyword "path")) c)]
+              (throw (ex-info (str "CAP REFUSED: " q " reaches " c " outside its ceiling (" (get bad (keyword "src")) "); path " (caps-path-text p))
+                              {:vs/refused :capability :capability c :path p :where q :ceiling (get bad (keyword "names"))})))))
+        (let [al (if (contains? (get row (keyword "cons")) (keyword "alloc"))
+                   (loop [j 0] (if (< j (count levels))
+                                 (let [lv (nth levels j)] (if (if (nil? lv) false (get lv (keyword "alloc"))) lv (recur (+ j 1))))
+                                 nil))
+                   nil)]
+          (if (nil? al)
+            nil
+            (throw (ex-info (str "CONSTRAINT REFUSED: " q " allocates under :vs/no-alloc (" (get al (keyword "src")) "); at " q)
+                            {:vs/refused :constraint :capability (keyword "vs" "no-alloc") :path [q] :where q}))))))))
+;; a host-bound Var rebound in form x (binding, with-redefs, alter-var-root, intern, set!, def of vs.cap/*ceiling* or
+;; vs.cap/*roots*, by name or by (var …)): its name, else nil. Rebinding one is cap.vs's "Phase 3" (U4 2.5)
+(defn caps-host-bound-name [x]
+  (let [y (if (if (form-list? x) (if (= (form-count x) 2) (if (reader-symbol? (form-nth x 0)) (= (reader-symbol-name (form-nth x 0)) "var") false) false) false)
+            (form-nth x 1) x)]
+    (if (reader-symbol? y)
+      (let [nm (reader-symbol-name y) sns (reader-symbol-ns y)]
+        (if (if (or (= nm "*ceiling*") (= nm "*roots*")) (or (= sns "vs.cap") (= sns "cap")) false) (str "vs.cap/" nm) nil))
+      nil)))
+(defn caps-rebinds [x]   ;; the first host-bound Var form x rebinds, else nil
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")
+            here (cond
+                   (if (or (= hn "binding") (= hn "with-redefs")) (if (> n 1) (form-vector? (form-nth x 1)) false) false)
+                     (let [bv (form-nth x 1)]
+                       (loop [i 0] (if (< i (form-count bv)) (let [r (caps-host-bound-name (form-nth bv i))] (if (nil? r) (recur (+ i 2)) r)) nil)))
+                   (if (or (= hn "alter-var-root") (= hn "set!") (= hn "def") (= hn "intern")) (> n 1) false)
+                     (caps-host-bound-name (form-nth x (if (= hn "intern") 2 1)))
+                   :else nil)]
+        (if (nil? here)
+          (loop [i 0] (if (< i n) (let [r (caps-rebinds (form-nth x i))] (if (nil? r) (recur (+ i 1)) r)) nil))
+          here))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0] (if (< i (form-count x)) (let [r (caps-rebinds (form-nth x i))] (if (nil? r) (recur (+ i 1)) r)) nil))
+    :else nil))
+(defn caps-def-meta [form]   ;; (defn ^m f …) / (defn f "doc" {m} …) / (def ^m x …): the definition's metadata map form
+  (let [nmf (form-nth form 1)
+        sm (vs.analyzer/reader-symbol-meta-form nmf)
+        n (form-count form)
+        i1 (if (if (> n 2) (js-string? (form-nth form 2)) false) 3 2)
+        am (if (< i1 n) (if (form-map? (form-nth form i1)) (form-nth form i1) nil) nil)]
+    (if (nil? (caps-meta-get sm "caps")) am sm)))
+(defn caps-def-level [form q]   ;; the definition's (or its fn literal's) declared ceiling, nil for none
+  (let [hn (reader-symbol-name (form-nth form 0))
+        d (caps-meta-get (caps-def-meta form) "caps")
+        init (if (= hn "def") (form-nth form (- (form-count form) 1)) nil)
+        fd (if (nil? init) nil (caps-meta-get (vs.analyzer/reader-form-meta-form init) "caps"))]
+    (cond (not (nil? fd)) (caps-ceiling fd (str "^{:vs/caps ...} on the fn literal of " q))
+          (not (nil? d)) (caps-ceiling d (str "^{:vs/caps ...} on " q))
+          :else nil)))
+(defn caps-def-form? [form]
+  (if (if (form-list? form) (> (form-count form) 2) false)
+    (let [h (form-nth form 0)]
+      (if (reader-symbol? h)
+        (let [hn (reader-symbol-name h)] (if (or (= hn "defn") (= hn "defn-") (= hn "def")) (reader-symbol? (form-nth form 1)) false))
+        false))
+    false))
+(defn caps-union [a b]   ;; two rows' :caps and :cons joined
+  {:caps (loop [i 0 s (get a (keyword "caps")) v (vec (get b (keyword "caps")))] (if (< i (count v)) (recur (+ i 1) (vs.core/rt-set-assoc s (nth v i)) v) s))
+   :cons (loop [i 0 s (get a (keyword "cons")) v (vec (get b (keyword "cons")))] (if (< i (count v)) (recur (+ i 1) (vs.core/rt-set-assoc s (nth v i)) v) s))})
+;; the program's startup check (U4 2.9, G9): (vs.host.roots/start! '<row caps> '<grant or nil>), emitted as the
+;; program's first form; vs.host.roots/start! refuses before the first form runs when the host cannot serve the row
+(defn caps-entry-prelude [ns-row grant]
+  (let [q (vs.reader-host/sym "quote" nil)]
+    (vs.analyzer/make-list
+      (accumulator-3 (vs.reader-host/sym "start!" "vs.host.roots")
+                     (vs.analyzer/make-list (accumulator-2 q (get ns-row (keyword "caps"))))
+                     (vs.analyzer/make-list (accumulator-2 q grant))))))
+;; a literal path (U4 2.8, step 4): a file call whose path argument is a string constant is checked at the compile
+;; against every enclosing level's :under prefixes for wasi:filesystem/types (cap.vs normal-path and under?, the same
+;; text rule as the run-time guard vs.cap/admit-path!); a non-literal path is the guard's at run time
+(defn caps-normal-path [p]   ;; cap.vs normal-path: ".", ".." and empty segments resolved, absolute
+  (let [segs (loop [i 0 cur "" out []]
+               (if (< i (count p))
+                 (let [c (subs p i (+ i 1))]
+                   (if (= c "/") (recur (+ i 1) "" (conj out cur)) (recur (+ i 1) (str cur c) out)))
+                 (conj out cur)))
+        parts (loop [i 0 acc []]
+                (if (< i (count segs))
+                  (let [sg (nth segs i)]
+                    (cond (or (= sg "") (= sg ".")) (recur (+ i 1) acc)
+                          (= sg "..") (recur (+ i 1) (if (= (count acc) 0) acc (loop [k 0 o []] (if (< k (- (count acc) 1)) (recur (+ k 1) (conj o (nth acc k))) o))))
+                          :else (recur (+ i 1) (conj acc sg))))
+                  acc))]
+    (loop [i 0 out ""] (if (< i (count parts)) (recur (+ i 1) (str out "/" (nth parts i))) (if (= out "") "/" out)))))
+(defn caps-under? [p prefix]
+  (or (= prefix "/") (= p prefix) (string-starts-with? p (str prefix "/"))))
+(defn caps-path-call? [hn]   ;; the file calls whose first argument is a path
+  (caps-in? hn ["slurp" "spit" "file" "reader" "writer" "input-stream" "output-stream" "file-seq" "delete-file"
+               "make-parents" "java.io.File." "File." "FileReader." "FileWriter." "FileInputStream." "FileOutputStream."]))
+(defn caps-literal-paths [x]   ;; [[call path] …]: each file call in form x whose path argument is a string constant
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            here (if (if (> n 1) (if (reader-symbol? h) (if (caps-path-call? (reader-symbol-name h)) (js-string? (form-nth x 1)) false) false) false)
+                   [[(reader-symbol-name h) (form-nth x 1)]]
+                   [])]
+        (loop [i 0 out here] (if (< i n) (recur (+ i 1) (into out (caps-literal-paths (form-nth x i)))) out)))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 out []] (if (< i (form-count x)) (recur (+ i 1) (into out (caps-literal-paths (form-nth x i)))) out))
+    :else []))
+(defn caps-check-literal-paths! [q form levels]
+  (let [ps (caps-literal-paths form)]
+    (loop [i 0]
+      (if (< i (count ps))
+        (let [call (nth (nth ps i) 0) p (nth (nth ps i) 1) np (caps-normal-path p)
+              bad (loop [j 0]
+                    (if (< j (count levels))
+                      (let [lv (nth levels j)
+                            pre (if (nil? lv) nil (get (get lv (keyword "under")) "wasi:filesystem/types"))]
+                        (if (if (nil? pre) false
+                              (not (loop [k 0] (if (< k (count pre)) (if (caps-under? np (caps-normal-path (nth pre k))) true (recur (+ k 1))) false))))
+                          [lv pre]
+                          (recur (+ j 1))))
+                      nil))]
+          (if (nil? bad)
+            (recur (+ i 1))
+            (throw (ex-info (str "CONSTRAINT REFUSED: " q "'s " call " of " (pr-str p) " is outside :under " (pr-str (nth bad 1))
+                                 " (" (get (nth bad 0) (keyword "src")) ")")
+                            {:vs/refused :constraint :capability "wasi:filesystem/types" :path [q call] :where q :literal p}))))
+        nil))))
+;; (caps-compile-check src opts): src compiled fresh, every definition's row checked against its lexical ceiling. opts:
+;; :bundle (a release bundle: the ns's library is its ceiling), :entry? (src is a program: :prelude is its startup
+;; check). Answers {:rows {q row} :ns-row row :prelude form-or-nil}; throws the first refusal (U4 2.5). A top-level
+;; form that defines nothing is noted as <ns>/__form<i>, so the ns row holds what the program's own forms reach
+(defn caps-compile-check [src opts]
+  (let [saved (deref eo-table)
+        _ (reset! eo-table nil)
+        acc (vs.reader/read-string-all src nil)
+        n (js-length acc)
+        st (loop [i 0 ns (vs.analyzer-scope/nsc-new nil) nsm nil qs [] lv {} fm {} tops #{}]
+             (if (< i n)
+               (let [form (js-nth acc i)
+                     nn (eo-ns-form-name form)]
+                 (if (not (nil? nn))
+                   (recur (+ i 1) (parse-ns-form form) (vs.analyzer/reader-symbol-meta-form (form-nth form 1)) qs lv fm tops)
+                   (let [dq (if (caps-def-form? form) (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth form 1))) nil)
+                         q (if (nil? dq) (str (vs.analyzer-scope/nsc-name ns) "/__form" i) dq)
+                         rb (if (or (= (vs.analyzer-scope/nsc-name ns) "vs.cap") (= (vs.analyzer-scope/nsc-name ns) "vs.host.roots")) nil (caps-rebinds form))]
+                     (if (nil? rb) nil
+                       (do (reset! eo-table saved)   ;; the caller's table is back before the refusal leaves
+                       (throw (ex-info (str "CAP REFUSED: " q " rebinds " rb ", a host-bound Var")
+                                       {:vs/refused :capability :capability rb :path [q] :where q}))))
+                     (vs-analyze form (vs.analyzer-scope/sc-new) ns nil)
+                     (if (nil? dq)
+                       (eo-note-arities! q (eo-arities-at (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) form)) 1))
+                       (eo-note-top! form ns))
+                     (recur (+ i 1) ns nsm (conj qs q) (vs.core/rt-passoc lv q (if (nil? dq) nil (caps-def-level form q))) (vs.core/rt-passoc fm q form)
+                            (if (nil? dq) (vs.core/rt-set-assoc tops q) tops)))))
+               {:ns ns :nsm nsm :qs qs :lv lv :fm fm :tops tops}))
+        ns-name (vs.analyzer-scope/nsc-name (get st (keyword "ns")))
+        nsm (get st (keyword "nsm"))
+        nsd (caps-meta-get nsm "caps")
+        ns-level (if (nil? nsd) nil (caps-ceiling nsd (str "ns " ns-name)))
+        bundle (get opts (keyword "bundle"))
+        lib-level (if (nil? bundle) nil (caps-library-ceiling bundle ns-name))
+        gd (caps-meta-get nsm "grant")
+        grant (if (nil? gd) nil (caps-form-data gd))
+        grant-level (if (nil? gd) nil {:names (caps-grant-names grant) :alloc false :src (str "grant of " ns-name)})
+        qs (get st (keyword "qs"))
+        rows (loop [i 0 m {}] (if (< i (count qs)) (let [q (nth qs i)] (recur (+ i 1) (vs.core/rt-passoc m q (caps-row-of (eo-entries-of q))))) m))]
+    (reset! eo-table saved)
+    (loop [i 0]
+      (if (< i (count qs))
+        (let [q (nth qs i)]
+          (let [levels [(get (get st (keyword "lv")) q) ns-level lib-level grant-level]]
+            (caps-check-def! q (get rows q) levels)
+            (caps-check-literal-paths! q (get (get st (keyword "fm")) q) levels))
+          (recur (+ i 1)))
+        nil))
+    (let [ns-row (loop [i 0 r {:caps #{} :cons #{}}] (if (< i (count qs)) (recur (+ i 1) (caps-union r (get rows (nth qs i)))) r))
+          ;; only definitions are rows of their own name: a __form row is folded into the ns row and not answered
+          drows (loop [i 0 m {}] (if (< i (count qs))
+                                   (let [q (nth qs i)] (recur (+ i 1) (if (contains? (get st (keyword "tops")) q) m (vs.core/rt-passoc m q (get rows q)))))
+                                   m))]
+      {:rows drows
+       :ns-row ns-row
+       :prelude (if (get opts (keyword "entry?")) (caps-entry-prelude ns-row grant) nil)})))
+;; ── unit 4 step 5: narrowing frames and eval sites (U4 2.7; written 2026-12-17 by C, NOT BUILT, NOT TESTED) ──
+;; A definition (or fn literal) under a declared ceiling C — its own ^{:vs/caps C}, else its ns's — that can reach the
+;; runtime compiler or a by-name resolver runs its body under (binding [vs.cap/*ceiling* (vs.cap/narrow
+;; vs.cap/*ceiling* (vs.cap/ceiling 'C))] …), and each eval or resolver call inside it (a nested fn literal's too) is
+;; wrapped the same way, so a closure that escapes keeps C (§2.7 "The eval site"). Reach is read from the source: a
+;; ceiling holding "vsx:eval", or a body that spells eval or a resolver. A definition with neither gets no frame and
+;; pays nothing. The rewrite runs at vs-analyze's top (caps-narrow-top), before the walk, on both the static compile
+;; and the runtime compiler (session.vs eval1 analyses through vs-analyze too). Narrowing is a meet with a constant,
+;; so a doubled frame changes nothing; the binding is per thread and future/pmap convey it (§2.7 "Thread safety").
+(def caps-ns-decl (atom {}))   ;; ns name -> its declared :vs/caps form, noted when its ns form is analysed (rule 11:
+                               ;; an atom in the slab, swap! from any thread)
+(defn caps-eval-call? [hn]
+  (caps-in? hn ["eval" "load-string" "load-file" "load" "load-reader" "resolve" "ns-resolve" "requiring-resolve"
+               "find-var"]))
+(defn caps-sym [nm sns] (vs.reader-host/sym nm sns))
+(defn caps-narrow-binding [cf body]   ;; (binding [vs.cap/*ceiling* (vs.cap/narrow vs.cap/*ceiling* (vs.cap/ceiling 'cf))] body…)
+  (let [cv (caps-sym "*ceiling*" "vs.cap")
+        bv (vs.analyzer/reader-accum-new)
+        out (vs.analyzer/reader-accum-new)]
+    (vs.analyzer/reader-accum-push bv cv)
+    (vs.analyzer/reader-accum-push bv
+      (vs.analyzer/make-list
+        (accumulator-3 (caps-sym "narrow" "vs.cap") cv
+                       (vs.analyzer/make-list
+                         (accumulator-2 (caps-sym "ceiling" "vs.cap")
+                                        (vs.analyzer/make-list (accumulator-2 (caps-sym "quote" nil) cf)))))))
+    (vs.analyzer/reader-accum-push out (caps-sym "binding" nil))
+    (vs.analyzer/reader-accum-push out (vs.analyzer/make-vector bv))
+    (loop [i 0] (if (< i (count body)) (do (vs.analyzer/reader-accum-push out (nth body i)) (recur (+ i 1))) nil))
+    (vs.analyzer/make-list out)))
+(defn caps-quoted? [x]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)] (if (reader-symbol? h) (let [n (reader-symbol-name h)] (or (= n "quote") (= n "syntax-quote"))) false))
+      false)
+    false))
+(defn caps-fn-head? [x]
+  (if (if (form-list? x) (> (form-count x) 1) false)
+    (let [h (form-nth x 0)] (if (reader-symbol? h) (let [n (reader-symbol-name h)] (or (= n "fn") (= n "fn*"))) false))
+    false))
+(defn caps-reaches-eval? [x]   ;; the form spells an eval or resolver call (outside a quote)
+  (cond
+    (caps-quoted? x) false
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)]
+        (if (if (nil? h) false (if (reader-symbol? h) (caps-eval-call? (reader-symbol-name h)) false))
+          true
+          (loop [i 0] (if (< i n) (if (caps-reaches-eval? (form-nth x i)) true (recur (+ i 1))) false))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0] (if (< i (form-count x)) (if (caps-reaches-eval? (form-nth x i)) true (recur (+ i 1))) false))
+    :else false))
+(defn caps-rebuild [x items]   ;; a list or vector like x over items (a vector); x's reader meta stays on a list
+  (let [acc (vs.analyzer/reader-accum-new)]
+    (loop [i 0] (if (< i (count items)) (do (vs.analyzer/reader-accum-push acc (nth items i)) (recur (+ i 1))) nil))
+    (if (form-vector? x) (vs.analyzer/make-vector acc) (vs.analyzer/make-list acc))))
+(defn caps-form-items [x] (loop [i 0 out []] (if (< i (form-count x)) (recur (+ i 1) (conj out (form-nth x i))) out)))
+;; (fn name? [args] body…) / (fn name? ([args] body…)…): each arity's body under the narrowing of cf
+(defn caps-wrap-arity [ar cf]   ;; ([args] body…) or the tail [args body…] of a one-arity fn: args kept, body wrapped
+  (let [n (form-count ar)
+        body (loop [i 1 out []] (if (< i n) (recur (+ i 1) (conj out (form-nth ar i))) out))]
+    [(form-nth ar 0) (caps-narrow-binding cf body)]))
+(defn caps-wrap-arities [items start cf]   ;; items: the fn or defn form's elements; from start, its arities
+  (let [n (count items)]
+    (if (if (< start n) (form-vector? (nth items start)) false)
+      (let [tail (loop [i (+ start 1) out []] (if (< i n) (recur (+ i 1) (conj out (nth items i))) out))
+            pre (loop [i 0 out []] (if (< i start) (recur (+ i 1) (conj out (nth items i))) out))]
+        (conj (conj pre (nth items start)) (caps-narrow-binding cf tail)))
+      (loop [i 0 out []]
+        (if (< i n)
+          (let [it (nth items i)]
+            (recur (+ i 1)
+                   (conj out (if (if (>= i start) (if (form-list? it) (if (> (form-count it) 0) (form-vector? (form-nth it 0)) false) false) false)
+                               (vs.analyzer/make-list (let [acc (vs.analyzer/reader-accum-new) w (caps-wrap-arity it cf)]
+                                                        (vs.analyzer/reader-accum-push acc (nth w 0))
+                                                        (vs.analyzer/reader-accum-push acc (nth w 1))
+                                                        acc))
+                               it))))
+          out)))))
+(defn caps-wrap-fn [x cf]   ;; a fn literal x with its arities under cf
+  (let [items (caps-form-items x)
+        start (if (if (> (count items) 1) (reader-symbol? (nth items 1)) false) 2 1)]
+    (caps-rebuild x (caps-wrap-arities items start cf))))
+(defn caps-wrap-defn [x cf]   ;; (defn name doc? attr-map? arities…) with its arities under cf
+  (let [items (caps-form-items x)
+        s1 (if (if (> (count items) 2) (js-string? (nth items 2)) false) 3 2)
+        start (if (if (> (count items) s1) (form-map? (nth items s1)) false) (+ s1 1) s1)]
+    (caps-rebuild x (caps-wrap-arities items start cf))))
+;; each eval or resolver call in x wrapped in the narrowing of cf; a fn literal carrying its own ^{:vs/caps C2} has
+;; its arities wrapped in C2's (a nested frame, the meet of both). nil when nothing changed, so an untouched form
+;; keeps its own block (and its reader location)
+(defn caps-narrow-sites [x cf]
+  (cond
+    (caps-quoted? x) nil
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            own (if (caps-fn-head? x) (caps-meta-get (vs.analyzer/reader-form-meta-form x) "caps") nil)
+            kids (loop [i 0 out [] ch false]
+                   (if (< i n)
+                     (let [c (form-nth x i) r (caps-narrow-sites c (if (nil? own) cf own))]
+                       (recur (+ i 1) (conj out (if (nil? r) c r)) (if (nil? r) ch true)))
+                     (if ch out nil)))
+            x2 (if (nil? kids) x (caps-rebuild x kids))
+            x3 (if (nil? own) x2 (caps-wrap-fn x2 own))]
+        (cond (if (if (nil? h) true (nil? cf)) false (if (reader-symbol? h) (caps-eval-call? (reader-symbol-name h)) false))
+                (caps-narrow-binding cf [x2])
+              (if (nil? own) (nil? kids) false) nil
+              :else x3))
+    (form-vector? x)
+      (let [kids (loop [i 0 out [] ch false]
+                   (if (< i (form-count x))
+                     (let [c (form-nth x i) r (caps-narrow-sites c cf)]
+                       (recur (+ i 1) (conj out (if (nil? r) c r)) (if (nil? r) ch true)))
+                     (if ch out nil)))]
+        (if (nil? kids) nil (caps-rebuild x kids)))
+    :else nil))
+(defn caps-eval-ceiling? [cf]   ;; a declared ceiling form that holds vsx:eval (a set or a map)
+  (if (form-set? cf)
+    (loop [i 0] (if (< i (form-count cf)) (if (= (form-nth cf i) "vsx:eval") true (recur (+ i 1))) false))
+    (if (form-map? cf)
+      (loop [i 0] (if (< i (form-count cf)) (if (= (form-nth cf i) "vsx:eval") true (recur (+ i 2))) false))
+      false)))
+;; ── unit 4 step 6, the analyzer half: the store sites' row constants (U4 2.8 "Stores into Vars"; written 2026-12-17 by
+;; C, NOT BUILT, NOT TESTED). (alter-var-root v f a…) and (var-set v x) compile to the same call after
+;; (vs.core/admit-store! v '<row> "<call>"), and (intern ns sym x) to (vs.core/caps-intern ns sym x '<row> "intern").
+;; <row> is the stored value's static row, a (hash-set …) of names: every capability the value expression spells (a
+;; host name used as a value, a fn literal's body) and the published rows of the definitions it names, from this
+;; compile's table. When the value names a local of an enclosing form (a parameter: its row is any fn's), the row is
+;; unknown and passed as false, which admit-store! reads as the whole registry. The rewrite walks each top-level form
+;; once, beside the narrowing (caps-narrow-top), and answers nil where it finds no store.
+(defn caps-csv-names [csv]   ;; "a,b" -> ["a" "b"]
+  (if (nil? csv)
+    []
+    (loop [i 0 cur "" out []]
+      (if (< i (count csv))
+        (let [c (subs csv i (+ i 1))]
+          (if (= c ",") (recur (+ i 1) "" (if (= cur "") out (conj out cur))) (recur (+ i 1) (str cur c) out)))
+        (if (= cur "") out (conj out cur))))))
+(defn caps-set-into [s t] (let [v (vec t)] (loop [i 0 s s] (if (< i (count v)) (recur (+ i 1) (vs.core/rt-set-assoc s (nth v i))) s))))
+(defn caps-syms-in [x]   ;; every unqualified symbol name in x, a set
+  (cond
+    (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (vs.core/rt-set-assoc #{} (reader-symbol-name x)) #{})
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 s #{}] (if (< i (form-count x)) (recur (+ i 1) (caps-set-into s (caps-syms-in (form-nth x i)))) s))
+    :else #{}))
+(defn caps-binders [x]   ;; every symbol name in a binding vector of x (fn params, let/loop/binding names), a set
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")
+            here (if (caps-in? hn ["let" "let*" "loop" "loop*" "binding" "when-let" "if-let" "doseq" "for" "dotimes" "with-open"])
+                   (if (if (> n 1) (form-vector? (form-nth x 1)) false) (caps-syms-in (form-nth x 1)) #{})
+                   (if (caps-in? hn ["fn" "fn*" "defn" "defn-" "defmacro"])
+                     (loop [i 1 s #{}]
+                       (if (< i n)
+                         (let [c (form-nth x i)]
+                           (recur (+ i 1)
+                                  (cond (form-vector? c) (caps-set-into s (caps-syms-in c))
+                                        (if (form-list? c) (if (> (form-count c) 0) (form-vector? (form-nth c 0)) false) false)
+                                          (caps-set-into s (caps-syms-in (form-nth c 0)))
+                                        :else s)))
+                         s))
+                     #{}))]
+        (loop [i 0 s here] (if (< i n) (recur (+ i 1) (caps-set-into s (caps-binders (form-nth x i)))) s)))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 s #{}] (if (< i (form-count x)) (recur (+ i 1) (caps-set-into s (caps-binders (form-nth x i)))) s))
+    :else #{}))
+(defn caps-value-syms [x]   ;; every symbol in x outside a quote, as a vector
+  (cond
+    (reader-symbol? x) [x]
+    (if (form-list? x) (if (> (form-count x) 0) (if (reader-symbol? (form-nth x 0)) (= (reader-symbol-name (form-nth x 0)) "quote") false) false) false) []
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 out []] (if (< i (form-count x)) (recur (+ i 1) (into out (caps-value-syms (form-nth x i)))) out))
+    :else []))
+;; the static row of value expression x: a set of names, or nil (unknown) when x names one of locals and does not
+;; bind it itself
+(defn caps-value-row [x ns locals]
+  (let [own (caps-binders x)
+        syms (caps-value-syms x)]
+    (loop [i 0 row #{}]
+      (if (< i (count syms))
+        (let [y (nth syms i)
+              sns (reader-symbol-ns y)
+              nm (reader-symbol-name y)]
+          (if (if (nil? sns) (if (contains? locals nm) (not (contains? own nm)) false) false)
+            nil
+            (let [spelled (if (nil? sns) nm (str sns "/" nm))
+                  q (if (nil? sns) (str (vs.analyzer-scope/nsc-name ns) "/" nm) spelled)
+                  es (eo-entries-of q)
+                  r1 (if (if (nil? es) true (= (count es) 0)) row (caps-set-into row (get (caps-row-of es) (keyword "caps"))))]
+              (recur (+ i 1) (caps-set-into r1 (caps-csv-names (caps-label-of spelled)))))))
+        row))))
+(defn caps-row-form [row]   ;; (hash-set "a" …), or false for an unknown row
+  (if (nil? row)
+    false
+    (let [acc (vs.analyzer/reader-accum-new) v (vec row)]
+      (vs.analyzer/reader-accum-push acc (caps-sym "hash-set" nil))
+      (loop [i 0] (if (< i (count v)) (do (vs.analyzer/reader-accum-push acc (nth v i)) (recur (+ i 1))) nil))
+      (vs.analyzer/make-list acc))))
+(defn caps-store-call [x ns top]   ;; a store call x rewritten through its check, else nil; top: the top-level form,
+                                    ;; whose binders are the locals
+  (let [n (form-count x)
+        h (form-nth x 0)
+        hn (reader-symbol-name h)
+        locals (caps-binders top)]
+    (cond
+      (if (or (= hn "alter-var-root") (= hn "var-set")) (> n 2) false)
+        (let [vsym (caps-sym "caps__v" nil)
+              acc (vs.analyzer/reader-accum-new)
+              vals (loop [i 2 out []] (if (< i n) (recur (+ i 1) (conj out (form-nth x i))) out))
+              row (loop [i 0 r #{}]
+                    (if (< i (count vals))
+                      (let [r2 (caps-value-row (nth vals i) ns locals)] (if (nil? r2) nil (recur (+ i 1) (caps-set-into r r2))))
+                      r))
+              call (let [a (vs.analyzer/reader-accum-new)]
+                     (vs.analyzer/reader-accum-push a h)
+                     (vs.analyzer/reader-accum-push a vsym)
+                     (loop [i 0] (if (< i (count vals)) (do (vs.analyzer/reader-accum-push a (nth vals i)) (recur (+ i 1))) nil))
+                     (vs.analyzer/make-list a))]
+          (vs.analyzer/make-list
+            (accumulator-4 (caps-sym "let" nil)
+                           (vs.analyzer/make-vector (let [b (vs.analyzer/reader-accum-new)]
+                                                      (vs.analyzer/reader-accum-push b vsym)
+                                                      (vs.analyzer/reader-accum-push b (form-nth x 1))
+                                                      b))
+                           (vs.analyzer/make-list (accumulator-4 (caps-sym "admit-store!" "vs.core") vsym (caps-row-form row) hn))
+                           call)))
+      (if (= hn "intern") (= n 4) false)
+        (vs.analyzer/make-list
+          (let [a (vs.analyzer/reader-accum-new)]
+            (vs.analyzer/reader-accum-push a (caps-sym "caps-intern" "vs.core"))
+            (vs.analyzer/reader-accum-push a (form-nth x 1))
+            (vs.analyzer/reader-accum-push a (form-nth x 2))
+            (vs.analyzer/reader-accum-push a (form-nth x 3))
+            (vs.analyzer/reader-accum-push a (caps-row-form (caps-value-row (form-nth x 3) ns locals)))
+            (vs.analyzer/reader-accum-push a "intern")
+            a))
+      :else nil)))
+(defn caps-store-sites [x ns top]   ;; x with every store call rewritten; nil when it holds none
+  (cond
+    (caps-quoted? x) nil
+    (form-list? x)
+      (let [n (form-count x)
+            kids (loop [i 0 out [] ch false]
+                   (if (< i n)
+                     (let [c (form-nth x i) r (caps-store-sites c ns top)]
+                       (recur (+ i 1) (conj out (if (nil? r) c r)) (if (nil? r) ch true)))
+                     (if ch out nil)))
+            x2 (if (nil? kids) x (caps-rebuild x kids))
+            h (if (> n 0) (form-nth x 0) nil)
+            st (if (if (nil? h) false (reader-symbol? h))
+                 (if (caps-in? (reader-symbol-name h) ["alter-var-root" "var-set" "intern"]) (caps-store-call x2 ns top) nil)
+                 nil)]
+        (cond (not (nil? st)) st
+              (nil? kids) nil
+              :else x2))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [kids (loop [i 0 out [] ch false]
+                   (if (< i (form-count x))
+                     (let [c (form-nth x i) r (caps-store-sites c ns top)]
+                       (recur (+ i 1) (conj out (if (nil? r) c r)) (if (nil? r) ch true)))
+                     (if ch out nil)))]
+        (cond (nil? kids) nil
+              (form-vector? x) (caps-rebuild x kids)
+              :else nil))   ;; a map or set literal holding a store keeps it unchecked: written as a known gap
+    :else nil))
+;; ── unit 4 step 7, the emission (U4 2.9; written 2026-12-17 by C, NOT BUILT, NOT TESTED). A namespace that declares
+;; ^{:vs/grant g} runs (vs.host.roots/start! <row> 'g) before its first form: caps-narrow-top notes the grant at the
+;; ns form, adds vs.host.roots to its :require, and wraps the namespace's first other top-level form as
+;; (do (vs.host.roots/start! nil 'g) form). The row argument is nil: the compile holds the namespace's row only after
+;; its last form, so start!'s repeat of the grant check and its host-family check (§2.9 steps 2 and 3) do not run
+;; from this prelude; the static check (caps-compile-check) refuses step 2's case at the compile. A namespace with no
+;; grant emits nothing: its ceiling root stays nil, which every check reads as the whole registry (no narrowing
+;; frame can be entered under nil: vs.cap/narrow refuses it), so a program that declares nothing pays nothing.
+(def caps-ns-grant (atom {}))   ;; ns name -> its :vs/grant form
+(def caps-started (atom {}))    ;; ns name -> true once its prelude is emitted (rule 11: atoms, swap! from any thread)
+(defn caps-ns-add-require [form]   ;; the ns form with vs.host.roots in its :require (a :require clause added if none)
+  (let [n (form-count form)
+        req? (fn [c] (if (form-list? c) (if (> (form-count c) 0) (if (reader-keyword? (form-nth c 0)) (= (.-name (form-nth c 0)) "require") false) false) false))
+        has (loop [i 2] (if (< i n) (if (req? (form-nth form i)) true (recur (+ i 1))) false))
+        dep (vs.analyzer/make-vector (let [a (vs.analyzer/reader-accum-new)] (vs.analyzer/reader-accum-push a (caps-sym "vs.host.roots" nil)) a))
+        items (loop [i 0 out []]
+                (if (< i n)
+                  (let [c (form-nth form i)]
+                    (recur (+ i 1) (conj out (if (if has (req? c) false) (caps-rebuild c (conj (caps-form-items c) dep)) c))))
+                  out))
+        items2 (if has items (conj items (vs.analyzer/make-list (accumulator-2 (keyword "require") dep))))]
+    (caps-rebuild form items2)))
+(defn caps-start-form [grant-form]   ;; (vs.host.roots/start! nil 'g)
+  (vs.analyzer/make-list
+    (accumulator-3 (caps-sym "start!" "vs.host.roots") nil
+                   (vs.analyzer/make-list (accumulator-2 (caps-sym "quote" nil) grant-form)))))
+(defn caps-note-ns! [form0]   ;; an ns form: its :vs/caps and :vs/grant noted; with a grant, vs.host.roots required
+  (let [nn (eo-ns-form-name form0)
+        mf (vs.analyzer/reader-symbol-meta-form (form-nth form0 1))
+        d (caps-meta-get mf "caps")
+        g (caps-meta-get mf "grant")]
+    (if (nil? d) nil (swap! caps-ns-decl (fn [m] (vs.core/rt-passoc m nn d))))
+    (if (nil? g)
+      form0
+      (do (swap! caps-ns-grant (fn [m] (vs.core/rt-passoc m nn g)))
+          (swap! caps-started (fn [m] (vs.core/rt-passoc m nn false)))
+          (caps-ns-add-require form0)))))
+(defn caps-prelude-wrap [form ns]   ;; form, behind its namespace's start! when that is not yet emitted
+  (let [nn (vs.analyzer-scope/nsc-name ns)
+        g (get (deref caps-ns-grant) nn)]
+    (if (if (nil? g) true (get (deref caps-started) nn))
+      form
+      (do (swap! caps-started (fn [m] (vs.core/rt-passoc m nn true)))
+          (vs.analyzer/make-list (accumulator-3 (caps-sym "do" nil) (caps-start-form g) form))))))
+;; ── unit 4 step 8, the analyzer half: the runtime compiler's admission (U4 2.8; written 2026-12-17 by C, NOT BUILT,
+;; NOT TESTED). session.vs calls (caps-admit-form! nsc form where) before it analyses a form: the form's row (its own
+;; reach and its by-name callees', the row inference of caps-compile-check over (fn [] form)) must be within
+;; vs.cap/*ceiling*, the binding in force on this thread, read by name (core.vs reads " vs-repl" the same way), else
+;; it throws before any part of the form runs. A form that rebinds a host-bound Var is refused whatever the ceiling.
+;; Under the whole registry (no declared ceiling anywhere) the check is the rebind scan and one identity test.
+(def caps-checks (atom {:n 0}))   ;; caps-admit-form! runs (the cost instrument, U4 5; rule 11: an atom, swap! from
+                                  ;; any thread). Its summed nanoseconds are not kept: the analyzer reads no clock
+(defn caps-ceiling-in-force []   ;; nil when no narrowing frame was entered: nil admits, as core's admit-var! reads it
+  (vs.core/rt-var-find "vs.cap/*ceiling*"))
+(defn caps-top? [c]   ;; c is vs.cap/top (read by name; the root ceiling of a program that declares no grant)
+  (let [t (vs.core/rt-var-find "vs.cap/top")]
+    (if (identical? c t) true (if (= (count c) (count t)) (= c t) false))))
+(defn caps-form-row [nsc form]   ;; the row of form, analysed as the body of (fn [] form) under <ns>/__eval
+  (let [q (str (vs.analyzer-scope/nsc-name nsc) "/__eval")]
+    (eo-note-arities! q (eo-arities-at (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn")
+                                                                              (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                                                                              form))
+                                       1))
+    (caps-row-of (eo-entries-of q))))
+(defn caps-admit-form! [nsc form where]
+  (swap! caps-checks (fn [m] (vs.core/rt-passoc m (keyword "n") (+ 1 (get m (keyword "n"))))))
+  (let [rb (caps-rebinds form)]
+    (if (nil? rb) nil
+      (throw (ex-info (str "CAP REFUSED: " where " rebinds " rb ", a host-bound Var")
+                      {:vs/refused :capability :capability rb :path [where] :where where}))))
+  (let [c (caps-ceiling-in-force)]
+    (if (if (nil? c) true (caps-top? c))
+      form
+      (let [row (caps-form-row nsc form)
+            cs (vec (get row (keyword "caps")))]
+        (loop [i 0]
+          (if (< i (count cs))
+            (let [cap (nth cs i)]
+              (if (contains? c cap)
+                (recur (+ i 1))
+                (let [p (get (get row (keyword "path")) cap)]
+                  (throw (ex-info (str "CAP REFUSED: " where " reaches " cap " outside the ceiling in force "
+                                       (pr-str (vec (keys c))) "; path " (caps-path-text p))
+                                  {:vs/refused :capability :capability cap :path p :where where})))))
+            nil))
+        (if (if (contains? (get row (keyword "cons")) (keyword "alloc")) (get c (keyword "vs" "no-alloc")) false)
+          (throw (ex-info (str "CONSTRAINT REFUSED: " where " allocates under ^:no-alloc; at " (pr-str (caps-form-data form)))
+                          {:vs/refused :constraint :capability (keyword "vs" "no-alloc") :path [where] :where where}))
+          form)))))
+(defn caps-def-row [nsc form]   ;; a def form's [q row], noted in this compile's table (session.vs's redefinition check
+                                ;; and its :vs/caps publication); nil for any other form
+  (if (caps-def-form? form)
+    (let [q (eo-note-top! form nsc)] (if (nil? q) nil [q (caps-row nsc q)]))
+    nil))
+(defn caps-narrow-body [form0 ns]
+  (let [st (caps-store-sites form0 ns form0)
+            form (if (nil? st) form0 st)]
+        (if (not (caps-def-form? form))
+          (let [r (caps-narrow-sites form nil)] (if (nil? r) form r))   ;; only fn literals with their own ceiling
+          (let [hn (reader-symbol-name (form-nth form 0))
+                own (caps-meta-get (caps-def-meta form) "caps")
+                cf (if (nil? own) (get (deref caps-ns-decl) (vs.analyzer-scope/nsc-name ns)) own)]
+            (if (nil? cf)
+              (let [r (caps-narrow-sites form nil)] (if (nil? r) form r))
+              (if (if (caps-eval-ceiling? cf) true (caps-reaches-eval? form))
+                (let [sited (caps-narrow-sites form cf)
+                      f2 (if (nil? sited) form sited)]
+                  (if (= hn "def")
+                    (let [items (caps-form-items f2) last-i (- (count items) 1) init (nth items last-i)]
+                      (if (caps-fn-head? init)
+                        (caps-rebuild f2 (conj (loop [i 0 out []] (if (< i last-i) (recur (+ i 1) (conj out (nth items i))) out))
+                                               (caps-wrap-fn init cf)))
+                        f2))
+                    (caps-wrap-defn f2 cf)))
+                form))))))
+;; vs-analyze's top-level hook (unit 4 steps 5-7): an ns form notes its declared ceiling and grant (caps-note-ns!);
+;; every store call is rewritten through its check (caps-store-sites); a definition under a declared ceiling that can
+;; reach eval is rewritten (its body framed, its eval sites wrapped); a namespace's first form after its ns form runs
+;; behind its start! when it declares a grant. A form with none of these is answered unchanged, the same block.
+;; vs.core, vs.cap and vs.host.roots are the checks' own homes and are not rewritten. A top-level do's forms and a
+;; macro's expansion come back through here: a store already checked is checked again, harmlessly, and a second
+;; narrowing frame is a meet with the same constant
+(defn caps-narrow-top [form0 ns]
+  (cond
+    (not (nil? (eo-ns-form-name form0))) (caps-note-ns! form0)   ;; its ceiling and grant noted (step 7)
+    (caps-in? (vs.analyzer-scope/nsc-name ns) ["vs.core" "vs.cap" "vs.host.roots"]) form0   ;; the checks' own homes:
+                                                                                         ;; start! sets the root
+    :else
+      (caps-prelude-wrap (caps-narrow-body form0 ns) ns)))   ;; behind the namespace's start! when it declares a grant
 (defn eo-infer-source [src]   ;; {qname [summary …]}, a summary an arity. A fresh compile: its table is its own
   (let [saved (deref eo-table)]
     (reset! eo-table nil)
@@ -21782,7 +22490,8 @@
 ;; itself here — the same computation (f1-top-name over the root, qualified by the ns's name),
 ;; held for the root's analysis only, and never over a name the walk already set. Every other
 ;; reader of f1-walk-q is guarded by auto-walk-busy or is itself a trace, so no answer changes.
-(defn vs-analyze [form scope ns opts]
+(defn vs-analyze [form0 scope ns opts]
+  (let [form (if (if (form-list? form0) (nil? (vs.analyzer-scope/sc-parent scope)) false) (caps-narrow-top form0 ns) form0)]
   (if (if (nil? (deref f1-walk-q))
         (if (form-list? form) (nil? (vs.analyzer-scope/sc-parent scope)) false)
         false)
@@ -21794,7 +22503,7 @@
           (let [r (vs-analyze-root form scope ns opts)]
             (reset! f1-walk-q nil)
             r))))
-    (vs-analyze-root form scope ns opts)))
+    (vs-analyze-root form scope ns opts))))
 
 ;; ── vs-analyze-children / vs-analyze-child / vs-analyze-all ───────────
 ;; The recursion keystone: native .vs fns, so that when they co-reside in
@@ -33723,8 +34432,8 @@
 (defn ty-dump-rows []   ;; after ty-close!: "<name> <text>" for every definition inferred in this session, sorted by name
   ;; then each record certificate's rows, unsorted (U7 §3 step 6, cost-dump-onto)
   (let [env (deref ty-env)]
-    (cost-dump-onto (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
-                           [] (deref ty-order))))))
+    (caps-dump-onto (cost-dump-onto (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
+                           [] (deref ty-order)))))))
 
 (defn ty-form-name [f ns-name i]   ;; a form's definition name for a refusal entry
   (let [x (if (form-list? f) (if (< 1 (form-count f)) (form-nth f 1) nil) nil)]

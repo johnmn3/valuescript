@@ -1398,6 +1398,7 @@
   [u facts]
   (let [nm (:name @u)]
     (swap! u assoc :type (get (:tys facts) nm) :cost (unit-cost-lines (:costs facts) nm)
+           :caps (unit-cost-lines (:capsl facts) nm)   ;; U4 2.3: its caps lines, by the same name rule as its cost lines
            :typed (get (get (:xs facts) nm) :lines []))
     u))
 
@@ -1758,14 +1759,20 @@
                          (let [x (nth f 7) i (index-of-byte x 32 0)]
                            (if (> i 0)
                              (let [nm (vs.core/byte-subs x 0 i) t (vs.core/byte-subs x (inc i))]
-                               (if (starts? t "cost ")
+                               (cond
+                                 (starts? t "cost ")
                                  (assoc st :costs (assoc (:costs st) nm (conj (if (starts? t "cost v1 ") [] (get (:costs st) nm [])) t)))
-                                 (assoc st :tys (assoc (:tys st) nm t))))
+                                 ;; THE CAPS LINES (U4 2.3): `caps …` starts the name's lines afresh, as `cost v1` does;
+                                 ;; `caps-direct`, `caps-path` and `cons` follow it
+                                 (or (= t "caps") (starts? t "caps ") (starts? t "caps-direct ") (starts? t "caps-path ")
+                                     (starts? t "cons "))
+                                 (assoc st :capsl (assoc (:capsl st) nm (conj (if (or (= t "caps") (starts? t "caps ")) [] (get (:capsl st) nm [])) t)))
+                                 :else (assoc st :tys (assoc (:tys st) nm t))))
                              st))
                          :else st)))
-                   {:ys {} :js {} :qs {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
+                   {:ys {} :js {} :qs {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {} :capsl {}} rows)
         js (:js p1) cby (:cby p1) qs (:qs p1)                     ;; qs: U5's pipeline lines, by the unit's first row
-        facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
+        facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1) :capsl (:capsl p1)}   ;; each unit's by its name (unit-facts!)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -2081,7 +2088,7 @@
 ;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
 ;; tc: [typed-lines cost-lines pipeline-lines] — U5's pipeline certificates ride in tc, so the arity stays at ten
 (defn- record-text [name source span mods drop-hc inline seq tc type overflow]
-  (let [[typed cost pipes] tc
+  (let [[typed cost pipes caps] tc
         offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (vs.core/byte-count span)))])
@@ -2105,6 +2112,9 @@
                    ;; `link` line and before `layout` — inside record-digest (not provenance): a caller's bound is computed from
                    ;; its callees', so a changed bound moves the caller's stamp
                    cost
+                   ;; THE CAPS LINES (U4 2.3): the row vs.toolchain.caps/check-rows! recomputes, after the cost lines and
+                   ;; inside record-digest (a changed row moves the record's stamp)
+                   caps
                    (when (= overflow "throw") ["overflow throw"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
@@ -2210,7 +2220,7 @@
           old (read-bytes rp)
           _ (pm :w-dir)
           rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0)
-                          [(or (:typed m0) []) (or (:cost m0) []) (or (:pipeline m0) [])] (:type m0)
+                          [(or (:typed m0) []) (or (:cost m0) []) (or (:pipeline m0) []) (or (:caps m0) [])] (:type m0)
                           (:overflow ctx))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))

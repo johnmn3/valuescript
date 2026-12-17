@@ -1,11 +1,13 @@
-(ns caps.main
+(ns ^{:vs/grant {:clock :system :random :system :stdio true}} caps.main
   "docs/examples/caps: a program under a capability GRANT (capability plan §6.1). The grant names what the program may touch;
-   a capability outside it is refused at startup, by name (§8.2 check-world!), before anything runs."
+   the compile refuses a definition that reaches outside it (U4 §2.5), and a capability asked for at run time outside it
+   is refused at startup, by name (§8.2 check-world!), before anything runs."
   (:require [clojure.string :as str]
             [vs.host.roots :as roots]))
 
 (def grant
-  "the grant: clocks, randomness and stdio — no network, no HTTP, no files"
+  "the grant: clocks, randomness and stdio — no network, no HTTP, no files. The same map the ns form declares as
+   :vs/grant, which the compile checks every definition against"
   {:clock :system :random :system :stdio true})
 
 (def r (roots/roots-from-grant grant :wasi))

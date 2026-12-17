@@ -1,6 +1,6 @@
 #!/bin/sh
 # test/release/vs_lib_env_gate.sh [<scratch-dir>] — G4 (2026-12-13): the vs-lib caps gate end to end on a small library
-# that reads the environment. vs-baseline (toolchain/vs-lib.vs) no longer holds wasi:cli/environment, filesystem or
+# that reads the environment. the scaffold budget (toolchain/vs-lib.vs inferred-row) does not hold wasi:cli/environment, filesystem or
 # random, so "vs-lib build" of a library calling System/getenv with the scaffolded :caps MUST be refused (D2, nothing
 # written); with the proven caps declared in bazel.vs.edn :caps it MUST pass, and "vs-lib check" must PASS.
 # Prints VS-LIB-ENV-GATE: PASS, exit 0; any other outcome exits 1.
@@ -19,7 +19,7 @@ cat > src/acme/envlib.vs <<'EOF'
   (System/getenv "HOME"))
 EOF
 "$VS/bin/vs" compile src/acme/envlib.vs -o out/vs/acme.envlib.wasm >compile.log 2>&1 || { cat compile.log; fail "compile"; }
-echo '$ vs run toolchain/vs-lib.vs build   # bazel.vs.edn :caps = vs-baseline (no wasi:cli/environment)'
+echo '$ vs run toolchain/vs-lib.vs build   # bazel.vs.edn :caps = the scaffold source inferred row (no wasi:cli/environment)'
 "$VS/bin/vs" run "$VS/toolchain/vs-lib.vs" build >refused.log 2>&1; rc=$?
 cat refused.log; echo "exit $rc"
 [ $rc -ne 0 ] || fail "build without the env cap was not refused"

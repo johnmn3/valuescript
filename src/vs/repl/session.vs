@@ -430,6 +430,8 @@
 
 (declare -overrides runtime-compiler)
 
+(declare caps-def-store! caps-def-publish! caps-resolved)
+
 (declare install-deltas!)
 
 (defn install!
@@ -452,11 +454,14 @@
    "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
-   "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
+   "resolve" (fn ([s] (caps-resolved (r-resolve nil s))) ([env s] (caps-resolved (r-resolve env s))))
    ;; the analyzer's String .indexOf / .lastIndexOf arm (IDXOF, analyzer.vs, 2026-11-15) tests its receiver with the
    ;; string? ROW, vs.core/prog--string?--1, which src/repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
    ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
    "prog--string?--1" (fn [x] (string? x))
+   ;; unit 4 (U4 2.8): the store checks the analyzer's rewrite calls at each alter-var-root, var-set and intern
+   "vs.core/admit-store!" (fn [v r w] (vs.core/admit-store! v r w))
+   "vs.core/caps-intern" (fn [x s root r w] (vs.core/caps-intern x s root r w))
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
    ;; and defs are in the program's table — names src/repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
@@ -750,14 +755,20 @@
                         (fn [] (out! (or (doc-text (str (second v))) (str "no doc for " (second v) "\n")))))]
                 (if (caught? r) (failed :eval r) {:value nil :printed "nil"}))
               :else
-              (let [node (vs.core/rt-try-any
-                           (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
-                (if (caught? node)
-                  (failed :analyze node)
+              (let [nsc (nsc-for (ev/current-ns))
+                    node (vs.core/rt-try-any
+                           (fn [] (vs.analyzer/caps-admit-form! nsc f "eval")
+                                  (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) nsc -analyze-opts)))
+                    pub (if (caught? node) nil (vs.core/rt-try-any (fn [] (caps-def-store! nsc f))))]
+                (cond
+                  (caught? node) (failed :analyze node)
+                  (caught? pub) (failed :analyze pub)
+                  :else
                   (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
                     (if (caught? r)
                       (failed :eval r)
                       (do (capture-meta! v)
+                          (caps-def-publish! pub)
                           (unroot-declared! v)
                           (set-result! r)
                           ;; printing realizes a lazy value, whose elements may print — and be stopped — or throw
@@ -968,6 +979,35 @@
         nil))
     nil))
 
+(defn- caps-resolved [x] (if (var? x) (vs.core/admit-var! x "resolve") x))
+
+(defn- caps-def-store!
+  "U4 2.8 / 2.10: a def form's row, noted in the compile's table (vs.analyzer/caps-def-row), checked against the Var
+   it redefines before the def runs (vs.core/admit-store!, which throws a widening) -> [var q caps redef?] for
+   caps-def-publish!; nil for a form that defines nothing"
+  [nsc f]
+  (let [qr (vs.analyzer/caps-def-row nsc f)]
+    (when qr
+      (let [q (nth qr 0)
+            caps (get (nth qr 1) :caps)
+            v0 (vs.core/rt-try-any (fn [] (find-var (symbol q))))
+            v (if (or (caught? v0) (nil? v0)) nil v0)
+            redef? (and (some? v) (bound? v))]
+        (when redef? (vs.core/admit-store! v caps "redefinition"))
+        [v q caps redef?]))))
+
+(defn- caps-def-publish!
+  "after the def ran: a redefinition keeps the first definition's published row (the def's own metadata replaced the
+   Var's); a fresh Var publishes its row as :vs/caps, when the row is not empty and the def declared none"
+  [pub]
+  (when pub
+    (let [v0 (nth pub 0) q (nth pub 1) caps (nth pub 2) redef? (nth pub 3)
+          v (or v0 (find-var (symbol q)))
+          old (when v0 (get (meta v0) :vs/caps))]
+      (when v
+        (cond redef? (when (not= old (get (meta v) :vs/caps)) (alter-meta! v assoc :vs/caps old))
+              (and (seq caps) (nil? (get (meta v) :vs/caps))) (alter-meta! v assoc :vs/caps caps))))))
+
 (defn- eval1
   "one reader form in the current namespace -> its value, evaluated as eval-form evaluates one (the REPL's `ns`; the
    compiler's analyzer, then the evaluator), a failure raised"
@@ -999,12 +1039,17 @@
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))
       :else
-      (let [node (vs.core/rt-try-any
-                   (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+      (let [nsc (nsc-for (ev/current-ns))
+            node (vs.core/rt-try-any
+                   (fn [] (vs.analyzer/caps-admit-form! nsc f "eval")   ;; U4 2.8: refused before any part runs
+                          (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) nsc -analyze-opts)))]
         (if (caught? node)
           (raise! :analyze node)
-          (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
-            (if (caught? r) (raise! :eval r) (do (capture-meta! v) r))))))))
+          (let [pub (vs.core/rt-try-any (fn [] (caps-def-store! nsc f)))]
+            (if (caught? pub)
+              (raise! :analyze pub)
+              (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
+                (if (caught? r) (raise! :eval r) (do (capture-meta! v) (caps-def-publish! pub) r))))))))))
 
 (defn- read-forms
   "every form of text, read by the compiler's reader (the REPL's check first: the reader traps on some malformed
@@ -1020,7 +1065,11 @@
   "Clojure's eval: the data form x (form-text, then the reader) evaluated -> its value"
   [x]
   (let [forms (read-forms (form-text x))]
-    (if (= 0 (count forms)) nil (eval1 (nth forms 0)))))
+    (if (= 0 (count forms))
+      nil
+      (let [f (nth forms 0)
+            a (vs.core/rt-try-any (fn [] (vs.analyzer/caps-admit-form! (nsc-for (ev/current-ns)) f "eval")))]
+        (if (caught? a) (raise! :analyze a) (eval1 f))))))
 
 (defn load-text
   "Clojure's load-string: every form of text evaluated in order -> the last one's value, the namespace it began in
