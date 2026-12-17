@@ -16131,6 +16131,58 @@
        (wasm/bit-and
          (wasm/bit-and (wasm/= (pg_string_byte_at nm 0) 106) (wasm/= (pg_string_byte_at nm 1) 115))
          (wasm/= (pg_string_byte_at nm 2) 47)))   ;; /
+     ;; THE SERVED NAMES (type-system unit N, UN §2.2): a def the emitter serves BY ITS NAME is never a template
+     ;; ($il_root), so a caller keeps the call the emitter reads. They are jit_wasm.vs w5-rung-opname's exact functions,
+     ;; ops 70-75: clojure.math/add-exact subtract-exact multiply-exact increment-exact decrement-exact negate-exact, and
+     ;; java.lang.Math's addExact subtractExact multiplyExact incrementExact decrementExact negateExact (Math's other
+     ;; *Exact statics are not served). Copied, the call was gone before the emitter ran. MEASURED before (#20's pair
+     ;; 84d843e7bb4b9a9b, 2026-12-17, a one-row program's clojure.math/add-exact loop read through wasm2wat): no call of
+     ;; clojure.math/add-exact left; 3 calls each of java.lang.StrictMath/-longs! and vs.core/num-addx/2 and 27 of
+     ;; box-i32 in their place — the num_rows board's add-exact row ×1616 the JVM (×1658 at N.0)
+     ;; $il_eqb [s off n lit]: s's n bytes from off are lit's (packed LE, n <= 8); the caller has checked the length
+     (wasm/defn- il_eqb [s :- :i32 off :- :i32 n :- :i32 lit :- :i64]
+       (wasm/let [i 0]
+         (wasm/block no
+           (wasm/loop L
+             (wasm/when (wasm/>= i n) (wasm/return 1))
+             (wasm/br-if no
+               (wasm/not= (pg_string_byte_at s (wasm/+ off i))
+                 (wasm/bit-and (wasm/i32-wrap-i64 (wasm/shr-u lit (wasm/i64-extend-i32-u (wasm/shl i 3)))) 255)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         0))
+     ;; $il_exop [s off n]: s's n bytes from off name an exact function's operation: add subtract multiply increment
+     ;; decrement negate
+     (wasm/defn- il_exop [s off n]
+       (wasm/when (wasm/= n 3) (wasm/return (il_eqb s off 3 (wasm/i64-const "0x646461"))))   ;; add
+       (wasm/when (wasm/= n 6) (wasm/return (il_eqb s off 6 (wasm/i64-const "0x65746167656e"))))   ;; negate
+       (wasm/when (wasm/= n 8)   ;; subtract · multiply
+         (wasm/return (wasm/bit-or (il_eqb s off 8 (wasm/i64-const "0x7463617274627573"))
+                                   (il_eqb s off 8 (wasm/i64-const "0x796c7069746c756d")))))
+       (wasm/when (wasm/= n 9)   ;; increment · decrement: "incremen" · "decremen", then "t"
+         (wasm/return (wasm/bit-and (il_eqb s (wasm/+ off 8) 1 (wasm/i64-const "0x74"))
+                        (wasm/bit-or (il_eqb s off 8 (wasm/i64-const "0x6e656d6572636e69"))
+                                     (il_eqb s off 8 (wasm/i64-const "0x6e656d6572636564"))))))
+       0)
+     ;; $il_served [nm]: is name leaf $nm one of THE SERVED NAMES (above)? 1 / 0
+     (wasm/defn- il_served [nm]
+       (wasm/let [n 0]
+         (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         (wasm/set! n (kernel/string_length nm))
+         ;; clojure.math/<op>-exact: 13 bytes, the op, 6 bytes
+         (wasm/when (wasm/>= n 22)
+           (wasm/when (wasm/bit-and (il_eqb nm 0 8 (wasm/i64-const "0x2e6572756a6f6c63"))   ;; clojure.
+                                    (il_eqb nm 8 5 (wasm/i64-const "0x2f6874616d")))   ;; math/
+             (wasm/return (wasm/bit-and (il_eqb nm (wasm/- n 6) 6 (wasm/i64-const "0x74636178652d"))   ;; -exact
+                                        (il_exop nm 13 (wasm/- n 19))))))
+         ;; java.lang.Math/<op>Exact: 15 bytes, the op, 5 bytes
+         (wasm/when (wasm/>= n 23)
+           (wasm/when (wasm/bit-and (il_eqb nm 0 8 (wasm/i64-const "0x6e616c2e6176616a"))   ;; java.lan
+                                    (il_eqb nm 8 7 (wasm/i64-const "0x2f6874614d2e67")))   ;; g.Math/
+             (wasm/return (wasm/bit-and (il_eqb nm (wasm/- n 5) 5 (wasm/i64-const "0x7463617845"))   ;; Exact
+                                        (il_exop nm 15 (wasm/- n 20))))))
+         0))
      ;; the node count of template candidate $x, or -1: a kind outside the list, the fn's own name $self, its self
      ;; slot, any other slot value (a boxed subtree included — $fv_walk, which checks the template's locals, does not
      ;; see into one), or more than $lim nodes. 0 and a NIL block count 0. $host 1 (a program's own namespace, unit e):
@@ -16598,6 +16650,8 @@
          ;; inlined here — so with-redefs answered [:old 1]; only the calls the inliner does not take (the 9-arg spread, the
          ;; variadic) reached the link and routed
          (wasm/when (defvarp (wasm/i32-load (wasm/+ d 32))) (wasm/return))
+         ;; … nor of a def the emitter serves by its name (THE SERVED NAMES, $il_served): its callers keep the call
+         (wasm/when (il_served nm) (wasm/return))
          ;; the template candidate: a fixed list of at most 8 IRLocal params, a small body of the admitted kinds
          (wasm/when (uzp (wasm/i32-load (wasm/+ f 40))) (wasm/return))   ;; variadic
          ;; … or a rest-param defn $va_mark relinked: premark (the whole file, before stage 4) clears its flag and links it

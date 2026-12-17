@@ -2111,3 +2111,37 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   `release-check-caps` ran in full, about 6 min, since the re-stamped records missed its cache.
 - **What is next.** This branch's tip is ready for #21: the bound-edge fix and the overflow fix, one build, over
   #20. L2 (`ts/unit-n-n4`) follows once #21 is on main.
+
+### The board's add-exact row: THE INLINER copied the served name away, the change list frozen before its probe pair (rule 22), 2026-12-17
+
+- C, 1:45 PM ET: each `num_rows` row at most ×1.0, largest first. The last board, 2026-12-16 10:19 PM ET on
+  `a0388bd686e1352b`, has 7 of 17 rows over: add-exact ×1616, div-ratio ×22.1, dbl-boxed ×7.7, add-boxed ×4.1,
+  eq-boxed ×3.5, mul-unchecked ×3.3, eq-long ×1.1.
+- **add-exact, measured (#20's pair `84d843e7bb4b9a9b`, 1:48 PM ET).** A one-row program, `(clojure.math/add-exact acc
+  i)` in a loop, was compiled and read through `wasm2wat`.
+  - No call of `clojure.math/add-exact` is left, so the rung's op 70 (`jit_wasm.vs` `w5-rung-opname`) never sees one.
+  - In its place are 3 calls each of `java.lang.StrictMath/-longs!` and `vs.core/num-addx/2`, and 27 of `box-i32`.
+  - THE INLINER (`program_runtime.vs` `$il_root`) stores a template of `clojure.math/add-exact` (`(m/addExact x y)`) and
+    of `java.lang.Math/addExact` (`(sm/addExact a b)`), and `$il_call` copies both into the caller before the emitter
+    runs. `java/lang/Long.vs`'s comment records the same hazard for the bit counts (ops 35–37). Those rows are not on
+    the board and are not measured here, so they are not in this fix.
+- **The fix (kernel port `program_runtime.vs`).** `$il_root` stores no template of a def the emitter serves by its name,
+  the twelve names of ops 70–75:
+  - `clojure.math/` add-exact subtract-exact multiply-exact increment-exact decrement-exact negate-exact;
+  - `java.lang.Math/` addExact subtractExact multiplyExact incrementExact decrementExact negateExact.
+
+  `$il_served` matches them by bytes, without an upcall: the kernel cannot call into `vs.jit-wasm`
+  (`.import-dag-upcalls`). Math's other `*Exact` statics (toIntExact, absExact, divideExact, floorDivExact,
+  ceilDivExact) are not served, so they are still inlined.
+- **The test.** `test/xfail/type-system/un/un_alloc_test.vs` `checked-functions-in-a-loop-allocate-nothing` gains a
+  `Math/addExact` row (`math-add-exact-loop`): the same answer as `add-past-i32`, and no growth past 2^32.
+- **The change list.**
+  1. `program_runtime.vs`: `$il_eqb`, `$il_exop`, `$il_served`, and `$il_root`'s refusal;
+  2. `un_alloc_test.vs`: the `Math/addExact` row;
+  3. this entry.
+  - Any other board row's fix that is written before the build starts joins this list, and the list is frozen again
+    here before the build.
+- **The build.** It is a kernel port, so it needs a probe pair: `bin/vs build --jobs 4 --link /home/user/un-work/exact`
+  on this branch. It waits behind L2's build (heavy jobs run alone; L2 is the critical path), in the background, with
+  a log. No time is quoted (rule 19).
+- **Then.** The one-row program again: no `-longs!` and no `num-addx`. Then `un_alloc_test` and the board.
