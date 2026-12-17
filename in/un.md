@@ -1788,3 +1788,37 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
 - **add-exact's cause (measured 1:48 PM ET on #20's pair 84d843e7bb4b9a9b; `vs compile --debug` of a one-row program, read with wasm2wat).** No call of clojure.math/add-exact is left in the loop. It calls java.lang.StrictMath/-longs! and vs.core/num-addx/2 (3 sites each), with 27 box-i32 calls. THE INLINER (program_runtime.vs il_root / il_call) copies clojure.math/add-exact's body chain (Math/addExact → StrictMath/addExact, `(do (-longs! …) (num-addx …))`) into the loop before the emitter runs. So the rung's op 70 (jit_wasm.vs w5-rung-opname, which matches the name clojure.math/add-exact) never sees the call. java/lang/Long.vs's comment records the same hazard for the bit counts (ops 35–37).
 - **Next.** The fix is a compiler change (the inliner, or the emitter), so it takes a probe pair. It is not on L2's list, which was frozen before I found it. I write it on its own branch off the base while L2 builds, freeze its change list, and build it once L2's build ends.
 - Blocked: nothing.
+
+## 2:34 PM ET · ts/unit-n-n4 @ 55d39ab06a · ts/unit-n-exact @ 0ae6b03bb5
+- Correction to my last post: it was written at 2:00 PM ET by `date`, not 2:02.
+- **Board:** no new reading. The last is 2026-12-16 10:19 PM ET on a0388bd686e1352b: GEOMEAN ×1.1, answers 17/17.
+  7 rows over: add-exact ×1616, div-ratio ×22.1, dbl-boxed ×7.7, add-boxed ×4.1, eq-boxed ×3.5, mul-unchecked ×3.3,
+  eq-long ×1.1.
+- **L2 (critical path): the third build is running, started 2:32:57 PM ET at 55d39ab06a.**
+  - The second build failed: `bin/vs build --jobs 4 --link /home/user/un-work/l2` at b56a66ad7a, 1:56:33 – 2:07:40
+    PM ET, rc 134, "out of memory: no memory left in the slab, building a vector" while compiling
+    toolchain/vs-build.vs.
+  - Re-derived: the producer was un-n4's cached front (stamp da077842d9). The pre-fix pair 7a1a33a5e97 compiled it on
+    12-16 6:42 PM ET, so L2's unmarked records.vs each-body carried the bound-edge defect. The launcher runs a cached
+    front over a clean tree without rebuilding it.
+  - Repro: a 2-line `(:require [System ...])` program ran out of slab the same way, 2:11 PM ET. The base tree's front
+    compiled it, rc 0.
+  - The front was then rebuilt on the installed pair 69b9c0351eaaff28 by my ledger commit's pre-commit hook. Tier 1's
+    `vs release check --caps` launched on a dirty tree, and the launcher rebuilds a stale front there. I did not run
+    `bin/vs upgrade`. On the rebuilt front the repro compiles, rc 0, 2:30 PM ET.
+  - The change list is unchanged (items 1–14). The third build is charged to this defect. Ledger: UN "L2's second
+    build out of slab".
+- **add-exact ×1616: the fix is pushed on ts/unit-n-exact 0ae6b03bb5, over the base 93048a17f3d.** TIER1 GREEN.
+  - The cause, measured on #20's pair: THE INLINER copies clojure.math/add-exact's and Math/addExact's bodies into the
+    caller, so the rung's op 70 never sees the call. The loop called StrictMath/-longs! and num-addx instead.
+  - The fix: `$il_root` stores no template of the twelve exact names the emitter serves (ops 70–75). It also adds an
+    un_alloc_test row.
+  - It is a kernel port, so it needs a probe pair. That build waits behind L2's.
+- **The other rows, not yet fixed:**
+  - div-ratio: 431 ns a trip, of which 2 in 3 trips build a ratio block (rat_small). Under perf, its samples spread over
+    many small unnamed kernel functions; the cause is not yet measured.
+  - dbl-boxed, add-boxed and eq-boxed: about 35 ns a trip. Each trip calls rt-nth-door, then prog--nth--2 when the door
+    answers v. Which path runs is not yet measured.
+  - mul-unchecked (0.101 ns) and eq-long (0.288 ns) are both under a cycle a trip, so they are the C compiler's
+    vectorized loops. Their gap is not diagnosed.
+- **Blocks:** nothing now. Next: L2's list when its pair is built, then the exact pair.
