@@ -35,7 +35,7 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
-(declare caps-record-note! caps-dump-onto)   ;; U4 2.3: the caps lines, beside unit 7's certificate (vs-def-core, ty-dump-rows)
+(declare caps-record-note! caps-dump-onto ty-sort-texts cost-minting?)   ;; U4 2.3: the caps lines, beside unit 7's certificate (vs-def-core, ty-dump-rows)
 (declare cost-def-cert cost-meta-with-cert cost-wants-cert? cost-record-note! cost-dump-onto cost-sigma-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
 (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
 (declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
