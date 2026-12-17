@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.hosts.vs/adapter
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
-module value value.wasm sha256:7cdde540079e9a1ef2ed2bb29da8f3505eab769785de6675744b5ae1aa5c9d44 5476 kind=2
+span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+module value value.wasm sha256:dc7d4093fc8867cd13005b194625d03e27b30d06f5fa79024de7ca7190e59458 5476 kind=2
 module meta meta.wasm sha256:cc74db9e434e0535c258043cef21ce80f174561b592f759648bc82edb7dc5d20 488 kind=0
 leaf value 0 "cohost.hosts.vs/adapter"
 leaf value 1 "\x02:name"
@@ -47,7 +47,7 @@ leaf value 39 "clo-edd82ef6024e0518"
 leaf value 40 "\x02:shim-members!"
 leaf value 41 "clo-5c64b7686f298464"
 leaf value 42 "\x02:host-instance?"
-leaf value 43 "clo-072e0fda3ed8ed56"
+leaf value 43 "clo-00defae8e5a51aa1"
 leaf value 44 "\x02:host-class"
 leaf value 45 "clo-83fedd07d3fc404a"
 leaf value 46 "\x02:current-ns"
@@ -160,4 +160,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.hosts.vs/adapter" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

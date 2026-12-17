@@ -1,7 +1,7 @@
 vs-record 1
 name clo-edd82ef6024e0518
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
+span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
 module clo-edd82ef6024e0518 clo-edd82ef6024e0518.wasm sha256:2b4f0d86b9377371bd8e6501f1af9614a4f03778afa276f571440e969134d3b3 851 kind=1 cid=clo-edd82ef6024e0518 capc=0 argc=4 arity=68
 leaf clo-edd82ef6024e0518 0 "vs.interop/class-name-of"
 leaf clo-edd82ef6024e0518 1 "vs.interop/-own-method"
