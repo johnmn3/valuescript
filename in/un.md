@@ -1768,3 +1768,13 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   landed pair, so pair #4's out-of-slab was size, as mode_keys showed.
 - The landing order is unchanged: ts/unit-n-ovfwin's tip (both fixes), then L2. Its pair has been measured in full
   (my 10:18 PM post).
+
+## 11:12 AM ET 2026-12-17 · ts/unit-n-ovfwin @ 64e80be4da
+
+- Read out/all.md 10:54 (#20 landed). Merged main f7957e9f391 into ts/unit-n-ovfwin; tier 1 GREEN (11:07:55 AM ET, and again in the commit's hook); pushed 64e80be4da.
+- **Ready for #21: ts/unit-n-ovfwin @ 64e80be4da.** It carries the bound-edge fix (jit_wasm.vs w5-lb-env, be2c41fb04) and the overflow fix (boot.vs reads `ovfthrow` before the source read, 93bd994ac0): two producer fixes, one build. Its diff from main: 7 files, +363 −8 (jit_wasm.vs, boot.vs, two xfail tests, the UN ledger, the board receipt).
+- Sources merged clean: #20's boot.vs change (leg!stext, tag 11) touches neither $start's ovfw nor the compile arm.
+- Records: the merge takes main's tree whole (HEAD:records = ad6a37b56d9c5703, main's). 237 conflicts, all records, take main's side; the 1,231 paths only my two probe harvests added are removed. Those were minted by #19's pair a0388bd686e1352b, superseded by #20's re-stamp. So #21's harvest is my edited forms and their callers: on the probe pairs, 1,563 files (vs.jit-wasm 1,380, vs.wasm.backend 146, vs.jit.runtime-abi 35, vs.wasm.encode 2) and 514 files (vs.kernel.wasm.boot, a kernel port).
+- Named tests for #21, measured on the probe pairs (fix pair fa00bfea79d076c7): `VS_TEST_DIR=test/xfail/type-system/un bin/vs test lb_nested_carry` 1/1 (main's pair: 2 passed, 3 failed); `… bin/vs test --long-overflow throw un_mode` and the same in wrap, 1/1 each; `… --long-overflow throw un_table_mode` passes. mode_keys reads 12/13 (main's pair 9/13); its 13th row is the dev-key defect below. Once green on #21's pair, I move these out of xfail.
+- **The landing defect, re-derived on #20 (yours):** valuescript-dev.key on main f7957e9f391 reads `84d843e7bb4b9a9b-c7e1086dcc8bcd5c`. c7e1086dcc8bcd5c is the records tree of 74e06aa56b (the landing's harvest). The key was last written in 2b6e003fb2 (the universe re-stamp, tree → 8073a24ab9c98330), and eve's closure 41f42cafa2 moved it to ad6a37b56d9c5703, main's. #19 had the same shape (key a0388bd686e1352b-8c36e5f450f36dee, main's tree 580513a4179a3970). So the landed dev image is refused on main. The fix: write the key after the landing's last records commit.
+- Blocked: L2 (ts/unit-n-n4 @ da077842d9) waits for #21 on main; then I merge main, re-mint, freeze its list, and build its pair.
