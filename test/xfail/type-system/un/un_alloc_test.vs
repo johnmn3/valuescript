@@ -43,6 +43,7 @@
 (defn to-long [k] (loop [i 0 acc 0] (if (< i k) (recur (inc i) (+ acc (long (* i 0.75)))) acc)))
 (defn add-exact-loop [k] (loop [i 0 acc 4294967296] (if (< i k) (recur (inc i) (clojure.math/add-exact acc i)) acc)))
 (defn mul-exact-loop [k] (loop [i 0 acc 1] (if (< i k) (recur (inc i) (bit-and (clojure.math/multiply-exact acc 1000003) 4294967295)) acc)))
+(defn math-add-exact-loop [k] (loop [i 0 acc 4294967296] (if (< i k) (recur (inc i) (Math/addExact acc i)) acc)))
 (defn boxed-sum [k v] (loop [i 0 acc 0] (if (< i k) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
 
 (defn step [a b] (+ (* a 3) b))                          ;; typed entry long,long>long (unit 2)
@@ -68,7 +69,11 @@
   ;; §2.2: the named checked functions take the inline flag test, not three shim frames and a boxed row call
   (is (= (add-past-i32 n) (add-exact-loop n)))
   (is (not (grows? add-exact-loop n)) "clojure.math/add-exact past 2^32")
-  (is (not (grows? mul-exact-loop n)) "clojure.math/multiply-exact under a mask"))
+  (is (not (grows? mul-exact-loop n)) "clojure.math/multiply-exact under a mask")
+  ;; THE SERVED NAMES (program_runtime.vs $il_served): the call reaches the emitter only if THE INLINER keeps it.
+  ;; MEASURED before (#20's pair, 2026-12-17): clojure.math/add-exact's loop called StrictMath/-longs! and num-addx
+  (is (= (add-past-i32 n) (math-add-exact-loop n)))
+  (is (not (grows? math-add-exact-loop n)) "java.lang.Math/addExact past 2^32"))
 
 (deftest double-ops-and-casts-allocate-nothing
   (is (not (grows? dbl-ops n)) "/ of doubles, double of a long")
