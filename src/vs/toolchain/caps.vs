@@ -863,7 +863,7 @@
 
 
 ;; ── the compile's copy of the table (unit 4 step 3; U4-capabilities.md §3.2) ────────────────────────────────────────
-;; analyzer.vs is {:vs/lang true} and requires nothing, so the compile cannot call this namespace. It carries the
+;; analyzer.vs requires nothing, so the compile cannot call this namespace. It carries the
 ;; table as a generated block, between ;; BEGIN CAPS-LABELS and ;; END CAPS-LABELS, that toolchain/caps-table.vs
 ;; writes and checks from these tables (the KERNEL-TABLE block's rule): a row is ["\nname" "label,label"], sorted, a
 ;; constraint label written with its leading colon. Each name is keyed with a leading newline (compile-key), and the

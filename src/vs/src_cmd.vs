@@ -30,7 +30,7 @@
 ;; the evaluator (vs.src-eval; nil in the program without it), :work the launcher's scratch directory — and answers
 ;; the exit code: 0 done · 1 usage, or nothing to do (src_cmd.js's 1s) · 2 the edit or read failed · 100 the
 ;; launcher must index the files listed in <work>/stale first (more source than one process parses).
-(ns vs.src-cmd {:vs/lang true}
+(ns vs.src-cmd
   (:require [clojure.string :as str]
             [vs.cst :as cst]
             [vs.src-api :as api]
@@ -400,7 +400,7 @@
         1)
       :else
       (let [anchor (nth args 0)
-            slash (.lastIndexOf anchor "/")
+            slash (or (vs.core/byte-last-index-of anchor "/") -1)
             nsn (.slice anchor 0 slash)
             dname (.slice anchor (inc slash))
             targets (vec (drop 2 before))

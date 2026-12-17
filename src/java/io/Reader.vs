@@ -4,7 +4,7 @@
    implements two internal methods: `-readChars` [this n] — a vector of 1..n code points, nil at end of input,
    java.io.IOException \"Stream closed\" when closed — and `-ready` [this]; this class implements the Java overloads
    on them: read () / (cbuf) / (cbuf off len), skip, ready, mark / reset (unsupported), transferTo. A cbuf is a
-   mutable array (aset); a character stored in one is a char (UP1 A1: its own value class)." {:vs/lang true}
+   mutable array (aset); a character stored in one is a char (UP1 A1: its own value class)."
   (:require [vs.interop :as i]
             [java.io.IOException]
             [java.nio.charset.Charset :as cs]))

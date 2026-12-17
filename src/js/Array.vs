@@ -5,7 +5,7 @@
    (push, pop, shift, unshift, splice) replace it, so every alias sees the change, as in JavaScript; every method that
    answers a new array answers a fresh one. The core's own fixed arrays (make-array, int-array …) answer the same reads
    and their in-place writes; growing one is still the TypeError naming the method. A callback is called with the
-   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness." {:vs/lang true}
+   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness."
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
@@ -17,8 +17,14 @@
   [a v]
   (if (grows? a) (j/arr-reset! a v) (do (doseq [i (range (count v))] (aset a i (nth v i))) a)))
 
+(defn- to-index
+  "JavaScript's ToIntegerOrInfinity of v as a long: NaN 0, past ±(2^53 - 1) clamped there, else truncated"
+  [v]
+  (let [x (j/to-number v)]
+    (cond (j/nan? x) 0 (> x 9007199254740991) 9007199254740991 (< x -9007199254740991) -9007199254740991 :else (long x))))
+
 (defn- rel [v n dflt]
-  (let [k (cond (nil? v) dflt (j/nan? (j/to-number v)) 0 :else (int (j/to-number v)))
+  (let [k (if (nil? v) dflt (to-index v))
         k (if (< k 0) (+ n k) k)]
     (if (< k 0) 0 (if (> k n) n k))))
 
@@ -48,10 +54,10 @@
 
 (def proto-methods
   {"indexOf" (fn [a & r] (let [x (arg r 0) from (rel (arg r 1) (len a) 0)]
-                           (loop [i from] (cond (>= i (len a)) -1 (= (nth (items a) i) x) i :else (recur (inc i))))))
+                           (loop [i from] (cond (>= i (len a)) -1 (j/strict-eq? (nth (items a) i) x) i :else (recur (inc i))))))
    "lastIndexOf" (fn [a & r] (let [x (arg r 0) from (if (nil? (arg r 1)) (dec (len a)) (min (dec (len a)) (rel (arg r 1) (len a) 0)))]
-                               (loop [i from] (cond (< i 0) -1 (= (nth (items a) i) x) i :else (recur (dec i))))))
-   "includes" (fn [a & r] (let [x (arg r 0)] (boolean (some (fn [y] (or (= x y) (and (j/nan? x) (j/nan? y)))) (items a)))))
+                               (loop [i from] (cond (< i 0) -1 (j/strict-eq? (nth (items a) i) x) i :else (recur (dec i))))))
+   "includes" (fn [a & r] (let [x (arg r 0)] (boolean (some (fn [y] (or (j/strict-eq? x y) (and (j/nan? x) (j/nan? y)))) (items a)))))
    "join" (fn [a & r] (join-array (items a) (arg r 0)))
    "toString" (fn [a] (join-array (items a) ","))
    "slice" (fn [a & r] (let [n (len a) b (rel (arg r 0) n 0) e (rel (arg r 1) n n)]
@@ -77,7 +83,7 @@
    "sort" (fn [a & r] (sort-in-place! a (arg r 0)))
    "fill" (fn [a x & r] (let [n (len a) b (rel (arg r 0) n 0) e (rel (arg r 1) n n) v (items a)]
                           (put-all! a (vec (concat (subvec (vec v) 0 b) (repeat (- e b) x) (subvec (vec v) e n))))))
-   "at" (fn [a & r] (let [n (len a) k (int (j/to-number (arg r 0))) k (if (< k 0) (+ n k) k)] (if (and (>= k 0) (< k n)) (nth (items a) k) nil)))
+   "at" (fn [a & r] (let [n (len a) k (to-index (arg r 0)) k (if (< k 0) (+ n k) k)] (if (and (>= k 0) (< k n)) (nth (items a) k) nil)))
    "keys" (fn [a] (j/array-of (range (len a))))
    "entries" (fn [a] (j/array-of (mapi (fn [i x] (j/array-of [i x])) (items a))))
    ;; the length-changing methods: a growable array's vector replaced (each answers as JavaScript's does)
@@ -90,7 +96,7 @@
                          (growth! "shift")))
    "unshift" (fn [a & xs] (if (grows? a) (do (j/arr-reset! a (into (vec xs) (items a))) (len a)) (growth! "unshift")))
    "splice" (fn [a & r] (let [n (len a) b (rel (arg r 0) n 0)
-                              del (if (< (count r) 2) (- n b) (max 0 (min (- n b) (int (j/to-number (arg r 1))))))
+                              del (if (< (count r) 2) (- n b) (max 0 (min (- n b) (to-index (arg r 1)))))
                               ins (vec (drop 2 r))
                               v (vec (items a))
                               removed (j/array-of (subvec v b (+ b del)))]

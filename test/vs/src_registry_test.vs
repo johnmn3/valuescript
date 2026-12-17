@@ -154,7 +154,7 @@
          ;; elements of its list. `after` follows the node; `before` goes above the comment lines sitting directly over it;
          ;; the new lines take the node's indentation where the formatter keeps the list's layout (a comment first: boot.vs's)
          (fresh! [["mod.vs"
-                   (str "(ns test.mod {:vs/lang true})\n\n(def module-form\n  '(wasm/module\n"
+                   (str "(ns test.mod)\n\n(def module-form\n  '(wasm/module\n"
                         "     ;; f's note\n     (wasm/defn- f [x]\n       (wasm/+ x 1))\n"
                         "     ;; h's note\n     (wasm/defn h []\n       0)))\n")]])
          (let [reg (api/make-registry {:cwd root})
@@ -204,7 +204,7 @@
          ;; a path replace inside a quoted list the formatter leaves as it stands (a comment first, as boot.vs's module-form):
          ;; the new node's continuation lines take the old node's indentation, not the column-0 layout they were written in
          (fresh! [["mod.vs"
-                   (str "(ns test.mod {:vs/lang true})\n\n(def module-form\n  '(wasm/module\n"
+                   (str "(ns test.mod)\n\n(def module-form\n  '(wasm/module\n"
                         "     ;; f's note\n     (wasm/defn- f [x]\n       (wasm/+ x 1))\n"
                         "     (wasm/defn h []\n       0)))\n")]])
          (let [reg (api/make-registry {:cwd root})
@@ -225,7 +225,7 @@
          ;; over the node — whole-line comments (a comment after a form on its line is that form's). A new source
          ;; without comments leaves the lines over the node as they are; insert! before goes above the same run
          (fresh! [["mod.vs"
-                   (str "(ns test.mod {:vs/lang true})\n\n(def module-form\n  '(wasm/module\n"
+                   (str "(ns test.mod)\n\n(def module-form\n  '(wasm/module\n"
                         "     ;; the module\n     (wasm/defn a []\n       1)\n\n"
                         "     ;; the section\n     (wasm/defn h []\n       0)  ;; h's tail\n"
                         "     ;; f's note,\n     ;; two lines\n     (wasm/defn- f [x]\n       (wasm/+ x 1))))\n")]])

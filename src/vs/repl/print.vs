@@ -19,7 +19,7 @@
    through print-str; with all three bounds nil the text equals print-str's.
 
    No IO, no session: the caller passes the bounds (vs.repl.session `print-opts` reads them from the session — the
-   seam a per-evaluation binding layer would fill instead)." {:vs/lang true})
+   seam a per-evaluation binding layer would fill instead).")
 
 ;; ── the output: pieces under a byte budget ──────────────────────────────────────────────────────────────────
 ;; The walk's state is a vector [parts used full limit] — atoms, not a map: building a small keyword map costs ~95 us
@@ -30,7 +30,7 @@
   "the largest cut <= k of byte string s that does not fall inside a UTF-8 sequence"
   [s k]
   (loop [j k]
-    (if (and (> j 0) (< j (count s)) (let [b (.charCodeAt s j)] (and (>= b 128) (< b 192))))
+    (if (and (> j 0) (< j (vs.core/byte-count s)) (let [b (.charCodeAt s j)] (and (>= b 128) (< b 192))))
       (recur (dec j))
       j)))
 
@@ -42,11 +42,11 @@
   "appends s, or the part of it the budget has room for — then the budget is full and every later emit is nothing"
   [st s]
   (when-not @(nth st 2)
-    (let [lim (nth st 3) used @(nth st 1) n (count s)]
+    (let [lim (nth st 3) used @(nth st 1) n (vs.core/byte-count s)]
       (if (or (nil? lim) (<= (+ used n) lim))
         (do (swap! (nth st 0) conj s) (reset! (nth st 1) (+ used n)))
         (let [k (utf8-floor s (max 0 (- lim used)))]
-          (when (> k 0) (swap! (nth st 0) conj (subs s 0 k)))
+          (when (> k 0) (swap! (nth st 0) conj (vs.core/byte-subs s 0 k)))
           (reset! (nth st 1) (+ used k))
           (reset! (nth st 2) true))))))
 
@@ -106,8 +106,8 @@
       (walk st len lvl readably? v)
       [(apply bytes @(nth st 0)) (full? st)])
     (let [t (if (false? readably?) (print-str v) (pr-str v))]
-      (if (and limit (> (count t) limit))
-        [(subs t 0 (utf8-floor t limit)) true]
+      (if (and limit (> (vs.core/byte-count t) limit))
+        [(vs.core/byte-subs t 0 (utf8-floor t limit)) true]
         [t false]))))
 
 (defn render

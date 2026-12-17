@@ -50,7 +50,7 @@
 ;; builders, the hash buffer, sha256) exist so the wasm leg can run them
 ;; without any host bridge.
 
-(ns vs.ir {:vs/lang true})
+(ns vs.ir)
 
 ;; ── smoke-ir ─────────────────────────────────────────────────────
 ;;
@@ -955,12 +955,21 @@
 (defn ir-hashbuf-len [buf] (.-length buf))
 
 ;; ── sha256, native (arithmetic, no host call) ─────────────────────────
-;; FIPS 180-4. Every add is wrapped to i32 by `-ir-wrap32`, which is
-;; ARITHMETIC (the kernel's bit ops box each operand into an INT32
-;; block, so an out-of-range sum must never reach one); the addends are
-;; i32 each and at most five of them, so the double sum is exact. The padded message is READ, never built:
-;; `-ir-hb-byte` answers byte i of the padded stream from the raw byte
-;; string, so no second buffer exists.
+;; FIPS 180-4, over 32-bit words held as SIGNED i32 values in longs. Every add is wrapped to i32 by `-ir-wrap32`;
+;; the addends are i32 each and at most five of them, so the long sum is exact. A long's bit ops are 64-bit (type-system
+;; unit N): `and` `or` `xor` of sign-extended words stay sign-extended, so only a word read unsigned (`>>>`, -ir-u32)
+;; and a word assembled or shifted past bit 31 (-ir-i32) need the two helpers below. The padded message is READ, never
+;; built: `-ir-hb-byte` answers byte i of the padded stream from the raw byte string, so no second buffer exists.
+
+(defn -ir-i32
+  "v's low 32 bits as a signed i32 (JavaScript's ToInt32 of an integer) — two 64-bit shifts, no wide literal"
+  [v]
+  (bit-shift-right (bit-shift-left v 32) 32))
+
+(defn -ir-u32
+  "v's low 32 bits read unsigned, 0 … 2^32 - 1 (JavaScript's `v >>> 0`)"
+  [v]
+  (unsigned-bit-shift-right (bit-shift-left v 32) 32))
 
 (defn -ir-pad-len
   "the SHA-256 padded length of an n-byte message: ceil((n+9)/64)*64."
@@ -995,40 +1004,24 @@
   "big-endian word j of the 64-byte block at `base`."
   [buf n base j]
   (let [p (+ base (bit-shift-left j 2))]
-    (bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n p) 255) 24)
-            (bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 1)) 255) 16)
-                    (bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 2)) 255) 8)
-                            (bit-and (-ir-hb-byte buf n (+ p 3)) 255))))))
+    (-ir-i32
+      (bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n p) 255) 24)
+              (bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 1)) 255) 16)
+                      (bit-or (bit-shift-left (bit-and (-ir-hb-byte buf n (+ p 2)) 255) 8)
+                              (bit-and (-ir-hb-byte buf n (+ p 3)) 255)))))))
 
 (defn -ir-wrap32
-  "x, an exact integer with |x| < 2^53, reduced mod 2^32 to a SIGNED
-   i32 — by ARITHMETIC only. The bit ops are the kernel's
-   `runtime_bit_*`, which box each operand into an INT32 block, so a
-   sum outside the i32 range must never reach one; the round sums here
-   are up to five i32 addends (|x| < 2^35), which this loop brings home
-   in at most five steps."
+  "x, an exact integer (a long: the round sums are up to five i32 addends, |x| < 2^35), reduced mod 2^32 to a
+   SIGNED i32 (type-system unit N, N.6: the old body reduced it by f64 arithmetic, because the marked model's bit
+   ops boxed each operand into an INT32 block; a long's bit ops are 64-bit, so the reduction is -ir-i32's)"
   [x]
-  ;; 2^32 and 2^31 are spelled as PRODUCTS: an integer literal beyond the
-  ;; i32 slot lowers through the runtime-built LIT_NUMSTR arm — the one
-  ;; literal ctor the js-emit does not inline (ir.vs vs-emit-literal's
-  ;; `wide-int` row) — and MEASURED here, a wide-int
-  ;; literal in this file makes the compiler return NO MODULE for
-  ;; ir.vs (`[seed-vscache] js-emit returned no module for ir.vs`).
-  ;; y is an f64 LOCAL — `(+ x 0.0)` reads the incoming box kind-aware — and the
-  ;; sign test compares against 0.0, so the hostless emit compares every test as f64. With `(< y 0)`
-  ;; the emitted body took the INT literal's type: f64.load → i32.trunc_f64_s → i32.lt_s, a trap for a
-  ;; round sum ≥ 2^31 (measured: every closure CID died at program/uzp < -ir-wrap32 < -ir-sha256-hex).
-  (let [two32 (* 65536 65536)
-        two31 (* 65536 32768)]
-    (loop [y (+ x 0.0)]
-      (cond
-        (< y 0.0)    (recur (+ y two32))
-        (>= y two32) (recur (- y two32))
-        (>= y two31) (- y two32)
-        :else        y))))
+  (-ir-i32 x))
 
-(defn -ir-rotr [x k]
-  (bit-or (unsigned-bit-shift-right x k) (bit-shift-left x (- 32 k))))
+(defn -ir-rotr
+  "x (a signed i32) rotated right by k (1 … 31) within 32 bits, answered as a signed i32 — JavaScript's
+   `(x >>> k) | (x << (32 - k))`, which the marked model computed in 32 bits"
+  [x k]
+  (-ir-i32 (bit-or (unsigned-bit-shift-right (-ir-u32 x) k) (bit-shift-left x (- 32 k)))))
 
 (defn -ir-hb-k [i]
   (cond
@@ -1111,9 +1104,9 @@
                 mj (bit-xor (bit-xor (bit-and a b) (bit-and a c)) (bit-and b c))
                 t2 (-ir-wrap32 (+ s0 mj))
                 q0 (bit-xor (bit-xor (-ir-rotr w1 7) (-ir-rotr w1 18))
-                            (unsigned-bit-shift-right w1 3))
+                            (unsigned-bit-shift-right (-ir-u32 w1) 3))
                 q1 (bit-xor (bit-xor (-ir-rotr w14 17) (-ir-rotr w14 19))
-                            (unsigned-bit-shift-right w14 10))
+                            (unsigned-bit-shift-right (-ir-u32 w14) 10))
                 nw (-ir-wrap32 (+ (+ (+ w0 q0) w9) q1))]
             (recur blk (+ i 1)
                    w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 nw

@@ -1,7 +1,7 @@
 (ns clojure.lang.LazySeq
   "clojure.lang.LazySeq — the class of every ValueScript seq that is not a list (vs.interop/class-name-of), with
    Clojure 1.12's supers (UP1 A6a; contract test/up1-conformance/A6-CONTRACT.md). Its methods are the ISeq
-   methods clojure.lang.ASeq's file registers on it." {:vs/lang true}
+   methods clojure.lang.ASeq's file registers on it."
   (:require [vs.interop :as i]
             [clojure.lang.PersistentList]
             [clojure.lang.PersistentVector :as pv]))

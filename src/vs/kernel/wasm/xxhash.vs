@@ -28,7 +28,7 @@
 ;; shows up in a hot-path profile.
 ;;
 
-(ns vs.kernel.wasm.xxhash {:vs/lang true})
+(ns vs.kernel.wasm.xxhash)
 
 (def body
   '[

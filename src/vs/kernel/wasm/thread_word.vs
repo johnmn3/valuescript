@@ -38,7 +38,7 @@
 ;;
 ;; Spliced LAST into kernel.vs (after hmemo.vs), so every existing function and global keeps its index.
 
-(ns vs.kernel.wasm.thread-word {:vs/lang true})
+(ns vs.kernel.wasm.thread-word)
 
 (def body
   '[

@@ -18,7 +18,7 @@
    - scale / unscaledValue / setScale / precision: they read the kernel's bd_scale / bd_u, which no
      prog: export reaches from a class file; they land with the kernel export that exposes them.
    floatValue answers (double this): ValueScript has no Float type (register #44), so the double
-   is the closest value the tower holds." {:vs/lang true}
+   is the closest value the tower holds."
   (:require [vs.interop :as i]))
 
 (defn compareTo [this o] (compare this o))

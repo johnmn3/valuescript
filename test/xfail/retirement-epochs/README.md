@@ -93,7 +93,7 @@ Open items by design:
   measured), and `frame_exec.py <builder> <kernel> <runtime> <program-runtime.wat> <closures.wat> [E1..E5]` (M-2: the emitter's frames for
   `binding_holds_exec_proof.vs` — compiled by a builder carrying the emitter — INSTANTIATED and RUN against the real kernel, the real legs
   `leg:r.h` / `leg:r.l`, the real clo1 and the unit rows; E1 B1, E2 B2, E3 M-1 the recur's release order, E4 proof (b), E5 proof (d); bytes and
-  the kernel hold words asserted). `binding_holds_emit.py` gained `binding_holds_shape_proof.vs` (a `{:vs/lang true}` namespace, where the
+  the kernel hold words asserted). `binding_holds_emit.py` gained `binding_holds_shape_proof.vs` (a language namespace then, where the
   call-shape scalar exclusion fires under `compile pair`; the unary `(* x)` identity, N8). `../../wasm-threads/tests/hmark_emit.py` tests
   transform.py's worker-task unit emission with a names file that carries the kernel spelling, and MEASURES that no link's own names do.
 - MF1 round 4 (the round-3 audit's MF-1 MF-2 MF-3 and nits; one root again: a hold is owned by whatever REACHES the value). Red-first pins
@@ -104,7 +104,8 @@ Open items by design:
   `rt-hold-reset`; neither needs a builder) and N3 in E3 (the value a loop returns is unheld by design), `probe_rand.py <kernel> [seeds=30] [steps=150]`
   (3 atoms swapping shared maps / closures / vectors of closures while a form binds page values and closures and the policy churns: held >= 1 and own bytes
   for everything reachable, nothing held at the end). `change-list-round3.txt` / `change-list-round4.txt` are the rule-22 change lists (N2), written before each
-  build. `binding_holds_shape_proof.vs` is the language namespace `vs.hold-shape` (N4: no allow-list row). `../../wasm-threads/tests/hmark_emit.py` now tests the
+  build. `binding_holds_shape_proof.vs` is the namespace `vs.hold-shape` (N4: no allow-list row; since type-system unit N it
+  spells the core's raw operations `vs.core/+` … instead of carrying the language marker). `../../wasm-threads/tests/hmark_emit.py` now tests the
   program-row lookup (`program/prog:vs.core/rt-unit-begin` / `rt-unit-end`) and the kernel-spelling fallback.
 - Round 5 (the deferred retirement queue; the ruling of 2026-10-14, ledger 2:05 PM ET item 2). `rq_direct.py <kernel> [rqa rqb rqc rqs rqh rqd rql rqe rqm rqp rqf]`
   (kernel-direct; red-first on the unified kernel e5421865…, `change-list-round5.txt` + its AMENDMENT 1 are the rule-22 lists): (a) `rqa` a collection stored as a map value is freed when

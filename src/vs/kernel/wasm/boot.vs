@@ -2,7 +2,7 @@
   "The wasm-DSL source of the kernel module `boot` (VS-DSL phase 2): `module-form`, forward-transpiled by
    vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled boot.wat — the gate is
    `scripts/dsl-port-gate boot`. Converted from boot.wat by toolchain/wat-port-gen (vs.wasm.parse/wat->vs-raw,
-   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow." {:vs/lang true})
+   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow.")
 
 
 ;; boot.wat — the in-module `_start` boot driver of valuescript.wasm: argv,
@@ -8226,7 +8226,7 @@
      (wasm/defn- lk_prog {:return :none} [L m len form def store]
        (wasm/let [e 0 p 0 q 0 sid 0 sz 0 n 0 i 0 tmap 0 fmap 0 nimp 0 ndef 0 k 0 t 0 ml 0 mp 0 nl 0 np 0 kb 0
                   kl 0 fi 0 ptys 0 base 0 x 0 lab 0 labl 0 sE 0 sC 0 sF 0 sI 0 sT 0 ent 0 bl 0 bp 0 j 0 lr 0
-                  bk 0 bv 0 snp 0 snl 0 je -1 inf 0 nk 0 kh 0 a 0 cq 0]
+                  bk 0 bv 0 snp 0 snl 0 je -1 inf 0 nk 0 kh 0 a 0 cq 0 mk 0]
          ;; the leg row's binding
          (wasm/set! e (wasm/+ m len))
          (wasm/set! p (wasm/+ m 8))
@@ -8543,8 +8543,46 @@
                      :offset 8)
                    (wasm/when store (wasm/drop (lk_note L store)))
                    (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 72) 1) :offset 72))))
+             ;; THE LAZY DEF ROOT's export `$meta` (unit N; the coordinator, 2026-12-12 7:46 AM ET: register at load) ->
+             ;; one more entry, run as a value def's store is: `key · call $meta · call d.s · drop`. `$meta` (() -> i32,
+             ;; vs.jit.wasm-builder meta-finish!) answers the def's printed metadata leaf; the key is the def's private
+             ;; name 0x01 "mt" + name ($lk_mtkey), which core.vs prog-h-var-meta reads with rt-var-find when the var has
+             ;; no metadata. The def's name is its def word (a fn def) or its store leaf (a value def; a fn def's store
+             ;; word is a flag, 1 to 3). vs.jit.runtime-abi def-module-for arms `$meta` for a def root only, so a form
+             ;; with neither word has none. Every link reaches here: a program's, a pair's, and THE SESSION's delta
+             ;; ($lk_delta's driver runs the same entries)
+             (wasm/when (wasm/bit-and (wasm/bit-and (wasm/zero? k) (wasm/= nl 5))
+                          (wasm/bit-and (wasm/= (wasm/i32-load np) 1952804132)   ;; "$met"
+                            (wasm/= (wasm/i32-load8-u np :offset 4) 97)))   ;; "a"
+               (wasm/set! mk (wasm/if def def (wasm/select store 0 (wasm/>u store 65535))))
+               (wasm/when mk
+                 (wasm/when (wasm/>=u (wasm/i32-load L :offset 72) 32768) (die 118))   ;; cap: $link's entries table
+                 (wasm/set! mk (lk_mtkey L mk))
+                 (wasm/i32-store
+                   (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl (wasm/i32-load L :offset 72) 4))
+                   (wasm/i32-load (wasm/+ fmap (wasm/shl x 2))))
+                 (wasm/i32-store
+                   (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl (wasm/i32-load L :offset 72) 4)) form
+                   :offset 4)
+                 (wasm/i32-store
+                   (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl (wasm/i32-load L :offset 72) 4)) mk
+                   :offset 8)
+                 (wasm/drop (lk_note L mk))
+                 (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 72) 1) :offset 72)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
+     ;; THE LAZY DEF ROOT's key (unit N): def leaf $v's private name 0x01 "mt" + its text, as $lk_isva's 0x01 "va" + N,
+     ;; interned (kernel string_intern, as THE INSTALL interns a bundle's leaves) -> its leaf. The bytes are written in
+     ;; the link's own allocation ($lk_alloc), as every table of this link is, and copied by the intern
+     (wasm/defn- lk_mtkey {:raw-memory true} [L v]
+       (wasm/let [n 0 p 0]
+         (wasm/set! n (wasm/i32-load v :offset 16))
+         (wasm/set! p (lk_alloc L (wasm/+ n 3)))
+         (wasm/i32-store8 p 1)
+         (wasm/i32-store8 p 109 :offset 1)   ;; m
+         (wasm/i32-store8 p 116 :offset 2)   ;; t
+         (wasm/memory-copy (wasm/+ p 3) (wasm/+ v 24) n)
+         (kernel/string_intern p (wasm/+ n 3))))
      ;; the program's leaves (its K-list) that name one of the compiler's twelve namespaces by a qualified key, when the template
      ;; is the core (its `link.main` is `core.main`) — the core does not carry them (§5.10) — or, over any template, when no row
      ;; serves the key (a member, a closure, an override, a ground or a var row): 0 over the builder
@@ -15148,7 +15186,7 @@
      ;; word `ovfthrow` of this builder's `compile` and `session` command lines (src/vs/main/build.vs ovf-words), and
      ;; nothing else carries it: no environment variable, no request op, no form of the program's text. The first build
      ;; (N.2 pair 1) read the mode from a form, (--vs-long-overflow "throw"), wherever the analyzer met it, so any source
-     ;; file could put itself in throw mode — a per-file semantics marker, the shape of {:vs/lang true}; the analyzer now
+     ;; file could put itself in throw mode — a per-file semantics marker like the retired lang one; the analyzer now
      ;; refuses that form (analyzer.vs ovf-refuse!). The word sets the Var 01 "ovf" (ovf_mark) once, after boot-init and
      ;; before the first form is read; program-runtime's `__vs-long-overflow-throw?` row answers it to the analyzer
      ;; (ovf-throw?). So one process compiles under one mode, and THE SESSION's per-definition cache (ses_hit), which

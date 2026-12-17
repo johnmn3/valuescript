@@ -44,7 +44,7 @@
 ;;
 ;; Every symbol is `ec_` / `EC_` prefixed for kernel.vs's flat splice namespace.
 
-(ns vs.kernel.wasm.eve-core {:vs/lang true})
+(ns vs.kernel.wasm.eve-core)
 
 (def body
   '[

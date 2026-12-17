@@ -94,7 +94,7 @@
 ;; (invariant B). Details at the block-header helpers, seal_block, the vec
 ;; leaf digest and slot_store below.
 
-(ns vs.kernel.wasm.eve {:vs/lang true})
+(ns vs.kernel.wasm.eve)
 
 (def body
   '[

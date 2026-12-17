@@ -1,7 +1,7 @@
 (ns java.util.concurrent.ForkJoinTask
   "java.util.concurrent.ForkJoinTask — the statics and methods clojure.core.reducers' fold calls (K6: next.jdbc requires
    clojure.core.reducers). A task is its fn, run once where it is joined or invoked: fork schedules nothing, so a fold
-   over this pool is its serial reduction, with the same answer. Labeled distance: no work stealing." {:vs/lang true}
+   over this pool is its serial reduction, with the same answer. Labeled distance: no work stealing."
   (:require [vs.interop :as i]))
 
 (defn -run-task [task]

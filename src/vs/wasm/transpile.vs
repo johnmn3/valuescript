@@ -42,7 +42,7 @@
      (wasm/const NAME n)                   module form: a compile-time
                                            integer — every NAME in a defn is
                                            read as the literal n (a body
-                                           value, an :offset); emits nothing" {:vs/lang true}
+                                           value, an :offset); emits nothing"
   (:require [clojure.string :as str]
             [vs.wasm.types :as t]))
 
@@ -512,10 +512,10 @@
 (defn- unknown-field-kind
   "The kind of a module field a reader kept as its WAT — the head of `(<kind> …)` — or \"\"."
   [text]
-  (let [n (count text)
+  (let [n (.-length text)
         a (loop [i 0] (if (and (< i n) (not= (.charCodeAt text i) 40)) (recur (inc i)) (inc i)))
         e (loop [i a] (if (and (< i n) (let [c (.charCodeAt text i)] (or (and (>= c 97) (<= c 122)) (= c 95)))) (recur (inc i)) i))]
-    (if (< a n) (subs text a e) "")))
+    (if (< a n) (.slice text a e) "")))
 
 (defn- parse-unknown-field
   "(wasm/unknown-op \"<WAT>\") at module level — a field a reader kept as its WAT, printed where fields of its kind
@@ -3737,7 +3737,7 @@
          (cond
            (contains? #{:i32 :i64} ty) (let [v (:value init-ast)]
                                          (or (= 0 v) (= "0" v)))
-           (contains? #{:f32 :f64} ty) (= 0.0 (:value init-ast))
+           (contains? #{:f32 :f64} ty) (let [v (:value init-ast)] (and (number? v) (zero? v)))
            :else false))))
 
 (defmethod emit :let [node ctx]

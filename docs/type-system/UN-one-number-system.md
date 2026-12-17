@@ -182,7 +182,7 @@ differs, and each difference is named D1–D7 below.
 | bits of a double | `(bit-or 1.0 0)` | IllegalArgumentException "bit operation not supported for: class java.lang.Double" | no i64 op over an f64 |
 | `=` `==` | `(= 1 1.0)` `(== 1 1.0)` `(= 1 1N)` `(= 1/2 0.5)` `(== 1/2 0.5)` `(= ##NaN ##NaN)` `(= 0.0 -0.0)` | false · true · true · false · true · false · true | categories |
 | compare | `(compare 1 1.0)` · `(compare 1 2.5)` | 0 · -1 | |
-| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | -1774424801 · 346363421 · -1774424801 · 1205562860 · -1325173453; NOT the JVM's (D7): its Murmur3 answers 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | no instruction; the language's `hash` is eve's wide hash folded to int32 (Merkle Phase 2 §1b). Restated 2026-12-14 (C's ruling, 2:38 PM ET): the row read Murmur3, an answer no pair gave |
+| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | -1774424801 · 346363421 · -1774424801 · 1205562860 · -1325173453 (eve's scheme, D7); NOT the JVM's: its Murmur3 answers 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | no instruction; the language's `hash` is eve's wide hash folded to int32 (Merkle Phase 2 §1b). Restated by the coordinator 2026-12-12 4:28 AM ET (L2) and 2026-12-14 2:38 PM ET (L1): the row read Murmur3, an answer no pair gave |
 | classes | `(integer? 1.0)` · `(float? 1.0)` | false · true | |
 | printing | `(str 1.0)` `(str 5000000.0)` `(str 1e21)` `(str 1.0E-5)` `(str 0.1)` `(pr-str 1/3)` `(str 9223372036854775807)` | "1.0" · "5000000.0" · "1.0E21" · "1.0E-5" · "0.1" · "1/3" · "9223372036854775807" | |
 | strings (chars) | `(count "héllo")` `(subs "héllo" 1 3)` `(count "𝄞")` `(nth "héllo" 1)` | 5 · "él" · 2 · \é | |
@@ -209,13 +209,15 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
   cast.
 - **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
   The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
-- **D7** `hash` is eve's wide hash folded to int32 (program_runtime.vs, "Merkle Phase 2: eve's hash scheme, plan §1b —
-  Murmur3 retired from program values"); the JVM's is Murmur3. `(hash 1)` is -1774424801 where the JVM answers
+- **D7** `hash` is eve's wide hash, not the JVM's Murmur3: xxh3-128 of the value's canonical eve.codec bytes, folded to
+  32 bits (`program_runtime.vs` `$hash_raw`, "Merkle Phase 2: eve's hash scheme, plan §1b — Murmur3 retired from
+  program values"). It stands by the standing ruling `core.vs` cites ("Yes, eve hashes", stream 8, 2026-11-23), applied
+  to this table by the coordinator on L2 (2026-12-12, 4:28 AM ET) and again on L1 (2026-12-14, 2:38 PM ET; L1 asked a
+  question the ruling and L2 already answered, §9 "L1's pair #4"). `(hash 1)` is -1774424801 where the JVM's is
   1392991556. The hasheq contract holds: numbers that are `=` hash equal (`(hash 1)` = `(hash 1N)`), and a Long and a
-  Double of one value, which are not `=`, hash apart. Content addressing and every HAMT's layout ride on eve's hash, so
-  this is the standing ruling applied, not a new decision (C, 2026-12-14 2:38 PM ET). A `--vs-java` namespace gets
-  Java's hash for a Java object (vs.interop/java-hash). Before 2026-12-14 the row here read Murmur3, an answer no pair
-  gave (§9, "L1's pair #4", the correction).
+  Double of one value, which are not `=`, hash apart. Content addressing and every HAMT's layout ride on eve's hash. A
+  `--vs-java` namespace gets Java's hash for a Java object (vs.interop/java-hash). Before 2026-12-12 the row here read
+  Murmur3, an answer no pair gave (§9: N.5's finding, and "L1's pair #4", the correction).
 
 Code that wants bytes calls a byte function by name (§2.3). Nothing else in the language reads bytes from `count`,
 `subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
@@ -651,12 +653,14 @@ No file carries the marker; the text is built at run time where a test must name
 
 | file | gap | deftests | green at |
 | --- | --- | --- | --- |
-| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-eves` (D7, restated 2026-12-14) · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins), but for `hash`, which held on no pair (CORRECTION 2026-12-14, §9 "L1's pair #4"; restated as D7) |
+| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-eves` (D7, restated 2026-12-12 on L2 and 2026-12-14 on L1) · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins), but for `hash`, which held on no pair (§9: N.5's finding, 2026-12-12; the CORRECTION of 2026-12-14, "L1's pair #4"; restated as D7) |
 | `un_no_marker_test.vs` | TS-UN.2 | `the-index-is-readable` (version 2) · `no-source-file-carries-the-marker` (every tracked `.vs .clj .cljc .cljs .edn .py .sh`, and every tracked file without an extension under `scripts/ toolchain/ bin/ test/`, `records/` skipped; the list read from `.git/index`) · `docs-outside-the-plan-do-not-name-it` · `the-front-seed-does-not-carry-it` · `the-ns-marker-tests-are-retired` | N.6 |
 | `un_one_path_test.vs` | TS-UN.3 | `a-keyed-ns-routes-numbers-as-a-plain-one` (`num-core-name`, `num-full-name`) · `…-routes-strings-as-a-plain-one` (`text-core-name`, `subs-call-name`) · `a-keyed-ns-reads-literals-as-a-plain-one` (`quote-num-kind`, `num-literal-node`'s kind) · `…-checks-arities-and-keeps-def-meta` · `the-marker-readers-are-gone` (source text of analyzer.vs / analyzer_scope.vs) · `semantics-md-has-one-model` | N.6 |
 | `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `each-mode-on-the-fast-path` (the wrapped long, or the throw, from a typed loop) · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
 | `un_rows_test.vs` | TS-UN.7 | `the-row-file-names-every-operation` (§2.7's 17 names in `num_rows.clj`) · `the-row-file-prints-its-mode` · `bench-and-test-take-the-mode` (the `--long-overflow` spec on `compile`, `test`, `run`, `-e`, `bench` in `src/vs/main.vs` and `help.vs`) | N.0 |
 | `un_mode_test.vs` | TS-UN.9 | `the-mode-is-a-compile-option-not-a-switch` (no `VS_*` overflow name in `guest-env-args` / `guest-switches`; the spec in `src/vs/main.vs`) · `the-compile-key-carries-the-mode` (`compile-cache-key`'s flags) · `the-library-stream-key-carries-it` · `the-incremental-run-key-carries-it` · `a-throw-record-differs-in-its-digest` (two record texts, the same but for `overflow throw`, give two `vs.toolchain.session/record-digest`s; the line is not in `provenance`) · `a-record-of-the-other-mode-is-stale` (`partition-set` source) · `the-e-entry-never-serves-an-option` (vs.c `eval_slot` accepts only `-q` after the form) · `the-session-word-exists` (boot.vs `ovfthrow`) | N.2 |
+| `un_lazy_cost_test.vs` | none (L2's lazy def root, its fifth condition: the coordinator, 2026-12-14 11:38 AM ET) | `a-def-without-a-claim-goes-lazy` · `the-same-def-claiming-a-cost-stays-eager` (the claim on the name, in the attribute map, and a pin without it) · `the-rule-says-why` (analyzer.vs's rule carries the condition and its reason) | L2 |
+| `un_carry_qualify_test.vs` | none (unit 7's carry under Q2, the L2 merge with main `7a1a33a5e97`) | `a-sibling-is-spelled-qualified-where-it-is-read` · `every-other-spelling-is-kept` (a string, the three quotes, a character literal, a longer word, another namespace's; an escaped quote in a string) · `the-copy-names-its-siblings-qualified-and-declares-nothing` · `the-value-defs-carry-no-declare` | L2 |
 
 **Both modes.** `un_semantics_test.vs` and `un_alloc_test.vs` run twice: `bin/vs test <file>` and `bin/vs test
 --long-overflow throw <file>`; each row that the mode changes reads `(vs.core/long-overflow-mode)` and pins that mode's
@@ -721,13 +725,22 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
    model, not a dialect.
 2. **`declare` in the corpus.** A marked ns's `declare` makes no var (`vs-declare-lang`, analyzer.vs 2031-2041: 2,606
    names declared in the corpus; 488 of core.vs's name rows the link serves without a def; with vars, `(println "hi")`
-   linked 498,417 B against 291,695 B). **Recommend:** keep Clojure's `declare` everywhere; the analyzer resolves a
-   link-served name from the link's own registry (the `;;@arity` rows) with no declare, and those 488 declares are
-   deleted from core.vs in N.6. The `println` link size is the gate (no growth).
+   linked 498,417 B against 291,695 B). **Ruled** (C, 2026-12-12 4:53 AM ET, option (a) of §N.6 item 2): keep
+   Clojure's `declare` everywhere. A name the link serves with no def (a ground row, a kernel export, a HOST arm, a
+   name-throwing stub) is spelled qualified, `<ns>/<name>`, at each use: the qualified arm makes the var node the
+   declare made, with no declare and no kernel change. A `__vs` name stays bare: `unresolved-served?` serves it by its
+   tail. The declares go in the same commit as their sites: 595 names (core.vs 555, analyzer.vs 25, jit_wasm.vs 6,
+   analyzer_scope.vs 4, backend.vs 3, runtime_abi.vs 2) and 13,350 sites spelled. The first draft resolved them "from
+   the link's own registry (the `;;@arity` rows)": measured, 0 of core's 555 are `;;@arity` rows, and analysis cannot
+   query the registry. The rewrite's gate: every rewritten form compiles to the same module bytes. The `println` link
+   size is L2's gate (no growth).
 3. **Def metadata** (`user-def-meta?`, analyzer.vs 1962-1979): a marked ns's defs carry none, because a program that
-   linked a shim namespace paid for each (c0343 124 → 248 ms). **Recommend:** every def gets Clojure's metadata, built
-   lazily from the record when `meta` asks for it (`core.vs`'s `meta` already builds `{:ns :name}` from the name, per
-   analyzer.vs's comment at 1973-1974; NOT VERIFIED in core.vs), so no program pays at load; the c0343 row is the gate.
+   linked a shim namespace paid for each (c0343 124 → 248 ms). **Ruled** (C, 2026-12-12 4:53 AM ET): eager in every
+   namespace. `user-def-meta?` answers true for every named namespace, as a program's defs get metadata today, and its
+   other readers (the literal duplicate-key refusal, metadata on quoted data, `opt-allow-unresolved-ns?`, VS_TUPLE's
+   two opt-ins) take the program behaviour with it. c0343 is measured at L2 as the gate; if it grows, the lazy builder
+   is part of L2, fixed there. (Measured in core.vs: `prog-h-var-meta` builds only `{:ns :name}` lazily, plus the
+   clojure.* doc table; there is no lazy builder of `:arglists` or `:doc` today.)
 4. **The Java string arms and THE DOOR** (analyzer.vs 4966, 5228, 20495-20514): after the move they apply in every
    non-`vs.` namespace (`java-lowering?`, 20142, tests the `vs.` prefix, not the marker). The shims under `src/java`,
    `src/js`, `src/goog` spell byte-indexed `.indexOf` / `.substring` today. **Recommend:** those sites move to the byte
@@ -1596,6 +1609,1013 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   rewrites are checked under L1's table and spelled with N.1's byte functions, which reach a program only through that
   pair, and a source edit committed now would ride into the pair's frozen change list.
 
+### N.4, 2026-12-12 (commits 12:34 AM – 3:00 AM ET): the non-corpus files, written on `ts/unit-n-n4`, NOT VERIFIED
+
+- **Where, and why now.** N.3's last line above ("N.4 and N.5 start once L1's pair stands") is superseded by the
+  coordinator's 12:15 AM and 12:30 AM ET rulings (mailbox `out/un.md`). The rewrites are written while the pair waits,
+  on `ts/unit-n-n4`, a lane branch off `ts/unit-n` (`fe9c73c89`), pushed and **not** merged into L1's frozen change
+  list. They are checked on L1's pair the moment it stands. Until then every commit is "written, NOT VERIFIED": the
+  byte functions (`vs.core/byte-count`, `byte-subs`, `byte-index-of`, `byte-last-index-of`, `vs.core/byte`) are N.1
+  vocabulary, and no engine carries them before that pair. Tier 1 is GREEN on every commit.
+- **The measure.** Tracked files that spell `:vs/lang` (`git grep -l ':vs/lang' | wc -l`): **750** at
+  `origin/ts/unit-n` `fe9c73c89`, **143** at `ea6b30f0d`, **142** with this entry (the modc-vs README leaves with
+  it). None added.
+- **The commits, by step** (each message names its files, its defects and its answer changes):
+  - N.4.1 `src/vs` libraries: `6817a53d5` … `f7b7d5387` (batches 1–23), `20bf8fc05` (the correction below),
+    `dfb8640f4` (src_api; a deftest for the 3-arg byte-index-of), `1a5d102bb` `c0a841191` `0a8b63d7a` `ea6b30f0d`
+    (batches 33–36: base/bin, browser-loader, cljs/string, interop, cljs, four comments).
+  - N.4.2 `toolchain/*.vs`: `1910f43ec` … `7d898f0b3` (batches 1–11).
+  - N.4.3 shims (`src/java`, `src/js`, `src/goog`, `src/clojure`, cljs-thread): `4b7f13158` … `5f5efc0db` (batches
+    1–23).
+  - N.4.4 apps (`src/veil`, `src/edit`, `test/veil`): `83777fce7` (prep) … `59b6419a1` (batches 24–29).
+  - N.4.5 `bazel/rules_vs`, `src/engine`, `vendor`, the image-runner spike: `2e73fd3f0` `f8c57e87b` (batches
+    30–31), and this entry's commit for `src/engine/emit-c/modc-vs/README.md`'s prose.
+  - N.4.6 tests and fixtures: `ff01bea36` (batch 32).
+  - The coordinator's lint fix, cherry-picked: `bab9e174e` (= `69d495b8df0`; check-compiler-lints files a qualified
+    prog row under the plain name, as the link binds it).
+- **The byte contract, kept on purpose.** `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.-length`, `.slice`,
+  `.substring`, `.startsWith` and `.trimStart` are host legs that answer bytes in every namespace
+  (`program_runtime.vs:36`). A module that mixes them with `count` / `subs` keeps its unit through the byte functions,
+  never by staying marked. The modules: js/String, js/RegExp, js/globals encode/decode, goog/string format, veil's
+  and edit's text, term_editor, text_render, decoration, search, highlight, markdown, page, image_jar's zip arithmetic,
+  the cljs parsers, the toolchain's wasm and binary readers, and the census's own spans.
+- **Defects found and fixed at their producers** (read from source, none run; every one answers wrong or throws once
+  the namespace is unmarked):
+  - Number.toPrecision looped on 0: an `=` over a double was never true → `zero?`.
+  - Date's floor division made Ratios → long floor division. TimeClip added (NaN past 8.64e15), as ES specifies.
+  - goog/math/Long's `-pow2` wrapped at 2^63 → word arithmetic in masks and `unchecked-int`.
+  - Math.imul/clz32 and Number's radix printing leaned on 32-bit bit ops and double `/` → explicit ToInt32 and
+    doubles.
+  - text_render's bare `(byte 27)` is the checked cast unmarked and throws past 127 → `vs.core/byte`.
+  - heightmap's estimate-height `(* n lh)` is a long → `(double n)`. This is the producer behind view_test's
+    `(= 2000.0 …)`.
+  - interop's `-java-hash` wrapped String.hashCode with `(bit-or … 0)`. Unmarked, bit-or on a long does not wrap, so a
+    long string's hash grew past int → `(unchecked-int (+ (* 31 h) c))` per step, as Murmur3's in batch 20.
+  - vs.cljs: `js-truthy?` of 0.0 was true; `to-str` and Number toString printed `5.0` (silent since batch 20,
+    js/Number); `-uint32` of NaN or an infinity answered NaN. Fixed by the new `num->str` (Number::toString) and
+    ToUint32.
+  - The java shims (N.4.3: batch 9's ten files, Random, Charset and the CJK codecs, URI's scanEscape, StrictMath,
+    SimpleDateFormat's `-letter?`): each defect is listed in its commit.
+- **Answer changes, named** (each commit lists its own; the kinds):
+  - Text measured in characters where the marker measured bytes: cljs.string's index-of, last-index-of, capitalize,
+    trim-newline and split; SimpleDateFormat's pattern and parse positions; display caps (REFUSED excerpts, the
+    cohost-boot log line at 300 chars); input's one-key test; ansi's backspace buffer; the writer's write(x, off, len);
+    a JS string's index and length through vs.cljs.
+  - Numbers as Clojure and the JDK print and compare them: `(str 5.0)` is "5.0" (String.valueOf, `-java-to-string`,
+    hiccup); doubleValue and floatValue answer 5.0; a REPL input's `(/ 10 4)` is 5/2, was 2.5 (repl/session's
+    r-div); `-java-hash` of 1.0 is no longer Long's; Long.toNumber returns a double; Date results pass TimeClip.
+  - JavaScript's `===` where the shims test identity: a new `vs.cljs/strict-eq?` serves Array indexOf, lastIndexOf,
+    includes and goog/array (1 finds 1.0). This withdraws batch 19's "goog/array indexOf changes".
+  - Miniature build keys (Engine B keys are digests of fixture bytes; batch 32): app `a0338f80…3c03`, unused
+    `7a083cd9…e0c1`, core unchanged. Re-derived by a control first (the old sources reproduce the old keys exactly),
+    then regenerated by build-starlark over a src-only root (the old sources give the committed tree byte for byte).
+- **Correction `20bf8fc05`.** Batch 2 (`7db33792d`) dropped wasm/types' marker, saying "integer? routes alike". It does
+  not: the two-model probe on `95a011effe3a3f6b` measured `(integer? 1.0)` false unmarked, true marked. The literal
+  inference now tests `(or (integer? form) (== form (long form)))`. transpile.vs and parse.vs, the rest of the kernel
+  emit path, go with N.5: their text emission is measured by the ports' parity checks.
+- **A gap in the census.** Its `eq` class lists `=` / `not=` with a float-literal operand or over a `/` result
+  (`toolchain/num-census.vs:232`). An `=` of a long literal against a value that is a double at run time is
+  syntactically invisible, so `js-truthy?`'s `(= x 0)` and toPrecision's loop were in no work list; reading found
+  them. N.7's re-measure should not read the census's zero as the absence of such sites.
+- **For the coordinator, not fixable on this branch:**
+  - `vendor/cohost/src/cohost/hosts/vs_core_fns.vs` is GENERATED by atom.broker's
+    `docs/vs-cohost/tools/gen-core-fns.py`, which writes the marker. A regeneration puts it back until that generator
+    changes.
+  - Seven tracked files keep the marker as recorded inputs: the five copies under `bazel/rules_vs/docs/evidence/`
+    (sandbox receipts) and `toolchain/fixtures/linktools/src/declared.vs` and `retyped.vs` (oracle inputs pinned in
+    `FIXTURES.sha256`). `un_no_marker_test` scans every tracked file. Asked at the 3:01 AM ET check-in; the
+    recommendation is a declared exemption list in that test, one entry per file with its reason, failing when an
+    entry goes stale.
+- **Front sources [packs].** N.4.1 already moved four front sources (`src/vs/main/front.sources` rows): base/crypto,
+  toolchain/sha256, toolchain/wasm and toolchain/seal (`6817a53d5`, `7db33792d`, `b74e31cb4`, `4243abec0`; told to
+  the coordinator at the mailbox check-in that named them). So N.4's landing needs a front seed and both packs,
+  whatever N.4.7 adds.
+- **Held, by step** (at this entry's commit; N.4.7's progress is the next entry):
+  - N.4.7 [packs], the front sources: `cljs/json` (its number-str prints with `(str x)` and will need `num->str`),
+    `host`, `cli.vs` (a comment only), `toolchain/{bytes,bake,records,served,serving,session}`. bake.vs moves with
+    bytes.vs, byte for byte.
+  - N.5: `src/vs/kernel/wasm` (63 files), `test/kernels` (5), `test/eve-kernel` (3), `toolchain/eve-kernel.vs:528`
+    (the generator), `wasm/transpile.vs` and `wasm/parse.vs`.
+  - N.6: the corpus; `scripts/vs-wasm-leg`, `check-member-arity`, `check-compiler-lints`, `toolchain/chain`; the three
+    `ns_marker_*` tests; rows whose namespace is the -lang one (merkle_eq's strict zero, merkle_sorted's
+    language-namespace row, attestation's strict-0 rows, compile_refusals' a-language-namespace-is-not-checked and
+    verify.sh's c8-lang-ns probe, retirement-epochs' binding_holds_shape_proof.vs with its emitter and README); the
+    docs (semantics, abi, maintenance, binary-native, chicory-selfhost, wave8-perf, w4d, cohost-in-vs); front.wasm.
+  - Not N.4's: `docs/receipts/` (7) and `docs/type-system/` (5) are outside the test's scope.
+
+### N.4.7, 2026-12-12 (begun after the N.4 entry's commit, 3:03 AM ET; batch 37 committed 3:08 AM ET): the front sources [packs], written on `ts/unit-n-n4`, NOT VERIFIED
+
+- Batch 37 (this entry's commit): `toolchain/serving.vs`, `toolchain/served.vs`, `cljs/json.vs`, `host.vs` and
+  `toolchain/bytes.vs` leave the marker; bake.vs's `;; ── bytes` section is the same bytes again (bake.vs itself keeps
+  its marker until its own review: the section answers alike under both models).
+  - Each scans with `.charCodeAt`, which answers bytes in every namespace. Its string counts and cuts are
+    `vs.core/byte-count` / `byte-subs`, and json's and host's searches are `byte-index-of`. Collection counts stay
+    `count`. host's request URL split (index-of + subs, a consistent pair) stays in characters.
+  - Defect fixed: bytes.vs's byte table wrote `(byte b)`, the checked cast unmarked, which throws past 127. It is
+    `vs.core/byte`.
+  - JavaScript's Number::toString has one home, `vs.cljs.json/js-number-str` (the JSON writer is a front source and
+    cannot require vs.cljs). json's `number-str` prints with it, so JSON text is unchanged: 5.0 is `5`, 1e21 is
+    `1e+21`. `vs.cljs/num->str` (batch 35) is that fn now, and vs.cljs requires vs.cljs.json.
+  - host.vs: no answer changes. Its internal comparisons of decoded numbers are cross-category `<` and `-int`'d ids.
+    `:ws/id` and `:ws/code` stay the doubles the JSON reader gives: user code compared them unmarked before UN too.
+  - Red test: `test/xfail/type-system/un/un_front_bytes_test.vs` (the byte table, the byte layer's counts, LEB and
+    JSON, and json's byte positions and number text).
+- Batch 38: `toolchain/session.vs` leaves the marker, and the comments of `cli.vs` and `main/read.vs` stop spelling it.
+  - session.vs reads every byte with `vs.core/rt-str-byte-at`. Its string counts and cuts are byte-count and
+    byte-subs. That includes the harvest request frame `<op> <id> <n>\n` + n bytes, whose n is a byte count. Its
+    collection counts stay `count` (a name's positions, a split row's fields, a line vector).
+  - No answer changes. `seconds` gets longs (`System/currentTimeMillis` in session-start.vs), and the plan JSON's
+    numbers are integers by contract.
+  - Correction: this entry's header first read "from 3:15 AM ET", a time written without a clock. The clock read
+    3:09 AM ET at batch 37's push, and the git commit times above are the measure.
+- Batch 39: `toolchain/bake.vs` leaves the marker. It is not a front source, but its `;; ── bytes` section is bytes.vs
+  copied byte for byte (batch 37).
+  - The rest of the file is byte-oriented throughout: wasm modules as byte strings, read with `.charCodeAt`,
+    `.indexOf` and `.lastIndexOf`. Every `subs` is `vs.core/byte-subs`. Every `count` whose argument can be a string
+    is `vs.core/byte-count`, which falls through to `count` for anything that is not a string (`core.vs:13812`), so a
+    site read wrong either way still answers right. That includes the data segments' and interned blocks' lengths,
+    `(count (second s))`. Plain `count` is kept for the named collections.
+  - No answer changes. The only bit ops outside the section are the FNV-1a-64 limbs, kept under 2^26, so 64-bit and
+    32-bit words answer alike. Every char literal is below 128. There is no `/`, no bare `(byte n)` and no cast.
+- Measured: 134 tracked files spell the marker after batch 38 (137 after batch 37), 133 after batch 39.
+- Left in N.4.7: `toolchain/records.vs` (after the re-stamp landing, which changes it). `main/compose.vs`'s
+  `lang-ns-src?` is N.6.
+
+### N.4 correction, 2026-12-12 (3:18 AM – 3:22 AM ET): four host methods count chars in an unmarked non-`vs.` namespace
+
+- **N.4's byte contract above is wrong for four methods.** It says `.indexOf`, `.lastIndexOf` and `.substring`
+  answer bytes in every namespace. MEASURED 3:18 AM ET on pair 95a011ef, in `vs -e`'s user namespace (unmarked):
+  `[(.indexOf "éc" "c") (.lastIndexOf "écc" "c") (.substring "éc" 2) (.charCodeAt "éc" 2)]` is `[1 2 "" 99]`.
+  The first three answers are char positions; only `.charCodeAt` reads a byte. `.-length` of "aéb" is 4 and
+  `(.slice "aébc" 1 3)` is "é", both bytes.
+- **Why.** The analyzer routes the Java string arms for a namespace where `java-lowering?` holds and the marker is
+  absent: `.charAt` → `nth`, `.substring` → `vs.core/char-subs`, and `.indexOf` / `.lastIndexOf` at 2 or 3 operands
+  → `prog-h-jindex-of` / `prog-h-jlast-index-of` (analyzer.vs:5228-5236, 20538-20577). `java-lowering?` is false for
+  a namespace named `vs.…` (analyzer.vs:20151), so the language's own namespaces keep the host legs' bytes.
+  Unmarking drops a namespace not named `vs.` into the char arms. N.6's step 2 keeps the arms on `java-lowering?`
+  alone, so this is the final answer, not a transition.
+- **The defects, fixed at their producers.** Ten files unmarked in N.4, none named `vs.`, paired one of these
+  methods with byte cuts or byte counts:
+  - `src/js/String.vs` `index-of` / `last-index-of`;
+  - veil's `app.vs` (three defn / def name cuts at 544, 3043 and 3049; the file-tree menu's parent path),
+    `search.vs` (both searches), `app/search.vs`, `app/palette.vs`'s score, `app/file_list.vs`'s scores,
+    `app/server.vs`'s commit split, `app/markdown.vs`'s link, `app/diff.vs`'s hunk header and
+    `app/boot.vs`'s testid path.
+  - Each now reads `(or (vs.core/byte-index-of …) -1)` or `vs.core/byte-last-index-of`, the byte answer the marked
+    code gave. `app.vs`'s outline prefix is `byte-count`.
+  - Kept: the boolean `(>= (.indexOf a b) 0)` tests (app.vs:2334, palette.vs:36), where the unit cannot change the
+    answer, and the tests' ASCII-only or boolean uses (numerics_strings, decoration, panel, pkt_a6d).
+- **N.5 is untouched by it.** The ports and the emit path are `vs.` namespaces (`vs.kernel.wasm.…`, `vs.tool.wat-port`,
+  `vs.wasm.transpile`), so their `.indexOf` and `.charCodeAt` stay bytes once unmarked.
+
+### N.5, 2026-12-12 (begun 3:22 AM ET): the kernel ports, the emit path, the test kernels — written on `ts/unit-n-n4`
+
+- **What moved (batch 41, `0b183069d`).** The marker leaves all 63 files of `src/vs/kernel/wasm`, `src/vs/wasm/transpile.vs`,
+  `src/vs/wasm/parse.vs`, the five of `test/kernels`, and `toolchain/eve-kernel.vs`'s generated `(ns …)`.
+  `test/eve-kernel` stops grading the marked model. Measured by a grep of tracked files for the marker: 133 → 56.
+- **The ports carry no number the marker could read.** A grep of the 63 files with strings and comments removed finds no
+  float literal (`1.0`, `1e3`, `##Inf`). The DSL's typing (`integer?` → `:i32`, `float?` → `:f64`) and the WAT's
+  number text (`(str v)`) therefore see only longs and hex text, unmarked as marked. The generators (ed25519, sha512,
+  poseidon2, kernel.vs) build their forms from `range`, `*`, `quot` and hex strings.
+- **The text scans are bytes.** wat-port, node_shapes and parse's tokenizer read with `.charCodeAt`, so their counts, cuts
+  and searches are `.-length`, `.slice` and `.indexOf`. In a `vs.` namespace these answer bytes unmarked (MEASURED,
+  3:26 AM ET, pair 95a011ef, `(ns vs.probe.bytes)` under `vs run`):
+  `[(.indexOf "éc" "c") (.lastIndexOf "écc" "c") (.substring "éc" 2) (.charCodeAt "éc" 2) (.-length "éc")
+  (.slice "éc" 2) (count "éc") (subs "éc" 1) (clojure.string/index-of "éc" "c") (.indexOf "éc" "z")]` is
+  `[2 3 c 99 3 c 2 c 1 -1]`.
+- **Defects fixed at their producers:**
+  - parse.vs `parse-int-literal` relied on its accumulator only growing. A long wraps past 2^63, so
+    `0x8000000000000000` would have read back negative and lost its text. It now holds the value once past 2^53.
+  - transpile.vs's float zero-init test was `(= 0.0 v)`, false for the integer literal `0` unmarked. It is
+    `(zero? v)` now.
+- **The gate, MEASURED: every port's emitted WAT is byte-identical.** `scripts/dsl-port-gate`, all six modules:
+  - BEFORE on main's checkout at `fe9c73c89` (pair 95a011ef), 3:23 – 3:24 AM ET, `DSL-PORT: 6/6 emitted` (program-runtime
+    from the emit cache).
+  - AFTER on a scratch worktree of `fe9c73c89` carrying batch 41's 70 files of `src/vs/wasm`, `src/vs/kernel/wasm` and
+    `src/vs/kernel_collections.vs` byte for byte (`git show 0b183069d:<path>`), 3:34 – 3:37 AM ET: `DSL-PORT: 6/6
+    emitted`, its cache cold (the driver changed), so every defn emitted again (program-runtime 3,252 of 3,252 in 95
+    windows, 114 s; generated=CURRENT).
+  - Each module's sha256, the same before and after:
+
+    | module | bytes | sha256 |
+    | --- | --- | --- |
+    | boot | 174274 | `a6df7309492c3a18646efc2d7b7b2835ca016a90d4f5e16ed850cb62cc6a5997` |
+    | slab-io | 487 | `e42bfb66b31596436154567a2514a362934115c86b3fea8d2383a38c23f70bc1` |
+    | vars | 5304 | `34d18241c3f82eee04e12bdf915906541967d349fb6bf76dfbe60a03faedbb85` |
+    | program-runtime | 1426947 | `83599b1aa8f793b7cf62d06330d408d0e84e5b50da6c93504013fa7322fee979` |
+    | closures | 1780 | `83ec483832c6219a854e59054146e725ec2029f9b72dbce6db0fc0a8effa6421` |
+    | mesh | 4916 | `7617d866c36abedeefcc2d6a1f2aa78f40bbf7682d318ddc408ac8b1a2ef6b44` |
+- **parse.vs, MEASURED: its WAT → DSL text is byte-identical.** wat-to-vs.vs compiled by `bin/vs compile` (before on main's
+  checkout, 3:30 – 3:32 AM ET; after on the scratch worktree, 3:38 – 3:40 AM ET) and run under wasmtime on the same five
+  emitted WATs (the gate's before run; program-runtime's 1.4 MB left out). The inputs carry 15 hex `i64.const` literals
+  at or past 2^63; each keeps its text (`(wasm/i64-const "0x8080427c10808080")`), as the fix intends. sha256 of each
+  output, the same before and after:
+
+    | module | sha256 |
+    | --- | --- |
+    | boot | `87feb46cd4015eb3dcc230c85beda801b9c1ee8d2b445e83a56824ff69faf003` |
+    | slab-io | `d5bf65a0c906ec66376b9ba9343aba07bd5cfd7eb04b70f9dc8c84b80c3e7782` |
+    | vars | `69c3e7ea09ec23e3ee7f8ad2dfbf9ca375449f0aa956e001b0697b1a54ddcabe` |
+    | closures | `8f4177a4028b80c2222bbbcad4ef38768b75f38e6dc6a213e2b042eaaa8e45e7` |
+    | mesh | `899adab0287abc6e249193256ab34c1b2f08acb609cdc571d6f64159c71c5885` |
+- **The kernel's WAT, MEASURED: `scripts/kernel-rebuild` is byte-identical.** `vs-to-wat.vs` composed and run on
+  wasmtime (window 160, `KERNEL_KEYSTREAM=1`). BEFORE ran on main's checkout at `fe9c73c89`, 3:40 – 3:44 AM ET:
+  driver 6,093,739 B. AFTER ran on this branch at `0b183069d` from a clean tree, 3:44 – 3:48 AM ET: driver 6,359,159 B (the
+  difference in driver size is not traced here). Both read 1,893 function bodies and wrote 3,322,524 B in 12 windows,
+  rc=0, sha256 `bc81cb30dd471eff9821a83e7f357afe9b1f6079930dacef772cc6338df60fc7`; `cmp` reports no difference.
+- **The test kernels' expectations, MEASURED: the JVM writes them as edited.** `jvm_values.clj` now prints
+  `(= a b) (hash a) (hash b)` and no longer prints the marked column. The script was run on `ke2/values.cases` and
+  `ke2/colls.cases` (3:48 AM ET, Clojure CLI 1.12.0.1530), and `cmp` finds each output equal to the hand-stripped
+  `ke2/values.expected` (86 lines) and `ke2/colls.expected` (108 lines).
+- **`kernel-encode-parity` was not run: its producer is not in this tree.** `git ls-files` lists
+  `toolchain/kernel-encode-parity`, `toolchain/kernel-records` and `toolchain/kernel-records.vs`, but no
+  `toolchain/kernel-encode`, which writes the parity check's input. The port's re-encode at the landing is census k1
+  (`toolchain/prices.tsv` `kernel-census`: 1,594 s for program_runtime.vs's 3,175 defns), and L2 is the coordinator's.
+  The reasoning, not a measurement: the census encodes the same DSL data whose WAT text is byte-identical above, and
+  that text would show any long/double change (`(str 1.0)` prints `1.0` unmarked and `1` marked).
+- **What still carries the marker after N.5 (56 tracked files outside `records/`, by the grep above):**
+  - The 13 corpus files: `analyzer.vs` (13 lines), `analyzer_scope.vs`, `compiler_utils.vs`, `core.vs`, `ir.vs`,
+    `jit_wasm.vs`, `macros.vs` (2), `reader.vs`, `src/vs/jit/{runtime_abi,wasm_builder,wasm_numtype}.vs` and
+    `src/vs/wasm/{backend,encode}.vs`.
+  - `src/vs/main/compose.vs` (4) and the seed `front.wasm` (3).
+  - `src/vs/toolchain/records.vs` (N.4.7, behind the re-stamp landing).
+  - `scripts/vs-wasm-leg` (3), `check-member-arity`, `check-compiler-lints` and `toolchain/chain` (2).
+  - The tests: `test/vs` 6 and `test/xfail` 4.
+  - The docs.
+  - The recorded inputs the 3:02 AM ET ruling keeps under a declared exemption: the two `toolchain/fixtures/linktools`
+    sources and the five `bazel/rules_vs` evidence copies.
+  - No kernel port, emit-path file or test kernel still carries the marker.
+- **The grader, MEASURED: one model, and it runs** (3:48 – 3:51 AM ET). `python3 test/eve-kernel/kernel_values.py
+  src/vs/kernel/wasm/kernel.wasm test/eve-kernel/ke2/values.cases test/eve-kernel/ke2/values.expected --vs
+  <main's checkout>/bin/vs` (pair 95a011ef) printed:
+  - kernel `=`: 68/82 as the JVM, 0 differ, 14 unanswered (no bigint, decimal or ratio kind);
+  - kernel hash: 0/164, no entry point;
+  - language `=`: 82/82;
+  - language hash: 0/164, 164 differ;
+  - intern: 0/4 one value.
+
+  It exits 1. The kernel's columns are KE-2's open bars, which the script's header names. The language hash column is
+  the next bullet.
+- **Found: the spec's hash row does not hold today, and no step of L1 moves it.** §2.1's row and `un_semantics_test.vs`
+  `hash-is-clojures` want the JVM's Murmur3 (`(hash 1)` 1392991556), and §4 says the Clojure-layer rows "hold today in
+  a user namespace". They don't. MEASURED on 95a011ef, `vs -e '[(hash 1) (hash 1N) (hash 1.0) (hash
+  9223372036854775807) (hash -1)]'` gives `[-1774424801 -1774424801 346363421 1205562860 -1325173453]`.
+  - The language hashes by eve's scheme on purpose. `core.vs:22348-22350`: "`hash` is eve's scheme since Merkle Phase 2
+    (program_runtime.vs $hash_raw: xxh3-128 of a value's canonical eve.codec bytes, folded to 32 bits), not
+    clojure.lang.Murmur3 … (stream 8, 2026-11-23; operator: "Yes, eve hashes")".
+  - The scheme is consistent with `=` as the JVM's is: `(hash 1)` equals `(hash 1N)`, and `(hash 1.0)` differs.
+  - Recommendation, for the coordinator: keep eve's hash under the standing ruling. Name it in §2.1 as a deliberate
+    difference from the JVM. Restate `hash-is-clojures` to pin what both schemes promise, `(= (hash 1) (hash 1N))` and
+    `(not= (hash 1) (hash 1.0))`, with eve's values for the five cases. The test file is unchanged until that is ruled.
+
+### N.6 item 1, 2026-12-12 (begun 3:56 AM ET): the corpus rewrite by §2.6, written on `ts/unit-n-n4`, NOT BUILT
+
+The thirteen corpus files are the compiler itself, so nothing here can run until the L2 probe pair. Each file is
+rewritten to answer the same under the marker and without it. The markers and the declares stay until item 2. Every
+edit below is static reading against the census rows
+(`docs/receipts/2026-12-11-unit-n-census-n3/corpus.rows.tsv`); the one run is the SHA-256 probe.
+
+- **Batch 44** (`118a03808`, 4:06 AM ET):
+  - `runtime_abi.vs`: the 14 funcidx marks `(bit-or idx 0)` are now `(int idx)`.
+  - `backend.vs`: `numstr-value`'s byte read and `(jw/w5-env-get env (int node))`.
+  - `macros.vs`: `-even?` reads the low bit.
+  - `analyzer_scope.vs`: `byte-subs` where the index is a `string-length` or a byte scan; `(int i)` for the three index
+    truncations.
+  - `ir.vs`: the SHA-256 that names CIDs, over two shift helpers (`-ir-i32`, `-ir-u32`) that are ToInt32 and `>>> 0` in
+    both models.
+  - `reader.vs`: `vs-parse-digits` (a long) for the digit folds, `long` where a radix or `\u` value is an integer, and
+    `byte-subs` / `byte-count` in the `#inst` parser.
+
+  MEASURED: `ir.vs`'s rewritten functions, run as a program on 95a011ef (9:01:49 – 9:03:48 UTC), match `sha256sum` on
+  "abc", on the bytes 0–199 and on the empty input.
+- **Batch 45:**
+  - `wasm_builder.vs`:
+    - `wasm-buffer-f64-bits`' two truncations are `long`.
+    - The 15 index forms `(bit-or (+ k 0.0) 0)` are `(int k)`.
+    - The word writes (`-wasm-buffer-slab-byte`, `-slab-patch`, `-word-put-byte`) read the word back as a signed i32 by
+      `(bit-shift-right (bit-shift-left x 32) 32)`.
+    - `wasm-buffer-sleb` takes its operand as a signed i32 and `wasm-buffer-uleb` as an unsigned one, by the same shift
+      pair.
+
+    A shift by 32 is a shift by 0 in a 32-bit word, so each pair is a no-op under the marker and the wrap without it.
+  - `encode.vs`:
+    - `quot` for the five `(bit-or (/ a b) 0)`.
+    - `lit-type`'s integer test is `(and (integer? n) (>= n -2147483648) (<= n 2147483647))`. Under the marker, `(= n
+      (bit-or n 0))` was false for a double (`=` keeps Clojure's long/double split) and for a long past i32.
+    - `vs.core/byte-count` / `byte-subs` wherever the string's index is a byte index: `name!`, `hexf-of-text`,
+      `f64-of-text`, `dec-limbs`, `sleb-hex!`, the `i64-const` arm, and the `od-*` byte-string layer (`bcat`, `ascii`,
+      `name-bytes`, `section`, `od-init-bytes!`).
+
+      The layer's strings hold bytes 128–255 that are not UTF-8, so char `count` and `subs` would read them wrong.
+- **Found, for the L2 change list: a long stored in a frame's int slot.** The emitter's `frame-set-slot-int` arm
+  (`jit_wasm.vs:15763`, twin `backend.vs:4544`) stores a value plainly only when its static machine type is i32. Any
+  other value goes through `r.ss` with `w6-emit-host-operand-unboxed`. That function unboxes an INT32 block alone
+  (tag -791621423, `backend.vs:4122`).
+  - Once the marker drops, every corpus frame that calls a `vs.core/num-*` row is a rung frame, and its bit ops are rung
+    longs (`w5-rung-bit-mt`). A long boxes as `mk_lng` boxes it: an INT32 block when it fits, else a FLOAT64 block
+    (`eve_core.vs:12-15`).
+  - So a word past the i32 range would be stored as its box's OFFSET. That is why batch 45 wraps every word write.
+  - The same arm costs speed. The byte writer's word stores were plain i32 stores; a rung long reads BOXED in value
+    position (`w5-value-mt`, the `w5-rung-type?` arm), so each store would box and take the custody leg.
+  - Recommendation: one emitter arm in both twins. `frame-set-slot-int` of a rung long lowers to `i32.wrap_i64` and a
+    plain store, as wasm's instruction would. This goes in L2's change list beside item 3. Not written yet.
+- **Batch 46:**
+  - `analyzer.vs`:
+    - 43 `subs` across 40 lines are `vs.core/byte-subs`. Each one's index is a `string-length`, a byte scan
+      (`vs-str-index`, `str-last-slash`, `-last-dot`, `cursor-peek-byte`), a wasm byte offset, or a cut the old model
+      made in bytes.
+    - `long-string-node` cuts a literal in bytes because the link's leaf bound is in bytes. Its `string-literal-node`
+      and its debug message's length use `vs.core/byte-count`.
+    - `quot` replaces the two `(bit-or (/ a b) 0)` there and `ksr-rewrite-loop-site`'s `(/ (form-count bv) 2)`.
+      Under the old model, an odd binding vector gave `nb` 1.5, and `(* nb 2)` equalled the count. Under Clojure, `(* 3/2
+      2)` is 3, so the evenness check never fired in either model. With `quot` it does: the rewrite refuses an odd
+      vector, and the loop's own analysis reports it.
+    - Four cuts stay `subs`: each is guarded by a length test and cuts after an ASCII prefix (lines 3689, 4208, 8165,
+      13939).
+  - `jit_wasm.vs`:
+    - 32 ToInt32 sites: `(int x)` for a long or an index form.
+    - The two that may read nil (`symref-const-i32`, `-u37-hash-intern-field`) read nil as 0, as `bit-or` did.
+    - `-u41-no-init?` compares the kind field to 1 directly.
+    - The two env keys that are an IR node's ADDRESS (`w5-ah` at lines 19871 and 19885) use `vs.core/rt-addr`: the word
+      as a number, which is what `(bit-or node 0)` read under the marker. Under Clojure, `bit-or` of a block throws.
+    - 14 string sites are `byte-count` / `byte-subs`. `w7i-tail-after-slash` cuts at a `.lastIndexOf`, a host leg that
+      counts bytes. `-u5-strip-dot` (`(subs nm 0 2)`) and the `js/` / `Heap` tests (`(subs cn 0 3)`, `(subs js 0 4)`)
+      cut with no length guard: the old `subs` clamped an end past the string (`$sub_clamped`), Clojure's throws, and
+      `byte-subs` keeps the clamp.
+  - `reader.vs`: the same unguarded cut in `vs-hex-token?` and `vs-hex-bigint`.
+- **No edit needed, by reading:**
+  - The F3r range proof (`w5-rng-*`) keeps every bound in [-2^61, 2^61] and gates `*` to operands inside 2^31. So no
+    bound computation can wrap as a long.
+  - The `rt-lng-bits` interval (line 5139) becomes exact past 2^53, a precision fix to name at the landing.
+  - The closure CID (`-cid-byte`, FNV-1a-64 in 16-bit limbs) keeps every intermediate below 2^31. Each byte it takes
+    is masked by 255, so a 64-bit unsigned shift of a negative word gives the same byte.
+  - `wasm_numtype.vs` needs no item-1 edit: its rows are vector `nth` and double literals. It is LIVE
+    (`expr-machine-type`, `jit_wasm.vs:19605`), and a CLJS-dialect namespace keeps the intrinsic `+`
+    (`num-ns?` is `(not (cljs-lowering? ns))`). So item 3 cannot delete it as unreachable without a measurement.
+- **MEASURED: `str` of a double differs by the model of the namespace that wrote the literal** (pair 95a011ef,
+  09:18:26 – 09:18:59 UTC). Run with `vs run`, two namespaces in one program; library roots set to the probe directory:
+
+  | expression | `{:vs/lang true}` namespace | unmarked namespace |
+  | --- | --- | --- |
+  | `(str 5.0)` | `"5"` | `"5.0"` |
+  | `(str 1e10)` | `"10000000000"` | `"1.0E10"` |
+  | `(str 1e21)` | `"1e+21"` | `"1.0E21"` |
+  | `(pr-str 5.0)` | `"5"` | `"5.0"` |
+
+  `(str 1.5)`, `(str 5)`, `(str -0.0)` and `(str 0.1)` are equal in both.
+  - `str` is not routed by the number model (`num-name` has no `str` row). The difference is the literal: a marked
+    namespace compiles `5.0` as an f64, which boxes as the integer 5.
+  - The reader marks a double it reads (`tagFloat`), so data from user source prints the same in both models. That
+    covers `vs-form-to-string` (hashed into a form's gensym tag, `mx-gensym-form!`) and the closure CID's `(str w)` of
+    a quoted number.
+  - The census's 11 `print` rows all print longs. No corpus site found prints a double the corpus computed.
+- **Batch 47** (`core.vs`, plus two kernel-port edits that L2's probe pair builds with the corpus):
+  - **The 32-bit bit rows** (`prog--bit-and--2` … `prog--bit-flip--2`, through `prog-h-bit-num` and `prog-h-bit-of`).
+    They serve a call through a value (`apply`, `reduce`, `partial`) from a CLJS-dialect namespace and promise
+    ClojureScript's 32-bit words. Unmarked, their `bit-and` would be the 64-bit `num-band`.
+    - `prog-h-bit-num` now answers the operand's word: `(long x)`, then the shift pair. `bit-and`, `bit-or` and `bit-xor`
+      of two words are already a word.
+    - A shift count is `(bit-and n 31)`. The left shift is wrapped back by the pair. `unsigned-bit-shift-right` shifts
+      `(bit-and w 0xFFFFFFFF)` and reads the result signed, as the row's comment promises.
+    - No definition is added: the core set keeps these names (`toolchain/core-set.tsv`, `keep vs.core/prog-h-bit-num`
+      and `prog-h-bit-of`).
+  - The lazy-seq generators' slot stores `(bit-or kind 0)` and the like are `(int kind)`. The rung types `(int x)` of a
+    long as a long (ops 32/33 in `w5-rung-call-mt`), as it types the bit door. So the frame-store arm recommended above
+    serves both spellings alike.
+  - `(/ (alength coll) 2)` twice is `quot`: a js-map array holds key-value pairs, so its length is even.
+  - **Found: three text self-routes.** In an unmarked namespace, `text-core-name` and `text-full-name` route `count` and
+    `clojure.string/replace` (and the rest) to `vs.core/char-*`. `vs.core` defines those functions and calls the plain
+    names inside them, so once its marker drops:
+    - `char-count`'s last arm `(count x)` and `prog--count--1`'s last arm would route back to `char-count`: an
+      infinite recursion for any value that is not text. Both now call `rt-count`, the ground row `$cnt`
+      (`program_runtime.vs` `f1074`). That is what the marked `(count x)` compiled to (the emitter's `u.f1` row
+      `["u.f1" "count" "cnt"]`).
+    - `char-replace`'s fallback `(clojure.string/replace s m r)` would call itself. The byte row's one export name,
+      `prog:clojure.string/replace`, is the name routing now takes away. **Kernel-port edit:** `program_runtime.vs`
+      exports the same row again as `prog:vs.core/rt-byte-replace` (`re_byte_replace`), and `char-replace` calls it.
+    - `prog-h-fmt-lower`, `prog-h-fmt-upper` and `prog-h-proto-class-key` now name `char-lower-case` /
+      `char-upper-case`, and `prog-h-pp-w` names `char-count`. The answers change for non-ASCII text only, to the JDK's:
+      format's upper-case conversions map every letter, and pprint's width counts chars. Named for the landing.
+  - **Found: CLJS's value arithmetic needs the JS model.** In an unmarked namespace, a number name routes to the
+    `num-*` rows "in call position and as values alike" (`num-core-name`). So after N.6 only CLJS-dialect namespaces
+    reach these rows, whose inline ops keep the JS model (`num-ns?`): `prog--+--2`, `prog--*--2`, `prog-----1`,
+    `prog-----2`, `prog--inc`, `prog--dec`, `prog--abs--1`, `prog--mod--2`, `prog--rem--2`, and the `/` of
+    `prog-h-sr-op2` and `prog------&`. They were compiled in that model while `core.vs` carried the marker.
+    MEASURED on pair 95a011ef (4:32:32 – 4:33:07 AM ET), the rows' bodies in a marked and an unmarked namespace:
+
+    | the row's body over | marked namespace | unmarked namespace |
+    | --- | --- | --- |
+    | `+` of 2.5 and 2.5 | `5` | (not reached) |
+    | `*` of 2^32 and 2^32 | `18446744073709552000` | threw "integer overflow" (wraps to 0 once L1 lands) |
+    | `+` of 2^53 and 1 | `9007199254740992` | (not reached) |
+    | `/` of 1 and 3 · `/` of 6 and 3 | `0.3333333333333333` · `2` | (not reached) |
+
+    No unmarked spelling makes the JS model's number: an unmarked FLOAT64 box, which reads as a Long when it is
+    integral (`program_runtime.vs`, the A2 slice 2 comment). `(+ (double a) b)` makes a Double, which prints `5.0`.
+    **Kernel-port edit:** five rows, `prog:vs.core/rt-js-add`, `-sub`, `-mul`, `-div` and `-neg` (`jsv_*`). Each boxes
+    the f64 operation with `runtime_box_f64`, as the emitter's JS-model arithmetic does (its unary minus is
+    `f64.neg`, `jit_wasm.vs` `0x9a`). The rows above call them, and `core.vs` declares them.
+  - **Found: `=` of a Double and a long literal.** Clojure's `=` is false across the two classes. The census's `eq`
+    class lists only float-literal operands and `/` results, so these were found by reading:
+    - `prog--zero?` and the zero-divisor tests of `mod`, `rem` and `quot` use `num-zero?` (the kernel's sign test,
+      true of 0, 0.0 and -0.0).
+    - In format, `prog-h-fmt-double-hash`, `prog-h-fmt-float`, `prog-h-fmt-decfloat` and `prog-h-fmt-hexdbl` use
+      `num-zero?`. Without it, `%h` of -0.0 would answer 0 where the JDK answers -2147483648.
+    - `prog-h-fmt-bits64` (`%x` and `%o` of a long) recurred its low half as `(+ lq (* hr 268435456.0))`, a Double, so
+      `(= l 0)` never held: an infinite loop without the marker. The multipliers are now the integer literals 2^28 and
+      2^29.
+    - `prog-h-fmt-utc`: `(* days 86400000)`, so the time of day is a long.
+    - `prog-h-fmt-hexdbl` (`%a`) hands the fraction and a subnormal's significand to the digit loop
+      (`prog-h-fmt-radix`), whose `(= u 0)` and string index need integers. Each is now `num-long`, and `(/ sh 2)` is
+      `quot`.
+  - **Left as is, by reading:**
+    - `to-number-decimal`: no caller in the tree (`grep -rn`).
+    - The `.charAt` host legs: a `vs.` namespace keeps the host leg (`java-lowering?` is false there).
+    - The index splits `(bit-and q 4095)` / `(bit-shift-right q 12)`, the mmap and kstat byte reads, and the binary
+      search's midpoint.
+    - The range checks against ±9.223372036854776E18, the time comparisons, and `prog-h-rand-double`: double
+      arithmetic in both models.
+  - Nothing in this batch is measured beyond the probe above. The rows' answers wait for the L2 probe pair, which
+    builds the kernel port with the corpus.
+- **The hash ruling, applied** (coordinator, 2026-12-12 4:28 AM ET, on the 3:54 AM ET finding above). eve's hash
+  stays. §2.1 names it D7, its row and §2.2's `(hash a)` row give eve's answers, and the test is renamed
+  `hash-is-eves-scheme`. The test pins `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five values
+  as measured on 95a011ef. The frame-store emitter arm (a rung long: `i32.wrap_i64`, then a plain store, in both twins)
+  is on L2's change list by the same message.
+
+### N.6 item 2, 2026-12-12 (begun 4:42 AM ET): the marker's readers, written on `ts/unit-n-n4`, NOT BUILT
+
+- **Batch 48** (`analyzer.vs`; static reading only, nothing runs until L2's probe pair):
+  - `text-chars-ns?` is deleted, along with its row in the file's `declare` list. Each of its five readers tested
+    `(and (text-chars-ns? ns) (not (cljs-lowering? ns)))`, and now tests only the CLJS dialect: `subs-call-name`,
+    `num-literal-node`, `quote-num-kind`, `text-full-name` and `text-core-name`.
+  - `num-ns?` is now `(not (cljs-lowering? ns))`, as §7 Q1 says.
+  - `fn-arities-error` checks every namespace.
+  - `gd-site?` is `(java-lowering? ns)`. The 3-operand `.indexOf` / `.lastIndexOf` arm and the three string arms of
+    `java-served-node` (`charAt`, `substring`, 2-operand `indexOf` / `lastIndexOf`) keep only `java-lowering?`. That
+    is §7 Q4; `java-served-node` is reached only under `java-lowering?`, analyzer.vs 5245.
+  - The comments that described the marker's rule now describe the rule as it stands.
+  - **Still on the marker:** `vs-declare-lang`'s gate (analyzer.vs 2061, §7 Q2), `user-def-meta?` (1984, §7 Q3), and
+    `nsc-lang?` itself (`analyzer_scope.vs`). The 13 corpus files keep their markers until those two are settled.
+- **Q2, measured (4:44 AM ET): the registry the recommendation names does not hold the names.** The corpus declares
+  594 names it never defines:
+
+  | file | declared | no def in the file |
+  | --- | --- | --- |
+  | `core.vs` | 1,915 | 555 |
+  | `analyzer.vs` | 418 | 25 |
+  | `analyzer_scope.vs` | 4 | 4 |
+  | `jit_wasm.vs` | 104 | 6 |
+  | `wasm/backend.vs` | 46 | 2 |
+  | `jit/runtime_abi.vs` | 3 | 2 |
+
+  Measured with a `perl` token count of `(declare …)` lines against `(def… name` lines; core.vs's 555 is above the
+  spec's 488, because this tree adds N.2's and N.6's kernel rows. None of core.vs's 555 is a `;;@arity` name (`comm`
+  of the two sets: 0). They are kernel `prog:` exports (`rt-*`, `num-*`), read by the link from the template's ground
+  rows, and stub names (`.unresolved-callees`, 97 lines: `am-assoc-arm`, `host-chunk`, `cons-cell` …), which no module
+  defines and the link binds to a name-throwing stub. The link's registry is the running table, which `st_open`
+  (boot.vs 1655) opens for one link from the root cell at 65508. Analysis has no call into it today. core.vs uses 498
+  of the 555 names at 9,829 bare sites (token count); 57 are declared and never used.
+- **Q2, the two ways it can go** (asked of the coordinator at 5:00 AM ET):
+  - **(a) Spell each such name qualified** (`vs.core/rt-js-add`), and delete its declare. The qualified arm makes the
+    var node the language declare made: `make-var-node` of the interned `"vs.core/rt-js-add"`. For a `vs.` namespace
+    `java-static-name` answers the plain `c/m` (analyzer.vs 20154–20163), and `unknown-alias?` is false for the
+    namespace's own name (23074). So the records keep the same calls. There is no kernel change and no bootstrap
+    step. It is the rule every other namespace already uses for a name another module serves: the link names it, and
+    under `VS_UNRESOLVED=strict` it is refused. The cost is the text: 9,829 sites in core.vs, rewritten mechanically.
+  - **(b) A kernel call that analysis can make** (`__vs-link-serves?`). It would answer from the running table's
+    ground rows and core members, as `lk_core_serves` does, and `unresolved-served?` would consult it. This is a
+    boot.vs change that the compiling pair must already carry. It answers by the compiling pair's table rather than
+    the linked one's. The stub names are in no table, so they still need (a).
+  - **Recommendation: (a)**, because it is checkable by reading and changes neither the kernel nor the link.
+- **Q3 needs a mechanism that does not exist.** "Built lazily from the record when `meta` asks" covers `{:ns :name}`
+  today: core.vs's `meta` makes those two from the var's name. `:arglists` and `:doc` are built only by
+  `user-def-meta?`'s eager path, which cost c0343 124 → 248 ms when the shims took it. Nothing in the tree builds them
+  lazily. Asked of the coordinator at 5:00 AM ET. **Recommendation:** every namespace takes the eager path, with
+  c0343 measured at L2 as the gate. If c0343 grows, the lazy builder is new work and is priced before it is written.
+  How much metadata the corpus's defs would carry on that path is not measured.
+
+### N.6 item 3, 2026-12-12 (4:48 AM ET): the frame store of a rung long, written on `ts/unit-n-n4`, NOT BUILT
+
+- **Batch 49** (`jit_wasm.vs`, its twin in `wasm/backend.vs`). This is on L2's change list by the coordinator's ruling
+  (2026-12-12 4:28 AM ET). In the one model `(int x)` of a long is a long, which ops 32 and 33 type 0xF2. So the corpus's
+  `(frame-set-slot-int d i (int n))` hands the store an i64 that the rung keeps unboxed. `w5-value-mt` reads that
+  value as host (jit_wasm.vs 2701), so it took the store through the tally leg `r.ss`, with the value boxed and then
+  unboxed.
+  - The scope-frame arm now has three cases:
+    - a value whose static type is i32 is stored plain, as before;
+    - a value with `(w5-rung-mt v env)` = 0xF2 is emitted as the rung's i64, then `i32.wrap_i64` (0xa7), then stored
+      plain;
+    - anything else goes through `r.ss`, as before.
+
+    A number has no custody, so the second case is the first case's. The DSL twin gains `rlong?` beside `raw?`. It
+    tests only when `raw?` is false, and its arm is `(wasm/i32-wrap-i64 <d-emit-rung … 0xF2>)`.
+  - The frame without a scope (the `do` arm, and the twin's second `let`) is unchanged. It reads the operand through
+    `w6-emit-host-operand-unboxed`, which boxes a rung long and unboxes it again. That is still the right int, but
+    slower.
+  - Checked by reading only: `w5-rung-mt` (3793), `w5-emit-as` (4917) and `w5-op` (4946) are defined above the arm.
+    `d-emit-rung` takes `[cx node env target]` and returns a form, not a pair (backend.vs 788, 1702). Nothing runs
+    until L2's probe pair.
+
+### N.6 items 4–6, 2026-12-12 (4:50 – 5:00 AM ET): the scripts, the docs, the tests, written on `ts/unit-n-n4`
+
+- **Batch 50.**
+  - **Item 4, the scripts that do not wait on Q2:**
+    - `scripts/check-member-arity` selects the corpus by a list (`CORPUS`, the 13 files of `toolchain/vs-build.vs`)
+      instead of the marker regex. That regex matched 10 files: compiler_utils, backend and encode carry the marker
+      after a docstring with parens, and `[^)]*` stopped there. MEASURED with `python3 -I scripts/check-member-arity`:
+      before, PASS over 10 files with 43 exactly-eight and 70 rest arms; after, PASS over 13 files with 0 offenders,
+      45 exactly-eight and 70 rest arms.
+    - The `check-compiler-lints` self-test prelude is `(ns vs.macros)`.
+    - `toolchain/chain`'s `ns_form` fatal on an unmarked half was dropped here, then restored by the next commit:
+      `nsc-lang?` still drives `user-def-meta?`, so the check guards something until N.6 item 2 deletes it. Its
+      retirement is its own commit then (C, 4:53 AM ET, item 3).
+      That commit is the one after 2a75ed12a, which deleted `nsc-lang?`.
+    - `src/repl/gen-vocab.py` names no marker (grep: 0), so it needed no edit.
+    - Held for Q2: `scripts/vs-wasm-leg` (a carried namespace keeps its declares under the marker) and `compose.vs`
+      `lang-ns-src?` [packs].
+  - **Item 5, the docs.**
+    - `docs/semantics.md` states one model. Its strings table names the byte functions. The compile refusals check
+      every namespace but a CLJS-dialect one. The 32-bit bit operations are the CLJS dialect's.
+    - `docs/abi.md`'s strings paragraph and `docs/maintenance.md`'s check-lang-marker row are reworded.
+    - The history pages (binary-native, chicory-selfhost ×3, cohost-in-vs K6, w4d's battery receipt, wave8-perf P3)
+      say "language-marked" where they spelled the marker. No sentence's meaning changed.
+    - Measured: `git grep -l` of the marker over `*.md` outside docs/type-system and docs/receipts finds 0 files.
+  - **Item 6, the tests.**
+    - `test/vs/ns_marker_{clojure_prefix,js_prefix,opt_in}_test.vs` are retired. The two prefix files' nine
+      assertions are each in `un_semantics_test.vs`, read row by row: lines 72, 77, 138, 198, 199, 163, 43, 191 and
+      187. The opt-in file pinned the marked model, which no longer exists.
+    - `merkle_eq_test`, `merkle_sorted_test` and `attestation_test` kept a marked first namespace to reach the
+      language's strict-0 `=`. Their `eq` now names it, `(vs.core/= a b)`, in an unmarked namespace.
+      MEASURED (pair 95a011ef, 4:54–4:55 AM ET): in an unmarked namespace `(vs.core/= 1 1.0)` and
+      `(vs.core/= {:a 1} {:a 1.0})` answer true, plain `=` false, and a marked namespace's `=` true for both. The
+      route is `num-full-name`'s `vs.core/` arm (analyzer.vs 20391), which answers the bare core name. The three
+      restated files, run on that pair (from 4:56 AM ET): `merkle_eq_test` `VS-TEST: files=1 pass=1 fail=0
+      walled=0`. `merkle_sorted_test` and `attestation_test` were still running at this commit; their lines go in the
+      next entry.
+    - `compile_refusals_test`'s `a-language-namespace-is-not-checked` became `no-namespace-is-exempt`: a `vs.`-named
+      context gets Clojure's refusal. verify.sh's `c8-lang-ns` became `c8-vs-ns`, a refusal.
+    - retirement-epochs' `binding_holds_shape_proof.vs` spells the core's raw rows `vs.core/+`, `vs.core/inc`,
+      `vs.core/*` and `vs.core/<` in an unmarked `vs.hold-shape`. Its EXPECT row in `binding_holds_emit.py` is
+      re-measured on L2's pair; NOT MEASURED here, since the module indexes may move by one.
+  - Comments that spelled the marker are reworded in analyzer.vs (12), macros.vs (1), check-member-arity and chain.
+    The analyzer comment on `=` records the probe above.
+  - **What still carries the marker** (`git grep -l`, outside docs/type-system, docs/receipts and the seven declared
+    exemptions): 17 files. They are the 13 corpus ns forms, `scripts/vs-wasm-leg`, `src/vs/main/compose.vs`,
+    `src/vs/toolchain/records.vs` (after the re-stamp landing, N.4.7) and `src/vs/main/front.wasm` [packs]. All of
+    them wait on Q2's answer, the landing or the packs.
+  - **Q2, the other half, measured (5:00 AM ET).** The corpus also declares 1,923 names that it does define later:
+    core 1,360, analyzer 392, jit_wasm 98, backend 44, macros 15, wasm_numtype 7, encode 4, and one each in reader,
+    runtime_abi and wasm_builder. These are forward declares (`comm -12` of the declare and def sets). Under Clojure's
+    `declare` each one makes a var that its def then binds. What they add to the `println` link is L2's gate to
+    measure; it is not measured here.
+
+### N.6 item 2, Q2, 2026-12-12 (5:02 – 5:50 AM ET): the link-served names spelled qualified, on `ts/unit-n-n4`
+
+- **C's answers (4:53 AM ET).**
+  - Q2: option (a). Its gate: every rewritten form compiles to the same module bytes. Each declare is deleted in the
+    same commit as its sites, and §7 Q2's "the link's own registry" sentence is amended in that commit.
+  - Q3: eager for every namespace, with c0343 measured at L2 as the gate. If c0343 grows, the lazy builder is part of
+    L2.
+  - Item 3: check-member-arity's list fix goes with its measurement, and chain's marker fatal is retired in its own
+    commit. Batch 50 had been pushed (5:02) before I read this and folded the fatal's drop; 784ae0a1f restores the
+    fatal (see above).
+- **The two restated files still running at batch 50** (pair 95a011ef): `attestation_test` `VS-TEST: files=1 pass=1
+  fail=0 walled=0`, rc=0 (it ended 5:04:51 AM ET); `merkle_sorted_test` below.
+- **`merkle_sorted_test`, open** (C, 5:14: not batch 50's).
+  - Provenance: pair 95a011effe3a3f6b (the main checkout's `bin/vs test`).
+  - Restated (ts/unit-n-n4 a4c25f5a8): rc=124 at the run's 400 s bound, 4:57 – 5:04 AM ET.
+  - Unchanged marked (ts/unit-n fe9c73c89): rc=124 at 300 s, 5:05 – 5:10 AM ET.
+  - Its own header asks 120 s. The cause is not measured.
+- **The rewrite.** Each name a file declares and never defines is a name the link serves: a ground row, a kernel
+  export, a HOST arm, or a name-throwing stub. It is now spelled `<ns>/<name>` at every use, and its declare is gone.
+  - Counted by the file's top-level `declare` and def-like forms:
+
+    | file | names deleted from its declares | sites spelled | names used |
+    | --- | ---: | ---: | ---: |
+    | core.vs | 555 | 9,817 | 498 |
+    | analyzer.vs | 25 | 3,351 | 23 |
+    | jit_wasm.vs | 6 | 174 | 6 |
+    | analyzer_scope.vs | 4 | 4 | 4 |
+    | backend.vs | 3 | 3 | 1 |
+    | runtime_abi.vs | 2 | 1 | 1 |
+    | **total** | **595** | **13,350** | |
+
+  - The tool was a scratch token scanner, an editing tool kept out of the tree. It rewrites a bare token outside
+    strings, comments, char literals and the ns form. It leaves quoted data alone and reports it: 0 sites were inside a
+    quote or a syntax-quote. A `__vs` name stays bare (`unresolved-served?` serves it by its tail, the var node the
+    declare made): `__vs-long-overflow-throw?`, `__vs-session-exec?` ×2, `__vs-lit-intern`.
+  - Why the node is the same: a declared bare name resolves at `nsc-resolve` (the namespace's def → `<ns>/<name>`).
+    The qualified name takes the qualified arm (analyzer.vs 215–239; `java-static-name` answers plain `<ns>/<name>` in a
+    `vs.` namespace). Both go through `num-full-name`, `text-full-name` and `subs-call-name` on the same string.
+  - Comments that described the deleted declares now say the names are spelled qualified: core.vs's header and its
+    head comment, analyzer.vs ×2, analyzer_scope.vs, jit_wasm.vs, runtime_abi.vs and backend.vs ×3.
+- **The gate** (`vs build mint --serial --builder 95a011effe3a3f6b`, the six files at 784ae0a1f, then rewritten):
+  - Before: 6,457 definitions and 20,028 stamps, check `stale 0 · doubled 0`. Wall 1,024.4 s (5:10:32 AM ET on), which
+    includes the build tool's one compile; the sessions' wall-sum was 848.1 s.
+  - After: 5:31:14 – 5:47:26 AM ET, 6,457 definitions. Its check reads `stale 2,776`, each line "its span matches no
+    form of the current source": the check reads the tree, which still held the unrewritten source. They are exactly
+    the 2,776 records whose `span` line changed, i.e. the rewritten forms.
+  - **The comparison:** 6,457 records on each side, 6,457 equal, 0 differ, 0 missing, 0 extra. Equal means the
+    `name`, `module`, `leaf` and `layout` lines, the `deps` file and every `.wasm` are byte for byte the same. So every
+    one of the 2,776 rewritten forms compiles to the same module bytes. GREEN.
+
+
+### N.6 item 2, the rest, 2026-12-12 (5:52 AM – 5:52 AM ET): Q3, Clojure's `declare`, `nsc-lang?` deleted, on `ts/unit-n-n4`, NOT BUILT
+
+- **Q3, as C ruled (4:53 AM ET).** `user-def-meta?` is `(if ns (not (nil? (nsc-name ns))) false)`: every named
+  namespace's defs carry Clojure's metadata. Its other readers take the program behaviour in every named namespace too.
+  They are the literal duplicate-key refusal (`literal-dup-node`), metadata on quoted data (`quote-meta-wrap`,
+  `lit-meta-wrap`), `opt-allow-unresolved-ns?`, VS_TUPLE's two opt-ins (off unless the variable is set) and the
+  defmacro arm's comment. §7 Q3 is amended to what ships.
+- **`declare` is Clojure's everywhere.** `vs-declare-lang` and its branch in `vs-analyze-expansion` are deleted.
+  The 595 link-served names it stood for are spelled qualified since 83db047f5. The 1,923 it still covers are forward
+  declares of later defs.
+- **`nsc-lang?` is deleted** (analyzer_scope.vs), with its last two readers. Nothing in the tree's sources names
+  it (`git grep` over src, toolchain, scripts and test, outside the red test and history comments).
+- docs/semantics.md's first section is headed "One model in every namespace". un_one_path_test's
+  `semantics-md-has-one-model` forbids the old heading.
+- **Checked statically, for L2's sake.**
+  - `opt-allow-unresolved-ns?` is now true for the corpus. A scan of the 13 files for a one-segment lowercase prefix
+    that the file's ns form does not alias finds only `js/` (core 123 sites, macros 17), which its own arm takes
+    before the alias test, and `wasi/` 22 and `mmap/` 116 in core, which the test exempts by name.
+  - The harvest's "defines a name twice" refusal counts def words only (session.vs `def-words`), and `declare` is
+    not one.
+- **NOT MEASURED, L2's to read:**
+  - what the records layout makes of a corpus declare's unit;
+  - whether a corpus map literal has two equal keys, or a quoted datum carries metadata that the new arms now read;
+  - c0343. Its growth is already measured with the shims as program namespaces (124 → 248 ms, the comment at
+    `user-def-meta?`), and N.4 made the shims program namespaces. So by rule 22 the lazy builder is foreseeable.
+    Asked of C before L2's list is frozen.
+
+### N.6 item 1, the markers, 2026-12-12 (5:56 – 6:00 AM ET): dropped from the corpus and its two carriers, on `ts/unit-n-n4`, NOT BUILT
+
+- **The 13 corpus `ns` forms** lose their attr-map's marker (13 lines, nothing else): reader, ir, analyzer_scope,
+  macros, analyzer, core, jit/wasm_numtype, jit/wasm_builder, jit_wasm, jit/runtime_abi, compiler_utils, wasm/backend,
+  wasm/encode. toolchain/chain's check that refused them was retired in df52a21a7.
+- **The two carriers that tested for it** lose that test: compose.vs `lang-ns-src?` is deleted, and `carried-data`
+  and `top-level-defs` carry `(ns <ns>)` and the value defs only, never a declare. scripts/vs-wasm-leg `carried_data`,
+  their twin, does the same. With the corpus unmarked, the deleted branch could not fire, so their output for the
+  corpus is what the marker drop alone makes it. The front is compiled from compose.vs, so its `front.sources` row
+  and the committed front seed are now stale: both are the pack builder's, at L2's landing.
+- **What the current builder (95a011ef) does with an unmarked corpus file:** its program model, i.e. Q3's def
+  metadata and Clojure's `declare`. That is the one model the new analyzer has.
+- **Carriers left** (un_no_marker_test's source paths, `git grep -l`): `src/vs/toolchain/records.vs` (after the
+  re-stamp landing, which C's branch builds on it), the front seed (packs), and the 7 declared exemptions. 23 tracked
+  files carry the text in all, the other 12 under docs/receipts and docs/type-system, which the doc check exempts.
+- **NOT MEASURED yet, next:**
+  - Q3's cost, one corpus file per fresh session (C's 5:35 AM ET condition): run on copies, marked and unmarked,
+    since 5:56:47 AM ET.
+  - Whether a program that requires vs.analyzer composes and runs with the carry as it is now. Before the marker,
+    the 2026-12-04 measurement had every such file refuse at `make-vector`. Q2 spelled that name
+    `vs.analyzer/make-vector`. One such test (lu_noret_test) runs on the current pair after Q3's run.
+
+### Q3's corpus cost, measured, 2026-12-12 (5:56 – 6:34 AM ET): one file a session, pair 95a011ef
+
+- **C's rulings this hour** (mailbox out/un.md):
+  - 5:35 AM ET: no objection to a session compile of the corpus without a probe pair or records, on one condition:
+    one file per session, a fresh session each, with each file's last P row's pages logged beside its E-row count.
+  - 5:56 AM ET: "(a), as my 4:53 answer already said for this case (if c0343 grows, the lazy builder is part of L2,
+    fixed there). Measure first … The source at run time stays in band: the def's own record. Its module carries the
+    :arglists / :doc data as a literal (or a builder fn) in the SAME module, and meta reads it when asked. No module
+    per defn, and no side file or JSON beside the records (CLAUDE.md rule 26). If that needs a record-format change,
+    name it in your change list before L2 freezes."
+- **The run.** `vs build mint --serial --builder 95a011effe3a3f6b`, which compiles each file in its own fresh session.
+  - Marked: the 7 files without a baseline ran 5:56:47 AM ET on, at df52a21a7, E 0.
+  - The other 6 are the Q2 gate's "before" sessions (784ae0a1f). They are byte-equal per form to today, except for
+    2a75ed12a's few analyzer forms.
+  - Unmarked: all 13 copies with the marker removed (4ec92293a's sources), 6:02:21 – 6:34:07 AM ET.
+  - The runs' notes and logs are in the session scratchpad, not the tree.
+
+  | file | modules | last P pages | session wall s | E rows |
+  | --- | --- | --- | --- | --- |
+  | analyzer | 3,175 → 4,744 | 9,617 → 12,561 | 318.4 → 513.9 | 15 |
+  | core | 6,108 → 8,965 | 10,913 → 14,721 | 261.8 → 411.2 | 4 |
+  | jit_wasm | 2,722 → 4,063 | 6,897 → 9,073 | 179.3 → 291.5 | 3 |
+  | macros | 1,276 → 1,905 | 5,601 → 6,465 | 222.6 → 402.4 | 3 |
+  | backend | 660 → 962 | 2,817 → 3,153 | 63.6 → 93.5 | 0 |
+  | runtime_abi | 354 → 529 | 1,201 → 1,345 | 11.1 → 24.9 | 1 |
+  | analyzer_scope | 320 → 481 | 1,217 → 1,361 | 14.1 → 22.4 | 0 |
+  | encode | 357 → 527 | 1,633 → 1,809 | 30.5 → 47.6 | 0 |
+  | ir | 220 → 325 | 1,025 → 1,137 | 7.2 → 38.3 | 0 |
+  | reader | 241 → 365 | 1,233 → 1,345 | 12.7 → 20.1 | 0 |
+  | wasm_builder | 261 → 395 | 1,057 → 1,201 | 9.7 → 19.1 | 0 |
+  | wasm_numtype | 99 → 148 | 897 → 961 | 4.1 → 5.7 | 0 |
+  | compiler_utils | 64 → 96 | 817 → 833 | 1.5 → 2.6 | 0 |
+  | **corpus** | **15,857 → 23,505 (×1.48)** | peak 14,721 (core, 920 MiB) | **1,136.4 → 1,893.2 (×1.67)** | **26** |
+
+  - Every defn becomes two modules. One is its def. The other is the `prog-h-def-meta!` statement its top-level `do`
+    unrolls into (boot.vs stage 4). In analyzer_scope, 163 forms make two modules and 155 make one; marked, every
+    form makes one.
+  - No session came near 2 GiB (32,768 pages).
+- **Found: the 26 E rows are the program-runtime arms.** 24 are `No such namespace: System` (getenv,
+  currentTimeMillis, nanoTime) and 2 are `… Thread` (core.vs's `Thread/sleep`).
+  - In a `vs.*` namespace the program model has no java lowering. So `unknown-alias?` refuses the class before
+    `java-static-name` keeps the arm as spelled. This is the gap front.vs's header measured on 2026-11-23.
+  - The new analyzer refuses them the same way (static reading). So would L2's first generation, which the builder
+    before it compiles.
+  - item 2's static scan (above) looked only at lowercase one-segment prefixes, which is why it missed them.
+  - The fix, written and held as a patch for C's answer on where it lands (mailbox in/un.md 6:17 AM ET, Q-N1/Q-N2):
+    analyzer.vs's alias arm (line 209) takes `(not (vs.analyzer-scope/java-arm? (string-concat-3 sNs "/" nm)))`, so
+    a JAVA-ARMS name reaches the arm it reached under the marker.
+- **NOT MEASURED yet:** what the records layout makes of a meta statement and of a corpus forward declare, which is
+  now Clojure's `(def x …)` root. A mint of the 8 files with no E row is writing records (6:34:48 AM ET on).
+
+### The records mint of the unmarked corpus, and the lazy builder's design, 2026-12-12 (6:34 – 6:50 AM ET)
+
+**The records** (the 8 unmarked files with no E row; builder 95a011ef, one fresh session per file, 6:34:48–6:39:47
+AM ET):
+- E 0. RECORDS-CHECK: definitions 1079, stale 0, doubled 0.
+- Units and skipped counts are equal to the marked mint, file for file.
+- 614 of the 614 records the two mints share differ. In the ones read (vs.compiler-utils/acc,
+  vs.wasm.encode/limbs-divmod, vs.wasm.backend/d-emit-as), fn.wasm is byte-identical. The record gains a second
+  module, `module meta meta.wasm … kind=0`: the `(vs.core/prog-h-def-meta! (var f) (merge …))` statement, with about
+  16–20 leaves and 6 more deps. Every def has one: 1,079 meta modules for 1,049 fn and 30 value defs.
+- records.vs `linkstream` writes every module of a record into the builder link, so each meta module would be linked.
+  That is the ×1.48 of the Q3 table.
+- A forward-declared name (d-emit-as, one of backend.vs's 15 declares) has one record: the defn's fn and its meta,
+  with no :declared. The declare's own unit is not in the records.
+- The coordinator's 6:39 AM ET answer: ×1.48 modules and ×1.67 session wall is too much to land eager; go ahead with
+  the lazy builder, and post its design before writing it.
+
+**What the eager statement does today**, from the source (analyzer.vs vs-def-core, the `make-do-node` after the def;
+core.vs prog-h-def-meta!):
+1. it sets the var's metadata: {:ns :name}, the name's reader metadata evaluated, :doc, a defn's :arglists and
+   attr-map, and :declared;
+2. :dynamic makes the var bindable at load (rt-var-dynamic!);
+3. prog-h-def-var! notifies a watched var's watches (UP1 D1);
+4. the def answers its var (`(var? (def one 1))` in a deftest body);
+5. a def with no metadata still takes `(prog-h-def-var! (var f))`, so every def root has the second statement.
+
+The marked corpus did none of the five. Its vars took {:ns :name} on first read (core.vs prog-h-var-meta), with
+:doc / :arglists for clojure.* names from THE DOC TABLE: printed text, read when asked (prog-h-doc-meta,
+prog-h-misc-read1). MEASURED 6:49–6:50 AM ET, pair 95a011ef: `vs -e '(defn f [] 1)'` prints `#object[fn]`, in `user` and
+in a vs.* namespace. So (4) is not what eval prints for a def today.
+
+**The design** (for the coordinator's yes; no code written). It follows THE DOC TABLE's shape: printed text in band,
+read when asked, now in the def's own module.
+- **A, the analyzer** (vs-def-core). A top-level def root takes no second statement when all of these hold:
+  - its metadata is constant data: :doc, :arglists, and a reader map or attr-map whose values are strings, numbers,
+    keywords, booleans, nil, symbols or quoted forms;
+  - it is not :dynamic;
+  - it is not a def that loads now (`mx-def-loads-now!`: a macro);
+  - its name has no earlier def or declare in the same unit, so a watch added to a declared var still sees the def
+    (UP1 D1).
+
+  The def node carries that metadata as one printed string. Every other def keeps today's statement, unchanged. A
+  nested def (not a root) keeps today's `do`, which costs no module.
+- **B, the emitter.** Every def root's module takes one more function, `$meta () -> i32`, exported, whose body is
+  `global.get` of one more leaf: the printed metadata. That is one global import, one function and one export. There
+  is no call and no collection ABI, so every framer takes it the same way. The framers are runtime_abi.vs
+  def-module-for's six: wmulti, wretclo, wuni, wxc, wext and the def_store frame. Rows for L2's list: those framers,
+  or the module finisher they share if they share one (not read yet).
+- **C, the records.** The text is one more `leaf fn k "…"` line, and the record loses its `meta` module. No new record
+  line, no side file. Read at 6:50 AM ET: records.vs reads no module's exports (`export` appears only in
+  `export-of`, a kernel port's `:export`), and it refuses only a global or data section (records.vs:1771). So a
+  second export passes as module bytes.
+- **D, the link** (boot.vs). The link reads only `$entry` today (the export walk after THE HOIST). It would register
+  `$meta` under a private name: 0x01 "mt" followed by the def's name, at arity 0. The precedent is 0x01 "va" + name
+  ($lk_isva). The name goes in the table `fn-fi(name, n)` reads, and the dropped-member rule must keep it, since no
+  direct call reaches it. Rows for L2's list: the export walk, the row fill, the keep rule.
+- **E, the core** (core.vs prog-h-var-meta). Today it builds {:ns :name} when a var has no metadata. When the var's
+  metadata is nil, or only a declare's {:declared true}, it would ask the image for 0x01 "mt" + `<ns>/<name>`. On a
+  hit it calls it, reads the text with prog-h-misc-read1, merges it over {:ns :name} and CASes as today. Not read
+  yet: whether core.vs reaches fn-fi, or which program-runtime row it would call. That is a kernel row for L2's list.
+- **What it keeps:** (2) and (3) stay eager by rule A: a var can only hold a watch before its def when a declare or an
+  earlier def made it, and such a name keeps its statement. (5) goes. (4), the printed value, is unchanged: see the
+  6:49 measurement.
+- **L2's gate.** User records change: a def root's record loses meta.wasm, and its fn.wasm gains `$meta` and a leaf.
+  So "user programs compile to byte-identical records under L1 and L2" cannot hold for def roots, and it holds for
+  every other unit. This needs the coordinator's ruling on the gate's L2 form: for example, byte-identical except
+  each def root's fn.wasm, compared with `$meta`, its leaf and its export removed.
+- **To measure before L2 freezes:** modules and session wall per file, with the lazy builder, against the marked
+  baseline in the Q3 table (the target: the same module count). And how many defs stay eager by rule A: 7 `:dynamic`
+  lines, 0 attr-map defns and 427 `(declare` lines in the corpus by grep, before 6:49 AM ET, which is a grep and not a
+  measurement. If most of the 427 stay eager, the other choice is the coordinator's: make a declared name lazy too, and
+  give up a watch on a declared var seeing the def.
+- **No size of the work is quoted.** It is unknown until B, C, D and E's "not read yet" are read (rule 19).
+- **Correction, 6:51 AM ET:** this entry first went out (95659e979) with three times that were not read from the
+  clock: "6:55" for its end, "6:52" for the `vs -e` measurement and "6:50" for the grep. The clock read 6:49 before
+  the measurement and 6:50 after the commit. The times above are now the clock's.
+- **lu_noret_test, the carry without declares** (entry 6:53 AM ET): `VS_ENGINE=wasmtime bin/vs test
+  test/vs/lu_noret_test.vs` on ts/unit-n-n4 839f3a963, builder 95a011ef, 6:52:06–6:53:31 AM ET:
+  `WALLED(compile rc 1: X 2 0 1889 No such namespace: System)`. The test requires vs.reader, vs.analyzer and
+  vs.analyzer-scope, whose carried sources no longer have the marker (4ec92293a). So the compile meets Q-N1's
+  refusal, and 95a011ef's analyzer lacks the fix (0c6c7df05, for L1). Whether the carry without declares resolves
+  `vs.analyzer/make-vector` is still NOT MEASURED. It is re-measured on the first pair that carries Q-N1.
+
+### The lazy def-metadata builder written (A, B, D, E), its gate tool, and L2's change list, 2026-12-12 (7:02 – 8:13 AM ET)
+
+**The coordinator's rulings** (out/un.md, verbatim):
+- 7:02 AM ET:
+  - "The design (6:51): yes. The metadata is a leaf in the def's own module, read when asked: in band, no side
+    record. Rule A's four conditions as written. The private name 0x01 "mt" + name, as the "va" precedent."
+  - "E's kernel row (an rt-* that answers a member's value for a name, or nil) goes on L2's list by name."
+  - "Gate form (2): yes. Every other unit's record byte-identical; each def root's fn.wasm byte-identical once $meta,
+    its leaf and its export are removed. The removal is a .vs tool, no Python or bash."
+  - "Declares (3): a declared name stays eager. Clojure's watch on a declared var sees the def. Report how many defs
+    stay eager by rule A's fourth condition, counted from the mint's records, not grep."
+  - "On my defect list, not L2's: vs -e '(defn f [] 1)' prints #object[fn]; Clojure prints #'user/f."
+- 7:46 AM ET:
+  - "D/E: (a), register at load. It changes no table format (docs/abi.md) and no session install, and costs one call
+    and one registry write per lazy def against a whole module per def today."
+  - "Condition: the probe pair measures it. Report the load cost (the front's start and a core-heavy program's start,
+    on the probe pair against main) beside the module count and compile wall. If the load cost is measurable, say so
+    with the number and we look at (b) then."
+  - "Rule A's narrowing (numbers, symbols other than :tag, sets, chars, regexes stay eager): yes. Read back must equal
+    what was written."
+
+**A and B, the compiler half (e0a8649b4, 7:33 AM ET; tier 1 green; NOT RUN).** The commit message has the rows. Two
+refinements of the design, both narrower than it (the second is the narrowing C approved at 7:46):
+- A root is a standing top-level `def` / `defn` / `defn-` form, marked by ses-top-unroll (THE SESSION's top-level
+  unroll) and taken once by vs-def-core. A compile outside THE SESSION marks nothing, so its defs stay eager. A def
+  inside a macro's expansion that is not one of those three forms (defonce, defmulti, defrecord …) stays eager.
+- Constant metadata is strings, keywords, booleans, nil, a symbol or form under a quote, and :tag's symbol. A number,
+  a char, a regex and a set keep the statement (the printer does not print them back yet), and so does an unquoted
+  symbol other than true / false / nil.
+- B: every def root's module takes `$meta () -> i32`, exported, whose body is `global.get` of one more leaf, the
+  printed metadata.
+
+**D and E, the run-time half (19cea2973, 8:03 AM ET; tier 1 green; NOT RUN).** C's (a):
+- **D, the link** (boot.vs, a kernel port). lk_prog's export walk reads `$meta` beside `$entry`. A def's module (its
+  def word, or a value def's store leaf) that exports `$meta` gets one more entry, run as a value def's store is:
+  `key · call $meta · call d.s · drop` (d.s is vr-set). The key is the new `$lk_mtkey`'s: 0x01 "mt" + the def's name,
+  written in the link's own allocation and interned with `kernel/string_intern` (boot.vs:109), as THE INSTALL interns
+  a bundle's leaves; lk_note puts it in the K-list. One arm serves every link: a program's, a pair's and THE
+  SESSION's delta (`$lk_delta`'s driver runs the same entries; read 7:58 AM ET).
+- **E, the core.** program_runtime.vs (a kernel port) gains `rtmetadefkey`, export `prog:vs.core/rt-meta-defkey`:
+  01 "mt" + x, built from its own literal (`mklit 7630081 0 3`), as rt-meta-strkey's is, since a core.vs literal
+  that starts with byte 01 reads as a symbol. **This is the kernel row C's 7:02 ruling puts on L2's list by name.**
+  The lookup itself is an existing row: `vs.core/rt-var-find` (f1165, `vars/vr-find-str`) answers a registry value
+  for a name, or nil; core.vs already uses it for private keys (" vs-at-exit", " vs-task-micro"). core.vs
+  prog-h-var-meta, when the var has no metadata, reads `(rt-var-find (rt-meta-defkey "<ns>/<name>"))`; on a hit it
+  reads the text with prog-h-misc-read1 and merges it over {:ns :name}, before the doc table and the CAS, as the
+  eager statement merged.
+- rt-meta-strkey (f1167) keys string metadata as 0x01 "mt:" + text. A namespace name never begins with ':', so
+  0x01 "mt" + ns/name never equals one of its keys.
+- THE LAZY INSTALL keeps a session fn def pending until a request's leaves name it (`ses_nmatch`), so a session def's
+  text is stored when the def is installed; `(meta #'f)` names `f` and installs it first. Read, not measured.
+- **The REPL re-def, read and not measured.** The analyzer's `ns-registry` atom (analyzer_scope.vs:231) is never reset,
+  and THE SESSION reads its load namespace's context from it. So a re-def in a later request sees the earlier def,
+  stays eager by rule A's fourth condition, and resets metadata and watches as Clojure does. The probe pair measures
+  it, one request each: `(defn f "a" [] 1)` · `(:doc (meta #'f))` · `(defn f "b" [] 2)` · `(:doc (meta #'f))`.
+
+**The gate tool, `toolchain/meta-strip-compare.vs`** (C's gate form (2); 04576d45e, ab09d9157, 677704c96). It walks two
+records trees, `<eager> <lazy>`, root / ns / def:
+- A record that is lazy in the second tree (no `meta` module where the first has one) must: match the first record's
+  lines once the meta lines and the new leaf line are dropped; have a fn.wasm byte-identical to the first's once the
+  strip removes `$meta`'s body, its function and export entries, its leaf's global import when no other body reads it,
+  and its type when no other function uses it; have the same files less meta.wasm, every other file identical; and
+  name no new dep (each dropped dep is counted).
+- Every other record must be identical file for file; it prints `STAYED-EAGER <ns>/<def>` and its meta module's
+  keyword leaves.
+- `RESULT PASS|FAIL records N lazy N stayed-eager N differ N deps-dropped N`; exit 0 PASS, 1 FAIL, 2 a usage or input
+  refusal. The roots are read from the guest root (the working directory): an absolute host path outside it reads as
+  no directory (MEASURED 7:48 AM ET).
+- `scripts/check-symbol-fence` lists it as a record-module reader (tier 1 refused it without the entry).
+
+**Its tests** (pair 95a011ef, `bin/vs run`, each alone in the background with a log). The tool is unmarked, so on
+95a011ef it meets Q-N1 (RUN-TRIP "No such namespace: System"); the tests ran a scratch copy with the marker added and
+nothing else changed. The trees are copies of the unmarked records mint above (1,079 records), plus one hand-made
+record, `zz.test/synth`, whose `$meta` uses a type no other function uses:
+- `eager eager`: `RESULT PASS records 1080 lazy 0 stayed-eager 1080 differ 0 deps-dropped 0`, rc 0, 127 s
+  (7:49 AM ET).
+- The lazy tree: `vs.wasm.encode/binop%3f` made lazy by hand (its fn.wasm rebuilt through `wasm2wat` / `wat2wasm
+  --enable-all`, a byte-identical round trip, with `$meta` and its `{:private true}` leaf added; its record's meta
+  lines, meta.wasm and four meta deps removed), and `zz.test/synth` likewise.
+- **A trip, and its re-derivation.** The first version's strip called `vs.core/byte-subs` and `vs.core/byte-count`,
+  and the run stopped with `RUN-TRIP form 460 vs.core/byte-subs` (a debug copy: `form 449 vs.core/byte-count` at the
+  first call; MEASURED 7:56 AM ET). Re-derived at 8:10 AM ET, it is no defect: the byte functions are N.1's
+  (9f7892f39, unit N's L1, `ts/unit-n`; not on the re-stamp landing's branch: see below), origin/main 1a649fd6b's
+  core.vs defines neither, and main's vs.toolchain.bytes calls neither, so pair 95a011ef has no such names. (The
+  7:56 reading, "the same calls run inside library namespaces", was wrong: those namespaces are served as main
+  compiled them, without the calls.) The tool must run on a pair before L1 as well as after it, so the strip now
+  writes the module as pieces, ranges of the input and encoded LEBs, with `b/leaf` and `b/put8`, and reads bytes
+  with `.charCodeAt`.
+- `eager lazy`, the rewritten strip: `RESULT PASS records 1080 lazy 2 stayed-eager 1078 differ 0 deps-dropped 5`, rc 0,
+  201 s (ended 8:05:42 AM ET). The five dropped deps: binop%3f's `vs.core/prog-h-def-meta!`, `rt-kvmap-own`, `rt-ns-of`,
+  `rt-var-of-fn`; synth's `rt-var-of-fn`.
+- `eager neg` (the lazy tree with one byte appended to `vs.wasm.encode/b%21/pos`):
+  `meta-strip-compare: DIFFER vs.wasm.encode/b%21 pos differs` and
+  `RESULT FAIL records 1080 lazy 2 stayed-eager 1078 differ 1 deps-dropped 5`, rc 1, 147 s (ended 8:08 AM ET): the
+  one changed file and nothing else.
+- `eager eager`, the rewritten strip: `RESULT PASS records 1080 lazy 0 stayed-eager 1080 differ 0 deps-dropped 0`, rc 0,
+  136 s (ended 8:10:26 AM ET).
+
+- These STAYED-EAGER counts are of a hand-made tree over the eager mint, so they are not rule A's count. That count is
+  read from the lazy mint, which needs L2's builder.
+
+**L2's change list (rule 22), frozen for the coordinator's one probe pair.** `ts/unit-n-n4` at 677704c96 against
+L1 (`ts/unit-n` at `fe9c73c89`): 748 files, +14,231 / −12,881 lines (`git diff --shortstat fe9c73c89..677704c96`).
+The 18 commits of `1a649fd6b..fe9c73c89` are L1's, which lands first (C, 8:50 AM ET, below). It carries, and nothing
+else:
+1. **N.4, the non-corpus sources leave the marker** (6817a53d5 … 64f113388, batches of N.4.1–N.4.7 with their
+   corrections; "written, NOT VERIFIED" in each title): 82 `src/vs` libraries outside the corpus, the kernel,
+   the toolchain and the front; 53 `src/vs/toolchain` sources and the `toolchain/` tools; 236 shims under `src/java`,
+   `src/js`, `src/goog`, `src/clojure`, `src/cljs`; 72 files of `src/edit` and `src/veil`; 25 of `bazel/rules_vs`;
+   `src/engine`, `vendor`; tests and fixtures. bab9e174e (check-compiler-lints reads a qualified prog row).
+2. **N.5, the kernel ports** (0b183069d, 2915ab15f, f9088c4ae): 49 `src/vs/kernel/wasm/*.vs` files, the five
+   assembled ports among them (boot.vs, slab_io.vs, vars.vs, program_runtime.vs, closures.vs), and 10 files under
+   `test/kernels` and `test/eve-kernel`. N.5's own edit kept every port's emitted WAT byte-identical (2915ab15f);
+   batch 47 (item 3) and D and E (item 8) then add rows to program_runtime.vs and boot.vs.
+3. **N.6, the corpus** (118a03808, 01442b67f, af6cd26de, 440db51da, 8edce7d1b, 30c868cd2, 11401fc25): all thirteen
+   corpus files rewritten by §2.6; the analyzer's marker readers; eve's hash as §2.1's D7; the emitter's
+   `frame-set-slot-int` arm for a rung long (30c868cd2, the row C put on L2's list).
+4. **N.6 items 4–6** (a4c25f5a8): the scripts, the docs, the tests.
+5. **N.6 item 2** (83db047f5 Q2, 2a75ed12a): link-served names spelled qualified and their declares deleted; Clojure's
+   declare; `nsc-lang?` deleted; def metadata in every namespace.
+6. **The marker dropped** (df52a21a7 toolchain/chain's check retired; 4ec92293a the thirteen ns forms and their two
+   carriers). 784ae0a1f's restore is superseded by df52a21a7.
+7. **Q-N1** (0c6c7df05): already in the re-stamp landing as `1dcc8bef54c` (`claude/brave-babbage-fnyrq0`).
+8. **The lazy def-metadata builder**: A and B (e0a8649b4), D and E (19cea2973), with the kernel row
+   `prog:vs.core/rt-meta-defkey` (program_runtime.vs `rtmetadefkey`).
+9. **The gate tool** (04576d45e, ab09d9157, 677704c96) and its symbol-fence entry.
+
+Kernel ports in it: the five assembled ports and 44 more kernel `.vs` files. Corpus files: all thirteen. Front sources:
+13 `src/vs/main/front.sources` rows change (`src/vs/cli.vs`, `src/vs/host.vs`, `src/vs/base/crypto.vs`,
+`src/vs/cljs/json.vs`, `src/vs/main/compose.vs`, `src/vs/main/read.vs`, and `src/vs/toolchain/` `bytes.vs`, `seal.vs`,
+`served.vs`, `serving.vs`, `session.vs`, `sha256.vs`, `wasm.vs`), so the front seed and the packs are the pack
+builder's, at L2's landing. No pack, seed, tag or main push is on this branch.
+
+**What the pair must show** (each alone, in this order):
+1. The gate, C's form (2): the suite's user programs minted under L1's pair and under L2's, then `bin/vs run
+   toolchain/meta-strip-compare.vs <L1 tree> <L2 tree>` from the directory holding both: `RESULT PASS`.
+2. The corpus mint under L2's builder: modules and compile wall per file against the marked baseline (the Q3 table),
+   and the count of defs that stay eager by rule A's fourth condition, read from that mint's records (C, 7:02).
+3. The load cost (C, 7:46): the front's start and a core-heavy program's start, on the probe pair against main.
+4. The REPL re-def above, and a watch added to a declared var seeing the def.
+5. The un tests (`test/xfail/type-system/un/`), `lu_noret_test`, and the `un_java_arms` pin.
+6. §3 N.6's landing gates: the fixed point and build-twice; the land step's SPEED-GATE; `harvest-form` and `t-edit`
+   at or under N.0's baseline; the first `vs -e '(+ 1 2 3)'` on a fresh clone at 50 ms or less with no build; the
+   `println` link size (no growth); c0343; tier 3's suite.
+
+Nothing in items 1–8 has run on a pair; what runs is the gate tool (above) and the port gate (below). No size of the
+pair's build is quoted here (rule 19).
+
+**The port gate on D and E** (`scripts/dsl-port-gate boot program-runtime`, scratch worktree at fe9c73c89 carrying
+N.5's batch 41 and 19cea2973's boot.vs and program_runtime.vs): `DSL-PORT: 2/2 emitted`, rc 0,
+8:10:40 – 8:12:59 AM ET. Each module's DSL emitted, assembled by wabt and exported at least its declared names:
+- `DSL-PORT boot EMITTED 174796 B … exports=4 declared=2 … defns=495/495 … secs=15` (N.5's run, 2915ab15f: 174,274 B,
+  494/494). The one new defn is D's `$lk_mtkey`.
+- `DSL-PORT program-runtime EMITTED 1427261 B … exports=1368 declared=911 … defns=3259/3259 … generated=CURRENT
+  secs=121` (N.5's run: 1,426,947 B, 1,361 / 904, 3,252/3,252). The seven new defns are batch 47's six (`rt-js-add`,
+  `-sub`, `-mul`, `-div`, `-neg`, `rt-byte-replace`, 440db51da) and E's `rt-meta-defkey`. So this is also the first
+  emit of batch 47's program_runtime.vs rows.
+- What the gate does not show: that the emitted code does what it is meant to. That needs the probe pair.
+
+
+### Which commits are L1's: a name clash, and the three landings' order (C, 8:29 and 8:50 AM ET), 2026-12-12 (8:35 – 8:58 AM ET)
+
+**C, 8:29 AM ET** (out/un.md, verbatim): "Correction: 9f7892f39 (N.1, the byte functions) is not on L1's list. It is an
+ancestor of neither L1's branch (claude/brave-babbage-fnyrq0) nor main. Your 8:14 line says it is; fix that line. N.1
+rides in L2 with the rest of ts/unit-n-n4, so L2's list should name it as L2's."
+
+**Re-derived, 8:36 AM ET.** `git merge-base --is-ancestor 9f7892f39 <ref>`: not in `claude/brave-babbage-fnyrq0`
+(1dcc8bef5), not in `origin/main` (1a649fd6b), in `fe9c73c89` and `677704c96`. `git log 1a649fd6b..fe9c73c89` is 18
+commits and none of them is on that branch. At 8:37 AM ET this entry took C's "L1" to be the spec's and moved the 18
+commits into L2's list; C's 8:50 answer (below) shows the clash was a name, and the 8:13 entry's lines are restored
+with the names made explicit.
+
+**The 18 commits, items 10–12: unit N's L1** (`ts/unit-n` at `fe9c73c89`; against main, 140 files, +35,398 / −436,
+`git diff --shortstat 1a649fd6b..fe9c73c89`; with L2, 677704c96 is 872 files, +49,590 / −13,278 against main):
+10. **N.0** (b24d9e682): the number rows, the compile-price baseline, the census.
+11. **N.1** (9f7892f39): the byte functions, `vs.core/byte-count`, `byte-subs`, `byte-index-of`,
+    `byte-last-index-of`.
+12. **N.2**: pair 1's change list (72b1ce67a), the restated tests (3944e70b7), the front's `--long-overflow` option and
+    docs/semantics.md (433bd7cf3), pair 2, the doors and the long division (97df4962e), the correction (515e062ac, the
+    launch word `ovfthrow`), `mode_keys.vs` (fd278b482); **N.3**'s census (bac93e21d); the ledgers and receipts
+    (2dd3e544d, 9c50f4aad, b7d3cac91, d30d4d730, 4d2449085, df6b5e37a, 18c624a00); the merges of the landing branch
+    (45982a3f0) and of main (fe9c73c89).
+
+**What it does to the gate: asked of C (mailbox, 8:37 AM ET).** The spec's L1 is N.2's pair, built from `ts/unit-n`
+(§3 N.2 "[probe → landing L1]", "THE ONE PROBE PAIR (rule 22)" above), and §3 says why it lands before L2: "L2's gate
+is 'no user program's records change', and L1's change is exactly a change to user programs' records. One build
+cannot pass both gates". If N.2 rides in L2 on top of `claude/brave-babbage-fnyrq0`, form (2) of the gate compares
+L2's records with a pair that has no N.2, so every user program whose arithmetic N.2 changes (wrap by default, the
+throw mode, the double edge) differs, and the gate cannot pass. Two readings:
+- (i) **Recommended:** unit N's L1 is `ts/unit-n` at `fe9c73c89` (items 10–12), built once and landed on top of the
+  re-stamp landing, as the spec has it; L2 is items 1–9, probed on top of L1, and form (2) compares L1's pair with
+  L2's.
+- (ii) One pair for all of items 1–12 on top of the re-stamp landing. Then the gate needs a third mint, items 10–12
+  without 1–9, to compare L2 with; or form (2) is restated with N.2's changed answers named.
+
+**C's answer, 8:50 AM ET** (out/un.md, verbatim): "Read 8:37. (i), the spec's order. Three landings, in this order:
+1. the re-stamp landing (mine; what I have been calling "L1" in out/all.md: kernel memory fix, records rule, core
+literals, Q-N1, the eve re-mint); 2. your L1: ts/unit-n at fe9c73c89 (items 10-12: N.0, N.1, N.2, N.3's census), one
+build on top of the re-stamp landing; 3. your L2: items 1-9, probed on top of your L1; gate form (2) compares L2 with
+your L1's pair." · "From now on "L1" and "L2" mean your spec's, and mine is "the re-stamp landing". Keep the ledger
+that way."
+
+So, in this ledger from here on:
+- **the re-stamp landing** is C's, from `claude/brave-babbage-fnyrq0` at `1dcc8bef54c`, Q-N1 in it (started 8:52 AM
+  ET, out/all.md);
+- **L1** is items 10–12, `ts/unit-n` at `fe9c73c89`, one build on top of the re-stamp landing, with its frozen change
+  list "THE ONE PROBE PAIR (rule 22)" above;
+- **L2** is items 1–9 of the 8:13 entry, `ts/unit-n-n4` at 677704c96, probed on top of L1; the gate's form (2)
+  compares L2's records with L1's pair's.
+- Earlier entries that say "for L1" of Q-N1 (0c6c7df05) meant unit N's L1; C carried it in the re-stamp landing
+  instead (7:02 AM ET).
+
 ### L1 on the one base, 2026-12-14 (about 10:59 AM – 11:35 AM ET): the merge, the blocker re-derived, the change list frozen again
 
 - **The order.** C, 10:57 AM ET (out/all.md, and in a message to this session). out/un.md 11:01 AM ET: unit N is this
@@ -1831,10 +2851,11 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     The discriminator: the installed pair and pair #4 answer the same five values, so nothing unit N changed made the
     row red.
   - The ruling (C, 2:38 PM ET): "Merkle Phase 2 §1b already decided this … a standing ruling to apply, not a new
-    decision." §2.1's row is restated as a named difference, D7 (D6 is the old "integer overflow" message, so the label
-    is the next free one). The test is now `hash-is-eves`. It pins eve's five values and the hasheq contract they
-    already hold: (hash 1) = (hash 1N), and (hash 1.0) ≠ (hash 1). §2.2's `(hash a)` row and §7 Q6 are moot by D7. The
-    test-table cell "the Clojure-layer rows hold today … (pins)" now names the exception.
+    decision." §2.1's row is restated as a named difference, D7 (D6 is the old "integer overflow" message. The label
+    was not free: L2 had named eve's hash D7 on 2026-12-12, see "L2 merged with L1's head" below). The test is now
+    `hash-is-eves`. It pins eve's five values and the hasheq contract they already hold: (hash 1) = (hash 1N), and
+    (hash 1.0) ≠ (hash 1). §2.2's `(hash a)` row and §7 Q6 are moot by D7. The test-table cell
+    "the Clojure-layer rows hold today … (pins)" now names the exception.
 - **The counts on pair #4** (`-v`): un_table_mode_test 8 passed, 0 failed in both modes (2:32:27, 2:32:55 PM ET).
 - **mode_keys (ledger item 2): not a result on this pair.** With the source map on, its compile ran out of slab in the
   attach (`E 11585 474983 0 0`, 5,359,290 B, 764 forms with vs.host's library stream). With it off, rc 0 (2:35:18 PM
@@ -2111,3 +3132,188 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   `release-check-caps` ran in full, about 6 min, since the re-stamped records missed its cache.
 - **What is next.** This branch's tip is ready for #21: the bound-edge fix and the overflow fix, one build, over
   #20. L2 (`ts/unit-n-n4`) follows once #21 is on main.
+### L2 merged with L1's head, 2026-12-14 (2:44 PM – 2:50 PM ET): the merge resolved, its commit waits for L1's landing
+
+- **The merge**: `ts/unit-n-n4` (`29cf959c7`) with `ts/unit-n` at `0934087e9` (L1, posted ready for landing at 2:43 PM
+  ET; it carries base `908b1c030de`). Two files conflicted:
+  - `un_semantics_test.vs`: L2's `hash-is-eves-scheme` (2026-12-12) and L1's `hash-is-eves` (2026-12-14) pin the same
+    five values and the same contract. The name kept is `hash-is-eves`; its comment cites both applications.
+  - this file: §2.1's hash row and D7, §2.2's `(hash a)` row (moot by D7, as L1 has it), §4's row. Each now cites
+    "Yes, eve hashes" (stream 8, 2026-11-23), the coordinator's application on L2 (2026-12-12 4:28 AM ET) and on L1
+    (2026-12-14 2:38 PM ET).
+- **The merge's own lines**, beyond both parents. They come from the scratch merges of L2 with L1 at `a3d38cfb7` and
+  `ab23ea168` (never pushed):
+  - `vs.analyzer/…` spelled qualified at 14 lines of analyzer.vs, where L1's and the base's new code calls a name
+    whose declare L2's Q2 deleted;
+  - `vs.jit-wasm/emit-gap` at one jit_wasm.vs site, for the same reason;
+  - `vs.core/byte-count` at four sites in toolchain/release.vs and src/vs/toolchain/install_objs.vs. Base code counted
+    a file's bytes with `count`, which counts chars once the marker is gone (§2.3);
+  - the fifth lazy condition and its `cost-wants-cert?` declare, where unit 7's cost certificate meets L2's lazy root.
+    The coordinator's yes (2026-12-14 11:38 AM ET): "a def that claims a cost (cost-wants-cert?) stays eager, beside
+    rule A's four … pin it with a test: one cost-claiming def stays eager, one like it without the claim goes lazy."
+    The rule's comment now gives the reason, and `un_lazy_cost_test.vs` pins it (§4).
+- **The records**: no definition is stamped twice by name (`git ls-files records`, the `built/` stamps with their
+  `@hash` cut, `uniq -d`: 0). The full records check runs with L2's harvest, which re-mints every form L2 changed.
+- **Blocked: tier 1 is RED on the merge** (`scripts/check-tier1`, 2:46:59 – 2:47:43 PM ET: `FAIL release-check-caps
+  (exit=75)`). `bin/vs release check --caps` first rebuilds the front, because L2 changes its sources (N.4.7), and the
+  front's compile against the committed pair answers `unresolved callee vs.core/byte-count` and `… vs.core/byte-subs`
+  (`LINK-TEMPLATE valuescript.wasm (the core does not carry 2 name(s) this program names: U 2)`). Those are N.1's byte
+  functions. L1 carries them (`0934087e9`, core.vs `(defn byte-count …)`), and the committed pair gets them only when
+  L1 lands. The check entered tier 1 after L2's last head (`c29927678`, not an ancestor of `29cf959c7`). So the merge
+  commits once main carries L1, as the coordinator ordered on 2026-12-12 at 8:29 AM ET ("probed on top of L1 once
+  main carries L1"). The resolved tree is kept locally until then. It is never committed with the hook off.
+- **A rule-24 defect, owned.** On 2026-12-14 at 2:36 PM ET L1 put the hash question to the coordinator as new. A
+  standing ruling had already answered it ("Yes, eve hashes", stream 8, 2026-11-23, which `core.vs` cites). L2 had
+  applied it on 2026-12-12 (N.5's finding at 3:54 AM ET; "The hash ruling, applied" at 4:28 AM ET, above). The
+  question cost the coordinator a ruling it had already given, and L1's entry gave D7 as "the next free" label when L2
+  held it already (corrected in place above). The check that was skipped: read L2's ledger for the row before asking.
+- **The pin test's shapes, corrected (6:52 PM ET).** As first written, `un_lazy_cost_test.vs` compared what
+  `vs-analyze` answers with the IR's keys (IRDef 0x4e444546, IRDo 0x4e444f20). `vs-analyze` answers the analyzer's
+  AST nodes, the 0x41 family; the IR is made later. MEASURED on L1's pair #4 (a probe program calling the artifact's
+  `vs.analyzer/vs-analyze`): an eager `defn` and an eager `def` in a named namespace both answer 0x41444f20 ("ADO ").
+  The test now reads "ADEF" 0x41444546 as lazy and "ADO " 0x41444f20 as eager. The same probe, analyzing
+  `(defn ^:no-alloc f [x] x)`, stopped with `RUN-TRIP form 302 vs.core/conj-slab-arm`: the cost claim's certificate
+  path reaches a name the probe's link did not serve on that coreless pair. It is the risk to read first when this
+  test runs on L2's pair.
+
+### L2 merged with main at landing #19 (`7a1a33a5e97`, which carries L1), 2026-12-16 (from the coordinator's 5:55 PM ET post; the commit's time is the measure)
+
+- **The merge**: `ts/unit-n-n4` (`29cf959c7`) with main `7a1a33a5e97`, landing #19, which carries L1 (`0934087e9` is an
+  ancestor of it). It replaces the local merge with L1's head of 2026-12-14 (the entry above, kept as
+  `refs/wip/l2-merge-c5`, never pushed): that merge's resolutions and its own lines are carried here whole. The tier-1
+  blocker that entry names (`unresolved callee vs.core/byte-count`, `… byte-subs`) was L1's byte functions missing from
+  the committed pair; main's pair now carries them.
+- **Eleven files conflicted.**
+  - Seven took the 2026-12-14 merge's text, because main's version of each equals L1's:
+    `docs/image-runner/image_jar.vs`, this file, `src/vs/wasm/encode.vs`, `un_semantics_test.vs`,
+    `toolchain/vs-install.vs`, `src/vs/toolchain/install_objs.vs`, and `un_lazy_cost_test.vs`, which is new in that merge.
+  - Three merged clean three ways (`git merge-file` over L1's text): `src/vs/jit_wasm.vs`, `src/vs/toolchain/release.vs`,
+    `toolchain/release.vs`.
+  - `src/vs/core.vs`: main's only change since L1 adds `rt-meter-left rt-meter-set!` to the `rt-*` declare block, which
+    Q2 deleted. Both names are used only qualified (`vs.core/rt-meter-set!` in cost/pin.vs), so the block stays deleted.
+  - `src/vs/main/compose.vs`: see "Unit 7's carry meets Q2" below.
+  - `src/vs/analyzer.vs`, nine conflicts. Two are declare lines: main's `cost-record-note! cost-dump-onto
+    cost-sigma-note!` join L2's `cost-wants-cert?`, and main's new `(declare eo-note-def-site! eo-qverdict)` stands before
+    L2's big declare line (main's own big line equals L1's). In `vs-def-core`, main's `_sg` and `_rc` bindings stand
+    around `vm`, and L2's lazy `if` follows them. In five, main added lines beside Q2's qualified spellings, and main's
+    lines are kept. In the ninth, main's new U3 effects-and-ownership section (378 lines) stands where the F1 thread
+    functions stood: main moved those, unchanged since L1, to after the section, and the moved block takes Q2's
+    qualified text.
+- **Q2 over main's new code.** A scan of the 87 `.vs` files main changed since L1 read, for each file, the names it
+  serves by link: main's declared-but-never-defined names, plus the names L2 spells qualified in its own namespace. It
+  then looked for bare uses outside strings, comments, character literals and the ns form, not after `'` or a backquote.
+  - `src/vs/analyzer.vs`: 88 call heads, all in main's new code, now spelled `vs.analyzer/…`: `reader-accum-push` 33,
+    `reader-accum-new` 19, `make-list` 15, `make-vector` 15, `reader-symbol` 4, `reader-symbol-meta-form` 2. None of the
+    six names is bound as a local or quoted anywhere in the file, and after the rewrite the scan finds 0 bare uses, as in
+    L2's own text.
+  - No other file has one. The `__vs` names stay bare, as Q2 left them. backend.vs's six hits were the word `row`
+    inside a comment within main's declare form.
+- **Unit 7's carry meets Q2** (`compose.vs`). Main's carried chain (`carried-step`, `carried-chain`, a transitive walk)
+  and its multi-arity copies (`multi-arity-carry`) are kept. Main's copy named the namespace's other members with a
+  `(declare …)` and was made only for a namespace carrying the marker (`lang-ns-src?`), where a declare made no var.
+  - Under Q2 `declare` is Clojure's and the marker is gone. So `lang-ns-src?` is deleted, every carried namespace gets
+    its copies, and a copy spells its siblings `<ns>/<name>` (`qualify-siblings`, new). `top-level-defs` takes value
+    defs only: the carry takes no declare.
+  - MEASURED at main: each of the 18 namespaces the builder carries that has a source carried the marker, so they are
+    the namespaces that got copies before. Their 13 copies name 29 other members, docstrings included. None of those
+    names is quoted in a copy, and none is bound as a local where it is used (every occurrence inside a binding vector
+    is a call in an init).
+  - Pinned by the new `un_carry_qualify_test.vs` (§4). `carried_chain_test.vs` (main's) is in L2's run list.
+- **The marker, which main put back.** Main added it to three ns forms and spelled it in four comments:
+  - `d7e82a1d8` marked `vs.cost.infer` and `vs.cost.axioms`;
+  - `6c5c58d33` marked `vs.toolchain.meter` (the coordinator, 3:38 PM ET);
+  - the comments are in `program_runtime.vs` (r.u, f738), `caps.vs`, `toolchain/caps-table.vs` and the new
+    `test/vs/lang_ns_float_box_unbox_test.vs`.
+
+  `un_no_marker_test` fails on any such text, and under unit N the key is inert (`un_one_path_test`). So the three
+  markers are deleted, and the four comments now say the same thing without spelling it. f738's comment sits inside
+  the kernel port's module form, which emits the same WAT.
+  - **What main's marker bought, and what stands in for it.** In `d7e82a1d8`'s words: outside the marker every def built
+    var metadata, an init form THE CORE kept with its function. Infer carried 109 names and axioms 9 in the core at
+    `cb8901739ac`, and the speed probe's sourcemap build ran out of memory. On L2 every named namespace's defs carry
+    metadata, but rule A's lazy root gives a root def no metadata statement, only the def node, as the marker did.
+    **NOT MEASURED:** whether those 118 names stay out of the core. A lane pair has no core, so the measure is the
+    landing's `toolchain/core-set.tsv` rows for `vs.cost.infer` and `vs.cost.axioms`, against `cb8901739ac`'s.
+  - **Strings.** meter's `count` and `nth` read byte vectors ("a module is a vector of byte values"). infer counts and
+    cuts with `count` and `subs` only, with no host search, so it is consistent in characters. axioms' string code is
+    ASCII-only (`d7e82a1d8`). No answer changes.
+- **The records**: no definition is stamped twice (`git ls-files records`, the `built/` stamps with their `@hash` cut,
+  `uniq -d`: 0).
+- **Carriers left** (`un_no_marker_test`'s source paths): `src/vs/toolchain/records.vs`, N.4.7's last file, held until
+  the re-stamp landing, which is now on main (next commit), and the front seed `src/vs/main/front.wasm` [packs].
+
+### A cost claim did not compile on the 2026-12-14 base's lane pairs, 2026-12-14 (8:04 – 8:24 PM ET; written into this file at the L2 merge with main)
+
+**Measured** (one file each, `VALUESCRIPT_PATH=<pair> VS_SOURCEMAP=0 bin/vs compile <f>.vs`, 8:22–8:24 PM ET):
+- `(defn ^:no-alloc idc1 [x] x)` on L1's pair #4 8853641af46c411c: rc 75, `X 2 0 769 vs.core/conj-slab-arm`. The same file
+  without the claim compiles, and its program prints `PLAINC1 7`.
+- The same on the base-only pair 03b0f0149d7eace8 (908b1c030de, no L1): rc 75, the same row. So it is the base's.
+- The same on main's landed pair 427bca2a7acd79af (0f57675ede0, with its core): rc 0, and its program prints `CLAIM-main 7`.
+- In process, `vs.analyzer/vs-analyze` of the claim on pair #4: `RUN-TRIP form 302 vs.core/conj-slab-arm`, after the plain
+  defn and def answer 0x41444f20.
+
+**Why.** `conj-slab-arm` is a `keep TRIP!` row of toolchain/core-set.tsv. On a lane pair, which has no core, the core
+members that reach it trip: `vs-vector`, `vs-hash-set`, `set-disj-deep-one`, `-c2-conj-vals`, `-c2-vector1` and
+`-c2-vector4`. A claim's certificate path (vs-def-core → cost-def-cert → `vs.cost.infer/analyzer-certificate`) reaches
+one of them. This is unit 7's logged base defect: the U7 ledger at 663ccd8d8, owned by the coordinator, NOT FIXED.
+
+**What it means for L2.** Main has since moved unit 7's member code into builder style (`6fe18cd79`: infer, axioms,
+schedule and sha256 reach no core fn whose body trips on a lane pair; the closure-capture fix `9683ce9fd`). So the 12-14
+reading is not a forecast for L2's pair: it is re-read there, with the same probe, before `un_lazy_cost_test.vs` runs.
+If the claim still walls on a stub, the test runs as one process and none of its deftests report: that is its lane
+result, the defect is the base's (663ccd8d8), and its eager half is shown on the landed pair. Nothing in L2's code
+changes either way.
+
+### N.4.7's last file, 2026-12-16 (after the merge with main): `src/vs/toolchain/records.vs` leaves the marker [packs]
+
+- Held since 2026-12-12 behind the re-stamp landing, which changed this file and is now on main (the merge above).
+  `records.vs` is a front source, so the front seed is the pack builder's at L2's landing, as for the rest of N.4.7.
+- The file is byte-oriented throughout, as bake.vs is (batch 39). Records, names and module bytes are byte strings,
+  read with `.charCodeAt`, and a record's source span is a byte range of a corpus file, which carries non-ASCII text.
+  It is a `vs.` namespace, so `.charCodeAt` keeps bytes unmarked (N.5's probe). `count`, `subs` and
+  `clojure.string/index-of` turn to characters (the same probe), so they move to the byte functions:
+  - every `subs` call is `vs.core/byte-subs` (159);
+  - every `count` call is `vs.core/byte-count` (245), which falls through to `count` for anything that is not a string
+    (`core.vs` `byte-count`), so a call on a collection answers as before;
+  - the one search, `str/index-of` with a start (line 92, `find-bytes`' helper), is `vs.core/byte-index-of`.
+  - Every `nth` and `first` takes a collection (each argument read: split rows, tuples, sorted int vectors), and
+    `sort-strs` sorts names whose first byte is printable with `sort`, as before.
+- So the file answers what the marker gave it, unmarked. NOT VERIFIED on a pair. The check is the tests that require it
+  (`u2_record_lines_test`, `u2_link_stream_test`, `u7_record_cert_lines_test`, `corpus_lists_agree_test`,
+  `u4_labels_test`), which join L2's run list.
+- After it, `un_no_marker_test`'s source paths hold no carrier but the front seed `src/vs/main/front.wasm` [packs] and
+  the seven declared exemptions.
+
+### L2's change list, frozen again on main `7a1a33a5e97` before its probe pair (rule 22), 2026-12-16
+
+- **Against what.** `ts/unit-n-n4` at this entry's commit, against main `7a1a33a5e97` (landing #19, which carries L1):
+  757 files, +15,100 / −13,305 lines (`git diff --shortstat 7a1a33a5e97 ad76e2a27d`, the commit before this entry). No
+  record file differs from main's: L2's records are the pair build's harvest. The list frozen at 677704c96 (above),
+  items 1–9, stands, against main instead of L1. Since then it carries, and nothing else:
+  10. the merge with L1's head (2026-12-14, carried by the merge below): `vs.analyzer/…` at 14 lines, one
+      `vs.jit-wasm/emit-gap`, `vs.core/byte-count` at four toolchain sites, the fifth lazy condition
+      (`cost-wants-cert?`) and `un_lazy_cost_test.vs`;
+  11. the merge with main `7a1a33a5e97` (`3b00c18971`): compose.vs's qualified copies and `un_carry_qualify_test.vs`,
+      analyzer.vs's 88 qualified call heads, and the marker main put back, removed from three ns forms and four comments;
+  12. N.4.7's last file, records.vs (the commit after it).
+- **What it touches.** Corpus files: all thirteen. Kernel ports: 63 `src/vs/kernel/wasm/*.vs` files, the five assembled
+  ports among them. Front sources: 13 `front.sources` rows change (`cli.vs`, `main/read.vs`, `main/compose.vs`,
+  `cljs/json.vs`, `host.vs`, `base/crypto.vs`, and `toolchain/` `bytes.vs`, `session.vs`, `wasm.vs`, `records.vs`,
+  `seal.vs`, `serving.vs`, `served.vs`), so the front seed and the packs are the pack builder's, at L2's landing. No
+  pack, seed, tag or main push is on this branch.
+- **The command.** `bin/vs build --jobs 4 --link /home/user/un-work/l2` at this entry's commit. It runs alone, in the
+  background, with a 2-hour limit and a log, and is judged by its own lines (`HARVEST:`, `RECORDS-CHECK:`). The last
+  build of this shape, L1's pair #4, ran 1:47:45 – 2:06:33 PM ET on 2026-12-14 with a stale set of 8 records. L2's
+  stale set is every form of the thirteen corpus files, so that time is no basis for this one, and none is quoted
+  (rule 19).
+- **The pair's first check**, before any test is read: the 3-line program's E row reads 0 in its third and fourth
+  fields (L1's pair #4: `E 9686 380094 0 0`).
+- **Then "What the pair must show"** (the 677704c96 list, items 1–6, in order). Item 5's tests, each file alone, in
+  both modes where §4 says so:
+  - `test/xfail/type-system/un/`, all fourteen;
+  - `lu_noret_test` and the `un_java_arms` pin;
+  - added by the merges: `carried_chain_test` (unit 7's carry under Q2), the four `meter_*` tests and the nine
+    `u7_*` tests of test/vs (the cost and meter namespaces, unmarked), and `lang_ns_float_box_unbox_test`;
+  - added by records.vs: `u2_record_lines_test`, `u2_link_stream_test`, `u7_record_cert_lines_test`,
+    `corpus_lists_agree_test`, `u4_labels_test`.
+  - `un_lazy_cost_test`'s claim is first re-read with the 12-14 probe (the entry "A cost claim did not compile …").

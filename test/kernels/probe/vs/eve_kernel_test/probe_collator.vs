@@ -9,7 +9,7 @@
 ;; KERNEL_COLLATOR=vs.eve-kernel-test.probe-collator and VS_LIB_ROOTS naming vs/test-kernels/probe and
 ;; vs/test-kernels/codec. Never shipped.
 
-(ns vs.eve-kernel-test.probe-collator {:vs/lang true}
+(ns vs.eve-kernel-test.probe-collator
   (:require [vs.kernel.wasm.kernel :as kernel]
             [vs.kernel.wasm.eve-core :as core]
             [vs.eve-kernel-test.eve-codec :as ec]))

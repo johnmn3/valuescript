@@ -7,7 +7,7 @@
    (vs/scripts/vs-wasm-leg). Default out: <module stem>.debug.wasm. Refused (exit 1, nothing written): a module that
    already carries a `name` section (the copy would hold two), a names file with no names, one that names a function
    the module does not have (another module's names file). One receipt line:
-   `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`." {:vs/lang true}
+   `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
@@ -46,7 +46,7 @@
           (recur (+ f 1) p)
           (let [a (aget at k) e (aget end k)
                 p (b/put-uleb buf (b/put-uleb buf p f) (- e a))]
-            (recur (+ f 1) (if (> e a) (b/put-str buf p (subs nb a e)) p)))))
+            (recur (+ f 1) (if (> e a) (b/put-str buf p (vs.core/byte-subs nb a e)) p)))))
       p)))
 
 (defn attach [module npath out]
@@ -63,7 +63,7 @@
         at (:at names) end (:end names) nb (:bytes names)
         sub (sub-size last at end ne)
         body (+ 1 4 1 (b/uleb-len sub) sub)                ;; the section's name (4, `name`), subsection id 1, its size, it
-        total (+ (count mb) 1 (b/uleb-len body) body)      ;; the module, then section id 0, the body's size, the body
+        total (+ (vs.core/byte-count mb) 1 (b/uleb-len body) body)      ;; the module, then section id 0, the body's size, the body
         buf (b/leaf total)
         _ (b/init-bytes!)
         p (b/put-str buf 0 mb)
@@ -74,7 +74,7 @@
         out (or out (str (stem module) ".debug.wasm"))]
     (when (not= p total) (refuse (str "the copy is " p " B, its sizes say " total)))
     (try (file/write-file out buf) (catch Exception e (refuse (ex-message e))))
-    (println (str "ATTACH-NAMES: " out " (" ne " names, " (count mb) " -> " total " B)"))))
+    (println (str "ATTACH-NAMES: " out " (" ne " names, " (vs.core/byte-count mb) " -> " total " B)"))))
 
 (let [args (vec *command-line-args*)
       i (loop [k 0] (cond (>= k (count args)) -1 (= (nth args k) "-o") k :else (recur (+ k 1))))

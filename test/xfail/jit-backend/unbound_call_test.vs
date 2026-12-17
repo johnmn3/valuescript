@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 · constraints: L12/C1 (round 4)
-(ns vs.jit-backend-unbound-call-test {:vs/lang true}
+(ns vs.jit-backend-unbound-call-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 round 4 (the unbound-var call arm of THE LINK): a by-name call of a var nothing has bound throws Clojure's error,

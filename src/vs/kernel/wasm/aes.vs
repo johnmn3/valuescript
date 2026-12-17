@@ -38,7 +38,7 @@
 ;;   aes_sbox_ready     []                               → table base (>0) or -1 if no region
 ;; All return -1 when the S-box region cannot be claimed.
 
-(ns vs.kernel.wasm.aes {:vs/lang true})
+(ns vs.kernel.wasm.aes)
 
 (def body
   '[

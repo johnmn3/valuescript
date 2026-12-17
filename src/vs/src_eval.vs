@@ -4,7 +4,7 @@
 ;;
 ;; Its own program (vs/scripts/src-eval.vs): the evaluator links over the builder (the compiler's namespaces), which
 ;; the core-linked `vs src` program does not carry — the launcher runs this one only for --eval and update-in.
-(ns vs.src-eval {:vs/lang true}
+(ns vs.src-eval
   (:require [clojure.string :as str]
             [vs.repl.session :as rs]
             [vs.repl.eval :as ev]
@@ -67,7 +67,7 @@
   (let [buf (atom "")
         out (fn [t]
               (let [s (str @buf t)
-                    i (.lastIndexOf s "\n")]
+                    i (or (vs.core/byte-last-index-of s "\n") -1)]
                 (if (< i 0)
                   (reset! buf s)
                   (do (doseq [l (str/split (.slice s 0 i) #"\n" -1)] ((:out ctx) l))
@@ -100,7 +100,7 @@
   (let [buf (atom "")
         out (fn [t]
               (let [s (str @buf t)
-                    i (.lastIndexOf s "\n")]
+                    i (or (vs.core/byte-last-index-of s "\n") -1)]
                 (if (< i 0)
                   (reset! buf s)
                   (do (doseq [l (str/split (.slice s 0 i) #"\n" -1)] ((:out ctx) l))

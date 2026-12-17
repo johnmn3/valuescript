@@ -5,7 +5,7 @@
    EditorSelection holds a sorted, non-overlapping vector of ranges
    with a main-index indicating the primary cursor.
 
-   Phase 2 of the Veil code editor." {:vs/lang true}
+   Phase 2 of the Veil code editor."
   (:require [veil.changeset :as cs]))
 
 ;; ── Flags encoding ─────────────────────────────────────────────────

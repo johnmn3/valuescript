@@ -24,7 +24,6 @@
    INPUTS: test/fixtures.vs with `nojdk` (pinned in test/fixtures/pins.txt: endive's compiler sources jar, the
    endive-compile and slice builds). EJT_FIXTURE_CACHE, EJT_M2, EJT_WORK, JAVA, WASMTIME, VS_AOT as in
    track_b_test.vs; EJT_JOBS the parallel wasi-sdk compiles of the first fixture build (default 2)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.host :as host]))

@@ -17,15 +17,15 @@
    number of text rows; :scroll-left, the cells scrolled off the left edge, is this renderer's own key on the view.
 
    Text is joined with `bytes`, never `str`: a line is any byte string, and `str` renders a 0x01-led one as a symbol
-   (vs/docs/abi.md, Bytes)." {:vs/lang true}
+   (vs/docs/abi.md, Bytes)."
   (:require [veil.text :as t]
             [veil.selection :as sel]
             [veil.heightmap :as hm]
             [veil.view :as v]
             [vs.term.lineedit :as le]))
 
-(def esc (byte 27))
-(def replacement-char (bytes (byte 0xEF) (byte 0xBF) (byte 0xBD)))
+(def esc (vs.core/byte 27))
+(def replacement-char (bytes (vs.core/byte 0xEF) (vs.core/byte 0xBF) (vs.core/byte 0xBD)))
 
 ;; ── the terminal view ──────────────────────────────────────────────
 
@@ -82,7 +82,7 @@
   "n spaces: a slice of a blank row, not one string per space"
   [n]
   (if (> n 0)
-    (loop [s blanks] (if (>= (count s) n) (subs s 0 n) (recur (bytes s s))))
+    (loop [s blanks] (if (>= (vs.core/byte-count s) n) (vs.core/byte-subs s 0 n) (recur (bytes s s))))
     ""))
 
 (defn- cell-width
@@ -91,7 +91,7 @@
   (let [b (.charCodeAt cp 0)]
     (cond
       (= b 9) (- tab-width (mod col tab-width))
-      (= 1 (count cp)) (if (or (= b 127) (< b 32)) 2 1)
+      (= 1 (vs.core/byte-count cp)) (if (or (= b 127) (< b 32)) 2 1)
       :else (let [c (le/cp-value cp)]
               (if (and (>= c 0x80) (< c 0xA0)) 1 (le/cp-width cp))))))
 
@@ -101,8 +101,8 @@
   (let [b (.charCodeAt cp 0)]
     (cond
       (= b 9) (spaces (- tab-width (mod col tab-width)))
-      (= 1 (count cp)) (cond (= b 127) "^?"
-                             (< b 32) (bytes "^" (byte (+ b 64)))
+      (= 1 (vs.core/byte-count cp)) (cond (= b 127) "^?"
+                             (< b 32) (bytes "^" (vs.core/byte (+ b 64)))
                              (>= b 128) replacement-char
                              :else cp)
       :else (let [c (le/cp-value cp)]
@@ -122,13 +122,13 @@
   "a line of text as terminal cells: a vector of [offset col bytes cells], one per character — its byte offset in
    the line, the cell column it starts at, what is drawn and how many cells that takes"
   [text tab-width]
-  (let [n (count text)
+  (let [n (vs.core/byte-count text)
         tw (max 1 tab-width)]
     (loop [i 0 col 0 out []]
       (if (>= i n)
         out
         (let [L (char-len text i n)
-              [g w] (glyph (subs text i (+ i L)) col tw)]
+              [g w] (glyph (vs.core/byte-subs text i (+ i L)) col tw)]
           (recur (+ i L) (+ col w) (conj out [i col g w])))))))
 
 (defn cells-width
@@ -174,7 +174,7 @@
 (defn text-col
   "the cell column of byte offset off in a line of text: (offset->col (line-cells text tab-width) off), walked"
   [text tab-width off]
-  (let [n (count text)
+  (let [n (vs.core/byte-count text)
         tw (max 1 tab-width)]
     (loop [i 0 col 0]
       (if (or (>= i n) (>= i off))
@@ -182,20 +182,20 @@
         (let [L (char-len text i n)
               b (.charCodeAt text i)]
           (recur (+ i L)
-                 (+ col (if (and (= L 1) (>= b 32) (< b 127)) 1 (cell-width (subs text i (+ i L)) col tw)))))))))
+                 (+ col (if (and (= L 1) (>= b 32) (< b 127)) 1 (cell-width (vs.core/byte-subs text i (+ i L)) col tw)))))))))
 
 (defn text-width
   "the cells a line of text spans: (cells-width (line-cells text tab-width)), walked"
   [text tab-width]
-  (text-col text tab-width (count text)))
+  (text-col text tab-width (vs.core/byte-count text)))
 
-(defn- run-to [out text rs i] (if (< rs 0) out (bytes out (subs text rs i))))
+(defn- run-to [out text rs i] (if (< rs 0) out (bytes out (vs.core/byte-subs text rs i))))
 
 (defn text-clip
   "columns [a, b) of a line of text as exactly b - a cells: (clip (line-cells text tab-width) a b), walked — a run of
    characters drawn as themselves is one slice of the line"
   [text tab-width a b]
-  (let [n (count text)
+  (let [n (vs.core/byte-count text)
         tw (max 1 tab-width)]
     ;; at: the column drawn to; rs: where the open run of characters drawn as themselves began (-1: none)
     (loop [i 0 col 0 at a rs -1 out ""]
@@ -204,7 +204,7 @@
         (let [L (char-len text i n)
               c0 (.charCodeAt text i)
               plain (and (= L 1) (>= c0 32) (< c0 127))
-              cp (if plain "" (subs text i (+ i L)))
+              cp (if plain "" (vs.core/byte-subs text i (+ i L)))
               w (if plain 1 (cell-width cp col tw))
               self (or plain (and (> L 1) (as-is? cp)))]
           (cond
@@ -229,7 +229,7 @@
 (defn- gutter-width
   "the line-number gutter's cells for a document of n lines: the digits (at least 3) and one space"
   [n]
-  (inc (max 3 (count (str n)))))
+  (inc (max 3 (vs.core/byte-count (str n)))))
 
 (defn- gutter-cells
   "geometry's :gutter: the gutter's width, 0 when opts :gutter is false or the screen is too narrow for one"
@@ -315,7 +315,7 @@
                    (> s0 at) (conj [nil (text-clip text tw at s0)])
                    (> s1 s0) (conj [:selection (text-clip text tw s0 s1)]))))))))
 
-(defn- pad-left [s n] (bytes (spaces (- n (count s))) s))
+(defn- pad-left [s n] (bytes (spaces (- n (vs.core/byte-count s))) s))
 
 (defn status-line
   "the status row's text in exactly cols cells: `left` left-aligned, `right` right-aligned — `right` kept whole

@@ -48,7 +48,7 @@
 ;;w13-expr-mt runs infer-type over it, mapping the result to a machine-type
 ;; byte (both at the end of that file).
 
-(ns vs.jit.wasm-numtype {:vs/lang true})
+(ns vs.jit.wasm-numtype)
 
 ;; ── i32 range ────────────────────────────────────────────────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a

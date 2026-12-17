@@ -12,7 +12,7 @@
 
    Named limits: randomUUID draws its 122 bits from java.util.Random seeded by the nanoTime arm — this runtime has
    no WASI random_get arm (a program-runtime arm and a bake would add one), so it is not cryptographically strong;
-   nameUUIDFromBytes (MD5) is not carried." {:vs/lang true}
+   nameUUIDFromBytes (MD5) is not carried."
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.Random]))
@@ -76,7 +76,7 @@
                             (-parse-field name (nth parts 4) 12)]))))
 
 (defn -long->hex16
-  "a long (exact below 2^53 in magnitude) as 16 hex digits of its two's complement"
+  "a long as 16 hex digits of its two's complement"
   [x]
   (let [q  (quot x 4294967296)
         hi (if (and (neg? x) (not (= (* q 4294967296) x))) (- q 1) q)
@@ -145,7 +145,7 @@
    {"toString"  (fn [this] (get this :uuid))
     "equals"    (fn [this o] (and (map? o) (= (get o :vs-type) "java.util.UUID") (= (get o :uuid) (get this :uuid))))
     "hashCode"  (fn [this] (let [w (-words this)]
-                             (bit-xor (bit-xor (nth w 0) (nth w 2)) (bit-xor (nth w 1) (nth w 3)))))
+                             (unchecked-int (bit-xor (bit-xor (nth w 0) (nth w 2)) (bit-xor (nth w 1) (nth w 3))))))
     "compareTo" (fn [this o] (-compare this o))
     "version"   (fn [this] (-nibble this 12))
     "variant"   (fn [this] (-variant this))

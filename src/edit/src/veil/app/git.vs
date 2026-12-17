@@ -4,7 +4,7 @@
    Parses output from `git status --porcelain`, `git log --oneline`,
    and `git diff` into structured data.
 
-   Phase 29 of the Veil code editor." {:vs/lang true})
+   Phase 29 of the Veil code editor.")
 
 ;; ── Status parsing ──────────────────────────────────────────────
 

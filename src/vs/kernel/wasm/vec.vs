@@ -48,7 +48,7 @@
 ;;     parent references it.
 ;;   - Parent → child slots are written whole by slot_store, the child's image at slot+EXTCID_SHA_OFF (eager seal).
 
-(ns vs.kernel.wasm.vec {:vs/lang true})
+(ns vs.kernel.wasm.vec)
 
 (def body
   '[

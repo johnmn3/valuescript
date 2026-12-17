@@ -3,7 +3,7 @@
    instance's :st, and implements the internal `-writeStr` [this s] (s a string); this class implements the Java
    overloads on it: write (int c) / (String) / (char[]) / (String|char[] off len), append (csq) / (csq start end) /
    (char) answering the writer, flush and close (no-ops here). `-jstr` is Java's String.valueOf: nil is \"null\",
-   an instance of a shim class its toString." {:vs/lang true}
+   an instance of a shim class its toString."
   (:require [vs.interop :as i]
             [java.io.IOException]
             [java.io.Reader]))

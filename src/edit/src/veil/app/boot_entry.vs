@@ -21,7 +21,7 @@
    (lazy CST registration), the browser loader (importPrecompiled / readFile /
    onNs), loader.require('veil.app'), the two tracked compiled modules installed into the
    runtime (veil.app.text-buffer, then veil.app.boot), veil.app.boot/run! —
-   which owns everything after — and the boot-error surface." {:vs/lang true})
+   which owns everything after — and the boot-error surface.")
 
 (js/console.log "[boot.js] module loading...")
 
@@ -52,7 +52,7 @@
   "Boot progress: veil.app + ~7 deps expected."
   [counter ns kind]
   (aset counter "n" (+ (aget counter "n") 1))
-  (let [pct (+ 20 (js/Math.min 70 (js/Math.round (* (/ (aget counter "n") 8) 70))))]
+  (let [pct (+ 20 (js/Math.min 70 (js/Math.round (* (/ (double (aget counter "n")) 8) 70))))]
     (-progress! (.concat (if (js/Object.is kind "precompiled") "loading " "compiling ") ns "…") pct)))
 
 (defn- -make-loader [createBrowserLoader]

@@ -51,7 +51,7 @@
    refused (exit 1, nothing written). --wait: the windows' records and modules are read first — they are whole before
    THE LINK starts — then the tool waits on its stdin for `go` (the link has written <linked.wasm>; `vs compile` starts
    the tool beside the link); end of input or any other line ends it, nothing written, exit 0. One receipt line:
-   `ATTACH-SOURCEMAP: <out> (<functions> functions, <mappings> mappings, <sources> sources, <json> B map, <in> -> <out> B)`." {:vs/lang true}
+   `ATTACH-SOURCEMAP: <out> (<functions> functions, <mappings> mappings, <sources> sources, <json> B map, <in> -> <out> B)`."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]
@@ -69,7 +69,7 @@
   (let [s (try (file/read-file (str d "/p.rec")) (catch Exception e (refuse (str d "/p.rec: " (ex-message e)))))
         at (int-array 1)
         u (fn [] (let [p (aget at 0)] (aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
-        bytes (fn [n] (let [p (aget at 0)] (aset at 0 (+ p n)) (subs s p (+ p n))))]
+        bytes (fn [n] (let [p (aget at 0)] (aset at 0 (+ p n)) (vs.core/byte-subs s p (+ p n))))]
     (loop [out []]
       (let [tag (u)]
         (cond
@@ -291,13 +291,13 @@
   "the record directory a function name names: `<ns>/<def>` (records/<esc ns>/<esc def>), a kernel port's
    `<module>/<name>` (its port namespace's), or nil"
   [rroot lab]
-  (let [i (loop [k 1] (cond (>= k (count lab)) -1 (= (.charCodeAt lab k) 47) k :else (recur (inc k))))]
+  (let [i (loop [k 1] (cond (>= k (vs.core/byte-count lab)) -1 (= (.charCodeAt lab k) 47) k :else (recur (inc k))))]
     (when (> i 0)
       (let [dir (fn [nm] (let [d (str rroot "/" (rec/def-rel nm))] (when (rec/exists? (str d "/record")) d)))
-            pre (subs lab 0 i)]
+            pre (vs.core/byte-subs lab 0 i)]
         (or (dir lab)
             (when (contains? #{"program" "vars" "closures" "slab_io" "boot"} pre)
-              (dir (str (kernel-ns pre) (subs lab i)))))))))
+              (dir (str (kernel-ns pre) (vs.core/byte-subs lab i)))))))))
 
 (defn- mod-label
   "the name THE LINK gives a record module's functions (records.vs mod-name): a closure's cid, an arity's fname, a
@@ -320,7 +320,7 @@
       (nil? last) nil
       (has? last) last
       :else
-      (let [nsd (let [d (first last)] (subs d 0 (loop [k (dec (count d))] (if (= (.charCodeAt d k) 47) k (recur (dec k))))))
+      (let [nsd (let [d (first last)] (vs.core/byte-subs d 0 (loop [k (dec (vs.core/byte-count d))] (if (= (.charCodeAt d k) 47) k (recur (dec k))))))
             m (or (get @idx nsd)
                   (let [m (reduce (fn [m n]
                                     (if-let [x (record-at (str nsd "/" n))]
@@ -343,16 +343,16 @@
               [line bol] (loop [k at line line bol bol]
                            (let [nl (rec/find-bytes t "\n" k)]
                              (if (and (>= nl 0) (< nl s)) (recur (inc nl) (inc line) (inc nl)) [line bol])))]
-          (recur (rest spans) s line bol (assoc out (h/hex (subs t s e)) [line (inc (- s bol))])))))))
+          (recur (rest spans) s line bol (assoc out (h/hex (vs.core/byte-subs t s e)) [line (inc (- s bol))])))))))
 
 (defn- pos-of
   "a record's `pos` text, the section of module `role`: [[body offset file line col macro] …] in order (lines relative
    to the form's first line; `c+` / `e+` marks, outside every body, left out)"
   [t role]
-  (let [n (count t)
+  (let [n (vs.core/byte-count t)
         hd (str "== " role "\n")
         a (loop [p 0] (cond (>= p n) -1
-                            (and (<= (+ p (count hd)) n) (= (subs t p (+ p (count hd))) hd)) (+ p (count hd))
+                            (and (<= (+ p (vs.core/byte-count hd)) n) (= (vs.core/byte-subs t p (+ p (vs.core/byte-count hd))) hd)) (+ p (vs.core/byte-count hd))
                             :else (let [e (rec/find-bytes t "\n" p)] (if (< e 0) -1 (recur (inc e))))))]
     (if (< a 0)
       []
@@ -360,11 +360,11 @@
         (let [e (let [e (rec/find-bytes t "\n" p)] (if (< e 0) n e))]
           (if (or (>= p n) (and (< (inc p) n) (= (.charCodeAt t p) 61) (= (.charCodeAt t (inc p)) 61)))
             out
-            (let [l (subs t p e) f (rec/fields l)]
+            (let [l (vs.core/byte-subs t p e) f (rec/fields l)]
               (if (and (>= (count f) 6) (= (.charCodeAt (nth f 0) 0) 98))
                 (let [t0 (nth f 0) plus (rec/index-of-byte t0 43 0)
-                      num (fn [x] (loop [i 0 v 0] (if (< i (count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))]
-                  (recur (inc e) (conj out [(num (subs t0 1 plus)) (num (subs t0 (inc plus))) (num (nth f 1)) (num (nth f 2))
+                      num (fn [x] (loop [i 0 v 0] (if (< i (vs.core/byte-count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))]
+                  (recur (inc e) (conj out [(num (vs.core/byte-subs t0 1 plus)) (num (vs.core/byte-subs t0 (inc plus))) (num (nth f 1)) (num (nth f 2))
                                             (num (nth f 3)) (if (> (count f) 6) (nth f 6) nil)])))
                 (recur (inc e) out)))))))))
 
@@ -374,7 +374,7 @@
   "the prelude map's lines `<first line>\\t<label>`, ascending, as [firsts (an int array) labels (a vector)]"
   [path]
   (let [t (try (file/read-file path) (catch Exception e (refuse (str path ": " (ex-message e)))))
-        n (count t)]
+        n (vs.core/byte-count t)]
     (loop [p 0 fs [] ls []]
       (if (>= p n)
         [(let [a (int-array (count fs))] (loop [k 0] (when (< k (count fs)) (aset a k (nth fs k)) (recur (inc k)))) a) ls]
@@ -383,7 +383,7 @@
           (if (< tab 0)
             (recur (inc e) fs ls)
             (recur (inc e) (conj fs (loop [q p v 0] (if (< q tab) (recur (inc q) (+ (* v 10) (- (.charCodeAt t q) 48))) v)))
-                   (conj ls (subs t (inc tab) e)))))))))
+                   (conj ls (vs.core/byte-subs t (inc tab) e)))))))))
 
 (defn- piece-of "the index of the last piece whose first line is <= line, or -1" [firsts line]
   (loop [k (dec (alength firsts))] (cond (< k 0) -1 (<= (aget firsts k) line) k :else (recur (dec k)))))
@@ -393,7 +393,7 @@
 (defn- name-eq?
   "true when b[a..e) equals string lab byte-for-byte"
   [b a e lab]
-  (let [n (count lab)]
+  (let [n (vs.core/byte-count lab)]
     (if (= (- e a) n)
       (loop [i 0]
         (cond (>= i n) true
@@ -414,7 +414,7 @@
    wins per funcidx) without allocating per-line substrings. Returns a fn [lab max-f] -> the largest g <= max-f whose
    name equals lab, or -1."
   [b nf]
-  (let [n (count b)
+  (let [n (vs.core/byte-count b)
         nm-a (int-array nf)
         nm-e (int-array nf)
         prev (int-array nf)
@@ -444,7 +444,7 @@
               (aset head h g))))
         (recur (inc g))))
     (fn [lab max-f]
-      (let [h (name-hash lab 0 (count lab))]
+      (let [h (name-hash lab 0 (vs.core/byte-count lab))]
         (loop [g (aget head h)]
           (cond (< g 0) -1
                 (and (<= g max-f) (name-eq? b (aget nm-a g) (aget nm-e g) lab)) g
@@ -465,7 +465,7 @@
                     (aset s-idx i si)
                     (aset s-off i so)
                     (aset s-lab i sl)
-                    (recur (inc i) (+ tot (if (> i 0) 1 0) 4 (count si) (count so) (count sl))))))
+                    (recur (inc i) (+ tot (if (> i 0) 1 0) 4 (vs.core/byte-count si) (vs.core/byte-count so) (vs.core/byte-count sl))))))
         out (b/leaf total)
         p (b/put8 out 0 91)
         p (loop [i 0 p p]
@@ -487,7 +487,7 @@
 (defn- label-array
   "the names file b's `<funcidx>\\t<name>` lines as an array over the nf functions (nil where a function has none)"
   [b nf]
-  (let [a (make-array (max 1 nf)) n (count b)]
+  (let [a (make-array (max 1 nf)) n (vs.core/byte-count b)]
     (loop [p 0]
       (when (< p n)
         (let [e (loop [i p] (if (and (< i n) (not= (.charCodeAt b i) 10)) (recur (inc i)) i))
@@ -496,7 +496,7 @@
             (let [f (loop [i p v 0] (cond (>= i t) v
                                           (and (>= (.charCodeAt b i) 48) (<= (.charCodeAt b i) 57)) (recur (inc i) (+ (* v 10) (- (.charCodeAt b i) 48)))
                                           :else -1))]
-              (when (and (>= f 0) (< f nf)) (aset a f (subs b (inc t) e)))))
+              (when (and (>= f 0) (< f nf)) (aset a f (vs.core/byte-subs b (inc t) e)))))
           (recur (inc e)))))
     a))
 
@@ -504,7 +504,7 @@
   (let [[i t] (index-of-name @a s)] (reset! a t) i))
 
 (defn- line-starts "an int array: the offset each line of t starts at (line 1 at index 1), then t's length" [t]
-  (let [n (count t)
+  (let [n (vs.core/byte-count t)
         k (loop [i 0 k 1] (if (< i n) (recur (inc i) (if (= (.charCodeAt t i) 10) (inc k) k)) k))
         a (int-array (+ k 2))]
     (aset a 1 0)
@@ -561,11 +561,11 @@
   (let [a (wasm/body-start L f) c (wasm/code-start L f) z (wasm/body-end L f)]
     (loop [p c from a out []]
       (if (>= p z)
-        (b/join-bytes (conj out (subs lm from z)))
+        (b/join-bytes (conj out (vs.core/byte-subs lm from z)))
         (let [op (.charCodeAt lm p) pe (instr-end* lm p)]
-          (cond (< pe 0) (b/join-bytes (conj out (subs lm from z)))
+          (cond (< pe 0) (b/join-bytes (conj out (vs.core/byte-subs lm from z)))
                 (or (== op 0x10) (== op 0x12) (== op 0xd2))
-                (recur pe pe (conj out (subs lm from (inc p)) (b/uleb (tmap (wasm/uleb lm (inc p))))))
+                (recur pe pe (conj out (vs.core/byte-subs lm from (inc p)) (b/uleb (tmap (wasm/uleb lm (inc p))))))
                 :else (recur pe from out)))))))
 
 (defn- window-module
@@ -582,25 +582,25 @@
         xs (let [a (int-array (max 1 nx))] (loop [f 0] (when (< f nf) (when (>= (aget xidx f) 0) (aset a (aget xidx f) f)) (recur (inc f)))) a)
         tmap (fn [x] (cond (< x nimp) x (>= (aget wpos x) 0) (+ nimp nx (aget wpos x)) (>= (aget xidx x) 0) (+ nimp (aget xidx x)) :else x))
         lab (fn [f] (or (aget labels f) (str "f" f)))
-        sec (fn [id content] (b/join-bytes [(b/bytes-of-ints [id]) (b/uleb (count content)) content]))
+        sec (fn [id content] (b/join-bytes [(b/bytes-of-ints [id]) (b/uleb (vs.core/byte-count content)) content]))
         imps (let [sp (wasm/section L 2)
                    n0 (if sp (wasm/uleb lm (first sp)) 0)
-                   body (if sp (subs lm (wasm/leb-end lm (first sp)) (second sp)) "")]
+                   body (if sp (vs.core/byte-subs lm (wasm/leb-end lm (first sp)) (second sp)) "")]
                (sec 2 (b/join-bytes (concat [(b/uleb (+ n0 nx)) body]
                                             (map (fn [k] (let [f (aget xs k) l (lab f)]
-                                                           (b/join-bytes [(b/uleb 1) "p" (b/uleb (count l)) l (b/bytes-of-ints [0])
+                                                           (b/join-bytes [(b/uleb 1) "p" (b/uleb (vs.core/byte-count l)) l (b/bytes-of-ints [0])
                                                                           (b/uleb (aget ftypes (- f nimp)))])))
                                                  (range nx))))))
         fsec (sec 3 (b/join-bytes (cons (b/uleb (count ws)) (map (fn [f] (b/uleb (aget ftypes (- f nimp)))) ws))))
-        code (sec 10 (b/join-bytes (cons (b/uleb (count ws)) (map (fn [f] (let [body (remap-body L lm f tmap)] (b/join-bytes [(b/uleb (count body)) body]))) ws))))
+        code (sec 10 (b/join-bytes (cons (b/uleb (count ws)) (map (fn [f] (let [body (remap-body L lm f tmap)] (b/join-bytes [(b/uleb (vs.core/byte-count body)) body]))) ws))))
         names (concat (map (fn [f] [f (lab f)]) (range nimp)) (map (fn [k] [(+ nimp k) (lab (aget xs k))]) (range nx))
                       (map-indexed (fn [k f] [(+ nimp nx k) (lab f)]) ws))
-        fnames (b/join-bytes (cons (b/uleb (count names)) (map (fn [[i l]] (b/join-bytes [(b/uleb i) (b/uleb (count l)) l])) names)))
-        nsec (sec 0 (b/join-bytes [(b/uleb 4) "name" (b/bytes-of-ints [1]) (b/uleb (count fnames)) fnames]))]
-    (b/join-bytes (concat [(subs lm 0 8)]
+        fnames (b/join-bytes (cons (b/uleb (count names)) (map (fn [[i l]] (b/join-bytes [(b/uleb i) (b/uleb (vs.core/byte-count l)) l])) names)))
+        nsec (sec 0 (b/join-bytes [(b/uleb 4) "name" (b/bytes-of-ints [1]) (b/uleb (vs.core/byte-count fnames)) fnames]))]
+    (b/join-bytes (concat [(vs.core/byte-subs lm 0 8)]
                           (keep (fn [[sid st e hs]]
                                   (cond (= sid 2) imps (= sid 3) fsec (= sid 10) code
-                                        (contains? #{1 4 5 6 13} sid) (subs lm hs e)
+                                        (contains? #{1 4 5 6 13} sid) (vs.core/byte-subs lm hs e)
                                         :else nil))
                                 (:sections L))
                           [nsec]))))
@@ -611,8 +611,8 @@
 (defn- int-lines "the non-negative integer each line of t holds, a vector (nil for nil)" [t]
   (when t
     (loop [p 0 v []]
-      (let [e (let [e (rec/find-bytes t "\n" p)] (if (< e 0) (count t) e))]
-        (if (>= p (count t))
+      (let [e (let [e (rec/find-bytes t "\n" p)] (if (< e 0) (vs.core/byte-count t) e))]
+        (if (>= p (vs.core/byte-count t))
           v
           (recur (inc e) (if (> e p) (conj v (loop [i p x 0] (if (< i e) (recur (inc i) (+ (* x 10) (- (.charCodeAt t i) 48))) x))) v)))))))
 
@@ -739,7 +739,7 @@
              (when (and src sp)
                (let [fi (if (contains? @forms src) (get @forms src)
                             (let [x (form-index (if (= (.charCodeAt src 0) 47) src (str (:vsroot cx) "/" src)))] (swap! forms assoc src x) x))]
-                 (when fi (get fi (subs sp (inc (rec/index-of-byte sp 58 0))))))))
+                 (when fi (get fi (vs.core/byte-subs sp (inc (rec/index-of-byte sp 58 0))))))))
         flab (:flab cx)]
     (when at
       (let [[fl0 fc0] at
@@ -755,7 +755,7 @@
             (when (and (seq mods) (< at (count plain)))
               (let [m (first mods)
                     ms (rec/read-bytes (str d "/" (get m "file")))
-                    M (when (and ms (> (count ms) 8)) (try (wasm/parse-code ms) (catch Exception e nil)))
+                    M (when (and ms (> (vs.core/byte-count ms) 8)) (try (wasm/parse-code ms) (catch Exception e nil)))
                     nd (if M (:ndef M) 0)
                     ps (if ptext (pos-of ptext (get m "role")) [])]
                 (loop [j 0]
@@ -806,7 +806,7 @@
               (let [rec (nth recs r)
                     ms (try (file/read-file (str (nth rec 0) "/m" (nth rec 1) ".wasm")) (catch Exception e nil))]
                 ;; only a module that carries marks is parsed (441 of aegis's client's 5,064 records)
-                (when (and ms (> (count ms) 8) (>= (rec/find-bytes ms "vs.pos" 8) 0))
+                (when (and ms (> (vs.core/byte-count ms) 8) (>= (rec/find-bytes ms "vs.pos" 8) 0))
                   (let [M (try (wasm/parse-code ms) (catch Exception e nil))
                         mk (when M (sm/pos-marks ms M))]
                     (aset mods r [ms M mk]))))
@@ -881,7 +881,7 @@
                 (let [head (str ";; " (or file source) ": the functions no source covers, read back from the module as wasm DSL\n"
                                 ";; (vs.wasm.parse/wat->vs-hydrate of its WAT; vs/docs/sourcemap.md)\n(wasm/module\n")
                       si (intern! srcs hname)
-                      num (fn [x] (if (= (.charCodeAt x 0) 45) -1 (loop [i 0 v 0] (if (< i (count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v))))
+                      num (fn [x] (if (= (.charCodeAt x 0) 45) -1 (loop [i 0 v 0] (if (< i (vs.core/byte-count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v))))
                       ninstr (fn [f] (loop [p (wasm/code-start L f) c 0] (let [e (wasm/body-end L f)] (if (>= p e) c (let [q (instr-end* lm p)] (if (< q 0) -1 (recur q (inc c))))))))]
                   (loop [i 0 base 3 texts [head]]
                     (let [fns (int-lines (rec/read-bytes (str hd "/w" i ".fns")))
@@ -889,14 +889,14 @@
                           t (or (rec/read-bytes (str hd "/h" i ".vs")) "") ix (or (rec/read-bytes (str hd "/h" i ".idx")) "")]
                       (if (nil? fns)
                         (apply str (conj texts ")\n"))
-                        (let [n (count ix)
+                        (let [n (vs.core/byte-count ix)
                               nl (count-lines t)]
                           ;; the index's lines, in order: a head opens its function, its body forms follow
                           (loop [p 0 cur -1 ok false q 0 c 0]
                             (if (>= p n)
                               (when (>= cur 0) (close-block! cx cur))
                               (let [e (let [e (rec/find-bytes ix "\n" p)] (if (< e 0) n e))
-                                    fs (rec/fields (subs ix p e))]
+                                    fs (rec/fields (vs.core/byte-subs ix p e))]
                                 (if (< (count fs) 3)
                                   (recur (inc e) cur ok q c)
                                   (let [k (num (nth fs 0)) f (if (and (>= k 0) (< k (count fns))) (+ nimp-l (nth fns k)) nf)
@@ -965,7 +965,7 @@
                            (let [nl (dec (alength pstarts))
                                  a (min nl (aget mfirsts pc))
                                  e (if (< (inc pc) (alength mfirsts)) (min nl (aget mfirsts (inc pc))) nl)]
-                             (subs ptext (aget pstarts a) (aget pstarts e)))
+                             (vs.core/byte-subs ptext (aget pstarts a) (aget pstarts e)))
                            (when (and vsroot (> (count nm) 0) (not= (.charCodeAt nm 0) 60))
                              (rec/read-bytes (if (= (.charCodeAt nm 0) 47) nm (str vsroot "/" nm))))))))
         conts (when (or text (:embed opts) htext) (vec (map-indexed content-of srcs)))
@@ -984,7 +984,7 @@
         result (b/join-bytes [lm sec])]
     (try (file/write-file out result) (catch Exception e (refuse (ex-message e))))
     (println (str "ATTACH-SOURCEMAP: " out " (" fc " functions, " k " mappings, " (count srcs) " sources, "
-                  (count json) " B map, " (count lm) " -> " (count result) " B)"
+                  (vs.core/byte-count json) " B map, " (vs.core/byte-count lm) " -> " (vs.core/byte-count result) " B)"
                   (if (:records opts)
                     (str " records: " (aget rstat 0) " walked, " (aget rstat 1) " by entry, " (aget rstat 2) " runs with no record")
                     "")

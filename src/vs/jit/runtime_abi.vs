@@ -28,22 +28,20 @@
 ;; imports. Module and field names are short ASCII byte-vectors (ra-*, wh-*, wu-*),
 ;; which keeps the import sections small.
 
-(ns vs.jit.runtime-abi {:vs/lang true})
+(ns vs.jit.runtime-abi)
 
 ;; ── IR node readers for this namespace's unqualified call sites ──────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used
 ;; before their defs below; the migration census reads zero uncovered forward references.
-(declare body-has-arrmap? body-has-mapcap? body-has-mcn? body-has-predcall? body-has-reduce? wext-def-module-for
+(declare body-has-arrmap? body-has-mapcap? body-has-mcn? body-has-predcall? body-has-reduce? def-module-frame wext-def-module-for
   wext-module-for wmulti-module-for wretclo-module-for wuni-module-for wxc-module-for wu-d0 wu-d1 wu-d2 wu-d3
   wu-d4 wu-d5 wu-d6 wu-d7 wu-d8 body-has-nilbool?)
 
 ;; Chain-extension declaration (per-form phase 2, gen2 evidence 2026-10-18): mb-set-multi
 ;; has no defn here by design (see the note at its call site) and none anywhere — the
 ;; landed builder binds the call to a name-throwing stub (TRIP!vs.jit.runtime-abi/mb-set-multi).
-;; Declaring it states exactly that; the migration census could not see it because it only
-;; tracked names with a definition later in the file.
-(declare mb-set-multi)
+;; Since type-system unit N (Q2) it is not declared: its use spells it `vs.jit.runtime-abi/mb-set-multi`.
 
 (defn ir-body [node] (vs.jit-wasm/ir-get node "body"))
 (defn param-count [node] (let [p (vs.jit-wasm/ir-get node "params")] (if (nil? p) 0 (vs.jit-wasm/ir-count p))))
@@ -62,20 +60,20 @@
 ;; record slot, where the emitter's readers in vs.jit-wasm find it, and returns
 ;; nil. The frames' other marks (host-abi, boolbox, boxfi, self-funcidx, …) are
 ;; vs.jit-wasm defns, called qualified.
-(defn mark-r1-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 28 (bit-or idx 0))) nil)   ;; 'WBUF' slot 28 _r1Fi
-(defn mark-mcn-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 21 (bit-or idx 0))) nil)   ;; 'WBUF' slot 21 _mcnFi
-(defn mark-pc-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 27 (bit-or idx 0))) nil)   ;; 'WBUF' slot 27 _pcFi
-(defn mark-mkclo-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 22 (bit-or base 0))) nil)   ;; 'WBUF' slot 22 _mkcloFi
-(defn mark-wcall-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 47 (bit-or base 0))) nil)   ;; 'WBUF' slot 47 _wcallFi
-(defn mark-objmodel-arm-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 26 (bit-or idx 0))) nil)   ;; 'WBUF' slot 26 _objmodelArmFi
-(defn mark-corename-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 11 (bit-or idx 0))) nil)   ;; 'WBUF' slot 11 _coreNameFi
-(defn mark-slabform-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 37 (bit-or idx 0))) nil)   ;; 'WBUF' slot 37 _slabFormFi
-(defn mark-unintern-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 44 (bit-or idx 0))) nil)   ;; 'WBUF' slot 44 _uninternFi
-(defn mark-symslice-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 42 (bit-or idx 0))) nil)   ;; 'WBUF' slot 42 _symsliceFi
-(defn mark-anode-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 2 (bit-or idx 0))) nil)   ;; 'WBUF' slot 2 _anodeCtorFi
-(defn mark-fn-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 14 (bit-or idx 0))) nil)   ;; 'WBUF' slot 14 _fnCtorFi
-(defn mark-reader-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 30 (bit-or idx 0))) nil)   ;; 'WBUF' slot 30 _readerCtorFi
-(defn mark-str-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 40 (bit-or idx 0))) nil)   ;; 'WBUF' slot 40 _strFi
+(defn mark-r1-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 28 (int idx))) nil)   ;; 'WBUF' slot 28 _r1Fi
+(defn mark-mcn-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 21 (int idx))) nil)   ;; 'WBUF' slot 21 _mcnFi
+(defn mark-pc-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 27 (int idx))) nil)   ;; 'WBUF' slot 27 _pcFi
+(defn mark-mkclo-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 22 (int base))) nil)   ;; 'WBUF' slot 22 _mkcloFi
+(defn mark-wcall-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 47 (int base))) nil)   ;; 'WBUF' slot 47 _wcallFi
+(defn mark-objmodel-arm-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 26 (int idx))) nil)   ;; 'WBUF' slot 26 _objmodelArmFi
+(defn mark-corename-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 11 (int idx))) nil)   ;; 'WBUF' slot 11 _coreNameFi
+(defn mark-slabform-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 37 (int idx))) nil)   ;; 'WBUF' slot 37 _slabFormFi
+(defn mark-unintern-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 44 (int idx))) nil)   ;; 'WBUF' slot 44 _uninternFi
+(defn mark-symslice-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 42 (int idx))) nil)   ;; 'WBUF' slot 42 _symsliceFi
+(defn mark-anode-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 2 (int idx))) nil)   ;; 'WBUF' slot 2 _anodeCtorFi
+(defn mark-fn-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 14 (int idx))) nil)   ;; 'WBUF' slot 14 _fnCtorFi
+(defn mark-reader-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 30 (int idx))) nil)   ;; 'WBUF' slot 30 _readerCtorFi
+(defn mark-str-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 40 (int idx))) nil)   ;; 'WBUF' slot 40 _strFi
 
 ;; ASCII byte-vectors for the import module/field names.
 (defn ra-env []    [0x65 0x6e 0x76])                 ;; "env"
@@ -161,6 +159,20 @@
       (when (if (.-_wbSlab mb) (> (frame-count mb) 49) false)
         (frame-set-slot-offset mb 49 nid))
       (when (vs.jit-wasm/w5-rung-why?) (vs.jit-wasm/w5-why-def-set-id! nid))))
+  ;; THE LAZY DEF ROOT (type-system unit N, the lazy def-metadata builder): a def the analyzer gave no eager metadata
+  ;; statement carries its printed metadata, and its module answers it from `$meta` — armed here for this buffer
+  ;; (vs.jit.wasm-builder meta-arm!: the section writers add its entries), its body appended once the frame has written
+  ;; the module (meta-finish!). A module that cannot carry it is refused: its def took no statement, so a module without
+  ;; $meta would lose the metadata
+  (vs.jit.wasm-builder/meta-disarm!)
+  (let [lz (vs.jit-wasm/def-lazy-meta-leaf node)]
+    (when (> lz 0) (vs.jit.wasm-builder/meta-arm! mb lz)))
+  (let [r (def-module-frame mb node)]
+    (if (= (vs.jit.wasm-builder/meta-finish! mb) :ok)
+      r
+      (vs.jit-wasm/emit-gap))))
+;; the def root's module, framed by the frame its init needs (def-module-for's routing, above)
+(defn def-module-frame [mb node]
   (let [init (vs.jit-wasm/def-init node)]
     ;; THE FRAME'S DEF (U2 steps 2, 4, 6; vs.jit-wasm/w5-frame-def-set!): the def's name for its own fn's frame env (THE
     ;; SLOT FACTS: w5-ty-long-mask takes it once), for the emitter's box sites (THE ^:unboxed CLAIM: w5-unboxed-refuse!) and
@@ -386,7 +398,6 @@
 ;; 4-8-param fn, program-runtime $calln's 'pak ' over clo-invoke1, boot.vs $lk_rowfill); the others trap (`unreachable`).
 ;; They follow $entry (funcidx efi+1 … efi+4). Outside the session no module changes. wmulti (an argc-led $entry) and
 ;; wretclo (an import-free closure pair) carry none: named limits
-(declare __vs-session-exec?)
 (defn- invoke-entries? [arity] (and (<= arity 8) (true? (__vs-session-exec?))))
 ;; the function section: $entry, then the four entries when inv
 ;; ── THE INSTANCES (type-system U2 step 4 piece 2, docs/type-system/U2-unboxing.md §2.2 (c)) ──────────────────────────
@@ -584,10 +595,10 @@
    (invoke-export-section-own mb efi inv)))
 (defn- invoke-export-section-own [mb efi inv]
   (if inv
-    (do
+    (let [mx (vs.jit.wasm-builder/meta-export-bytes mb)]   ;; THE LAZY DEF ROOT armed: "$meta" last (content 66, 6 exports)
       (vs.jit.wasm-builder/wasm-buffer-byte mb 0x07)          ;; section id: export
-      (vs.jit.wasm-builder/wasm-buffer-byte mb 58)            ;; content size
-      (vs.jit.wasm-builder/wasm-buffer-byte mb 5)             ;; 5 exports
+      (vs.jit.wasm-builder/wasm-buffer-byte mb (if mx 66 58)) ;; content size
+      (vs.jit.wasm-builder/wasm-buffer-byte mb (if mx 6 5))   ;; 5 exports
       (vs.jit.wasm-builder/wasm-buffer-byte mb 6)
       (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x24 0x65 0x6e 0x74 0x72 0x79])   ;; "$entry"
       (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
@@ -600,6 +611,7 @@
           (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
           (vs.jit.wasm-builder/wasm-buffer-byte mb (+ efi (+ k 1)))
           (recur (inc k))))
+      (when mx (vs.jit.wasm-builder/wasm-buffer-bytes mb mx))
       :ok)
     (vs.jit.wasm-builder/export-func-at mb efi)))
 ;; invoke.d1's body for a fn of four to eight params (backend.vs packed-body's bytes; vs.wasm.encode/invoke-packed-body!
@@ -1687,7 +1699,7 @@
                         (vs.jit-wasm/mark-boxfi mb (+ 21 ncond) (+ 22 ncond))))
           ;; multi-arity dispatch state: argc-prepend self-calls + slot→slot+1 remap.
           (wmulti-set-remap mb maxslot)
-          (mb-set-multi mb maxa)
+          (vs.jit.runtime-abi/mb-set-multi mb maxa)
           (vs.jit-wasm/mark-self-funcidx mb entryfi)
           (vs.jit.wasm-builder/header mb)
           (wuni-type-section mb false)

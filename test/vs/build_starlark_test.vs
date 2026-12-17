@@ -28,7 +28,7 @@
   [{:path "src/app/main.vs" :text "(ns app.main\n  (:require [mini.core :as core]))\n"}
    {:path "src/mini/core.cljc"
     :text "(ns mini.core\n  \"the miniature's one .cljc library\"\n  (:require clojure.string\n            #?(:vs [mini.vs-only :as v] :default [])))\n"}
-   {:path "src/mini/vs_only.vs" :text "(ns mini.vs-only {:vs/lang true})\n\n(defn hello [] (println \"hello\"))\n"}])
+   {:path "src/mini/vs_only.vs" :text "(ns mini.vs-only)\n\n(defn hello [] (println \"hello\"))\n"}])
 
 (defn tree-of [text] (sl/generate-tree (sl/model-from-config text files)))
 

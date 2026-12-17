@@ -9,7 +9,7 @@
 ;; pages (2 GiB, every offset a positive i32): a caller that needs more calls mk_grow(delta_pages), which answers
 ;; the previous size in pages or -1 when refused (memory.grow's own contract).
 
-(ns vs.kernel.wasm.merkle_module {:vs/lang true}
+(ns vs.kernel.wasm.merkle_module
   (:require [vs.kernel.wasm.field_bn254 :as f]
             [vs.kernel.wasm.poseidon2 :as p2]
             [vs.kernel.wasm.merkle :as mk]))

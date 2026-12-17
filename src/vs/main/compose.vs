@@ -554,13 +554,10 @@
           (recur (rest ls) d ins buf out))))))
 
 (defn top-level-defs
-  "The top-level `(def …)` forms of `src` — never defn / defmacro — and, when `decl?`, its `(declare …)` forms, each as
-   top-level-forms gives it, kept when it starts `(def` then a blank, a newline or `^`, or `(declare` then a blank or a
-   newline (carried_data's awk)."
-  [src decl?]
-  (str/join (filter (fn [b] (or (re-find #"^[ \t\n]*\(def[ \t\n^]" b)
-                                (and decl? (re-find #"^[ \t\n]*\(declare[ \t\n]" b))))
-                    (top-level-forms src))))
+  "The top-level `(def …)` forms of `src` — never defn / defmacro / declare — each as top-level-forms gives it, kept
+   when it starts `(def` then a blank, a newline or `^` (carried_data's awk)."
+  [src]
+  (str/join (filter (fn [b] (re-find #"^[ \t\n]*\(def[ \t\n^]" b)) (top-level-forms src))))
 
 (defn- defn-head
   "[name rest] of a top-level `(defn …)` or `(defn- …)` form `b`: its name (after a `^…` word, if any) and the text
@@ -589,36 +586,72 @@
   (when-let [h (defn-head b)]
     (when (str/starts-with? (nth h 1) "(") (nth h 0))))
 
+(defn- word-delim?
+  "Does the character code `c` end a word of a form's text: a blank, a bracket, a quote, a backslash or one of
+   `` ,;@^~ (multi-arity-carry's words, the backslash added: outside a string it starts a character literal)."
+  [c]
+  (or (= c 32) (= c 9) (= c 10) (= c 13) (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)
+      (= c 34) (= c 39) (= c 96) (= c 44) (= c 59) (= c 64) (= c 94) (= c 126) (= c 92)))
+
+(defn- string-close
+  "The index after the string of `b` whose text starts at `i`, just after its opening quote (a backslash takes the
+   character after it, as top-level-forms reads it)."
+  [b i n]
+  (loop [j i]
+    (cond (>= j n) n
+          (= (.charCodeAt b j) 92) (recur (+ j 2))
+          (= (.charCodeAt b j) 34) (inc j)
+          :else (recur (inc j)))))
+
+(defn qualify-siblings
+  "`b` with each name of the set `names` spelled `<ns>/<name>` wherever `b` reads it as a reference: a whole word
+   outside a string and a character literal, not quoted, syntax-quoted or var-quoted (the character before it is not
+   ' or `). Every other character of `b` is kept."
+  [ns names b]
+  (let [n (.-length b)]
+    (loop [i 0 from 0 out []]
+      (if (>= i n)
+        (str/join (conj out (.slice b from n)))
+        (let [c (.charCodeAt b i)]
+          (cond
+            (= c 34) (recur (string-close b (inc i) n) from out)
+            (= c 92) (recur (min n (+ i 2)) from out)
+            (word-delim? c) (recur (inc i) from out)
+            :else (let [j (loop [j (inc i)] (if (or (>= j n) (word-delim? (.charCodeAt b j))) j (recur (inc j))))
+                        t (.slice b i j)
+                        q (if (> i 0) (.charCodeAt b (dec i)) 32)]
+                    (if (and (contains? names t) (not= q 39) (not= q 96))
+                      (recur j j (conj out (.slice b from i) ns "/" t))
+                      (recur j from out)))))))))
+
 (defn multi-arity-carry
-  "A LANGUAGE namespace's multi-arity defns as the program compiles them: `(declare …)` of every other defn of `src`
-   their bodies name, then each multi-arity `(defn …)` form as top-level-forms gives it — \"\" when it has none. A
-   multi-arity member has no entry a program's call binds: the call binds the member's row by name and reaches its
-   trap stub (macros.vs:758, \"a multi-arity member … host-calls at every call site\"; there is no host). So the
-   program compiles its own copy, and the copy calls the namespace's single-arity and variadic members by name, as any
-   call does; in a language namespace the declare names them for analysis and makes no var. MEASURED before
-   (2026-12-14, unit 7's probe pair P3 at 56870ce02, VS_SOURCEMAP=0): `(m/expand-if-not 'a 'b)` from a program
-   requiring vs.macros → `RUN-TRIP form 17 vs.macros/expand-if-not`; the copy with `(declare -if-not2 -if-not3)` answers
-   `[(if (not a) b) (if (not a) b c)]` for both arities, and the copy alone refuses `Unable to resolve symbol: -if-not2`.
-   A variadic member answers without a copy (`(m/expand-thread-first 'x '(f a))` reached its body, same pair). A copy
-   whose body names an alias (str/…) refuses at the program's compile, named: the carried ns form requires nothing."
-  [src]
+  "A carried namespace's multi-arity defns as the program compiles them: each multi-arity `(defn …)` form of `src`
+   (the namespace `ns`) as top-level-forms gives it, with every other defn of `src` its body names spelled
+   `<ns>/<name>` (qualify-siblings) — \"\" when it has none. A multi-arity member has no entry a program's call binds:
+   the call binds the member's row by name and reaches its trap stub (macros.vs:758, \"a multi-arity member …
+   host-calls at every call site\"; there is no host). So the program compiles its own copy, and the copy calls the
+   namespace's single-arity and variadic members by name, as any call does. MEASURED before (2026-12-14, unit 7's probe
+   pair P3 at 56870ce02, VS_SOURCEMAP=0): `(m/expand-if-not 'a 'b)` from a program requiring vs.macros → `RUN-TRIP
+   form 17 vs.macros/expand-if-not`; the copy with `(declare -if-not2 -if-not3)` answers `[(if (not a) b) (if (not a) b
+   c)]` for both arities, and the copy alone refuses `Unable to resolve symbol: -if-not2`. A variadic member answers
+   without a copy (`(m/expand-thread-first 'x '(f a))` reached its body, same pair). A copy whose body names an alias
+   (str/…) refuses at the program's compile, named: the carried ns form requires nothing.
+   Unit 7 named the members with that `(declare …)`, which in a language namespace named them for analysis and made no
+   var. Type-system unit N made `declare` Clojure's in every namespace (a var, unbound until its def) and deleted the
+   language marker, so the copy spells the members qualified, as the corpus spells a name the link serves
+   (`vs.analyzer/make-vector`); and every carried namespace gets its copies. MEASURED (2026-12-16, main 7a1a33a5e97):
+   each of the 18 namespaces its builder carries that has a source carried the marker, so they are the namespaces that
+   got copies before. Their 13 copies name 29 other members in their text (docstrings included); none of those names
+   is quoted in a copy, and none is bound as a local where it is used (each occurrence inside a binding vector is a
+   call in an init)."
+  [ns src]
   (let [fs (top-level-forms src)
         multi (vec (filter (fn [b] (some? (multi-arity-name b))) fs))]
     (if (empty? multi)
       ""
       (let [own (set (keep (fn [b] (multi-arity-name b)) multi))
-            others (set (remove (fn [nm] (contains? own nm)) (keep (fn [b] (when-let [h (defn-head b)] (nth h 0))) fs)))
-            named (distinct (filter (fn [t] (contains? others t))
-                                    (mapcat (fn [b] (re-seq #"[^ \t\n\r()\[\]{}\"'`,;@^~]+" b)) multi)))]
-        (str (if (seq named) (str "(declare " (str/join " " named) ")\n") "")
-             (str/join multi))))))
-
-(defn lang-ns-src?
-  "Does the `(ns …)` form of `src` carry `{:vs/lang true}` outside its strings — a LANGUAGE namespace (analyzer_scope.vs
-   nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
-  [src]
-  (let [nsf (rd/ns-form-src src)]
-    (boolean (and (seq nsf) (str/includes? (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" "") "{:vs/lang true}")))))
+            others (set (remove (fn [nm] (contains? own nm)) (keep (fn [b] (when-let [h (defn-head b)] (nth h 0))) fs)))]
+        (str/join (map (fn [b] (qualify-siblings ns others b)) multi))))))
 
 (defn- carried-step
   "carried_chain's walk of the source `f` over [seen out]: each namespace it requires that the artifact carries and
@@ -646,23 +679,23 @@
   (nth (carried-step ctx file [#{} []]) 1))
 
 (defn carried-data
-  "carried_data: for each namespace of carried-chain, `(ns <ns>)` and that source's top-level value defs — compiled in
-   front of the file so a carried member reads its namespace's defs. A LANGUAGE namespace's carry is
-   `(ns <ns> {:vs/lang true})`, its declares too — a value def's init may call a name the namespace only declares
-   (analyzer.vs ksr-head-names calls make-vector, which the link serves), and in a language namespace a declare names
-   it for analysis and makes no var; MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring
-   vs.analyzer refused at `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test,
-   …) — and its multi-arity defns (multi-arity-carry). The text."
+  "carried_data: for each namespace of carried-chain, `(ns <ns>)`, that source's top-level value defs and its
+   multi-arity defns (multi-arity-carry) — compiled in front of the file so a carried member reads its namespace's
+   defs. A value def's init may call a name the link serves and no source defines (analyzer.vs ksr-head-names calls
+   make-vector). MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring vs.analyzer refused at
+   `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test, …), and the carry then
+   took the namespace's declares too, under a marker that made a declare name a symbol without making a var. Type-system
+   unit N deleted that marker: the corpus spells every link-served name qualified (`vs.analyzer/make-vector`), so no
+   declare is carried. The text."
   [ctx file]
   (str/join
    (map (fn [e]
           (let [ns (nth e 0)
                 p (nth e 1)
-                src (or (read-source ctx p) "")
-                lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
-            (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
-                 (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?)))
-                 (if lang? (memo ctx [:multi-arity p] (fn [] (multi-arity-carry src))) ""))))
+                src (or (read-source ctx p) "")]
+            (str "(ns " ns ")\n"
+                 (memo ctx [:top-level-defs p] (fn [] (top-level-defs src)))
+                 (memo ctx [:multi-arity p] (fn [] (multi-arity-carry ns src))))))
         (carried-chain ctx file))))
 
 (defn- clj-files

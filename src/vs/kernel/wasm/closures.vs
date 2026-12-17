@@ -2,7 +2,7 @@
   "The wasm-DSL source of the kernel module `closures` (VS-DSL phase 2): `module-form`, forward-transpiled by
    vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled closures.wat — the gate is
    `scripts/dsl-port-gate closures`. Converted from closures.wat by toolchain/wat-port-gen (vs.wasm.parse/wat->vs-raw,
-   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow." {:vs/lang true})
+   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow.")
 
 ;; closures.wat — the in-module closure representation: the CLO block, its
 ;; constructors (clo0..clo4, the replacements for the u.C0–C4 imports), its

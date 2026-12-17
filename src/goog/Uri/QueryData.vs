@@ -5,7 +5,7 @@
    {:keys [k …] :vals {k [v …]}} — the keys in first-insertion order, each key's values in order, as Closure's Map
    keeps them — and the encoded text it was made from until a change. Closure's rules: the text splits on & and each
    pair at its first =; a key and a value are decoded with urlDecode (+ is a space); encoding is urlEncode(key), then
-   =urlEncode(value) unless the value is \"\", joined by &." {:vs/lang true}
+   =urlEncode(value) unless the value is \"\", joined by &."
   (:require [vs.cljs :as j]
             [js.globals :as g]))
 

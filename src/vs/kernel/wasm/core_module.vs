@@ -8,7 +8,7 @@
 ;;
 ;; vs/test/core-census/kernel_v3_vec.py's REF row instantiates the module over kernel.wasm's exports (CORE_WASM).
 
-(ns vs.kernel.wasm.core_module {:vs/lang true}
+(ns vs.kernel.wasm.core_module
   (:require [vs.kernel.wasm.core :as core]))
 
 (def module-form core/module-form)

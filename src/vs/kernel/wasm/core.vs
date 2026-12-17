@@ -116,7 +116,7 @@
 ;; split. Globals here carry a WIRE_/CORE_ prefix so a splice
 ;; into kernel.vs could not collide with serial.vs/list.vs names.
 
-(ns vs.kernel.wasm.core {:vs/lang true})
+(ns vs.kernel.wasm.core)
 
 (def body
   '[

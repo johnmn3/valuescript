@@ -36,7 +36,7 @@
 (deftest no-vsm-file-carries-the-marker
   (doseq [n (vsm-files)]
     (testing n
-      (is (not (str/includes? (ns-form-text (str "src/vs/vsm/" n)) ":vs/lang")) "one number semantics, PLAN §3a"))))
+      (is (not (str/includes? (ns-form-text (str "src/vs/vsm/" n)) (str ":vs" "/lang"))) "one number semantics, PLAN §3a"))))
 
 (deftest no-bash-or-python-for-vsm
   ;; CLAUDE.md: "No bash or Python in the pipeline"; the verbs' programs are toolchain/vs-prove.vs, toolchain/vs-recheck.vs

@@ -8,7 +8,7 @@
      deps.BUILD.bazel the @deps hub repo's BUILD file: one java_import per artifact over its pinned jar repo, its
                       resolved deps as deps — the module extension writes this text verbatim (one renderer, VS).
    Absolute local-repo paths in the basis are used only to hash the jars; nothing machine-local is emitted."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [vs.cljs.json :as json]
             [rvs.spec-keys :as k]))

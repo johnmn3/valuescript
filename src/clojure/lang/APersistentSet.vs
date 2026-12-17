@@ -1,7 +1,7 @@
 (ns clojure.lang.APersistentSet
   "clojure.lang.APersistentSet — the clojure.lang and java.util.Set methods of a ValueScript set (UP1 A6a;
    contract test/up1-conformance/A6-CONTRACT.md): count, size, contains, get, disjoin, cons, seq, isEmpty,
-   iterator, meta / withMeta, toString, equiv. hashCode / hasheq are clojure.lang.Util's." {:vs/lang true}
+   iterator, meta / withMeta, toString, equiv. hashCode / hasheq are clojure.lang.Util's."
   (:require [vs.interop :as i]
             [clojure.lang.PersistentHashSet]
             [clojure.lang.AFn]

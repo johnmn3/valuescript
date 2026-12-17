@@ -1,6 +1,6 @@
 (ns java.time.Instant
   "java.time.Instant — an instant as epoch milliseconds (K6: the factories Selmer and ring name). Labeled distance:
-   java.time's arithmetic and zones are not carried." {:vs/lang true}
+   java.time's arithmetic and zones are not carried."
   (:require [vs.interop :as i]))
 
 (i/register-class! "java.time.Instant"

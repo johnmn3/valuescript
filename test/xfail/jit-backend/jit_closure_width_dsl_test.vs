@@ -6,7 +6,6 @@
    the guards of the same file that pass today stayed. FAILS on the landed builder: the DSL backend's d-emit-mkclo
    ports the capc>4 gap (vs/src/vs/wasm/backend.vs). It passes when the capture-width fix of C7 lands in the DSL
    backend as well as the emitter."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.reader :as rd]
             [vs.analyzer :as an]

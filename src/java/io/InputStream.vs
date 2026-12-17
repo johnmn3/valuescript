@@ -5,7 +5,7 @@
    instance's :st, and implements the internal `-readBytes` [this n] — a byte string of 1..n bytes, nil at end of
    input — and `-available`; this class implements the Java overloads on them: read () -> 0..255 or -1 / (b) /
    (b off len) into a mutable array (signed byte values, as Java's byte[] holds), readAllBytes, readNBytes, skip,
-   skipNBytes, available, mark / reset (unsupported), transferTo, close." {:vs/lang true}
+   skipNBytes, available, mark / reset (unsupported), transferTo, close."
   (:require [vs.interop :as i]
             [java.io.IOException]
             [java.io.EOFException]
@@ -27,9 +27,9 @@
   (if (or (vector? b) (string? b))
     (i/throw! "java.lang.UnsupportedOperationException" "not a mutable byte array"))
   (loop [k 0]
-    (if (< k (count bs))
+    (if (< k (vs.core/byte-count bs))
       (do (aset b (+ off k) (-signed (.charCodeAt bs k))) (recur (inc k)))
-      (count bs))))
+      (vs.core/byte-count bs))))
 
 (defn -read
   "InputStream.read, every overload"
@@ -48,7 +48,7 @@
     (if (>= got n)
       (apply bytes acc)
       (let [bs (-read-bytes this (min (- n got) 8192))]
-        (if (nil? bs) (apply bytes acc) (recur (conj acc bs) (+ got (count bs))))))))
+        (if (nil? bs) (apply bytes acc) (recur (conj acc bs) (+ got (vs.core/byte-count bs))))))))
 
 (defn -read-all
   "every byte left in the stream `this`, a byte string"
@@ -62,14 +62,14 @@
     (if (<= left 0)
       (max n 0)
       (let [bs (-read-bytes this (min left 8192))]
-        (if (nil? bs) (- n left) (recur (- left (count bs))))))))
+        (if (nil? bs) (- n left) (recur (- left (vs.core/byte-count bs))))))))
 
 (defn -transfer-to
   "the rest of `this` written to the OutputStream `out`; the count of bytes"
   [this out]
   (loop [n 0]
     (let [bs (-read-bytes this 8192)]
-      (if (nil? bs) n (do (i/invoke out "write" bs) (recur (+ n (count bs))))))))
+      (if (nil? bs) n (do (i/invoke out "write" bs) (recur (+ n (vs.core/byte-count bs))))))))
 
 (defn nullInputStream []
   (i/new-object "java.io.InputStream" {:st (atom {:closed false})}))

@@ -36,7 +36,7 @@
    else the kernel's cut of its bytes) for the kernel's rows. No vector of 0..255 crosses this edge.
 
    NAMED LIMITS. The registry keeps a key → [atom, run] entry for every key a block adopted here names (a slab atom:
-   every thread's fault reads it); it is never trimmed while the program runs." {:vs/lang true}
+   every thread's fault reads it); it is never trimmed while the program runs."
   (:require [vs.base.bin :as bytes]
             [vs.base.net.walk :as walk]
             [vs.base.net.pages :as pages]

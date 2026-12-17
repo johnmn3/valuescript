@@ -2,7 +2,7 @@
   "java.lang.System — the JDK surface Clojure programs call (UP1 A6a; the clinj model, contract
    test/up1-conformance/A6-CONTRACT.md). The clock, the environment and exit are the program-runtime arms
    (prog:System/…), reached through an alias of their bare namespace; the properties are the WASI host's:
-   a POSIX layout rooted at the preopened /." {:vs/lang true}
+   a POSIX layout rooted at the preopened /."
   (:require [vs.interop :as i]
             [System :as arm]))
 

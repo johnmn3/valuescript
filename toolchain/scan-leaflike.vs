@@ -10,7 +10,7 @@
    false positives (`  FP (<k>, <name>, <hex address>, <the leaf's first 24 bytes>)`). The repo is
    given as an argument, not found through git; run compiled, with a directory holding
    the stream and the repo preopened as `/`. Exit 0 · 1 an input cannot be read (the stream, or not one corpus file)
-   · 2 usage." {:vs/lang true}
+   · 2 usage."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.code :as code]
@@ -119,4 +119,4 @@
                       (text/listing (map text/quote-str (take 2 ms)))))))
     (doseq [[k nm x s] (take 10 fps)]
       (println (str "  FP " (text/tuple [(str k) (text/quote-str nm) (text/quote-str (hex-text x))
-                                         (text/quote-bytes (subs s 0 (min 24 (count s))))]))))))
+                                         (text/quote-bytes (vs.core/byte-subs s 0 (min 24 (vs.core/byte-count s))))]))))))

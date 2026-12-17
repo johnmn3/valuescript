@@ -24,7 +24,7 @@
 ;; JS arms are deleted; the notes below that quote JS bodies record the
 ;; semantics the native bodies keep.
 
-(ns vs.analyzer-scope {:vs/lang true})
+(ns vs.analyzer-scope)
 
 ;; ── smoke (proves the wire end-to-end; keep first) ───────────────
 ;; Mirrors ir.vs `smoke-ir` (returns a plain number for an unambiguous
@@ -47,7 +47,7 @@
 ;; file. These four are ground leg rows (ground.json: reader-symbol-meta u.f1 $symm,
 ;; scope-frame-abs u.f1 $sfabs, ns-context-abs u.f1 $ncabs, frame-create-form u.f2
 ;; $fcre): the var exists, its definition is the template ground's, not this file's.
-(declare reader-symbol-meta scope-frame-abs ns-context-abs frame-create-form)
+;; Since type-system unit N (Q2) none of them is declared: each use spells it `vs.analyzer-scope/<name>`.
 
 (defn vs-scope-smoke [] 257)
 
@@ -172,7 +172,7 @@
         (let [spec (form-nth clause i)]
           (when (form-vector? spec)
             (let [head     (form-nth spec 0)
-                  meta     (if (reader-symbol? head) (reader-symbol-meta head) nil)
+                  meta     (if (reader-symbol? head) (vs.analyzer-scope/reader-symbol-meta head) nil)
                   ns       (sym-or-str head)
                   is-js    (or (string-literal? head)
                                (if meta (meta-get meta "js") nil))
@@ -409,8 +409,8 @@
                   (frame-slot-string d i))]  ;; the hashed set: slot 0 its count
           (recur (+ i 1)
                  (if (and (> (string-length x) 13)
-                          (= (subs x 0 13) "--vs-exclude/"))
-                   (str out (if (= out "") "" " ") (subs x 13 (string-length x)))
+                          (= (vs.core/byte-subs x 0 13) "--vs-exclude/"))
+                   (str out (if (= out "") "" " ") (vs.core/byte-subs x 13 (string-length x)))
                    out)))
         out))))
 ;; the ns form's (:use spec …): each lib's publics referred (nsc-refer-ns!), kept to its :only, without its :exclude;
@@ -541,7 +541,7 @@
             i   (-last-dot nm)]
         (cond sns      (nsc-add-import! ctx nm (str sns "." nm))
               (< i 0)  (nsc-add-import! ctx nm nm)
-              :else    (nsc-add-import! ctx (subs nm (+ i 1)) nm)))
+              :else    (nsc-add-import! ctx (vs.core/byte-subs nm (+ i 1)) nm)))
     (or (form-vector? spec) (form-list? spec))
       (let [n (scope-form-count spec)
             h (if (> n 0) (form-nth spec 0) nil)]
@@ -558,11 +558,11 @@
                   (recur (inc k)))))))
     :else nil))
 
-;; -last-dot — the index of the last "." in s, -1 when there is none
+;; -last-dot — the BYTE index of the last "." in s (string-length counts bytes), -1 when there is none
 (defn -last-dot [s]
   (loop [i (- (string-length s) 1)]
     (cond (< i 0) -1
-          (= (subs s i (+ i 1)) ".") i
+          (= (vs.core/byte-subs s i (+ i 1)) ".") i
           :else (recur (- i 1)))))
 
 ;; upper-initial? — s begins with A-Z (a class name's first letter). The core's char-code-at-0, named through vs.core:
@@ -579,7 +579,7 @@
 ;; dotted-class-name? — `a.b.C`: a dot after the first letter, the last segment capitalized
 (defn dotted-class-name? [nm]
   (let [i (-last-dot nm)]
-    (and (> i 0) (< (+ i 1) (string-length nm)) (upper-initial? (subs nm (+ i 1))))))
+    (and (> i 0) (< (+ i 1) (string-length nm)) (upper-initial? (vs.core/byte-subs nm (+ i 1))))))
 
 ;; class-name-for — the fully-qualified class a symbol's name names in ns ctx: an import of it, a dotted a.b.C itself,
 ;; else a default import (java-implicit-import), else a bare modelled class (bare-class-name), else nil
@@ -905,10 +905,10 @@
 
 ;; resolve — handle or offset → validated abs; a non-scope WALLS loudly.
 (defn -sf [s]
-  (let [a (scope-frame-abs s)]
+  (let [a (vs.analyzer-scope/scope-frame-abs s)]
     (if (< a 0) (throw (ex-info "sc: not a Scope (no SFRAME)" nil)) a)))
 (defn -nx [ns]
-  (let [a (ns-context-abs ns)]
+  (let [a (vs.analyzer-scope/ns-context-abs ns)]
     (if (< a 0) (throw (ex-info "nsc: not an NsContext (no NSCTX)" nil)) a)))
 
 ;; ── SBIND entry readers ─────────────────────────────────────────────────
@@ -1121,7 +1121,7 @@
 (defn sc-closed-over-count [s]
   (let [c (frame-slot-offset (-sf s) 5)]
     (if (= 0 c) 0 (frame-count c))))
-(defn sc-closed-over-at [s i] (frame-slot-int (frame-slot-offset (-sf s) 5) (bit-or (+ i 0.0) 0)))   ;; the index form (see nsmod-at)
+(defn sc-closed-over-at [s i] (frame-slot-int (frame-slot-offset (-sf s) 5) (int i)))   ;; the index form (see nsmod-at)
 ;; lookup — the chain walk with the fn-boundary capture:
 ;;   local = bindings.get(name); if local → {...local, scope:'local'}
 ;;   parent → found = parent.lookup(name); if found && found.scope=='local' && isFn → closedOver.add(found.slot); found
@@ -1192,8 +1192,8 @@
                   (frame-slot-string d i))]  ;; the hashed set: slot 0 its count
           (recur (+ i 1)
                  (if (and (> (string-length x) 10)
-                          (= (subs x 0 10) "--vs-only/"))
-                   (str out (if (= out "") "" " ") (subs x 10 (string-length x)))
+                          (= (vs.core/byte-subs x 0 10) "--vs-only/"))
+                   (str out (if (= out "") "" " ") (vs.core/byte-subs x 10 (string-length x)))
                    out)))
         out))))
 (defn nsc-add-def! [ns nm]
@@ -1217,33 +1217,15 @@
 (defn nsc-meta [ns]
   (let [m (frame-slot-offset (-nx ns) 9)]
     (if (= 0 m) nil m)))
-;; lang? — true when the (ns …) attr-map (the meta form above) carries `:vs/lang true`: the explicit marker of a LANGUAGE
-;; namespace (vs/docs/semantics.md "Which namespaces get the language's model", L10 C1-C4). The analyzer's model routing
-;; (text-chars-ns?, user-def-meta?, num-ns?) reads this and never the namespace's name: a namespace is a language
-;; namespace because its ns form says so, so `clojure.mylib` and `js.mylib` are user namespaces unless marked. The
-;; meta form is a reader MAP form, a flat key/value walk (the keys are keyword forms: `:vs/lang` is name "lang", ns "vs").
-(defn nsc-lang? [ns]
-  (let [m (nsc-meta ns)]
-    (if (nil? m)
-      false
-      (if (form-map? m)
-        (let [n (scope-form-count m)]
-          (loop [i 0]
-            (if (>= i n)
-              false
-              (let [k (form-nth m i)]
-                (if (and (reader-keyword? k) (= (.-name k) "lang") (= (vs.reader/keyword-ns k) "vs")
-                         (= (form-nth m (+ i 1)) true))
-                  true
-                  (recur (+ i 2)))))))
-        false))))
+;; (nsc-lang?, the language marker's test of this attr-map, was deleted with its last two readers by type-system unit N:
+;; one model in every namespace but a ClojureScript one.)
 ;; module LIST-forms of NSMOD blocks (0 ⇒ empty); nsmod-count/-at iterate.
 (defn nsc-js-modules [ns] (frame-slot-offset (-nx ns) 5))
 (defn nsc-git-deps [ns] (frame-slot-offset (-nx ns) 6))
 (defn nsc-wasm-modules [ns] (frame-slot-offset (-nx ns) 7))
 (defn nsc-wit-modules [ns] (frame-slot-offset (-nx ns) 8))
 (defn nsmod-count [l] (if (= 0 l) 0 (frame-count l)))
-(defn nsmod-at [l i] (frame-slot-offset l (bit-or (+ i 0.0) 0)))   ;; the index form: a by-name index may be a boxed f64 (jit_wasm.vs -acc-nth)
+(defn nsmod-at [l i] (frame-slot-offset l (int i)))   ;; the index form: a by-name index may be a boxed f64 (jit_wasm.vs -acc-nth)
 ;; NSMOD (one shape, union over the 4 kinds): 0 kind (1 js · 2 git · 3 wasm · 4 wit)
 ;; · 1 ns/specifier · 2 alias · 3 from · 4 repo|wit · 5 sha|world · 6 tag|interface
 ;; · 7 branch · 8 version · 9 pinFlags
@@ -1330,7 +1312,7 @@
 ;;
 (defn form-vec-from-acc [acc]
   (let [n (if (nil? acc) 0 (scope-form-count acc))
-        b (frame-create-form 1986356000 n)]
+        b (vs.analyzer-scope/frame-create-form 1986356000 n)]
     (loop [i 0]
       (when (< i n)
         (frame-set-slot-offset b i (form-nth acc i))
@@ -1368,7 +1350,7 @@
           p (frame-slot-offset a 0)]
       (if (= 0 p) l2 (recur p l2)))))
 (defn sc-names-count [l] (if (or (nil? l) (= 0 l)) 0 (frame-count l)))
-(defn sc-names-at [l i] (frame-slot-string l (bit-or (+ i 0.0) 0)))   ;; the index form (see nsmod-at)
+(defn sc-names-at [l i] (frame-slot-string l (int i)))   ;; the index form (see nsmod-at)
 ;; The NSMOD builder is THREE <=5-operand steps. A static call wider than six operands
 ;; rides the h.Y apply-by-name leg in the uni frame (jit_wasm.vs: u.f0..f6 cap at 6;
 ;; measured, an 8-operand -nsmod-head and the 8-operand nsc-add-git-dep! /

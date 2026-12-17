@@ -5,7 +5,7 @@
    hasheq are clojure.lang.Util's.
 
    Keyword/find is find-keyword: the keyword when one was ever made — a literal of the program, a read, a (keyword …)
-   call — else nil; it mints nothing (UP1 A1, program-runtime.wat $kw_find)." {:vs/lang true}
+   call — else nil; it mints nothing (UP1 A1, program-runtime.wat $kw_find)."
   (:require [vs.interop :as i]
             [clojure.lang.Symbol :as sym]))
 

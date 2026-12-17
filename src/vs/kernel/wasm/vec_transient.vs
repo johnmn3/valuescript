@@ -111,7 +111,7 @@
 ;; The guard resolves only in the collated kernel (kernel-body): the pure
 ;; `body` is no longer a standalone module of its own.
 
-(ns vs.kernel.wasm.vec-transient {:vs/lang true})
+(ns vs.kernel.wasm.vec-transient)
 
 (def body
   '[

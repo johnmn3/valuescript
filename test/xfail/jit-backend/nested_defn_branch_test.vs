@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 · constraints: L12/C1
-(ns vs.jit-backend-nested-defn-branch-test {:vs/lang true}
+(ns vs.jit-backend-nested-defn-branch-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C1 (JIT-03), the hoist divergence (round 3): a nested defn binds its var when the form that holds it RUNS — not when

@@ -42,7 +42,7 @@
 ;; pos_* computed here under it). The constants page is the exception:
 ;; written once under the CAS, read-only after, safe from any thread.
 
-(ns vs.kernel.wasm.field_bn254 {:vs/lang true})
+(ns vs.kernel.wasm.field_bn254)
 
 (def body
   '[

@@ -3,14 +3,14 @@
    (vs/toolchain/README.md, \"The facts\"): its sections, functions, call graph and reachable set, read by
    vs.toolchain.wasm and vs.toolchain.callgraph and written by vs.toolchain.facts. The trampolines file names the
    by-name trampolines by function index, one a line (`#` starts a comment) — the module's own table's facts; without
-   it the module's name section names them. Exit 0 · 1 the module is refused (the reason on stdout) · 2 usage." {:vs/lang true}
+   it the module's name section names them. Exit 0 · 1 the module is refused (the reason on stdout) · 2 usage."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.facts :as facts]))
 
 (defn- read-indices
   "the integers of s, one a line, `#` to the end of a line a comment"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 v 0 neg false digits false skip false out #{}]
       (if (< i n)
         (let [c (.charCodeAt s i)]
@@ -33,4 +33,4 @@
                  (System/exit 1)))
         text (facts/facts m (if (nil? tr) nil (read-indices (slurp tr))))]
     (spit out text)
-    (println (str "WASM-FACTS: " in " -> " out " · " (+ (:nimp m) (:ndef m)) " functions · " (count text) " bytes"))))
+    (println (str "WASM-FACTS: " in " -> " out " · " (+ (:nimp m) (:ndef m)) " functions · " (vs.core/byte-count text) " bytes"))))

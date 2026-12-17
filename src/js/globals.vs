@@ -4,7 +4,7 @@
    undefined, NaN, Infinity, setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, globalThis.
 
    A URI is encoded from the string's UTF-8 bytes (what JavaScript encodes) and decoded back to them; a malformed
-   escape is the URIError JavaScript throws. Timers and microtasks run in vs.cljs's loop (vs.cljs/run-loop!)." {:vs/lang true}
+   escape is the URIError JavaScript throws. Timers and microtasks run in vs.cljs's loop (vs.cljs/run-loop!)."
   (:require [vs.cljs :as j]))
 
 (def -hex "0123456789ABCDEF")
@@ -21,14 +21,14 @@
   (or (= c 59) (= c 44) (= c 47) (= c 63) (= c 58) (= c 64) (= c 38) (= c 61) (= c 43) (= c 36) (= c 35)))
 
 (defn- encode [s keep?]
-  (let [s (j/to-str s) n (count s)]
+  (let [s (j/to-str s) n (vs.core/byte-count s)]
     (loop [k 0 from 0 out []]
       (if (>= k n)
-        (apply str (conj out (subs s from n)))
+        (apply str (conj out (vs.core/byte-subs s from n)))
         (let [c (.charCodeAt s k)]
           (if (keep? c)
             (recur (inc k) from out)
-            (recur (inc k) (inc k) (conj out (subs s from k) "%" (subs -hex (quot c 16) (inc (quot c 16)))
+            (recur (inc k) (inc k) (conj out (vs.core/byte-subs s from k) "%" (subs -hex (quot c 16) (inc (quot c 16)))
                                          (subs -hex (rem c 16) (inc (rem c 16)))))))))))
 
 (defn encode-uri-component [s] (encode s unreserved?))
@@ -65,14 +65,14 @@
       (apply str out)
       (let [b (nth bs i) w (seq-len b)]
         (if (and (= w 1) (reserved? b))
-          (recur (inc i) (conj out (subs s (+ k (* 3 i)) (+ k (* 3 i) 3))))
+          (recur (inc i) (conj out (vs.core/byte-subs s (+ k (* 3 i)) (+ k (* 3 i) 3))))
           (recur (+ i w) (conj out (utf8-decode (vec (take w (drop i bs)))))))))))
 
 (defn- decode [s keep-reserved?]
-  (let [s (j/to-str s) n (count s)]
+  (let [s (j/to-str s) n (vs.core/byte-count s)]
     (loop [k 0 from 0 out []]
       (if (>= k n)
-        (apply str (conj out (subs s from n)))
+        (apply str (conj out (vs.core/byte-subs s from n)))
         (if (= (.charCodeAt s k) 37)
           ;; a run of %XX escapes: their bytes decoded together (a character's bytes span several)
           (let [run (loop [q k bs []]
@@ -82,7 +82,7 @@
                         (if (and (< q n) (= (.charCodeAt s q) 37)) (throw (j/js-error "js.URIError" "URI malformed")) [q bs])))
                 q (nth run 0) bs (nth run 1)
                 text (if keep-reserved? (decode-keeping-reserved s k bs) (utf8-decode bs))]
-            (recur q q (conj out (subs s from k) text)))
+            (recur q q (conj out (vs.core/byte-subs s from k) text)))
           (recur (inc k) from out))))))
 
 (defn decode-uri-component [s] (decode s false))

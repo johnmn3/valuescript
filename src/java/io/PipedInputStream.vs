@@ -4,7 +4,7 @@
    is a shared byte queue: an empty pipe whose writer closed reads -1, one whose writer did not is
    java.io.IOException \"Write end dead\" (the JVM's answer once a writing thread has ended). Unconnected:
    \"Pipe not connected\"; closed by the reader: \"Pipe closed\". State: :pipe (the shared atom, nil until
-   connected) :closed; the pipe holds :data (byte strings) :writer-closed :reader-closed." {:vs/lang true}
+   connected) :closed; the pipe holds :data (byte strings) :writer-closed :reader-closed."
   (:require [vs.interop :as i]
             [java.io.InputStream :as is]
             [java.io.IOException]))
@@ -49,9 +49,9 @@
                               (cond
                                 (> (count d) 0)
                                   (let [b (first d)]
-                                    (if (<= (count b) n)
+                                    (if (<= (vs.core/byte-count b) n)
                                       (do (swap! p assoc :data (subvec d 1)) b)
-                                      (do (swap! p assoc :data (into [(subs b n)] (subvec d 1))) (subs b 0 n))))
+                                      (do (swap! p assoc :data (into [(vs.core/byte-subs b n)] (subvec d 1))) (vs.core/byte-subs b 0 n))))
                                 (get @p :writer-closed) nil
                                 :else (i/throw! "java.io.IOException" "Write end dead"))))
              "-available" (fn [this] (let [p (-pipe-of this)]

@@ -22,7 +22,6 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ build-proof.wasm <args>
    Exit 0 · 1 as above · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
@@ -49,14 +48,14 @@
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (count r)
+        (let [n (vs.core/byte-count r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
+                              (let [nm (vs.core/byte-subs r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
@@ -64,8 +63,8 @@
 
 (defn- mkdirs! [p]
   (when-not (dir? p)
-    (let [i (loop [i (dec (count p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
-      (when (> i 0) (mkdirs! (subs p 0 i)))
+    (let [i (loop [i (dec (vs.core/byte-count p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
+      (when (> i 0) (mkdirs! (vs.core/byte-subs p 0 i)))
       (wasi/path-create-directory p))))
 
 (defn- write-bytes! "writes s to p; throws ex-info on a nonzero errno" [p s]
@@ -103,8 +102,8 @@
       (try
         (let [m (wasm/parse b)]
           (doseq [imp (:imports m)]
-            (println (str (subs (:bytes m) (first (:module imp)) (second (:module imp))) "	"
-                          (subs (:bytes m) (first (:name imp)) (second (:name imp))) "	"
+            (println (str (vs.core/byte-subs (:bytes m) (first (:module imp)) (second (:module imp))) "	"
+                          (vs.core/byte-subs (:bytes m) (first (:name imp)) (second (:name imp))) "	"
                           (:kind imp))))
           0)
         (catch Exception e
@@ -161,7 +160,7 @@
                                                "}"))))
                                  rows))
                   "\n}\n")]
-    (mkdirs! (subs out-path 0 (loop [i (dec (count out-path))] (cond (<= i 0) 0 (= (.charCodeAt out-path i) 47) i :else (recur (dec i))))))
+    (mkdirs! (vs.core/byte-subs out-path 0 (loop [i (dec (vs.core/byte-count out-path))] (cond (<= i 0) 0 (= (.charCodeAt out-path i) 47) i :else (recur (dec i))))))
     (write-bytes! out-path body)
     (println (str "build-proof: " (count rows) " artifacts · " n-imports " imports · "
                   n-unknown " unknown · " n-refused " refused -> " out-path))

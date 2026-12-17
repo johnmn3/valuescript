@@ -30,7 +30,7 @@
                    (formMapCreate/kw are already baked in-module), and the import vanishes with its
                    call sites.
 
-   Constraints: no globals, no call_indirect, no data/start (linker-checked)." {:vs/lang true})
+   Constraints: no globals, no call_indirect, no data/start (linker-checked).")
 
 (def module-form
   '(wasm/module

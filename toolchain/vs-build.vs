@@ -32,7 +32,6 @@
    probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
    sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
    Solution code (rule 16): every computation here is the language's own."
-  {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
@@ -716,7 +715,7 @@
 ;; `--dir <tree>::/` did). Writes <d>/{context,defns,plan,plan.src,encode.out} and returns
 ;; [rc "KERNEL-CENSUS: <port> <mode> · defns n · written k · refused r · failed f"]. Paths: d, port, enc relative to tree.
 
-(defn- tail-bytes [t n] (let [t (or t "")] (if (> (count t) n) (subs t (- (count t) n)) t)))
+(defn- tail-bytes [t n] (let [t (or t "")] (if (> (vs.core/byte-count t) n) (vs.core/byte-subs t (- (vs.core/byte-count t) n)) t)))
 
 (defn- kr-lines
   "the `K `/`R ` lines of a text, each with its line end (grep -aE '^[KR] ')"
@@ -798,11 +797,11 @@
                 spans (mapv (fn [l] (let [w (split-words l)] [(parse-long (nth w 0)) (parse-long (nth w 1))]))
                             (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns"))))))]
             ;; the defn texts are the port's source bytes (byte spans, as `plan --defns` gives them)
-            (census-encode! tree aot port mode enc d jobs (mapv (fn [[a b]] (subs src a b)) spans))))))))
+            (census-encode! tree aot port mode enc d jobs (mapv (fn [[a b]] (vs.core/byte-subs src a b)) spans))))))))
 
 ;; the K lines' hex bodies (the parity reads them)
 (defn- hexval [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) (<= 65 c 70) (- c 55) :else (throw (ex-info "kernel-records: a body is no hex" {}))))
-(defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexval (.charCodeAt h (* 2 i)))) (hexval (.charCodeAt h (inc (* 2 i))))))) (range (quot (count h) 2)))))
+(defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexval (.charCodeAt h (* 2 i)))) (hexval (.charCodeAt h (inc (* 2 i))))))) (range (quot (vs.core/byte-count h) 2)))))
 
 ;; ── THE PORT'S WAT (was toolchain/dsl-emit, bash + Python under wasmtime) and THE PARITY (toolchain/kernel-encode-parity)
 ;; The WAT of a kernel module's wasm-DSL port as vs.wasm.transpile/vs-to-wat writes it, one window of defns per process
@@ -871,7 +870,7 @@
               :else
               (let [frags (concat [(str d "/preamble")] (map (fn [k] (str d "/f" k ".wat")) (range nall)) [(str d "/exports")])]
                 (file/write-file (at out) (b/join-bytes (concat ["(module"] (mapcat (fn [f] (let [t (rd f)] (if (= t "") [] [" " t]))) frags) [")"])))
-                [0 (str "windows=" (count wins) " defns=" nall "/" nall " ops=" (count (remove (fn [i] (>= (.indexOf "[] \n" (subs ops i (inc i))) 0)) (range (count ops))))
+                [0 (str "windows=" (count wins) " defns=" nall "/" nall " ops=" (count (remove (fn [i] (>= (.indexOf "[] \n" (vs.core/byte-subs ops i (inc i))) 0)) (range (vs.core/byte-count ops))))
                         " resumed " (second res))]))))))))
 
 (defn- uleb-at [t p] (loop [p p r 0 s 1] (let [x (.charCodeAt t p)] (if (< x 128) [(+ r (* x s)) (inc p)] (recur (inc p) (+ r (* (- x 128) s)) (* s 128))))))
@@ -880,15 +879,15 @@
   "the code section's function bodies of a module (each after its size), in order"
   [t]
   (loop [p 8]
-    (if (>= p (count t))
+    (if (>= p (vs.core/byte-count t))
       []
       (let [sid (.charCodeAt t p) [n q] (uleb-at t (inc p))]
         (if (= sid 10)
           (let [[k q] (uleb-at t q)]
-            (loop [i 0 q q out []] (if (>= i k) out (let [[sz q] (uleb-at t q)] (recur (inc i) (+ q sz) (conj out (subs t q (+ q sz))))))))
+            (loop [i 0 q q out []] (if (>= i k) out (let [[sz q] (uleb-at t q)] (recur (inc i) (+ q sz) (conj out (vs.core/byte-subs t q (+ q sz))))))))
           (recur (+ q n)))))))
 
-(defn- hex-of [s] (apply str (map (fn [i] (let [c (.charCodeAt s i)] (str (subs "0123456789abcdef" (quot c 16) (inc (quot c 16))) (subs "0123456789abcdef" (rem c 16) (inc (rem c 16)))))) (range (count s)))))
+(defn- hex-of [s] (apply str (map (fn [i] (let [c (.charCodeAt s i)] (str (subs "0123456789abcdef" (quot c 16) (inc (quot c 16))) (subs "0123456789abcdef" (rem c 16) (inc (rem c 16)))))) (range (vs.core/byte-count s)))))
 
 (defn kernel-encode-parity
   "THE FOLD's parity gate (U4.4-S1, design §4): every `K <k> <name> <hex>` line of the census held to code entry k of
@@ -907,10 +906,10 @@
                       (= (first f) "K")
                       (let [k (parse-long (nth f 1)) mine (unhex (nth f 3)) want (if (< k (count bodies)) (nth bodies k) "")]
                         (if (= mine want)
-                          (do (mp/buf-add! out (str "PARITY " k " " (nth f 2) " EQUAL " (count mine) " B\n")) [(inc eq) ref dif (inc tot)])
-                          (let [m (min (count mine) (count want)) a (loop [i 0] (if (and (< i m) (= (.charCodeAt mine i) (.charCodeAt want i))) (recur (inc i)) i))
-                                win (fn [s] (hex-of (subs s (min (count s) (max 0 (- a 4))) (min (count s) (+ a 12)))))]
-                            (mp/buf-add! out (str "PARITY " k " " (nth f 2) " DIFFERS at " a " (encode " (count mine) " B, wabt " (count want) " B): encode " (win mine) " | wabt " (win want) "\n"))
+                          (do (mp/buf-add! out (str "PARITY " k " " (nth f 2) " EQUAL " (vs.core/byte-count mine) " B\n")) [(inc eq) ref dif (inc tot)])
+                          (let [m (min (vs.core/byte-count mine) (vs.core/byte-count want)) a (loop [i 0] (if (and (< i m) (= (.charCodeAt mine i) (.charCodeAt want i))) (recur (inc i)) i))
+                                win (fn [s] (hex-of (vs.core/byte-subs s (min (vs.core/byte-count s) (max 0 (- a 4))) (min (vs.core/byte-count s) (+ a 12)))))]
+                            (mp/buf-add! out (str "PARITY " k " " (nth f 2) " DIFFERS at " a " (encode " (vs.core/byte-count mine) " B, wabt " (vs.core/byte-count want) " B): encode " (win mine) " | wabt " (win want) "\n"))
                             [eq ref (inc dif) (inc tot)])))
                       :else [eq ref dif tot])))
                 [0 0 0 0] (text-lines (file/read-file lines)))]
@@ -955,7 +954,7 @@
           (if (empty? ps)
             [0 (mp/buf-str out) unchecked]
             (let [port (first ps) p (let [b (basename port)] (subs b 0 (- (count b) 3)))
-                  d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
+                  d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (vs.core/byte-subs p i (inc i)))) (range (vs.core/byte-count p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
                   ;; the port's driver, compiled here under its kernel-tool-key over the installed pair kernel-census! would
                   ;; compile it over (kernel-census! compiles one only when none is there, so a kept file was never renewed)
@@ -1022,7 +1021,7 @@
                     (let [cline (last-line ctext) di (mp/index-of cline "· defns" 0)]
                       (when (not wabt)
                         (say! (str "kernel " p ": parity NOT RUN — no wat2wasm on this box's PATH (wabt 1.0.39, toolchain/pins.tsv): its census bodies are unchecked against wabt")))
-                      (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
+                      (say! (str "kernel " p ": " (if (>= di 0) (vs.core/byte-subs cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
                       (recur (rest ps) (if wabt unchecked (conj unchecked p))))))))))))))
 
 
@@ -1041,7 +1040,7 @@
         n (count texts)
         starts (vec (range 0 n 100))
         reqs (mp/buf)
-        req (fn [op id p] (mp/buf-add! reqs (str op " " id " " (count p) "\n" p)))
+        req (fn [op id p] (mp/buf-add! reqs (str op " " id " " (vs.core/byte-count p) "\n" p)))
         files (concat ["ke-encode.vs" "ke-bytes.vs" "ke-kencode.vs" "ke-ctx.vs"] (map (fn [s] (str "kq" s ".vs")) starts))]
     (doseq [[f src] [["ke-encode.vs" "src/vs/wasm/encode.vs"] ["ke-bytes.vs" "src/vs/toolchain/bytes.vs"]
                      ["ke-kencode.vs" "src/vs/toolchain/kencode.vs"]]]
@@ -1184,16 +1183,16 @@
    throws when the ledger has no price for the leg"
   [tree leg]
   (let [row (first (filter (fn [l] (mp/starts-with? l (str leg "\t"))) (text-lines (file/read-file (str tree "/toolchain/prices.tsv")))))
-        p (when row (let [a (inc (count leg)) e (mp/index-of row "\t" a)] (subs row a (if (< e 0) (count row) e))))
+        p (when row (let [a (inc (vs.core/byte-count leg)) e (mp/index-of row "\t" a)] (vs.core/byte-subs row a (if (< e 0) (vs.core/byte-count row) e))))
         ;; the price in tenths of a second: digits, at most one `.` between digits (price-guard's case pattern)
         dot (when p (mp/index-of p "." 0))
-        ok (and p (> (count p) 0) (not= dot 0) (not= dot (dec (count p)))
-                (every? (fn [i] (let [c (.charCodeAt p i)] (or (<= 48 c 57) (and (= c 46) (= i dot))))) (range (count p))))
-        whole (when ok (parse-long (if (< dot 0) p (subs p 0 dot))))
-        frac? (and ok (>= dot 0) (some (fn [i] (not= (.charCodeAt p i) 48)) (range (inc dot) (count p))))]
+        ok (and p (> (vs.core/byte-count p) 0) (not= dot 0) (not= dot (dec (vs.core/byte-count p)))
+                (every? (fn [i] (let [c (.charCodeAt p i)] (or (<= 48 c 57) (and (= c 46) (= i dot))))) (range (vs.core/byte-count p))))
+        whole (when ok (parse-long (if (< dot 0) p (vs.core/byte-subs p 0 dot))))
+        frac? (and ok (>= dot 0) (some (fn [i] (not= (.charCodeAt p i) 48)) (range (inc dot) (vs.core/byte-count p))))]
     (when (not ok) (throw (ex-info (str "FATAL price-guard: no price for '" leg "' in toolchain/prices.tsv") {})))
     ;; 2 x price rounded up to a whole second: 2 x whole, +1 when a nonzero fraction makes 2 x it pass the next second
-    [(* 1000 (+ (* 2 whole) (if frac? (let [f (subs p (inc dot)) n (parse-long f) d (reduce (fn [a _] (* a 10)) 1 (range (count f)))] (quot (+ (* 2 n) (dec d)) d)) 0))) p]))
+    [(* 1000 (+ (* 2 whole) (if frac? (let [f (vs.core/byte-subs p (inc dot)) n (parse-long f) d (reduce (fn [a _] (* a 10)) 1 (range (vs.core/byte-count f)))] (quot (+ (* 2 n) (dec d)) d)) 0))) p]))
 
 (defn- run-by!
   "proc-run's map for argv / opts, the child stopped — SIGKILL to its process group, {:exit 124 :stopped true} — once
@@ -1240,7 +1239,7 @@
     (if (and (= policy "redef") (not= (System/getenv "VS_DECOMMISSIONED_FLOW") "1") (not= (System/getenv "BYFORM_LINK_PURPOSE") "macro-image")
              (let [m (try (file/read-file (str tree "/src/vs/kernel/wasm/valuescript.manifest.json")) (catch Exception _ ""))
                    i (mp/index-of m "\"sourceCommit\"" 0)
-                   src (when (>= i 0) (let [a (inc (mp/index-of m "\"" (+ i 15)))] (subs m a (mp/index-of m "\"" a))))]
+                   src (when (>= i 0) (let [a (inc (mp/index-of m "\"" (+ i 15)))] (vs.core/byte-subs m a (mp/index-of m "\"" a))))]
                (or (nil? src)
                    (not= 0 (:exit (host/proc-run ["git" "-C" tree "diff" "--quiet" src "--" "records"] {:in :null :out :null :err :null})))
                    (not= "" (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:in :null :out :capture :err :null})) ""))))))
@@ -1309,7 +1308,7 @@
 
 
 (defn- split-tab "the tab-separated fields of l" [l]
-  (let [n (count l)] (loop [p 0 out []] (let [i (mp/index-of l "\t" p)] (if (< i 0) (conj out (subs l p n)) (recur (inc i) (conj out (subs l p i))))))))
+  (let [n (vs.core/byte-count l)] (loop [p 0 out []] (let [i (mp/index-of l "\t" p)] (if (< i 0) (conj out (vs.core/byte-subs l p n)) (recur (inc i) (conj out (vs.core/byte-subs l p i))))))))
 
 ;; ── THE BY-FORM LAND, in the language (was toolchain/byform-land + speed-gate + land-prime, bash under wasmtime) ──────
 ;; The same steps over the linked work dir, every module on the native launcher: the nine landed files into <work>/land —
@@ -1415,7 +1414,7 @@
         (doseq [x ["wasm" "names" "manifest.json"]] (file/write-file (str core "/valuescript." x) (file/read-file (str land "/valuescript." x))))
         (let [t (need (run "/" (tool "core-modules") [(str land "/valuescript.wasm") (str tree "/toolchain/core-set.tsv") (str core "/valuescript-core.modules")])
                       "CORE-MODULES: " "core-modules")]
-          (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (subs l 0 i))))))
+          (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (vs.core/byte-subs l 0 i))))))
         (file/write-file (str core "/core.drop")
                          (apply str (keep (fn [l] (let [fs (split-tab l)] (when (and (= (first fs) "drop") (>= (count fs) 4)) (str (nth fs 2) "\t" (nth fs 3) "\n"))))
                                           (text-lines (file/read-file (str core "/valuescript-core.modules"))))))
@@ -1444,7 +1443,7 @@
         ;; THE SPEED GATE, alone after the land's work: the probe compiled by each pair, fastest of 3 over the same bytes
         (let [w (str work "/speed") in (str w "/input") prev (str tree "/src/vs/kernel/wasm")
               unmeasured (fn [s] (fail (str "SPEED-GATE: UNMEASURED — " s)))
-              chunk (apply str (repeat 17241 land-line)) cn (count chunk)]
+              chunk (apply str (repeat 17241 land-line)) cn (vs.core/byte-count chunk)]
           (mkdirs! w)
           ;; the input a ~1 MB chunk at a time: whole chunks of the line, then the chunk's prefix to BYTES (the chunk is a
           ;; whole number of lines, so the stream stays `yes | head -c BYTES`). MEASURED 2026-12-12 9:22 and 9:49 AM ET
@@ -1452,7 +1451,7 @@
           ;; program's slab, after the land's own work, and the build died "out of memory ... building a runtime block"
           (file/write-file in "")
           (loop [i 0] (when (< i (quot land-bytes cn)) (mfs/append-file in chunk) (recur (inc i))))
-          (mfs/append-file in (subs chunk 0 (rem land-bytes cn)))
+          (mfs/append-file in (vs.core/byte-subs chunk 0 (rem land-bytes cn)))
           (let [k (first (split-words (str (:out (host/proc-run ["sha256sum" in] {:in :null :out :capture :err :capture})))))]
             (when (not= k land-known) (unmeasured (str "the input is not the known " land-bytes " bytes"))))
           (let [compile! (fn [dir who]
@@ -2173,10 +2172,10 @@
   [t f x]
   (and (or (mp/starts-with? x "java.") (mp/starts-with? x "javax."))
        (or (names-ns? t x false)
-           (let [d (loop [k (dec (count x))] (if (or (< k 0) (= (.charCodeAt x k) 46)) k (recur (dec k))))
-                 s (subs x (inc d))]
+           (let [d (loop [k (dec (vs.core/byte-count x))] (if (or (< k 0) (= (.charCodeAt x k) 46)) k (recur (dec k))))
+                 s (vs.core/byte-subs x (inc d))]
              (and (> (count s) 0)
-                  (or (= (subs x 0 (inc d)) "java.lang.") (names-ns? f s false))
+                  (or (= (vs.core/byte-subs x 0 (inc d)) "java.lang.") (names-ns? f s false))
                   (names-ns? t s false))))))
 
 (defn par-closures

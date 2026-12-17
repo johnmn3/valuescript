@@ -1,14 +1,14 @@
 (ns java.lang.Long
   "java.lang.Long — the JDK surface Clojure programs call (UP1 A6a; the clinj model, contract
    test/up1-conformance/A6-CONTRACT.md). A ValueScript integer is a java.lang.Long (vs.interop/class-name-of).
-   Parsing follows the JDK's grammar and messages exactly (java.lang.Number's exact two-limb parser); past 2^53
-   a value is the nearest double until longs are 64-bit (packet A2), as an integer literal reads." {:vs/lang true}
+   Parsing follows the JDK's grammar and messages exactly (java.lang.Number's exact two-limb parser), and a value
+   is its long exactly (unit N: until then a value past 2^53 was the nearest double, as a literal read)."
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Double :as dbl]))
 
-;; the bounds as Longs of their exact values (UP1 A2: program-runtime.wat LONG boxes, by their bits — a java.*
-;; namespace reads an integer literal past 2^53 as its nearest double)
+;; the bounds as Longs of their exact values (UP1 A2: program-runtime.wat LONG boxes, by their bits — until unit N a
+;; java.* namespace read an integer literal past 2^53 as its nearest double)
 (def MIN_VALUE (vs.core/rt-lng-bits -2147483648 0))
 (def MAX_VALUE (vs.core/rt-lng-bits 2147483647 -1))
 (def SIZE 64)
@@ -62,7 +62,7 @@
 (defn hashCode
   "Long.hashCode(long): (int) (value ^ (value >>> 32))"
   [x]
-  (let [[hi lo] (n/split64 x)] (bit-xor hi lo)))
+  (let [[hi lo] (n/split64 x)] (unchecked-int (bit-xor hi lo))))
 
 ;; ── bit twiddling, on the two 32-bit limbs of n/split64 (hi signed, lo in [0, 2^32): every step stays under 2^53) ──
 ;; test.check's generators.cljc (:clj arm) names the two: shrink-long's size is `(- 64 (Long/numberOfLeadingZeros (Math/abs x)))`
@@ -121,10 +121,10 @@
         rlo (-reverse32 (-unsigned32 hi))]
     (n/join64 (if (>= rhi 2147483648) (- rhi 4294967296) rhi) rlo)))
 
-(defn sum [a b] (+ a b))
+(defn sum "Long.sum: wraps, as the JDK's, under either --long-overflow mode" [a b] (unchecked-add a b))
 (defn max [a b] (if (>= a b) a b))
 (defn min [a b] (if (<= a b) a b))
-(defn abs [a] (if (< a 0) (- 0 a) a))
+(defn abs [a] (if (< a 0) (unchecked-negate a) a))
 
 (i/register-class! "java.lang.Long"
   {:super "java.lang.Number"
@@ -140,8 +140,8 @@
              "equals"      (fn [this o] (and (= (i/class-name-of o) "java.lang.Long") (= this o)))
              "hashCode"    (fn [this] (hashCode this))
              "toString"    (fn [this] (toString this))
-             ;; the JS Number formatters, through the double surface (a Long past 2^53 is already held
-             ;; as its nearest double in this dialect, so the delegation is exact for every held value)
+             ;; the JS Number formatters, through the double surface (a Long past 2^53 rounds to its nearest
+             ;; double there, as the JS formatters read a number)
              "toFixed"       (fn [this & ds] (dbl/toFixed (n/->double this) (if (empty? ds) 0 (first ds))))
              "toExponential" (fn [this & ds] (if (empty? ds) (dbl/toExponential (n/->double this)) (dbl/toExponential (n/->double this) (first ds))))
              "toPrecision"   (fn [this & ds] (if (empty? ds) (dbl/toPrecision (n/->double this)) (dbl/toPrecision (n/->double this) (first ds))))}})

@@ -5,7 +5,7 @@
    for an opaque URI; `toString` is the string parsed. The getX accessors decode each run of %XX escapes as UTF-8
    with replacement (URI.decode); getRawX answers the component as written. Positions in a URISyntaxException
    message count UTF-16 units, as the JDK's do. Also registered here, with the class they build: java.io.File's
-   toURI and a java.nio.file.Path's toUri (the end of this file)." {:vs/lang true}
+   toURI and a java.nio.file.Path's toUri (the end of this file)."
   (:require [vs.interop :as i]
             [java.nio.charset.Charset :as cs]
             [java.net.URISyntaxException]
@@ -18,7 +18,7 @@
 (defn- hex? [b] (or (digit? b) (and (>= b 65) (<= b 70)) (and (>= b 97) (<= b 102))))
 (defn- hexv [b] (cond (digit? b) (- b 48) (and (>= b 65) (<= b 70)) (- b 55) (and (>= b 97) (<= b 102)) (- b 87) :else 0))
 (defn- one-of? [b chars]
-  (loop [k 0] (cond (= k (count chars)) false (= b (.charCodeAt chars k)) true :else (recur (inc k)))))
+  (loop [k 0] (cond (= k (vs.core/byte-count chars)) false (= b (.charCodeAt chars k)) true :else (recur (inc k)))))
 (defn- unreserved? [b] (or (alphanum? b) (one-of? b "-_.!~*'()")))
 (defn- uric? [b] (or (unreserved? b) (one-of? b ";/?:@&=+$,[]")))
 (defn- pchar? [b] (or (unreserved? b) (one-of? b ":@&=+$,")))
@@ -52,7 +52,7 @@
     (if (< b 128)
       0
       (let [w (cond (< b 224) 2 (< b 240) 3 :else 4)
-            c (if (<= (+ k w) n) (int (subs s k (+ k w))) 0)]
+            c (if (<= (+ k w) n) (vs.core/rt-char-code (vs.core/byte-subs s k (+ k w))) 0)]
         (if (or (<= c 160) (= c 5760) (and (>= c 8192) (<= c 8202)) (= c 8232) (= c 8233) (= c 8239) (= c 8287)
                 (= c 12288))
           0
@@ -115,7 +115,7 @@
   [s k n]
   (loop [p k parts 0]
     (let [q (scan-class s p n digit? false)]
-      (if (or (= q p) (> (- q p) 3) (> (parse-long (subs s p q)) 255))
+      (if (or (= q p) (> (- q p) 3) (> (parse-long (vs.core/byte-subs s p q)) 255))
         -1
         (cond (and (< parts 3) (at? s q n 46)) (recur (inc q) (inc parts))
               (and (= parts 3) (or (= q n) (at? s q n 58))) q
@@ -126,21 +126,21 @@
   [s k n]
   (let [q (scan-stop s k n "/?#" "@")
         [ui p] (if (and (>= q k) (at? s q n 64))
-                 (do (check-class s k q userinfo? true "user info") [(subs s k q) (inc q)])
+                 (do (check-class s k q userinfo? true "user info") [(vs.core/byte-subs s k q) (inc q)])
                  [nil k])
         [host p] (if (at? s p n 91)
                    (let [q (scan-stop s (inc p) n "/?#" "]")]
                      (if (and (> q (inc p)) (at? s q n 93))
-                       [(subs s p (inc q)) (inc q)]
+                       [(vs.core/byte-subs s p (inc q)) (inc q)]
                        (fail s "Expected closing bracket for IPv6 address" q)))
                    (let [q4 (ipv4-end s p n)
                          q (if (> q4 p) q4 (parse-hostname s p n))]
-                     [(subs s p q) q]))
+                     [(vs.core/byte-subs s p q) q]))
         [port p] (if (at? s p n 58)
                    (let [q (scan-stop s (inc p) n "" "/")]
                      (if (> q (inc p))
                        (do (check-class s (inc p) q digit? false "port number")
-                           [(parse-long (subs s (inc p) q)) q])
+                           [(parse-long (vs.core/byte-subs s (inc p) q)) q])
                        [-1 (inc p)]))
                    [-1 p])]
     (if (< p n) (fail s "Expected port number" p))
@@ -152,13 +152,13 @@
   (let [server-chars (= n (scan-class s k n (if (> (scan-stop s k n "" "]") k) server-pct? server?) true))
         reg-chars (= n (scan-class s k n reg-name? true))]
     (if (and reg-chars (not server-chars))
-      {:authority (subs s k n) :host nil :port -1}
+      {:authority (vs.core/byte-subs s k n) :host nil :port -1}
       (let [r (if server-chars
-                (try (assoc (parse-server s k n) :authority (subs s k n))
+                (try (assoc (parse-server s k n) :authority (vs.core/byte-subs s k n))
                      (catch :default e (if reg-chars nil (throw e))))
                 nil)]
         (cond (not (nil? r)) r
-              reg-chars {:authority (subs s k n) :host nil :port -1}
+              reg-chars {:authority (vs.core/byte-subs s k n) :host nil :port -1}
               :else (fail s "Illegal character in authority" k))))))
 
 (defn- parse-hierarchical [s k n]
@@ -170,32 +170,32 @@
                    [nil k])
         q (scan-stop s p n "" "?#")]
     (check-class s p q path? true "path")
-    (let [m (merge {:authority nil :user-info nil :host nil :port -1} auth {:upath (subs s p q)})]
+    (let [m (merge {:authority nil :user-info nil :host nil :port -1} auth {:upath (vs.core/byte-subs s p q)})]
       (if (at? s q n 63)
         (let [q2 (scan-stop s (inc q) n "" "#")]
           (check-class s (inc q) q2 uric? true "query")
-          [(assoc m :query (subs s (inc q) q2)) q2])
+          [(assoc m :query (vs.core/byte-subs s (inc q) q2)) q2])
         [m q]))))
 
 (defn -parse
   "the URI fields of the string `s`, or java.net.URISyntaxException"
   [s]
-  (let [n (count s)
+  (let [n (vs.core/byte-count s)
         p (scan-stop s 0 n "/?#" ":")
         [m p] (if (and (>= p 0) (at? s p n 58))
                 (do (if (= p 0) (fail s "Expected scheme name" 0))
                     (check-class s 0 1 alpha? false "scheme name")
                     (check-class s 1 p scheme? false "scheme name")
-                    (let [sch (subs s 0 p) p (inc p)]
+                    (let [sch (vs.core/byte-subs s 0 p) p (inc p)]
                       (if (at? s p n 47)
                         (let [[m q] (parse-hierarchical s p n)] [(assoc m :scheme sch) q])
                         (let [q (scan-stop s p n "" "#")]
                           (if (<= q p) (fail s "Expected scheme-specific part" p))
                           (check-class s p q uric? true "opaque part")
-                          [{:scheme sch :ssp (subs s p q) :port -1} q]))))
+                          [{:scheme sch :ssp (vs.core/byte-subs s p q) :port -1} q]))))
                 (parse-hierarchical s 0 n))
         m (if (at? s p n 35)
-            (do (check-class s (inc p) n uric? true "fragment") (assoc m :fragment (subs s (inc p) n)))
+            (do (check-class s (inc p) n uric? true "fragment") (assoc m :fragment (vs.core/byte-subs s (inc p) n)))
             (if (< p n) (fail s "Expected end of URI" p) m))]
     (merge {:vs-type "java.net.URI" :string s :scheme nil :ssp nil :authority nil :user-info nil :host nil
             :port -1 :upath nil :query nil :fragment nil}
@@ -205,54 +205,54 @@
 (defn -decode
   "URI.decode: each run of %XX escapes decoded as UTF-8 (malformed bytes replaced); nil stays nil"
   [s]
-  (if (or (nil? s) (nil? (clojure.string/index-of s "%")))
+  (if (or (nil? s) (nil? (vs.core/byte-index-of s "%")))
     s
-    (let [n (count s)]
+    (let [n (vs.core/byte-count s)]
       (loop [k 0 run 0 out []]
         (cond
-          (>= k n) (apply str (if (< run k) (conj out (subs s run k)) out))
+          (>= k n) (apply str (if (< run k) (conj out (vs.core/byte-subs s run k)) out))
           (= 37 (.charCodeAt s k))
             (let [[bs j] (loop [j k acc []]
                            (if (and (< (+ j 2) n) (= 37 (.charCodeAt s j)))
-                             (recur (+ j 3) (conj acc (byte (+ (* 16 (hexv (.charCodeAt s (inc j))))
+                             (recur (+ j 3) (conj acc (vs.core/byte (+ (* 16 (hexv (.charCodeAt s (inc j))))
                                                                 (hexv (.charCodeAt s (+ j 2)))))))
                              [(apply bytes acc) j]))]
               (if (= j k)
                 (recur (inc k) run out)                               ;; an incomplete escape stays as written
-                (recur j j (conj (if (< run k) (conj out (subs s run k)) out) (cs/-decode "UTF-8" bs)))))
+                (recur j j (conj (if (< run k) (conj out (vs.core/byte-subs s run k)) out) (cs/-decode "UTF-8" bs)))))
           :else (recur (inc k) run out))))))
 
 (defn- quote-in
   "URI.quote: every US-ASCII byte of `s` outside the class `ok?` as %XX; a non-ASCII space or control character as
    its UTF-8 %XX escapes when `esc?` (other characters stay)"
   [s ok? esc?]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [k 0 out []]
       (if (>= k n)
         (apply str out)
         (let [b (.charCodeAt s k)]
           (cond
-            (< b 128) (recur (inc k) (conj out (if (ok? b) (subs s k (inc k))
+            (< b 128) (recur (inc k) (conj out (if (ok? b) (vs.core/byte-subs s k (inc k))
                                                  (let [h (bit-shift-right b 4) l (bit-and b 15)]
-                                                   (str "%" (subs cs/-hex h (inc h)) (subs cs/-hex l (inc l)))))))
+                                                   (str "%" (vs.core/byte-subs cs/-hex h (inc h)) (vs.core/byte-subs cs/-hex l (inc l)))))))
             :else (let [w (cond (< b 224) 2 (< b 240) 3 :else 4)
                         e (min n (+ k w))
-                        ch (subs s k e)]
+                        ch (vs.core/byte-subs s k e)]
                     (recur e (conj out (if (and esc? (= 0 (other-len s k n)))
                                          (apply str (map (fn [j] (let [x (.charCodeAt ch j) h (bit-shift-right x 4)
                                                                        l (bit-and x 15)]
-                                                                   (str "%" (subs cs/-hex h (inc h)) (subs cs/-hex l (inc l)))))
-                                                         (range (count ch))))
+                                                                   (str "%" (vs.core/byte-subs cs/-hex h (inc h)) (vs.core/byte-subs cs/-hex l (inc l)))))
+                                                         (range (vs.core/byte-count ch))))
                                          ch))))))))))
 
 ;; UnixUriUtils.toUri's quoting: every byte outside the RFC 2396 path characters (non-ASCII bytes included) as %XX
 (defn -escape-path [p]
   (apply str (map (fn [k] (let [b (.charCodeAt p k)]
                             (if (and (< b 128) (path? b))
-                              (subs p k (inc k))
+                              (vs.core/byte-subs p k (inc k))
                               (let [h (bit-shift-right b 4) l (bit-and b 15)]
-                                (str "%" (subs cs/-hex h (inc h)) (subs cs/-hex l (inc l)))))))
-                  (range (count p)))))
+                                (str "%" (vs.core/byte-subs cs/-hex h (inc h)) (vs.core/byte-subs cs/-hex l (inc l)))))))
+                  (range (vs.core/byte-count p)))))
 
 ;; ── construction ─────────────────────────────────────────────────────────────────────────────────────────
 (defn- build
@@ -263,7 +263,7 @@
          (quote-in opaque uric? true)
          (str (cond (not (nil? host))
                       (str "//" (if (nil? user-info) "" (str (quote-in user-info userinfo? true) "@"))
-                           (if (and (not (nil? (clojure.string/index-of host ":")))
+                           (if (and (not (nil? (vs.core/byte-index-of host ":")))
                                     (not (clojure.string/starts-with? host "["))
                                     (not (clojure.string/ends-with? host "]")))
                              (str "[" host "]") host)
@@ -275,7 +275,7 @@
        (if (nil? fragment) "" (str "#" (quote-in fragment uric? true)))))
 
 (defn- check-path [s scheme path]
-  (if (and (not (nil? scheme)) (not (nil? path)) (> (count path) 0) (not= 47 (.charCodeAt path 0)))
+  (if (and (not (nil? scheme)) (not (nil? path)) (> (vs.core/byte-count path) 0) (not= 47 (.charCodeAt path 0)))
     (throw (i/construct "java.net.URISyntaxException" s "Relative path in absolute URI"))))
 
 (defn -of-string
@@ -327,14 +327,14 @@
                         (not= (first (peek segs)) (first (peek kept))))
                  kept kept)
           body (apply str (map (fn [[nm sl]] (if sl (str nm "/") nm)) kept))
-          body (if (and (not abs?) (> (count kept) 0) (not (nil? (clojure.string/index-of (first (first kept)) ":"))))
+          body (if (and (not abs?) (> (count kept) 0) (not (nil? (vs.core/byte-index-of (first (first kept)) ":"))))
                  (str "./" body) body)]
       (str (if abs? "/" "") body))))
 
 (defn- resolve-path [base child absolute?]
-  (let [i (clojure.string/last-index-of base "/")
-        path (cond (= child "") (if (nil? i) "" (subs base 0 (inc i)))
-                   (or (not (nil? i)) (not absolute?)) (str (if (nil? i) "" (subs base 0 (inc i))) child)
+  (let [i (vs.core/byte-last-index-of base "/")
+        path (cond (= child "") (if (nil? i) "" (vs.core/byte-subs base 0 (inc i)))
+                   (or (not (nil? i)) (not absolute?)) (str (if (nil? i) "" (vs.core/byte-subs base 0 (inc i))) child)
                    :else (str "/" child))]
     (-normalize-path path)))
 
@@ -350,7 +350,7 @@
         (merge {:scheme (get base :scheme) :query (get child :query) :fragment (get child :fragment)}
                (if (nil? (get child :authority))
                  {:authority (get base :authority)
-                  :upath (if (and (> (count (get child :upath)) 0) (= 47 (.charCodeAt (get child :upath) 0)))
+                  :upath (if (and (> (vs.core/byte-count (get child :upath)) 0) (= 47 (.charCodeAt (get child :upath) 0)))
                           (get child :upath)
                           (resolve-path (get base :upath) (get child :upath) (not (nil? (get base :scheme)))))}
                  {:authority (get child :authority) :upath (get child :upath)})))))
@@ -365,7 +365,7 @@
           bp (if (or (= bp cp) (clojure.string/ends-with? bp "/")) bp (str bp "/"))]
       (if (and (not= bp cp) (not (clojure.string/starts-with? cp bp)))
         child
-        (-of-string {:upath (if (= bp cp) "" (subs cp (count bp))) :query (get child :query)
+        (-of-string {:upath (if (= bp cp) "" (vs.core/byte-subs cp (vs.core/byte-count bp))) :query (get child :query)
                      :fragment (get child :fragment)})))))
 
 (defn- as-uri [x] (if (string? x) (create x) x))
@@ -374,9 +374,9 @@
   (if (not (nil? (get u :ssp)))
     (get u :ssp)
     (let [s (get u :string)
-          a (if (nil? (get u :scheme)) 0 (inc (count (get u :scheme))))
-          b (if (nil? (get u :fragment)) (count s) (- (count s) (inc (count (get u :fragment)))))]
-      (subs s a b))))
+          a (if (nil? (get u :scheme)) 0 (inc (vs.core/byte-count (get u :scheme))))
+          b (if (nil? (get u :fragment)) (vs.core/byte-count s) (- (vs.core/byte-count s) (inc (vs.core/byte-count (get u :fragment)))))]
+      (vs.core/byte-subs s a b))))
 
 (defn- ascii-string
   "toASCIIString: every non-US-ASCII character of the string as its UTF-8 %XX escapes"
@@ -385,9 +385,9 @@
                                                       (apply str (map (fn [j] (let [x (.charCodeAt u j)
                                                                                     h (bit-shift-right x 4)
                                                                                     l (bit-and x 15)]
-                                                                                (str "%" (subs cs/-hex h (inc h))
-                                                                                     (subs cs/-hex l (inc l)))))
-                                                                      (range (.-length u)))))))
+                                                                                (str "%" (vs.core/byte-subs cs/-hex h (inc h))
+                                                                                     (vs.core/byte-subs cs/-hex l (inc l)))))
+                                                                      (range (vs.core/byte-count u)))))))
                   (seq s))))
 
 (i/register-class! "java.net.URI"
@@ -440,7 +440,7 @@
                                                           (= (clojure.string/lower-case (or (get this :scheme) ""))
                                                              (clojure.string/lower-case (or (get o :scheme) "")))
                                                           (= (dissoc this :string :scheme) (dissoc o :string :scheme))))
-             "hashCode"                 (fn [this] (count (get this :string)))
+             "hashCode"                 (fn [this] (vs.core/byte-count (get this :string)))
              "compareTo"                (fn [this o] (compare (get this :string) (get o :string)))}})
 
 ;; ── the methods of other classes that build a URI ────────────────────────────────────────────────────────

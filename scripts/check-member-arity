@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check-member-arity — refuse a compiler member the pair cannot call directly.
 
-A defn in a compiler namespace (`(ns … {:vs/lang true})`, the code the builder image itself runs) is called by the
+A defn in a compiler namespace (a corpus file, CORPUS below: the code the builder image itself runs) is called by the
 builder's own direct-call frame, which carries at most SEVEN parameters: a def of eight or more is re-framed as six plus a
 rest (exactly eight only when it mints a closure — program_runtime.vs wide_def), and every call packs its trailing arguments through a by-name `cons` (program_runtime.vs wide_def / va_call);
 inside the builder that `cons` reaches vs-seq → strict-equal?, a declared intrinsic with no body, bound by THE LINK to a
@@ -95,6 +95,13 @@ def arities(form):
         i += 1
     return name, res
 
+# the thirteen corpus files (docs/build.md; toolchain/vs-build.vs `corpus`), relative to the src/vs root. Until type-system
+# unit N the check selected them by the language marker on their ns form, a regex that matched ten of them; unit N
+# removed the marker.
+CORPUS = {'reader.vs', 'ir.vs', 'analyzer_scope.vs', 'macros.vs', 'analyzer.vs', 'core.vs', 'jit/wasm_numtype.vs',
+          'jit/wasm_builder.vs', 'jit_wasm.vs', 'jit/runtime_abi.vs', 'compiler_utils.vs', 'wasm/backend.vs', 'wasm/encode.vs'}
+
+
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'vs')
     bad = 0; files = 0; rests = 0; eights = 0
@@ -103,8 +110,7 @@ def main():
             if not f.endswith('.vs'): continue
             p = os.path.join(dp, f)
             src = open(p, encoding='utf-8', errors='replace').read()
-            head = src[:4000]
-            if not re.search(r'\(ns\s+\S+[^)]*:vs/lang\s+true', head, re.S): continue
+            if os.path.relpath(p, root).replace(os.sep, '/') not in CORPUS: continue
             files += 1
             for line, form in forms(src):
                 name, ars = arities(form)

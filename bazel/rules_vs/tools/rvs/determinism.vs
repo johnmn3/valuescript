@@ -9,7 +9,7 @@
    order (every topological order of the targets) and one more through the WORKER PROTOCOL (each action as a
    WorkRequest JSON line through rvs.action/handle-line, a different root again); all passes must give one table.
    The table's canonical text is what a second process emits for the cross-process diff."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [vs.cljs.json :as json]
             [vs.toolchain.build-keys :as bk]

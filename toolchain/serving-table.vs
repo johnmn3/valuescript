@@ -4,7 +4,7 @@
    relative path is read against $PWD. Run compiled, `/` preopened as `/`:
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ serving-table.wasm <vs-dir> <out>
-   Exit 0 · 1 a name serving-names.txt admits that no record serves · 2 usage." {:vs/lang true}
+   Exit 0 · 1 a name serving-names.txt admits that no record serves · 2 usage."
   (:require [vs.toolchain.serving :as serving]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))

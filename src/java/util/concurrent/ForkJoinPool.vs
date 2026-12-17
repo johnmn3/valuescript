@@ -1,6 +1,6 @@
 (ns java.util.concurrent.ForkJoinPool
   "java.util.concurrent.ForkJoinPool — the pool clojure.core.reducers' fold invokes its root task on (K6). invoke runs
-   the task where it is called (java.util.concurrent.ForkJoinTask: a task runs once, where it is joined)." {:vs/lang true}
+   the task where it is called (java.util.concurrent.ForkJoinTask: a task runs once, where it is joined)."
   (:require [vs.interop :as i]
             [java.util.concurrent.ForkJoinTask]))
 

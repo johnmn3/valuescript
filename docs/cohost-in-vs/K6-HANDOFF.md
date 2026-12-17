@@ -1,14 +1,14 @@
 # K6 handoff — all of `vs` on core.clj (2026-12-05, ~10:30 PM ET 12-04)
 
 Operator: "All of `vs` will use the core.clj surface" · "Finish the migration of `vs` to core.clj" · chose "Port every
-file now" (no `:vs/lang` exemption). Scope: everything the front composes — the front (`src/vs/main`), every tool
+file now" (no language-marker exemption). Scope: everything the front composes — the front (`src/vs/main`), every tool
 (`toolchain/`, `src/vs/toolchain`), every library, programs, `vs -e`. Not the 13 corpus files (they compile cohost.core),
 not the kernel DSL ports (`src/vs/kernel`), not the vendored families. Branch `claude/beautiful-euler-4a2vht`, rebased on
 main `26794c09eef`. Plan of record: `docs/cohost-in-vs/PLAN.md` K6.
 
 ## Done (pushed)
 - Surface: `vs.main.compose` THE DEFAULT CORE refers `vs.main.read/core-publics` (646 names minus 126 `$` emitter
-  helpers) into every source the front composes. The `src/` exclusion and the `:vs/lang` exemption are REMOVED
+  helpers) into every source the front composes. The `src/` exclusion and the language-marker exemption are REMOVED
   (marker no longer decides). `VS_CORE=vs` is the opt-out.
 - `vs -e`: `toolchain/eval-any.vs` refers cohost.core into `user` before the snapshot point (f8164552c8f). MEASURED
   before: `vs -e "(str #'map)"` → `#'clojure.core/map`. The engine pack's prebuilt `prebuilt/eval-any/eval-any.wasm`
@@ -38,10 +38,10 @@ main `26794c09eef`. Plan of record: `docs/cohost-in-vs/PLAN.md` K6.
 File list (463 by the 4,000-byte scan this command used before; 485 with the marker read anywhere in the first 20,000
 bytes — 22 files carry it deep in a long ns docstring, five of them the tools in `src/vs/kernel/wasm` (`wat-port`,
 `node_shapes`, `vs-to-wat`, `vs-to-wat-big`, `wat-to-vs`), which are tools, not DSL ports, and are ported): every
-`{:vs/lang true}` file minus `toolchain/eve-closure.txt`, the kernel DSL ports in `src/vs/kernel/`, `bazel/`,
+language-marked file minus `toolchain/eve-closure.txt`, the kernel DSL ports in `src/vs/kernel/`, `bazel/`,
 `test/kernels`, `src/engine/endive*`, fixtures, vendor, records, docs. Regenerate:
 ```bash
-for f in $(git ls-files '*.vs' '*.clj' '*.cljc' | grep -v "^vendor/\|^records/\|fixtures/\|^test/xfail\|^docs/"); do head -c 20000 "$f" | tr '\n' ' ' | grep -q ':vs/lang  *true' && echo "$f"; done | grep -vxFf <(grep -v '^#' toolchain/eve-closure.txt) | grep -v '^src/vs/kernel/\|^bazel/\|^test/kernels\|^src/engine/endive'
+for f in $(git ls-files '*.vs' '*.clj' '*.cljc' | grep -v "^vendor/\|^records/\|fixtures/\|^test/xfail\|^docs/"); do head -c 20000 "$f" | tr '\n' ' ' | grep -q ':vs''/lang  *true' && echo "$f"; done | grep -vxFf <(grep -v '^#' toolchain/eve-closure.txt) | grep -v '^src/vs/kernel/\|^bazel/\|^test/kernels\|^src/engine/endive'
 ```
 Sites that change meaning (measured over the 463, 186,399 lines): `(count ` 3,411 · `(subs ` 1,520 · bit ops 1,242 ·
 `(/ ` 110 · `str/index-of|last-index-of` 78. Under core.clj (docs/semantics.md, the Clojure model): count/subs/index-of
@@ -65,7 +65,7 @@ Rules per site:
 - `/` meaning a double: `(/ (double a) b)`; meaning floor: `quot`.
 - 32-bit wraparound arithmetic (hashes: FNV, sha256, xxh): `unchecked-*` + `(bit-and … 0xffffffff)`; a shift whose
   32-bit meaning matters: mask explicitly.
-- then DELETE the `{:vs/lang true}` marker from the ns form (the file is a user namespace on core.clj).
+- then DELETE the language marker from the ns form (the file is a user namespace on core.clj).
 Order (each step verified before the next): (a) the front's own files (`src/vs/main/*`, `src/vs/main.vs`,
 `src/vs/file.vs`, `src/vs/repl/*`, and every `src/vs/toolchain/*` the front requires: `vs compile src/vs/main/front.vs
 --print-sources`); (b) `toolchain/eval-any.vs`'s closure; (c) the tools `vs build` runs (`toolchain/vs-build.vs` and

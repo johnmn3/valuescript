@@ -6,7 +6,6 @@
    in-graph Go package (an @go generated target, or another glojure_library) and the caps.edn its own action
    wrote; its inferred set joins this target's (not a table gap). Findings are printed as FINDING lines; with
    --fail-on-findings they fail the action (exit 1) after the file is written. Paths are cwd-relative."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as bm]
             [vs.toolchain.build-tags-go :as tg]))

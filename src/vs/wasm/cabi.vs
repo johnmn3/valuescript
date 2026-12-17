@@ -21,7 +21,7 @@
    :load-u8 :load-s8 :load-u16 :load-s16 :load-i32 :load-f32 :load-f64, the stores :store-u8 :store-u16 :store-i32
    :store-f32 :store-f64, and :realloc (old-ptr old-size align new-size -> ptr). A 64-bit integer crosses memory as two
    32-bit halves and a value crosses the store accessors as a signed 32-bit integer, so no i64 and no unsigned value
-   rides a boxed boundary it would be narrowed at. A USER namespace (vs/docs/semantics.md: no {:vs/lang true}), for
+   rides a boxed boundary it would be narrowed at. A USER namespace (vs/docs/semantics.md: no language marker), for
    Clojure's numeric tower — 64-bit bit operations, longs, bigints past them; `.-length` and `.charCodeAt` stay the byte
    view in every namespace. Solution code (rule 16): no host interop.")
 

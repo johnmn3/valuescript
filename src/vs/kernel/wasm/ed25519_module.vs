@@ -15,7 +15,7 @@
 ;;
 ;; The memory starts at 1 page (64 KiB) and is not shared (W5 refuses a shared memory); the bodies use no atomics.
 
-(ns vs.kernel.wasm.ed25519_module {:vs/lang true}
+(ns vs.kernel.wasm.ed25519_module
   (:require [vs.kernel.wasm.sha512 :as sha512]
             [vs.kernel.wasm.ed25519 :as ed]))
 

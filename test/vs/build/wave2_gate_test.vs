@@ -26,14 +26,14 @@
    and whose :log returns the full log rows (not abbreviated ACT lines).
    This branch does not merge or edit W2-C sources; the hook is not required here.
 
-   The EXPECTED keys are the published engine B keys over the REAL fixture
-   files (Coordinator 12:20 ET): mini.core 685f3ee9…, mini.app 4df24fa7….
+   The EXPECTED keys are engine B keys over the REAL fixture files:
+   mini.core 685f3ee9… (Coordinator 12:20 ET), mini.app a0338f80… (re-derived 2026-12-12
+   when the fixture left the language marker, UN N.4.6; the published 4df24fa7… was the marked text's).
    They require the real file unit-digests plus the VS-leg set-action fields
    (see miniature-session.edn). The Wave-2 synthetic placeholders
    \"core-1\"/\"app-1\" with nil :rule/:tool/:cmd (keys 54dd4395… / 82f95ed6…,
    and the still-older 04ffeab2… / 54dd4395…) are not the fixture's keys.
    New namespace: no records."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
             [vs.toolchain.build-cas :as cas]
@@ -45,7 +45,7 @@
 (def cas-root "/.vs-src-test/build-wave2-gate")
 
 (def want-core "685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379")
-(def want-app  "4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970")
+(def want-app  "a0338f801061911b3cc0b36b4492302ffad8af5a3cf268d0865aa7aac5fd3c03")
 
 (defn- read-text
   "the file at p as a string, or nil if it is missing"

@@ -2,7 +2,7 @@
   "The wasm-DSL source of the kernel module `program-runtime` (VS-DSL phase 2): `module-form`, forward-transpiled by
    vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled program-runtime.wat — the gate is
    `scripts/dsl-port-gate program-runtime`. Converted from program-runtime.wat by toolchain/wat-port-gen (vs.wasm.parse/wat->vs-raw,
-   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow." {:vs/lang true})
+   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow.")
 
 ;; program-runtime.wat — "program-runtime": the in-module bodies for host legs the reader,
 ;; analyzer, ir and emit stages reach, plus THE PROGRAM LEGS a linked program calls.
@@ -4328,6 +4328,21 @@
                             (wasm/if (wasm/= y -1) (wasm/if (wasm/= op 3) (wasm/- 0 x) 0)
                               (wasm/if (wasm/= op 3) (wasm/div x y) (wasm/rem x y)))))))
          (mk_lng (wasm/i64-extend-i32-s r))))
+
+     ;; ── THE JS MODEL BY VALUE (type-system unit N, N.6): ClojureScript's `+ - * /` and unary minus over JavaScript's
+     ;; doubles, for a call through a value (`apply`, `reduce`, `partial`) in a CLJS-dialect namespace, whose inline ops
+     ;; keep that model (analyzer.vs num-ns?: never the CLJS dialect). core.vs's prog--+--2 … read each operand as a
+     ;; number (rt-num) and answer here: the f64 operation boxed as the emitter's own JS-model arithmetic boxes it
+     ;; (runtime_box_f64, an unmarked FLOAT64: integral below 2^63 a Long, else a Double). Those rows were compiled in that
+     ;; model while core.vs carried the marker; without it their `+` would be Clojure's. MEASURED 2026-12-12 on pair
+     ;; 95a011ef, the rows' bodies in a marked and an unmarked namespace: marked (+ 2.5 2.5) "5", (* 2^32 2^32)
+     ;; "18446744073709552000", (+ 2^53 1) "9007199254740992"; unmarked the product threw "integer overflow" (it wraps
+     ;; to 0 once L1 lands) and an integral Double prints "5.0"
+     (wasm/defn jsv_add {:export "prog:vs.core/rt-js-add"} [a b] (runtime/runtime_box_f64 (wasm/+ (tof64 a) (tof64 b))))
+     (wasm/defn jsv_sub {:export "prog:vs.core/rt-js-sub"} [a b] (runtime/runtime_box_f64 (wasm/- (tof64 a) (tof64 b))))
+     (wasm/defn jsv_mul {:export "prog:vs.core/rt-js-mul"} [a b] (runtime/runtime_box_f64 (wasm/* (tof64 a) (tof64 b))))
+     (wasm/defn jsv_div {:export "prog:vs.core/rt-js-div"} [a b] (runtime/runtime_box_f64 (wasm/div (tof64 a) (tof64 b))))
+     (wasm/defn jsv_neg {:export "prog:vs.core/rt-js-neg"} [a] (runtime/runtime_box_f64 (wasm/f64-neg (tof64 a))))
 
      ;; ── the rows: a user namespace's names (analyzer.vs num-name) at these arities; core.vs folds the others ──
      ;; + - * inc dec and unary minus WRAP on longs (type-system unit N: UN-one-number-system.md §2.1 D1, §2.4; PLAN §3a,
@@ -21940,8 +21955,8 @@
                                    (wasm/= (pg_string_byte_at v 0) 4))
              (wasm/return (str_key (str_flat v) (kernel/string_length v))))))   ;; keys apart
        (runtime/runtime_box_key_str v))
-     ;; r.u — a host-call frame's offset→raw-number read (jit_wasm.vs w5-coerce). A `{:vs/lang true}` namespace's
-     ;; arithmetic yields a FLOAT64 box (`(+ p 1)`), so the value read here is not always an INT32 box: a FLOAT64
+     ;; r.u — a host-call frame's offset→raw-number read (jit_wasm.vs w5-coerce). Arithmetic on a float
+     ;; yields a FLOAT64 box (`(+ p 1)` of p 1.0), so the value read here is not always an INT32 box: a FLOAT64
      ;; box reads its f64 payload, truncated with saturation; every other block reads the i32 payload at +16 as
      ;; runtime_unbox_i32 does (a LONG block's low word). Reading a FLOAT64 box's low payload word gave 0 for 2.0.
      (wasm/defn f738 {:export "leg:runtime.unbox-i32"} [v]
@@ -31528,6 +31543,13 @@
      ;; literal and the joined leaf (a core.vs literal that starts with byte 01 is a symbol, not this string)
      (wasm/defn f1167 {:export "prog:vs.core/rt-meta-strkey"} [x]
        (scat (mklit 980708609 0 4) x))
+     ;; THE LAZY DEF ROOT's key (unit N; the coordinator, 2026-12-12 7:02 and 7:46 AM ET): a def's private name, 01 "mt"
+     ;; + its qualified name x, the key the link's driver stored the def's printed metadata under (boot.vs $lk_mtkey
+     ;; writes the same bytes). core.vs prog-h-var-meta reads it with rt-var-find. Its own literal, as rt-meta-strkey's:
+     ;; a core.vs literal that starts with byte 01 is a symbol. Never equal to an rt-meta-strkey key: a namespace name
+     ;; never starts with ':'
+     (wasm/defn rtmetadefkey {:export "prog:vs.core/rt-meta-defkey"} [x]
+       (scat (mklit 7630081 0 3) x))
      ;; rt-meta-idkey: NO CALLERS REMAIN (D11) — the pm_side_* registry fallback that minted these keys is deleted;
      ;; the export stands for the pair's ABI
      (wasm/defn f1168 {:export "prog:vs.core/rt-meta-idkey"} [x]
@@ -90893,6 +90915,11 @@
        (wasm/when once (wasm/return (cs_replace_first s m r)))
        (cs_replace_lit s m r))
      (wasm/defn re_cs_replace {:export "prog:clojure.string/replace"} [s m r]
+       (replace_any s m r 0))
+     ;; the same row under a name no text routing reaches (type-system unit N, N.6): vs.core/char-replace's fallback for
+     ;; every match but the empty literal. Written `clojure.string/replace` in vs.core, the call routes to char-replace itself
+     ;; once vs.core reads text in chars (analyzer.vs text-full-name), so the byte row needs a name of its own
+     (wasm/defn re_byte_replace {:export "prog:vs.core/rt-byte-replace"} [s m r]
        (replace_any s m r 0))
      (wasm/defn re_cs_replace_first {:export "prog:clojure.string/replace-first"} [s m r]
        (replace_any s m r 1))

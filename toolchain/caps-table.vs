@@ -19,7 +19,7 @@
 
    A kernel port edit that moves a host row makes `check` and the test red; `write` is the regeneration. The
    derivation itself refuses (CAPS-TABLE FAIL: stale: …) when a declared entry no longer matches the port."
-  ;; System is required by name: this file carries no {:vs/lang true}, and under `vs run` a bare System/exit then
+  ;; System is required by name: under `vs run` a bare System/exit
   ;; raises "No such namespace: System" before its argument runs (MEASURED 2026-12-11; toolchain/recognize-wasm.vs
   ;; requires it the same way)
   (:require [System :as System]

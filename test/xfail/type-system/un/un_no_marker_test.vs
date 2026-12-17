@@ -11,7 +11,8 @@
    committed list would go stale; a walk of the tree would read untracked build outputs (src/engine/aot/out/). Another
    index version fails by name rather than be guessed at. The marker's text is built at run time, so this file does not
    carry it.
-   Red today: 738 tracked files carry the text (git grep -l, 2026-12-11 11:16 AM ET)."
+   Red: 738 tracked files carried the text (git grep -l, 2026-12-11 11:16 AM ET); 133 at ts/unit-n-n4 763d46b3d
+   (2026-12-12 3:11 AM ET), seven of them the declared exemptions below."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]))
 
@@ -53,12 +54,37 @@
 (defn carriers [pred needle]
   (vec (filter (fn [p] (str/includes? (slurp p) needle)) (filter pred (tracked-paths)))))
 
+(def ev "bazel/rules_vs/docs/evidence/venue-w3/bin/src/mini/")
+(def sandbox-receipt
+  "sandbox receipt: a file bazel staged for the venue-w3 run, recorded as it was (stripping it rewrites the evidence)")
+(def oracle-input "oracle input pinned in toolchain/fixtures/linktools/FIXTURES.sha256 (stripping it changes the pin)")
+
+(def exempt
+  "THE DECLARED EXEMPTIONS: the tracked files that keep the marker because they record what was, each with its reason
+   (the coordinator's ruling, 2026-12-12 3:02 AM ET, mailbox out/un.md). An unlisted carrier fails; so does a listed
+   file that is no longer tracked or no longer carries it (a stale entry). A generated file is no exemption:
+   vendor/cohost's vs_core_fns.vs carries no marker, and a regeneration that puts it back fails here."
+  {(str ev "mini.app.vs_inputs/external/rules_vs+/tools/worker.vs") sandbox-receipt
+   (str ev "mini.app.vs_inputs/src/mini/app.vs") sandbox-receipt
+   (str ev "mini.core.vs_inputs/external/rules_vs+/tools/worker.vs") sandbox-receipt
+   (str ev "mini.unused.vs_inputs/external/rules_vs+/tools/worker.vs") sandbox-receipt
+   (str ev "mini.unused.vs_inputs/src/mini/unused.vs") sandbox-receipt
+   "toolchain/fixtures/linktools/src/declared.vs" oracle-input
+   "toolchain/fixtures/linktools/src/retyped.vs" oracle-input})
+
 (deftest the-index-is-readable
   (is (= 2 (index-version)) "the walk below reads index version 2 only")
   (is (some #(= % "src/vs/analyzer.vs") (tracked-paths))))
 
 (deftest no-source-file-carries-the-marker
-  (is (= [] (carriers source-path? key-text))))
+  (is (= [] (vec (remove #(contains? exempt %) (carriers source-path? key-text))))))
+
+(deftest every-exemption-is-current
+  (let [tracked (set (tracked-paths))]
+    (doseq [[p why] exempt]
+      (is (contains? tracked p) (str "stale exemption, no longer tracked: " p))
+      (is (and (contains? tracked p) (str/includes? (slurp p) key-text))
+          (str "stale exemption, no longer carries the marker: " p " (" why ")")))))
 
 (deftest docs-outside-the-plan-do-not-name-it
   (is (= [] (carriers doc-path? key-text))))

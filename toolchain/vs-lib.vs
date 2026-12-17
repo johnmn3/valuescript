@@ -23,7 +23,6 @@
    Provenance: the packaging glue below is toolchain/build-proof.vs package-root's module-leg branch and
    toolchain/build-lock.vs caps!, called in one process (a WASI tool spawns no other tool); the decisions are the
    libraries' (vs.toolchain.build-model, build-proof, build-jar), unchanged. Exit 0 · 1 refused/failed · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
@@ -42,14 +41,14 @@
 (defn- dir? [rel] (= 3 (stat-type rel)))
 
 (defn- mkdirs! [rel]
-  (when (and (> (count rel) 0) (not (dir? rel)))
-    (let [i (loop [i (dec (count rel))] (cond (<= i 0) 0 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
-      (when (> i 0) (mkdirs! (subs rel 0 i)))
+  (when (and (> (vs.core/byte-count rel) 0) (not (dir? rel)))
+    (let [i (loop [i (dec (vs.core/byte-count rel))] (cond (<= i 0) 0 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
+      (when (> i 0) (mkdirs! (vs.core/byte-subs rel 0 i)))
       (wasi/path-create-directory (p rel)))))
 
 (defn- parent [rel]
-  (let [i (loop [i (dec (count rel))] (cond (< i 0) -1 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
-    (if (> i 0) (subs rel 0 i) "")))
+  (let [i (loop [i (dec (vs.core/byte-count rel))] (cond (< i 0) -1 (= (.charCodeAt rel i) 47) i :else (recur (dec i))))]
+    (if (> i 0) (vs.core/byte-subs rel 0 i) "")))
 
 (defn- write! [rel s]
   (mkdirs! (parent rel))
@@ -203,7 +202,7 @@
                            (model/render-edn lib) "\n"))
     (println (str "vs-lib: BUILT " (:name lib) " " (:version lib) " · " (count jars) " target(s) · budgets hold · drift holds"))
     (doseq [j jars]
-      (println (str "  " (:label j) " -> " (:jar j) " sha256 " (jar/jar-digest (:bytes j)) " (" (count (:bytes j)) " bytes)"))
+      (println (str "  " (:label j) " -> " (:jar j) " sha256 " (jar/jar-digest (:bytes j)) " (" (vs.core/byte-count (:bytes j)) " bytes)"))
       (println (str "  " (:jar j) "!META-INF/vs/caps.edn:"))
       (println (str "    " (str/trim-newline (get (jar/jar-entries (:bytes j)) "META-INF/vs/caps.edn")))))
     (println "  wrote caps.proof.edn bazel.lock.edn lib.edn")

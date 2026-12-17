@@ -23,7 +23,7 @@
 ;; NB the ns is `aes_module` (underscore): vs-to-wat derives the ns from the
 ;; file path, and the AOT floor artifact is keyed by that derived name.
 
-(ns vs.kernel.wasm.aes_module {:vs/lang true}
+(ns vs.kernel.wasm.aes_module
   (:require [vs.kernel.wasm.alloc  :as a]
             [vs.kernel.wasm.sha256 :as sha]
             [vs.kernel.wasm.aes    :as aes]))

@@ -7,7 +7,7 @@
 
    BYTES. A string IS its bytes (vs/docs/abi.md §Bytes). Every argument below that is `bytes` is a string (its bytes), a
    byte array (`(.getBytes s)`), a vector or a seq of integers — 0..255, or Java's signed -128..127, read mod 256. Every
-   result is a byte string. (The one-byte string is the language namespace's bare `(byte n)`, vs/docs/abi.md §Bytes; `vs.core/byte` is the spelling for a user namespace and does not run in a {:vs/lang true} one.)
+   result is a byte string. (The one-byte string is `(vs.core/byte n)`, vs/docs/abi.md §Bytes.)
 
      (sha256 bytes)            the 32-byte SHA-256 digest (FIPS 180-4)
      (sha256-hex bytes)        the digest as 64 lowercase hex characters
@@ -36,7 +36,7 @@
    (the kernel forgets memory, it does not scrub it).
 
    THE IV IS THE CALLER'S. A (key, iv) pair must never repeat (GCM under a repeated pair leaks the XOR of the plaintexts and
-   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv." {:vs/lang true})
+   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv.")
 
 ;; ── byte strings ────────────────────────────────────────────────────
 
@@ -47,11 +47,11 @@
   (let [t (__vs-rt-strleaf 256)]
     (loop [b 0]
       (when (< b 256)
-        (__vs-rt-strput t b (byte b))
+        (__vs-rt-strput t b (vs.core/byte b))
         (recur (inc b))))
     (loop [b 0]
       (when (< b 256)
-        (aset -byte-strs b (.substring t b (inc b)))
+        (aset -byte-strs b (vs.core/byte-subs t b (inc b)))
         (recur (inc b)))))
   (reset! -byte-strs-ready true))
 

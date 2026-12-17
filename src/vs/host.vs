@@ -48,7 +48,7 @@
    as `ws-message` / `ws-close` events in the program's request loop — next-request hands them to on-ws-event!'s
    handler, so a program serving Ring requests serves its sockets in the same loop); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
-   including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
+   including the order of a listing and the page a limit cuts (vs.cf.kv)."
   (:require [System :as System] [vs.cljs.json :as json]
             [vs.cap :as cap]
             [vs.host.roots :as roots]))
@@ -318,7 +318,7 @@
     (if (nil? b)
       (print (frame rid op))
       (let [f (frame rid (mapv (fn [x] (if (binary? x) nil x)) op))]
-        (print (str "\u001b_vshost #" (count b) " " (subs f 9)))
+        (print (str "\u001b_vshost #" (count b) " " (vs.core/byte-subs f 9)))
         (print (vs.core/rt-bin-str b))))
     nil))
 
@@ -403,26 +403,26 @@
   [chunk]
   (loop [from 0]
     (let [t (deref -tail)
-          size (count chunk)]
+          size (vs.core/byte-count chunk)]
       (if (some? t)
         (when (< from size)
           (let [[m want parts] t
                 k (min want (- size from))
-                piece (if (and (= from 0) (= k size)) chunk (subs chunk from (+ from k)))
+                piece (if (and (= from 0) (= k size)) chunk (vs.core/byte-subs chunk from (+ from k)))
                 parts (conj parts piece)]
             (if (= k want)
               (do (reset! -tail nil) (tail-done! m parts))
               (reset! -tail [m (- want k) parts]))
             (recur (+ from k))))
-        (let [j (clojure.string/index-of chunk "\n" from)]
+        (let [j (vs.core/byte-index-of chunk "\n" from)]
           (if (nil? j)
-            (when (< from size) (swap! -linebuf conj (subs chunk from)))
+            (when (< from size) (swap! -linebuf conj (vs.core/byte-subs chunk from)))
             (let [pend (deref -linebuf)
                   l (if (pos? (count pend))
-                      (let [v (conj pend (subs chunk from j))]
+                      (let [v (conj pend (vs.core/byte-subs chunk from j))]
                         (reset! -linebuf [])
                         (join-range v 0 (count v)))
-                      (subs chunk from j))]
+                      (vs.core/byte-subs chunk from j))]
               (line! l)
               (recur (inc j)))))))))
 

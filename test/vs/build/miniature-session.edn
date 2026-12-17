@@ -11,7 +11,7 @@
 ;;
 ;; The :steps below produce the contracted EXPECTED action log
 ;; (test/vs/build/EXPECTED-action-log.txt): plan [mini.core mini.app],
-;; real-fixture keys mini.core 685f3ee9… / mini.app 4df24fa7…, mini.unused
+;; real-fixture keys mini.core 685f3ee9… / mini.app a0338f80…, mini.unused
 ;; absent. Those keys are vs.build-engine + W1-B action-key over the REAL
 ;; file bytes (unit-digest of bytes-digest of each source; :inputs = dep
 ;; unit digests + own), with the VS-leg set-action fields

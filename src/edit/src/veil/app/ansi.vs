@@ -10,7 +10,7 @@
        would need a virtual screen buffer.
 
    `parse` returns a vector of {:text :class :fg :bg} runs suitable
-   for direct hiccup rendering." {:vs/lang true})
+   for direct hiccup rendering.")
 
 ;; ── SGR state ────────────────────────────────────────────────────
 
@@ -53,8 +53,8 @@
     (< n 16) (get ansi-colors (cond (< n 8) (+ 30 n) :else (+ 82 n)))
     (< n 232)
     (let [n2 (- n 16)
-          r (js/Math.floor (/ n2 36))
-          g (js/Math.floor (/ (mod n2 36) 6))
+          r (quot n2 36)
+          g (quot (mod n2 36) 6)
           b (mod n2 6)
           step (fn [v] (if (zero? v) 0 (+ 55 (* 40 v))))
           rr (step r) gg (step g) bb (step b)
@@ -121,30 +121,30 @@
   [text]
   (if (or (nil? text) (= "" text))
     []
-    (let [n (count text)]
+    (let [n (vs.core/byte-count text)]
       (loop [i 0
              state (initial-state)
              buf ""
              out []]
         (if (>= i n)
           (if (= "" buf) out (conj out (assoc state :text buf)))
-          (let [ch (subs text i (inc i))]
+          (let [ch (vs.core/byte-subs text i (inc i))]
             (cond
               ;; Start of ESC sequence.
               (and (= "\u001b" ch) (< (inc i) n))
-              (let [c2 (subs text (inc i) (+ i 2))]
+              (let [c2 (vs.core/byte-subs text (inc i) (+ i 2))]
                 (cond
                   ;; CSI: ESC [ … final
                   (= "[" c2)
                   (let [end (loop [j (+ i 2)]
                               (if (>= j n) j
-                                (let [c (subs text j (inc j))
+                                (let [c (vs.core/byte-subs text j (inc j))
                                       code (.charCodeAt c 0)]
                                   (if (and (>= code 0x40) (<= code 0x7e))
                                     j
                                     (recur (inc j))))))
-                        final (if (< end n) (subs text end (inc end)) "")
-                        params-str (subs text (+ i 2) end)
+                        final (if (< end n) (vs.core/byte-subs text end (inc end)) "")
+                        params-str (vs.core/byte-subs text (+ i 2) end)
                         out2 (if (= "" buf) out (conj out (assoc state :text buf)))]
                     (if (= "m" final)
                       (recur (inc end) (apply-params state (parse-params params-str))
@@ -157,10 +157,10 @@
                   (let [end (loop [j (+ i 2)]
                               (cond
                                 (>= j n) j
-                                (= "\u0007" (subs text j (inc j))) (inc j)
+                                (= "\u0007" (vs.core/byte-subs text j (inc j))) (inc j)
                                 (and (< (inc j) n)
-                                     (= "\u001b" (subs text j (inc j)))
-                                     (= "\\" (subs text (inc j) (+ j 2))))
+                                     (= "\u001b" (vs.core/byte-subs text j (inc j)))
+                                     (= "\\" (vs.core/byte-subs text (inc j) (+ j 2))))
                                 (+ j 2)
                                 :else (recur (inc j))))
                         out2 (if (= "" buf) out (conj out (assoc state :text buf)))]
@@ -179,7 +179,7 @@
               ;; spurious for <pre>. Drop it.
               (and (= "\r" ch)
                    (< (inc i) n)
-                   (= "\n" (subs text (inc i) (+ i 2))))
+                   (= "\n" (vs.core/byte-subs text (inc i) (+ i 2))))
               (recur (inc i) state buf out)
 
               ;; Plain character.

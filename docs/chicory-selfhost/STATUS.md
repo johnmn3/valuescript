@@ -1361,10 +1361,10 @@ js/ alias, a default module, THE JAVA and CLJS PRELUDES), scripts/cljs-ns's and 
 
 **VS gaps found** (each re-derived here; none is in this lane's files):
 
-1. `.substring`, `.indexOf` and `.lastIndexOf` index **characters**, in a user namespace and a `{:vs/lang true}` one
+1. `.substring`, `.indexOf` and `.lastIndexOf` index **characters**, in a user namespace and a language-marked one
    alike, while `.charCodeAt`, `.-length` and `.slice` index bytes — docs/semantics.md §Strings says every host method
    is the byte view. `vs run` of a file holding `(def s "héllo") (println (.-length s) (count s) (.substring s 0 3)
-   (.slice s 0 3) (.lastIndexOf s "l") (.charCodeAt s 1))` prints `6 5 hél hé 3 195` (a `{:vs/lang true}` namespace:
+   (.slice s 0 3) (.lastIndexOf s "l") (.charCodeAt s 1))` prints `6 5 hél hé 3 195` (a language-marked namespace:
    `count` 6, the rest the same). vs.main reads bytes through `.charCodeAt`, `.-length` and `.slice` only; the first A/B
    run mixed `.charCodeAt` with `.substring` and threw NullPointerException on every file holding a non-ASCII byte.
 2. `wasi/path-filestat` and `wasi/path-readdir` answer a byte value that is not `string?` (`(string? (wasi/path-filestat

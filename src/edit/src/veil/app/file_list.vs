@@ -4,7 +4,7 @@
    Provides tree flattening and fuzzy file path matching for the
    Ctrl+P quick-open palette.
 
-   Phase 25 of the Veil code editor." {:vs/lang true})
+   Phase 25 of the Veil code editor.")
 
 ;; ── Tree flattening ──────────────────────────────────────────────
 
@@ -37,7 +37,7 @@
         (cond
           (>= qi qlen) true
           (>= pi plen) false
-          (= (subs lq qi (inc qi)) (subs lp pi (inc pi)))
+          (= (vs.core/byte-subs lq qi (inc qi)) (vs.core/byte-subs lp pi (inc pi)))
           (recur (inc qi) (inc pi))
           :else
           (recur qi (inc pi)))))))
@@ -56,10 +56,10 @@
             ;; Score: position of first matching char, bonus for filename match
             fname (last (.split path "/"))
             lfname (.toLowerCase fname)
-            fname-idx (.indexOf lfname lq)]
+            fname-idx (or (vs.core/byte-index-of lfname lq) -1)]
         (if (>= fname-idx 0)
           fname-idx          ;; substring match in filename gets low score
-          (+ 100 (.indexOf lp (subs lq 0 1)))))))) ;; fuzzy match in full path
+          (+ 100 (or (vs.core/byte-index-of lp (vs.core/byte-subs lq 0 1)) -1))))))) ;; fuzzy match in full path
 
 (defn filter-files
   "Filter file paths matching query, sorted by relevance."

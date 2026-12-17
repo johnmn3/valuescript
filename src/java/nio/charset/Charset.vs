@@ -21,7 +21,7 @@
                                   end is left unconsumed for the next bytes
      (-byte-array bs)             a byte string as the byte[] a Java method answers: a byte array of signed numbers
      (-byte-string x)             a byte[] (a vector or seqable of numbers) or a byte string as a byte string
-     (-code-points s) · (-from-code-points cps)   a string's code points, and back" {:vs/lang true}
+     (-code-points s) · (-from-code-points cps)   a string's code points, and back"
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.nio.charset.UnsupportedCharsetException]
@@ -64,9 +64,9 @@
 (defn -legal-name?
   "Charset.checkName: a letter or digit, then letters, digits and - + : _ ."
   [nm]
-  (and (string? nm) (> (count nm) 0)
+  (and (string? nm) (> (vs.core/byte-count nm) 0)
        (loop [k 0]
-         (cond (= k (count nm)) true
+         (cond (= k (vs.core/byte-count nm)) true
                (legal-name-char? (.charCodeAt nm k) (= k 0)) (recur (inc k))
                :else false))))
 
@@ -97,7 +97,7 @@
   [x]
   (cond (string? x) x
         (nil? x) (i/throw! "java.lang.NullPointerException" "byte array is null")
-        :else (apply bytes (map byte x))))
+        :else (apply bytes (map vs.core/byte x))))
 
 (defn -byte-array
   "the byte[] value a Java method answers for the byte string `bs` (InputStream.readAllBytes / readNBytes,
@@ -106,7 +106,7 @@
    signed byte values, -128..127, so `(vec bytes)` reads the JVM's numbers. The shims' byte[] arguments may be such an
    array, any seqable of numbers, or a byte string (-byte-string)."
   [bs]
-  (byte-array (mapv (fn [k] (let [b (.charCodeAt bs k)] (if (> b 127) (- b 256) b))) (range (count bs)))))
+  (byte-array (mapv (fn [k] (let [b (.charCodeAt bs k)] (if (> b 127) (- b 256) b))) (range (vs.core/byte-count bs)))))
 
 (defn -code-points
   "the code points of the string `s`, a vector"
@@ -171,22 +171,23 @@
 
 (defn -utf8-decode-part
   "decodes the UTF-8 byte string `bs` from byte `k` with REPLACE: [text next] — `text` the characters, valid runs
-   copied and each malformed unit one U+FFFD; `next` the byte where decoding stopped: (count bs), or, unless `eof?`,
+   copied and each malformed unit one U+FFFD; `next` the byte where decoding stopped: (vs.core/byte-count bs), or, unless `eof?`,
    the start of an incomplete character at the end that the next bytes may finish"
   [bs k eof?]
-  (let [n (count bs)]
+  (let [n (vs.core/byte-count bs)]
     (loop [j k run k out []]
       (if (>= j n)
-        [(apply str (if (< run j) (conj out (subs bs run j)) out)) n]
+        [(apply str (if (< run j) (conj out (vs.core/byte-subs bs run j)) out)) n]
         (let [u (utf8-unit bs j n eof?)]
           (cond
             (> u 0) (recur (+ j u) run out)
-            (= u 0) [(apply str (if (< run j) (conj out (subs bs run j)) out)) j]
-            :else (recur (- j u) (- j u) (conj (if (< run j) (conj out (subs bs run j)) out) "�"))))))))
+            (= u 0) [(apply str (if (< run j) (conj out (vs.core/byte-subs bs run j)) out)) j]
+            :else (recur (- j u) (- j u) (conj (if (< run j) (conj out (vs.core/byte-subs bs run j)) out) "�"))))))))
 
 ;; ── UTF-16 / UTF-32 ──────────────────────────────────────────────────────────────────────────────────────
 (defn- u16-bytes [u be?]
-  (if be? (bytes (byte (bit-shift-right u 8)) (byte u)) (bytes (byte u) (byte (bit-shift-right u 8)))))
+  (let [hi (vs.core/byte (bit-shift-right u 8)) lo (vs.core/byte u)]
+    (if be? (bytes hi lo) (bytes lo hi))))
 
 (defn- utf16-encode [s be? bom?]
   (apply bytes
@@ -203,7 +204,7 @@
   "UTF-16 with REPLACE; `mode` :be / :le, or :bom (UTF-16: a byte-order mark picks the order and is dropped,
    big-endian without one)"
   [bs mode eof?]
-  (let [n (count bs)
+  (let [n (vs.core/byte-count bs)
         b (fn [k] (.charCodeAt bs k))
         [be? k0] (cond (and (= mode :bom) (>= n 2) (= 254 (b 0)) (= 255 (b 1))) [true 2]
                        (and (= mode :bom) (>= n 2) (= 255 (b 0)) (= 254 (b 1))) [false 2]
@@ -226,7 +227,7 @@
               :else (recur (+ k 2) (conj out u))))))))
 
 (defn- utf32-decode [bs mode eof?]
-  (let [n (count bs)
+  (let [n (vs.core/byte-count bs)
         b (fn [k] (.charCodeAt bs k))
         [be? k0] (cond (and (= mode :bom) (>= n 4) (= 0 (b 0)) (= 0 (b 1)) (= 254 (b 2)) (= 255 (b 3))) [true 4]
                        (and (= mode :bom) (>= n 4) (= 255 (b 0)) (= 254 (b 1)) (= 0 (b 2)) (= 0 (b 3))) [false 4]
@@ -243,7 +244,7 @@
 (defn- utf32-encode [s be?]
   (apply bytes (map (fn [c] (let [q [(bit-and (bit-shift-right c 24) 255) (bit-and (bit-shift-right c 16) 255)
                                      (bit-and (bit-shift-right c 8) 255) (bit-and c 255)]]
-                              (apply bytes (map byte (if be? q (reverse q))))))
+                              (apply bytes (map vs.core/byte (if be? q (reverse q))))))
                     (-code-points s))))
 
 ;; ── single-byte charsets ─────────────────────────────────────────────────────────────────────────────────
@@ -256,10 +257,10 @@
   (reduce (fn [m k] (let [c (nth -cp1252-hi k)] (if (= c 0) m (assoc m c (+ 128 k))))) {} (range 32)))
 
 (defn- byte-decode [bs f]
-  (-from-code-points (map (fn [k] (f (.charCodeAt bs k))) (range (count bs)))))
+  (-from-code-points (map (fn [k] (f (.charCodeAt bs k))) (range (vs.core/byte-count bs)))))
 
 (defn- byte-encode [s f]
-  (apply bytes (map (fn [c] (byte (let [b (f c)] (if (nil? b) 63 b)))) (-code-points s))))
+  (apply bytes (map (fn [c] (vs.core/byte (let [b (f c)] (if (nil? b) 63 b)))) (-code-points s))))
 
 ;; ── the codec ────────────────────────────────────────────────────────────────────────────────────────────
 (defn -encode
@@ -286,11 +287,11 @@
   [cs bs eof?]
   (cond
     (= cs "UTF-8") (-utf8-decode-part bs 0 eof?)
-    (= cs "US-ASCII") [(byte-decode bs (fn [b] (if (< b 128) b 65533))) (count bs)]
-    (= cs "ISO-8859-1") [(byte-decode bs (fn [b] b)) (count bs)]
+    (= cs "US-ASCII") [(byte-decode bs (fn [b] (if (< b 128) b 65533))) (vs.core/byte-count bs)]
+    (= cs "ISO-8859-1") [(byte-decode bs (fn [b] b)) (vs.core/byte-count bs)]
     (= cs "windows-1252") [(byte-decode bs (fn [b] (if (or (< b 128) (>= b 160)) b
                                                        (let [c (nth -cp1252-hi (- b 128))] (if (= c 0) 65533 c)))))
-                           (count bs)]
+                           (vs.core/byte-count bs)]
     (= cs "UTF-16") (utf16-decode bs :bom eof?)
     (= cs "UTF-16BE") (utf16-decode bs :be eof?)
     (= cs "UTF-16LE") (utf16-decode bs :le eof?)

@@ -13,7 +13,7 @@
    blobs u32 · [96-99] retired u32 · then the three SHA lists, 32 bytes each. Fixed prefix 100 bytes.
 
    THE BLOOM (0621c9989:src/vs/eve/bloom.js): 4,096 bits as 512 bytes (128 u32 words, little-endian); a SHA's four
-   positions are the u32 LE at its bytes 0..15, each mod 4,096; bit h is bit h & 31 of word h >> 5." {:vs/lang true}
+   positions are the u32 LE at its bytes 0..15, each mod 4,096; bit h is bit h & 31 of word h >> 5."
   (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 (def MAGIC 0x47524654)

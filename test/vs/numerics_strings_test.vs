@@ -180,10 +180,10 @@
   ;; prog:values-equal, leg:host.value-equals) answered true. The arm now
   ;; applies the nanbox check regardless of strict, so (= ##NaN ##NaN) is
   ;; false everywhere, as in Clojure. Strictness is a compile-time
-  ;; call-site property: the language-namespace (strict 0) side is asserted,
-  ;; in every shape (def, let, fn parameter, apply, vector, map), by
-  ;; vs/test/vs/nan_equality_lang_ns_test.vs (L10 C19), a namespace marked
-  ;; {:vs/lang true}; this test is the user-namespace side.
+  ;; call-site property; every shape (def, let, fn parameter, apply,
+  ;; vector, map) is asserted by test/vs/nan_equality_lang_ns_test.vs
+  ;; (L10 C19), which pinned the language-namespace (strict 0) side until
+  ;; unit N removed that model.
   ;; VSv1: false everywhere.
   )
 

@@ -1,6 +1,6 @@
 (ns java.nio.file.StandardOpenOption
   "java.nio.file.StandardOpenOption — an enum of the java.nio.file options (UP1 A6b): each constant an instance
-   {:vs-type \"java.nio.file.StandardOpenOption\" :name \"<NAME>\"}; name, toString and ordinal answer it." {:vs/lang true}
+   {:vs-type \"java.nio.file.StandardOpenOption\" :name \"<NAME>\"}; name, toString and ordinal answer it."
   (:require [vs.interop :as i]))
 
 (def READ {:vs-type "java.nio.file.StandardOpenOption" :name "READ" :ordinal 0})

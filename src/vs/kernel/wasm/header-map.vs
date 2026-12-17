@@ -43,7 +43,7 @@
 ;;
 ;; Required by nothing at run time; read by the gate. Not required by kernel.vs (it would splice data into the
 ;; module); it is documentation the build ignores.
-(ns vs.kernel.wasm.header-map {:vs/lang true})
+(ns vs.kernel.wasm.header-map)
 
 (def header-map-rows
   '[;; name                            off    w     kind      owner                 note

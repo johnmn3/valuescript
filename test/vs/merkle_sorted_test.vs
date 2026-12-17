@@ -1,13 +1,14 @@
 ;; vs-test-timeout: 120
-(ns clojure.merkle-sorted-lang {:vs/lang true}
+(ns clojure.merkle-sorted-lang
   ;; the launcher composes the libraries the FIRST ns form requires (vs-wasm-leg lib_chain), so they are named here
   (:require [vs.base.bin] [vs.base.net.graft] [vs.base.net.walk] [vs.net.blobs]))
 
-;; MD-6 (docs/merkle/sorted-identity.md; D-MD-4: sorted `=` is never seal-decided). This first namespace is a LANGUAGE
-;; namespace: its `=` is strict 0 (MD-1 C2), which takes the seal's positive path only — a row below calls it to show
-;; that a sorted collection steps aside in both modes.
+;; MD-6 (docs/merkle/sorted-identity.md; D-MD-4: sorted `=` is never seal-decided). This first namespace's `eq` is
+;; the core's own `=`, `vs.core/=` (a LANGUAGE namespace's bare `=` until type-system unit N): strict 0 (MD-1 C2),
+;; which takes the seal's positive path only — a row below calls it to show that a sorted collection steps aside in
+;; both modes.
 
-(defn eq [a b] (= a b))
+(defn eq [a b] (vs.core/= a b))
 
 (ns merkle-sorted-test
   (:require [clojure.test :refer [deftest is testing]]

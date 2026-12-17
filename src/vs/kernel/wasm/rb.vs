@@ -53,7 +53,7 @@
 ;; collections'.
 ;;
 
-(ns vs.kernel.wasm.rb {:vs/lang true})
+(ns vs.kernel.wasm.rb)
 
 (def body
   '[

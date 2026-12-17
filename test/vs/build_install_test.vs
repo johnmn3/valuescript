@@ -110,11 +110,11 @@
           (is (= ['rl.app] (:stale d))))))))
 
 (deftest reload-request-text
-  (let [split (fn [t] ["(ns rl.app\n  {:vs/lang true}\n  (:require [rl.base]))" "(def derived (* 10 rl.base/base))" "(defn go [] derived)"])]
+  (let [split (fn [t] ["(ns rl.app\n  (:require [rl.base]))" "(def derived (* 10 rl.base/base))" "(defn go [] derived)"])]
     (is (= "(in-ns 'rl.app)\n(def derived (* 10 rl.base/base))\n(defn go [] derived)"
            (bi/reload-text 'rl.app "ignored" split)))))
 
-(def app-src "(ns rl.app\n  {:vs/lang true}\n  (:require [rl.base :as b] [rl.other]))\n\n(def derived (* 10 rl.base/base))\n\n(def twice (* 2 derived))\n\n(defn go [] derived)\n\n(def alias-use (inc b/base))\n\n(def unrelated (rl.other/ping))\n\n(def plain 7)\n")
+(def app-src "(ns rl.app\n  (:require [rl.base :as b] [rl.other]))\n\n(def derived (* 10 rl.base/base))\n\n(def twice (* 2 derived))\n\n(defn go [] derived)\n\n(def alias-use (inc b/base))\n\n(def unrelated (rl.other/ping))\n\n(def plain 7)\n")
 (defn- split3 [t] (vec (remove (fn [f] (= f "")) (map clojure.string/trim (clojure.string/split t #"\n\n")))))
 
 (deftest reload-scope

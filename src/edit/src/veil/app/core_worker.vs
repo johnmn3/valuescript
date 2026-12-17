@@ -31,7 +31,7 @@
      derefAppState   () -> {ref}|{error}     main's appState atom deref
      now             () -> ms                performance.now
    Parse decisions, the line-token cache, wood conversion, and the
-   render composition live here." {:vs/lang true}
+   render composition live here."
   (:require [veil.app :as app]))
 
 (def state (js-obj))

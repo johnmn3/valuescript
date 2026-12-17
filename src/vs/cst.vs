@@ -45,7 +45,7 @@
 ;; parser cursor is a per-call array, builders are per-call records over
 ;; their source string, everything else is immutable table data (and
 ;; install-time derivations of it) or a pure fn over its arguments.
-(ns vs.cst {:vs/lang true})
+(ns vs.cst)
 
 ;; ── node type tags ────────────────────────────────────────────────────
 ;; One vocabulary, shared by wood and metal representations. The tag id IS
@@ -1190,7 +1190,7 @@
         total (+ top-bits (* bits (- end start 1)))]
     (if (<= total 53)
       (loop [k start v 0]
-        (if (< k end) (recur (inc k) (+ (* v radix) (-digit-value (.charCodeAt s k)))) v))
+        (if (< k end) (recur (inc k) (+ (* v radix) (-digit-value (.charCodeAt s k)))) (double v)))
       ;; the top 53 bits, then the guard bit, then whether any bit below is set
       (let [r (make-array 4)]                           ;; [mantissa bits-taken guard sticky]
         (aset r 0 0) (aset r 1 0) (aset r 2 0) (aset r 3 0)
@@ -1210,7 +1210,7 @@
             nil))
         (let [m (aget r 0)
               up (and (= (aget r 2) 1) (or (= (aget r 3) 1) (= (mod m 2) 1)))]
-          (-scale2 (if up (+ m 1) m) (- total 53)))))))
+          (-scale2 (double (if up (+ m 1) m)) (- total 53)))))))
 
 ;; A decimal StrDecimalLiteral over bytes [i, end), after an optional sign?
 (defn -js-decimal? [s i end]

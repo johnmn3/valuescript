@@ -5,7 +5,6 @@
    (the wasmtime leg has no proc host); collection of a fresh proof is done
    by running the sister payload (lpy_compile.py inside python.wasm) twice
    and handing the tables to this tool. Exit 0 on DETERMINISM OK, 1 otherwise."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.check-lpy-determinism :as det]))
 

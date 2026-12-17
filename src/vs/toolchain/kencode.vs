@@ -5,7 +5,7 @@
    order; its tags) — one line a defn through `emit!`: `K <k> <name> <hex of the code entry's body>`, or
    `R <k> <name> <why>` where encode refuses it; first a `PORT <label> imports=… defns=… tags=… K0|K1` line. A library so
    THE SESSION (the dev image, procedure.md §1) can run it over a vs.wasm.encode redefined in the running image: a
-   compiled tool links the installed pair's served encoder." {:vs/lang true}
+   compiled tool links the installed pair's served encoder."
   (:require [vs.wasm.encode :as enc]
             [vs.wasm.backend :as be]
             [vs.jit.wasm-builder :as wb]

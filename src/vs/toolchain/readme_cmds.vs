@@ -10,7 +10,6 @@
      · words split on blanks; '…' and \"…\" group; $NAME and ${NAME} expand outside single quotes.
    Expected stdout: none written = not compared; else line for line (trailing blanks ignored), where a line `...`
    matches any number of lines."
-  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (defn- blank-char? [c] (or (= c " ") (= c "\t")))
@@ -22,29 +21,29 @@
 (defn- expand-var
   "s at i is a `$`: [the expansion, the index after it]"
   [s i lookup]
-  (let [n (count s)]
-    (if (and (< (inc i) n) (= "{" (subs s (inc i) (+ i 2))))
-      (let [j (loop [j (+ i 2)] (if (or (>= j n) (= "}" (subs s j (inc j)))) j (recur (inc j))))]
-        [(or (lookup (subs s (+ i 2) j)) "") (min n (inc j))])
-      (let [j (loop [j (inc i)] (if (and (< j n) (name-char? (subs s j (inc j)))) (recur (inc j)) j))]
-        (if (= j (inc i)) ["$" (inc i)] [(or (lookup (subs s (inc i) j)) "") j])))))
+  (let [n (vs.core/byte-count s)]
+    (if (and (< (inc i) n) (= "{" (vs.core/byte-subs s (inc i) (+ i 2))))
+      (let [j (loop [j (+ i 2)] (if (or (>= j n) (= "}" (vs.core/byte-subs s j (inc j)))) j (recur (inc j))))]
+        [(or (lookup (vs.core/byte-subs s (+ i 2) j)) "") (min n (inc j))])
+      (let [j (loop [j (inc i)] (if (and (< j n) (name-char? (vs.core/byte-subs s j (inc j)))) (recur (inc j)) j))]
+        (if (= j (inc i)) ["$" (inc i)] [(or (lookup (vs.core/byte-subs s (inc i) j)) "") j])))))
 
 (defn tokenize
   "the command line s as {:words [..] :comment \"..\"|nil}: blanks split, quotes group, $NAME expands (lookup: a
    name -> its value or nil) outside single quotes; an unquoted word starting with # begins the comment"
   [s lookup]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 words [] cur nil q nil]
       (if (>= i n)
         {:words (if cur (conj words cur) words) :comment nil}
-        (let [c (subs s i (inc i))]
+        (let [c (vs.core/byte-subs s i (inc i))]
           (cond
             (= q "'") (if (= c "'") (recur (inc i) words cur nil) (recur (inc i) words (str cur c) q))
             (= q "\"") (cond (= c "\"") (recur (inc i) words cur nil)
                              (= c "$") (let [[v j] (expand-var s i lookup)] (recur j words (str cur v) q))
                              :else (recur (inc i) words (str cur c) q))
             (blank-char? c) (recur (inc i) (if cur (conj words cur) words) nil nil)
-            (and (= c "#") (nil? cur)) {:words words :comment (str/trim (subs s (inc i)))}
+            (and (= c "#") (nil? cur)) {:words words :comment (str/trim (vs.core/byte-subs s (inc i)))}
             (or (= c "'") (= c "\"")) (recur (inc i) words (or cur "") c)
             (= c "$") (let [[v j] (expand-var s i lookup)] (recur j words (str cur v) nil))
             :else (recur (inc i) words (str cur c) nil)))))))
@@ -52,9 +51,9 @@
 (defn- assignment
   "word NAME=value as [NAME value], else nil"
   [w]
-  (let [k (str/index-of w "=")]
-    (when (and k (pos? k) (every? name-char? (map str (subs w 0 k))))
-      [(subs w 0 k) (subs w (inc k))])))
+  (let [k (vs.core/byte-index-of w "=")]
+    (when (and k (pos? k) (every? name-char? (map str (vs.core/byte-subs w 0 k))))
+      [(vs.core/byte-subs w 0 k) (vs.core/byte-subs w (inc k))])))
 
 (defn- expected-exit [comment]
   (if (and comment (str/starts-with? comment "exit "))

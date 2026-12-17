@@ -3,7 +3,7 @@
   "rvs.determinism — the harness's order enumeration and diff, and the in-process proof on the miniature: every valid
    order plus the worker-protocol pass give one byte-identical output table. (The cross-process half is the CLI,
    determinism.vs run ×2 + check; see docs/REPORT.md.) New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.test :refer [deftest is testing]]
             [rvs.determinism :as d]
             [rvs.rule :as rule]))

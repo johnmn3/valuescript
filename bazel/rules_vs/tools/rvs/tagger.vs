@@ -16,7 +16,7 @@
    :proven stays #{} and :caps/status says :layer1).
 
    Pure functions over text and data; no file reads (the worker passes the text). New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.build-proof :as bp]

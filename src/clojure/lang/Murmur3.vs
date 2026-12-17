@@ -4,7 +4,7 @@
    the wrap to 32 bits (bit-or 0); rotl and the shifts are ValueScript's 32-bit bit operations.
 
    Murmur3.hashOrdered calls Util.hasheq and Util.hasheq calls Murmur3 — a cycle two namespaces cannot spell —
-   so the hash core lives here (hasheq*, hash-combine) and clojure.lang.Util's statics delegate to it." {:vs/lang true}
+   so the hash core lives here (hasheq*, hash-combine) and clojure.lang.Util's statics delegate to it."
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Object :as o]
@@ -13,17 +13,27 @@
 (def C1 -862048943)
 (def C2 461845907)
 
-(defn int32 [x] (bit-or x 0))
+(defn int32
+  "x's low 32 bits as a signed int (Java's (int) of a long; unit N: the marked (bit-or x 0) was the 32-bit op)"
+  [x]
+  (unchecked-int x))
+
+(defn ushr32
+  "Java's int >>> n: x taken as its 32 bits, zero-filled from bit 31"
+  [x n]
+  (unsigned-bit-shift-right (bit-and x 4294967295) n))
 
 (defn imul
   "a * b in 32-bit int arithmetic (Java's int multiply)"
   [a b]
   (let [a (int32 a) b (int32 b)
-        al (bit-and a 65535)
-        ah (unsigned-bit-shift-right a 16)]
-    (int32 (+ (* al b) (* (bit-and (* ah b) 65535) 65536)))))
+        p (* a b)]                                                 ; two ints: never past a long
+    (int32 p)))
 
-(defn rotl [x r] (bit-or (bit-shift-left x r) (unsigned-bit-shift-right x (- 32 r))))
+(defn rotl
+  "Integer.rotateLeft(x, r)"
+  [x r]
+  (int32 (bit-or (bit-shift-left (bit-and x 4294967295) r) (ushr32 x (- 32 r)))))
 
 (defn mix-k1 [k1] (imul (rotl (imul k1 C1) 15) C2))
 
@@ -32,11 +42,11 @@
 (defn fmix
   [h1 length]
   (let [h1 (bit-xor h1 length)
-        h1 (bit-xor h1 (unsigned-bit-shift-right h1 16))
+        h1 (bit-xor h1 (ushr32 h1 16))
         h1 (imul h1 -2048144789)
-        h1 (bit-xor h1 (unsigned-bit-shift-right h1 13))
+        h1 (bit-xor h1 (ushr32 h1 13))
         h1 (imul h1 -1028477387)]
-    (bit-xor h1 (unsigned-bit-shift-right h1 16))))
+    (bit-xor h1 (ushr32 h1 16))))
 
 (defn hashInt
   "Murmur3.hashInt(int)"

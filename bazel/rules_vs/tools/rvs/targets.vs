@@ -1,7 +1,7 @@
 (ns rvs.targets
   "rvs.targets — reading a generated build/targets.edn (W1-C's emission, as checked in by W3-B's fixture) and the
    label/path arithmetic vs_library's outputs use. Shared by emulate_rule.vs and key_harness.vs."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             ))
 

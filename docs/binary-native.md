@@ -120,7 +120,7 @@ loop serves); Clojure 1.12.0 is the oracle for every semantic row, as for the Cl
 | B3    | The persistent rope: wide byte leaves (width measured), per-node summaries (bytes, UTF-16 units, line breaks), structural sharing, a transient builder, auto-compaction to the flat value below a measured threshold; `eve.text`'s line view over it                                          | narcis's `text_test` rows pass over the rope; edit and lookup at a 1,000,000-line document against narcis's figures                                                                                             |
 | B4    | Atom and wire: the rope as an atom's value (persistent, structurally shared across swaps), flat on the wire, the disk form decided (§4)                                                                                                                                                       | a rope round-trips an mmap atom across a restart; wire bytes equal the flat value's                                                                                                                             |
 | B5    | SIMD: VS's link reads the `0xfd` prefix (`lk_inext`), the native lane's `ModC.java` translates it; byte scanning moves to it                                                                                                                                                                  | a module with SIMD links and runs under wasmtime and natively; 1BRC fold ms against B2's word-at-a-time                                                                                                         |
-| B6    | Retire the byte view: the 479 files carrying `{:vs/lang true}`'s byte addressing, the 921 `.charCodeAt` sites and the toolchain's 204 byte-access sites move to binary values and cursors; `#bytes "<hex>"` reader; `#eve/i64` with 64-bit arithmetic over 32-bit halves for JS hosts         | the census at 0 byte-view sites; records.vs and the build tools re-measured against records.py (today 6-50x)                                                                                                    |
+| B6    | Retire the byte view: the 479 files carrying the language marker's byte addressing, the 921 `.charCodeAt` sites and the toolchain's 204 byte-access sites move to binary values and cursors; `#bytes "<hex>"` reader; `#eve/i64` with 64-bit arithmetic over 32-bit halves for JS hosts         | the census at 0 byte-view sites; records.vs and the build tools re-measured against records.py (today 6-50x)                                                                                                    |
 
 ### 5.1 The build tools are a named use case of B2 and B6
 
@@ -200,7 +200,7 @@ The spike is six commits over main `6b3cda03e7` (2026-11-23 11:21-11:47 AM ET), 
 (`run-on-j.sh`) was filed and no log came back. Read commit by commit at `9a622fc8a9`:
 
 - **`05740c5f1f`** STATUS opened, base recorded — **drop**: a lane log of another box; nothing in it binds this tree.
-- **`e4b4a35809`** SPEC: the census (479 `{:vs/lang true}` files, 921 `.charCodeAt` sites, …), the layout, decisions
+- **`e4b4a35809`** SPEC: the census (479 language-marked files, 921 `.charCodeAt` sites, …), the layout, decisions
   D1-D7, five forks — **adapt**. Keep the census (it is §5 B6's count), D1 (a binary is the flat-bytes leaf under its
   own type-CID, typekey `'byte'`), D4 (the symbol carrier unchanged), D5 (`=` binary-binary by bytes, never = text, its
   own hash arm) and forks 1, 2, 4 (not the byte-array kind, not a prefix byte; the predicate is `binary?`). Drop D2 and
@@ -215,7 +215,7 @@ The spike is six commits over main `6b3cda03e7` (2026-11-23 11:21-11:47 AM ET), 
   `eq_raw` arm, spit's binary arm, `binary?` and `slurp-bytes`. Move the constructor into the program_runtime port
   (`alloc_sized`, as `leaf_new` builds a string): `binary_create` in string.vs rebuilds the kernel for a body the port
   already has the pieces of, and the spike's `rt-bin-of` traps past 10,216 bytes (`string_create`'s cap) where a file
-  is any size. Drop `bytes` and `byte` answering binaries: the 236 `(bytes …)` sites and every `{:vs/lang true}` caller
+  is any size. Drop `bytes` and `byte` answering binaries: the 236 `(bytes …)` sites and every language-marked caller
   read the result as a string (`.charCodeAt`, `.-length`, `=` against text) — that is B6's migration, not a flag day in
   B1; the binary is built by its own name, `binary`. Drop the unsigned `rt-bin-byte` as the only read (§2: a byte reads
   signed; the unsigned read is a named fn). The kval arm and `typekey-bytes` wait for B4 (eve's codec).
@@ -288,7 +288,7 @@ pair `a1e26109` (a user namespace, `vs run`, 12:00 AM ET):
 - **Bytes past 0x7f re-encoded — not reproduced** in a user namespace: `(str (vs.core/byte 200) "z")` keeps the bytes
   `[200 122]`, as do `str` of three parts, `clojure.string/join` and `apply str`; text past ASCII (`"é" "漢" "😀"`)
   passes through `str`, `join`, `apply str` and `print` unchanged (the six non-ASCII rows pass on the shipped pair).
-  It waits for the records.vs port's exact form (its namespace is `{:vs/lang true}`; the byte view is B6's).
+  It waits for the records.vs port's exact form (its namespace is language-marked; the byte view is B6's).
 - **Binary takes no text path**: `(binary 1 200 "A")` reads `[1 -56 65]` (`test/vs/b1_binary_test.vs`).
 
 **The probe pair and its results** (2026-11-24, 12:31 AM ET). Two builds, the budget's two:
@@ -324,7 +324,7 @@ On image `35e268ee607ca807` (`VALUESCRIPT_PATH`, `vs test`):
 back by `$k7_fromkey`'s 0x08 arm; `test/vs/b1_binary_test.vs` b1-binary-key-by-content) — except one of 1,949 bytes or
 more, which keeps its identity key (a HAMT node's inline key ends there, and no kernel content image of a binary block
 exists for `$pg_tkr`). `(str binary)` renders `#object[]` and `pr-str` has no `#bytes` form (B6). `bytes`,
-`byte`, the host byte methods and every `{:vs/lang true}` caller keep the byte view (B6). The surrogate join covers
+`byte`, the host byte methods and every language-marked caller keep the byte view (B6). The surrogate join covers
 `str` (2-8 parts), `apply str` and every concatenation through `$scat` / `$scatn` / `$pstr_all`; `clojure.string/join`,
 a StringBuilder and `format` copy verbatim, so a pair split by them reads as two lone halves. Shape for B2: a binary's
 byte reads (`nth`, `binary-ubyte`, `count`) read in place at an offset — nothing in B1's API copies a field out, and

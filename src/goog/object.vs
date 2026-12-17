@@ -1,7 +1,7 @@
 (ns goog.object
   "goog.object — the Closure Library's object helpers CLJS code calls (CLJSJ; docs/cljs-compat/design.md §5), over
    vs.cljs's property access: get, set, getValueByKeys, containsKey, getKeys, getValues, forEach, remove, clone,
-   extend, isEmpty, getCount, create." {:vs/lang true}
+   extend, isEmpty, getCount, create."
   (:require [vs.cljs :as j]))
 
 (defn get

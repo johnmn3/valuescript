@@ -1,6 +1,6 @@
 (ns java.nio.file.LinkOption
   "java.nio.file.LinkOption — an enum of the java.nio.file options (UP1 A6b): each constant an instance
-   {:vs-type \"java.nio.file.LinkOption\" :name \"<NAME>\"}; name, toString and ordinal answer it." {:vs/lang true}
+   {:vs-type \"java.nio.file.LinkOption\" :name \"<NAME>\"}; name, toString and ordinal answer it."
   (:require [vs.interop :as i]))
 
 (def NOFOLLOW_LINKS {:vs-type "java.nio.file.LinkOption" :name "NOFOLLOW_LINKS" :ordinal 0})

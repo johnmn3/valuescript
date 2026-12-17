@@ -37,7 +37,7 @@
 ;;   named members ........... pure helpers and the mint vocabulary used
 ;;                             by the analyzer and other namespaces
 
-(ns vs.reader {:vs/lang true})
+(ns vs.reader)
 
 ;; ── Headline read entries ───────────────────────────────────────
 ;; read-string builds a reader cursor and reads ONE form through the
@@ -652,6 +652,11 @@
           (if (< d radix) (recur (+ i 1) (+ (* acc radix) d)) acc))
         acc))))
 
+;; vs-parse-digits — a PRE-VALIDATED decimal digit string's value as a LONG. vs-parse-radix answers the double its f64
+;; accumulator holds; the digit folds below and the #inst fields do integer arithmetic and bit ops on what it reads, and a
+;; long's bit ops take no double (type-system unit N: the marked model's numbers were all doubles, its bit ops ToInt32).
+(defn vs-parse-digits [s] (long (vs-parse-radix s 10)))
+
 ;; parseFloat(s): the float token's text -> the double nearest its decimal
 ;; value, ties to even — every input, not only the strtod fast path's domain.
 ;; `decimal-to-double` is the kernel's correctly rounded conversion
@@ -715,9 +720,9 @@
 (defn vs-dec-muladd [s m d]
   (loop [i (count s) carry d out ""]
     (if (or (> i 0) (> carry 0))
-      (let [dg (if (> i 0) (bit-or (vs-parse-radix (subs s (- i 1) i) 10) 0) 0)
+      (let [dg (if (> i 0) (vs-parse-digits (subs s (- i 1) i)) 0)
             t  (+ (* dg m) carry)
-            q  (bit-or (/ t 10) 0)           ;; not `quot`: it trips as a member (docs/compiler-members.md)
+            q  (quot t 10)                ;; t < 400, never negative: quot is the kernel row vs.core/num-quot (type-system unit N)
             r  (- t (* q 10))]
         (recur (if (> i 0) (- i 1) 0) q (str (subs vs-dec-table r (+ r 1)) out)))
       out)))
@@ -725,7 +730,7 @@
   (let [n (count digits)]
     (loop [i 0 acc "0"]
       (if (< i n)
-        (recur (+ i 1) (vs-dec-muladd acc radix (bit-or (vs-parse-radix (subs digits i (+ i 1)) radix) 0)))
+        (recur (+ i 1) (vs-dec-muladd acc radix (long (vs-parse-radix (subs digits i (+ i 1)) radix))))
         acc))))
 ;; does the decimal text (no sign) fit a long: 19 digits at most, and a 19-digit one no past 9223372036854775807 (…808 for a negative)
 (defn vs-dec-fits-long? [dec neg]
@@ -737,8 +742,8 @@
       (let [lim (if neg "9223372036854775808" "9223372036854775807")]
         (loop [i 0]
           (if (< i 19)
-            (let [a (bit-or (vs-parse-radix (subs dec i (+ i 1)) 10) 0)
-                  b (bit-or (vs-parse-radix (subs lim i (+ i 1)) 10) 0)]
+            (let [a (vs-parse-digits (subs dec i (+ i 1)))
+                  b (vs-parse-digits (subs lim i (+ i 1)))]
               (cond (< a b) true
                     (> a b) false
                     :else (recur (+ i 1))))
@@ -763,13 +768,13 @@
   (let [neg       (= s-sign "-")
         radix-str (subs s-int (count s-sign))]
     (if (vs-all-digits? radix-str)
-      (let [radix (vs-parse-radix radix-str 10)]
+      (let [radix (vs-parse-digits radix-str)]
         (cursor-advance-byte reader)
         (let [digits (vs-scan-radix-digits reader radix)
               val    (vs-parse-radix digits radix)
               r      (if neg (* -1 val) val)]
           ;; past i32 a Long by its exact digits (UP1 A2 slice 2, program-runtime.wat $radix_tok)
-          (if (>= val 2147483648) (vs-radix-token digits radix neg val r) r)))
+          (if (>= val 2147483648) (vs-radix-token digits radix neg val r) (long r))))
       (vs-number-finish reader s-int false))))
 
 (defn vs-read-number [reader]
@@ -793,7 +798,7 @@
               r   (if (= s-sign "-") (* -1 val) val)]
           ;; past i32 a Long by its exact digits (UP1 A2 slice 2, program-runtime.wat $radix_tok), as the decimal
           ;; token below; MEASURED before (main 3c0c9d39): (str 0x7FFFFFFFFFFFFFFF) "9223372036854776000"
-          (if (>= val 2147483648) (vs-radix-token ds 16 (= s-sign "-") val r) r)))
+          (if (>= val 2147483648) (vs-radix-token ds 16 (= s-sign "-") val r) (long r))))
       (let [s-int (str s-zero (vs-scan-digits reader))]
         (let [rb (cursor-peek-byte reader)]
           (cond
@@ -832,7 +837,7 @@
                 (if (vs-octal-digits? digits)
                   (let [val (vs-parse-radix digits 8)
                         r   (if neg (* -1 val) val)]
-                    (if (>= val 2147483648) (vs-radix-token digits 8 neg val r) r))
+                    (if (>= val 2147483648) (vs-radix-token digits 8 neg val r) (long r)))
                   (reader-error! reader (str "Invalid number: " s-int)))
                 (let [v      (vs-parse-radix digits 10)
                       val    (if (>= v 9007199254740992) (decimal-to-double digits) v)
@@ -841,7 +846,7 @@
                   ;; program-runtime.wat $int_tok: a LONG box, or a BIGF the compiler reads as the double above); the
                   ;; double stays the value every JS-number reader of it sees. MEASURED before (main 3c0c9d39):
                   ;; 9223372036854775807 read as 9223372036854775808.0, (str 9223372036854775807) "9223372036854776000"
-                  (if (>= v 2147483648) (vs.core/rt-int-token s-int r) r))))))))))
+                  (if (>= v 2147483648) (vs.core/rt-int-token s-int r) (long r)))))))))))
 
 ;; a number's token runs to the next whitespace or terminating macro character, as LispReader.readNumber reads it: a
 ;; number read short of that (1a, 1_000, 1.2.3, 0x_52, 1e_5) is the whole token's NumberFormatException "Invalid number:
@@ -854,12 +859,12 @@
 ;; 255N), read here past the hex path's own frame (vs-read-number boxes its integer by its return). MEASURED before (UP1
 ;; finish, bake 16): (read-string "0xFFN") threw "Invalid number: 0xFFN", the N left unread (c5728, green at BASE)
 (defn vs-hex-token? [s]
-  (let [t (if (or (= (subs s 0 1) "-") (= (subs s 0 1) "+")) (subs s 1) s)]
+  (let [t (if (or (= (vs.core/byte-subs s 0 1) "-") (= (vs.core/byte-subs s 0 1) "+")) (vs.core/byte-subs s 1) s)]
     (and (> (count t) 2) (= (subs t 0 1) "0") (or (= (subs t 1 2) "x") (= (subs t 1 2) "X")))))
 ;; the N token's integer is folded from the token's own digits — `n`, the value the hex path read, is a double past 2^53 and `(str n)` of it
 ;; is not the digits (MEASURED before: 0xffffffffffffffffN read 18446744073709552000N, 128 bits wide and past trapped in bigint-literal)
 (defn vs-hex-bigint [tok]
-  (let [c0  (subs tok 0 1)
+  (let [c0  (vs.core/byte-subs tok 0 1)
         neg (= c0 "-")
         i   (if (or neg (= c0 "+")) 3 2)
         dec (vs-radix-decimal (subs tok i) 16)]
@@ -888,7 +893,7 @@
     (if (vs-hex4? s)
       (do
         (vs-advance-n reader 4)
-        (vs-parse-radix s 16))
+        (long (vs-parse-radix s 16)))
       (reader-error! reader (str "Invalid unicode escape: " (char 92) "u" s)))))
 (defn vs-read-unicode-escape [reader]
   (char (vs-read-unicode-code reader)))
@@ -905,9 +910,9 @@
             ;; fewer remain and the slice past the end traps — a short lookahead is no pair, so the
             ;; lone-high-surrogate error below answers (UP1 wave-2 value-model, c5755)
             nxt (if (>= (cursor-peek-byte reader 5) 0) (cursor-slice reader (+ p 1) (+ p 6)) "")]
-        (if (and (= (cursor-peek-byte reader) 92) (= (count nxt) 5)
-                 (= (subs nxt 0 1) "u") (vs-hex4? (subs nxt 1 5)))
-          (let [lo (vs-parse-radix (subs nxt 1 5) 16)]
+        (if (and (= (cursor-peek-byte reader) 92) (= (vs.core/byte-count nxt) 5)
+                 (= (vs.core/byte-subs nxt 0 1) "u") (vs-hex4? (vs.core/byte-subs nxt 1 5)))
+          (let [lo (long (vs-parse-radix (vs.core/byte-subs nxt 1 5) 16))]
             (if (and (>= lo 56320) (<= lo 57343))
               (do
                 (vs-advance-n reader 6)
@@ -1091,7 +1096,7 @@
   (cursor-advance-byte reader)                     ;; consume the u
   (let [start (cursor-pos reader)]
     (vs-advance-n reader 4)
-    (vs.core/rt-char-of-code (vs-parse-radix (cursor-slice reader start (cursor-pos reader)) 16))))
+    (vs.core/rt-char-of-code (long (vs-parse-radix (cursor-slice reader start (cursor-pos reader)) 16)))))
 
 ;; \oNNN — an octal char, one to three octal digits up to 0377, as Clojure's reader reads it; `\o` with no digit after
 ;; it is the char o
@@ -1207,7 +1212,7 @@
         (or (= xn "%") (= xn "%1")) 1
         (= xn "%&") 0
         (.startsWith xn "%")
-        (let [n (vs-parse-radix (.substring xn 1) 10)]
+        (let [n (long (vs-parse-radix (.substring xn 1) 10))]
           (if (js-nan? n) 0 n))
         :else 0))
     (vs-anon-fn-form? form) 0
@@ -1421,28 +1426,28 @@
 ;; the group at level k (1 -MM · 2 -DD · 3 THH · 4 :MM · 5 :SS · 6 .fraction) at p: [p-after value], or nil
 (defn- inst-group [s n p k]
   (if (= k 6)
-    (if (and (< (+ p 1) n) (= (subs s p (+ p 1)) ".") (instant-digits? s (+ p 1) (+ p 2)))
+    (if (and (< (+ p 1) n) (= (vs.core/byte-subs s p (+ p 1)) ".") (instant-digits? s (+ p 1) (+ p 2)))
       (let [e (loop [j (+ p 2)] (if (and (< j n) (instant-digits? s j (+ j 1))) (recur (+ j 1)) j))]
-        [e (vs-parse-radix (subs (str (subs s (+ p 1) e) "00") 0 3) 10)])
+        [e (vs-parse-digits (vs.core/byte-subs (str (vs.core/byte-subs s (+ p 1) e) "00") 0 3))])
       nil)
     (if (and (<= (+ p 3) n)
-             (= (subs s p (+ p 1)) (cond (< k 3) "-" (= k 3) "T" :else ":"))
+             (= (vs.core/byte-subs s p (+ p 1)) (cond (< k 3) "-" (= k 3) "T" :else ":"))
              (instant-digits? s (+ p 1) (+ p 3)))
-      [(+ p 3) (vs-parse-radix (subs s (+ p 1) (+ p 3)) 10)]
+      [(+ p 3) (vs-parse-digits (vs.core/byte-subs s (+ p 1) (+ p 3)))]
       nil)))
 ;; the zone at p, the text's end: nothing or Z [0 0 0], ±HH:MM [sign HH MM]; anything else nil
 (defn- inst-zone [s n p]
   (cond
     (= p n) [0 0 0]
-    (and (= (+ p 1) n) (= (subs s p n) "Z")) [0 0 0]
+    (and (= (+ p 1) n) (= (vs.core/byte-subs s p n) "Z")) [0 0 0]
     (and (= (+ p 6) n)
-         (or (= (subs s p (+ p 1)) "+") (= (subs s p (+ p 1)) "-"))
+         (or (= (vs.core/byte-subs s p (+ p 1)) "+") (= (vs.core/byte-subs s p (+ p 1)) "-"))
          (instant-digits? s (+ p 1) (+ p 3))
-         (= (subs s (+ p 3) (+ p 4)) ":")
+         (= (vs.core/byte-subs s (+ p 3) (+ p 4)) ":")
          (instant-digits? s (+ p 4) (+ p 6)))
-    [(if (= (subs s p (+ p 1)) "-") -1 1)
-     (vs-parse-radix (subs s (+ p 1) (+ p 3)) 10)
-     (vs-parse-radix (subs s (+ p 4) (+ p 6)) 10)]
+    [(if (= (vs.core/byte-subs s p (+ p 1)) "-") -1 1)
+     (vs-parse-digits (vs.core/byte-subs s (+ p 1) (+ p 3)))
+     (vs-parse-digits (vs.core/byte-subs s (+ p 4) (+ p 6)))]
     :else nil))
 ;; the fields from level k at p, f the fields read so far: [fields zone], or nil. A group is taken when the text has it
 ;; and the rest then matches; otherwise it is left out and the zone must match at p (the regex's backtrack: in
@@ -1460,15 +1465,17 @@
     (= m 2) (if (and (inst-rem0? y 4) (or (not (inst-rem0? y 100)) (inst-rem0? y 400))) 29 28)
     (or (= m 4) (= m 6) (= m 9) (= m 11)) 30
     :else 31))
-;; the epoch ms as an integer token reads: a raw int within i32, a Long past it (its digits through rt-int-token)
-(defn- inst-long [ms]
-  (if (or (>= ms 2147483648) (< ms -2147483648)) (vs.core/rt-int-token (str ms) ms) (bit-or ms 0)))
+;; an integer the reader computed (the epoch ms; ratio-literal's integral answer, which the kernel gives as a number) as
+;; a LONG. Type-system unit N: under one model a long is a long. The marked model's split, a raw int within i32 and a
+;; Long past it through rt-int-token (str ms), gave a DOUBLE that held an integer its integer box; unmarked, `(bit-or ms
+;; 0)` refuses a double and `(str ms)` of one past 10^7 prints its exponent (1.0E10)
+(defn- inst-long [ms] (long ms))
 (defn vs-read-inst [reader s]
   (if (or (not (js-string? s)) (reader-symbol? s) (reader-keyword? s))
     (reader-error! reader (str "#inst takes a string: " s))
-    (let [n (count s)
+    (let [n (vs.core/byte-count s)
           r (if (and (>= n 4) (instant-digits? s 0 4))
-              (inst-scan s n 4 1 [(vs-parse-radix (subs s 0 4) 10)])
+              (inst-scan s n 4 1 [(vs-parse-digits (vs.core/byte-subs s 0 4))])
               nil)]
       (if (nil? r)
         (reader-error! reader (str "Unrecognized date/time syntax: " s))
@@ -1494,7 +1501,7 @@
             (> zh 23) (reader-error! reader "failed: (<= 0 offset-hours 23)")
             (> zm 59) (reader-error! reader "failed: (<= 0 offset-minutes 59)")
             :else
-            (let [local (+ (* (+ (instant-days y mo d) 0.0) 86400000)
+            (let [local (+ (* (instant-days y mo d) 86400000)
                            (+ (* h 3600000) (+ (* mi 60000) (+ (* sc 1000) ms))))
                   utc   (- local (* zs (+ (* zh 3600000) (* zm 60000))))]
               (__vs-makeMap reader
@@ -1515,7 +1522,7 @@
         (reader-accum-push (reader-accum-push (reader-accum-new) (reader-keyword "vs-type" nil))
                            "java.util.Date")
         (reader-keyword "millis" nil))
-      (inst-long (+ (* (+ dnum 0.0) 86400000) tod)))))
+      (inst-long (+ (* dnum 86400000) tod)))))
 
 ;; tag-reader [reader tag] — the custom data reader for tag, or nil (it was a declared host
 ;; name, the JS leg's c5_tagReader = idx(readers, tag)): readers ≡ {} on every mintable cursor
@@ -1556,9 +1563,9 @@
                     (not (instant-digits? form 5 7)) (not (= (.charAt form 7) "-"))
                     (not (instant-digits? form 8 10)))
               (instant-error reader form)
-              (let [year  (vs-parse-radix (.substring form 0 4) 10)
-                    month (vs-parse-radix (.substring form 5 7) 10)
-                    day   (vs-parse-radix (.substring form 8 10) 10)
+              (let [year  (vs-parse-digits (.substring form 0 4))
+                    month (vs-parse-digits (.substring form 5 7))
+                    day   (vs-parse-digits (.substring form 8 10))
                     dnum  (instant-days year month day)]
                 (if (or (< month 1) (> month 12) (< day 1) (> day 31))
                   (instant-error reader form)
@@ -1569,11 +1576,11 @@
                             (not (instant-digits? form 11 13)) (not (= (.charAt form 13) ":"))
                             (not (instant-digits? form 14 16)))
                       (instant-error reader form)
-                      (let [hh     (vs-parse-radix (.substring form 11 13) 10)
-                            mm     (vs-parse-radix (.substring form 14 16) 10)
+                      (let [hh     (vs-parse-digits (.substring form 11 13))
+                            mm     (vs-parse-digits (.substring form 14 16))
                             has-ss (and (> n 16) (= (.charAt form 16) ":"))
                             ss-ok  (and has-ss (>= n 19) (instant-digits? form 17 19))
-                            ss     (if ss-ok (vs-parse-radix (.substring form 17 19) 10) 0)
+                            ss     (if ss-ok (vs-parse-digits (.substring form 17 19)) 0)
                             p0     (if has-ss 19 16)]
                         (if (or (and has-ss (not ss-ok)) (> hh 23) (> mm 59) (> ss 59))
                           (instant-error reader form)
@@ -1583,7 +1590,7 @@
                                 p1       fe]
                             (if (and has-frac (= fdigits ""))
                               (instant-error reader form)
-                              (let [fff (if has-frac (vs-parse-radix (.substring (str fdigits "00") 0 3) 10) 0)
+                              (let [fff (if has-frac (vs-parse-digits (.substring (str fdigits "00") 0 3)) 0)
                                     zc  (if (< p1 n) (.charAt form p1) "")
                                     tod (+ (* hh 3600000) (* mm 60000) (* ss 1000) fff)]
                                 (cond
@@ -1596,8 +1603,8 @@
                                   (inst-literal reader dnum
                                     (- tod
                                        (* (if (= zc "-") -1 1)
-                                          (+ (* (vs-parse-radix (.substring form (+ p1 1) (+ p1 3)) 10) 3600000)
-                                             (* (vs-parse-radix (.substring form (+ p1 4) (+ p1 6)) 10) 60000)))))
+                                          (+ (* (vs-parse-digits (.substring form (+ p1 1) (+ p1 3))) 3600000)
+                                             (* (vs-parse-digits (.substring form (+ p1 4) (+ p1 6))) 60000)))))
                                   :else (instant-error reader form))))))))))))))
       (= tag "uuid")
       (if (js-string? form)

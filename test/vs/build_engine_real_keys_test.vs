@@ -4,16 +4,16 @@
    SYNTHETIC placeholder digests \"core-1\"/\"app-1\" used in
    build_engine_test.vs). unit-digest of each file's bytes, then
    vs.build-engine key-inputs with the VS-leg set-action fields, hashed
-   by W1-B action-key. Expected: mini.core 685f3ee9…, mini.app 4df24fa7…,
-   mini.unused afce5592… (Coordinator 12:20 ET). New namespace: no records."
-  {:vs/lang true}
+   by W1-B action-key. Expected: mini.core 685f3ee9… (Coordinator 12:20 ET), mini.app a0338f80…,
+   mini.unused 7a083cd9… (re-derived 2026-12-12 when the fixture left the language marker, UN N.4.6:
+   the published 4df24fa7… / afce5592… were keys of the marked text). New namespace: no records."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
             [vs.toolchain.build-keys :as bk]))
 
 (def want-core "685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379")
-(def want-app  "4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970")
-(def want-unused "afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b")
+(def want-app  "a0338f801061911b3cc0b36b4492302ffad8af5a3cf268d0865aa7aac5fd3c03")
+(def want-unused "7a083cd9f25dbf0abe58a60b89ec0a72592dc2876c4f3349e5b6f5955a84e0c1")
 (def synth-core "54dd4395e477920aae73be3c31135d333a32ea86ee17da340a2b40209844b9bb")
 (def synth-app  "82f95ed6265183d1e5cdfdbca023379eaa20b16645de9fff16431ecfb864aba0")
 

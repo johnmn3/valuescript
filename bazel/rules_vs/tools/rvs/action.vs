@@ -8,7 +8,7 @@
    path), the unit digest, the key, and the §3.7 jar-manifest pair META-INF/vs/artifact.edn + META-INF/vs/caps.edn
    (caps.edn: the tagger's inferred set per namespace, each direct dep's caps as leaf facts, the aggregate world).
    New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [java.io.File :as jf]
             [vs.cljs.json :as json]

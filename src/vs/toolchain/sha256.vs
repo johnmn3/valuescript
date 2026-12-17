@@ -4,7 +4,7 @@
    vs.crypto/sha256 reaches it), which hashes a string leaf or a binary in place (a binary's digest is a binary: its
    32 bytes are read through one view), then its 32 bytes as 64 hex digits. MEASURED (Act 4 U4.1, 2026-10-30): the
    per-byte `.vs` loop this replaces ran 29 KB/s, linear in bytes (296 s for the 8,557,974-byte builder); digests
-   equal to `sha256sum`'s." {:vs/lang true})
+   equal to `sha256sum`'s.")
 
 (def ^:private hex-digits "0123456789abcdef")
 

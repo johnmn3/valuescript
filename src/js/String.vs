@@ -4,18 +4,23 @@
    A string here is the runtime's UTF-8 byte string: length, indexes and charCodeAt count and read BYTES, which equal
    JavaScript's UTF-16 units for ASCII text only (the runtime-wide deviation the design records). toUpperCase /
    toLowerCase map ASCII letters, as clojure.string's case fns. A RegExp argument (a CLJS literal or a RegExp box) is
-   served by js.RegExp's positions." {:vs/lang true}
+   served by js.RegExp's positions."
   (:require [vs.cljs :as j]
             [js.RegExp :as rx]))
 
 (defn- arg [args k] (nth args k nil))
 
 (defn- int-arg
-  "an index argument as JavaScript's ToIntegerOrInfinity reads it (missing or NaN -> `dflt`)"
+  "an index argument as JavaScript's ToIntegerOrInfinity reads it (missing -> `dflt`, NaN 0), as a long: truncated,
+   the infinities and anything past ±(2^53 - 1) clamped there"
   [v dflt]
-  (cond (nil? v) dflt
-        (number? v) (if (j/nan? v) 0 (if (< v 0) (- 0 (int (- 0 v))) (int v)))
-        :else (let [n (j/to-number v)] (if (j/nan? n) 0 (int n)))))
+  (if (nil? v)
+    dflt
+    (let [n (if (number? v) v (j/to-number v))]
+      (cond (j/nan? n) 0
+            (> n 9007199254740991) 9007199254740991
+            (< n -9007199254740991) -9007199254740991
+            :else (long n)))))
 
 (defn- clamp [k lo hi] (if (< k lo) lo (if (> k hi) hi k)))
 
@@ -27,17 +32,17 @@
 (defn index-of
   "the first byte offset of `search` in s at or after `from`, or -1"
   [s search from]
-  (let [n (count s) from (clamp from 0 n)]
+  (let [n (vs.core/byte-count s) from (clamp from 0 n)]
     (if (= search "")
       from
-      (let [i (.indexOf (subs s from) search)] (if (< i 0) -1 (+ i from))))))
+      (or (vs.core/byte-index-of s search from) -1))))
 
 (defn last-index-of
   "the last byte offset of `search` in s at or before `from`, or -1"
   [s search from]
-  (let [n (count s) from (clamp from 0 n)
-        t (subs s 0 (min n (+ from (count search))))]
-    (if (= search "") from (.lastIndexOf t search))))
+  (let [n (vs.core/byte-count s) from (clamp from 0 n)
+        t (vs.core/byte-subs s 0 (min n (+ from (vs.core/byte-count search))))]
+    (if (= search "") from (or (vs.core/byte-last-index-of t search) -1))))
 
 (defn split-string
   "String.prototype.split by a string separator (nil: [s]; \"\": every character), at most `limit` items"
@@ -46,7 +51,7 @@
                     (= sep "") (vec (map (fn [ch] (str ch)) (seq s)))
                     :else (loop [at 0 out []]
                             (let [i (index-of s sep at)]
-                              (if (< i 0) (conj out (subs s at)) (recur (+ i (count sep)) (conj out (subs s at i)))))))]
+                              (if (< i 0) (conj out (vs.core/byte-subs s at)) (recur (+ i (vs.core/byte-count sep)) (conj out (vs.core/byte-subs s at i)))))))]
     (j/array-of (if (and (number? limit) (>= limit 0)) (take limit items) items))))
 
 (defn replace-string
@@ -57,48 +62,49 @@
              (let [i (index-of s pat at)]
                (if (or (< i 0) (and (not all?) (> (count out) 0)))
                  out
-                 (recur (if (= pat "") (inc i) (+ i (count pat))) (conj out [i (+ i (count pat)) [pat]])))))
-        ms (if (and (= pat "") (> (count ms) (inc (count s)))) (vec (take (inc (count s)) ms)) ms)]
+                 (recur (if (= pat "") (inc i) (+ i (vs.core/byte-count pat))) (conj out [i (+ i (vs.core/byte-count pat)) [pat]])))))
+        ms (if (and (= pat "") (> (count ms) (inc (vs.core/byte-count s)))) (vec (take (inc (vs.core/byte-count s)) ms)) ms)]
     (rx/replace-matches s ms rep)))
 
 (defn- pad [s target filler start?]
-  (let [n (count s) filler (if (nil? filler) " " (j/to-str filler))]
+  (let [n (vs.core/byte-count s) filler (if (nil? filler) " " (j/to-str filler))]
     (if (or (>= n target) (= filler ""))
       s
       (let [need (- target n)
-            fill (loop [acc ""] (if (>= (count acc) need) (subs acc 0 need) (recur (str acc filler))))]
+            fill (loop [acc ""] (if (>= (vs.core/byte-count acc) need) (vs.core/byte-subs acc 0 need) (recur (str acc filler))))]
         (if start? (str fill s) (str s fill))))))
 
 (defn- repeat-str [s k]
-  (when (or (< k 0) (= k (/ 1 0.0))) (j/throw-range-error! (str "Invalid count value: " k)))
-  (apply str (repeat (int k) s)))
+  (when (or (< k 0) (>= k 9007199254740991))
+    (j/throw-range-error! (str "Invalid count value: " (if (< k 0) k "Infinity"))))
+  (apply str (repeat k s)))
 
 (defn- code-point-at [s k]
-  (let [n (count s)]
-    (if (or (< k 0) (>= k n)) nil (int (first (seq (subs s k)))))))
+  (let [n (vs.core/byte-count s)]
+    (if (or (< k 0) (>= k n)) nil (int (first (seq (vs.core/byte-subs s k)))))))
 
 (defn- from-char-codes [args]
   (apply str (map (fn [c] (let [c (j/to-number c)] (char (if (j/nan? c) 0 (int c))))) args)))
 
 (def proto-methods
-  {"charAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (count s))) (subs s k (inc k)) "")))
-   "charCodeAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (count s))) (.charCodeAt s k) j/nan-value)))
+  {"charAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (vs.core/byte-count s))) (vs.core/byte-subs s k (inc k)) "")))
+   "charCodeAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (vs.core/byte-count s))) (.charCodeAt s k) j/nan-value)))
    "codePointAt" (fn [s & a] (code-point-at s (int-arg (arg a 0) 0)))
-   "at" (fn [s & a] (let [n (count s) k (int-arg (arg a 0) 0) k (if (< k 0) (+ n k) k)]
-                      (if (and (>= k 0) (< k n)) (subs s k (inc k)) nil)))
+   "at" (fn [s & a] (let [n (vs.core/byte-count s) k (int-arg (arg a 0) 0) k (if (< k 0) (+ n k) k)]
+                      (if (and (>= k 0) (< k n)) (vs.core/byte-subs s k (inc k)) nil)))
    "indexOf" (fn [s & a] (index-of s (j/to-str (arg a 0)) (int-arg (arg a 1) 0)))
-   "lastIndexOf" (fn [s & a] (last-index-of s (j/to-str (arg a 0)) (int-arg (arg a 1) (count s))))
+   "lastIndexOf" (fn [s & a] (last-index-of s (j/to-str (arg a 0)) (int-arg (arg a 1) (vs.core/byte-count s))))
    "includes" (fn [s & a] (>= (index-of s (j/to-str (arg a 0)) (int-arg (arg a 1) 0)) 0))
-   "startsWith" (fn [s & a] (let [p (j/to-str (arg a 0)) k (clamp (int-arg (arg a 1) 0) 0 (count s))]
-                              (.startsWith (subs s k) p)))
-   "endsWith" (fn [s & a] (let [p (j/to-str (arg a 0)) e (clamp (int-arg (arg a 1) (count s)) 0 (count s))]
-                            (clojure.string/ends-with? (subs s 0 e) p)))
-   "slice" (fn [s & a] (let [n (count s) b (rel-index (arg a 0) n 0) e (rel-index (arg a 1) n n)]
-                         (if (< b e) (subs s b e) "")))
-   "substring" (fn [s & a] (let [n (count s) b (clamp (int-arg (arg a 0) 0) 0 n) e (clamp (int-arg (arg a 1) n) 0 n)]
-                             (subs s (min b e) (max b e))))
-   "substr" (fn [s & a] (let [n (count s) b (rel-index (arg a 0) n 0) len (clamp (int-arg (arg a 1) (- n b)) 0 (- n b))]
-                          (subs s b (+ b len))))
+   "startsWith" (fn [s & a] (let [p (j/to-str (arg a 0)) k (clamp (int-arg (arg a 1) 0) 0 (vs.core/byte-count s))]
+                              (.startsWith (vs.core/byte-subs s k) p)))
+   "endsWith" (fn [s & a] (let [p (j/to-str (arg a 0)) e (clamp (int-arg (arg a 1) (vs.core/byte-count s)) 0 (vs.core/byte-count s))]
+                            (clojure.string/ends-with? (vs.core/byte-subs s 0 e) p)))
+   "slice" (fn [s & a] (let [n (vs.core/byte-count s) b (rel-index (arg a 0) n 0) e (rel-index (arg a 1) n n)]
+                         (if (< b e) (vs.core/byte-subs s b e) "")))
+   "substring" (fn [s & a] (let [n (vs.core/byte-count s) b (clamp (int-arg (arg a 0) 0) 0 n) e (clamp (int-arg (arg a 1) n) 0 n)]
+                             (vs.core/byte-subs s (min b e) (max b e))))
+   "substr" (fn [s & a] (let [n (vs.core/byte-count s) b (rel-index (arg a 0) n 0) len (clamp (int-arg (arg a 1) (- n b)) 0 (- n b))]
+                          (vs.core/byte-subs s b (+ b len))))
    "toUpperCase" (fn [s] (clojure.string/upper-case s))
    "toLowerCase" (fn [s] (clojure.string/lower-case s))
    "toLocaleUpperCase" (fn [s & _] (clojure.string/upper-case s))
@@ -133,7 +139,7 @@
 (j/register-class! "js.String"
   {:super "js.Object"
    :methods proto-methods
-   :getters {"length" (fn [s] (count s))}})
+   :getters {"length" (fn [s] (vs.core/byte-count s))}})
 
 (def ctor
   (j/register-global! "String"

@@ -22,7 +22,6 @@
      RELEASE.edn       {:version :base {:version :sha256 :bytes :at} :chain [{:d :sha256 :parent :library :touches
                        :cap-verdict :at}] :caps {:bundle <sha> :libs {lib sha}} :cap-changes [{:at :library :from :to
                        :added :removed :by :why}] :engine {} :toolchain {}}"
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-jar :as jar]
@@ -52,7 +51,7 @@
 (defn- end-of
   "[entries cd-offset zip64?] from jar bytes (no comment)"
   [bs]
-  (let [n (count bs)]
+  (let [n (vs.core/byte-count bs)]
     (when (or (< n 22) (not= (b/u32-at bs (- n 22)) 101010256))
       (fail :release/bad-zip "not a STORE jar (no end record in its last 22 bytes)" {}))
     (if (= (b/u16-at bs (- n 12)) 65535)
@@ -67,10 +66,10 @@
       (if (= i nents)
         out
         (let [size (b/u32-at bs (+ q 20)) nl (b/u16-at bs (+ q 28)) xl (b/u16-at bs (+ q 30)) cl (b/u16-at bs (+ q 32))
-              off (b/u32-at bs (+ q 42)) nam (subs bs (+ q 46) (+ q 46 nl))
+              off (b/u32-at bs (+ q 42)) nam (vs.core/byte-subs bs (+ q 46) (+ q 46 nl))
               data (+ off 30 (b/u16-at bs (+ off 26)) (b/u16-at bs (+ off 28)))]
           (when (not= (b/u16-at bs (+ q 10)) 0) (fail :release/bad-zip (str nam " is not STORE") {}))
-          (recur (inc i) (+ q 46 nl xl cl) (assoc out nam (subs bs data (+ data size)))))))))
+          (recur (inc i) (+ q 46 nl xl cl) (assoc out nam (vs.core/byte-subs bs data (+ data size)))))))))
 
 (defn image-store
   "a STORE jar of {name bytes}, sorted by name, DOS time 0, ZIP64 end records (any entry count; sizes under 4 GiB).
@@ -79,19 +78,19 @@
   (let [sorted (vec (sort (keys ents)))]
     (loop [i 0 locals [] centrals [] off 0]
       (if (= i (count sorted))
-        (let [cd (b/join-bytes centrals) n (count locals) z64-off (+ off (count cd))]
+        (let [cd (b/join-bytes centrals) n (count locals) z64-off (+ off (vs.core/byte-count cd))]
           (b/join-bytes (concat locals
                                 [cd (u32 101075792) (u64 44) (u16 45) (u16 45) (u32 0) (u32 0) (u64 n) (u64 n)
-                                 (u64 (count cd)) (u64 off) (u32 117853008) (u32 0) (u64 z64-off) (u32 1)
-                                 (u32 101010256) (u16 0) (u16 0) (u16 65535) (u16 65535) (u32 (count cd)) (u32 off) (u16 0)])))
-        (let [nm (nth sorted i) d (or (get ents nm) "") crc (jar/crc32 d) sz (count d)
+                                 (u64 (vs.core/byte-count cd)) (u64 off) (u32 117853008) (u32 0) (u64 z64-off) (u32 1)
+                                 (u32 101010256) (u16 0) (u16 0) (u16 65535) (u16 65535) (u32 (vs.core/byte-count cd)) (u32 off) (u16 0)])))
+        (let [nm (nth sorted i) d (or (get ents nm) "") crc (jar/crc32 d) sz (vs.core/byte-count d)
               rec (b/join-bytes [(u32 67324752) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0) (u32 crc) (u32 sz) (u32 sz)
-                                 (u16 (count nm)) (u16 0) nm d])]
+                                 (u16 (vs.core/byte-count nm)) (u16 0) nm d])]
           (recur (inc i) (conj locals rec)
                  (conj centrals (b/join-bytes [(u32 33639248) (u16 45) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0)
-                                               (u32 crc) (u32 sz) (u32 sz) (u16 (count nm)) (u16 0) (u16 0) (u16 0)
+                                               (u32 crc) (u32 sz) (u32 sz) (u16 (vs.core/byte-count nm)) (u16 0) (u16 0) (u16 0)
                                                (u16 0) (u32 0) (u32 off) nm]))
-                 (+ off (count rec))))))))
+                 (+ off (vs.core/byte-count rec))))))))
 
 (def meta-caps "META-INF/vs/caps.edn")
 (def meta-manifest "META-INF/vs/image.manifest")
@@ -272,8 +271,8 @@
   (let [m (wasm/parse-imports bs)]
     (reduce (fn [acc imp]
               (let [s (:bytes m)
-                    module (subs s (first (:module imp)) (second (:module imp)))
-                    name (subs s (first (:name imp)) (second (:name imp)))]
+                    module (vs.core/byte-subs s (first (:module imp)) (second (:module imp)))
+                    name (vs.core/byte-subs s (first (:name imp)) (second (:name imp)))]
                 (let [c (proof/classify-import module name (:kind imp))]
                   (when (= :unknown (:class c))
                     (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " (" file ") imports " module "/" name

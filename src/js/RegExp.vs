@@ -12,7 +12,7 @@
    Match positions — what exec, lastIndex, replace and split need — come from the engine's own left-to-right walk:
    re-seq and clojure.string/split (limit -1) walk a string identically, so the k-th match starts where the parts and
    matches before it end. A search from a lastIndex past 0 sees the walk from 0 (an overlapping later match is not
-   found — recorded). Offsets are byte offsets, as every string offset on this runtime." {:vs/lang true}
+   found — recorded). Offsets are byte offsets, as every string offset on this runtime."
   (:require [vs.cljs :as j]))
 
 ;; ── the pattern rewrites for the flags the engine lacks ──────────────────────────────────────────────────────────
@@ -23,20 +23,20 @@
   "src with each ASCII letter outside an escape made case-insensitive (`i?`) and each bare `.` matching a newline
    too (`s?`): a letter outside a class becomes [aA], inside a class both cases are listed"
   [src i? s?]
-  (let [n (count src)]
+  (let [n (vs.core/byte-count src)]
     (loop [k 0 in-class false out []]
       (if (>= k n)
         (apply str out)
         (let [c (.charCodeAt src k)]
           (cond
-            (= c 92) (recur (+ k 2) in-class (conj out (subs src k (min n (+ k 2)))))          ; an escape: kept whole
+            (= c 92) (recur (+ k 2) in-class (conj out (vs.core/byte-subs src k (min n (+ k 2)))))          ; an escape: kept whole
             (and (= c 91) (not in-class)) (recur (inc k) true (conj out "["))
             (and (= c 93) in-class) (recur (inc k) false (conj out "]"))
             (and i? (letter? c))
-            (let [a (subs src k (inc k)) b (str (char (other-case c)))]
+            (let [a (vs.core/byte-subs src k (inc k)) b (str (char (other-case c)))]
               (recur (inc k) in-class (conj out (if in-class (str a b) (str "[" a b "]")))))
             (and s? (= c 46) (not in-class)) (recur (inc k) in-class (conj out "[\\s\\S]"))
-            :else (recur (inc k) in-class (conj out (subs src k (inc k))))))))))
+            :else (recur (inc k) in-class (conj out (vs.core/byte-subs src k (inc k))))))))))
 
 (defn- flag? [flags ch] (not (nil? (clojure.string/index-of flags ch))))
 
@@ -92,8 +92,8 @@
             out
             (let [m (first ms)
                   t (if (vector? m) (nth m 0) m)
-                  start (+ at (count (nth parts k "")))
-                  end (+ start (count t))]
+                  start (+ at (vs.core/byte-count (nth parts k "")))
+                  end (+ start (vs.core/byte-count t))]
               (recur (inc k) end (rest ms) (conj out [start end (if (vector? m) m [m])])))))))))
 
 (defn first-match-from
@@ -117,7 +117,7 @@
         re (engine-re rx)
         g? (or (global? rx) (sticky? rx))
         from (if g? (let [li (j/get-prop rx "lastIndex")] (if (number? li) li 0)) 0)
-        m (if (> from (count s)) nil (first-match-from re s from (sticky? rx)))]
+        m (if (> from (vs.core/byte-count s)) nil (first-match-from re s from (sticky? rx)))]
     (when g? (j/set-prop! rx "lastIndex" (if (nil? m) 0 (let [e (nth m 1)] (if (= e (nth m 0)) (inc e) e)))))
     (if (nil? m) nil (exec-result m))))
 
@@ -133,7 +133,7 @@
   "JavaScript's replacement string `r` for match m of s: $$ $ · $& the match · $` before it · $' after it · $n / $nn a
    group (empty when it took no part); anything else literally"
   [r s m]
-  (let [n (count r)
+  (let [n (vs.core/byte-count r)
         groups (nth m 2)
         ng (dec (count groups))]
     (loop [k 0 out []]
@@ -145,8 +145,8 @@
               (cond
                 (= d 36) (recur (+ k 2) (conj out "$"))
                 (= d 38) (recur (+ k 2) (conj out (nth groups 0)))
-                (= d 96) (recur (+ k 2) (conj out (subs s 0 (nth m 0))))
-                (= d 39) (recur (+ k 2) (conj out (subs s (nth m 1))))
+                (= d 96) (recur (+ k 2) (conj out (vs.core/byte-subs s 0 (nth m 0))))
+                (= d 39) (recur (+ k 2) (conj out (vs.core/byte-subs s (nth m 1))))
                 (and (>= d 48) (<= d 57))
                 (let [d2 (if (< (+ k 2) n) (.charCodeAt r (+ k 2)) -1)
                       two (if (and (>= d2 48) (<= d2 57)) (+ (* 10 (- d 48)) (- d2 48)) -1)
@@ -155,7 +155,7 @@
                         (and (> one 0) (<= one ng)) (recur (+ k 2) (conj out (or (nth groups one) "")))
                         :else (recur (inc k) (conj out "$"))))
                 :else (recur (inc k) (conj out "$"))))
-            (recur (inc k) (conj out (subs r k (inc k))))))))))
+            (recur (inc k) (conj out (vs.core/byte-subs r k (inc k))))))))))
 
 (defn replace-matches
   "s with each match in `ms` replaced by `rep`: a function called with the match, its groups, its offset and s (as
@@ -164,12 +164,12 @@
   [s ms rep]
   (loop [ms ms at 0 out []]
     (if (empty? ms)
-      (apply str (conj out (subs s at)))
+      (apply str (conj out (vs.core/byte-subs s at)))
       (let [m (first ms)
             r (if (or (fn? rep) (and (map? rep) (fn? (get rep :vs-call))))
                 (j/to-str (j/call-flex rep (conj (vec (nth m 2)) (nth m 0) s)))
                 (expand-replacement (j/to-str rep) s m))]
-        (recur (rest ms) (nth m 1) (conj out (subs s at (nth m 0)) r))))))
+        (recur (rest ms) (nth m 1) (conj out (vs.core/byte-subs s at (nth m 0)) r))))))
 
 (defn string-replace
   "String.prototype.replace / replaceAll with a RegExp pattern: every match when global (or `all?`), else the first"
@@ -185,13 +185,13 @@
    rule), at most `limit` items"
   [s rx limit]
   (let [re (engine-re rx)
-        ms (filter (fn [m] (not (and (= (nth m 0) (nth m 1)) (or (= (nth m 0) 0) (= (nth m 0) (count s)))))) (matches re s))
+        ms (filter (fn [m] (not (and (= (nth m 0) (nth m 1)) (or (= (nth m 0) 0) (= (nth m 0) (vs.core/byte-count s)))))) (matches re s))
         items (loop [ms ms at 0 out []]
                 (if (empty? ms)
-                  (conj out (subs s at))
+                  (conj out (vs.core/byte-subs s at))
                   (let [m (first ms)]
-                    (recur (rest ms) (nth m 1) (into (conj out (subs s at (nth m 0))) (rest (nth m 2)))))))
-        items (if (and (= (count s) 0) (seq (matches re s))) [] items)]
+                    (recur (rest ms) (nth m 1) (into (conj out (vs.core/byte-subs s at (nth m 0))) (rest (nth m 2)))))))
+        items (if (and (= (vs.core/byte-count s) 0) (seq (matches re s))) [] items)]
     (j/array-of (if (and (number? limit) (>= limit 0)) (take limit items) items))))
 
 (defn string-match

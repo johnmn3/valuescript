@@ -16,7 +16,6 @@
    fd-class / clock-id refinement is how traces refuse to treat them as cli stdio.
 
    New namespace: no records."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.wasm :as wasm]))
@@ -163,9 +162,9 @@
 
 ;; ── wasm helpers (byte strings; vs.toolchain.bytes) ─────────────────────────────────────────────
 
-(defn- name-bytes [s] (b/join-bytes [(b/uleb (count s)) s]))
+(defn- name-bytes [s] (b/join-bytes [(b/uleb (vs.core/byte-count s)) s]))
 
-(defn- section-bytes [id body] (b/join-bytes [(b/byte-str id) (b/uleb (count body)) body]))
+(defn- section-bytes [id body] (b/join-bytes [(b/byte-str id) (b/uleb (vs.core/byte-count body)) body]))
 
 (defn- vec-bytes [items] (b/join-bytes (cons (b/uleb (count items)) items)))
 
@@ -220,8 +219,8 @@
     (mapv (fn [imp]
             (let [mo (first (:module imp)) me (second (:module imp))
                   no (first (:name imp)) ne (second (:name imp))]
-              {:module (subs raw mo me)
-               :name (subs raw no ne)
+              {:module (vs.core/byte-subs raw mo me)
+               :name (vs.core/byte-subs raw no ne)
                :mod-off mo
                :mod-end me
                :kind (:kind imp)
@@ -241,7 +240,7 @@
    on wasi_snapshot_preview1, denied-only names import from lpy_denied_preview1___."
   [b deny]
   (let [raw (view-bytes b)
-        n (count raw)
+        n (vs.core/byte-count raw)
         out (b/leaf n)
         spans (import-spans raw)
         patches (patch-offsets spans deny)]

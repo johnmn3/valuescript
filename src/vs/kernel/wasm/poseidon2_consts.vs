@@ -19,7 +19,7 @@
 ;;
 ;;   regenerate:  vs/scripts/gen-poseidon2-consts          verify:  vs/scripts/gen-poseidon2-consts --check
 
-(ns vs.kernel.wasm.poseidon2_consts {:vs/lang true})
+(ns vs.kernel.wasm.poseidon2_consts)
 
 ;; ── BN254 Fr field constants (field_bn254.vs CONST_P / CONST_R2 / CONST_ONE / CONST_N32) ──
 

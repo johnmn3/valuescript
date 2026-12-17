@@ -1,5 +1,5 @@
 (ns veil.rangeset-test
-  "Phase 4 gate tests for veil.rangeset." {:vs/lang true}
+  "Phase 4 gate tests for veil.rangeset."
   (:require [clojure.test :refer [deftest testing is]]
             [veil.changeset :as cs]
             [veil.rangeset :as rs]))

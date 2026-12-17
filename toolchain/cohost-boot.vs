@@ -19,7 +19,6 @@
    cohost-boot/bench_run.vs joined, compiled by bin/vs and run natively: BENCH lines and the geomean, both sides compiled.
    all (default): slice, build, boot.
    Exit 0 · 1 a stage failed · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as host]
             [vs.file :as file]
@@ -35,7 +34,7 @@
   "the top-level forms of text t, as mkslice.py reads them: comments and top-level strings skipped, a bracketed form
    from its opening bracket (or the prefix char before it) to its closing one, a bare atom to its delimiter"
   [t]
-  (let [n (count t)
+  (let [n (vs.core/byte-count t)
         ch (fn [i] (.charCodeAt t i))]
     (loop [i 0 depth 0 start -1 out (transient [])]
       (if (>= i n)
@@ -54,13 +53,13 @@
             (or (= c 41) (= c 93) (= c 125))
             (let [d (dec depth)]
               (if (= d 0)
-                (recur (inc i) d -1 (conj! out (subs t start (inc i))))
+                (recur (inc i) d -1 (conj! out (vs.core/byte-subs t start (inc i))))
                 (recur (inc i) d start out)))
             (and (= depth 0) (< start 0) (not (space? c)))
             (if (contains? #{35 94 39 96 64 126} c)                    ; # ^ ' ` @ ~ : a prefix, the form follows
               (recur (inc i) depth i out)
               (let [j (loop [j i] (if (and (< j n) (not (space? (ch j))) (not (delim? (ch j)))) (recur (inc j)) j))]
-                (recur j depth -1 (conj! out (subs t i j)))))
+                (recur j depth -1 (conj! out (vs.core/byte-subs t i j)))))
             :else (recur (inc i) depth start out)))))))
 
 (defn- slice! [vs w ns]

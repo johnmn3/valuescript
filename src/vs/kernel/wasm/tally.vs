@@ -116,7 +116,7 @@
 ;;   tally_knobs [out]         -> 1 (observation only: THE SWITCHES' modes and counters and THE SPIKE's U1_OFF mask, 11 i32 at
 ;;                                out — below tally_stats)
 
-(ns vs.kernel.wasm.tally {:vs/lang true})
+(ns vs.kernel.wasm.tally)
 
 (def body
   '[

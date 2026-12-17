@@ -3,7 +3,7 @@
   "rvs.deps — the @deps bridge renderer: a tools.deps basis -> maven.lock.edn / deps_lock.json / deps.BUILD.bazel.
    Fixture: test/fixtures/deps/basis.edn (paths prefixed ROOT, the absolute checkout root the CLI would write; the
    test substitutes \"/abs/root\" and passes that as the root, so the relative jar paths open). New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [rvs.deps :as d]

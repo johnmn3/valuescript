@@ -24,7 +24,7 @@
 ;; same VALUE under js-arm jitEval vs wasm-arm jitEval, both legs
 ;; explicit, under Node WebAssembly + hostless wasmtime.
 
-(ns vs.jit-wasm {:vs/lang true})
+(ns vs.jit-wasm)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -33,10 +33,10 @@
 ;; emit-gap is the GAP class of vs/.unresolved-callees — no defn exists by design, the
 ;; call's trap names the unsupported shape. All "the var exists; its definition is not
 ;; in this file."
+;; Since type-system unit N (Q2) none of them is declared: each use spells it `vs.jit-wasm/<name>`.
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test? w5-rung-nilfold? w5-rung-intfold? w5-emit-rung-noret w7i-tail-after-slash)
-(declare rt-pos-enter rt-pos-leave wasm-intern-str core-name? symref-name emit-gap)
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used
@@ -118,11 +118,11 @@
 ;; kernel-collections string cap, the seam
 ;; contract). Same-name defns SHADOW any host registration of the
 ;; same names; every call site below is unchanged.
-(defn uni-nsctx-abs-off [] (wasm-intern-str "ns-context-abs"))
-(defn uni-eq-off [] (wasm-intern-str "="))
-(defn uni-neq-off [] (wasm-intern-str "not="))
-(defn uni-set-off [] (wasm-intern-str "set"))
-(defn uni-zipmap-off [] (wasm-intern-str "zipmap"))
+(defn uni-nsctx-abs-off [] (vs.jit-wasm/wasm-intern-str "ns-context-abs"))
+(defn uni-eq-off [] (vs.jit-wasm/wasm-intern-str "="))
+(defn uni-neq-off [] (vs.jit-wasm/wasm-intern-str "not="))
+(defn uni-set-off [] (vs.jit-wasm/wasm-intern-str "set"))
+(defn uni-zipmap-off [] (vs.jit-wasm/wasm-intern-str "zipmap"))
 ;; post-recognition operand reads (call-arg style). Reached ONLY behind
 ;; their recognizer guards (w6-emit-interop's uni-reduce-kind arm /
 ;; w5-emit-uni-call's uni-arrmap-kind arm), which verified args exists with
@@ -292,12 +292,12 @@
     (if (and e (contains? e (ir-get node "internId"))) 0x7f -1)))
 (defn symref-const-i32 [mb node]
   (let [e (.-_constEnv mb)]
-    (bit-or (if e (.get e (ir-get node "internId")) 0) 0)))
+    (let [v (if e (.get e (ir-get node "internId")) nil)] (if (nil? v) 0 (int v)))))
 (defn symref-fnidx [mb node]
   (let [e (.-_fnTableEnv mb)]
     (if e
       (let [id (ir-get node "internId")]
-        (if (contains? e id) (bit-or (get e id) 0) -1))
+        (if (contains? e id) (int (get e id)) -1))
       -1)))
 (defn local-fnidx [mb node]
   (vs.jit.wasm-builder/wasm-buffer-map-get-or (.-_slotFnEnv mb) (ir-get node "slot") -1))
@@ -360,9 +360,9 @@
 ;; outside this file (runtime_abi.vs's framers) spell them ns-QUALIFIED
 ;; (`vs.jit-wasm/…`).
 (defn mkclo-fi [mb]
-  (if mb (if (nil? (.-_mkcloFi mb)) -1 (bit-or (.-_mkcloFi mb) 0)) -1))
+  (if mb (if (nil? (.-_mkcloFi mb)) -1 (int (.-_mkcloFi mb))) -1))
 (defn wcall-fi [mb]
-  (if mb (if (nil? (.-_wcallFi mb)) -1 (bit-or (.-_wcallFi mb) 0)) -1))
+  (if mb (if (nil? (.-_wcallFi mb)) -1 (int (.-_wcallFi mb))) -1))
 (defn objmodel-arm-fi [mb]
   (if mb (if (nil? (.-_objmodelArmFi mb)) -1 (.-_objmodelArmFi mb)) -1))
 (defn corename-fi [mb]
@@ -396,8 +396,8 @@
 (defn mark-boolbox [mb] (when (.-_wbSlab mb) (frame-set-slot-offset mb 6 true)) nil)   ;; 'WBUF' slot 6
 (defn mark-boxfi [mb nilfi boolfi]
   (when (.-_wbSlab mb)
-    (frame-set-slot-offset mb 8 (bit-or nilfi 0))      ;; 'WBUF' _boxNilFi
-    (frame-set-slot-offset mb 7 (bit-or boolfi 0)))    ;;        _boxBoolFi
+    (frame-set-slot-offset mb 8 (int nilfi))      ;; 'WBUF' _boxNilFi
+    (frame-set-slot-offset mb 7 (int boolfi)))    ;;        _boxBoolFi
   nil)
 
 ;; ── emit-wat-literal → IRLiteral ─────────────────────────────────────
@@ -430,7 +430,7 @@
       (= kind 5) (w1-emit-interned mb node)                                  ;; LIT_KW     (slice-strings intern)
       (= kind 10) (w1-emit-interned mb node)                                 ;; LIT_CHAR   (slice-strings intern)
       (= kind 6) (vs.jit.wasm-builder/f64-const mb (lit-float node)) ;; LIT_FLOAT
-      :else      (emit-gap)))            ;; regex/numstr/bigint → per-form JS
+      :else      (vs.jit-wasm/emit-gap)))            ;; regex/numstr/bigint → per-form JS
   :emitted)
 
 ;; w1-emit-interned (REGION leaves / slice-strings) — a string or keyword literal is a
@@ -446,7 +446,7 @@
 (defn w1-emit-interned [mb node]
   (let [off (-w1istr node)]
     (if (< off 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (vs.jit.wasm-builder/i32-const mb off)))
   :emitted)
 
@@ -516,7 +516,7 @@
 ;; `(do (def a) (def b))`). Framed as a value root it would reach w5-emit-typed's :else on the IRDef and gap; it
 ;; is a def-store root, so runtime_abi.vs decl-module-for frames it with def_store like any def root.
 (defn -u41-no-init? [i]                                  ;; a bare `(def a)` has an IRLiteral init of kind LIT_NULL 1, not a 0 slot
-  (if (nil? i) true (if (= (ir-type-key i) 0x4e4c4954) (= (bit-or (ir-get i "kind") 0) 1) false)))
+  (if (nil? i) true (if (= (ir-type-key i) 0x4e4c4954) (= (ir-get i "kind") 1) false)))
 (defn -u41-declare-root? [node]
   (if (= (ir-type-key node) 0x4e444f20)
     (let [n (vs.jit-wasm/forms-count node)]
@@ -574,7 +574,7 @@
       (let [fx (symref-fnidx mb node)]
         (if (>= fx 0)
           (do (vs.jit.wasm-builder/i32-const mb fx) :emitted)
-          (emit-gap))))))
+          (vs.jit-wasm/emit-gap))))))
 
 ;; ── emit-wat-local → IRLocal ─────────────────────────────────────────
 ;; local.get over an ALREADY-DECLARED local; the slot mirrors the JS arm's
@@ -592,7 +592,7 @@
       (vs.jit.wasm-builder/i32-const mb fx)             ;; first-class fn value = its funcref-table index (i32)
       (let [slot (ir-local-slot node)]
         (if (< slot 0)
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (vs.jit.wasm-builder/local-get mb (local-windex mb node))))))  ;; remapped wasm index (= slot in production)
   :emitted)
 
@@ -602,7 +602,7 @@
 ;; w5-emit-typed; this emit-ir-node dispatch entry stays a gap with the
 ;; same disposition (a top-level/recursed var-ref has no env-bearing path here).
 (defn emit-wat-var-ref [mb node pos]
-  (emit-gap))   ;; DISPOSITION slab-only: (var x) builds a var OBJECT (name/ns/meta) — slab-resident, no scalar rep; needs the slab-alloc bridge. See w5-emit-typed IRVarRef arm.
+  (vs.jit-wasm/emit-gap))   ;; DISPOSITION slab-only: (var x) builds a var OBJECT (name/ns/meta) — slab-resident, no scalar rep; needs the slab-alloc bridge. See w5-emit-typed IRVarRef arm.
 
 ;; ── emit-wat-quote → IRQuote ─────────────────────────────────────────
 ;; '(…) reconstructs quoted DATA — symbols, lists, collections — via
@@ -610,7 +610,7 @@
 ;; arm lives in w5-emit-typed; this entry stays a gap with the same
 ;; disposition.
 (defn emit-wat-quote [mb node pos]
-  (emit-gap))   ;; DISPOSITION slab-only: '(…) quoted DATA (symbols/lists/colls) is slab-resident; needs the slab-interning bridge (out of scope — "do NOT invent an interning scheme"). See w5-emit-typed IRQuote arm.
+  (vs.jit-wasm/emit-gap))   ;; DISPOSITION slab-only: '(…) quoted DATA (symbols/lists/colls) is slab-resident; needs the slab-interning bridge (out of scope — "do NOT invent an interning scheme"). See w5-emit-typed IRQuote arm.
 
 ;; ══ REGION collections — collections & ns (W27-2) ════════════════════
 ;; Owns: emit-wat-vector / -map / -set (the slice-2 collection constructors)
@@ -733,7 +733,7 @@
         (cond
           (= m 0x7f) (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 4))   ;; i32 → box_i32
           (= m 0x7c) (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 5))   ;; f64 → box_f64
-          :else      (emit-gap)))))                  ;; runtime value → gap whole form
+          :else      (vs.jit-wasm/emit-gap)))))                  ;; runtime value → gap whole form
   :ok)
 
 ;; w2-emit-key (slice-strings) — leave one toKey-CANONICAL STRING_LEAF on the stack
@@ -751,7 +751,7 @@
       (if (= m 0x7f)
         (do (emit-ir-node mb item)                 ;; i32 scalar
             (vs.jit.wasm-builder/wasm-buffer-call mb 6))        ;; box_key_i32(val)
-        (emit-gap))))
+        (vs.jit-wasm/emit-gap))))
   :ok)
 
 ;; w2-emit-val — a MAP VALUE: boxed scalar / interned string|keyword / nested
@@ -773,7 +773,7 @@
         (cond
           (= m 0x7f) (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 4))   ;; i32 → box_i32
           (= m 0x7c) (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 5))   ;; f64 → box_f64
-          :else      (emit-gap)))))                  ;; runtime value → gap whole form
+          :else      (vs.jit-wasm/emit-gap)))))                  ;; runtime value → gap whole form
   :ok)
 
 ;; ── emit-wat-vector → IRVector ───────────────────────────────────────
@@ -894,7 +894,7 @@
   (let [a0 (call-arg node 0)
         m0 (expr-machine-type a0 env)]
     (if (= m0 -1)                               ;; non-numeric → JS arm (truthiness)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-as mb a0 env m0)
         (cond
@@ -1002,7 +1002,7 @@
               (w6-emit-host-operand mb a1 env)
               (w5-emit-dcall mb (if negate (uni-neq-off) (uni-eq-off)) (wu-fi-d2))   ;; the name last
               (w6-mt-host)))
-        :else (emit-gap))
+        :else (vs.jit-wasm/emit-gap))
       (do
         (w5-emit-as mb a0 env 0x7f)
         (w5-emit-as mb a1 env 0x7f)
@@ -1058,7 +1058,7 @@
       ;; A non-intrinsic call as the ROOT never reaches this arm: module-for routes it
       ;; to vs.jit.runtime-abi/wext-root-module-for (the ROOT dispatch, above); a
       ;; nested one under a def_store / import-free frame gaps here.
-      :else (emit-gap))))
+      :else (vs.jit-wasm/emit-gap))))
 
 ;; ══ REGION calls (slice-kernel-calls) — core-op kernel-call lowering (§10.4) ══
 ;; APPEND-ONLY past the REGION calls header. The §10.4 demand: 685 distinct
@@ -1129,7 +1129,7 @@
           (= mt (w6-mt-host)) :ok
           (= mt 0x7f) (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 4))   ;; box_i32
           (= mt 0x7c) (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 5))   ;; box_f64
-          :else       (emit-gap)))
+          :else       (vs.jit-wasm/emit-gap)))
       (or (= tn 0x4e564543) (= tn 0x4e4d4150) (= tn 0x4e534554)) (emit-ir-node mb item)
       (w2-str-lit? item) (emit-ir-node mb item)
       (and (= tn 0x4e43414c)
@@ -1140,7 +1140,7 @@
         (cond
           (= m 0x7f) (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 4))  ;; box_i32
           (= m 0x7c) (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 5))  ;; box_f64
-          :else      (emit-gap)))))                  ;; non-representable → gap whole form
+          :else      (vs.jit-wasm/emit-gap)))))                  ;; non-representable → gap whole form
   :ok)
 
 ;; w3-emit-key-off — leave a toKey-CANONICAL key block on the stack for a
@@ -1168,7 +1168,7 @@
     (let [m (expr-machine-type item (w5-env-empty))]
       (if (= m 0x7f)
         (do (emit-ir-node mb item) (vs.jit.wasm-builder/wasm-buffer-call mb 6))  ;; box_key_i32
-        (emit-gap))))
+        (vs.jit-wasm/emit-gap))))
   :ok)
 
 ;; w3-coreop-keypos — the arg INDEX that is a MAP KEY (→ box_key), or -1. get
@@ -1227,7 +1227,7 @@
             (recur (inc i))))
         crt)
       (< fx 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       :else
       (do
         (loop [i 0]
@@ -1322,7 +1322,7 @@
 ;; collection element — is genuinely a closure value and correctly gaps until
 ;; the block ABI lands.)
 (defn emit-wat-fn [mb node pos]
-  (emit-gap))
+  (vs.jit-wasm/emit-gap))
 
 ;; ── emit-wat-def → IRDef ──────────────────────────────────────────────
 ;; (def x init) stores init into $ns AND $.<munged> — always global (the JS
@@ -1353,7 +1353,7 @@
 (defn emit-wat-def [mb node pos]
   (let [fidx (def-store-funcidx mb)]
     (if (or (< fidx 0) (w7i-has-coll? (def-init node)))
-      (emit-gap)                                        ;; no def_store import, or a coll this frame cannot call → gap
+      (vs.jit-wasm/emit-gap)                                        ;; no def_store import, or a coll this frame cannot call → gap
       (do
         (vs.jit.wasm-builder/i32-const mb (def-name-id node))  ;; push name intern id
         (emit-ir-node mb (def-init node))                  ;; push init value (gaps if non-scalar)
@@ -1372,7 +1372,7 @@
 ;; w5-emit-set-bang's comment. The non-local case needs the slice-2 value-rep +
 ;; a runtime property/var store import.
 (defn emit-wat-set-bang [mb node pos]
-  (emit-gap))
+  (vs.jit-wasm/emit-gap))
 
 ;; ── emit-wat-letfn → IRLetfn ──────────────────────────────────────────
 ;; (letfn [(f …) (g …)] body): mutual recursion = PRE-ALLOCATE a table slot
@@ -1382,7 +1382,7 @@
 ;; emit-letfn is emitLet verbatim). Unblock: table-slot pre-allocation +
 ;; closure blocks + the body's emit-let (REGION control owns IRLet).
 (defn emit-wat-letfn [mb node pos]
-  (emit-gap))
+  (vs.jit-wasm/emit-gap))
 
 ;; ── w4-module-for — the native fixed-arity-fn module (the slice) ──────
 ;; Frame `(T^n)→result` (T per the PARAM ABI below) and emit the body as $entry.
@@ -1496,7 +1496,7 @@
 
 (defn w4-module-for [mb node]
   (if (not (w4-fixed-native? node))                          ;; b3: RELAXED — admits body let/loop locals
-    (emit-gap)                                       ;; non-native fn shape → JS arm (lockdown)
+    (vs.jit-wasm/emit-gap)                                       ;; non-native fn shape → JS arm (lockdown)
     (let [n      (param-count node)
           body   (ir-body node)
           ;; recur? = a FN-LEVEL recur (recur targeting the fn head). containsRecur
@@ -1560,7 +1560,7 @@
 ;; i32.const <index> encoding) once whole-program funcidx assignment lands.
 (defn wfr-module-for [mb ref-fn]
   (if (not (w4-scalar-native? ref-fn))                 ;; STRICT: 0 body locals, no fn-level recur (this framer declares neither)
-    (emit-gap)                                       ;; non-native ref-fn → JS arm
+    (vs.jit-wasm/emit-gap)                                       ;; non-native ref-fn → JS arm
     (let [n      (param-count ref-fn)
           self?  (body-uses-self-slot ref-fn)
           pbyte  (if self? 0x7c 0x7f)
@@ -1646,7 +1646,7 @@
 
 (defn wmf-module-for [mb fns entry-idx]
   (if (not (wmf-all-native? fns))
-    (emit-gap)                                            ;; any non-native member → JS arm (cluster)
+    (vs.jit-wasm/emit-gap)                                            ;; any non-native member → JS arm (cluster)
     (let [k (-vcount fns)]
       (vs.jit.wasm-builder/header mb)
       (vs.jit.wasm-builder/type-section-many mb (wmf-functypes fns))  ;; id 1
@@ -1746,7 +1746,7 @@
 (defn wclo-letfn-module-for [mb node]
   (let [k (letfn-count node)]
     (if (= k 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (let [maxar (loop [i 0 m 0]
                     (if (< i k)
                       (let [p (param-count (letfn-fn node i))] (recur (inc i) (if (> p m) p m)))
@@ -1793,10 +1793,10 @@
             (not (= (ir-type-key innerfn) 0x4e464e20))
             (ir-params-nil? innerfn) (ir-variadic? innerfn)
             (not (= capargc capc)))
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (let [pcount (param-count innerfn) total (+ capc pcount)]
         (if (or (not (= appc pcount)) (not (wclo-capture-dense? adder innerfn capc pcount)))
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (do
             (mb-clo-init mb)
             (mb-set-arity-type mb total total)
@@ -1848,11 +1848,11 @@
     (if (or (not (= (ir-type-key ho) 0x4e464e20))
             (ir-params-nil? ho) (ir-variadic? ho)
             (not (= argc pc)) (body-uses-self-slot ho))
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (let [tcount (loop [i 0 c 0]
                      (if (< i argc) (recur (inc i) (if (= (ir-type-key (call-arg node i)) 0x4e464e20) (inc c) c)) c))]
         (if (= tcount 0)
-          (emit-gap)                                  ;; no fn-arg → not a higher-order application
+          (vs.jit-wasm/emit-gap)                                  ;; no fn-arg → not a higher-order application
           (let [maxar (wclo-apply-maxar node argc)]
             (mb-clo-init mb)
             (loop [a 0] (when (<= a maxar) (mb-set-arity-type mb a a) (recur (inc a))))
@@ -1896,8 +1896,8 @@
           (wclo-capture-module-for mb node)            ;; ((adder cap…) app…) — nested-IIFE capture
           (= (ir-type-key f) 0x4e464e20)
           (wclo-apply-module-for mb node)              ;; ((fn […] …) fn-arg val-arg) — higher-order apply
-          :else (emit-gap)))
-      :else (emit-gap))))
+          :else (vs.jit-wasm/emit-gap)))
+      :else (vs.jit-wasm/emit-gap))))
 
 ;; ══ REGION control — control, loops & statements (W27-5) ═════════════
 ;; emit-wat-do / -let / -loop / -recur, the typed control walk, and the
@@ -2043,8 +2043,8 @@
 ;; by the baked emitter — reads the right slot too. Same form in -ir-slab-nth.
 (defn -acc-nth [h i]
   (if (if (< i 0) true (>= i (-acc-len h)))
-    (emit-gap)
-    (frame-slot-int (-acc-data h) (bit-or (+ i 0.0) 0))))
+    (vs.jit-wasm/emit-gap)
+    (frame-slot-int (-acc-data h) (int i))))
 ;; seal: the vector as a FORM of typekey tk — the data block itself when len == fill
 ;; (re-tagged; cap zeroed so no later push writes a sealed FORM), else an exact copy
 (defn -acc-seal [h tk]
@@ -3633,8 +3633,8 @@
     ;; a rung frame (they are not w5-rung-num-op?), as the literals 30 / 31 are
     (= nm "double") 77
     (= nm "==") 78
-    (< (count nm) 13) 0
-    (not (= (subs nm 0 12) "vs.core/num-")) 0
+    (< (vs.core/byte-count nm) 13) 0
+    (not (= (vs.core/byte-subs nm 0 12) "vs.core/num-")) 0
     ;; num-addx num-subx num-mulx num-incx num-decx: the `--long-overflow throw` mode's + - * inc dec (analyzer.vs
     ;; num-ovf-name; the kernel's "long overflow" rows, core.vs's arities over them) — the same ops, told apart by name
     ;; where the op is emitted (w5-ovf-checked?)
@@ -5069,7 +5069,7 @@
     (do (w5-uni-unbox-i32 mb) (vs.jit.wasm-builder/f64-convert-i32-s mb) (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-f64)) :ok)
     (and (host-call-abi mb) (= produced (w6-mt-host)) (= target (w6-mt-host-f64)))
     (do (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-unbox)) (vs.jit.wasm-builder/f64-convert-i32-s mb) (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-f64)) :ok)
-    :else (emit-gap)))
+    :else (vs.jit-wasm/emit-gap)))
 ;; ── canonical nil/bool box ─────────────────────────────────────────────────
 ;; w5-nilbool-node? — does the node produce a nil or a boolean? A nil/true/false
 ;; literal, or a compare / = / not= / zero?/pos?/neg? / not call. Such a value
@@ -5260,15 +5260,15 @@
 ;; vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. No scratch: the local is re-read.
 (defn w5-emit-box-local-raw [mb w et]   ;; the box itself; w5-emit-box-local is it under the ^:unboxed claim's refusal
   (if (= et 0xF3)
-    (let [noff (wasm-intern-str "vs.core/num-double")]
+    (let [noff (vs.jit-wasm/wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)
-        (emit-gap)
+        (vs.jit-wasm/emit-gap)
         (do (vs.jit.wasm-builder/local-get mb w)
             (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-f64))
             (w5-emit-dcall mb noff (wu-fi-d1)))))
-    (let [noff (wasm-intern-str "vs.core/rt-lng-bits")]
+    (let [noff (vs.jit-wasm/wasm-intern-str "vs.core/rt-lng-bits")]
       (if (< noff 0)
-        (emit-gap)
+        (vs.jit-wasm/emit-gap)
         (do (vs.jit.wasm-builder/local-get mb w) (w5-op mb 0xa7) (w5-op mb 0xac)
             (vs.jit.wasm-builder/local-get mb w) (w5-op mb 0x51)
             (vs.jit.wasm-builder/if-result-i32 mb)
@@ -5851,7 +5851,7 @@
 (defn w5-emit-long-checked [mb node op sargc ks kv]
   (let [s0 (w5-rung-s mb 0) s1 (w5-rung-s mb 1) s2 (w5-rung-s mb 2) noff (-wcoff node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do (vs.jit.wasm-builder/local-set mb s1) (vs.jit.wasm-builder/local-set mb s0)
           (vs.jit.wasm-builder/local-get mb s0) (vs.jit.wasm-builder/local-get mb s1)
           (w5-op mb (cond (= op 1) 0x7c (= op 2) 0x7d :else 0x7e))
@@ -6029,7 +6029,7 @@
 (defn w5-emit-rung-divmod [mb node env op]
   (let [s0 (w5-rung-s mb 0) s1 (w5-rung-s mb 1) s2 (w5-rung-s mb 2) noff (-wcoff node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do (w5-emit-rung mb (call-arg node 0) env 0xF2)
           (w5-emit-rung mb (call-arg node 1) env 0xF2)
           (vs.jit.wasm-builder/local-set mb s1) (vs.jit.wasm-builder/local-set mb s0)
@@ -6174,7 +6174,7 @@
       (and (>= op 70) (<= op 75)) (w5-emit-rung-exact mb node env op) ;; unit N: THE EXACT FUNCTIONS IN THE RUNG
       (= op 76) (w5-emit-rung-ddiv mb node env)                       ;; unit N: THE DOUBLE EDGE
       (= op 77) (w5-emit-rung-todbl mb node env)
-      :else (emit-gap))))
+      :else (vs.jit-wasm/emit-gap))))
 
 ;; ── THE MEMORY ARMS INLINE (L20 C5, HOT-3; vs.wasm.backend's d-rung-mmap is its DSL twin, form for form) ───────────────────────
 ;; At a rung target, (mmap/load-i32 a) (mmap/i32 a) (mmap/u8 a) (mmap/u16 a) (mmap/i64 a) (mmap/load-i64 a) are the arm's own wasm
@@ -6270,7 +6270,7 @@
           (w5-emit-mmap-vals-raw mb node env 1 wide) (w5-emit-mmap-store-op mb op))
       (let [t (w5-mmap-scratch mb) noff (-wcoff node) sp (w5-store-spill? node env) s0 (w5-rung-s mb 0)]
         (if (< noff 0)
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (do (when sp (w5-emit-rung mb (call-arg node 1) env 0xF2) (vs.jit.wasm-builder/local-set mb s0))
               (w5-emit-as-boxed mb a env (w6-mt-host))
               (vs.jit.wasm-builder/local-set mb t)
@@ -6392,7 +6392,7 @@
       (do (w5-emit-rung mb a env 0xF2) (w5-op mb 0xa7) (w5-emit-mmap-vals-raw mb node env 1 false) (w5-emit-mmap-op mb op))
       (let [t (w5-mmap-scratch mb) noff (-wcoff node)]
         (if (< noff 0)
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (do
             (w5-emit-as-boxed mb a env (w6-mt-host))
             (vs.jit.wasm-builder/local-set mb t)
@@ -6429,13 +6429,13 @@
 ;; across both calls. vs.core/count (a byte row) is not taken. MEASURED on pair 95dacd8c (str-concat's loop): char-count
 ;; 12 % of the samples, a third of it its own scope close
 (defn w5-length-raw-off [node]
-  (if (= (uni-callee-name node) "vs.core/char-count") (wasm-intern-str "vs.core/rt-count-raw") -1))
+  (if (= (uni-callee-name node) "vs.core/char-count") (vs.jit-wasm/wasm-intern-str "vs.core/rt-count-raw") -1))
 (defn w5-emit-rung-length [mb node env]
   (let [t (w5-mmap-scratch mb)
         noff (-wcoff node)
         roff (w5-length-raw-off node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
         (if (< roff 0)
@@ -6468,7 +6468,7 @@
   (let [t (w5-mmap-scratch mb)
         noff (-wcoff node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
         (w5-emit-dcall mb noff (wu-fi-d1))
@@ -6476,9 +6476,9 @@
         (w5-emit-lng-of mb t)))))
 (defn w5-emit-rung-boxed-long [mb node env]
   (let [t (w5-mmap-scratch mb)
-        noff (wasm-intern-str "vs.core/rt-long-of")]
+        noff (vs.jit-wasm/wasm-intern-str "vs.core/rt-long-of")]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-as-boxed mb node env (w6-mt-host))
         (w5-emit-dcall mb noff (wu-fi-d1))
@@ -6497,7 +6497,7 @@
   (let [t (w5-mmap-scratch mb)
         noff (-wcoff node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (let [tp (w5-emit-door-x mb (call-arg node 0) env 0x7e t)]
         (w5-emit-guard-test-one mb t)
         (vs.jit.wasm-builder/if-result mb 0x7e)
@@ -6520,9 +6520,9 @@
 ;; served shape, above, holds an operand at its production the same way). vs.wasm.backend's d-rung-bit-door is the DSL twin
 (defn w5-emit-rung-bit-door [mb a env]
   (let [t (w5-mmap-scratch mb)
-        noff (wasm-intern-str "vs.core/num-bnot")]
+        noff (vs.jit-wasm/wasm-intern-str "vs.core/num-bnot")]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-as-boxed mb a env (w6-mt-host))
         (vs.jit.wasm-builder/local-set mb t)
@@ -6624,9 +6624,9 @@
 ;; FLOAT64 block into t; then the double @+16. vs.wasm.backend's d-rung-dbl-door is the DSL twin
 (defn w5-emit-rung-dbl-door [mb a env]
   (let [t (w5-mmap-scratch mb)
-        noff (wasm-intern-str "vs.core/num-double")]
+        noff (vs.jit-wasm/wasm-intern-str "vs.core/num-double")]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-as-boxed mb a env (w6-mt-host))
         (vs.jit.wasm-builder/local-set mb t)
@@ -6683,9 +6683,9 @@
     (if (= (bit-and ak 7) 1)
       (do (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 off)
           (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-i32)))
-      (let [noff (wasm-intern-str "vs.core/rt-slot-ref")]
+      (let [noff (vs.jit-wasm/wasm-intern-str "vs.core/rt-slot-ref")]
         (if (< noff 0)
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (do (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb off) (vs.jit.wasm-builder/i32-add mb)
               (w5-emit-dcall mb noff (wu-fi-d1))))))))
 ;; is the struct in local t (already known a struct) of the layout whose keyword is node lay
@@ -6784,7 +6784,7 @@
   (if (< (numbox-scratch mb) 0)
     false
     (and (w5-f3j?) (= (ir-call-argc node) 3) (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
-         (>= (wasm-intern-str "vs.core/rt-store!") 0) (>= (wasm-intern-str "vs.core/rt-acc-set") 0)
+         (>= (vs.jit-wasm/wasm-intern-str "vs.core/rt-store!") 0) (>= (vs.jit-wasm/wasm-intern-str "vs.core/rt-acc-set") 0)
          (w5-arr-local? mb (call-arg node 0) env)
          (or (w5-aset-ix-pure? (call-arg node 1) env) (w5-arr-local? mb (call-arg node 1) env))
          (= (-vcount (w5-ah-locals mb node env)) 0))))
@@ -6886,12 +6886,12 @@
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
     ;; the row's own two calls: the store counted, then the slot written under THE STORE RULE
-    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-store!") (wu-fi-d0))
+    (w5-emit-dcall mb (vs.jit-wasm/wasm-intern-str "vs.core/rt-store!") (wu-fi-d0))
     (vs.jit.wasm-builder/wasm-buffer-drop mb)
     (vs.jit.wasm-builder/local-get mb lw)
     (if rung-ix (do (w5-emit-rung mb ix env 0xF2) (w5-op mb 0xa7)) (vs.jit.wasm-builder/local-get mb li))
     (vs.jit.wasm-builder/local-get mb t)
-    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-acc-set") (wu-fi-d3))
+    (w5-emit-dcall mb (vs.jit-wasm/wasm-intern-str "vs.core/rt-acc-set") (wu-fi-d3))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     ;; the row by name
     (vs.jit.wasm-builder/local-get mb lw)
@@ -7289,9 +7289,9 @@
 (defn w5-emit-rung-arr-aget [mb node env]
   (let [lw (local-windex mb (call-arg node 0)) ix (call-arg node 1) s0 (w5-rung-s mb 0) t (w5-mmap-scratch mb)
         dbl (= (w5-arr-param-mt (call-arg node 0) env) 0xF3)
-        noff (wasm-intern-str (if dbl "vs.core/num-double" "vs.core/rt-long-of"))]
+        noff (vs.jit-wasm/wasm-intern-str (if dbl "vs.core/num-double" "vs.core/rt-long-of"))]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w5-emit-rung mb ix env 0xF2) (vs.jit.wasm-builder/local-set mb s0)
         (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 4)
@@ -7489,9 +7489,9 @@
   (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 (bit-shift-right ak 3)) (w5-op mb 0xac))
 ;; the row by name, its answer held to a Long (vs.core/rt-long-of) and read as the long
 (defn w5-emit-rung-field-slow [mb node env t]
-  (let [noff (wasm-intern-str "vs.core/rt-long-of")]
+  (let [noff (vs.jit-wasm/wasm-intern-str "vs.core/rt-long-of")]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do (w5-emit-field-slow mb node env t)
           (w5-emit-dcall mb noff (wu-fi-d1))
           (vs.jit.wasm-builder/local-set mb t)
@@ -7590,9 +7590,9 @@
         (= tn 0x4e4c4554) (w5-emit-rung-let mb node env target)   ;; an elided let (w5-rung-let-mt)
         (= tn 0x4e494e54) (w5-emit-rung-charcode mb node env)    ;; (.charCodeAt s i) (w5-char-code-at?)
         (= tn 0x4e4c5020) (w5-emit-loop-at mb node env target)   ;; a loop of rung exits (w5-loop-rung-mt)
-        :else (emit-gap))
+        :else (vs.jit-wasm/emit-gap))
       target)
-    (emit-gap)))
+    (vs.jit-wasm/emit-gap)))
 ;; THE ARM THAT NEVER RETURNS's emission (w5-rung-if-mt): the call, its value dropped, then `unreachable` — the loop tail's form
 ;; (w5-emit-tail-node), valid at any block type
 (defn w5-emit-rung-noret [mb node env]
@@ -7643,9 +7643,9 @@
 ;; after its own operands are emitted, and no emission runs between this set and the box's three reads
 (defn w5-emit-box-rung [mb et]
   (if (= et 0xF3)
-    (let [noff (wasm-intern-str "vs.core/num-double")]
+    (let [noff (vs.jit-wasm/wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)
-        (emit-gap)
+        (vs.jit-wasm/emit-gap)
         (do (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-f64))
             (w5-emit-dcall mb noff (wu-fi-d1)))))
     (do (vs.jit.wasm-builder/local-set mb (w5-rung-s mb 0))
@@ -7674,7 +7674,7 @@
         noff (-wcoff test)
         eqop (if (= op 15) 0x51 0x52)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (if xa
           (do (w5-emit-as-boxed mb a env (w6-mt-host)) (w5-emit-rung mb b env 0xF2)
@@ -7790,7 +7790,7 @@
   (let [s0 (w5-rung-s mb 0) s1 (w5-rung-s mb 1) s2 (w5-rung-s mb 2) noff (-w6noff node) ix (interop-arg node 0)
         q (w5-i32-scratch mb env) rung-ix (= (w5-rung-mt ix env) 0xF2)]
     (if (or (not (host-abi mb)) (< noff 0) (< q 0))
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         ;; the index
         (if rung-ix
@@ -7945,7 +7945,7 @@
     (frame-set-slot-offset mb 39 (vs.jit.wasm-builder/-wasm-buffer-map-new 8))
     (loop [i 0 s n kk k]
       (when (< i kk)
-        (mb-set-remap mb (bit-or (+ s 0.0) 0) (bit-or (+ (+ s kk) 0.0) 0))
+        (mb-set-remap mb (int s) (int (+ s kk)))
         (recur (inc i) (inc s) kk)))))
 (defn w5-guard-remap-off [mb]
   (when (.-_wbSlab mb) (frame-set-slot-offset mb 39 nil)))
@@ -7998,7 +7998,7 @@
     (if (= (ir-type-key target) 0x4e4c4f43)
       (let [slot (ir-local-slot target)]
         (if (< slot 0)
-          (emit-gap)                                  ;; selfSlot/_fnself — not a settable data local
+          (vs.jit-wasm/emit-gap)                                  ;; selfSlot/_fnself — not a settable data local
           (let [st (w5-env-get env slot)]               ;; the local's declared machine type
             (w5-emit-as mb val env st)                  ;; rhs coerced to the local's type (gaps on f64→i32 narrow)
             (vs.jit.wasm-builder/local-tee mb slot)     ;; set local + leave value (the set! form's value)
@@ -8011,15 +8011,15 @@
       (if (and (host-call-abi mb)
                (= (ir-type-key target) 0x4e494e54)        ;; IRInterop …
                (= (ir-interop-kind target) 1))           ;; … of PROP kind
-        (let [noff (-w6noff target) soff (wasm-intern-str "set-property")]
+        (let [noff (-w6noff target) soff (vs.jit-wasm/wasm-intern-str "set-property")]
           (if (or (< noff 0) (< soff 0))
-            (emit-gap)                                   ;; un-internable name → JS arm
+            (vs.jit-wasm/emit-gap)                                   ;; un-internable name → JS arm
             (do (w6-emit-host-operand mb (ir-interop-target target) env)       ;; obj → offset
                 (vs.jit.wasm-builder/i32-const mb noff)                             ;; the field name leaf
                 (w6-emit-host-operand mb val env)                                   ;; the value → offset
                 (w5-emit-dcall mb soff (wext-fi-d3))                                ;; d3(obj, key, val, <the host set-prop leg>) → off
                 (w6-mt-host))))
-        (emit-gap)))))                                  ;; var / other target → slab/heap store (DISPOSITION)
+        (vs.jit-wasm/emit-gap)))))                                  ;; var / other target → slab/heap store (DISPOSITION)
 
 ;; ── value-position closure → u.mkclo<capc> (first-class closure-as-value) ──
 ;; node is a value-position IRFn. Push its CID (slab STRING_LEAF) then each
@@ -8043,7 +8043,7 @@
   (let [capc (closed-count node)
         cid  (intern-closure-cid node)]
     (if (or (< capc 0) (> capc 4) (< cid 0))
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (vs.jit.wasm-builder/i32-const mb cid)                       ;; the inner fn's CID (slab offset)
         (loop [i 0]
@@ -8065,7 +8065,7 @@
                 (let [soff (uni-self-name-off mb) sslot (uni-self-slot mb)]
                   (if (and (>= soff 0) (or (= slot sslot) (= 0 sslot)))
                     (vs.jit.wasm-builder/i32-const mb soff)          ;; self capture → def name (by-name)
-                    (emit-gap)))                                   ;; unresolvable negative capture → JS arm
+                    (vs.jit-wasm/emit-gap)))                                   ;; unresolvable negative capture → JS arm
                 (let [et (w5-env-get env slot)]
                   (if (w5-rung-type? et)
                     (w5-emit-box-local mb (windex mb slot) et)                       ;; an unboxed local is captured BOXED
@@ -8082,9 +8082,9 @@
 ;; past its leave; the frame's module (and its marks) are dropped with it. The marks read the module's byte length
 ;; only: no byte the emitter writes depends on them.
 (defn w5-emit-typed [mb node env]
-  (let [pm (rt-pos-enter mb node)
+  (let [pm (vs.jit-wasm/rt-pos-enter mb node)
         mt (w5-ah-hook mb node env (w5-emit-typed-node mb node env))]   ;; THE CALL-ARGUMENT HOLDS (end of file): an argument in flight is held
-    (rt-pos-leave mb pm)
+    (vs.jit-wasm/rt-pos-leave mb pm)
     mt))
 (defn w5-emit-typed-node [mb node env]
   (let [tn (ir-type-key node)]
@@ -8102,7 +8102,7 @@
                              (do (vs.jit.wasm-builder/i32-const mb fx) 0x7f)  ;; first-class fn value = its funcref-table index (i32)
                              (let [slot (ir-local-slot node)]
                                (if (< slot 0)
-                                 (emit-gap)            ;; VALUE-position self-ref → fn-as-value (b4); stays a gap
+                                 (vs.jit-wasm/emit-gap)            ;; VALUE-position self-ref → fn-as-value (b4); stays a gap
                                  (let [et (w5-env-get env slot)]
                                    (if (w5-rung-type? et)
                                      (do (w5-emit-box-local mb (local-windex mb node) et) (w6-mt-host))   ;; an unboxed local reads BOXED
@@ -8166,7 +8166,7 @@
                                    (if (and (uni-flag mb) (>= gfi 0))
                                      (let [voff (callee-off-sym node)]
                                        (if (< voff 0)
-                                         (emit-gap)
+                                         (vs.jit-wasm/emit-gap)
                                          (do (vs.jit.wasm-builder/i32-const mb voff)
                                              (vs.jit.wasm-builder/wasm-buffer-call mb gfi)
                                              (w6-mt-host))))
@@ -8176,11 +8176,11 @@
                                      (if (host-call-abi mb)
                                        (let [voff (callee-off-sym node)]
                                          (if (< voff 0)
-                                           (emit-gap)
+                                           (vs.jit-wasm/emit-gap)
                                            (do (vs.jit.wasm-builder/i32-const mb voff)
                                                (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-getvar))
                                                (w6-mt-host))))
-                                       (emit-gap))))))))
+                                       (vs.jit-wasm/emit-gap))))))))
       (= tn 0x4e534221) (w5-emit-set-bang mb node env)   ;; local rebind → local.tee (see helper); non-local → gap
       ;; DISPOSITION — (var x) builds a heap var OBJECT
       ;; {_type:"var", name, _ns, _meta} on the JS arm. It has no
@@ -8189,12 +8189,12 @@
       ;; has no var-object decode — so a body returning it cannot round-trip.
       ;; Genuinely needs the var-object slab-alloc + decode ABI (GAP-W1).
       ;; → gap.   [SUPERSEDED]
-      (= tn 0x4e565246)  (emit-gap)
+      (= tn 0x4e565246)  (vs.jit-wasm/emit-gap)
       ;; DISPOSITION — '(…) is slab-resident quoted DATA
       ;; (symbols/lists/colls; the JS arm reconstructs via $._rtr(JSON.parse …)).
       ;; A quoted SCALAR self-evaluates and never reaches IRQuote, so every
       ;; IRQuote value is a non-scalar.   [SUPERSEDED]
-      (= tn 0x4e515420)   (emit-gap)
+      (= tn 0x4e515420)   (vs.jit-wasm/emit-gap)
       (= tn 0x4e494e54) (w6-emit-interop mb node env)   ;; (.m x …)/(.-p x) → host import (gated on a host-ABI frame)
       (= tn 0x4e4e4557)     (w6-emit-new mb node env)       ;; (new T …)        → host import (gated on a host-ABI frame)
       ;; ── VALUE-position uncaught IRThrow → unreachable ──
@@ -8212,7 +8212,7 @@
       ;; arm, so it is additive (never a re-route): byte-identical for the 508 members that
       ;; frame without it.
       (= tn 0x4e544852) (do (vs.jit.wasm-builder/wasm-buffer-byte mb 0x00) 0x7f)   ;; IRThrow ("NTHR") value-position → unreachable
-      :else              (emit-gap))))
+      :else              (vs.jit-wasm/emit-gap))))
 
 (defn w5-emit-literal [mb node]
   (let [kind (ir-lit-kind node)]
@@ -8277,17 +8277,17 @@
             neg (if (> n 1) (= (bit-and (frame-slot-int s 0) 255) 45) false)
             i0 (if neg 1 0)]
         (if (or (<= n i0) (> (- n i0) 15))
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (let [v (loop [i i0 acc 0.0]
                     (if (>= i n)
                       acc
-                      (let [b (bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right i 2) 0.0) 0))
+                      (let [b (bit-and (unsigned-bit-shift-right (frame-slot-int s (int (bit-shift-right i 2)))
                                                                  (* 8 (bit-and i 3))) 255)]
                         (if (and (>= b 48) (<= b 57))
                           (recur (inc i) (+ (* acc 10.0) (- b 48)))
-                          (emit-gap)))))]
+                          (vs.jit-wasm/emit-gap)))))]
             (do (vs.jit.wasm-builder/f64-const mb (if neg (- 0.0 v) v)) 0x7c))))
-      :else      (emit-gap))))                            ;; regex/bigint → gap
+      :else      (vs.jit-wasm/emit-gap))))                            ;; regex/bigint → gap
 
 ;; ── VALUE-position collection element / key / value (env-aware) ───────
 ;; The control-region analogue of w2-emit-elem / w2-emit-key (REGION collections), but
@@ -8330,7 +8330,7 @@
           ;; (an f64 on a collision slot) local-gets its box_f64 OFFSET, which is a slab value
           ;; block exactly like the host arm's above; conj takes it directly, no box.
           (= mt (w6-mt-host-f64)) :ok
-          :else       (emit-gap)))))                     ;; non-numeric runtime value → gap
+          :else       (vs.jit-wasm/emit-gap)))))                     ;; non-numeric runtime value → gap
   :ok)
 
 ;; w5-emit-coll-key — a map KEY / set ELEMENT: must ride box_key (the to-key
@@ -8344,7 +8344,7 @@
       (let [mt (w5-emit-typed mb item env)]
         (if (= mt 0x7f)
           (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 6))         ;; box_key_i32(val)
-          (emit-gap)))))
+          (vs.jit-wasm/emit-gap)))))
   :ok)
 
 ;; ── w5-emit-vector / -map / -set — VALUE-position constructors ────────
@@ -8366,7 +8366,7 @@
   ;; vec_create to call — the default base 0 names funcidx 2 = h.c0, and a bare `call 2` would leave invalid bytes.
   ;; It gaps instead; the wxc frame appends the coll ABI and marks its base, the plain w5 frame's base 0 is real.
   (if (and (host-call-abi mb) (= (coll-base mb) 0))
-    (emit-gap)
+    (vs.jit-wasm/emit-gap)
     (do
       ;; THE VECTOR LITERAL IN ONE CALL in the wxc frame (a host-call frame with a coll base): its d<n> by wext-d-funcidx
       (let [vn (if (host-call-abi mb) (w5-vlit-n node) 0)
@@ -8396,7 +8396,7 @@
   ;; w5-emit-coll-item), then ONE call by name, `zipmap(ks, vs)`, through u.d2. A map of literal keys keeps the
   ;; HAMT build below, byte for byte.
   (if (and (host-call-abi mb) (= (coll-base mb) 0))
-    (emit-gap)
+    (vs.jit-wasm/emit-gap)
     (if (and (host-call-abi mb)
              (let [n (map-count node)]
                (loop [i 0]
@@ -8445,7 +8445,7 @@
   ;; the element vector through the coll ABI (vec_create, vec_conj_off, each item by w5-emit-coll-item: a param, a
   ;; call, a literal) and makes ONE call by name, `set(vec)`, through u.d1 — wuni-emit-set's shape.
   (if (and (host-call-abi mb) (= (coll-base mb) 0))
-    (emit-gap)
+    (vs.jit-wasm/emit-gap)
     (if (host-call-abi mb)
       (let [cb (coll-base mb)]
         (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 0))              ;; vec_create → [vec]
@@ -8703,7 +8703,7 @@
 ;; mint rule off along lookup-value → var-or-fn-value → clo0 → clo-new)
 (defn w5-lookup-value-name? [nm]
   (let [cs [108 111 111 107 117 112 45 118 97 108 117 101]]   ;; l o o k u p - v a l u e
-    (and (= (count nm) 12)
+    (and (= (vs.core/byte-count nm) 12)
          (loop [i 0] (if (< i 12) (if (= (.charCodeAt nm i) (nth cs i)) (recur (inc i)) false) true)))))
 (defn w5-var-read-node? [a]
   (let [tk (ir-type-key a)]
@@ -9455,21 +9455,21 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-eq-emit-word-eq mb x env -791621423)               ;; INT32 box 0xd0d0d0d1 ?
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (vs.jit.wasm-builder/i32-const mb (wasm-intern-str "number"))
+    (vs.jit.wasm-builder/i32-const mb (vs.jit-wasm/wasm-intern-str "number"))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-eq-emit-word-eq mb x env -1684234958)              ;; STRING_LEAF 0x9b9c9d32 ?
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (vs.jit.wasm-builder/i32-const mb (wasm-intern-str "string"))
+    (vs.jit.wasm-builder/i32-const mb (vs.jit-wasm/wasm-intern-str "string"))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-eq-emit-word-eq mb x env -1414812757)              ;; BOOL_TRUE 0xabababab ?
     (w5-eq-emit-word-eq mb x env -2004318072)              ;; BOOL_FALSE 0x88888888 ?
     (vs.jit.wasm-builder/i32-or mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (vs.jit.wasm-builder/i32-const mb (wasm-intern-str "boolean"))
+    (vs.jit.wasm-builder/i32-const mb (vs.jit-wasm/wasm-intern-str "boolean"))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-eq-emit-word-eq mb x env -353703190)               ;; NIL 0xeaeaeaea ?
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (vs.jit.wasm-builder/i32-const mb (wasm-intern-str "object"))
+    (vs.jit.wasm-builder/i32-const mb (vs.jit-wasm/wasm-intern-str "object"))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-jstype-host-leg mb node env)                  ;; float/bigint/rope/… → host
     (vs.jit.wasm-builder/wasm-buffer-end mb)
@@ -10512,8 +10512,8 @@
       (and (= argc 1) (= cn "js-typeof")
            (uni-flag mb) (>= (-wcoff node) 0)
            (str-idem-arg? (call-arg node 0))
-           (>= (wasm-intern-str "number") 0) (>= (wasm-intern-str "string") 0)
-           (>= (wasm-intern-str "boolean") 0) (>= (wasm-intern-str "object") 0))
+           (>= (vs.jit-wasm/wasm-intern-str "number") 0) (>= (vs.jit-wasm/wasm-intern-str "string") 0)
+           (>= (vs.jit-wasm/wasm-intern-str "boolean") 0) (>= (vs.jit-wasm/wasm-intern-str "object") 0))
       (w5-emit-jstypeof mb node env)
       (and (= argc 1) (= cn "char-code-at-0")
            (uni-flag mb) (>= (-wcoff node) 0)
@@ -11676,7 +11676,7 @@
               (vs.jit.wasm-builder/wasm-buffer-end mb)
               (vs.jit.wasm-builder/wasm-buffer-call mb (boxbool-fi mb))   ;; box i32 0/1 → BOOL offset
               (w6-mt-host))
-          :else (emit-gap)))                          ;; non-host, non-raw → gap
+          :else (vs.jit-wasm/emit-gap)))                          ;; non-host, non-raw → gap
       ;; ── (quote-finite? f) — Number.isFinite, two grounded shapes ──
       ;; (x - x) == 0: finite x → 0 → true; ±Inf → Inf-Inf = NaN → NaN==0 false; NaN →
       ;; NaN-NaN = NaN → false. RAW-NUMERIC operand → emit x at f64 TWICE, f64.sub,
@@ -11724,7 +11724,7 @@
               (vs.jit.wasm-builder/wasm-buffer-end mb)
               (vs.jit.wasm-builder/wasm-buffer-call mb (boxbool-fi mb))   ;; box i32 0/1 → BOOL offset
               (w6-mt-host))
-          :else (emit-gap)))                          ;; non-host non-raw → gap
+          :else (vs.jit-wasm/emit-gap)))                          ;; non-host non-raw → gap
       :else (w5-emit-call-eq mb node env name cn))))
 
 ;; ── w5-emit-call chain link 9/10: str-eq, w3 =/not=/zero?/pos?/neg?, kernel/reader coreop, apply-fold ──
@@ -11816,7 +11816,7 @@
           (or (>= iidx 0) (= iidx -2))                      ;; the callee is a first-class fn VALUE → call_indirect
           (let [ti (arity-typeidx mb argc)]          ;; the structural (f64^argc)→f64 functype the framer pre-declared
             (if (< ti 0)
-              (emit-gap)                                  ;; no functype framed for this arity → gap
+              (vs.jit-wasm/emit-gap)                                  ;; no functype framed for this arity → gap
               (do
                 (loop [i 0]                                 ;; args at the uniform f64 ABI (pushed BEFORE the table index)
                   (when (< i argc)
@@ -11839,7 +11839,7 @@
             ;; (host primitive / sibling / core op) rides u.d{argc} with its bare name
             ;; interned, passed last. GATED on the host-call ABI; any other frame gaps.
             (if (not (host-call-abi mb))
-              (emit-gap)
+              (vs.jit-wasm/emit-gap)
               (cond
                 (or (= name "=") (= name "not="))
                 (if (= argc 2)
@@ -11848,7 +11848,7 @@
                       (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-eq))
                       (when (= name "not=") (vs.jit.wasm-builder/i32-eqz mb))
                       0x7f)
-                  (emit-gap))                            ;; (= a b c …) variadic → gap
+                  (vs.jit-wasm/emit-gap))                            ;; (= a b c …) variadic → gap
                 :else
                 (let [noff (callee-off node)       ;; callee bare-name STRING_LEAF offset (-1 = un-internable)
                       hf   (wext-d-funcidx argc)]          ;; the call-direct slot (-1 = >8 args)
@@ -11875,7 +11875,7 @@
                           (w6-emit-host-operand mb (call-arg node 0) env)
                           (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-applyval1))
                           (w6-mt-host))
-                      :else (emit-gap))
+                      :else (vs.jit-wasm/emit-gap))
                     (let [ts (w5-typed-site mb node env)        ;; THE TYPED CALL (U2 step 4 1d): u.t:<sig>, when typed
                           kv (if (nil? ts) (w5-kvlit-k node) 0)] ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
                       (cond
@@ -11946,9 +11946,9 @@
 (declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test
          w5-ident-test? w5-emit-ident-test w5-same-test? w5-emit-same-test)
 (defn w5-emit-test [mb test env]
-  (let [pm (rt-pos-enter mb test)
+  (let [pm (vs.jit-wasm/rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
-    (rt-pos-leave mb pm)
+    (vs.jit-wasm/rt-pos-leave mb pm)
     r))
 (defn w5-emit-test-node [mb test env]
   (cond
@@ -12253,7 +12253,7 @@
                              ;; (nil/false → 0, else 1), exactly the JS arm's `if`/`cond`.
                              (if (host-call-abi mb)
                                (do (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-truthy)) :ok)
-                               (emit-gap)))
+                               (vs.jit-wasm/emit-gap)))
       :else :ok)))
 
 (defn w5-emit-if-value [mb node env]
@@ -12271,7 +12271,7 @@
     (let [els (ir-if-else node)]
       (if (nil? els)
         (if (= rt 0x7c)
-          (emit-gap)
+          (vs.jit-wasm/emit-gap)
           (vs.jit.wasm-builder/i32-const mb 0))
         (w5-emit-as mb els env rt)))
     (vs.jit.wasm-builder/wasm-buffer-end mb)
@@ -12375,7 +12375,7 @@
                    ;; unresolved flood: 753 invalid modules, every loop-depth release).
                    ;; bit-or truncates through the coercion prelude, both box arms — the
                    ;; same form -acc-nth carries for its index.
-                   (let [sl (bit-or (- -20000000 k) 0)]
+                   (let [sl (int (- -20000000 k))]
                      (if (w5-hold-in? excl sl) acc (-vconj acc sl)))
                    acc)))
         acc))))
@@ -12700,7 +12700,7 @@
     ;; ET, the port gate's w21 window): let-scopes were 46.6 M of 70.2 M opens and 11.0 M of 12.8 M materializations
     (= (ir-type-key node) 0x4e4c4554) false
     (w5-sc-elide? node env) false
-    :else (if (w5-sc-room? mb env) true (if (w5-sc-on? mb env) (emit-gap) false))))
+    :else (if (w5-sc-room? mb env) true (if (w5-sc-on? mb env) (vs.jit-wasm/emit-gap) false))))
 ;; VS_RUNG=why: the first node w5-sc-pure? refuses under a loop (the same walk, the same envs), named — a call by its callee, a
 ;; memory arm whose operands are not all proven longs by `boxed-arm:<callee>`, any other node by its IR type key
 (declare w5-why-impure)
@@ -12760,7 +12760,7 @@
 ;; its inits or body hold a node w5-sc-pure? refuses in every env (w5-ci?: any call but a numeric or memory op, any node
 ;; kind it does not list); else the walk goes into it (its reads may run at our depth). Over-marking costs nothing at run
 ;; time (the open is one call either way) and only keeps a released value longer
-(defn w5-floor-row [] (wasm-intern-str "vs.core/rt-scope-open-mark"))
+(defn w5-floor-row [] (vs.jit-wasm/wasm-intern-str "vs.core/rt-scope-open-mark"))
 (defn w5-mem-op? [node] (let [op (w5-rung-op node)] (or (and (>= op 40) (<= op 45)) (and (>= op 50) (<= op 55)))))
 (defn w5-any-n? [f pred n] (loop [i 0] (if (< i n) (if (pred (f i)) true (recur (inc i))) false)))
 (defn w5-ci? [node]                                      ;; certainly impure: w5-sc-pure? refuses it in every env
@@ -13449,9 +13449,9 @@
 ;; ── the TAIL-position walk (recur → br; everything else → loop value) ──
 ;; the node's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
 (defn w5-emit-tail [mb node env rmt depth slots]
-  (let [pm (rt-pos-enter mb node)
+  (let [pm (vs.jit-wasm/rt-pos-enter mb node)
         r (w5-emit-tail-node mb node env rmt depth slots)]
-    (rt-pos-leave mb pm)
+    (vs.jit-wasm/rt-pos-leave mb pm)
     r))
 (defn w5-emit-tail-node [mb node env rmt depth slots]
   (let [tn (ir-type-key node)]
@@ -13589,12 +13589,12 @@
 ;; the bail value are the frame's two T1 locals (w5-t1-frame-env), declared by both framers through wuni-local-bytes.
 (defn w5-t1-remap-on [mb s carry]   ;; → the restore token: the index s read before, or -1 when the frame had no remap map
   (let [m0 (.-_slotRemap mb) old (windex mb s)]
-    (mb-set-remap mb (bit-or (+ s 0.0) 0) (bit-or (+ carry 0.0) 0))
+    (mb-set-remap mb (int s) (int carry))
     (if (vs.jit.wasm-builder/-wasm-buffer-absent? m0) -1 old)))
 (defn w5-t1-remap-off [mb s tok]
   (if (< tok 0)
     (when (.-_wbSlab mb) (frame-set-slot-offset mb 39 nil))
-    (mb-set-remap mb (bit-or (+ s 0.0) 0) (bit-or (+ tok 0.0) 0)))
+    (mb-set-remap mb (int s) (int tok)))
   nil)
 ;; no fn / letfn / try under n, and no let or loop under it binding slot s (the walk of w7i-max-bind-slot, by index)
 (defn w5-t1-clean? [n s]
@@ -13776,7 +13776,7 @@
         t (w5-mmap-scratch mb)
         noff (-wcoff node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (vs.jit.wasm-builder/local-get mb carry)
         (let [tp (w5-emit-door-x mb (call-arg node (w5-t1-x-idx node (w5-t1-slot-j env j))) env 0x7c t)]   ;; U2 step 5b
@@ -13805,7 +13805,7 @@
         t (w5-mmap-scratch mb)
         noff (-wcoff node)]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (vs.jit.wasm-builder/local-get mb carry)
         (let [tp (w5-emit-door-x mb (call-arg node (w5-t1-x-idx node (w5-t1-slot-j env j))) env 0x7e t)]   ;; U2 step 5b
@@ -14013,7 +14013,7 @@
 ;; EXPRESSION position has no structured target at all. So this stub is correct:
 ;; recur emits through its structured entries, never a bare emitNode dispatch.
 (defn emit-wat-recur [mb node pos]
-  (emit-gap))
+  (vs.jit-wasm/emit-gap))
 
 ;; ══ REGION host — errors & host (W27-6) ══════════════════════════════
 ;; emit-wat-throw / -try / -catch (errors) + emit-wat-new / -interop /
@@ -14112,9 +14112,9 @@
 ;; w6 walk owns. So these gap in per-node dispatch exactly as emit-wat-fn /
 ;; emit-wat-recur do (the real entry is w6-module-for); the JS arm
 ;; evaluates each value-correctly under the per-form fallback.
-(defn emit-wat-throw [mb node pos] (emit-gap))   ;; reached uncaught → w6-module-for traps it
-(defn emit-wat-try   [mb node pos] (emit-gap))   ;; real entry = w6-module-for
-(defn emit-wat-catch [mb node pos] (emit-gap))   ;; a catch is only meaningful inside a try
+(defn emit-wat-throw [mb node pos] (vs.jit-wasm/emit-gap))   ;; reached uncaught → w6-module-for traps it
+(defn emit-wat-try   [mb node pos] (vs.jit-wasm/emit-gap))   ;; real entry = w6-module-for
+(defn emit-wat-catch [mb node pos] (vs.jit-wasm/emit-gap))   ;; a catch is only meaningful inside a try
 
 ;; ── emit-wat-new / -interop (per-node dispatch) → GAP; real entry = the
 ;;    VALUE walk (w5-emit-typed IRInterop/IRNew arms) under an IMPORT-BEARING
@@ -14130,10 +14130,10 @@
 ;; frame, so it correctly gaps.
 ;;   * js-await — `(await x)` needs the JS async runtime. → genuine host-only gap.
 ;;   * js*      — raw JS template substitution — JS source, no wasm. → host-only gap.
-(defn emit-wat-new       [mb node pos] (emit-gap))   ;; real entry = w5-emit-typed IRNew arm under whost-module-for
-(defn emit-wat-interop   [mb node pos] (emit-gap))   ;; real entry = w5-emit-typed IRInterop arm under whost-module-for
-(defn emit-wat-js-await  [mb node pos] (emit-gap))   ;; DISPOSITION host-only: (await x) needs the JS async runtime — no wasm lowering
-(defn emit-wat-js-star   [mb node pos] (emit-gap))   ;; DISPOSITION host-only: js* is raw JS source substitution — JS text, not wasm
+(defn emit-wat-new       [mb node pos] (vs.jit-wasm/emit-gap))   ;; real entry = w5-emit-typed IRNew arm under whost-module-for
+(defn emit-wat-interop   [mb node pos] (vs.jit-wasm/emit-gap))   ;; real entry = w5-emit-typed IRInterop arm under whost-module-for
+(defn emit-wat-js-await  [mb node pos] (vs.jit-wasm/emit-gap))   ;; DISPOSITION host-only: (await x) needs the JS async runtime — no wasm lowering
+(defn emit-wat-js-star   [mb node pos] (vs.jit-wasm/emit-gap))   ;; DISPOSITION host-only: js* is raw JS source substitution — JS text, not wasm
 
 ;; ══ REGION host — host-interop ABI ═══════════════════════════════════════
 ;; The import-bearing lowering for IRInterop (`(.m x args)` method call, `(.-p x)`
@@ -14285,7 +14285,7 @@
         (= mt 0x7c) (do (if (uni-flag mb)
                           (w5-emit-box-num-runtime mb)
                           (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-f64))) :ok)   ;; raw f64 → box
-        :else       (emit-gap)))))               ;; non-offset, non-scalar operand → JS arm
+        :else       (vs.jit-wasm/emit-gap)))))               ;; non-offset, non-scalar operand → JS arm
 (defn w6-emit-host-operand [mb node env] (w6-emit-host-operand-c mb node env true))
 
 ;; IRInterop → a `host/*` import call. kind 1 = property get (host.ig); kind 0 =
@@ -14315,7 +14315,7 @@
                  (host-call-abi mb) (wext-d-funcidx n)
                  :else -1)]
     (if (< fi 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (do
         (w6-emit-host-operand mb (ir-interop-target node) env)    ;; the target
         (vs.jit.wasm-builder/i32-const mb noff)                   ;; the method's name, as a string value
@@ -14323,7 +14323,7 @@
           (when (< i argc)
             (w6-emit-host-operand mb (interop-arg node i) env)
             (recur (inc i))))
-        (w5-emit-dcall mb (wasm-intern-str (cond (= argc 3) "vs.core/-host-method-call-3"
+        (w5-emit-dcall mb (vs.jit-wasm/wasm-intern-str (cond (= argc 3) "vs.core/-host-method-call-3"
                                                  (= argc 4) "vs.core/-host-method-call-4"
                                                  (= argc 5) "vs.core/-host-method-call-5"
                                                  :else      "vs.core/-host-method-call-6"))
@@ -14373,7 +14373,7 @@
 
 (defn w6-emit-interop [mb node env]
   (if (not (host-abi mb))
-    (emit-gap)                                   ;; not an import-bearing host frame → JS arm
+    (vs.jit-wasm/emit-gap)                                   ;; not an import-bearing host frame → JS arm
     (cond
       (and (uni-flag mb) (>= (uni-map-kind node) 0))
       (w6-emit-uni-map mb node env)                ;; (.map arr (fn [p] …)) → host map-trampoline
@@ -14386,7 +14386,7 @@
       :else
     (let [noff (-w6noff node)]            ;; STRING_LEAF offset of the bare name (-1 if un-internable)
       (if (< noff 0)
-        (emit-gap)
+        (vs.jit-wasm/emit-gap)
         ;; ── js/$.<method>(args) → NAMED host call u.d<argc>(args, "<method>") ──
         ;; The interop target `js/$` IS the `$` runtime the JS emitter hands every
         ;; module; `$.<method>` is a runtime method. So a method call ON js/$ is
@@ -14400,7 +14400,7 @@
                  (interop-target-is-runtime node))
           (let [argc (interop-argc node)]
             (if (> argc 4)
-              (emit-gap)                          ;; >4 args: this arm routes argc ≤ 4 only (u.d0..d4)
+              (vs.jit-wasm/emit-gap)                          ;; >4 args: this arm routes argc ≤ 4 only (u.d0..d4)
               (do
                 (loop [i 0]
                   (when (< i argc)
@@ -14442,7 +14442,7 @@
 ;; traps in to-val and falls to the JS arm (the honest execution disposition).
 (defn w6-emit-new [mb node env]
   (if (not (host-abi mb))
-    (emit-gap)
+    (vs.jit-wasm/emit-gap)
     (let [coff (-w6co node)
           argc (new-argc node)]
       (if (or (< coff 0) (> argc 2))
@@ -14451,7 +14451,7 @@
         ;; `unreachable` traps loudly if reached and lets the member emit. More than two ctor args gap.
         (if (< coff 0)
           (do (vs.jit.wasm-builder/wasm-buffer-byte mb 0x00) (w6-mt-host))       ;; unreachable; the value slot's host mt
-          (emit-gap))
+          (vs.jit-wasm/emit-gap))
         (do
           (vs.jit.wasm-builder/i32-const mb coff)
           (loop [i 0]
@@ -14535,7 +14535,7 @@
               (if (and (< sslot 0) (>= soff 0)
                        (or (= sslot (uni-self-slot mb)) (= 0 (uni-self-slot mb))))
                 (vs.jit.wasm-builder/i32-const mb soff)
-                (emit-gap)))))
+                (vs.jit-wasm/emit-gap)))))
         (if (= k 2)
           (do (vs.jit.wasm-builder/i32-const mb (uni-map-field-off node))  ;; field name offset
               (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-mapprop)))
@@ -14557,7 +14557,7 @@
         (if (and (< sslot 0) (>= soff 0)                             ;; wic frame (self-slot 0) trusts soff; standalone keeps the match
                  (or (= sslot (uni-self-slot mb)) (= 0 (uni-self-slot mb))))
           (vs.jit.wasm-builder/i32-const mb soff)                    ;; pre = the def self-name
-          (emit-gap)))))
+          (vs.jit-wasm/emit-gap)))))
   (w6-emit-host-operand mb (uni-reduce-init node) env)           ;; init → offset
   (vs.jit.wasm-builder/wasm-buffer-call mb (uni-r1-fi mb))
   (w6-mt-host))
@@ -14602,7 +14602,7 @@
         (if (and (< sslot 0) (>= soff 0)                             ;; wic frame (self-slot 0) trusts soff; standalone keeps the match
                  (or (= sslot (uni-self-slot mb)) (= 0 (uni-self-slot mb))))
           (vs.jit.wasm-builder/i32-const mb soff)
-          (emit-gap)))))
+          (vs.jit-wasm/emit-gap)))))
   (vs.jit.wasm-builder/i32-const mb (uni-arrmap-elempos node))   ;; element arg position
   (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))                        ;; capsVec = vec_create
   (let [nc (uni-arrmap-ncaps node)]
@@ -14631,7 +14631,7 @@
              (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item node i)) false (recur (inc i))) true)))
       n
       0)))
-(defn w5-vlit-off [] (wasm-intern-str "vs.core/rt-vec-lit"))   ;; -1: not internable → the chain
+(defn w5-vlit-off [] (vs.jit-wasm/wasm-intern-str "vs.core/rt-vec-lit"))   ;; -1: not internable → the chain
 (defn w5-vlit-ufi [n]                                   ;; the uni frame's u.d<n>
   (cond (= n 1) (wu-fi-d1) (= n 2) (wu-fi-d2) (= n 3) (wu-fi-d3) (= n 4) (wu-fi-d4) (= n 5) (wu-fi-d5) :else (wu-fi-d6)))
 ;; the n items, each as a slab offset, then the name leaf noff and the frame's d<n> (fi) → [vecOff]
@@ -14747,9 +14747,9 @@
       (w6-emit-host-operand mb (call-arg node (+ i j)) env)
       (recur (inc j)))))
 (defn w5-emit-str-runs [mb node env noff argc w]
-  (let [cat (wasm-intern-str "vs.core/rt-scat")]
+  (let [cat (vs.jit-wasm/wasm-intern-str "vs.core/rt-scat")]
     (if (< cat 0)
-      (emit-gap)                                        ;; an un-internable join name → a gap, never a wrong module
+      (vs.jit-wasm/emit-gap)                                        ;; an un-internable join name → a gap, never a wrong module
       (do
         (loop [i 0]
           (when (< i argc)
@@ -14823,7 +14823,7 @@
 (defn -w5-objasg-off [node]                                   ;; "<callee ns>/object-assign" interned; -1 = not
   (let [nm0  (uni-callee-name node)
         tail (w7i-tail-after-slash nm0)]
-    (wasm-intern-str (str (subs nm0 0 (- (-vcount nm0) (-vcount tail))) "object-assign"))))
+    (vs.jit-wasm/wasm-intern-str (str (vs.core/byte-subs nm0 0 (- (vs.core/byte-count nm0) (vs.core/byte-count tail))) "object-assign"))))
 ;; fi1 / fi2 / fi3: the frame's 1- / 2- / 3-operand call-direct slots (u.d1-d3 in the uni and the wext frame),
 ;; each (operand offsets…, nameOff) → offset
 (defn w5-emit-jsobj-fold [mb node env noff fi1 fi2 fi3]
@@ -14840,7 +14840,7 @@
         (w6-mt-host))
       (let [aoff (-w5-objasg-off node)]
         (if (< aoff 0)
-          (emit-gap)                                         ;; un-internable name → the prior gap
+          (vs.jit-wasm/emit-gap)                                         ;; un-internable name → the prior gap
           (do
             (w6-emit-host-operand mb (call-arg node 0) env)    ;; (js-obj k1 v1) — each name after its args,
             (w6-emit-host-operand mb (call-arg node 1) env)    ;; so no objAssign name is pushed ahead
@@ -14872,12 +14872,12 @@
 ;; vec_create, vec_conj_off and u.d1 funcidx.
 (defn w5-spread-off [node argc]                                ;; the site's name leaf "S &N", -1 when un-internable
   (let [nm (uni-callee-name node)]
-    (if (= nm "") -1 (wasm-intern-str (str nm " &" argc)))))
+    (if (= nm "") -1 (vs.jit-wasm/wasm-intern-str (str nm " &" argc)))))
 (defn w5-emit-spread [mb node env vc vj d1]
   (let [argc (ir-call-argc node)
         soff (w5-spread-off node argc)]
     (if (< soff 0)
-      (emit-gap)                                               ;; no static name → the prior gap
+      (vs.jit-wasm/emit-gap)                                               ;; no static name → the prior gap
       (do
         (vs.jit.wasm-builder/wasm-buffer-call mb vc)           ;; vec_create → [vec]
         (loop [i 0]
@@ -16275,7 +16275,7 @@
           (w5-anode-push-fv mb (call-arg node 1) env)    ;; arities FORM_VEC (built by vs--form-vec)
           (w5-anode-push-i32n  mb (call-arg node 2) env) ;; selfSlot (i32n, nil-safe via k.uz)
           (vs.jit.wasm-builder/wasm-buffer-call mb (+ (fn-ctor-fi mb) 2)) (w6-mt-host))  ;; k.fnm = fncbase+2
-      :else (emit-gap))))                    ;; unreachable (callee? gated) — defensive
+      :else (vs.jit-wasm/emit-gap))))                    ;; unreachable (callee? gated) — defensive
 
 ;; emit a host operand normalized through the box_i32-of-offset guard (+0
 ;; word == INT32 CID low word 0xd0d0d0d1 → @+16 payload, else raw), as
@@ -16323,9 +16323,9 @@
        (= (ir-type-key (call-arg node 1)) 0x4e4c4f43)
        (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
 (defn w5-emit-str2-long [mb node env]
-  (let [noff (wasm-intern-str "vs.core/rt-str2-door-l")]
+  (let [noff (vs.jit-wasm/wasm-intern-str "vs.core/rt-str2-door-l")]
     (if (< noff 0)
-      (emit-gap)
+      (vs.jit-wasm/emit-gap)
       (let [s (w5-rung-s mb 0)]
         (w6-emit-host-operand mb (call-arg node 0) env)                                   ;; a
         (w5-emit-rung mb (call-arg node 1) env 0xF2)                                      ;; n, an i64
@@ -16363,7 +16363,7 @@
               (recur (inc i))))
           (vs.jit.wasm-builder/wasm-buffer-call mb (+ (wcall-fi mb) argc))         ;; u.W<argc>: base+argc
           (w6-mt-host))
-        (emit-gap))                                  ;; >3 args / no u.W import → gap
+        (vs.jit-wasm/emit-gap))                                  ;; >3 args / no u.W import → gap
       ;; THE STR DOOR'S RAW LONG: the door's number a rung long, its two words raw to vs.core/rt-str2-door-l (above)
       (w5-str2-long? node env)
       (w5-emit-str2-long mb node env)
@@ -16535,8 +16535,17 @@
           ;; EXCEPT a value the emitter KNOWS is a raw number (its static machine type, w5-value-mt, is i32: bitwise /
           ;; compare / frame-slot-int results, i32 locals): a word with no custody, stored plain — no leg call per word,
           ;; and a number that equals a live block's offset does not hold that block (U1.1)
-          (if (and (= cname "frame-set-slot-int") (= (w5-value-mt (call-arg node 2) env) 0x7f))
+          ;; A RUNG LONG too (type-system unit N, L2): `(int x)` of a long is a long in the one model (ops 32 and 33 type it
+          ;; 0xF2), so the corpus's `(frame-set-slot-int d i (int n))` hands the store an i64 the rung keeps unboxed. Its
+          ;; low word is the slot's int, the JVM's `(int n)` for an n in range (`i32.wrap_i64`), stored plain with no leg
+          ;; call. A number has no custody, so this is the 0x7f arm's case (coordinator ruling, 2026-12-12 4:28 AM ET)
+          (cond
+            (and (= cname "frame-set-slot-int") (= (w5-value-mt (call-arg node 2) env) 0x7f))
             (w5-emit-as mb (call-arg node 2) env 0x7f)                          ;; [abs, addr, n]
+            (and (= cname "frame-set-slot-int") (= (w5-rung-mt (call-arg node 2) env) 0xF2))
+            (do (w5-emit-as mb (call-arg node 2) env 0xF2)                      ;; [abs, addr, n:i64]
+                (w5-op mb 0xa7))                                                ;; [abs, addr, n]  i32.wrap_i64
+            :else
             (do
               (vs.jit.wasm-builder/local-get mb th)                             ;; [abs, addr, abs]
               ;; the old value goes as 0: the store holds new and never lets old go. A frame's slot may hold a value the
@@ -16952,7 +16961,7 @@
 ;; the boxed-float boundary). i32 is never tagged → the i32 slice is exact.
 (defn w6-emit-try-value [mb node env]
   (if (= (w6-value-mt node env) 0x7c)
-    (emit-gap)                                   ;; f64 result → tagFloat fence
+    (vs.jit-wasm/emit-gap)                                   ;; f64 result → tagFloat fence
     (w6-emit-try-value-i32 mb node env)))
 (defn w6-emit-try-value-i32 [mb node env]
   (let [body      (ir-try-body node)
@@ -16985,7 +16994,7 @@
         t)
       ;; (4) conditional / nested-control throw → the RUNTIME check-and-branch
       ;; (needs block+br depth into the control-region walk, or the slab tag) → gap.
-      :else (emit-gap))))
+      :else (vs.jit-wasm/emit-gap))))
 
 ;; ── locals for the frame (catch bindings + control-region locals, recursively) ──
 ;; w5-collect-pairs does NOT descend IRTry/IRThrow/IRCatch, so this walks
@@ -17044,7 +17053,7 @@
       ;; try root → frame ()→T with all (catch + body) locals, emit the value
       (= tn 0x4e545259)
       (let [t (w6-value-mt node (w5-env-empty))]
-        (when (= t 0x7c) (emit-gap))             ;; f64 result → tagFloat fence (pre-frame)
+        (when (= t 0x7c) (vs.jit-wasm/emit-gap))             ;; f64 result → tagFloat fence (pre-frame)
         (let [lb (w6-local-bytes node)]
           (vs.jit.wasm-builder/header mb)
           (vs.jit.wasm-builder/type-section-void mb t)
@@ -17054,7 +17063,7 @@
             (w6-emit-try-value mb node (w5-env-empty))
             (vs.jit.wasm-builder/code-end mb positions))
           :emitted))
-      :else (emit-gap))))
+      :else (vs.jit-wasm/emit-gap))))
 
 ;; ══ REGION numbers — numeric typing & unboxed ABI ═════════════════════
 ;;
@@ -17721,7 +17730,7 @@
   (let [np (-vcount pairs)]
     (loop [i 0 m -1] (if (< i np) (recur (inc i) (let [sl (-vnth (-vnth pairs i) 0)] (if (> sl m) sl m))) m))))
 (defn w5-check-declared [body pairs]
-  (if (> (w7i-max-bind-slot body) (w5-pairs-max-slot pairs)) (emit-gap) pairs))
+  (if (> (w7i-max-bind-slot body) (w5-pairs-max-slot pairs)) (vs.jit-wasm/emit-gap) pairs))
 
 ;; ── walk 1: does the tree reference the self slot `s`? (-w4Refs) ──────
 ;; An IRLocal at slot s is the hit; every other node recurses through its ref
@@ -17931,10 +17940,10 @@
 ;; is wired) — both already this module's own vocabulary, so these rows carry
 ;; no new crossing.
 (defn w7i-tail-after-slash [nm]                            ;; nm.slice(nm.lastIndexOf('/') + 1)
-  (subs nm (+ (.lastIndexOf nm "/") 1)))
+  (vs.core/byte-subs nm (+ (.lastIndexOf nm "/") 1)))
 (defn callee-off-sym [node]
   (let [nm (-wsrn node)]
-    (if (= nm "") -1 (wasm-intern-str nm))))
+    (if (= nm "") -1 (vs.jit-wasm/wasm-intern-str nm))))
 (defn interop-target-is-runtime [node]
   (= (-wsrn (ir-get node "target")) "js/$"))
 ;; the bare callee name of an external IRCall → STRING_LEAF offset, or -1.
@@ -17949,14 +17958,14 @@
     (if (= nm0 "")
       -1
       (let [tail (w7i-tail-after-slash nm0)
-            head (subs nm0 0 (- (-vcount nm0) (-vcount tail)))
+            head (vs.core/byte-subs nm0 0 (- (vs.core/byte-count nm0) (vs.core/byte-count tail)))
             nm (cond
                  (= tail "polymorphic-count")            (str head "js-length")
                  (or (= tail "polymorphic-nth")
                      (= tail "form-nth"))   (str head "js-nth")
                  (= tail "jit-lookup-string") "vs.ir/vs-lookup-string"
                  :else                          nm0)]
-        (wasm-intern-str nm)))))
+        (vs.jit-wasm/wasm-intern-str nm)))))
 ;; is this IRCall an EXTERNAL call (the host-call arm lowers it to u.d{argc})?
 ;; A static IRSymRef callee of ANY argc, and neither the full name nor its
 ;; post-slash tail is one of the w5 scalar ops (those lower inline).
@@ -18127,7 +18136,7 @@
   ;; bytes) and is unreachable during a real emit, where the ctx is always
   ;; wired (measured: interning is LIVE there, with real offsets).
   (let [off (-w6noff node)]
-    (if (< off 0) false (= off (wasm-intern-str name)))))
+    (if (< off 0) false (= off (vs.jit-wasm/wasm-intern-str name)))))
 
 (defn w7i-wu-reduce [node]
   (if (not (= (ir-interop-kind node) 0))
@@ -18317,11 +18326,11 @@
 (defn uni-reduce-kind [node] (if (nil? (w7i-wu-reduce node)) -1 1))
 (defn uni-reduce-reducer-off [node]
   (let [r (w7i-wu-reduce node)]
-    (if (nil? r) -1 (wasm-intern-str (w7i-rd-reducer r)))))
+    (if (nil? r) -1 (vs.jit-wasm/wasm-intern-str (w7i-rd-reducer r)))))
 (defn uni-reduce-pre-off [node]
   (let [r (w7i-wu-reduce node)]
     (if (nil? r) -1
-      (if (w7i-rd-pre-self r) -1 (wasm-intern-str (w7i-rd-pre-name r))))))
+      (if (w7i-rd-pre-self r) -1 (vs.jit-wasm/wasm-intern-str (w7i-rd-pre-name r))))))
 (defn uni-reduce-pre-slot [node]
   (let [r (w7i-wu-reduce node)]
     (if (nil? r) 0 (if (w7i-rd-pre-self r) (w7i-rd-pre-slot r) 0))))
@@ -18329,7 +18338,7 @@
 (defn uni-mcn-kind [node] (if (nil? (w7i-wu-mcn node)) -1 1))
 (defn uni-mcn-gname-off [node]
   (let [m (w7i-wu-mcn node)]
-    (if (nil? m) -1 (wasm-intern-str (w7i-mc-gname m)))))
+    (if (nil? m) -1 (vs.jit-wasm/wasm-intern-str (w7i-mc-gname m)))))
 (defn uni-mcn-elempos [node]
   (let [m (w7i-wu-mcn node)] (if (nil? m) -1 (w7i-mc-elempos m))))
 (defn uni-mcn-ncaps [node]
@@ -18356,7 +18365,7 @@
 (defn uni-arrmap-gname-off [node]
   (let [m (w7i-wu-arrmap node)]
     (if (nil? m) -1
-      (let [g (w7i-am-gname m)] (if (nil? g) -1 (wasm-intern-str g))))))
+      (let [g (w7i-am-gname m)] (if (nil? g) -1 (vs.jit-wasm/wasm-intern-str g))))))
 (defn uni-arrmap-elempos [node]
   (let [m (w7i-wu-arrmap node)] (if (nil? m) -1 (w7i-am-elempos m))))
 (defn uni-arrmap-ncaps [node]
@@ -18525,7 +18534,7 @@
   (let [v (-ir-slab-unbox-form vec0)]
     (if (-ir-slab-list? v)
       (if (and (>= i 0) (< i (frame-count v)))
-        (let [x (frame-slot-offset v (bit-or (+ i 0.0) 0))] (if (= 0 x) nil x))   ;; the index form of -acc-nth (gen-1's one-arm frame-read unbox)
+        (let [x (frame-slot-offset v (int i))] (if (= 0 x) nil x))   ;; the index form of -acc-nth (gen-1's one-arm frame-read unbox)
         nil)
       nil)))
 (defn -ir-slab-count [vec0]
@@ -18574,7 +18583,7 @@
     (frame-set-slot-int st 3 (bit-and t3 65535))
     st))
 (defn -cid-i32 [st v]                                    ;; an i32 as its four little-endian bytes (nil reads 0)
-  (let [w (if (nil? v) 0 (bit-or v 0))]
+  (let [w (if (nil? v) 0 (int v))]
     (-cid-byte (-cid-byte (-cid-byte (-cid-byte st (bit-and w 255))
                                      (bit-and (unsigned-bit-shift-right w 8) 255))
                           (bit-and (unsigned-bit-shift-right w 16) 255))
@@ -18587,7 +18596,7 @@
     (-cid-i32 (-cid-i32 st (frame-slot-int x -6)) n)
     (loop [k 0]
       (when (< (* k 4) n)
-        (let [w (frame-slot-int x (bit-or (+ k 0.0) 0))
+        (let [w (frame-slot-int x (int k))
               m (- n (* k 4))]
           (-cid-byte st (bit-and w 255))
           (when (> m 1) (-cid-byte st (bit-and (unsigned-bit-shift-right w 8) 255)))
@@ -18610,7 +18619,7 @@
     (-cid-i32 hash id)
     (if (-cid-leaf? id) (-cid-leaf hash id) (-cid-i32 hash (frame-slot-int id -6)))))
 (defn -u37-hash-i32-field [hash node fname] (-cid-i32 hash (ir-get node fname)))
-(defn -u37-hash-intern-field [hash node fname] (-u37-hash-name hash (bit-or (ir-get node fname) 0)))
+(defn -u37-hash-intern-field [hash node fname] (-u37-hash-name hash (let [v (ir-get node fname)] (if (nil? v) 0 (int v)))))
 ;; a 'ref' slot's word, unboxed: nil for 0 or a NIL box · the INT32 box's payload when that is a list form or a node
 ;; block · else the word itself (a foreign block included)
 (defn -u37-off? [hash x]                                 ;; non-nil and non-zero — NO numeric compare on an untyped word: the emitter
@@ -18638,7 +18647,7 @@
   (-u37-form-block? c))                                     ;; that dies); every FORM tag; any other class goes to -u37-ref-other
 (defn -u37-ref-other [hash w]                           ;; a ref / element the walk does not frame: a number by its text (a boxed
   (cond                                                  ;; number in quoted data — tested FIRST: a frame read through a box's base
-    (number? w) (-cid-leaf (-cid-byte hash 5) (wasm-intern-str (str w)))   ;; reads at its payload), a leaf by its bytes, else its
+    (number? w) (-cid-leaf (-cid-byte hash 5) (vs.jit-wasm/wasm-intern-str (str w)))   ;; reads at its payload), a leaf by its bytes, else its
     (-cid-leaf? w) (-cid-leaf (-cid-byte hash 4) w)      ;; type word — never its address; the cid answers for every class, with no gap
     :else (-cid-i32 (-cid-byte hash 6) (frame-slot-int w -6))))
 (declare -u37-hash-flat-node)
@@ -18648,8 +18657,8 @@
     (loop [i 0 acc h1]
       (if (< i n)
         (recur (inc i) (let [a1 (-cid-byte acc 1)
-                             raw (frame-slot-int c (bit-or (+ i 0.0) 0))
-                             ch (frame-slot-offset c (bit-or (+ i 0.0) 0))]
+                             raw (frame-slot-int c (int i))
+                             ch (frame-slot-offset c (int i))]
                          (cond
                            (< raw 65536) (-cid-i32 a1 raw)                        ;; 0 / a raw immediate (a negative self slot included)
                            (number? ch) (-u37-ref-other a1 ch)                    ;; a boxed number: before any frame read through it
@@ -18697,7 +18706,7 @@
                         h2 (-u37-hash-ref-field h1 node "template")
                         h3 (-u37-hash-ref-field h2 node "args")] h3)   ;; IRJsStar 71
       (= tk 0x4e4c4954) (let [h1 (-cid-byte hash 72)
-                        kind (bit-or (ir-get node "kind") 0)
+                        kind (int (ir-get node "kind"))
                         h2 (if (-u37-lit-intern-kind? kind) (-u37-hash-intern-field h1 node "value") (-u37-hash-i32-field h1 node "value"))
                         h3 (-u37-hash-i32-field h2 node "kind")
                         h4 (-u37-hash-i32-field h3 node "valueHi")] h4)   ;; IRLiteral 72
@@ -18756,7 +18765,7 @@
                         h3 (-u37-hash-ref-field h2 node "body")] h3)   ;; IRLetfn 89
       :else hash)))
 (defn -u37-intern-cid-slab [node]
-  (wasm-intern-str (-cid-hex (-u37-hash-flat-node (-cid-new) node))))
+  (vs.jit-wasm/wasm-intern-str (-cid-hex (-u37-hash-flat-node (-cid-new) node))))
 (defn intern-closure-cid [node] (-u37-intern-cid-slab node))
 ;;
 ;; uni-self-name-off: runtime_abi.vs def-module-for stamps the def's nameId — the name's canonical STRING_LEAF
@@ -18838,8 +18847,8 @@
 ;; can execute it directly
 (defn -u5-strip-dot [nm]                              ;; the interop name's ".-" / "." sigil strip
   (cond
-    (= (subs nm 0 2) ".-") (subs nm 2)
-    (= (subs nm 0 1) ".")  (subs nm 1)
+    (= (vs.core/byte-subs nm 0 2) ".-") (vs.core/byte-subs nm 2)
+    (= (vs.core/byte-subs nm 0 1) ".")  (vs.core/byte-subs nm 1)
     :else                  nm))
 (defn -u5-callee-off-name [nm]                        ;; the one callee-name rewrite
   (if (= (w7i-tail-after-slash nm) "jit-lookup-string") "vs.ir/vs-lookup-string" nm))
@@ -18870,18 +18879,18 @@
 ;; call-core-name: the CORE name of an IRCall's callee, '' otherwise
 (defn -u5-core-name [node]
   (let [nm (-wsrn (ir-get node "fn"))]
-    (if (= nm "") "" (if (core-name? nm) nm ""))))
+    (if (= nm "") "" (if (vs.jit-wasm/core-name? nm) nm ""))))
 ;; uni-callee-off: the callee name's interned offset, -1 otherwise (the intern IS the table,
 ;; so an id either resolves or is not a string).
 (defn -wcoff [node]
   (let [nm (-wsrn (ir-get node "fn"))]
-    (if (= nm "") -1 (wasm-intern-str (-u5-callee-off-name nm)))))
+    (if (= nm "") -1 (vs.jit-wasm/wasm-intern-str (-u5-callee-off-name nm)))))
 ;; interop-name-off: the node's nameId with a leading ".-" or "." stripped, interned; -1 when
 ;; nameId does not resolve. `(subs nm 0 2)` on a 1-char name answers the whole name, which
 ;; is never ".-".
 (defn -w6noff [node]
   (let [nm (-u5-strget (ir-get node "nameId"))]
-    (if (nil? nm) -1 (wasm-intern-str (-u5-strip-dot nm)))))
+    (if (nil? nm) -1 (vs.jit-wasm/wasm-intern-str (-u5-strip-dot nm)))))
 ;; intern-str: the literal's string, interned. kind 5 (a symbol id) misses to
 ;; ":unknown", kind 4 (a string id) to ''.
 ;; a literal's LEAF text (UP1 A1 — keywords, chars and strings are distinct types), program-runtime.wat $lit_mark's
@@ -18894,7 +18903,7 @@
     (if (= k 10)
       (str "\u0004" s)
       (if (= k 4)
-        (if (> (count s) 0)
+        (if (> (vs.core/byte-count s) 0)
           ;; the byte test is a runtime row, not `.charCodeAt`: generation 1 is compiled by the frozen pair, which lowers
           ;; an interop method call to an h.c import, and the chain's DROP_HC rule drops such a member to the pair's
           ;; body — a new member has none (MEASURED: the first slice-1 bake's gen1 tripped `vs.jit-wasm/-w1-lit-mark`)
@@ -18912,9 +18921,9 @@
     ;; a 0x01-led kind-4 literal is marked only as a TEXT (QTXT, valueHi 2: program_runtime.vs $irlitstr read the TXT1
     ;; word before interning); a symbol (QSYM, $irlitq) or a private 0x01 leaf (0x01"va"+name) is a name, never marked, so
     ;; the linked program's leg!intern interns it back, not a fresh TXT1 leaf
-    (if (and (= k 4) (not (= (ir-get node "valueHi") 2)) (not (nil? s)) (> (count s) 0) (vs.core/rt-str-byte? s 0 1))
-      (wasm-intern-str s)
-      (wasm-intern-str (-w1-lit-mark k s)))))
+    (if (and (= k 4) (not (= (ir-get node "valueHi") 2)) (not (nil? s)) (> (vs.core/byte-count s) 0) (vs.core/rt-str-byte? s 0 1))
+      (vs.jit-wasm/wasm-intern-str s)
+      (vs.jit-wasm/wasm-intern-str (-w1-lit-mark k s)))))
 ;; ir-get-field: the field offset an ir-get call names -- 24 "internId" ("args" is not folded: see -u5-irget-field-for)
 (defn -wirgf [node]
   (let [args (ir-get node "args")]
@@ -18982,7 +18991,7 @@
 ;; the mb multi-arity frame reads — plain property reads, no dict
 (defn multi-maxarity [mb]
   (if (if (nil? mb) false (.-_multiArity mb))
-    (bit-or (.-_multiMaxArity mb) 0)
+    (int (.-_multiMaxArity mb))
     -1))
 
 ;; the per-funcidx multi-arity max. `_funcMultiMax` is a
@@ -18991,10 +19000,10 @@
 ;; IS `hasOwn` on it — the six mb dict readers' former key-present test.
 (defn func-multimax [mb funcidx]
   (let [m (if (nil? mb) nil (.-_funcMultiMax mb))
-        k (bit-or funcidx 0)]
+        k (int funcidx)]
     (if (if (nil? m) true (nil? (aget m k)))
       -1
-      (bit-or (aget m k) 0))))
+      (int (aget m k)))))
 
 ;; the i-th captured OUTER slot of an IRFn — `meta.closedOver[i]`, -1 when the
 ;; node carries no meta, no closedOver, or no i-th entry. `ir-get` answers nil for a
@@ -19020,19 +19029,19 @@
         n (if (w9e-none? m) 0 (if (= (-ir-slab-type-key m) 0x6d617020) (frame-count m) 0))
         c (loop [p 0]
             (if (< (+ p 1) n)
-              (if (= (frame-slot-offset m (bit-or (+ p 0.0) 0)) "closedOver")
-                (frame-slot-offset m (bit-or (+ p 1.0) 0))
+              (if (= (frame-slot-offset m (int p)) "closedOver")
+                (frame-slot-offset m (int (+ p 1)))
                 (recur (+ p 2)))
               nil))]
     (cond
       (w9e-none? c) -1
       (< i 0) -1
-      (-u37-form-block? c) (if (< i (frame-count c)) (frame-slot-int c (bit-or (+ i 0.0) 0)) -1)
+      (-u37-form-block? c) (if (< i (frame-count c)) (frame-slot-int c (int i)) -1)
       :else
       (let [cnt (-vcount c)]
         (loop [j 0 k i]
           (if (< j cnt)
-            (let [a (bit-or (-vnth c (bit-or (+ j 0.0) 0)) 0)
+            (let [a (int (-vnth c (int j)))
                   s (if (< a 65536) a (if (= (-ir-slab-type-key a) -791621423) (frame-slot-int a -2) a))]
               (if (< s 0)
                 (recur (+ j 1) k)
@@ -19055,6 +19064,22 @@
 (defn w9e-none? [x]
   (if (nil? x) true (if (= x 0) true (= x false))))
 
+;; THE LAZY DEF ROOT (type-system unit N, the lazy def-metadata builder): the printed metadata analyzer.vs vs-def-core
+;; put on a def node under "vsMeta", interned as the STRING_LEAF the def's `$meta` answers (runtime_abi.vs
+;; def-module-for); -1 for a def that keeps the eager statement. The node's meta is k.amc's flat MAP-form, its string
+;; keys made keywords (program_runtime.vs $amc_key), its values as they were; a string key is read as closed-at reads one
+(defn def-lazy-meta-leaf [node]
+  (let [m (ir-get node "meta")
+        n (if (w9e-none? m) 0 (if (= (-ir-slab-type-key m) 0x6d617020) (frame-count m) 0))
+        t (loop [p 0]
+            (if (< (+ p 1) n)
+              (let [k (frame-slot-offset m (int p))]
+                (if (or (= k "vsMeta") (and (reader-keyword? k) (= (.-name k) "vsMeta")))
+                  (frame-slot-offset m (int (+ p 1)))
+                  (recur (+ p 2))))
+              nil))]
+    (if (w9e-none? t) -1 (vs.jit-wasm/wasm-intern-str t))))
+
 ;; ── the dispatcher recursion: `emit-ir-node` (28 sites) ─────────
 ;; CONTRACT. Look the node's TYPE up among this module's emit-wat-* defns
 ;; (26 rows), call `(wfn mb node nil)`, and throw the gap sentinel when the
@@ -19072,9 +19097,9 @@
 ;; only the recursion UNDER an emit-wat-* body is native.
 ;; the node's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
 (defn emit-ir-node [mb node]
-  (let [pm (rt-pos-enter mb node)
+  (let [pm (vs.jit-wasm/rt-pos-enter mb node)
         r (emit-ir-node-at mb node)]
-    (rt-pos-leave mb pm)
+    (vs.jit-wasm/rt-pos-leave mb pm)
     r))
 (defn emit-ir-node-at [mb node]
   (let [tk (ir-type-key node)
@@ -19105,8 +19130,8 @@
             (= tk 0x4e494e54) (emit-wat-interop mb node nil)   ;; IRInterop
             (= tk 0x4e415754) (emit-wat-js-await mb node nil)  ;; IRJsAwait
             (= tk 0x4e4a5320) (emit-wat-js-star mb node nil)   ;; IRJsStar
-            :else (emit-gap))]                                ;; no emitter for the shape
-    (if (nil? r) (emit-gap) nil)))                           ;; the emitter declined
+            :else (vs.jit-wasm/emit-gap))]                                ;; no emitter for the shape
+    (if (nil? r) (vs.jit-wasm/emit-gap) nil)))                           ;; the emitter declined
 
 ;; ── the LIT_FLOAT decode: `lit-float` (2 sites) ─────────────
 ;; CONTRACT: the literal's two i32
@@ -19177,11 +19202,11 @@
   nil)
 (defn mb-set-slot-fn [mb slot idx]
   (when (.-_wbSlab mb)
-    (vs.jit.wasm-builder/wasm-buffer-map-put mb 38 slot (bit-or idx 0)))
+    (vs.jit.wasm-builder/wasm-buffer-map-put mb 38 slot (int idx)))
   nil)
 (defn mb-set-arity-type [mb argc ti]
   (when (.-_wbSlab mb)
-    (vs.jit.wasm-builder/wasm-buffer-map-put mb 5 argc (bit-or ti 0)))
+    (vs.jit.wasm-builder/wasm-buffer-map-put mb 5 argc (int ti)))
   nil)
 (defn mb-fn-begin [mb]
   (when (.-_wbSlab mb)
@@ -19190,7 +19215,7 @@
   nil)
 (defn mb-set-remap [mb slot idx]
   (when (.-_wbSlab mb)
-    (vs.jit.wasm-builder/wasm-buffer-map-put mb 39 slot (bit-or idx 0)))
+    (vs.jit.wasm-builder/wasm-buffer-map-put mb 39 slot (int idx)))
   nil)
 (defn mb-set-funcref-param [mb slot]
   (when (.-_wbSlab mb)
@@ -19331,7 +19356,7 @@
   (let [m (w9e-wu-map node)] (if (nil? m) -1 (-vnth m 0))))
 (defn uni-map-g-off [node]
   (let [m (w9e-wu-map node)]
-    (if (nil? m) -1 (let [g (-vnth m 1)] (if (nil? g) -1 (wasm-intern-str g))))))
+    (if (nil? m) -1 (let [g (-vnth m 1)] (if (nil? g) -1 (vs.jit-wasm/wasm-intern-str g))))))
 (defn uni-map-field-off [node]
   (let [m (w9e-wu-map node)]
     (if (nil? m) -1 (let [f (-vnth m 2)] (if (nil? f) -1 f)))))
@@ -19677,7 +19702,7 @@
 (defn w6nb-call-hit? [node]
   (let [f (ir-get node "fn")]
     (if (= (ir-type-key f) 0x4e53594d)                       ;; IRSymRef
-      (or (w6-bool-op-name? (symref-name f))              ;; the full ns-qualified name …
+      (or (w6-bool-op-name? (vs.jit-wasm/symref-name f))              ;; the full ns-qualified name …
           (w6-bool-op-name? (-wcnm node))                        ;; … or the short name after the last '/'
           (let [op (w5-rung-op node) argc (ir-call-argc node)]   ;; … or a num-* compare / predicate row
             (or (and (>= op 11) (<= op 16) (= argc 2))
@@ -20019,7 +20044,7 @@
       ""
       (if (= s "")
         ""
-        (if (= (subs s 0 1) ".") (subs s 1) s)))))
+        (if (= (vs.core/byte-subs s 0 1) ".") (vs.core/byte-subs s 1) s)))))
 (defn w9-el? [n s]                                ;; is `n` the element local — an IRLocal at the lambda's param slot?
   (if (= (ir-type-key n) 0x4e4c4f43) (= (ir-get n "slot") s) false))
 (defn w9-pure-cap? [n]                            ;; a PURE capture expr: local / literal / var-ref / a property-GET chain over such
@@ -20330,9 +20355,9 @@
   (let [cn (-u5-strget (ir-get node "classId"))]
     (if (nil? cn)
       -1
-      (if (= (subs cn 0 3) "js/")
-        (let [js (subs cn 3)]
-          (if (= (subs js 0 4) "Heap") -1 (wasm-intern-str js)))
+      (if (= (vs.core/byte-subs cn 0 3) "js/")
+        (let [js (vs.core/byte-subs cn 3)]
+          (if (= (vs.core/byte-subs js 0 4) "Heap") -1 (vs.jit-wasm/wasm-intern-str js)))
         -1))))
 (defn -w6co [node] (-w6co-slab node))
 
@@ -20663,7 +20688,7 @@
       (if (< i n)
         (if (w5-ah-cand? node env i)
           (let [idx (- (-vnth idxs j) base)]
-            (recur (inc i) (inc j) (w5-env-put (w5-env-put e (bit-or (call-arg node i) 0) (- -2 idx)) (- -7200 idx) 1)))
+            (recur (inc i) (inc j) (w5-env-put (w5-env-put e (vs.core/rt-addr (call-arg node i)) (- -2 idx)) (- -7200 idx) 1)))
           (recur (inc i) j e))
         e))))
 (defn w5-ah-zero [mb idxs]
@@ -20677,7 +20702,7 @@
 (defn w5-ah-hook [mb node env mt]
   (if (w5-hold-mt? mt)
     (if (w5-ah-cand-kind? node)
-      (let [v (w5-env-get env (bit-or node 0))]
+      (let [v (w5-env-get env (vs.core/rt-addr node))]
         (when (<= v -2)
           (w5-emit-hold mb env)
           (vs.jit.wasm-builder/local-tee mb (+ (w5-ah-base mb env) (- -2 v))))

@@ -11,7 +11,7 @@
      with decodeURIComponent; the query stays encoded inside its QueryData;
    - toString re-encodes: encodeURI, then the characters each part may not hold as %xx (scheme and user info # / ? @,
      an absolute path # ?, a relative path # ? :, a fragment #), double-encoded %25xx folded back, the domain with
-     encodeURIComponent." {:vs/lang true}
+     encodeURIComponent."
   (:require [vs.cljs :as j]
             [js.globals :as g]
             [goog.Uri.QueryData :as qd]))
@@ -28,7 +28,7 @@
 (defn- digits? [s]
   (and (> (count s) 0)
        (loop [i 0] (cond (>= i (count s)) true
-                         (let [c (.charCodeAt s i)] (and (>= c 48) (<= c 57))) (recur (inc i))
+                         (let [c (int (nth s i))] (and (>= c 48) (<= c 57))) (recur (inc i))
                          :else false))))
 
 (defn split-parts
@@ -135,7 +135,7 @@
 
 (defn- set-part! [u k v] (j/set-prop! u k v) u)
 (defn- port-of [p]
-  (if (or (nil? p) (= "" p) (= 0 p) (false? p))
+  (if (or (nil? p) (= "" p) (and (number? p) (zero? p)) (false? p))
     nil
     (let [n (j/to-number p)]
       (if (or (j/nan? n) (< n 0)) (throw (j/js-error "js.Error" (str "Bad port number " p))) n))))

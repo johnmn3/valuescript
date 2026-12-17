@@ -5,7 +5,7 @@
    shims answering the interface's method (apply, test, get, accept, run).
 
    Optional/empty carries a core name (empty). It is reached by its qualified name only (java.util.Optional/empty):
-   the link binds a bare core name to the core fn, never to a library's defn (boot.wat $lk_nameeq, 50e4a5db)." {:vs/lang true}
+   the link binds a bare core name to the core fn, never to a library's defn (boot.wat $lk_nameeq, 50e4a5db)."
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]
             [java.util.NoSuchElementException]))

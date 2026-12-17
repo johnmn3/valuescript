@@ -8,7 +8,7 @@
    O(log n) for both heightAtLine and lineAtHeight — enabling instant
    viewport calculation even for million-line files.
 
-   Phase 5 of the Veil code editor." {:vs/lang true})
+   Phase 5 of the Veil code editor.")
 
 ;; ── Constants ──────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@
 (defn estimate-height
   "Estimate pixel height for n lines."
   [oracle n]
-  (* n (:line-height oracle)))
+  (* (double n) (:line-height oracle)))
 
 ;; ── HeightMap nodes ────────────────────────────────────────────────
 ;; Two types: :hm-gap (unrendered, estimated) and :hm-block (rendered, measured)
@@ -77,7 +77,7 @@
   [hm n]
   (case (:type hm)
     :hm-gap
-    (* (dec n) (/ (:height hm) (max 1 (:lines hm))))
+    (* (dec n) (/ (double (:height hm)) (max 1 (:lines hm))))
 
     :hm-block
     0.0
@@ -100,7 +100,7 @@
   [hm px]
   (case (:type hm)
     :hm-gap
-    (let [per-line (/ (:height hm) (max 1 (:lines hm)))]
+    (let [per-line (/ (double (:height hm)) (max 1 (:lines hm)))]
       (min (:lines hm) (+ 1 (int (/ (max 0 px) (max 0.01 per-line))))))
 
     :hm-block

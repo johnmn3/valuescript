@@ -1,5 +1,5 @@
 (ns java.sql.Types
-  "java.sql.Types — the JDBC type codes (K6)." {:vs/lang true})
+  "java.sql.Types — the JDBC type codes (K6).")
 
 (def BIT -7) (def TINYINT -6) (def SMALLINT 5) (def INTEGER 4) (def BIGINT -5) (def FLOAT 6) (def REAL 7)
 (def DOUBLE 8) (def NUMERIC 2) (def DECIMAL 3) (def CHAR 1) (def VARCHAR 12) (def LONGVARCHAR -1) (def DATE 91)

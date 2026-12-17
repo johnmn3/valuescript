@@ -34,7 +34,7 @@
 ;; identity registries are per-install module state (one install per
 ;; process). The knc route only ever fires on the main thread (the wasm
 ;; runtime handle is null on workers).
-(ns vs.kernel-collections {:vs/lang true})
+(ns vs.kernel-collections)
 
 ;; C1 — Ref registries + identity (the slab-Ref substrate and the F4
 ;;      creation fence).

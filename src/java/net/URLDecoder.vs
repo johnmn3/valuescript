@@ -1,7 +1,7 @@
 (ns java.net.URLDecoder
   "java.net.URLDecoder — application/x-www-form-urlencoded decoding (UP1 A6b; the JDK's algorithm): + is a space,
    and every run of consecutive %XY escapes is one byte sequence decoded in the charset (malformed bytes replaced);
-   a bad escape is java.lang.IllegalArgumentException with the JDK's message." {:vs/lang true}
+   a bad escape is java.lang.IllegalArgumentException with the JDK's message."
   (:require [vs.interop :as i]
             [java.nio.charset.Charset :as cs]
             [java.io.UnsupportedEncodingException]))
@@ -15,7 +15,7 @@
 (defn- bad-hex [s k at]
   (i/throw! "java.lang.IllegalArgumentException"
             (str "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index " at
-                 " in: \"" (subs s k (+ k 2)) "\"")))
+                 " in: \"" (vs.core/byte-subs s k (+ k 2)) "\"")))
 
 (defn- escape-byte
   "Integer.parseInt(s, k, k+2, 16) of the two bytes at `k`, as URLDecoder uses it"
@@ -34,17 +34,17 @@
             :else (+ (* 16 (digit16 c0)) (digit16 c1))))))
 
 (defn- decode-in [s cname]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [k 0 run 0 out []]
       (if (>= k n)
-        (apply str (if (< run k) (conj out (subs s run k)) out))
+        (apply str (if (< run k) (conj out (vs.core/byte-subs s run k)) out))
         (let [b (.charCodeAt s k)
-              out (if (and (< run k) (or (= b 43) (= b 37))) (conj out (subs s run k)) out)]
+              out (if (and (< run k) (or (= b 43) (= b 37))) (conj out (vs.core/byte-subs s run k)) out)]
           (cond
             (= b 43) (recur (inc k) (inc k) (conj out " "))
             (= b 37) (let [[bs j] (loop [j k acc []]
                                     (if (and (< (+ j 2) n) (= 37 (.charCodeAt s j)))
-                                      (recur (+ j 3) (conj acc (byte (escape-byte s (inc j)))))
+                                      (recur (+ j 3) (conj acc (vs.core/byte (escape-byte s (inc j)))))
                                       [(apply bytes acc) j]))]
                        (if (and (< j n) (= 37 (.charCodeAt s j)))
                          (i/throw! "java.lang.IllegalArgumentException"

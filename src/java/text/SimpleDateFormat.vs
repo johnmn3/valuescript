@@ -11,7 +11,7 @@
    setLenient false. Unparsable text throws java.text.ParseException \"Unparseable date: \\\"…\\\"\".
 
    Named limits: the symbols are English only (a Locale argument is accepted and ignored); getCalendar answers a new
-   calendar on the formatter's zone (mutating it does not reach the formatter)." {:vs/lang true}
+   calendar on the formatter's zone (mutating it does not reach the formatter)."
   (:require [vs.interop :as i]
             [System :as arm]
             [clojure.string :as cs]
@@ -26,7 +26,7 @@
 (defn -ch [s k] (subs s k (+ k 1)))
 
 (defn -letter? [c]
-  (let [k (int c)] (or (and (>= k 65) (<= k 90)) (and (>= k 97) (<= k 122)))))
+  (let [k (vs.core/rt-char-code c)] (or (and (>= k 65) (<= k 90)) (and (>= k 97) (<= k 122)))))
 
 (defn -quoted
   "the quoted text of p starting after the quote at k (a doubled quote inside is one quote): [text next-index]"

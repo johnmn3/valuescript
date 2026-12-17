@@ -10,7 +10,6 @@
    the object goes to <I>/toolchain/aot/prebuilt/<key>/<HOST>/module.so. On a matching host and toolchain the first
    run execs it and needs no cc; another host or toolchain is another path, a miss, and the launcher compiles the
    shipped C as before."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.sha256 :as sha]))
 
@@ -38,7 +37,7 @@
 (defn prebuilt-row
   "INSTALL.edn :native :prebuilt for the shipped object"
   [key host obj-bytes]
-  {:host host :path (prebuilt-rel key host) :sha256 (sha/hex obj-bytes) :bytes (count obj-bytes)})
+  {:host host :path (prebuilt-rel key host) :sha256 (sha/hex obj-bytes) :bytes (vs.core/byte-count obj-bytes)})
 
 (defn prebuilt-problems
   "vs-install check of the shipped object: row (INSTALL.edn :native :prebuilt, nil for an installer that ships none:
@@ -54,7 +53,7 @@
                     (subs key 0 (min 12 (count key))) " (" (pr-str want) ")")])
             (cond (nil? bs) [(str (:path row) " (the shipped native object) is absent")]
                   (not= (sha/hex bs) (:sha256 row)) [(str (:path row) " sha256 is not INSTALL.edn's")]
-                  (not= (count bs) (:bytes row)) [(str (:path row) " size is not INSTALL.edn's")]
+                  (not= (vs.core/byte-count bs) (:bytes row)) [(str (:path row) " size is not INSTALL.edn's")]
                   :else nil))))))
 
 (def prebuilt-first-run

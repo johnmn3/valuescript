@@ -173,10 +173,12 @@
   (is (= -1 (compare (id 1) 2.5))))
 
 (deftest hash-is-eves
-  ;; D7 (UN §2.1; C's ruling 2026-12-14 2:38 PM ET, applying Merkle Phase 2 §1b): `hash` is eve's wide hash folded to
-  ;; int32, never Murmur3. JVM 1.12: [1392991556 1072693248 1392991556 -2106506049 1651860712]. MEASURED the same five on
-  ;; the installed pair (4be8653ef7c) and on L1's pair 8853641af46c411c (2:33 – 2:34 PM ET), so the row restated here is
-  ;; what the language answered before unit N, not a change it makes
+  ;; D7 (UN §2.1): `hash` is eve's wide hash, xxh3-128 of the value's eve.codec bytes folded to int32, never the JVM's
+  ;; Murmur3, by the standing ruling core.vs cites ("Yes, eve hashes", stream 8, 2026-11-23), which Merkle Phase 2 §1b
+  ;; also holds; the coordinator applied it to this table 2026-12-12 4:28 AM ET and again 2026-12-14 2:38 PM ET. JVM 1.12:
+  ;; [1392991556 1072693248 1392991556 -2106506049 1651860712]. MEASURED eve's five on pair 95a011ef (`vs -e`,
+  ;; 2026-12-12), on the installed pair (4be8653ef7c) and on L1's pair 8853641af46c411c (2026-12-14 2:33 – 2:34 PM ET), so
+  ;; the row restated here is what the language answered before unit N, not a change it makes
   (is (= [-1774424801 346363421 -1774424801 1205562860 -1325173453]
          [(hash (id 1)) (hash (id 1.0)) (hash (id 1N)) (hash (id MAX)) (hash (id -1))]))
   (testing "the hasheq contract: equal numbers hash equal, a Long and a Double of one value are not ="
@@ -229,4 +231,11 @@
   (is (= "llo" (vs.core/byte-subs (id "héllo") 3)))
   (is (= 3 (vs.core/byte-index-of (id "héllo") "l")))
   (is (= 4 (vs.core/byte-last-index-of (id "héllo") "l")))
+  ;; the 3-argument forms (prog--vs-core--byte-index-of--3 / --byte-last-index-of--3; the ARITY lint reads them under
+  ;; the plain name since 69d495b8df0): from counts bytes, the answer too, nil when absent
+  (is (= 4 (vs.core/byte-index-of (id "héllo") "l" 4)))
+  (is (= 3 (vs.core/byte-index-of (id "héllo") "l" 2)))
+  (is (nil? (vs.core/byte-index-of (id "héllo") "é" 2)))
+  (is (= 3 (vs.core/byte-last-index-of (id "héllo") "l" 3)))
+  (is (nil? (vs.core/byte-last-index-of (id "héllo") "l" 2)))
   (is (= 5 (count "héllo"))))

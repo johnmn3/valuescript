@@ -93,7 +93,7 @@
 ;; Every failure is loud: an unknown type tag under a collection slot traps (`wasm/unreachable`) rather than freeing by
 ;; guess (the F1-T4 discipline).
 
-(ns vs.kernel.wasm.retire {:vs/lang true})
+(ns vs.kernel.wasm.retire)
 
 (def body
   '[

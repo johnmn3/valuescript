@@ -4,7 +4,7 @@
    it at load). An instance is an AFn of (reader doublequote) or (reader doublequote opts pendingForms): it reads chars
    up to the closing quote and answers them as a String. Escapes as LispReader's: \\t \\r \\n \\\\ \\\" \\b \\f and
    \\uXXXX; an octal escape or any other is refused (\"Unsupported escape character\"), and the end of the input before
-   the closing quote throws \"EOF while reading string\"." {:vs/lang true}
+   the closing quote throws \"EOF while reading string\"."
   (:require [vs.interop :as i]))
 
 (defn- rch

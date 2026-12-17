@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 · constraints: L12/C1 L12/C2
-(ns vs.jit-backend-nested-multi-arity-test {:vs/lang true}
+(ns vs.jit-backend-nested-multi-arity-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C1/C2 (JIT-03) — a multi-arity `defn` compiles in any position a `defn` may appear.

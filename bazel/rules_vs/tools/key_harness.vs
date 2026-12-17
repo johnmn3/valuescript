@@ -7,7 +7,7 @@
    <dir>/<pkg>/<name>.vs.key.edn per target (engine A's own outputs); <source>=<file.edn> reads {:source :keys}.
    Per target: :equal / :partial / :differ / :missing. Exit 0 when nothing differs, 1 when any target differs. The
    three-way PROOF needs engine-a, engine-b and generator all present and equal for every target."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [rvs.harness :as h]
             [rvs.spec-keys :as k]

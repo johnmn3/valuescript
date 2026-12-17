@@ -12,7 +12,7 @@
 
    Named limits: the calendar is proleptic Gregorian (no Julian cutover before 1582-10-15); getDisplayName answers
    the English names; toZonedDateTime / toInstant (java.time) are not carried. Two calendars are `=` only when
-   they are one calendar (their state is an atom); `.equals` compares content as the JDK does." {:vs/lang true}
+   they are one calendar (their state is an atom); `.equals` compares content as the JDK does."
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]

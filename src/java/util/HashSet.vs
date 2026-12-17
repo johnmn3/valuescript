@@ -1,6 +1,6 @@
 (ns java.util.HashSet
   "java.util.HashSet — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): every Set method is java.util.AbstractSet's (a
-   mutable set in an atom; insertion-order iteration, not the JDK's hash order)." {:vs/lang true}
+   mutable set in an atom; insertion-order iteration, not the JDK's hash order)."
   (:require [vs.interop :as i]
             [java.util.AbstractSet :as as]))
 

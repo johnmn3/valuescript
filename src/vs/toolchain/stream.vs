@@ -11,7 +11,7 @@
    Records are numbered in stream order (k), and record k's module is `m<k>.wasm` beside the stream. Every per-record
    and per-leaf field is an int array: a generation's stream holds thousands of records (vs/toolchain/README.md,
    \"Memory\"). A stream is taken as a binary (the core's value) or a byte string; a binary is read through ONE string
-   view (rt-bin-str, one copy: the core has no binary sub-range row yet), and :bytes is that view." {:vs/lang true}
+   view (rt-bin-str, one copy: the core has no binary sub-range row yet), and :bytes is that view."
   (:require [vs.toolchain.wasm :as wasm]))
 
 (defn- skip-leaves [b p n]
@@ -67,7 +67,7 @@
    leaf)}, or {:bad-tag t :at p} at the first entry whose tag is none of 0, 1, 2, 12"
   [x]
   (let [b (if (binary? x) (vs.core/rt-bin-str x) x)
-        n (count b)
+        n (vs.core/byte-count b)
         counts (loop [p 0 nr 0 nl 0]
                  (if (>= p n)
                    [nr nl]
@@ -106,12 +106,12 @@
         {:bytes b :records nr :leaves nl :form form :kind kind :name-at name-at :name-end name-end :module-len mlen
          :leaf-from from :leaf-addr addr :leaf-at at :leaf-end end}))))
 
-(defn record-name "record k's name" [st k] (subs (:bytes st) (aget (:name-at st) k) (aget (:name-end st) k)))
+(defn record-name "record k's name" [st k] (vs.core/byte-subs (:bytes st) (aget (:name-at st) k) (aget (:name-end st) k)))
 
 (defn leaf-count "record k's number of leaves" [st k] (- (aget (:leaf-from st) (+ k 1)) (aget (:leaf-from st) k)))
 
 (defn leaf-text "leaf j's bytes (j indexes the whole stream's leaves)" [st j]
-  (subs (:bytes st) (aget (:leaf-at st) j) (aget (:leaf-end st) j)))
+  (vs.core/byte-subs (:bytes st) (aget (:leaf-at st) j) (aget (:leaf-end st) j)))
 
 (defn same-name?
   "whether record ka of stream a and record kb of stream b have the same name"
@@ -143,10 +143,10 @@
 (defn leaf-at-address
   "the last of record k's leaves whose address is x (both read as 32 bits), as a stream leaf index, or -1"
   [st k x]
-  (let [x (bit-or x 0) a (:leaf-addr st)]
+  (let [x (int x) a (:leaf-addr st)]
     (loop [j (- (aget (:leaf-from st) (+ k 1)) 1)]
       (cond (< j (aget (:leaf-from st) k)) -1
-            (= (bit-or (aget a j) 0) x) j
+            (= (int (aget a j)) x) j
             :else (recur (- j 1))))))
 
 (defn same-leaf?

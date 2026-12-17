@@ -29,7 +29,7 @@
    WASI floor, then the pair's bodies; THE LINK copies the template's functions in order). Refused (exit 1, nothing
    written): an exported body whose function the generation names otherwise; a generation whose manifest names another
    sha256, or no fixed point; an orphan the pair does not export; a kept member whose body the generation stubs. One
-   receipt line on success: `MINT: …`. Solution code (rule 16): every computation here is the language's own." {:vs/lang true}
+   receipt line on success: `MINT: …`. Solution code (rule 16): every computation here is the language's own."
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]
@@ -46,23 +46,23 @@
   [dir n]
   (let [rec (file/read-file (str dir "/all.rec"))
         mods (mapv (fn [k] (file/read-file (str dir "/m" k ".wasm"))) (range n))]
-    (b/join-bytes (concat [magic (b/byte-str 1) (b/uleb n) (b/uleb (count rec)) rec]
-                          (mapcat (fn [m] [(b/uleb (count m)) m]) mods)))))
+    (b/join-bytes (concat [magic (b/byte-str 1) (b/uleb n) (b/uleb (vs.core/byte-count rec)) rec]
+                          (mapcat (fn [m] [(b/uleb (vs.core/byte-count m)) m]) mods)))))
 
 (defn unpack-records
   "a vs1_node.records as [all.rec [module …]]"
   [s]
-  (when (or (< (count s) 10) (not= (subs s 0 9) magic)) (fail "not a vs1_node.records (no VSRECORDS header)"))
+  (when (or (< (vs.core/byte-count s) 10) (not= (vs.core/byte-subs s 0 9) magic)) (fail "not a vs1_node.records (no VSRECORDS header)"))
   (when (not= (.charCodeAt s 9) 1) (fail (str "vs1_node.records version " (.charCodeAt s 9) " is not 1")))
   (let [n (wasm/uleb s 10) p (wasm/leb-end s 10)
         rl (wasm/uleb s p) p (wasm/leb-end s p)
-        rec (subs s p (+ p rl))]
+        rec (vs.core/byte-subs s p (+ p rl))]
     (loop [k 0 p (+ p rl) out []]
       (if (= k n)
-        (do (when (not= p (count s)) (fail "vs1_node.records has bytes past its last module")) [rec out])
+        (do (when (not= p (vs.core/byte-count s)) (fail "vs1_node.records has bytes past its last module")) [rec out])
         (let [l (wasm/uleb s p) q (wasm/leb-end s p)]
-          (when (> (+ q l) (count s)) (fail (str "vs1_node.records: module " k " overruns the file")))
-          (recur (inc k) (+ q l) (conj out (subs s q (+ q l)))))))))
+          (when (> (+ q l) (vs.core/byte-count s)) (fail (str "vs1_node.records: module " k " overruns the file")))
+          (recur (inc k) (+ q l) (conj out (vs.core/byte-subs s q (+ q l)))))))))
 
 ;; ── JSON, as vs1-freeze reads and writes the manifest ───────────────────────────────────────────────────────────
 
@@ -96,7 +96,7 @@
 
 (defn- decimal "the non-negative integer the digits of s spell (an argv count)" [s]
   (loop [q 0 v 0]
-    (if (= q (count s))
+    (if (= q (vs.core/byte-count s))
       v
       (let [c (.charCodeAt s q)]
         (when (or (< c 48) (> c 57)) (fail (str "not a count: " s)))
@@ -107,9 +107,9 @@
 (defn- underscores
   "s with every `-` an `_` (a namespace's last segment as the manifest's module key)"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 out []]
-      (if (= i n) (apply str out) (recur (inc i) (conj out (if (= (.charCodeAt s i) 45) "_" (subs s i (inc i)))))))))
+      (if (= i n) (apply str out) (recur (inc i) (conj out (if (= (.charCodeAt s i) 45) "_" (vs.core/byte-subs s i (inc i)))))))))
 
 ;; ── the module: the Export and Code sections rewritten ──────────────────────────────────────────────────────────
 
@@ -123,21 +123,21 @@
       (if (= i n)
         (do (when (not= q e) (fail "the Export section does not end where its entries do")) out)
         (let [len (wasm/uleb s q) a (wasm/leb-end s q) z (+ a len) kind (.charCodeAt s z) idx (wasm/uleb s (inc z))]
-          (recur (inc i) (wasm/leb-end s (inc z)) (conj out [(subs s a z) kind idx])))))))
+          (recur (inc i) (wasm/leb-end s (inc z)) (conj out [(vs.core/byte-subs s a z) kind idx])))))))
 
-(defn- section-bytes [id body] (b/join-bytes [(b/byte-str id) (b/uleb (count body)) body]))
+(defn- section-bytes [id body] (b/join-bytes [(b/byte-str id) (b/uleb (vs.core/byte-count body)) body]))
 
 (defn- export-section
   [entries]
   (section-bytes 7 (b/join-bytes (cons (b/uleb (count entries))
-                                       (mapcat (fn [[nm kind idx]] [(b/uleb (count nm)) nm (b/byte-str kind) (b/uleb idx)]) entries)))))
+                                       (mapcat (fn [[nm kind idx]] [(b/uleb (vs.core/byte-count nm)) nm (b/byte-str kind) (b/uleb idx)]) entries)))))
 
 (defn- rebuild-module
   "the pair's bytes with its Export section's entries `exports`"
   [m exports]
   (let [s (:bytes m)]
-    (b/join-bytes (cons (subs s 0 8)
-                        (map (fn [[id st e h]] (if (= id 7) (export-section exports) (subs s h e)))
+    (b/join-bytes (cons (vs.core/byte-subs s 0 8)
+                        (map (fn [[id st e h]] (if (= id 7) (export-section exports) (vs.core/byte-subs s h e)))
                              (:sections m))))))
 
 ;; ── the generation ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -154,7 +154,7 @@
     out))
 
 (defn- gen-stub? "the generation carries function f as the stub" [g f]
-  (let [s (:bytes g)] (= (subs s (wasm/body-start g f) (wasm/body-end g f)) stub-body)))
+  (let [s (:bytes g)] (= (vs.core/byte-subs s (wasm/body-start g f) (wasm/body-end g f)) stub-body)))
 
 ;; ── the run ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -173,7 +173,7 @@
   (let [pair (file/read-file (str pair-dir "/vs1_node.wasm"))
         man-text (file/read-file (str pair-dir "/vs1_node.manifest.json"))
         gen-bytes (file/read-file gen-path)
-        _ (when (not= (subs pair 0 4) (str (char 0) "asm")) (fail "vs1_node.wasm is not a wasm module"))
+        _ (when (not= (vs.core/byte-subs pair 0 4) (str (char 0) "asm")) (fail "vs1_node.wasm is not a wasm module"))
         m (wasm/parse pair)
         g (wasm/parse-code gen-bytes)
         nimp (:nimp m) nd (:ndef m) base (:nimp g)
@@ -218,7 +218,7 @@
                     (obj-set "entryNames" (mapv (fn [i] (nth (obj-get man "entryNames") i)) keep-at))
                     (obj-set "entryIdxs" (mapv (fn [i] (nth (obj-get man "entryIdxs") i)) keep-at))
                     (obj-set "memberNames" (mapv (fn [i] (nth member-names i)) keep-at))
-                    (obj-set "bytesLen" (count bytes))
+                    (obj-set "bytesLen" (vs.core/byte-count bytes))
                     (obj-set "note" note)
                     (obj-set "perModuleMemberCount" per-module)
                     (obj-set "memberSigs" (obj-filter (obj-get man "memberSigs") (fn [k] (not (in? orphan-ix k)))))
@@ -238,7 +238,7 @@
     (println (str "MINT: bodies " nd ", " stubs " of them stubs in the generation " (subs sha-gen 0 16) " (kept: the bake reads them)"
                   " · exports dropped " (count orphans) " (" (apply str (interpose " " orphans)) ")"
                   " · sourceDigests " (quot (dec (count digests)) 2) " of " (quot (dec (count old-digests)) 2)
-                  " · records " n-records " · " (count pair) " -> " (count bytes) " B"))))
+                  " · records " n-records " · " (vs.core/byte-count pair) " -> " (vs.core/byte-count bytes) " B"))))
 
 (let [args (vec *command-line-args*)]
   (cond (and (= (count args) 4) (= (first args) "records"))
@@ -246,14 +246,14 @@
             (let [n (decimal (nth args 2))
                   out (pack-records (nth args 1) n)]
               (file/write-file (nth args 3) out)
-              (println (str "MINT-RECORDS: " n " modules · " (count out) " B"))))
+              (println (str "MINT-RECORDS: " n " modules · " (vs.core/byte-count out) " B"))))
         (and (= (count args) 3) (= (first args) "unpack"))
         (do (b/init-bytes!)
             (let [[rec mods] (unpack-records (file/read-file (nth args 1)))
                   dir (nth args 2)]
               (file/write-file (str dir "/all.rec") rec)
               (doseq [k (range (count mods))] (file/write-file (str dir "/m" k ".wasm") (nth mods k)))
-              (println (str "MINT-UNPACK: " (count mods) " modules · all.rec " (count rec) " B"))))
+              (println (str "MINT-UNPACK: " (count mods) " modules · all.rec " (vs.core/byte-count rec) " B"))))
         (and (= (count args) 11) (= (first args) "pair"))
         (mint-pair (nth args 1) (nth args 2) (nth args 3) (nth args 4) (nth args 5)
                    (nth args 6) (nth args 7) (nth args 8) (nth args 9) (decimal (nth args 10)))

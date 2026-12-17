@@ -2,7 +2,7 @@
   "java.util.ArrayDeque — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): a double-ended queue over a vector in an atom
    ({:vs-type \"java.util.ArrayDeque\" :state <atom>}, mutable as the JDK's) refusing nil elements
    (NullPointerException) — add / offer / push and remove / poll / pop / peek at either end (the throwing forms raise
-   NoSuchElementException when empty), element, contains, iterator / descendingIterator, size, clear, toString." {:vs/lang true}
+   NoSuchElementException when empty), element, contains, iterator / descendingIterator, size, clear, toString."
   (:require [vs.interop :as i]
             [java.util.AbstractList :as al]
             [java.util.AbstractCollection :as ac]

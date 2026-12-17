@@ -82,7 +82,6 @@
    (canonical EDN, §3.3). :key-seam is :build-keys. unit-kinds is vs.toolchain.build-model/units
    (#{:ns :record :lib}). key-inputs :inputs is a vector of unit-digest strings in unit-id sort
    order, matching action-key's contract. The unit's own digest stays on the graph unit."
-  {:vs/lang true}
   (:require [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-model :as mdl]
             [vs.toolchain.build-cas :as cas]))
@@ -155,7 +154,7 @@
   "the index of the first / in s, or -1"
   [s]
   (loop [i 0]
-    (cond (>= i (count s)) -1
+    (cond (>= i (vs.core/byte-count s)) -1
           (= (.charCodeAt s i) 47) i
           :else (recur (inc i)))))
 
@@ -165,7 +164,7 @@
   (cond
     (keyword? v) (if (namespace v) (keyword (namespace v)) v)
     (symbol? v)  (if (namespace v) (symbol (namespace v)) v)
-    (string? v)  (let [i (slash-i v)] (if (neg? i) v (subs v 0 i)))
+    (string? v)  (let [i (slash-i v)] (if (neg? i) v (vs.core/byte-subs v 0 i)))
     :else        v))
 
 (defn- members-index

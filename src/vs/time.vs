@@ -19,7 +19,6 @@
 
    The civil date is Hinnant's civil-from-days / days-from-civil over the proleptic Gregorian calendar, floored, so an
    instant before 1970 formats as its own date (vs.core's prog-h-inst-text runs the same arithmetic for #inst)."
-  {:vs/lang true}
   (:refer-clojure :exclude [format]))
 
 (def ^:private MS-DAY 86400000)

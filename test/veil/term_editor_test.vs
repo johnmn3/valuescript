@@ -1,19 +1,19 @@
 (ns veil.term-editor-test
   "veil.term-editor, headless: terminal bytes -> keys -> veil.input -> one swap! of the editor atom each -> a save
    on every swap! that changes the text (through a recording writer, never a file), undo over every kind of edit,
-   a bracketed paste, keys split across chunks, the session's own keys, and the frame drawn at the end." {:vs/lang true}
+   a bracketed paste, keys split across chunks, the session's own keys, and the frame drawn at the end."
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
             [veil.text :as t]
             [veil.text-render :as tr]
             [veil.term-editor :as te]))
 
-(def esc (byte 27))
-(def DEL (byte 127))
-(def C-q (byte 17))
-(def C-s (byte 19))
-(def C-y (byte 25))
-(def C-z (byte 26))
+(def esc (vs.core/byte 27))
+(def DEL (vs.core/byte 127))
+(def C-q (vs.core/byte 17))
+(def C-s (vs.core/byte 19))
+(def C-y (vs.core/byte 25))
+(def C-z (vs.core/byte 26))
 
 (defn harness
   "an editor over text titled f.txt, a writer that records instead of writing, and a session (6 x 30 unless opts
@@ -112,7 +112,7 @@
 ;; ── pastes and split keys ──────────────────────────────────────────
 
 (deftest a-bracketed-paste-is-one-insertion
-  (let [h (drive (harness "" {}) [(bytes esc "[200~" "one\r\ntwo\rthree" (byte 7) esc "[201~")])]
+  (let [h (drive (harness "" {}) [(bytes esc "[200~" "one\r\ntwo\rthree" (vs.core/byte 7) esc "[201~")])]
     (is (= "one\ntwo\nthree" (text h)) "CR LF and CR are line breaks, other control bytes dropped")
     (is (= 1 (count @(:written h))))))
 
@@ -125,7 +125,7 @@
     (is (= "ab\nXcd" (text h)))))
 
 (deftest pasted-text
-  (is (= "a\nb\nc\td" (te/paste-text (bytes "a\r\nb\rc\td" (byte 1)))))
+  (is (= "a\nb\nc\td" (te/paste-text (bytes "a\r\nb\rc\td" (vs.core/byte 1)))))
   (is (= "" (te/paste-text ""))))
 
 ;; ── the session's own keys ─────────────────────────────────────────
@@ -134,7 +134,7 @@
   (let [h (drive (harness "x" {}) [(bytes "a" C-q "b") "c"])]
     (is (= "ax" (text h)) "nothing after C-q is read")
     (is (:quit (:session h))))
-  (let [h (drive (harness "x" {}) [(bytes "a" (byte 24) "b")])]
+  (let [h (drive (harness "x" {}) [(bytes "a" (vs.core/byte 24) "b")])]
     (is (= "ax" (text h)) "C-x quits too")))
 
 (deftest c-s-saves-now
@@ -154,7 +154,7 @@
   (let [h (drive (harness "hello" {:draw? true :rows 4 :cols 40}) ["X"])
         f (:frame (:session h))]
     (is (str/includes? (:out h) (bytes esc "[2J")) "the first frame paints the whole screen")
-    (is (= "  1 Xhello" (subs (tr/row-text f 0) 0 10)))
+    (is (= "  1 Xhello" (vs.core/byte-subs (tr/row-text f 0) 0 10)))
     (is (str/includes? (tr/row-text f 3) "saved 6 bytes") "the status line reports the save")
     (is (str/includes? (tr/row-text f 3) "Ln 1, Col 2"))
     (is (= [0 5] (:cursor f)))))
@@ -190,7 +190,7 @@
   [h r ln]
   (let [s (str ln)]
     (str/starts-with? (tr/row-text (:frame (:session h)) r)
-                      (bytes (subs "   " 0 (- 3 (count s))) s " " (source-line ln)))))
+                      (bytes (vs.core/byte-subs "   " 0 (- 3 (vs.core/byte-count s))) s " " (source-line ln)))))
 
 (deftest scrolling-a-tall-file-to-the-bottom-and-back
   ;; vs edit trapped (wasm `unreachable`) paging or arrowing through a file taller than the screen: each key drew its

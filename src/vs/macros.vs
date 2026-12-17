@@ -62,7 +62,7 @@
 ;;   analysis helpers: fusion-flag metadata, purity inference, the
 ;;     transducible-head roster, the auto-deftype shape family
 ;;   the built-in macro expander (dispatch by head symbol), at the end.
-(ns vs.macros {:vs/lang true})
+(ns vs.macros)
 
 ;; ── NATIVE INTEROP HELPERS ────────────────────────────────────────────
 ;;
@@ -127,10 +127,11 @@
         seg
         nil))))
 
-;; even? over a form COUNT (never negative), without `mod` (a host
-;; crossing on the native target); js/Math.trunc has a native arm, and
-;; the arithmetic frames natively.
-(defn- -even? [n] (js/Object.is (- n (* 2 (js/Math.trunc (/ n 2)))) 0))
+;; even? over a form COUNT (never negative), without `mod` or `quot` (neither
+;; is served in this namespace's member build: -f1-even?'s note) — its low
+;; bit, as -leg-align's alignment test reads one. (The old body divided by 2
+;; and truncated, which assumed `/` answers a double.)
+(defn- -even? [n] (= 0 (bit-and n 1)))
 
 ;; ── FORM ACCUMULATOR VOCABULARY ───────────────────────────────────────
 ;;
@@ -6304,8 +6305,8 @@
 ;; (-agg-combine: the site's own `+`, which follows the mode by name) give there. The words are chosen where the table
 ;; opens, by (vs.core/long-overflow-mode) — the analyzer answers it for the site's namespace (analyzer.vs
 ;; num-full-name), so one expansion serves both modes and nothing here reads the compile's state. A table with no `+`
-;; field has one pair of words and no test. (A namespace still carrying {:vs/lang true} answers :wrap: its table wraps
-;; past the long range where tier 1 deopted to the marked `+`'s double and the merge trapped; the marker leaves in N.6.)
+;; field has one pair of words and no test. (Before unit N, a namespace carrying the language marker answered :wrap: its
+;; table wrapped past the long range where tier 1 deopted to the marked `+`'s double and the merge trapped.)
 (defn- -agg-wrap-ops [ops]
   (let [n (vs.form-runtime/formCount ops)]
     (-make-vector (loop [i 0

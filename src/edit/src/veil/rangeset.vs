@@ -1,6 +1,6 @@
 (ns veil.rangeset
   "Position-indexed decoration storage — RangeSet.
-   Phase 4 of the Veil code editor." {:vs/lang true}
+   Phase 4 of the Veil code editor."
   (:require [veil.changeset :as cs]))
 
 (def MAX_CHUNK 250)

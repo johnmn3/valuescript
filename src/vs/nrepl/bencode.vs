@@ -14,13 +14,13 @@
 
    Encoding maps nREPL's absence of nil and booleans: a nil dictionary value is left out, nil elsewhere is the
    empty string, true / false are the strings \"true\" / \"false\"; a keyword is its name's string (\":k\"), a
-   non-integer number its decimal string." {:vs/lang true})
+   non-integer number its decimal string.")
 
 ;; ── encoding ────────────────────────────────────────────────────────────────────────────────────────────────
 
 (declare encode-into)
 
-(defn- enc-str [s] (str (count s) ":" s))
+(defn- enc-str [s] (str (vs.core/byte-count s) ":" s))
 
 (defn- key-str [k] (if (keyword? k) (subs (str k) 1) (str k)))
 
@@ -65,7 +65,7 @@
 (defn- read-int
   "i<digits>e at i -> [n next] or incomplete"
   [s i]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [j (inc i) neg false acc 0 digits 0]
       (if (>= j n)
         -incomplete
@@ -79,7 +79,7 @@
 (defn- read-bytes
   "<len>:<bytes> at i -> [string next] or incomplete"
   [s i]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [j i len 0]
       (if (>= j n)
         -incomplete
@@ -87,11 +87,11 @@
           (cond
             (digit? b) (recur (inc j) (+ (* len 10) (- b 48)))
             (= b 58) (let [start (inc j) end (+ start len)]
-                       (if (> end n) -incomplete [(subs s start end) end]))
+                       (if (> end n) -incomplete [(vs.core/byte-subs s start end) end]))
             :else (bad "bad string length" j)))))))
 
 (defn- read-list [s i]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [j (inc i) out []]
       (cond
         (>= j n) -incomplete
@@ -100,7 +100,7 @@
                 (if (incomplete? r) -incomplete (recur (nth r 1) (conj out (nth r 0)))))))))
 
 (defn- read-dict [s i]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [j (inc i) out {}]
       (cond
         (>= j n) -incomplete
@@ -115,7 +115,7 @@
 (defn read-value
   "the value at i -> [value next], or the incomplete marker"
   [s i]
-  (if (>= i (count s))
+  (if (>= i (vs.core/byte-count s))
     -incomplete
     (let [b (b-at s i)]
       (cond
@@ -128,13 +128,13 @@
 (defn decode
   "the bytes received so far -> [values rest]: every complete value at the front, then the incomplete tail"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 out []]
       (if (>= i n)
         [out ""]
         (let [r (read-value s i)]
           (if (incomplete? r)
-            [out (subs s i)]
+            [out (vs.core/byte-subs s i)]
             (recur (nth r 1) (conj out (nth r 0)))))))))
 
 (defn decode-one

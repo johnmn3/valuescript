@@ -1,5 +1,5 @@
 (ns java.sql.ResultSet
-  "java.sql.ResultSet — the interface and its constants (K6: next.jdbc over the host's SQL family)." {:vs/lang true}
+  "java.sql.ResultSet — the interface and its constants (K6: next.jdbc over the host's SQL family)."
   (:require [vs.interop :as i]))
 
 (def FETCH_FORWARD 1000)

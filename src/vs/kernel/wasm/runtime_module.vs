@@ -22,7 +22,7 @@
 ;; filename would make `(require 'vs.kernel.wasm.runtime_module)` search
 ;; for `runtime_module.vs` and miss a `runtime-module.vs` on disk.
 
-(ns vs.kernel.wasm.runtime_module {:vs/lang true}
+(ns vs.kernel.wasm.runtime_module
   (:require [vs.kernel.wasm.runtime :as rt]))
 
 ;; THE K1 LEG (Act 5 U5.1 flip-trap lane, 2026-10-30): runtime.wasm is a committed input of every cut (bake.vs

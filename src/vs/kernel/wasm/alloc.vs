@@ -49,7 +49,7 @@
 ;;   off 128..191      PAGE_CID_CTR                  atomic i32, sequence
 ;;   off 64K+ …        region-aligned allocation     1 MB per region
 
-(ns vs.kernel.wasm.alloc {:vs/lang true})
+(ns vs.kernel.wasm.alloc)
 
 (def body
   '[

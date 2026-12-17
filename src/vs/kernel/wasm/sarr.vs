@@ -19,7 +19,7 @@
 ;; Rule 12: every header field is written on mint; the data region beyond
 ;; data_used is never read.
 
-(ns vs.kernel.wasm.sarr {:vs/lang true})
+(ns vs.kernel.wasm.sarr)
 
 (def body
   '[

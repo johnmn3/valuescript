@@ -48,7 +48,7 @@
 ;; assume the tag has already been consumed and read only the
 ;; payload; serial_read_tag reads the leading byte.
 
-(ns vs.kernel.wasm.serial {:vs/lang true})
+(ns vs.kernel.wasm.serial)
 
 (def body
   '[

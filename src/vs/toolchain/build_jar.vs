@@ -5,7 +5,6 @@
    missing label in :caps, or a requested leg with no proven set is a hard
    error. The zip is STORE-only, entries sorted by name, DOS time/date 0, no
    extra fields or comment — two packs of the same inputs are byte-identical."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-model :as model]
@@ -32,16 +31,14 @@
     a))
 
 (defn- as-u32
-  "v forced into [0, 2^32). JS/VS bit-and is signed i32, so a high-bit CRC would
-   otherwise stay negative."
+  "v forced into [0, 2^32): its low 32 bits, unsigned (bit-and is 64-bit, so a high-bit CRC stays positive)."
   [v]
-  (let [n (bit-and v 4294967295)]
-    (if (neg? n) (+ n 4294967296) n)))
+  (bit-and v 4294967295))
 
 (defn crc32
   "CRC-32 of the bytes of s, as an unsigned 32-bit value in [0, 2^32)."
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 c 4294967295]
       (if (= i n)
         (as-u32 (bit-xor c 4294967295))
@@ -162,7 +159,7 @@
 
 (defn- hex-value
   "the unsigned value of a hex text (of its bytes [from, to)), nil when any character is not a hex digit"
-  ([s] (hex-value s 0 (count s)))
+  ([s] (hex-value s 0 (vs.core/byte-count s)))
   ([s from to]
    (loop [i from v 0]
      (if (= i to)
@@ -190,7 +187,7 @@
    each line crc-line's text"
   [entries]
   (let [es (vec (sort-by :name (filter :sha entries)))
-        out (b/leaf (reduce (fn [a e] (+ a (count (:name e)) (count (:sha e)) 17)) 0 es))]
+        out (b/leaf (reduce (fn [a e] (+ a (vs.core/byte-count (:name e)) (vs.core/byte-count (:sha e)) 17)) 0 es))]
     (reduce (fn [p e]
               (let [v (as-u32 (entry-crc e))
                     p (b/put-str out p (:name e)) p (b/put8 out p 32) p (b/put-str out p (:sha e))
@@ -206,12 +203,12 @@
 (defn- text-lines
   "the lines of a text, cut at each newline; a last empty line is not one"
   [t]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [p 0 out (transient [])]
       (if (>= p n)
         (persistent! out)
-        (let [e (str/index-of t "\n" p) e (if (and e (>= e 0)) e n)]
-          (recur (inc e) (conj! out (subs t p e))))))))
+        (let [e (vs.core/byte-index-of t "\n" p) e (if (and e (>= e 0)) e n)]
+          (recur (inc e) (conj! out (vs.core/byte-subs t p e))))))))
 
 (defn crc-rows
   "the record lines of a text as [name sha crc] rows, in the text's order; a line that is not
@@ -255,8 +252,8 @@
             (recur (inc i) j (conj! out e))
             (let [l (nth lines j) nm (:name e) sh (:sha e)
                   pre (when (and sh (nil? (:crc e))) (str nm " " sh " crc32:"))
-                  k (when pre (count pre))
-                  v (when (and pre (= (count l) (+ k 8)) (= (subs l 0 k) pre)) (hex-value l k (+ k 8)))]
+                  k (when pre (vs.core/byte-count pre))
+                  v (when (and pre (= (vs.core/byte-count l) (+ k 8)) (= (vs.core/byte-subs l 0 k) pre)) (hex-value l k (+ k 8)))]
               (if v
                 (recur (inc i) (inc j) (conj! out (assoc e :crc v)))
                 (let [s (str/index-of l " ")]
@@ -272,13 +269,13 @@
 (defn- local-header [name crc size]
   (b/join-bytes [(u32-bytes 67324752) (u16-bytes 20) (u16-bytes 0) (u16-bytes 0)
                  (u16-bytes 0) (u16-bytes 0) (u32-bytes crc) (u32-bytes size)
-                 (u32-bytes size) (u16-bytes (count name)) (u16-bytes 0) name]))
+                 (u32-bytes size) (u16-bytes (vs.core/byte-count name)) (u16-bytes 0) name]))
 
 (defn- central-header [name crc size off]
   (b/join-bytes [(u32-bytes 33639248) (u16-bytes 20) (u16-bytes 20)
                  (u16-bytes 0) (u16-bytes 0) (u16-bytes 0) (u16-bytes 0)
                  (u32-bytes crc) (u32-bytes size) (u32-bytes size)
-                 (u16-bytes (count name)) (u16-bytes 0) (u16-bytes 0)
+                 (u16-bytes (vs.core/byte-count name)) (u16-bytes 0) (u16-bytes 0)
                  (u16-bytes 0) (u16-bytes 0) (u32-bytes 0) (u32-bytes off) name]))
 
 (defn- eocd [n cd-size cd-off]
@@ -294,17 +291,17 @@
     (loop [i 0 locals [] centrals [] off 0]
       (if (= i (count sorted))
         (let [cd (b/join-bytes centrals)]
-          (b/join-bytes (concat locals [cd (eocd (count locals) (count cd) off)])))
+          (b/join-bytes (concat locals [cd (eocd (count locals) (vs.core/byte-count cd) off)])))
         (let [e (nth sorted i)
               nam (:name e)
               bs (or (:bytes e) "")
               crc (entry-crc e)
-              size (count bs)
+              size (vs.core/byte-count bs)
               rec (b/join-bytes [(local-header nam crc size) bs])]
           (recur (inc i)
                  (conj locals rec)
                  (conj centrals (central-header nam crc size off))
-                 (+ off (count rec))))))))
+                 (+ off (vs.core/byte-count rec))))))))
 
 (def ^:private z64-local-head (b/bytes-of-ints [80 75 3 4 20 0 0 0 0 0 0 0 0 0]))           ;; sig, ver 20, flags/method/time/date 0
 (def ^:private z64-central-head (b/bytes-of-ints [80 75 1 2 45 0 20 0 0 0 0 0 0 0 0 0]))     ;; sig, made-by 45, needed 20, 0s
@@ -321,17 +318,17 @@
   [entries]
   (let [es (vec (sort-by :name entries))
         nn (count es)
-        loc (reduce (fn [a e] (+ a 30 (count (:name e)) (count (or (:bytes e) "")))) 0 es)
-        cds (reduce (fn [a e] (+ a 46 (count (:name e)))) 0 es)
+        loc (reduce (fn [a e] (+ a 30 (vs.core/byte-count (:name e)) (vs.core/byte-count (or (:bytes e) "")))) 0 es)
+        cds (reduce (fn [a e] (+ a 46 (vs.core/byte-count (:name e)))) 0 es)
         out (b/leaf (+ loc cds 98))
         heads (loop [i 0 p 0 acc (transient [])]
                 (if (= i nn)
                   (persistent! acc)
-                  (let [e (nth es i) nam (:name e) bs (or (:bytes e) "") size (count bs)
+                  (let [e (nth es i) nam (:name e) bs (or (:bytes e) "") size (vs.core/byte-count bs)
                         cs (b/leaf 12)
                         _ (b/put-i32 cs (b/put-i32 cs (b/put-i32 cs 0 (entry-crc e)) size) size)
                         q (b/put-str out p z64-local-head) q (b/put-str out q cs)
-                        q (b/put-u16 out q (count nam)) q (b/put-u16 out q 0)
+                        q (b/put-u16 out q (vs.core/byte-count nam)) q (b/put-u16 out q 0)
                         q (b/put-str out q nam) q (b/put-str out q bs)]
                     (recur (inc i) q (conj! (conj! acc cs) p)))))
         p (loop [i 0 p loc]
@@ -339,7 +336,7 @@
               p
               (let [nam (:name (nth es i))
                     q (b/put-str out p z64-central-head) q (b/put-str out q (nth heads (* 2 i)))
-                    q (b/put-u16 out q (count nam)) q (b/put-str out q z64-central-mid)
+                    q (b/put-u16 out q (vs.core/byte-count nam)) q (b/put-str out q z64-central-mid)
                     q (b/put-i32 out q (nth heads (inc (* 2 i)))) q (b/put-str out q nam)]
                 (recur (inc i) q))))
         p (b/put-i32 out p 101075792) p (put-u64 out p 44) p (b/put-u16 out p 45) p (b/put-u16 out p 45)
@@ -377,7 +374,7 @@
   "name → bytes, by walking the central directory of a STORE zip. Refuses a
    non-STORE entry or a truncated image."
   [jar]
-  (let [n (count jar)]
+  (let [n (vs.core/byte-count jar)]
     (when (< n 22) (fail-zip "jar is shorter than an EOCD"))
     (when (not= (b/u32-at jar (- n 22)) 101010256)
       (fail-zip "jar has no EOCD at the last 22 bytes (comment must be empty)"))
@@ -401,7 +398,7 @@
                   xl (b/u16-at jar (+ p 30))
                   cl (b/u16-at jar (+ p 32))
                   off (b/u32-at jar (+ p 42))
-                  nam (subs jar (+ p 46) (+ p 46 nl))]
+                  nam (vs.core/byte-subs jar (+ p 46) (+ p 46 nl))]
               (when (not= method 0)
                 (fail-zip (str "jar entry " nam " is not STORE (method " method ")")))
               (when (not= (b/u32-at jar off) 67324752)
@@ -409,7 +406,7 @@
               (let [lnl (b/u16-at jar (+ off 26))
                     lxl (b/u16-at jar (+ off 28))
                     data-off (+ off 30 lnl lxl)
-                    bs (subs jar data-off (+ data-off size))]
+                    bs (vs.core/byte-subs jar data-off (+ data-off size))]
                 (recur (inc i) (+ p 46 nl xl cl) (assoc out nam bs))))))))))
 
 (defn jar-caps

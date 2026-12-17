@@ -74,7 +74,7 @@
 ;; (node_class / alloc_node).
 ;;
 
-(ns vs.kernel.wasm.hamt {:vs/lang true})
+(ns vs.kernel.wasm.hamt)
 
 (def body
   '[

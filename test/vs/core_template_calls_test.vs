@@ -6,9 +6,8 @@
    `conj` onto a vector trapped (merge2 rc 134; `(println (conj [1] 2))`). These are the kept rows of that landing whose
    callees were stubs, each called the way a program calls it — and, because a test's own clojure.test names link the
    `lib` module back in (so the calls above pass even over that core), the shipped core read as bytes: no vs.core
-   function of valuescript-core.wasm is a stub (a body of nothing but `unreachable`). 16265df1's core: 117. A language
-   namespace: the names file is read by its byte offsets (vs.toolchain.symtab), as `subs` reads them only there."
-  {:vs/lang true}
+   function of valuescript-core.wasm is a stub (a body of nothing but `unreachable`). 16265df1's core: 117. The names
+   file is read by its byte offsets (vs.toolchain.symtab), through vs.core/byte-subs."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as symtab]))
@@ -26,7 +25,7 @@
         nimp (:nimp m) nf (wasm/func-count m)]
     (loop [k 0 out []]
       (if (< k (:n names))
-        (let [f (aget (:idx names) k) nm (subs (:bytes names) (aget (:at names) k) (aget (:end names) k))]
+        (let [f (aget (:idx names) k) nm (vs.core/byte-subs (:bytes names) (aget (:at names) k) (aget (:end names) k))]
           (recur (+ k 1)
                  (if (and (>= f nimp) (< f nf) (.startsWith nm "vs.core/")
                           (= 3 (- (wasm/body-end m f) (wasm/body-start m f)))

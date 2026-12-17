@@ -22,7 +22,6 @@
      EJT_FIXTURE_CACHE   the cache            default $HOME/.cache/ejt-track-b
      EJT_M2              a Maven repository   default $HOME/.m2/repository (read only)
      JAVA, JAVAC, CURL   default java, javac, curl on PATH"
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.host :as host]))

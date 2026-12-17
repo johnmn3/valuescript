@@ -5,7 +5,7 @@
    CompletionContext: {:state EditorState :pos int :explicit bool}
    Completion: {:label str :detail str :apply fn-or-str :type keyword}
 
-   Phase 11 of the Veil code editor." {:vs/lang true}
+   Phase 11 of the Veil code editor."
   (:require [veil.text :as t]
             [veil.selection :as sel]))
 
@@ -50,7 +50,7 @@
       (if (= word-start col)
         nil
         {:from (+ (:from line) word-start)
-         :text (subs line-text word-start col)}))))
+         :text (vs.core/byte-subs line-text word-start col)}))))
 
 ;; ── Filtering ──────────────────────────────────────────────────────
 
@@ -127,7 +127,7 @@
       (let [completion (nth filtered idx)
             apply-val (:apply completion)]
         {:spec {:from (:from ac-state)
-                :to (+ (:from ac-state) (count (:prefix ac-state)))
+                :to (+ (:from ac-state) (vs.core/byte-count (:prefix ac-state)))
                 :insert (if (string? apply-val) apply-val (:label completion))}
          :ac-state (assoc ac-state :active false)}))))
 

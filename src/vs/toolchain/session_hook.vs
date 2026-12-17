@@ -34,7 +34,7 @@
    V field 7, D field 6 vary between identical sessions); the raw rows are the action's log blob.
 
    Off unless the handoff says on (VS_ENGINE_B=1): open returns nil and nothing here runs. New namespace: no records
-   (W0-B ruling)." {:vs/lang true}
+   (W0-B ruling)."
   (:require [clojure.string :as str]
             [vs.build-engine :as eng]
             [vs.toolchain.build-cas :as cas]

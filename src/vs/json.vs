@@ -14,7 +14,6 @@
 
    Why the long: vs.cljs.json reads every number as a double, as JavaScript does; a JWT's `exp`, a count or an id read
    back must compare and print as the integer it was (`(str 1.7e9)` is not \"1700000000\")."
-  {:vs/lang true}
   (:require [vs.cljs.json :as j]))
 
 (def ^:private SAFE 9007199254740992)

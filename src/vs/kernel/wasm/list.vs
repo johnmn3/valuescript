@@ -44,7 +44,7 @@
 ;;                               offset-returning head reader)
 ;;   list_rest(root)           → new_root (tail; empty root if cnt≤1)
 
-(ns vs.kernel.wasm.list {:vs/lang true})
+(ns vs.kernel.wasm.list)
 
 (def body
   '[

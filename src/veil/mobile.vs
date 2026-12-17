@@ -2,7 +2,7 @@
   "Mobile + Accessibility support.
 
    Touch event handling, ARIA attributes, screen reader announcements.
-   Phase 17 of the Veil code editor." {:vs/lang true})
+   Phase 17 of the Veil code editor.")
 
 ;; ── Touch → mouse event translation ───────────────────────────────
 

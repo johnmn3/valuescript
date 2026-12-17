@@ -14,7 +14,7 @@
 ;; kernel build splices field_bn254/body and poseidon2/body (which carries
 ;; consts-body) into kernel.vs (imported memory).
 
-(ns vs.kernel.wasm.field_bn254_module {:vs/lang true}
+(ns vs.kernel.wasm.field_bn254_module
   (:require [vs.kernel.wasm.field_bn254 :as f]
             [vs.kernel.wasm.poseidon2 :as p2]))
 

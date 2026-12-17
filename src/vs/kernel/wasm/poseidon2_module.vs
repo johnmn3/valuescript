@@ -3,7 +3,7 @@
 ;; linear memory, no imports — the shape test/aegis/kw1 and kw2 instantiate. The kernel build splices the same two
 ;; bodies into kernel.vs (imported shared memory).
 
-(ns vs.kernel.wasm.poseidon2_module {:vs/lang true}
+(ns vs.kernel.wasm.poseidon2_module
   (:require [vs.kernel.wasm.field_bn254 :as f]
             [vs.kernel.wasm.poseidon2 :as p2]))
 

@@ -12,7 +12,7 @@
 ;; Usage: same recipe as aes_module.vs, plus RUNTIME_KEYSTREAM=1 for the K1 build.
 ;; NB the ns is underscore-spelled (vs-to-wat derives it from the file path).
 
-(ns vs.kernel.wasm.ks_module {:vs/lang true}
+(ns vs.kernel.wasm.ks_module
   (:require [vs.kernel.wasm.alloc  :as a]
             [vs.kernel.wasm.sha256 :as sha]
             [vs.kernel.wasm.aes    :as aes]

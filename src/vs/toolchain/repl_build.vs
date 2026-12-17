@@ -19,7 +19,7 @@
 
    KEYS. The engine's: bk/action-key of {:rule :vs.build/vs-leg-1 :tool {:id \"vs.toolchain.repl-build\" :digest \"vs-leg-1\"}
    :cmd [\"vs-leg\" <src path>] :env {} :inputs <dep unit digests + own> :sister :vs :unit :ns :grant nil}; a unit's digest
-   is bk/unit-digest over its source's bytes digest. New namespace: no records (W0-B)." {:vs/lang true}
+   is bk/unit-digest over its source's bytes digest. New namespace: no records (W0-B)."
   (:require [vs.build-engine :as eng]
             [vs.toolchain.build-cas :as cas]
             [vs.toolchain.build-keys :as bk]

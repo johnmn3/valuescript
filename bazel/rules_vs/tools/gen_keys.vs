@@ -10,7 +10,7 @@
 
    SEAM: W3-B's build-starlark (claude/bazel-w3-starlark @332cde5f) emits no key table; when it does, the harness
    reads that file as :generator instead and this table becomes a cross-check. New namespace: no records (W0-B)."
-  {:vs/lang true}
+ 
   (:require [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-gen :as gen]
             [rvs.spec-keys :as k]))

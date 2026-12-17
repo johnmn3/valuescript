@@ -7,7 +7,7 @@
 
    What the Python scripts read from git arrives here as explicit inputs: the driver passes the full commit shas, extracts the
    corpus at each commit into a tree (`<tree>/vs/src/vs/…`), runs `members` over each file there, and hashes every file
-   the manifest names with `sha256` (one process each), handing the digests over as `<path> <sha256>` lines." {:vs/lang true}
+   the manifest names with `sha256` (one process each), handing the digests over as `<path> <sha256>` lines."
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as sym]
@@ -39,12 +39,12 @@
 (defn lines
   "the lines of s as Python's text mode splits them (\\n, \\r\\n and \\r end a line), without their ends"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 start 0 out []]
-      (cond (= i n) (if (< start n) (conj out (subs s start n)) out)
-            (= (.charCodeAt s i) 10) (recur (inc i) (inc i) (conj out (subs s start i)))
+      (cond (= i n) (if (< start n) (conj out (vs.core/byte-subs s start n)) out)
+            (= (.charCodeAt s i) 10) (recur (inc i) (inc i) (conj out (vs.core/byte-subs s start i)))
             (= (.charCodeAt s i) 13) (let [j (if (and (< (inc i) n) (= (.charCodeAt s (inc i)) 10)) (+ i 2) (inc i))]
-                                       (recur j j (conj out (subs s start i))))
+                                       (recur j j (conj out (vs.core/byte-subs s start i))))
             :else (recur (inc i) start out)))))
 
 (defn- starts? [s p] (.startsWith s p))
@@ -52,11 +52,11 @@
 (defn line-value
   "the text after `key ` on the line of `text` that starts with it (text is led by a newline), or nil"
   [text key]
-  (let [i (.indexOf text (str "\n" key " "))]
+  (let [i (or (vs.core/byte-index-of text (str "\n" key " ")) -1)]
     (when (>= i 0)
-      (let [a (+ i 2 (count key)) n (count text)
+      (let [a (+ i 2 (vs.core/byte-count key)) n (vs.core/byte-count text)
             e (loop [e a] (if (or (= e n) (= (.charCodeAt text e) 10)) e (recur (inc e))))]
-        (subs text a e)))))
+        (vs.core/byte-subs text a e)))))
 
 (defn digests
   "the `<path> <sha256>` lines of the file at path, as a lookup text for `digest`"
@@ -77,7 +77,7 @@
 (defn- code-point
   "[code point, next index] of the UTF-8 sequence at i of s; an invalid byte reads U+FFFD"
   [s i]
-  (let [n (count s) c (.charCodeAt s i)
+  (let [n (vs.core/byte-count s) c (.charCodeAt s i)
         cont (fn [j] (if (< j n) (let [x (.charCodeAt s j)] (if (= (bit-and x 192) 128) (- x 128) -1)) -1))]
     (cond
       (< c 128) [c (inc i)]
@@ -93,7 +93,7 @@
   "s quoted with Python's ensure_ascii escapes: `\\\"`, `\\\\`, the named control escapes, every other code point
    outside 0x20-0x7e as \\uxxxx (a surrogate pair past the BMP)"
   [s]
-  (let [n (count s)
+  (let [n (vs.core/byte-count s)
         plain? (loop [i 0] (cond (= i n) true
                                  (let [c (.charCodeAt s i)] (or (< c 32) (> c 126) (= c 34) (= c 92))) false
                                  :else (recur (inc i))))]
@@ -105,7 +105,7 @@
           (let [[cp j] (code-point s i)]
             (recur j (conj out (cond (= cp 34) "\\\"" (= cp 92) "\\\\" (= cp 10) "\\n" (= cp 13) "\\r" (= cp 9) "\\t"
                                      (= cp 8) "\\b" (= cp 12) "\\f"
-                                     (and (>= cp 32) (<= cp 126)) (subs s i j)
+                                     (and (>= cp 32) (<= cp 126)) (vs.core/byte-subs s i j)
                                      (>= cp 65536) (str (u-escape (+ 55296 (quot (- cp 65536) 1024)))
                                                         (u-escape (+ 56320 (mod (- cp 65536) 1024))))
                                      :else (u-escape cp))))))))))
@@ -144,8 +144,8 @@
 ;; ── the module ──────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- word? [s]
-  (and (> (count s) 0)
-       (loop [i 0] (cond (= i (count s)) true
+  (and (> (vs.core/byte-count s) 0)
+       (loop [i 0] (cond (= i (vs.core/byte-count s)) true
                          (let [c (.charCodeAt s i)] (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122) (= c 95))) (recur (inc i))
                          :else false))))
 
@@ -154,7 +154,7 @@
    with no name section (`<module.field>`: function and tag imports), whose module part is a word"
   [m]
   (let [mods (keep (fn [x] (when (or (= (:kind x) 0) (= (:kind x) 4))
-                             (let [r (:module x) t (subs (:bytes m) (first r) (second r))] (when (word? t) t))))
+                             (let [r (:module x) t (vs.core/byte-subs (:bytes m) (first r) (second r))] (when (word? t) t))))
                    (:imports m))
         names (b/sort-strings (vec (distinct mods)))]
     (vec (concat [:object] (mapcat (fn [nm] [nm (count (filter (fn [x] (= x nm)) mods))]) names)))))
@@ -179,11 +179,11 @@
    (table 0), or `f<i>` / `g<i>` / `t<i>` naming function / global / tag i by its own index"
   [[nm k x]]
   (or (and (= nm "tbl") (= k 1) (= x 0))
-      (and (> (count nm) 1)
-           (= k (get {"f" 0 "g" 3 "t" 4} (subs nm 0 1) -1))
-           (every? (fn [i] (let [c (.charCodeAt nm i)] (and (>= c 48) (<= c 57)))) (range 1 (count nm)))
-           (or (= (count nm) 2) (not= (.charCodeAt nm 1) 48))
-           (= (str x) (subs nm 1)))))
+      (and (> (vs.core/byte-count nm) 1)
+           (= k (get {"f" 0 "g" 3 "t" 4} (vs.core/byte-subs nm 0 1) -1))
+           (every? (fn [i] (let [c (.charCodeAt nm i)] (and (>= c 48) (<= c 57)))) (range 1 (vs.core/byte-count nm)))
+           (or (= (vs.core/byte-count nm) 2) (not= (.charCodeAt nm 1) 48))
+           (= (str x) (vs.core/byte-subs nm 1)))))
 
 (defn- publish-failures
   "the published members are none, or all of them: `tbl` when the module has a table, and every function, global and
@@ -234,7 +234,7 @@
 
 (defn table-flags "the table image's flags (1 gen-0 · 2 probe)" [t] (b/u32-at (:bytes t) 60))
 
-(defn table-bytes "the table image's size" [t] (- (count (:bytes t)) 52))
+(defn table-bytes "the table image's size" [t] (- (vs.core/byte-count (:bytes t)) 52))
 
 (defn table-rows
   "the table's rows as [kind-name key flags], in table order"
@@ -287,24 +287,24 @@
    each form's start and end in it, the form count]"
   [src]
   (b/init-bytes!)
-  (let [n (count src) out (b/leaf (+ n 1)) bounds (int-array (+ 2 (* 2 (quot n 2))))
+  (let [n (vs.core/byte-count src) out (b/leaf (+ n 1)) bounds (int-array (+ 2 (* 2 (quot n 2))))
         put (fn [q s] (b/put-str out q s))]
     (loop [i 0 q 0 depth 0 ws false last 0 start 0 nf 0]
       (if (>= i n)
-        [(subs out 0 q) bounds nf]
+        [(vs.core/byte-subs out 0 q) bounds nf]
         (let [c (.charCodeAt src i)]
           (cond
             (= c 59) (recur (loop [j i] (if (and (< j n) (not= (.charCodeAt src j) 10)) (recur (inc j)) j)) q depth true last start nf)
             (and (= c 92) (> depth 0))
             (let [j (loop [j (if (< (inc i) n) (+ i 2) (inc i))] (if (and (< j n) (not (delim? (.charCodeAt src j)))) (recur (inc j)) j))
                   q (if (and ws (not (opener? last))) (b/put8 out q 32) q)]
-              (recur j (put q (subs src i j)) depth false 92 start nf))
+              (recur j (put q (vs.core/byte-subs src i j)) depth false 92 start nf))
             (= c 34)
             (let [j (loop [j (inc i)] (cond (>= j n) j (= (.charCodeAt src j) 34) j (= (.charCodeAt src j) 92) (recur (+ j 2)) :else (recur (inc j))))
                   e (if (< j n) (inc j) n)]
               (if (> depth 0)
                 (let [q (if (and ws (not (opener? last))) (b/put8 out q 32) q)]
-                  (recur (inc j) (put q (subs src i e)) depth false 34 start nf))
+                  (recur (inc j) (put q (vs.core/byte-subs src i e)) depth false 34 start nf))
                 (recur (inc j) q depth false last start nf)))
             (space? c) (recur (inc i) q depth true last start nf)
             (and (= depth 0) (not= c 40)) (recur (inc i) q depth false last start nf)
@@ -326,14 +326,14 @@
   "member-src.py's head tokens of a normalized form: past its opening paren, parens spaced, split on whitespace — the
    first few only"
   [text k]
-  (let [n (count text)]
+  (let [n (vs.core/byte-count text)]
     (loop [i 1 st -1 out []]
       (cond
         (>= (count out) k) out
-        (>= i n) (if (>= st 0) (conj out (subs text st n)) out)
+        (>= i n) (if (>= st 0) (conj out (vs.core/byte-subs text st n)) out)
         :else (let [c (.charCodeAt text i)]
-                (cond (or (= c 40) (= c 41)) (recur (inc i) -1 (let [o (if (>= st 0) (conj out (subs text st i)) out)] (conj o (subs text i (inc i)))))
-                      (= c 32) (recur (inc i) -1 (if (>= st 0) (conj out (subs text st i)) out))
+                (cond (or (= c 40) (= c 41)) (recur (inc i) -1 (let [o (if (>= st 0) (conj out (vs.core/byte-subs text st i)) out)] (conj o (vs.core/byte-subs text i (inc i)))))
+                      (= c 32) (recur (inc i) -1 (if (>= st 0) (conj out (vs.core/byte-subs text st i)) out))
                       (>= st 0) (recur (inc i) st out)
                       :else (recur (inc i) i out)))))))
 
@@ -352,7 +352,7 @@
    follows it — and any other form as it is: member-src.py --code's rule, the digest of a member's code that
    vs/toolchain/vs1-freeze.vs records per member (sourceDigests) and `source-digests` computes with code?"
   [t]
-  (let [n (count t)
+  (let [n (vs.core/byte-count t)
         h (cond (.startsWith t "(defn- ") 7 (.startsWith t "(defn ") 6 (.startsWith t "(defmacro ") 10 :else -1)]
     (if (< h 0)
       t
@@ -367,7 +367,7 @@
                           (= (.charCodeAt t j) 34) j
                           :else (recur (inc j))))]
             (if (and (>= e 0) (< (inc e) n) (= (.charCodeAt t (inc e)) 32))
-              (str (subs t 0 q) (subs t (+ e 2)))
+              (str (vs.core/byte-subs t 0 q) (vs.core/byte-subs t (+ e 2)))
               t)))))))
 
 (defn member-digests
@@ -378,12 +378,12 @@
         named (loop [k 0 names [] at []]
                 (if (= k nf)
                   [names at]
-                  (let [t (subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))) nm (form-name t)]
+                  (let [t (vs.core/byte-subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))) nm (form-name t)]
                     (if nm (recur (inc k) (conj names nm) (conj at k)) (recur (inc k) names at)))))
         names (first named) at (second named)
         ix (b/str-index names)]
     (apply str (keep (fn [i] (when (= (b/str-pos ix (nth names i)) i)
-                               (let [k (nth at i) t (subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k))))]
+                               (let [k (nth at i) t (vs.core/byte-subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k))))]
                                  (str (nth names i) " " (subs (sha/hex t) 0 16) "\n"))))
                      (range (count names))))))
 
@@ -395,7 +395,7 @@
     (loop [k 0 names [] at []]
       (if (= k nf)
         {:text text :bounds bounds :ix (b/str-index names) :at at}
-        (let [nm (form-name (subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))))]
+        (let [nm (form-name (vs.core/byte-subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))))]
           (if nm (recur (inc k) (conj names nm) (conj at k)) (recur (inc k) names at)))))))
 
 (defn- form-text
@@ -404,17 +404,17 @@
   (let [p (b/str-pos (:ix t) nm)]
     (when (>= p 0)
       (let [k (nth (:at t) p) bounds (:bounds t)]
-        (subs (:text t) (aget bounds (* 2 k)) (aget bounds (inc (* 2 k))))))))
+        (vs.core/byte-subs (:text t) (aget bounds (* 2 k)) (aget bounds (inc (* 2 k))))))))
 
 (defn- trimmed
   "s without its leading and trailing whitespace (Python's str.strip() over ASCII: tab through carriage return, the
    separators 0x1c-0x1f and space)"
   [s]
   (let [ws? (fn [c] (or (<= 9 c 13) (<= 28 c 32)))
-        n (count s)
+        n (vs.core/byte-count s)
         a (loop [a 0] (if (and (< a n) (ws? (.charCodeAt s a))) (recur (inc a)) a))
         e (loop [e n] (if (and (> e a) (ws? (.charCodeAt s (dec e)))) (recur (dec e)) e))]
-    (subs s a e)))
+    (vs.core/byte-subs s a e)))
 
 (defn name-lines
   "the names of a names text as member-src.py reads them from its stdin: every line stripped, the blank ones skipped"
@@ -520,16 +520,16 @@
         man [:object
              "artifact" "src/vs/kernel/wasm/valuescript-core.wasm"
              "artifactKind" "core"
-             "bytes" (count cb)
+             "bytes" (vs.core/byte-count cb)
              "sha256" csha
              "memory" (memory m)
              "importSurface" isurf
              "exports" [:object "count" 2 "start" true "memory" true]
              "sections" secs
-             "symtab" [:object "file" "src/vs/kernel/wasm/valuescript-core.symtab" "sha256" (digest ds sp) "rows" (st/image-rows img) "bytes" (count img)]
+             "symtab" [:object "file" "src/vs/kernel/wasm/valuescript-core.symtab" "sha256" (digest ds sp) "rows" (st/image-rows img) "bytes" (vs.core/byte-count img)]
              "names" [:object "file" "src/vs/kernel/wasm/valuescript-core.names" "sha256" (digest ds (str (stem core) ".names"))]
              "builderSha256" bsha
-             "builder" [:object "file" "src/vs/kernel/wasm/valuescript.wasm" "bytes" (count (file/read-file builder)) "sourceCommit" bsrc]
+             "builder" [:object "file" "src/vs/kernel/wasm/valuescript.wasm" "bytes" (vs.core/byte-count (file/read-file builder)) "sourceCommit" bsrc]
              "maker" (if mods
                        "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) — the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness"
                        "THE LINK: `valuescript.wasm core valuescript.wasm` (boot.wat $corelink) — the builder's runtime, re-derived byte for byte by check-artifact-freshness")
@@ -540,7 +540,7 @@
                                    "maker" "vs/toolchain/core-modules.vs over the builder and vs/toolchain/core-set.tsv (the core enactment)"])
               man)]
     [(str (json-text man "") "\n")
-     (str (count cb) " B sha " (subs csha 0 16) " builder " (subs bsha 0 16) " functions=" (:ndef m)
+     (str (vs.core/byte-count cb) " B sha " (subs csha 0 16) " builder " (subs bsha 0 16) " functions=" (:ndef m)
           " rows=" (st/image-rows img) " code=" (or (sec-of "code") "None") " data=" (or (sec-of "data") "None") " imports=" (py-dict isurf))]))
 
 ;; ── the builder's manifest ──────────────────────────────────────────────────────────────────────────────────────
@@ -550,15 +550,15 @@
 (defn- blank?
   "l is empty or whitespace only (Python's not l.strip())"
   [l]
-  (loop [i 0] (cond (= i (count l)) true (let [c (.charCodeAt l i)] (or (= c 32) (<= 9 c 13))) (recur (inc i)) :else false)))
+  (loop [i 0] (cond (= i (vs.core/byte-count l)) true (let [c (.charCodeAt l i)] (or (= c 32) (<= 9 c 13))) (recur (inc i)) :else false)))
 
 (defn- split-commas
   "s split at every comma (Python's str.split(','))"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 start 0 out []]
-      (cond (= i n) (conj out (subs s start n))
-            (= (.charCodeAt s i) 44) (recur (inc i) (inc i) (conj out (subs s start i)))
+      (cond (= i n) (conj out (vs.core/byte-subs s start n))
+            (= (.charCodeAt s i) 44) (recur (inc i) (inc i) (conj out (vs.core/byte-subs s start i)))
             :else (recur (inc i) start out)))))
 
 (defn- drop-list
@@ -687,14 +687,14 @@
         g1 (when (:gen1 a) (digest ds (:gen1 a)))
         g2 (when (:gen2 a) (digest ds (:gen2 a)))
         g3 (when (:gen3 a) (digest ds (:gen3 a)))
-        size (fn [p] (count (file/read-file p)))
+        size (fn [p] (vs.core/byte-count (file/read-file p)))
         man [:object
              "artifact"
              "src/vs/kernel/wasm/valuescript.wasm"
              "artifactKind"
              "hostless"
              "bytes"
-             (count ab)
+             (vs.core/byte-count ab)
              "sha256"
              asha
              "memory"
@@ -774,7 +774,7 @@
                      (into (mapv (fn [o] [:object "name" o "pairDigest" (pd o)])
                                  dropped) carried)]))]]
     [(str (json-text man "") "\n")
-     (str (count ab) " B sha " (subs asha 0 16)
+     (str (vs.core/byte-count ab) " B sha " (subs asha 0 16)
           (if (:gen1 a)
             (str " fixedPoint=" (if (and (= g2 g3) (= g3 asha)) "True" "False"))
             " method=by-form")

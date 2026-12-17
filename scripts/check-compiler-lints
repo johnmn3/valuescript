@@ -1610,7 +1610,7 @@ def sources_at_rev(rev):
 
 
 # ── the self-test: plants ───────────────────────────────────────────────────────────────────────────────────────
-PRELUDE = '''(ns vs.macros {:vs/lang true})
+PRELUDE = '''(ns vs.macros)
 (defn- -acc1 [a] a) (defn- -acc2 [a b] a) (defn- -acc3 [a b c] a) (defn- -acc4 [a b c d] a)
 (defn- -acc-push [a x] a) (defn- -acc-into [acc coll] acc)
 (defn- -make-list [items] items) (defn- -make-vector [items] items)

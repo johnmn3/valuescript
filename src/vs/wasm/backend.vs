@@ -41,7 +41,7 @@
    named `l<index>` (params l0..l<arity-1>, then the frame's declared locals in order); an import is called by its
    `mod/name` symbol; the frame's state the analysis reads (uni-flag, host-abi, the conditional imports' funcidx bases,
    the scratch locals) is set on a 'WBUF' record by the frame's own mark-* defns, exactly as the current framer sets
-   it, and no byte is ever written into it." {:vs/lang true}
+   it, and no byte is ever written into it."
   (:require [vs.ir]
             [vs.compiler-utils :as cu]
             [vs.jit-wasm :as jw]
@@ -62,11 +62,9 @@
 ;; before their defs below; the migration census reads zero uncovered forward references.
 (declare
   d-emit-as-boxed d-emit-rung d-emit-call-pred d-emit-call-node d-emit-call-node-idx d-emit-call-meta
-  d-emit-call-w6k d-emit-call-cursor d-emit-call-str d-emit-call-arith d-emit-call-eq d-emit-call-tail
-  ;; rt-pos-link is the template-ground row prog:vs.wasm.backend/rt-pos-link
-  ;; (program_runtime.vs, the source-location table) — declared here like the
-  ;; ground names in the other corpus files (census blind-spot class 1).
-  rt-pos-link)
+  d-emit-call-w6k d-emit-call-cursor d-emit-call-str d-emit-call-arith d-emit-call-eq d-emit-call-tail)
+;; rt-pos-link is the template-ground row prog:vs.wasm.backend/rt-pos-link (program_runtime.vs, the source-location
+;; table): spelled `vs.wasm.backend/rt-pos-link` where it is called, with no declare (type-system unit N, Q2).
 
 (def gap-mode (atom 0))
 
@@ -153,9 +151,8 @@
   [lbl rmt body]
   (cu/dsl-list5 'wasm/loop lbl :- (vt-kw (jw/w6-valtype rmt)) body))
 
-;; program-runtime's `prog:__vs-session-exec?` (ses_open's flag): declared so the form compiles; THE LINK binds the call by
+;; program-runtime's `prog:__vs-session-exec?` (ses_open's flag), bare with no declare: THE LINK binds the call by
 ;; its `__vs` tail (boot.vs §5.3 $st_resolve's override name)
-(declare __vs-session-exec?)
 (defn- invoke-sym "the module-local name of invoke.d<k>" [k]
   (cond (= k 0) 'invoke-d0 (= k 1) 'invoke-d1 (= k 2) 'invoke-d2 :else 'invoke-d3))
 (defn- invoke-export
@@ -581,8 +578,7 @@
       (cu/pair (d-coerce cx form produced target) target))))
 
 ;; program-runtime's `prog:__vs-lit-intern` (model-migration U2.4 K3): a marked literal leaf as a linked `_start`'s leg!intern
-;; makes it. Declared so the form compiles; THE LINK binds it by its `__vs` tail (boot.vs §5.3), as `__vs-session-exec?`
-(declare __vs-lit-intern)
+;; makes it. Bare with no declare: THE LINK binds it by its `__vs` tail (boot.vs §5.3), as `__vs-session-exec?`
 (defn d-interned
   "w1-emit-interned: a string / keyword literal's interned STRING_LEAF offset. Under THE SESSION's exec (no link relocates a
    loaded record's leaves: dynamic-link-abi.md §2) the leaf leg!intern answers for it — the canonical keyword / char of a
@@ -775,7 +771,7 @@
   [node]
   (let [s (vs.ir/vs-lookup-string (jw/ir-lit-int node))
         n (if (nil? s) 0 (frame-count s))
-        byte (fn [i] (bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right i 2) 0.0) 0))
+        byte-at (fn [i] (bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-shift-right i 2))
                                                         (* 8 (bit-and i 3))) 255))
         neg (if (> n 1) (= (bit-and (frame-slot-int s 0) 255) 45) false)
         i0 (if neg 1 0)]
@@ -783,7 +779,7 @@
     (let [v (loop [i i0 acc 0.0]
               (if (>= i n)
                 acc
-                (let [b (byte i)]
+                (let [b (byte-at i)]
                   (if (and (>= b 48) (<= b 57))
                     (recur (inc i) (+ (* acc 10.0) (- b 48)))
                     (gap! "w5-emit-literal#numstr: a non-digit (the current frame gaps)")))))]
@@ -2870,7 +2866,7 @@
   (let [mt (cu/pair-mt r)]
     (if (jw/w5-hold-mt? mt)
       (if (jw/w5-ah-cand-kind? node)
-        (let [v (jw/w5-env-get env (bit-or node 0))]
+        (let [v (jw/w5-env-get env (int node))]
           (if (<= v -2)
             (cu/pair (cu/dsl-list3 'wasm/local-tee (lsym (+ (jw/w5-ah-base (cx-mb cx) env) (- -2 v))) (d-hold-form cx env (cu/pair-form r))) mt)
             r))
@@ -2951,7 +2947,7 @@
   "w5-emit-typed: the VALUE-position typed walk -> [form mt], the form carrying node's source-location record"
   [cx node env]
   (let [r (d-ah-hook cx node env (d-emit-typed-node cx node env))]   ;; THE CALL-ARGUMENT HOLDS (jit_wasm.vs): an argument in flight is held
-    (rt-pos-link (cu/pair-form r) node)
+    (vs.wasm.backend/rt-pos-link (cu/pair-form r) node)
     r))
 
 (defn d-emit-recur
@@ -3181,7 +3177,7 @@
 (defn d-emit-tail
   "w5-emit-tail: d-emit-tail-node's form, carrying node's source-location record (THE POSITION MARKS, above d-emit-typed)"
   [cx node env rmt lbl slots]
-  (rt-pos-link (d-emit-tail-node cx node env rmt lbl slots) node))
+  (vs.wasm.backend/rt-pos-link (d-emit-tail-node cx node env rmt lbl slots) node))
 
 (defn d-emit-call
   "w5-emit-call: the callee's core name and the call arms' chain — a core lazy constructor with a call among its arguments
@@ -4806,12 +4802,16 @@
             ;; value may be a block (the -acc-* element stores) and keeps r.ss
             (let [th (lsym (+ (jw/w5-sc-base mb env) (jw/w5-sc-depth env) (jw/w5-sc-need (jw/call-arg node 1))))
                   held (cu/dsl-list3 'wasm/local-tee th (d-w6-emit-host-operand-unboxed cx (jw/call-arg node 0) env))
-                  raw? (and (= cname "frame-set-slot-int") (= (jw/w5-value-mt (jw/call-arg node 2) env) 0x7f))]
+                  raw? (and (= cname "frame-set-slot-int") (= (jw/w5-value-mt (jw/call-arg node 2) env) 0x7f))
+                  ;; a RUNG LONG too (jit_wasm.vs's arm, type-system unit N): its low word, i32.wrap_i64, stored plain
+                  rlong? (and (= cname "frame-set-slot-int") (not raw?) (= (jw/w5-rung-mt (jw/call-arg node 2) env) 0xF2))]
               (cu/pair (cu/dsl-list3 'wasm/+ held
                      (cu/dsl-list3 'wasm/do
                            (cu/dsl-list3 'wasm/i32-store (d-w6z-emit-frame-slot-addr cx node env th)
-                                 (if raw?
-                                   (cu/pair-form (d-emit-as cx (jw/call-arg node 2) env 0x7f))
+                                 (cond
+                                   raw? (cu/pair-form (d-emit-as cx (jw/call-arg node 2) env 0x7f))
+                                   rlong? (cu/dsl-list2 'wasm/i32-wrap-i64 (d-emit-rung cx (jw/call-arg node 2) env 0xF2))
+                                   :else
                                    (call-fi cx (jw/w5-sc-fi-store env)
                                             (cu/dsl-list3 th 0   ;; old as 0: the store never lets old go (jit_wasm.vs's arm)
                                                           (if (= cname "frame-set-slot-int")   ;; the int setter too (jit_wasm.vs's arm)
@@ -4939,7 +4939,7 @@
 ;; d-emit-typed)
 (defn d-emit-test
   [cx test env]
-  (rt-pos-link (d-emit-test-node cx test env) test))
+  (vs.wasm.backend/rt-pos-link (d-emit-test-node cx test env) test))
 
 
 (defn d-emit-test-generic

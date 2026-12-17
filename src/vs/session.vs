@@ -20,7 +20,7 @@
    objects all work. Session state itself is the caller's atom
    data; this namespace is pure functions over strings.
 
-   THREAD SAFETY: no module-level mutable state." {:vs/lang true}
+   THREAD SAFETY: no module-level mutable state."
   (:require [clojure.string :as str]
             [vs.base.bin :as vb]
             [vs.base.crypto :as crypto]))
@@ -138,7 +138,7 @@
          (map (fn [i]
                 (let [b (-byte s i)]
                   (if (-uri-unreserved? b)
-                    (.substring s i (inc i))
+                    (vs.core/byte-subs s i (inc i))
                     (str "%" (-hex-digit (quot b 16)) (-hex-digit (rem b 16))))))
               (range (-len s)))))
 

@@ -14,7 +14,6 @@
    it uses carries no :c15 — is certified for blocks alone (`resources=blocks`).
 
    Nothing here is trusted: the checker shares no code with this file, and a wrong certificate is refused there."
-  {:vs/lang true}
   (:require [vs.cost.axioms :as axioms]))
 
 ;; ── exact arithmetic: non-negative rationals [num den], lowest terms, parts at most 2^31 - 1 ────────────────────

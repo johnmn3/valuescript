@@ -14,7 +14,7 @@
 
    Processes (wasmtime, uname) are spawned through vs.host's proc family: run under a host that serves it
    (`vs-aot --host`). VS_IMAGE=0 turns the lookup off; WASMTIME names the wasmtime to use. A module and an image are
-   read as binaries (`slurp-bytes`) and hashed in place (s/sha, the kernel's digest row)." {:vs/lang true}
+   read as binaries (`slurp-bytes`) and hashed in place (s/sha, the kernel's digest row)."
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.host :as host]))
@@ -106,10 +106,10 @@
 (def ^:private noise ["at " "Stack backtrace" "Caused by" "Error: failed to run main"])
 
 (defn- noise? [l]
-  (let [t (loop [i 0] (if (and (< i (count l)) (= (vs.core/rt-str-byte-at l i) 32)) (recur (inc i)) i))
-        x (subs l t)
-        d (loop [j 0] (if (and (< j (count x)) (<= 48 (vs.core/rt-str-byte-at x j) 57)) (recur (inc j)) j))]
-    (or (and (> d 0) (< d (count x)) (= (vs.core/rt-str-byte-at x d) 58))
+  (let [t (loop [i 0] (if (and (< i (vs.core/byte-count l)) (= (vs.core/rt-str-byte-at l i) 32)) (recur (inc i)) i))
+        x (vs.core/byte-subs l t)
+        d (loop [j 0] (if (and (< j (vs.core/byte-count x)) (<= 48 (vs.core/rt-str-byte-at x j) 57)) (recur (inc j)) j))]
+    (or (and (> d 0) (< d (vs.core/byte-count x)) (= (vs.core/rt-str-byte-at x d) 58))
         (some (fn [p] (s/starts? x p)) noise))))
 
 (defn check

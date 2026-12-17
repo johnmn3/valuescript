@@ -21,7 +21,7 @@
    prints on one line. Where nothing aligns, the form prints as a block with every comment inside it hoisted above
    it — a comment is never dropped. `node-shapes` (program-runtime.wat) puts the generated NODE family
    (vs.kernel.wasm.node-shapes, from kernel_collections.vs's table) where irtdfind · irtypename · hgfields · tdget
-   and their comments were." {:vs/lang true}
+   and their comments were."
   (:require [vs.wasm.parse :as p]
             [vs.kernel.wasm.node-shapes :as node-shapes]
             [clojure.string :as cs]))
@@ -105,7 +105,7 @@
   [s n i]
   (when (= (code-at s n i) 40)
     (let [j (skip-blank s n (inc i))]
-      (subs s j (atom-end s n j)))))
+      (vs.core/byte-subs s j (atom-end s n j)))))
 
 (defn- newline-in? [s a b]
   (loop [i a] (cond (>= i b) false (= (.charCodeAt s i) 10) true :else (recur (inc i)))))
@@ -148,7 +148,7 @@
 (defn- module-at
   "[the index of `(module`, the index just past its head atom, the index of its closing `)`]."
   [src]
-  (let [n  (count src)
+  (let [n  (vs.core/byte-count src)
         m0 (skip-blank src n 0)]
     (when-not (= "module" (head-at src n m0))
       (throw (ex-info "wat-port-gen: input does not start with (module …)" {})))
@@ -157,7 +157,7 @@
 (defn- module-fields
   "The module's fields as [start end] spans, in order."
   [src]
-  (let [n (count src)
+  (let [n (vs.core/byte-count src)
         [_ h close] (module-at src)]
     (loop [i (skip-blank src n h), out (transient [])]
       (if (or (>= i close) (= (code-at src n i) 41))
@@ -171,25 +171,25 @@
   "A func's text cut to its signature: `(func` and its leading `$name`, `(export …)`, `(param …)`,
    `(result …)` and `(type …)` children — no locals, no body."
   [t]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [i (skip-blank t n (atom-end t n (skip-blank t n 1)))]
       (let [c (code-at t n i)]
         (if (or (< c 0) (= c 41))
           t
           (if (or (= c 36) (contains? signature-heads (head-at t n i)))
             (recur (skip-blank t n (form-end t n i)))
-            (str (subs t 0 i) ")")))))))
+            (str (vs.core/byte-subs t 0 i) ")")))))))
 
 (defn- window-module
   "The module text with every func outside fields [start, start+cnt) cut to its signature."
   [src fields start cnt]
   (let [nf (count fields)
-        n  (count src)]
+        n  (vs.core/byte-count src)]
     (loop [i 0, out (transient [])]
       (if (>= i nf)
         (str "(module " (cs/join " " (persistent! out)) ")")
         (let [sp (nth fields i)
-              t  (subs src (first sp) (second sp))
+              t  (vs.core/byte-subs src (first sp) (second sp))
               in? (and (>= i start) (< i (+ start cnt)))]
           (recur (inc i)
                  (conj! out (if (and (not in?) (= "func" (head-at src n (first sp)))) (signature-of t) t))))))))
@@ -210,15 +210,15 @@
 (defn- rtrim
   "`t` without its trailing whitespace."
   [t]
-  (loop [e (count t)]
-    (if (and (pos? e) (ws? (.charCodeAt t (dec e)))) (recur (dec e)) (subs t 0 e))))
+  (loop [e (vs.core/byte-count t)]
+    (if (and (pos? e) (ws? (.charCodeAt t (dec e)))) (recur (dec e)) (vs.core/byte-subs t 0 e))))
 
 (defn- comment-text
   "A comment span's text as VS line comments (a WAT block comment becomes `;;` lines)."
   [s sp]
-  (let [t (subs s (first sp) (second sp))]
+  (let [t (vs.core/byte-subs s (first sp) (second sp))]
     (if (cs/starts-with? t "(;")
-      (mapv (fn [x] (str ";; " (cs/trim x))) (cs/split-lines (subs t 2 (- (count t) 2))))
+      (mapv (fn [x] (str ";; " (cs/trim x))) (cs/split-lines (vs.core/byte-subs t 2 (- (vs.core/byte-count t) 2))))
       [(rtrim t)])))
 
 (defn- comment-lines [s ind sps]
@@ -267,8 +267,8 @@
             s    (pr-str e)
             k    (dec (count lines))
             cur  (nth lines k)
-            cur-len (+ (nth cur 0) (count (nth cur 1)))]
-        (if (<= (+ cur-len 1 (count s)) width)
+            cur-len (+ (nth cur 0) (vs.core/byte-count (nth cur 1)))]
+        (if (<= (+ cur-len 1 (vs.core/byte-count s)) width)
           (recur es' (assoc lines k [(nth cur 0) (str (nth cur 1) " " s) nil]))
           (if (coll-form? e)
             (recur es' (into lines (pp e cind)))
@@ -279,7 +279,7 @@
   [d ind]
   (let [s (pr-str d)]
     (cond
-      (or (not (coll-form? d)) (<= (+ ind (count s)) width) (empty? d))
+      (or (not (coll-form? d)) (<= (+ ind (vs.core/byte-count s)) width) (empty? d))
       [[ind s nil]]
 
       (vector? d)
@@ -293,7 +293,7 @@
 
 (def ^:private flat-immediates {"unreachable" 0 "nop" 0 "return" 0 "br" 1})
 
-(defn- atom-text [s e] (subs s (nth e 1) (nth e 2)))
+(defn- atom-text [s e] (vs.core/byte-subs s (nth e 1) (nth e 2)))
 
 (defn- stmts-of
   "Statements of a run of entries (comments interleaved): [stmts tail], each statement [start end lead trail] —
@@ -318,7 +318,7 @@
 
 (defn- return-stmt? [s n st]
   (let [a (nth st 0) b (nth st 1)
-        t (subs s a b)]
+        t (vs.core/byte-subs s a b)]
     (or (= t "return") (= (cs/replace t " " "") "(return)"))))
 
 (defn- align
@@ -400,9 +400,9 @@
   (let [prefix (str "(" (header-text (butlast parts)) " ")
         lst    (last parts)
         one    (str prefix (pr-str lst))]
-    (if (or (<= (+ ind (count one)) width) (not (coll-form? lst)))
+    (if (or (<= (+ ind (vs.core/byte-count one)) width) (not (coll-form? lst)))
       [[ind one cmt]]
-      (let [ls (pp lst (+ ind (count prefix)))]
+      (let [ls (pp lst (+ ind (vs.core/byte-count prefix)))]
         (into [[ind (str prefix (nth (first ls) 1)) cmt]] (rest ls))))))
 
 (defn- seq-container
@@ -575,17 +575,17 @@
 
 (defn- func-name-at [s n a]
   (let [j (skip-blank s n (atom-end s n (skip-blank s n (inc a))))]
-    (when (= 36 (code-at s n j)) (subs s j (atom-end s n j)))))
+    (when (= 36 (code-at s n j)) (vs.core/byte-subs s j (atom-end s n j)))))
 
 (defn- gap-of
   "The comment spans before field i (i = the field count: after the last field)."
   [src fields h close i]
-  (gap-comments src (count src) (if (zero? i) h (second (nth fields (dec i))))
+  (gap-comments src (vs.core/byte-count src) (if (zero? i) h (second (nth fields (dec i))))
                 (if (< i (count fields)) (first (nth fields i)) close)))
 
 (defn- window-lines
   [src fields start cnt node-shapes?]
-  (let [n      (count src)
+  (let [n      (vs.core/byte-count src)
         [_ h close] (module-at src)
         nf     (count fields)
         dsl    (p/wat->vs-raw (window-module src fields start cnt))
@@ -641,9 +641,9 @@
 (defn- head-text
   "The port's ns form, the WAT's header comments (the text before `(module`, verbatim), `(def module-form`."
   [src ns-name nm]
-  (let [n  (count src)
+  (let [n  (vs.core/byte-count src)
         [m0 _ _] (module-at src)
-        pre (rtrim (subs src 0 m0))]
+        pre (rtrim (vs.core/byte-subs src 0 m0))]
     (str "(ns " ns-name "\n"
          "  \"The wasm-DSL source of the kernel module `" nm "` (VS-DSL phase 2): `module-form`, forward-transpiled by\n"
          "   vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled " nm ".wat — the gate is\n"
@@ -669,7 +669,7 @@
       (let [out (nth args 2)
             t   (head-text src (nth args 3) (nth args 4))]
         (spit out t)
-        (println (str "wrote " out " mode=head (" (count t) " bytes)")))
+        (println (str "wrote " out " mode=head (" (vs.core/byte-count t) " bytes)")))
 
       :else
       (let [out   (nth args 2)
@@ -678,4 +678,4 @@
             ns?   (= "node-shapes" (nth args 5 nil))
             t     (cs/join "\n" (map render (window-lines src fields start cnt ns?)))]
         (spit out t)
-        (println (str "wrote " out " mode=fields (" (count t) " bytes)"))))))
+        (println (str "wrote " out " mode=fields (" (vs.core/byte-count t) " bytes)"))))))

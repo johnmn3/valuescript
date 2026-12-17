@@ -6,7 +6,7 @@
    zone (java.util.TimeZone/getDefault), as the JDK's do.
 
    Named limit: setTime / setYear / … (a Date is an immutable value here; mutating one in place needs a
-   content-equal mutable instance, which `=` cannot see — use a new Date)." {:vs/lang true}
+   content-equal mutable instance, which `=` cannot see — use a new Date)."
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]))

@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 (the post-redef unit, round 6) · constraints: L12 round 6
-(ns vs.jit-backend-redef-shapes-test {:vs/lang true}
+(ns vs.jit-backend-redef-shapes-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; redef_test.vs's rule for the shapes a name's arity set changes with: a multi-arity def redefined as another arity set

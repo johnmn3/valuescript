@@ -1,5 +1,5 @@
 (ns java.time.format.FormatStyle
-  "java.time.format.FormatStyle — the enum's constants (K6: Selmer's date formats at load)." {:vs/lang true}
+  "java.time.format.FormatStyle — the enum's constants (K6: Selmer's date formats at load)."
   (:require [vs.interop :as i]))
 
 (i/register-class! "java.time.format.FormatStyle"

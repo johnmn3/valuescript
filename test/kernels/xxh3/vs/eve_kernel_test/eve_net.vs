@@ -3,7 +3,7 @@
 ;; each module's $entry read back by vs.wasm.parse/wat->vs-raw, renamed, its legs and callees named
 ;; (eve-kernel.vs THE REWRITE). Do not edit: regenerate.
 
-(ns vs.eve-kernel-test.eve-net {:vs/lang true})
+(ns vs.eve-kernel-test.eve-net)
 
 (def body
   '[

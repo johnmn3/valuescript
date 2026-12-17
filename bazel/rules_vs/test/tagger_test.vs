@@ -3,7 +3,7 @@
   "rvs.tagger (the VS leg's Layer-1 tagger) and its table rvs.tags-vs. Run from the valuescript root:
      VS_ENGINE=wasmtime VS_LIB_ROOTS=$PWD/bazel/rules_vs/tools VS_TEST_DIR=bazel/rules_vs/test bin/vs test -v tagger_test
    New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.cap :as cap]

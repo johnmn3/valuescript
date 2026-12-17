@@ -2,7 +2,7 @@
   "java.lang.Class — the JDK surface of a Class value (UP1 A6a; the clinj model, contract
    test/up1-conformance/A6-CONTRACT.md). A Class is the value {:vs-type \"java.lang.Class\" :name \"<fqcn>\"}
    (vs.interop/class-for): what String or an imported File evaluates to and what (class x) answers. Its
-   methods read the vs.interop class registry (builtin + the shim classes loaded)." {:vs/lang true}
+   methods read the vs.interop class registry (builtin + the shim classes loaded)."
   (:require [vs.interop :as i]
             [java.lang.Object :as o]))
 

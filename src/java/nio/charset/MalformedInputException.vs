@@ -1,6 +1,6 @@
 (ns java.nio.charset.MalformedInputException
   "java.nio.charset.MalformedInputException — input not legal in its charset (UP1 A6b): constructed with the
-   malformed input's length; the message is the JDK's `Input length = <n>`." {:vs/lang true}
+   malformed input's length; the message is the JDK's `Input length = <n>`."
   (:require [vs.interop :as i]
             [java.nio.charset.CharacterCodingException]))
 

@@ -13,7 +13,7 @@
 
    A sidecar and a names file are read as binaries (`slurp-bytes`, the core's value), each through ONE string view
    (`view`): the core has no binary sub-range row yet, and a row's key is a cut of the pool, so the accessors read the
-   view in place (`.charCodeAt` one byte, `subs` a key), as vs.base.wire's decode does." {:vs/lang true})
+   view in place (`.charCodeAt` one byte, `subs` a key), as vs.base.wire's decode does.")
 
 (defn- view "a binary's one string view (rt-bin-str, one copy); a byte string as it is" [b]
   (if (binary? b) (vs.core/rt-bin-str b) b))
@@ -52,11 +52,11 @@
    sealed sidecar of version 1, or its image is not a VSYM image of version 1 and its own size"
   [path]
   (let [b (view (try (slurp-bytes path) (catch Exception e (refuse (str path ": cannot be read")))))]
-    (when (or (< (count b) 52) (not= (subs b 0 8) "VSYMSEAL")) (refuse (str path ": not a sealed sidecar (no VSYMSEAL magic)")))
+    (when (or (< (vs.core/byte-count b) 52) (not= (vs.core/byte-subs b 0 8) "VSYMSEAL")) (refuse (str path ": not a sealed sidecar (no VSYMSEAL magic)")))
     (when (not= 1 (u32 b 8)) (refuse (str path ": sidecar version " (u32 b 8) " is not 1")))
-    (when (not= (count b) (+ 52 (u32 b 48))) (refuse (str path ": the sidecar is " (count b) " B, its header says 52 + " (u32 b 48))))
+    (when (not= (vs.core/byte-count b) (+ 52 (u32 b 48))) (refuse (str path ": the sidecar is " (vs.core/byte-count b) " B, its header says 52 + " (u32 b 48))))
     (let [o 52 n (u32 b 48)]
-      (when (or (< n 192) (not= (subs b o (+ o 4)) "VSYM")) (refuse "not a vs-symtab image (no VSYM magic)"))
+      (when (or (< n 192) (not= (vs.core/byte-subs b o (+ o 4)) "VSYM")) (refuse "not a vs-symtab image (no VSYM magic)"))
       (when (not= 1 (u32 b (+ o 4))) (refuse (str "vs-symtab version " (u32 b (+ o 4)) " is not 1")))
       (when (not= n (u32 b (+ o 12))) (refuse (str "the image is " n " B, its header says " (u32 b (+ o 12)))))
       (let [slots (int-array 19) tramps (int-array 9)]
@@ -85,7 +85,7 @@
 (defn row-sig "row r's signature: 0 plain · 1 rest · 2 multi (vs/docs/abi.md)" [t r] (u8 (:bytes t) (+ (row-at t r) 15)))
 
 (defn row-key "row r's key" [t r]
-  (let [b (:bytes t) o (row-at t r) a (+ (:pool t) (u32 b o))] (subs b a (+ a (u16 b (+ o 4))))))
+  (let [b (:bytes t) o (row-at t r) a (+ (:pool t) (u32 b o))] (vs.core/byte-subs b a (+ a (u16 b (+ o 4))))))
 
 (defn kind-name "a row kind's name" [k] (if (< k (count kind-names)) (nth kind-names k) (str k)))
 
@@ -111,7 +111,7 @@
   [path]
   (let [b (try (view (slurp-bytes path)) (catch Exception e nil))]
     (when b
-      (let [n (count b)
+      (let [n (vs.core/byte-count b)
             lines (loop [i 0 k 0] (if (< i n) (recur (+ i 1) (if (= 10 (.charCodeAt b i)) (+ k 1) k)) (+ k 1)))
             idx (int-array lines) at (int-array lines) end (int-array lines)]
         (loop [i 0 k 0]
@@ -136,7 +136,7 @@
       (if (or (< f 0) (>= f (alength last)))
         "?"
         (let [k (aget last f)]
-          (if (< k 0) "?" (subs (:bytes names) (aget (:at names) k) (aget (:end names) k))))))))
+          (if (< k 0) "?" (vs.core/byte-subs (:bytes names) (aget (:at names) k) (aget (:end names) k))))))))
 
 (defn lazy-names
   "the names file at path, read on its first `name-of` (a names file is for messages, most runs print none)"

@@ -18,7 +18,6 @@
    Bytes are strings of one character per byte (vs.file). A source's text forms (split-forms-text, ses.py's splitter)
    read code points: Python's str.isspace / str.isalnum decide there, both exact through Latin-1; past U+00FF a
    character counts as alphanumeric (it matters only to a character literal followed directly by such a character)."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as sha]))
 
@@ -31,7 +30,7 @@
 (defn- at?
   "does t hold k at position p?"
   [t p k]
-  (let [e (+ p (count k))] (and (<= e (count t)) (= (subs t p e) k))))
+  (let [e (+ p (vs.core/byte-count k))] (and (<= e (vs.core/byte-count t)) (= (vs.core/byte-subs t p e) k))))
 
 (defn starts? [t k] (at? t 0 k))
 
@@ -41,14 +40,14 @@
   "the first position >= p of the bytes sub in t, or -1 (the kernel's own search, vs.core/rt-str-find, as read-line
    finds its newline)"
   [t sub p]
-  (if (>= p (count t)) -1 (let [r (vs.core/rt-str-find t sub p)] (if (nil? r) -1 r))))
+  (if (>= p (vs.core/byte-count t)) -1 (let [r (vs.core/rt-str-find t sub p)] (if (nil? r) -1 r))))
 
 (defn- index-of "the first position >= p of byte c in t, or -1" [t c p] (find-str t (byte1 c) p))
 
 (defn- last-index-of
   "the last position of byte c in t, or -1"
   [t c]
-  (loop [i (dec (count t))] (cond (< i 0) -1 (= (vs.core/rt-str-byte-at t i) c) i :else (recur (dec i)))))
+  (loop [i (dec (vs.core/byte-count t))] (cond (< i 0) -1 (= (vs.core/rt-str-byte-at t i) c) i :else (recur (dec i)))))
 
 (defn has-byte? [t c from] (>= (index-of t c from) 0))
 
@@ -59,8 +58,8 @@
 (defn last-index-of-byte "the last position of byte c in t, or -1" [t c] (last-index-of t c))
 
 (defn parse-uint "the value of a run of ASCII digits, nil for anything else (an empty run included)" [x]
-  (when (and (string? x) (pos? (count x)) (every? (fn [i] (<= 48 (vs.core/rt-str-byte-at x i) 57)) (range (count x))))
-    (reduce (fn [v i] (+ (* 10 v) (- (vs.core/rt-str-byte-at x i) 48))) 0 (range (count x)))))
+  (when (and (string? x) (pos? (vs.core/byte-count x)) (every? (fn [i] (<= 48 (vs.core/rt-str-byte-at x i) 57)) (range (vs.core/byte-count x))))
+    (reduce (fn [v i] (+ (* 10 v) (- (vs.core/rt-str-byte-at x i) 48))) 0 (range (vs.core/byte-count x)))))
 
 (defn sort-bytes "the strings of v in byte order (Python's sorted over these names and digests)" [v] (vec (sort v)))
 
@@ -69,7 +68,7 @@
   [t c]
   (loop [p 0 out []]
     (let [i (index-of t c p)]
-      (if (< i 0) (conj out (subs t p)) (recur (inc i) (conj out (subs t p i)))))))
+      (if (< i 0) (conj out (vs.core/byte-subs t p)) (recur (inc i) (conj out (vs.core/byte-subs t p i)))))))
 
 (defn text-lines
   "the lines of a file as Python's text-mode iteration yields them, each without its newline (no empty last line)"
@@ -93,7 +92,7 @@
 (defn- utf8-at
   "[code point, byte length] of the UTF-8 sequence at p of t"
   [t p]
-  (let [n (count t) c (vs.core/rt-str-byte-at t p)
+  (let [n (vs.core/byte-count t) c (vs.core/rt-str-byte-at t p)
         k (cond (< c 128) 1 (< c 224) 2 (< c 240) 3 :else 4)
         k (if (> (+ p k) n) 1 k)]
     (if (= k 1)
@@ -106,21 +105,21 @@
   [t]
   (if (not (has-byte? t 13 0))
     t
-    (let [n (count t)]
+    (let [n (vs.core/byte-count t)]
       (loop [i 0 s 0 out []]
-        (cond (>= i n) (b/join-bytes (conj out (subs t s)))
+        (cond (>= i n) (b/join-bytes (conj out (vs.core/byte-subs t s)))
               (= (vs.core/rt-str-byte-at t i) 13)
               (let [nl (and (< (inc i) n) (= (vs.core/rt-str-byte-at t (inc i)) 10))]
-                (recur (if nl (+ i 2) (inc i)) (if nl (+ i 2) (inc i)) (conj out (subs t s i) "\n")))
+                (recur (if nl (+ i 2) (inc i)) (if nl (+ i 2) (inc i)) (conj out (vs.core/byte-subs t s i) "\n")))
               :else (recur (inc i) s out))))))
 
 (def ^:private hex-digits "0123456789abcdef")
 
-(defn- hex2 [c] (str (subs hex-digits (quot c 16) (inc (quot c 16))) (subs hex-digits (rem c 16) (inc (rem c 16)))))
+(defn- hex2 [c] (str (vs.core/byte-subs hex-digits (quot c 16) (inc (quot c 16))) (vs.core/byte-subs hex-digits (rem c 16) (inc (rem c 16)))))
 
 (defn- hex-val "0-15 for a lowercase hex digit's byte, else -1" [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) :else -1))
 
-(defn join "os.path.join of a directory and a relative name" [d x] (if (= (subs d (max 0 (dec (count d)))) "/") (str d x) (str d "/" x)))
+(defn join "os.path.join of a directory and a relative name" [d x] (if (= (vs.core/byte-subs d (max 0 (dec (vs.core/byte-count d)))) "/") (str d x) (str d "/" x)))
 
 (defn- byte1 "the one-byte string of byte c" [c] (when (nil? @b/byte-state) (b/init-bytes!)) (b/byte-str c))
 
@@ -133,28 +132,28 @@
   "a name half as its directory: bytes outside [a-z0-9._-] as %XX, a leading '.' too"
   [s]
   (b/join-bytes (map-indexed (fn [i _] (let [c (vs.core/rt-str-byte-at s i)]
-                                      (if (and (safe? c) (not (and (= i 0) (= c 46)))) (subs s i (inc i)) (str "%" (hex2 c)))))
-                          (range (count s)))))
+                                      (if (and (safe? c) (not (and (= i 0) (= c 46)))) (vs.core/byte-subs s i (inc i)) (str "%" (hex2 c)))))
+                          (range (vs.core/byte-count s)))))
 
 (defn unesc
   "a directory name's bytes: every %xx (lowercase hex) the byte it names"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [p 0 out []]
       (let [i (find-str s "%" p)]
         (if (< i 0)
-          (if (= p 0) s (b/join-bytes (conj out (subs s p))))
+          (if (= p 0) s (b/join-bytes (conj out (vs.core/byte-subs s p))))
           (let [a (if (<= (+ i 3) n) (hex-val (vs.core/rt-str-byte-at s (inc i))) -1)
                 b (if (<= (+ i 3) n) (hex-val (vs.core/rt-str-byte-at s (+ i 2))) -1)]
             (if (and (>= a 0) (>= b 0))
-              (recur (+ i 3) (conj out (subs s p i) (byte1 (+ (* 16 a) b))))
-              (recur (inc i) (conj out (subs s p (inc i)))))))))))
+              (recur (+ i 3) (conj out (vs.core/byte-subs s p i) (byte1 (+ (* 16 a) b))))
+              (recur (inc i) (conj out (vs.core/byte-subs s p (inc i)))))))))))
 
 (defn split-name
   "[ns name] of a qualified name: at its first '/' past byte 0, else [\"_\" name]"
   [name]
   (let [i (if (starts? name "/") -1 (index-of name 47 1))]
-    (if (> i 0) [(subs name 0 i) (subs name (inc i))] ["_" name])))
+    (if (> i 0) [(vs.core/byte-subs name 0 i) (vs.core/byte-subs name (inc i))] ["_" name])))
 
 (defn def-dir [root name] (let [[ns n] (split-name name)] (join (join root (esc ns)) (esc n))))
 
@@ -185,14 +184,14 @@
   "acc and the names in one fd_readdir buffer (a 24-byte dirent header — d_next u64 · d_ino u64 · d_namlen u32 ·
    d_type u8 — then the name) but . and ..: [names offset-of-the-last-complete-entry (-1: none)]"
   [acc buf]
-  (let [n (count buf)]
+  (let [n (vs.core/byte-count buf)]
     (loop [k 0 out acc last -1]
       (if (> (+ k 24) n)
         [out last]
         (let [nl (+ (vs.core/rt-str-byte-at buf (+ k 16)) (* 256 (vs.core/rt-str-byte-at buf (+ k 17))))]
           (if (> (+ k 24 nl) n)
             [out last]
-            (let [x (subs buf (+ k 24) (+ k 24 nl))]
+            (let [x (vs.core/byte-subs buf (+ k 24) (+ k 24 nl))]
               (recur (+ k 24 nl) (if (or (= x ".") (= x "..")) out (conj out x)) k))))))))
 
 (defn list-dir
@@ -204,14 +203,14 @@
         acc
         (let [[acc last] (dirents acc r)]
           ;; a full buffer may hold more: read on from the last complete entry's d_next
-          (if (or (< (count r) 16384) (< last 0)) acc (recur (u64 r last) acc)))))))
+          (if (or (< (vs.core/byte-count r) 16384) (< last 0)) acc (recur (u64 r last) acc)))))))
 
 (defn mkdirs!
   "makes directory p and its missing parents"
   [p]
   (when (not (dir? p))
     (let [i (last-index-of p 47)]
-      (when (> i 0) (mkdirs! (subs p 0 i)))
+      (when (> i 0) (mkdirs! (vs.core/byte-subs p 0 i)))
       (wasi/path-create-directory p)))
   nil)
 
@@ -220,7 +219,7 @@
 (def provenance ["layout " "minter " "order "])
 
 (defn- line-end "the position of the newline ending the line at s, or the text's end" [t s]
-  (let [e (find-str t "\n" s)] (if (< e 0) (count t) e)))
+  (let [e (find-str t "\n" s)] (if (< e 0) (vs.core/byte-count t) e)))
 
 (defn- lines-starting
   "the start positions of t's lines (cut at its newlines) that begin with k, in order; nk is \"\\n\" + k"
@@ -233,16 +232,16 @@
   "sha256 of a `record` file's bytes with its provenance lines (layout, minter, order) left out: the lines between them
    kept as runs of the text, joined by a newline as bytes.split / join leaves them"
   [raw]
-  (let [n (count raw)
+  (let [n (vs.core/byte-count raw)
         starts (vec (sort (into (into (lines-starting raw "layout " "\nlayout ") (lines-starting raw "minter " "\nminter "))
                                 (lines-starting raw "order " "\norder "))))]
     (if (empty? starts)
       (sha raw)
       (let [runs (loop [ss starts from 0 out []]
                    (if (empty? ss)
-                     (if (< from 0) out (conj out (subs raw from)))
+                     (if (< from 0) out (conj out (vs.core/byte-subs raw from)))
                      (let [s (first ss) e (line-end raw s)]
-                       (recur (rest ss) (if (< e n) (inc e) -1) (if (> s from) (conj out (subs raw from (dec s))) out)))))]
+                       (recur (rest ss) (if (< e n) (inc e) -1) (if (> s from) (conj out (vs.core/byte-subs raw from (dec s))) out)))))]
         (sha (b/join-bytes (interpose "\n" runs)))))))
 
 (defn resolve-dep
@@ -264,7 +263,7 @@
     (let [rp (str (def-dir root dep) "/record")
           v (cond
               (not (exists? rp)) nil
-              (not (starts? dep "vs.macros/")) (subs (record-digest (slurp rp)) 0 12)
+              (not (starts? dep "vs.macros/")) (vs.core/byte-subs (record-digest (slurp rp)) 0 12)
               :else
               (let [seen (loop [seen #{dep} todo [dep]]
                            (if (empty? todo)
@@ -276,7 +275,7 @@
                                                              [seen todo])))
                                                        [seen (pop todo)] (deps-lines root (peek todo)))]
                                (recur seen todo))))]
-                (subs (sha (b/join-bytes (map (fn [n] (str n " " (record-digest (slurp (str (def-dir root n) "/record"))) "\n"))
+                (vs.core/byte-subs (sha (b/join-bytes (map (fn [n] (str n " " (record-digest (slurp (str (def-dir root n) "/record"))) "\n"))
                                            (sort-bytes (vec seen)))))
                       0 12)))]
       (swap! memo assoc dep v)
@@ -306,7 +305,7 @@
   "the first backslash in t at or past p and before e, or -1 — searched within [p, e) only: a file of many strings and
    few backslashes (program_runtime.vs: 112,640 quotes, 160 backslash lines) made an unbounded search quadratic"
   [t p e]
-  (if (< p e) (let [b (find-str (subs t p e) "\\" 0)] (if (>= b 0) (+ p b) -1)) -1))
+  (if (< p e) (let [b (find-str (vs.core/byte-subs t p e) "\\" 0)] (if (>= b 0) (+ p b) -1)) -1))
 
 (defn- string-end
   "the position past a string's closing quote, the string's body starting at p (records.py's scan: a backslash skips
@@ -323,11 +322,11 @@
    Latin-1 character to its space and alphanumeric tests). Comments and strings are crossed by search, the rest a byte
    at a time"
   [t]
-  (let [n (count t)
-        piece (fn [s e] (subs t s (min e n)))]
+  (let [n (vs.core/byte-count t)
+        piece (fn [s e] (vs.core/byte-subs t s (min e n)))]
     (loop [i 0 depth 0 start -1 out []]
       (if (>= i n)
-        (if (>= start 0) (conj out (subs t start)) out)
+        (if (>= start 0) (conj out (vs.core/byte-subs t start)) out)
         (let [c (vs.core/rt-str-byte-at t i)]
           (cond
             (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n j)) depth start out)
@@ -338,10 +337,10 @@
                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
             (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) out)
             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
-                                                (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
+                                                (recur (inc i) 0 -1 (conj out (vs.core/byte-subs t start (inc i))))
                                                 (recur (inc i) (dec depth) start out))
             (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
-                                          (recur (inc i) depth -1 (conj out (subs t start i)))
+                                          (recur (inc i) depth -1 (conj out (vs.core/byte-subs t start i)))
                                           (recur (inc i) depth start out))
             :else (recur (inc i) depth (if (< start 0) i start) out)))))))
 
@@ -369,11 +368,11 @@
    comment runs through its newline, a string does not end a form, a character literal skips two characters.
    Comments and strings are crossed by search, the rest a character at a time"
   [t]
-  (let [n (count t)
-        piece (fn [s e] (subs t s (min e n)))]
+  (let [n (vs.core/byte-count t)
+        piece (fn [s e] (vs.core/byte-subs t s (min e n)))]
     (loop [i 0 depth 0 start -1 out []]
       (if (>= i n)
-        (if (>= start 0) (conj out (subs t start)) out)
+        (if (>= start 0) (conj out (vs.core/byte-subs t start)) out)
         (let [c (cp-at t i) k (cp-len t i n)]
           (cond
             (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n (inc j))) depth start out)
@@ -384,10 +383,10 @@
                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
             (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) out)
             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
-                                                (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
+                                                (recur (inc i) 0 -1 (conj out (vs.core/byte-subs t start (inc i))))
                                                 (recur (inc i) (dec depth) start out))
             (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
-                                          (recur (+ i k) depth -1 (conj out (subs t start i)))
+                                          (recur (+ i k) depth -1 (conj out (vs.core/byte-subs t start i)))
                                           (recur (+ i k) depth start out))
             :else (recur (+ i k) depth (if (< start 0) i start) out)))))))
 
@@ -398,14 +397,14 @@
 (defn- ws-len
   "the byte length of the whitespace character (Python's str.isspace) at p of t, 0 when none is there"
   [t p]
-  (if (>= p (count t)) 0 (let [[c k] (utf8-at t p)] (if (py-space? c) k 0))))
+  (if (>= p (vs.core/byte-count t)) 0 (let [[c k] (utf8-at t p)] (if (py-space? c) k 0))))
 
 (defn- skip-spaces [t p] (loop [p p] (let [k (ws-len t p)] (if (> k 0) (recur (+ p k)) p))))
 
 (defn- run-end
   "the end of the run of characters from p that are neither whitespace nor (when brackets?) a bracket"
   [t p brackets?]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [j p]
       (if (or (>= j n) (> (ws-len t j) 0)
               (and brackets? (let [c (vs.core/rt-str-byte-at t j)] (or (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)))))
@@ -416,7 +415,7 @@
   "the ends of one `^…` metadata item and the whitespace after it at p, in the regex's order: a `{…}` map of one level
    of braces, then any run of non-whitespace"
   [t p]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (if (or (>= p n) (not= (vs.core/rt-str-byte-at t p) 94))
       []
       (let [q (inc p)
@@ -430,7 +429,7 @@
             ok (fn [e] (when (and e (> (ws-len t e) 0)) (skip-spaces t e)))]
         (vec (remove nil? [(ok m) (when (> s q) (ok s))]))))))
 
-(defn- name-at [t p] (let [e (run-end t p true)] (when (> e p) (subs t p e))))
+(defn- name-at [t p] (let [e (run-end t p true)] (when (> e p) (vs.core/byte-subs t p e))))
 
 (defn- after-meta
   "the name after any metadata items from p, trying another item before the name, as the regex's greedy * backtracks"
@@ -442,11 +441,11 @@
    (session-start.py DEF_HEAD, a str regex: its whitespace is Python's str.isspace). Matched at the form's start,
    leading whitespace allowed"
   [form]
-  (let [n (count form) p (skip-spaces form 0)]
+  (let [n (vs.core/byte-count form) p (skip-spaces form 0)]
     (when (and (< p n) (= (vs.core/rt-str-byte-at form p) 40))
       (let [p (skip-spaces form (inc p))]
         (some (fn [w]
-                (let [e (+ p (count w))]
+                (let [e (+ p (vs.core/byte-count w))]
                   (when (and (at? form p w) (> (ws-len form e) 0))
                     (after-meta form (skip-spaces form e)))))
               def-words)))))
@@ -484,10 +483,10 @@
   [t]
   (if (not (odd-break? t))
     (text-lines t)
-    (let [n (count t)]
+    (let [n (vs.core/byte-count t)]
       (loop [i 0 s 0 out []]
         (if (>= i n)
-          (if (< s n) (conj out (subs t s)) out)
+          (if (< s n) (conj out (vs.core/byte-subs t s)) out)
           (let [c (vs.core/rt-str-byte-at t i)
                 k (cond (= c 13) (if (and (< (inc i) n) (= (vs.core/rt-str-byte-at t (inc i)) 10)) 2 1)
                         (or (= c 10) (= c 11) (= c 12) (<= 28 c 30)) 1
@@ -495,7 +494,7 @@
                         (and (= c 226) (< (+ i 2) n) (= (vs.core/rt-str-byte-at t (inc i)) 128)
                              (or (= (vs.core/rt-str-byte-at t (+ i 2)) 168) (= (vs.core/rt-str-byte-at t (+ i 2)) 169))) 3
                         :else 0)]
-            (if (= k 0) (recur (inc i) s out) (recur (+ i k) (+ i k) (conj out (subs t s i))))))))))
+            (if (= k 0) (recur (inc i) s out) (recur (+ i k) (+ i k) (conj out (vs.core/byte-subs t s i))))))))))
 
 ;; `overflow throw`: THE OVERFLOW MODE a record was compiled under (type-system unit N; UN-one-number-system.md §2.4a) —
 ;; written only for a `--long-overflow throw` compile (vs.toolchain.records write, --overflow=throw), absent for the
@@ -521,8 +520,8 @@
               (let [ss (lines-starting raw k nk)]
                 (if (empty? ss)
                   r
-                  (let [p (+ (peek ss) (count k)) e (line-end raw p) sp (find-str raw " " p)]
-                    (assoc r kw (subs raw p (if (and (>= sp 0) (< sp e)) sp e)))))))
+                  (let [p (+ (peek ss) (vs.core/byte-count k)) e (line-end raw p) sp (find-str raw " " p)]
+                    (assoc r kw (vs.core/byte-subs raw p (if (and (>= sp 0) (< sp e)) sp e)))))))
             {:name nil :source nil :span nil :link nil :overflow nil} header-lines)))
 
 (defn collect
@@ -563,10 +562,10 @@
 (defn- stamp-parts
   "[dependency digest12] of a `built/` stamp's file name `<esc dep>@<digest12>`"
   [f]
-  (let [i (last-index-of f 64)] [(unesc (subs f 0 i)) (subs f (inc i))]))
+  (let [i (last-index-of f 64)] [(unesc (vs.core/byte-subs f 0 i)) (vs.core/byte-subs f (inc i))]))
 
 (defn- span-digest "the digest of a span `sha256:<hex>`: the text after its first ':'" [s]
-  (subs s (inc (index-of s 58 0))))
+  (vs.core/byte-subs s (inc (index-of s 58 0))))
 
 (defn partition-set
   "the startup set split by the records rules: {:infos :order :fresh :stale :builtin :stale-files :why}.
@@ -584,7 +583,7 @@
         builtin (set (filter (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order))
         parts (reduce (fn [m n] (reduce (fn [m f] (if (contains? m f) m (assoc m f (stamp-parts f)))) m (:stamps (get infos n))))
                       {} order)
-        own (into {} (keep (fn [n] (when-not (starts? n "vs.macros/") [n (subs (:record-sha (get infos n)) 0 12)])) order))
+        own (into {} (keep (fn [n] (when-not (starts? n "vs.macros/") [n (vs.core/byte-subs (:record-sha (get infos n)) 0 12)])) order))
         memo (atom own)
         cur (reduce (fn [m [dep _]] (if (contains? m dep) m (assoc m dep (stamp-digest root dep memo)))) own (vals parts))
         sources (reduce (fn [m n] (let [r (:record (get infos n))]
@@ -682,13 +681,13 @@
   [builder]
   (let [slash (last-index-of builder 47)
         dot (last-index-of builder 46)
-        stem (if (and (> dot slash) (> dot (inc slash))) (subs builder 0 dot) builder)
+        stem (if (and (> dot slash) (> dot (inc slash))) (vs.core/byte-subs builder 0 dot) builder)
         names (str stem ".names")]
     (and (exists? names)
          (let [t (slurp names) k "\tprogram/iltmpl"]
            ;; a line ends with k: k before a newline, or k at the end of the text
            (or (>= (find-str t (str k "\n") 0) 0)
-               (and (>= (count t) (count k)) (= (subs t (- (count t) (count k))) k)))))))
+               (and (>= (vs.core/byte-count t) (vs.core/byte-count k)) (= (vs.core/byte-subs t (- (vs.core/byte-count t) (vs.core/byte-count k))) k)))))))
 
 (defn builder-types?
   "does the builder's boot read the bundle's tag 11 (THE TYPE TABLE, U1 §2.6)? its .names sidecar lists the function
@@ -715,7 +714,7 @@
 (defn request
   "one request as THE SESSION reads it: `<op> <id> <n>\\n` and the n payload bytes"
   [op rid payload]
-  (str op " " rid " " (count payload) "\n" payload))
+  (str op " " rid " " (vs.core/byte-count payload) "\n" payload))
 
 (defn harvest-requests
   "[stream-bytes mapping requests] for the harvest of files [[base forms-text-bytes logical] …]: `inst bundle.vsrb` (id
@@ -734,9 +733,9 @@
                (conj reqs ["eval" rid] ["load" (inc rid)]))))))
 
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
-  (let [n (count t)
+  (let [n (vs.core/byte-count t)
         i (loop [i 0] (if (and (< i n) (let [c (vs.core/rt-str-byte-at t i)] (or (= c 32) (<= 9 c 13)))) (recur (inc i)) i))]
-    (subs t i)))
+    (vs.core/byte-subs t i)))
 
 (defn present-plan
   "session-start.py present_plan: [[source-rel [form bytes …]] …] — each stale file's top-level forms (records.py
@@ -749,9 +748,9 @@
                 nsf (some (fn [f] (let [x (ascii-lstrip f)] (when (starts? x "(ns ") x))) forms)
                 ns (when nsf
                      (let [ws? (fn [c] (or (= c 32) (<= 9 c 13)))   ; a bytes regex's \s: ASCII whitespace
-                           b (loop [i 3] (if (and (< i (count nsf)) (ws? (vs.core/rt-str-byte-at nsf i))) (recur (inc i)) i))
-                           e (loop [i b] (if (and (< i (count nsf)) (let [c (vs.core/rt-str-byte-at nsf i)] (not (or (ws? c) (= c 41))))) (recur (inc i)) i))]
-                       (when (> e b) (subs nsf b e))))]
+                           b (loop [i 3] (if (and (< i (vs.core/byte-count nsf)) (ws? (vs.core/rt-str-byte-at nsf i))) (recur (inc i)) i))
+                           e (loop [i b] (if (and (< i (vs.core/byte-count nsf)) (let [c (vs.core/rt-str-byte-at nsf i)] (not (or (ws? c) (= c 41))))) (recur (inc i)) i))]
+                       (when (> e b) (vs.core/byte-subs nsf b e))))]
             [src (vec (remove (fn [f]
                                 (let [h (def-head (ascii-lstrip f))]
                                   (and h (contains? builtin (if (has-byte? h 47 0) h (if ns (str ns "/" h) h))))))
@@ -765,7 +764,7 @@
 (defn b64-encode
   "the padded base64 text of the bytes of s"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (if (= n 0)
       ""
       (let [out (b/leaf (* 4 (quot (+ n 2) 3)))
@@ -789,7 +788,7 @@
 (defn b64-decode
   "the bytes the base64 text s spells (padding and characters outside the alphabet skipped)"
   [s]
-  (let [e (count s)
+  (let [e (vs.core/byte-count s)
         k (loop [i 0 k 0] (if (< i e) (recur (inc i) (if (>= (b64-val (vs.core/rt-str-byte-at s i)) 0) (inc k) k)) k))
         n (quot (* k 6) 8)]
     (if (= n 0)
@@ -813,7 +812,7 @@
   "does row end request [op rid]? (session-start.py Session.request: its first byte one of the op's terminal tags, its
    second space-separated field the id)"
   [row op rid]
-  (and (> (count row) 0)
+  (and (> (vs.core/byte-count row) 0)
        (has-byte? (get term-tags op) (vs.core/rt-str-byte-at row 0) 0)
        (let [f (split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
 
@@ -826,7 +825,7 @@
 (defn terminal-row?
   "does row end request [op rid] (by term-tags-of)?"
   [row op rid]
-  (and (> (count row) 0)
+  (and (> (vs.core/byte-count row) 0)
        (has-byte? (term-tags-of op) (vs.core/rt-str-byte-at row 0) 0)
        (let [f (split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
 
@@ -863,7 +862,7 @@
   "a byte string as a JSON string: its UTF-8 decoded, every character past ASCII \\uXXXX (a surrogate pair past
    U+FFFF), the controls as json.dumps escapes them"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 out ["\""]]
       (if (>= i n)
         (b/join-bytes (conj out "\""))
@@ -877,7 +876,7 @@
             (= c 8) (recur (inc i) (conj out "\\b"))
             (= c 12) (recur (inc i) (conj out "\\f"))
             (< c 32) (recur (inc i) (conj out (u4 c)))
-            (< c 128) (recur (inc i) (conj out (subs s i (inc i))))
+            (< c 128) (recur (inc i) (conj out (vs.core/byte-subs s i (inc i))))
             :else (let [[v k] (utf8-at s i)
                         v (if (or (= k 1) (< v 128)) 65533 v)]
                     (recur (+ i k)
@@ -889,7 +888,7 @@
   "milliseconds as Python prints round(seconds, 3): the shortest decimal, at least one fractional digit"
   [ms]
   (let [f (str (+ 1000 (rem ms 1000)))
-        f (loop [f (subs f 1)] (if (and (> (count f) 1) (= (subs f (dec (count f))) "0")) (recur (subs f 0 (dec (count f)))) f))]
+        f (loop [f (vs.core/byte-subs f 1)] (if (and (> (vs.core/byte-count f) 1) (= (vs.core/byte-subs f (dec (vs.core/byte-count f))) "0")) (recur (vs.core/byte-subs f 0 (dec (vs.core/byte-count f)))) f))]
     (str (quot ms 1000) "." f)))
 
 (defn json

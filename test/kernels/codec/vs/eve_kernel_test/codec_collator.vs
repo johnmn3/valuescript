@@ -3,10 +3,10 @@
 ;; toolchain/eve-kernel numbers its own closures), and the codec test set — what eve.net.codec/encode reaches of
 ;; eve.net.codec + eve.net.bytes, compiled INTO the kernel by toolchain/eve-kernel (`--set codec`, GENERATED beside this
 ;; file), its dispatch with it. Built by scripts/kernel-rebuild with KERNEL_COLLATOR=vs.eve-kernel-test.codec-collator and
-;; VS_LIB_ROOTS naming vs/test-kernels/codec (a language name: these are kernel DSL modules, marked {:vs/lang true} — docs/semantics.md).
+;; VS_LIB_ROOTS naming vs/test-kernels/codec (a language name: these are kernel DSL modules).
 ;; Never shipped (core down Phase 2: the test of eve-core's maps, text and sequences).
 
-(ns vs.eve-kernel-test.codec-collator {:vs/lang true}
+(ns vs.eve-kernel-test.codec-collator
   (:require [vs.kernel.wasm.kernel :as kernel]
             [vs.eve-kernel-test.eve-codec :as ec]))
 

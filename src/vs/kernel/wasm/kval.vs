@@ -10,7 +10,7 @@
 ;; private helpers prefixed `val-` for the flat splice namespace.
 ;; vs.kernel-k-twins hands knc these exports.
 
-(ns vs.kernel.wasm.kval {:vs/lang true})
+(ns vs.kernel.wasm.kval)
 
 (def body
   '[(wasm/defn- val-alloc-cls [cls]

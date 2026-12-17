@@ -88,7 +88,7 @@
 ;;
 ;; Value-parity gate: test/aegis/kw3_merkle_parity_test.js.
 
-(ns vs.kernel.wasm.merkle {:vs/lang true})
+(ns vs.kernel.wasm.merkle)
 
 (def body
   '[

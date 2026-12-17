@@ -44,7 +44,8 @@
    whole. A window's module is the port's `(wasm/module …)` text with every defn outside the window cut to its
    signature (head · name · opts · params, body `(wasm/nop)` — the faithful ingest's own cut, toolchain/
    wat-roundtrip), read by read-string: the window's defns parse against every import, tag, global and signature
-   exactly as in the whole module. The cutting is a character scan of the source text." {:vs/lang true}
+   exactly as in the whole module. The cutting is a byte scan of the source text: `.charCodeAt`, `.slice`, `.indexOf` and
+   `.-length` all read UTF-8 bytes in a `vs.` namespace, which `defn-spans` writes as the spans."
   (:require [vs.wasm.transpile :as tp]
             [vs.kernel.wasm.node-shapes :as node-shapes]
             [clojure.string :as cs]))
@@ -114,17 +115,17 @@
   [s n i]
   (when (= (code-at s n i) 40)
     (let [j (skip-blank s n (inc i))]
-      (subs s j (token-end s n j)))))
+      (.slice s j (token-end s n j)))))
 
 ;; ── the port's module items ─────────────────────────────────────────────────────────────────────
 
 (defn- module-items
   "The `(wasm/module …)` items of `(def module-form '(wasm/module …))` in the port's text: [start end] spans."
   [src]
-  (let [n   (count src)
-        def (cs/index-of src "(def module-form")
+  (let [n   (.-length src)
+        def (let [i (.indexOf src "(def module-form")] (when (>= i 0) i))
         _   (when (nil? def) (throw (ex-info "wat-port: the port has no (def module-form …)" {})))
-        rel (cs/index-of (subs src def) "(wasm/module")
+        rel (let [i (.indexOf (.slice src def) "(wasm/module")] (when (>= i 0) i))
         _   (when (nil? rel) (throw (ex-info "wat-port: module-form is no (wasm/module …)" {})))
         m0  (+ def rel)
         end (dec (form-end src n m0))]
@@ -143,7 +144,7 @@
    qn - qo — at module depth, in no string or comment, so the rest is prev's, shifted. nil when the edit reaches the
    first item (the header moved: scan whole)."
   [src prev p qo qn]
-  (let [n (count src)
+  (let [n (.-length src)
         m (count prev)
         d (- qn qo)
         a (loop [i 0] (if (and (< i m) (< (second (nth prev i)) p)) (recur (inc i)) i))
@@ -167,26 +168,26 @@
 (defn- signature-of
   "A defn's text cut to its signature: head, name, opts map (if any) and params, body `(wasm/nop)`."
   [t]
-  (let [n  (count t)
+  (let [n  (.-length t)
         h  (skip-blank t n 1)                   ;; the head
         nm (skip-blank t n (token-end t n h))   ;; the name
         x  (skip-blank t n (token-end t n nm))  ;; opts or params
         p  (if (= 123 (code-at t n x)) (skip-blank t n (form-end t n x)) x)]
     (when-not (= 91 (code-at t n p))
-      (throw (ex-info (str "wat-port: a defn without a params vector: " (subs t 0 (min n 120))) {})))
-    (str (subs t 0 (form-end t n p)) " (wasm/nop))")))
+      (throw (ex-info (str "wat-port: a defn without a params vector: " (.slice t 0 (min n 120))) {})))
+    (str (.slice t 0 (form-end t n p)) " (wasm/nop))")))
 
 (defn- window-text
   "The module text with every defn outside defns [start, start+cnt) cut to its signature. With cnt 0 every defn is
    cut: the port's CONTEXT, everything a window's emit reads besides its own defns (`plan … --context`)."
   [src items start cnt]
-  (let [n (count src)
+  (let [n (.-length src)
         m (count items)]
     (loop [i 0, k 0, out (transient [])]
       (if (>= i m)
         (str "(wasm/module " (cs/join " " (persistent! out)) ")")
         (let [sp  (nth items i)
-              t   (subs src (first sp) (second sp))
+              t   (.slice src (first sp) (second sp))
               fn? (defn-item? src n sp)
               cut? (and fn? (or (< k start) (>= k (+ start cnt))))]
           (recur (inc i) (if fn? (inc k) k) (conj! out (if cut? (signature-of t) t))))))))
@@ -199,13 +200,13 @@
 (defn- defn-spans
   "`<start> <end>` per defn item, in order, newline-terminated: the defns' source spans (string offsets: UTF-8 bytes)."
   [src items]
-  (let [n (count src)]
+  (let [n (.-length src)]
     (apply str (map (fn [sp] (str (first sp) " " (second sp) "\n")) (filter (fn [sp] (defn-item? src n sp)) items)))))
 
 (defn- plan-lines
   "N <defns>, then W <start> <n> per window: consecutive defns while their text stays within `budget` bytes."
   [src items budget]
-  (let [n     (count src)
+  (let [n     (.-length src)
         sizes (loop [i 0, acc (transient [])]
                 (if (>= i (count items))
                   (persistent! acc)
@@ -326,7 +327,7 @@
           ;; a verdict other than CURRENT throws past the top level: the run exits 1 (RUN-TRIP)
           (nil? have)   (let [m (str "GENERATED " port " NONE: no " node-shapes/begin-marker " section")]
                           (println m) (throw (ex-info m {})))
-          (= have want) (println (str "GENERATED " port " CURRENT (" (count want) " bytes)"))
+          (= have want) (println (str "GENERATED " port " CURRENT (" (.-length want) " bytes)"))
           :else         (let [m (str "GENERATED " port " STALE: the section differs from vs.kernel.wasm.node-shapes"
                                      " over src/vs/kernel_collections.vs")]
                           (println m) (throw (ex-info m {})))))
@@ -348,7 +349,7 @@
             ;; conj's it onto fns-body under {:keystream? true}); the source windows partition
             ;; [0, N) only, so a tail window [N, N+1) is what emits it. Its runtime-ops are none
             ;; (body is the literal 1), so the ops union the other modes consume is unchanged.
-            lines (if ks? (conj lines (str "W " (read-string (subs (first lines) 2)) " 1")) lines)]
+            lines (if ks? (conj lines (str "W " (read-string (.slice (first lines) 2)) " 1")) lines)]
         (println (cs/join "\n" lines)))
 
       :else
@@ -379,8 +380,8 @@
                                             (let [f (tp/emit-fn-window-str built k 1)]
                                               (spit (str out k ".ops") (pr-str (vec (tp/window-runtime-ops built k 1))))
                                               (spit (str out k ".wat") f)
-                                              (recur (inc k) (+ bytes (count f))))))
+                                              (recur (inc k) (+ bytes (.-length f))))))
                     (= mode "preamble") (tp/emit-preamble-str built)
                     :else               (tp/emit-exports-str built))]
         (when-not fns? (spit out frag))
-        (println (str "wrote " out " mode=" mode " (" (if fns? frag (count frag)) " bytes)"))))))
+        (println (str "wrote " out " mode=" mode " (" (if fns? frag (.-length frag)) " bytes)"))))))

@@ -1,7 +1,7 @@
 (ns clojure.lang.RT
   "clojure.lang.RT — the runtime statics Clojure programs call by name (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md): classForName and classForNameNonLoading answer as Class/forName does.
-   RT's statics named like core fns (count, nth, get, seq, …) are clojure.core's own and are not shadowed here." {:vs/lang true}
+   RT's statics named like core fns (count, nth, get, seq, …) are clojure.core's own and are not shadowed here."
   (:require [vs.interop :as i]
             [java.lang.Class :as c]))
 
@@ -21,13 +21,14 @@
 (defn booleanCast [x] (if (boolean? x) x (some? x)))
 
 (defn intCast
-  "RT.intCast: IllegalArgumentException \"Value out of range for int: x\" past an int"
+  "RT.intCast: a char its code; a number truncated, IllegalArgumentException \"Value out of range for int: x\" past an
+   int; anything else ClassCastException (unit N: a one-character string is no char, as on the JVM — the marked
+   (int \"x\") answered its code)"
   [x]
-  (cond (not (number? x)) (if (string? x)
-                            (int x)
-                            (i/throw! "java.lang.ClassCastException"
-                                      (str "class " (i/class-name-of x) " cannot be cast to class java.lang.Number")))
+  (cond (char? x) (int x)
+        (not (number? x)) (i/throw! "java.lang.ClassCastException"
+                                    (str "class " (i/class-name-of x) " cannot be cast to class java.lang.Number"))
         (or (< x -2147483648) (> x 2147483647)) (i/throw! "java.lang.IllegalArgumentException" (str "Value out of range for int: " x))
-        :else (quot x 1)))
+        :else (long x)))
 
 (i/register-class! "clojure.lang.RT" {:super "java.lang.Object" :interfaces []})

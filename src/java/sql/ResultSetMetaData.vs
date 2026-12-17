@@ -1,5 +1,5 @@
 (ns java.sql.ResultSetMetaData
-  "java.sql.ResultSetMetaData — the interface and its constants (K6: next.jdbc over the host's SQL family)." {:vs/lang true}
+  "java.sql.ResultSetMetaData — the interface and its constants (K6: next.jdbc over the host's SQL family)."
   (:require [vs.interop :as i]))
 
 (def columnNoNulls 0)

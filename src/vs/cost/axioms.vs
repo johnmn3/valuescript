@@ -54,7 +54,6 @@
      row, vs.cost.pin/call-shape, measured with each pin and subtracted, never charged by a rule; and a defn that
      calls its parameter, or `apply`, allocates 4 blocks of class 3 around the call (not read). vs.cost.pin calls
      (f a …) from a closure that holds f, which reads only the box: that call is what a bound is of, less its box."
-  {:vs/lang true}
   (:require [vs.meter.schedule :as sched]
             [vs.toolchain.sha256 :as sha256]))
 

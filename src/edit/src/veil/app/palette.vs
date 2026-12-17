@@ -5,7 +5,7 @@
    Used by the command palette (Ctrl+Shift+P), quick file open (Ctrl+P),
    and go-to-line (Ctrl+G) overlays.
 
-   Phase 25 of the Veil code editor." {:vs/lang true})
+   Phase 25 of the Veil code editor.")
 
 ;; ── Command construction ─────────────────────────────────────────
 
@@ -43,7 +43,7 @@
     0
     (let [lq (.toLowerCase query)
           lt (.toLowerCase text)
-          idx (.indexOf lt lq)]
+          idx (or (vs.core/byte-index-of lt lq) -1)]
       (if (< idx 0)
         9999
         idx))))

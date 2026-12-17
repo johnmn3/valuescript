@@ -38,7 +38,6 @@
     :sister <configuration> :unit <unit> :grant <capability set + facets>}.
    The grant is in the key: the same inputs under a wider grant are a
    different action and a different cache entry."
-  {:vs/lang true}
   (:require [clojure.string :as cstr]
             [vs.toolchain.sha256 :as sha256]))
 
@@ -65,7 +64,7 @@
 (defn- plain?
   "true when s has no character to escape (the common case: digests, labels, paths)"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0] (if (= i n) true (let [c (.charCodeAt s i)] (if (or (< c 32) (= c 34) (= c 92)) false (recur (inc i))))))))
 
 (defn- escape-string
@@ -73,14 +72,14 @@
    escape (every digest, label and path) is s itself; otherwise its runs and escapes joined once (W2-C overhead fix:
    the per-char seq + str rebuild was O(n^2) and the hot spot of every key and manifest; bytes unchanged)"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (if (plain? s)
       s
       (loop [i 0 st 0 parts nil]
         (if (= i n)
-          (if (nil? parts) s (cstr/join (conj parts (subs s st n))))
+          (if (nil? parts) s (cstr/join (conj parts (vs.core/byte-subs s st n))))
           (if-let [e (escape-char (.charCodeAt s i))]
-            (recur (inc i) (inc i) (conj (or parts []) (subs s st i) e))
+            (recur (inc i) (inc i) (conj (or parts []) (vs.core/byte-subs s st i) e))
             (recur (inc i) st parts)))))))
 
 (defn- join

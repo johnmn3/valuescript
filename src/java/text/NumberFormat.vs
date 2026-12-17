@@ -1,6 +1,6 @@
 (ns java.text.NumberFormat
   "java.text.NumberFormat — named by Selmer's currency filter (K6); not carried: its factories throw
-   java.lang.UnsupportedOperationException." {:vs/lang true}
+   java.lang.UnsupportedOperationException."
   (:require [vs.interop :as i]))
 
 (defn getCurrencyInstance [& _]

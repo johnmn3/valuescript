@@ -18,7 +18,7 @@
 ;; Not carried: the deprecated legacy `cli` fn (tools.cli's "Legacy API", superseded by parse-opts since 0.4.x), and
 ;; the unreleased `:subcommand` option of tools.cli's master branch.
 ;;
-;; A user namespace (no {:vs/lang true}): Clojure's model — `count`, `subs` and the summary's widths read characters,
+;; A user namespace (no language marker): Clojure's model — `count`, `subs` and the summary's widths read characters,
 ;; `str` of 1.0 is "1.0" — which is the model tools.cli's own behaviour is defined in.
 
 (ns vs.cli

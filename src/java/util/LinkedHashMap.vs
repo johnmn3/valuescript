@@ -1,7 +1,7 @@
 (ns java.util.LinkedHashMap
   "java.util.LinkedHashMap — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): a HashMap iterating in insertion order
    (java.util.AbstractMap's maps all do). Named limit: access order (the three-argument constructor's true) and
-   removeEldestEntry (an override needs a subclass) are not carried." {:vs/lang true}
+   removeEldestEntry (an override needs a subclass) are not carried."
   (:require [vs.interop :as i]
             [java.util.AbstractMap :as am]
             [java.util.HashMap :as hm]))

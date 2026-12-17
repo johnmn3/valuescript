@@ -6,7 +6,7 @@
    (ResultSetMetaData.getTableName, which next.jdbc qualifies its keys by). Transactions are the database's own
    statements (BEGIN / COMMIT / ROLLBACK); an update count is SQLite's changes(), a generated key last_insert_rowid()
    (sqlite-jdbc's column label). Labeled distances: values are the host's storage classes (INTEGER and REAL a number,
-   TEXT a string, BLOB its base64 text); a column's declared type is java.sql.Types/OTHER." {:vs/lang true}
+   TEXT a string, BLOB its base64 text); a column's declared type is java.sql.Types/OTHER."
   (:require [vs.interop :as i]
             [vs.host :as host]
             [clojure.string :as s]
@@ -78,7 +78,7 @@
     "getInt"       (fn [this c] (let [v (rs-get this c)] (if (nil? v) 0 (if (number? v) v (parse-long (str v))))))
     "getDouble"    (fn [this c] (let [v (rs-get this c)] (if (nil? v) 0.0 (if (number? v) v (parse-double (str v))))))
     "getBoolean"   (fn [this c] (let [v (rs-get this c)]
-                                  (cond (nil? v) false (number? v) (not= 0 v) (boolean? v) v :else (= "true" (str v)))))
+                                  (cond (nil? v) false (number? v) (not (zero? v)) (boolean? v) v :else (= "true" (str v)))))
     "wasNull"      (fn [this] (get (deref (get this :state)) :was-null?))
     "getRow"       (fn [this] (inc (get (deref (get this :state)) :i)))
     "findColumn"   (fn [this label] (let [k (first (keep-indexed (fn [k c] (when (= c (str label)) k)) (get this :cols)))]

@@ -35,7 +35,7 @@
    (watch-diff f) — watches stay Clojure's, (f key ref old new); this wraps a watch fn of five arguments so it is also
    handed the paths, as a delay: computed on first deref, never when the fn does not ask.
 
-   A user namespace (no {:vs/lang true}, vs/docs/semantics.md): the `=` that confirms a difference is Clojure's, as the
+   A user namespace (no language marker, vs/docs/semantics.md): the `=` that confirms a difference is Clojure's, as the
    watches it serves are — under the language model (= 1 1.0) is true and {:a 1} against {:a 1.0} would read as equal.
 
    Every child is resolved through the kernel's page table before its bytes are read (slot-child below: a slot's

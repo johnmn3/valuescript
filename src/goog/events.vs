@@ -2,7 +2,7 @@
   "goog.events — Closure's event listening, as reitit-frontend's history uses it (CLJSJ Phase 3,
    docs/cljs-compat/design.md §3): listen / listenOnce / unlistenByKey over the DOM's addEventListener (vs.dom), the
    handler given a goog.events.BrowserEvent that wraps the DOM event (getBrowserEvent, preventDefault, the key and
-   mouse fields), and EventType's names. A listen answers its key; unlistenByKey removes exactly that listener." {:vs/lang true}
+   mouse fields), and EventType's names. A listen answers its key; unlistenByKey removes exactly that listener."
   (:require [vs.cljs :as j]))
 
 (def EventType

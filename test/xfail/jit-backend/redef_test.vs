@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 (the post-redef unit, round 6) · constraints: L12 round 6
-(ns vs.jit-backend-redef-test {:vs/lang true}
+(ns vs.jit-backend-redef-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; A name defined twice: a later `def` of the same name REPLACES the earlier one for every call that runs after it, as

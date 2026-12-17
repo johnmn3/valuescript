@@ -3,7 +3,7 @@
    test/up1-conformance/A6-CONTRACT.md): first, next, more, seq, cons, count, size, isEmpty, get, contains,
    indexOf, iterator, peek / pop (a list is a stack), meta / withMeta, toString, equiv — registered on ASeq (a
    list's superclass), on clojure.lang.LazySeq (every other seq) and on clojure.lang.PersistentList$EmptyList (the
-   empty list's class). hashCode / hasheq are clojure.lang.Util's." {:vs/lang true}
+   empty list's class). hashCode / hasheq are clojure.lang.Util's."
   (:require [vs.interop :as i]
             [clojure.lang.PersistentList]
             [clojure.lang.LazySeq]

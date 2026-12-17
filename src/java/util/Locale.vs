@@ -1,6 +1,6 @@
 (ns java.util.Locale
   "java.util.Locale — a language and country tag (K6: next.jdbc's (.toLowerCase s Locale/US)). The string shims take a
-   locale and case-map by Unicode's rules alone, so a Locale here names itself and changes no answer." {:vs/lang true}
+   locale and case-map by Unicode's rules alone, so a Locale here names itself and changes no answer."
   (:require [vs.interop :as i]))
 
 (defn -locale [lang country]

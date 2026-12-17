@@ -1,5 +1,5 @@
 (ns java.time.temporal.ChronoUnit
-  "java.time.temporal.ChronoUnit — the enum's constants (K6: ring.middleware.cookies reads SECONDS)." {:vs/lang true}
+  "java.time.temporal.ChronoUnit — the enum's constants (K6: ring.middleware.cookies reads SECONDS)."
   (:require [vs.interop :as i]))
 
 (i/register-class! "java.time.temporal.ChronoUnit"
