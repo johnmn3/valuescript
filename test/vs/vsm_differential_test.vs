@@ -134,6 +134,10 @@
     (is (not (str/includes? src "[vs.core]")) "vs.core is always linked")
     (is (str/includes? src "(def rows-0\n"))
     (is (str/includes? (chk/driver-source rows) "(fn [p0 p1] (a.b/c p0 p1))") "vs prove --diff calls it the same way"))
+  (is (= "refused :unmodelled-fn vs.form-runtime/formCount"
+         (chk/refusal-detail {:reason :unmodelled-fn :form '(vs.form-runtime/formCount x)})))
+  (is (= "refused :unmodelled-fn a/b" (chk/refusal-detail {:reason :unmodelled-fn :form 'a/b})))
+  (is (= "refused :interop" (chk/refusal-detail {:reason :interop :form '(.length s)})))
   (is (= {:rows 1 :calls 2 :agree 1 :throws 0 :no-claim 1 :model-bug 0 :resource 0 :cost-bug 0
           :model-bugs [] :cost-bugs [] :no-claims {"refused x" 1}}
          (chk/part-summary {:rows 1 :calls 2 :agree 1 :throws 0 :no-claim 1 :model-bug 0 :resource 0 :cost-bug 0

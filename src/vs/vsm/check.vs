@@ -304,13 +304,23 @@
 
 ;; ── the check ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn refusal-detail
+  "a refused row's no-claim detail: `refused <reason>`, and for :unmodelled-fn the function the model has no
+   definition of (the refused form's head), so the corpus's no-claims name what to model next"
+  [refused]
+  (let [f (:form refused)
+        h (if (seq? f) (first f) f)]
+    (if (and (= :unmodelled-fn (:reason refused)) (symbol? h))
+      (str "refused " (:reason refused) " " h)
+      (str "refused " (:reason refused)))))
+
 (defn- check-row [row row-index]
   (let [t (translated row)
         ins (inputs row row-index)
         f (compiled row)
         fuel (or (:fuel row) 10000)]
     (if (some? (:refused t))
-      {:calls (mapv (fn [args] {:verdict :no-claim :args args :detail (str "refused " (:reason (:refused t)))}) ins)}
+      {:calls (mapv (fn [args] {:verdict :no-claim :args args :detail (refusal-detail (:refused t))}) ins)}
       {:calls
        ;; the model first: an input it cannot finish in its fuel (a loop to 2^63) is a no-claim, and the compiled fn is
        ;; not called on it, so a row's runs end when the model's do (a corpus row's inputs are generated)
