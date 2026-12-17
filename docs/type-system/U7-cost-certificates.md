@@ -864,6 +864,65 @@ frozen list").
     undomained refusal.
 - **u7_axiom_pins_test on pmt9, the 75 rows read from source** (a copy whose table is the tree's vs.cost.axioms):
   passed 930 and failed 0, done 2:13 AM ET. No pin exceeds its row, so the rows go into the pair as written.
+- **Open unit: the seeding's index box** (C, 2:15 AM ET 12-17: a defect, not a row property; ledgered here, fixed
+  after pmt10, not on it). Producer: src/vs/core.vs:5116 `prog-h-cat`. A transient of a vector (core.vs:14674
+  `prog--transient--1`, :14676) copies the vector's items into the builder in `prog-h-cat`'s loop. The loop passes its
+  index `i` to `rt-seqat` for each item, and an index past 65,535 is boxed for that call: one class-3 block an item
+  past 65,535, freed after the call. Its other callers, the cons and builder-seq paths (:5162, :5175, :5186, :5216,
+  :5237), run the same loop.
+  - MEASURED on pmt9 (st12, 2026-12-17 ~1:55 AM ET), a loop seeded by a vector of k integers and run 0 trips, blocks
+    allocated (class 3 allocated / freed):
+    - k = 100,000: 37,709 (34,466 / 34,465);
+    - k = 200,000: 140,935 (134,466 / 134,465).
+
+    The rest: 3,229 and 6,455 blocks of class 12, none freed, and 14 of other classes at both sizes.
+  - The repro:
+
+    ```bash
+    bin/vs -e "(ns c (:require [vs.cost.pin :as pin])) (defn mk [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) v))) (defn grow-from [v n] (loop [i 0 w v] (if (< i n) (recur (inc i) (conj w i)) w))) (doseq [k [100000 200000]] (let [v (mk k) z (nth [0] 0) m (pin/measure (fn [] (grow-from v z)))] (println k (:blocks m) (pr-str (first (:classes m))))))"
+    ```
+
+    MEASURED on pmt10 (`ed62fe278a28480e`, 2026-12-17 2:40-2:42 AM ET, `VALUESCRIPT_PATH` set to it), exit 0:
+    `100000 37709 [3 34466 34465]` and `200000 140935 [3 134466 134465]`, the same as on pmt9.
+  - The row `scope/builder ["any"]` bounds what the code does today, 5 + 32·|s|/31. The commit that fixes the
+    producer measures the seeding again and corrects the row to that reading, with its pin.
+
+*Read on pmt10* (`ed62fe278a28480e`, ts/unit-7 `c720d33dc67`), 2026-12-17. The build ran 2:15 to 2:36 AM ET (21:30;
+its stale set 20 records in axioms.vs and infer.vs).
+- **u7_axiom_pins_test** passed 930 and failed 0 (2:40 AM ET), the twelve new pins and the 100,000-item seeding
+  included.
+- **Gate 22 over pmt10's universe mint reads GREEN** (3:12 AM ET): 8,849 records, 8,849 certified, 0 absent, 0
+  refused, board rows 37/37, check.vs 400 lines. All 8,849 certificates name `axioms=sha256:da67afd471e6…`, the table
+  the fast check read from source.
+- **The board compiles** with all 26 claims. `bin/vs run test/perf/scoreboard/prim_rows.clj 1` exits 0, with 31 `ROW`
+  lines and 3 `SROW` lines, vec-assoc's and char-scan's among them.
+- **u7_scoreboard_claims_test** passed 199 and failed 24 (3:57 AM ET). The 24 are the 8 unclaimed rows, three
+  assertions each:
+  - hof-call, multimethod-call and lazy-map-reduce, (C) above;
+  - list-walk, vec-seq-walk and vec-reduce, the product bounds;
+  - record-field and stored-record, the record's long path.
+
+  vec-assoc and char-scan pass every assertion, their pins included.
+- **Fifteen of the sixteen u7 tests pass.** u7_check_rules_test passed 184 and failed 0, so the `:dom` producer fix
+  holds on the pair.
+  - u7_record_cert_test passed 2 and failed 3. Its `FAIL:` lines are the certificate's table and its bound
+    (`(str/includes? … (str "axioms=" (axioms/axioms-id)))`, `(check/lf-zero? nil)`).
+  - Re-derived at this pin: the tree's `records/vs.core/prog--identity/record` is the commit's (842e1a0f9a4, landing
+    #19's re-stamp) and names `axioms=sha256:2b98e4ec2fac`. pmt10's table is `da67afd471e6`.
+  - The same five assertions over pmt10's own mint of that record (.work/pmt10-records) passed 5 and failed 0. So the
+    red is the tree's records, stamped under the table before, and the test turns green when a landing re-stamps
+    `records/` under this one.
+- **The (C) command for hof-call** reads as on pmt9: its certificate's `cost none :any 2`, and the claim form refused
+  (exit 75, "does not prove its claim balanced: any").
+- **After pmt10, the u8 row's text.** Tier 1, at the commit that would have carried this read, refused the
+  `vs.cost.axioms/rows` record that pmt10's build harvested into `records/`: `CAP REFUSED: record vs.cost.axioms/rows
+  names host-bound mmap/u8 at an address the rung holds raw: …` (release-check-caps, 1 finding over 23,666 records).
+  - vs.toolchain.caps reads a record's string constants as names (release.vs `record-leaves`), and a string that
+    starts with a strict host prefix (`mmap/`, caps.vs `strict-prefix`) is a host-bound name. The row's `:why` began
+    with `mmap/u8`. c720d33dc67 passed tier 1 because the record was not harvested yet.
+  - The row's `:why` now begins "a byte read through mmap/u8". Its bounds are unchanged. The table's id changes with
+    its text: pmt10's `da67afd471e6…` is now `2adf2aeeea12…` (read from source, 75 rows). The record re-harvested by
+    `bin/vs build` (4:19 AM ET, stale 0) carries the new text.
 
 ### 2.9 Where it runs
 

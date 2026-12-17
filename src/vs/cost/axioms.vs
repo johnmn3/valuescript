@@ -207,7 +207,7 @@
    ["int?" ["raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/int-raw"
                      :why "vs.core/num-int? (src/vs/core.vs:5872, (= (rt-nkind x) 0)) of an operand the rung holds raw: under a long it is the constant it folds to (analyzer.vs tc-read's note, jit_wasm.vs w5-rung-intfold?), nothing allocated"}
    ["u8" ["raw"]] {:sigma 0 :blocks 0 :c15 0 :kept 0 :answers "number" :pin "u7_axiom_pins_test/u8-raw"
-                   :why "mmap/u8 at an address the rung holds raw: src/vs/kernel/wasm/program_runtime.vs:25355 mm_u8, one byte loaded, 0 to 255, no box (in the rung the load itself). MEASURED (st10): char-scan's ASCII arm 0 a trip"}
+                   :why "a byte read through mmap/u8 at an address the rung holds raw: src/vs/kernel/wasm/program_runtime.vs:25355 mm_u8, one byte loaded, 0 to 255, no box (in the rung the load itself). MEASURED (st10): char-scan's ASCII arm 0 a trip"}
    ["=" ["raw" "raw"]] {:sigma 0 :blocks 6 :c15 0 :kept 0 :answers "boolean" :pin "u7_axiom_pins_test/eq-raw"
                         :why (str "vs.core/num-equals of two numbers or chars (vs.cost.infer num-or-char?: never a deftype instance, whose = runs its own equiv through jdt_p's hook): two longs in the rung are one fused compare, else src/vs/kernel/wasm/program_runtime.vs:28240 fa5eq, (box_bool (eqv_m a b 1)), a cached BOOL box. " box-around ": each operand held raw, boxed for the call, 3 + 3 = 6. MEASURED (st10): char-scan's compare of a byte and 97 (ASCII) and of a char and a char (a text of e-acute), 0 a trip")}
    ["nth-text" ["any" "box"]] {:sigma 0 :blocks 2 :c15 0 :kept 2 :of "text" :dom true :pin "u7_axiom_pins_test/nth-text-box"

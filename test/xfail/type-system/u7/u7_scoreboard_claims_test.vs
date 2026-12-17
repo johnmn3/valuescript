@@ -10,11 +10,13 @@
    commit. Until then a row carries a claim only once it proves (U7 §2.8, amended 2026-12-16): all 34 carried
    ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. A row whose bound
    holds only for a kind of argument states it in a domain line, ^{:balanced true :vs.cost/dom '{m :map}}, and its
-   claim reads "balanced for m a map" (U7 §2.8 (B)). MEASURED on unit 7's probe pair pmt9 (ts/unit-7 be96ea254bd),
-   2026-12-17 1:27 AM ET: 189 passed, 30 failed. The 30 are the 10 rows that carry no claim yet, three assertions
-   each. The 24 claimed rows pass every assertion, their pins included; f1 and fd carry ^:balanced so that
-   defn-call-long and defn-call-double have their callees' bounds (pmt8, sixteen claimed rows: 149 passed, 54 failed;
-   pmt6, twelve: 129 passed, 66 failed; pmt5, eight: 109 passed, 78 failed)."
+   claim reads "balanced for m a map" (U7 §2.8 (B)). MEASURED on unit 7's probe pair pmt10 (ts/unit-7 c720d33dc67),
+   2026-12-17 3:57 AM ET: 199 passed, 24 failed. The 24 are the 8 rows that carry no claim yet, three assertions
+   each: hof-call, multimethod-call, lazy-map-reduce, list-walk, vec-seq-walk, vec-reduce, record-field and
+   stored-record. The 26 claimed rows pass every assertion, their pins included; f1 and fd carry ^:balanced so that
+   defn-call-long and defn-call-double have their callees' bounds (pmt9, twenty-four claimed rows: 189 passed, 30
+   failed; pmt8, sixteen: 149 passed, 54 failed; pmt6, twelve: 129 passed, 66 failed; pmt5, eight: 109 passed, 78
+   failed)."
   (:require [vs.cost.check :as check]
             [vs.cost.infer :as infer]
             [vs.cost.pin :as pin]
