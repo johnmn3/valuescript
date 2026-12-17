@@ -32,9 +32,12 @@
                          a compiled program frees only what an atom's write replaces, and one process over records/
                          runs out of slab. A part that gives no line is split in two; one definition that still gives
                          none is counted refused `no-answer`.
-     vs prove --diff-corpus [<ns> …]
+     vs prove --diff-corpus [<ns>[@<from>-<to>] …]
                          the differential over the recorded definitions of the namespaces named (the thirteen corpus
-                         namespaces, docs/build.md, when none is): each definition whose unit-1 type (its record's
+                         namespaces, docs/build.md, when none is), or over a namespace's rows from index <from> up to
+                         (not including) <to>, so a namespace too large for one run is read in slices; a slice counts
+                         its namespace's defs and unmapped only when it starts at 0, so slices that cover the rows add
+                         up to the whole: each definition whose unit-1 type (its record's
                          `type` line) gives every parameter an input kind is a :def row (vs.vsm.check/def-row). A
                          compiled program does not intern a definition the core carries as a var (resolve answers nil
                          for it, MEASURED 2026-12-17), so each namespace's rows are a program of their own that calls
@@ -64,7 +67,7 @@
             [vs.vsm.typing :as typing]))
 
 (defn- usage! []
-  (binding [*out* *err*] (println "usage: vs prove [--diff <rows.edn> | --census [<ns> …] | --diff-corpus [<ns> …]]"))
+  (binding [*out* *err*] (println "usage: vs prove [--diff <rows.edn> | --census [<ns> …] | --diff-corpus [<ns>[@<from>-<to>] …]]"))
   2)
 
 (defn- prove []
@@ -366,19 +369,49 @@
             :else (do (errln "diff-corpus: " (:def (first rows)) " has no program: its " (:failed d) " failed, " (:tail d))
                       (unanswered 1 "no-program"))))))
 
+(defn- ns-word
+  "a namespace word of --diff-corpus: `<ns>`, all its rows, or `<ns>@<from>-<to>`, its rows from index from up to (not
+   including) to → {:ns :dir :label :from :to} (:to nil for all); a word otherwise spelled is refused (ex-info)"
+  [w]
+  (let [at (str/index-of w "@")]
+    (if (nil? at)
+      {:ns w :dir (dir-name w) :label (dir-name w) :from 0 :to nil}
+      (let [r (subs w (inc at))
+            dash (str/index-of r "-")
+            from (when (some? dash) (parse-long (subs r 0 dash)))
+            to (when (some? dash) (parse-long (subs r (inc dash))))]
+        (when-not (and (some? from) (some? to) (<= 0 from to))
+          (throw (ex-info (str "diff-corpus: " w " is not <ns>@<from>-<to> with 0 <= from <= to") {})))
+        {:ns (subs w 0 at) :dir (dir-name (subs w 0 at)) :label (str (dir-name (subs w 0 at)) "@" from "-" to)
+         :from from :to to}))))
+
+(defn- word-rows
+  "a namespace's rows (ns-rows) cut to a word's slice (ns-word): its defs and unmapped kept only when the slice starts
+   at 0, so the slices that cover a namespace add up to it"
+  [nr w]
+  (let [rows (:rows nr)
+        n (count rows)
+        to (if (nil? (:to w)) n (min n (:to w)))
+        from (min (:from w) to)]
+    (if (= 0 from)
+      (assoc nr :rows (subvec rows 0 to))
+      {:defs 0 :unmapped 0 :rows (subvec rows from to)})))
+
 (defn- diff-corpus
-  "`--diff-corpus [<ns> …]`: the differential over the recorded definitions of the namespaces named (the thirteen
-   corpus namespaces when none is), a program a namespace (driver-for). Each namespace's bugs are printed when it ends
-   (and its line and its ten most frequent no-claims on stderr), so a run stopped part-way keeps them; the totals last"
+  "`--diff-corpus [<ns>[@<from>-<to>] …]`: the differential over the recorded definitions of the namespaces named (the
+   thirteen corpus namespaces when none is), or over a slice of a namespace's rows (ns-word), a program a word
+   (driver-for). Each word's bugs are printed when it ends (and its line and its ten most frequent no-claims on stderr),
+   so a run stopped part-way keeps them; the totals last"
   [root nss]
   (let [rd (str root "/records")]
     (when-not (fs/directory? rd)
       (throw (ex-info (str "no records/ in the tree " root) {})))
     (let [t0 (System/currentTimeMillis)
-          dirs (mapv dir-name (if (empty? nss) corpus-namespaces nss))
-          c (reduce (fn [acc nd]
+          words (mapv ns-word (if (empty? nss) corpus-namespaces nss))
+          c (reduce (fn [acc w]
                       (let [t1 (System/currentTimeMillis)
-                            nr (ns-rows root rd nd)
+                            nd (:label w)
+                            nr (word-rows (ns-rows root rd (:dir w)) w)
                             cn (merge (diff-rows root (:rows nr)) (select-keys nr [:defs :unmapped]))]
                         (doseq [b (:model-bugs cn)] (println "model-bug" (pr-str b)))
                         (doseq [b (:cost-bugs cn)] (println "cost-bug" (pr-str b)))
@@ -388,12 +421,12 @@
                           (errln "diff-corpus: " nd " no-claim " (val kv) " " (key kv)))
                         (merge (diff-merge acc cn) {:defs (+ (:defs acc) (:defs cn)) :unmapped (+ (:unmapped acc) (:unmapped cn))})))
                     (merge diff-zero {:defs 0 :unmapped 0})
-                    dirs)]
+                    words)]
       (doseq [kv (sort-by (fn [kv] (- (val kv))) (:no-claims c))] (println "no-claim" (val kv) (key kv)))
       (println (str "VSM-ROWS: defs " (:defs c) " rows " (:rows c) " unmapped " (:unmapped c)))
       (println (chk/verdict-line c))
       (println (chk/unit-n-line c))
-      (errln "diff-corpus: " (count dirs) " namespaces, " (- (System/currentTimeMillis) t0) " ms")
+      (errln "diff-corpus: " (count words) " words, " (- (System/currentTimeMillis) t0) " ms")
       (if (and (= 0 (:model-bug c)) (= 0 (:cost-bug c)) (pos? (:agree c))) 0 1))))
 
 (defn- run [args]
