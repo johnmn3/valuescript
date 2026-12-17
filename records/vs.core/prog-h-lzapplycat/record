@@ -17,8 +17,8 @@ leaf fn 8 "vs.core/prog-h-lzcat2"
 leaf fn 9 "vs.core/prog-h-lzcatz"
 leaf clo-8c7490b8002ef34a 0 "vs.core/rt-nil"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-lzapplycat" ["ms"] [1 :let "s" [2 :any "no-axiom vs.core/prog--seq"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/lazy-seq*"] [6 :let "s2" [7 :any "no-axiom vs.core/prog--next"] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :let "a" [11 :any "no-axiom vs.core/prog--first"] [12 :any "no-axiom vs.core/lazy-seq*"]] [13 :let "zs" [14 :any "no-axiom vs.core/prog--next"] [15 :any "op do"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-lzapplycat" ["ms"] [1 :let "s" [2 :any "no-axiom vs.core/prog--seq"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/lazy-seq*"] [6 :let "s2" [7 :any "no-axiom vs.core/prog--next"] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :let "a" [11 :any "no-axiom vs.core/prog--first"] [12 :any "no-axiom vs.core/lazy-seq*"]] [13 :let "zs" [14 :any "no-axiom vs.core/prog--next"] [15 :let "_" [16 :if [17 :any "no-axiom vs.core/rt-nil?"] [18 :var "zs"] [19 :any "no-axiom vs.core/prog--next"]] [20 :any "no-axiom vs.core/prog-h-lzcatz"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

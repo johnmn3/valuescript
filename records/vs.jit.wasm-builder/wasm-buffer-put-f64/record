@@ -12,8 +12,8 @@ leaf fn 5 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :div :double t1 t2] [:Arith :mul t3 :double :long] [:Arith :mul t4 :double t5] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :sub :long t1 t11] [:Arith :sub t12 :double t13] [:Arith :sub t3 :double t12] [:Arith :sub t5 :double t9] [:Join t10 t6 t3] [:Join t11 t1 t4] [:Join t13 t12 :long] [:Join t14 t8 t7] [:Join t5 t8 t14]] [:fn [[t0 t1] :nil]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-put-f64" ["mb" "x"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-put-f64" ["mb" "x"] [1 :let "_" [2 :let "b" [3 :call "vs.jit.wasm-builder/wasm-buffer-f64-bits" [4 :var "x"]] [5 :let "lo" [6 :any "dom nth"] [7 :let "hi" [8 :any "dom nth"] [9 :let "lu__retf57956931_0" [10 :let "_'1" [11 :any "no-axiom vs.core/rt-drop-own"] [12 :let "_'2" [13 :any "no-axiom vs.core/rt-drop-own"] [14 :let "_'3" [15 :any "no-axiom vs.core/rt-drop-own"] [16 :let "_'4" [17 :any "no-axiom vs.core/rt-drop-own"] [18 :let "_'5" [19 :any "no-axiom vs.core/rt-drop-own"] [20 :let "_'6" [21 :any "no-axiom vs.core/rt-drop-own"] [22 :let "_'7" [23 :any "no-axiom vs.core/rt-drop-own"] [24 :call "vs.jit.wasm-builder/wasm-buffer-put-byte" [25 :var "mb"] [26 :any "no-axiom bit-and"]]]]]]]]] [27 :let "_'8" [28 :any "no-axiom vs.core/rt-drop-own"] [29 :var "lu__retf57956931_0"]]]]]] [30 :const nil]]]
+cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

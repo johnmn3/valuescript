@@ -11,9 +11,9 @@ leaf fn 4 "count"
 leaf fn 5 "nth"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-drop-own"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ns-op-lib-names" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom >="] [8 :var "out"] [9 :let "f" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom reader-keyword?"] [13 :recur [14 :any "no-axiom +"] [15 :var "out"]] [16 :let "x" [17 :call "vs.analyzer-scope/quoted-form" [18 :var "f"]] [19 :if [20 :any "no-axiom nil?"] [21 :recur [22 :any "no-axiom +"] [23 :var "out"]] [24 :let "names" [25 :call "vs.analyzer/ns-op-spec-names" [26 :var "x"]] [27 :let "m" [28 :any "no-axiom count"] [29 :let "lu__af1659894131_1_1" [30 :any "no-axiom +"] [31 :let "lu__af1659894131_1_2" [32 :loop [["j" [33 :const 0]] ["o" [34 :var "out"]]] [35 :if [36 :any "no-axiom <"] [37 :recur [38 :any "no-axiom +"] [39 :op "conj" ["any" "any"] [40 :var "o"] [41 :any "no-axiom nth"]]] [42 :var "o"]]] [43 :any "op do"]]]]]]]]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ns-op-lib-names" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom >="] [8 :var "out"] [9 :let "f" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom reader-keyword?"] [13 :recur [14 :any "no-axiom +"] [15 :var "out"]] [16 :let "x" [17 :call "vs.analyzer-scope/quoted-form" [18 :var "f"]] [19 :if [20 :any "no-axiom nil?"] [21 :recur [22 :any "no-axiom +"] [23 :var "out"]] [24 :let "names" [25 :call "vs.analyzer/ns-op-spec-names" [26 :var "x"]] [27 :let "m" [28 :any "no-axiom count"] [29 :let "lu__af1659894131_1_1" [30 :any "no-axiom +"] [31 :let "lu__af1659894131_1_2" [32 :loop [["j" [33 :const 0]] ["o" [34 :var "out"]]] [35 :if [36 :any "no-axiom <"] [37 :recur [38 :any "no-axiom +"] [39 :op "conj" ["any" "any"] [40 :var "o"] [41 :any "dom nth"]]] [42 :var "o"]]] [43 :let "_" [44 :any "no-axiom vs.core/rt-drop-own"] [45 :recur [46 :var "lu__af1659894131_1_1"] [47 :var "lu__af1659894131_1_2"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

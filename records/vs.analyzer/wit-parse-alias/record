@@ -26,8 +26,8 @@ inline vs.analyzer/wit-token-text
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/wit-parse-alias" ["toks" "pos" "fnm"] [1 :let "name" [2 :call "vs.analyzer/wit-token-text" [3 :call "vs.analyzer/wit-token" [4 :var "toks"] [5 :var "pos"]]] [6 :let "pos1" [7 :call "vs.analyzer/wit-expect" [8 :var "toks"] [9 :call "vs.analyzer/wit-expect" [10 :var "toks"] [11 :var "pos"] [12 :const :other] [13 :const nil] [14 :var "fnm"]] [15 :const :other] [16 :const :other] [17 :var "fnm"]] [18 :let "tp" [19 :call "vs.analyzer/wit-parse-type" [20 :var "toks"] [21 :var "pos1"] [22 :var "fnm"]] [23 :let "pos2" [24 :call "vs.analyzer/wit-match" [25 :var "toks"] [26 :call "vs.analyzer/wit-parse-pos" [27 :var "tp"]] [28 :const :other] [29 :const :other]] [30 :call "vs.analyzer/wit-parse-result" [31 :call "vs.analyzer/accumulator-3" [32 :const :other] [33 :var "name"] [34 :call "vs.analyzer/wit-parse-node" [35 :var "tp"]]] [36 :var "pos2"]]]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

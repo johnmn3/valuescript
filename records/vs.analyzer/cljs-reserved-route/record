@@ -20,8 +20,8 @@ inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-reserved-in?
 inline vs.analyzer/cljs-slash-at
 type 1 [:all [t0] [] [:fn [[t0 :string] :string]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/cljs-reserved-route" ["ns" "full"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :call "vs.analyzer/cljs-lowering?" [7 :var "ns"]] [8 :var "and__0"]]] [9 :let "i" [10 :call "vs.analyzer/cljs-slash-at" [11 :var "full"]] [12 :if [13 :let "and__0'1" [14 :any "no-axiom >"] [15 :if [16 :var "and__0'1"] [17 :call "vs.analyzer/cljs-reserved-in?" [18 :any "no-axiom subs"] [19 :any "no-axiom substring-from"]] [20 :var "and__0'1"]]] [21 :any "str of other than a text and a raw number"] [22 :var "full"]]] [23 :var "full"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

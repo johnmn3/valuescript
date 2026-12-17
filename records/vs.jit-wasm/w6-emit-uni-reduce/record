@@ -25,8 +25,8 @@ inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w6-emit-uni-reduce" ["mb" "node" "env"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w6-emit-uni-reduce" ["mb" "node" "env"] [1 :let "_" [2 :call "vs.jit-wasm/w6-emit-host-operand" [3 :var "mb"] [4 :call "vs.jit-wasm/ir-interop-target" [5 :var "node"]] [6 :var "env"]] [7 :let "_'1" [8 :call "vs.jit.wasm-builder/i32-const" [9 :var "mb"] [10 :call "vs.jit-wasm/uni-reduce-reducer-off" [11 :var "node"]]] [12 :let "_'2" [13 :let "poff" [14 :call "vs.jit-wasm/uni-reduce-pre-off" [15 :var "node"]] [16 :if [17 :any "no-axiom >="] [18 :call "vs.jit.wasm-builder/i32-const" [19 :var "mb"] [20 :var "poff"]] [21 :let "sslot" [22 :call "vs.jit-wasm/uni-reduce-pre-slot" [23 :var "node"]] [24 :let "soff" [25 :call "vs.jit-wasm/uni-self-name-off" [26 :var "mb"]] [27 :if [28 :let "and__0" [29 :any "no-axiom <"] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom >="] [34 :if [35 :var "and__1"] [36 :let "or__0" [37 :any "no-axiom ="] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :any "no-axiom ="]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :call "vs.jit.wasm-builder/i32-const" [45 :var "mb"] [46 :var "soff"]] [47 :call "vs.jit-wasm/emit-gap"]]]]]] [48 :let "_'3" [49 :call "vs.jit-wasm/w6-emit-host-operand" [50 :var "mb"] [51 :call "vs.jit-wasm/uni-reduce-init" [52 :var "node"]] [53 :var "env"]] [54 :let "_'4" [55 :call "vs.jit.wasm-builder/wasm-buffer-call" [56 :var "mb"] [57 :call "vs.jit-wasm/uni-r1-fi" [58 :var "mb"]]] [59 :call "vs.jit-wasm/w6-mt-host"]]]]]]]
+cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

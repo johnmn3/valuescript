@@ -23,8 +23,8 @@ inline vs.macros/-kw
 inline vs.macros/-obj-set
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.macros/f6-source-reduce-fused" ["node"] [1 :let "rf" [2 :call "vs.macros/-fnth" [3 :var "node"] [4 :const 1]] [5 :let "init" [6 :call "vs.macros/-fnth" [7 :var "node"] [8 :const 2]] [9 :let "src" [10 :call "vs.macros/-fnth" [11 :var "node"] [12 :const 3]] [13 :let "form" [14 :call "vs.macros/-list6" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :call "vs.macros/-kw" [18 :const :other]] [19 :var "src"] [20 :const nil] [21 :var "rf"] [22 :var "init"]] [23 :let "m" [24 :if [25 :call "vs.macros/-js-obj?" [26 :var "rf"]] [27 :call "vs.macros/-js-get" [28 :var "rf"] [29 :const :other]] [30 :const nil]] [31 :any "op do"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.macros/f6-source-reduce-fused" ["node"] [1 :let "rf" [2 :call "vs.macros/-fnth" [3 :var "node"] [4 :const 1]] [5 :let "init" [6 :call "vs.macros/-fnth" [7 :var "node"] [8 :const 2]] [9 :let "src" [10 :call "vs.macros/-fnth" [11 :var "node"] [12 :const 3]] [13 :let "form" [14 :call "vs.macros/-list6" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :call "vs.macros/-kw" [18 :const :other]] [19 :var "src"] [20 :const nil] [21 :var "rf"] [22 :var "init"]] [23 :let "m" [24 :if [25 :call "vs.macros/-js-obj?" [26 :var "rf"]] [27 :call "vs.macros/-js-get" [28 :var "rf"] [29 :const :other]] [30 :const nil]] [31 :let "_" [32 :if [33 :any "no-axiom nil?"] [34 :const nil] [35 :call "vs.macros/-obj-set" [36 :var "form"] [37 :const :other] [38 :var "m"]]] [39 :let "out" [40 :call "vs.macros/f6-walk-top" [41 :var "form"]] [42 :if [43 :call "vs.macros/-strict-eq" [44 :var "out"] [45 :var "form"]] [46 :const nil] [47 :var "out"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

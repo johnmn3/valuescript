@@ -5,8 +5,8 @@ span sha256:38e714763b74f1b1b3fb13bd259e52376ccb8071d4727b3a27160015442f4a87 66
 module fn fn.wasm sha256:ef52549e7e7442d3136d7428bb7825c5b09624052eb4c599a82015187b0b338c 360 kind=1
 leaf fn 0 "vs.macros/thread-first-core"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/expand-thread-first" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

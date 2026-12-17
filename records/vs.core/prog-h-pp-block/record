@@ -9,8 +9,8 @@ leaf fn 2 "vs.core/rt-str?"
 leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t2]] [:fn [[t0 t1 t2 t3] [:tuple t0 t1 t2 t3 [:any [:no-summary "vs.core/rt-scat"]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-pp-block" ["pre" "suf" "items" "sep"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "flat" [4 :loop [["i" [5 :const 0]] ["acc" [6 :var "pre"]]] [7 :if [8 :any "no-axiom <"] [9 :let "d" [10 :any "no-axiom vs.core/rt-seqat"] [11 :let "t" [12 :if [13 :any "no-axiom vs.core/rt-str?"] [14 :var "d"] [15 :any "no-axiom vs.core/rt-seqat"]] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom vs.core/rt-scat"]]]] [19 :any "no-axiom vs.core/rt-scat"]]] [20 :any "vector-items"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-pp-block" ["pre" "suf" "items" "sep"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "flat" [4 :loop [["i" [5 :const 0]] ["acc" [6 :var "pre"]]] [7 :if [8 :any "no-axiom <"] [9 :let "d" [10 :any "no-axiom vs.core/rt-seqat"] [11 :let "t" [12 :if [13 :any "no-axiom vs.core/rt-str?"] [14 :var "d"] [15 :any "no-axiom vs.core/rt-seqat"]] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom vs.core/rt-scat"]]]] [19 :any "no-axiom vs.core/rt-scat"]]] [20 :op "vector" ["any" "any" "any" "any" "any"] [21 :var "pre"] [22 :var "suf"] [23 :var "items"] [24 :var "sep"] [25 :var "flat"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

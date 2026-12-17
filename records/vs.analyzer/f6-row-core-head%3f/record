@@ -8,8 +8,8 @@ leaf fn 1 "js-nth"
 leaf fn 2 "clojure.core"
 leaf fn 3 "values-equal"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f6-row-core-head?" ["x" "a" "b"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom ="]]] [16 :let "or__0'1" [17 :any "no-axiom ="] [18 :if [19 :var "or__0'1"] [20 :var "or__0'1"] [21 :any "no-axiom ="]]] [22 :const :other]] [23 :const :other]]] [24 :const :other]] [25 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f6-row-core-head?" ["x" "a" "b"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom ="]]] [16 :let "or__0'1" [17 :any "no-axiom ="] [18 :if [19 :var "or__0'1"] [20 :var "or__0'1"] [21 :any "no-axiom ="]]] [22 :const :false]] [23 :const :false]]] [24 :const :false]] [25 :const :false]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -15,8 +15,8 @@ leaf fn 8 "conj"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/w7i-is-el?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Join [:or :nil t3] t4 t4]] [:fn [[[:or :nil t0] t1 :none t2 [:or :nil t3]] t4]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w7i-scan-caps" ["ba" "k" "i" "pslot" "acc"] [1 :if [2 :any "no-axiom >="] [3 :var "acc"] [4 :let "ai" [5 :call "vs.jit-wasm/ir-nth" [6 :var "ba"] [7 :var "i"]] [8 :if [9 :call "vs.jit-wasm/w7i-is-el?" [10 :var "ai"] [11 :var "pslot"]] [12 :call "vs.jit-wasm/w7i-scan-caps" [13 :var "ba"] [14 :var "k"] [15 :any "no-axiom +"] [16 :var "pslot"] [17 :var "acc"]] [18 :call "vs.jit-wasm/w7i-scan-caps" [19 :var "ba"] [20 :var "k"] [21 :any "no-axiom +"] [22 :var "pslot"] [23 :call "vs.jit-wasm/-vconj" [24 :var "acc"] [25 :var "ai"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

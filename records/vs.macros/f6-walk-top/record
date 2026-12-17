@@ -23,8 +23,8 @@ inline vs.macros/-val-eq
 inline vs.macros/f6-on?
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/f6-walk-top" ["form"] [1 :if [2 :any "no-axiom not"] [3 :var "form"] [4 :if [5 :any "no-axiom not"] [6 :var "form"] [7 :let "h" [8 :call "vs.macros/-fnth" [9 :var "form"] [10 :const 0]] [11 :if [12 :let "or__0" [13 :call "vs.macros/f6-sym-named?" [14 :var "h"] [15 :const :other]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "and__0" [20 :any "no-axiom reader-symbol?"] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :call "vs.macros/-val-eq" [25 :any "no-axiom reader-symbol-ns"] [26 :const :other]] [27 :if [28 :var "and__1"] [29 :call "vs.macros/-val-eq" [30 :any "no-axiom reader-symbol-name"] [31 :const :other]] [32 :var "and__1"]]] [33 :var "and__0"]]]]] [34 :call "vs.macros/f6-classify" [35 :var "form"]] [36 :var "form"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

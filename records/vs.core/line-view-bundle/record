@@ -68,8 +68,8 @@ inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-find"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/line-view-bundle" [] [1 :let "b" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "q" [6 :any "no-axiom vs.core/line-view-qname"] [7 :let "names" [8 :any "vector-items"] [9 :let "types" [10 :any "vector-items"] [11 :let "sh" [12 :any "no-axiom vs.core/prog-h-type-shape!"] [13 :let "w" [14 :any "no-axiom vs.core/prog-h-type-claim!"] [15 :let "lay" [16 :any "no-axiom vs.core/prog--keyword--1"] [17 :any "op do"]]]]]]] [18 :var "b"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/line-view-bundle" [] [1 :let "b" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "q" [6 :any "no-axiom vs.core/line-view-qname"] [7 :let "names" [8 :op "vector" ["any" "any" "any" "any"] [9 :const :other] [10 :const :other] [11 :const :other] [12 :const :other]] [13 :let "types" [14 :op "vector" ["any" "any" "any" "any"] [15 :const 4] [16 :const 1] [17 :const 1] [18 :const 1]] [19 :let "sh" [20 :any "no-axiom vs.core/prog-h-type-shape!"] [21 :let "w" [22 :any "no-axiom vs.core/prog-h-type-claim!"] [23 :let "lay" [24 :any "no-axiom vs.core/prog--keyword--1"] [25 :let "_" [26 :any "no-axiom vs.core/rt-var-set!"] [27 :let "_'1" [28 :any "no-axiom vs.core/rt-var-set!"] [29 :let "_'2" [30 :any "no-axiom vs.core/rt-var-set!"] [31 :let "_'3" [32 :any "no-axiom vs.core/rt-var-set!"] [33 :let "_'4" [34 :any "no-axiom vs.core/rt-var-set!"] [35 :let "_'5" [36 :any "no-axiom vs.core/rt-var-set!"] [37 :let "_'6" [38 :any "no-axiom vs.core/rt-var-set!"] [39 :op "vector" ["any" "any" "any"] [40 :var "sh"] [41 :var "w"] [42 :var "lay"]]]]]]]]]]]]]]] [43 :var "b"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

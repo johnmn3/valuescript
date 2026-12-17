@@ -6,8 +6,8 @@ module fn fn.wasm sha256:3554bbc8e60029f6730e919fd2bd98c6ee043035ab18f2629ffcbb2
 leaf fn 0 "vs.core/rt-lng-bits"
 type 1 [:all [t0] [] [:fn [[t0 :long] t0]]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/-cid-byte" ["st" "b"] [1 :let "a0" [2 :any "no-axiom bit-xor"] [3 :let "a1" [4 :call "vs.jit-wasm/frame-slot-int" [5 :var "st"] [6 :const 1]] [7 :let "a2" [8 :call "vs.jit-wasm/frame-slot-int" [9 :var "st"] [10 :const 2]] [11 :let "a3" [12 :call "vs.jit-wasm/frame-slot-int" [13 :var "st"] [14 :const 3]] [15 :let "t0" [16 :any "no-axiom *"] [17 :let "t1" [18 :any "no-axiom +"] [19 :let "t2" [20 :any "no-axiom +"] [21 :let "t3" [22 :any "no-axiom +"] [23 :any "op do"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/-cid-byte" ["st" "b"] [1 :let "a0" [2 :any "no-axiom bit-xor"] [3 :let "a1" [4 :call "vs.jit-wasm/frame-slot-int" [5 :var "st"] [6 :const 1]] [7 :let "a2" [8 :call "vs.jit-wasm/frame-slot-int" [9 :var "st"] [10 :const 2]] [11 :let "a3" [12 :call "vs.jit-wasm/frame-slot-int" [13 :var "st"] [14 :const 3]] [15 :let "t0" [16 :any "no-axiom *"] [17 :let "t1" [18 :any "no-axiom +"] [19 :let "t2" [20 :any "no-axiom +"] [21 :let "t3" [22 :any "no-axiom +"] [23 :let "_" [24 :call "vs.jit-wasm/frame-set-slot-int" [25 :var "st"] [26 :const 0] [27 :any "no-axiom bit-and"]] [28 :let "_'1" [29 :call "vs.jit-wasm/frame-set-slot-int" [30 :var "st"] [31 :const 1] [32 :any "no-axiom bit-and"]] [33 :let "_'2" [34 :call "vs.jit-wasm/frame-set-slot-int" [35 :var "st"] [36 :const 2] [37 :any "no-axiom bit-and"]] [38 :let "_'3" [39 :call "vs.jit-wasm/frame-set-slot-int" [40 :var "st"] [41 :const 3] [42 :any "no-axiom bit-and"]] [43 :var "st"]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -38,9 +38,9 @@ leaf fn 31 "vs.core/prog--next"
 inline vs.core/prog-h-kv-map?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-reduced?
-type 1 [:fn [[[:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]] [:any :call-any] [:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+type 1 [:fn [[[:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]] [:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--reduce-kv" ["f" "init" "m"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :var "init"] [8 :if [9 :any "no-axiom vs.core/prog-h-pred-vec?"] [10 :let "it" [11 :any "no-axiom vs.core/rt-lix"] [12 :let "n" [13 :any "no-axiom vs.core/rt-hof-len"] [14 :loop [["hi" [15 :const 0]] ["lo" [16 :const 0]] ["acc" [17 :var "init"]]] [18 :if [19 :any "no-axiom <"] [20 :let "r" [21 :any "no-axiom vs.core/rt-call3"] [22 :if [23 :any "no-axiom vs.core/prog-h-reduced?"] [24 :any "no-axiom vs.core/frame-slot-offset"] [25 :recur [26 :if [27 :any "no-axiom <"] [28 :var "hi"] [29 :any "no-axiom +"]] [30 :if [31 :any "no-axiom <"] [32 :any "no-axiom +"] [33 :const 0]] [34 :var "r"]]]] [35 :var "acc"]]]]] [36 :if [37 :any "no-axiom vs.core/prog-h-kv-map?"] [38 :if [39 :any "no-axiom <"] [40 :var "init"] [41 :any "no-axiom vs.core/rt-map-reduce-kv"]] [42 :if [43 :any "no-axiom vs.core/flat-map?"] [44 :any "no-axiom vs.core/flat-map-reduce-kv"] [45 :loop [["s" [46 :any "no-axiom vs.core/prog--seq"]] ["acc'1" [47 :var "init"]]] [48 :if [49 :any "no-axiom vs.core/rt-nil?"] [50 :var "acc'1"] [51 :let "e" [52 :any "no-axiom vs.core/prog--first"] [53 :let "r'1" [54 :any "no-axiom vs.core/rt-call3"] [55 :if [56 :any "no-axiom vs.core/prog-h-reduced?"] [57 :any "no-axiom vs.core/frame-slot-offset"] [58 :recur [59 :any "no-axiom vs.core/prog--next"] [60 :var "r'1"]]]]]]]]]]] [61 :any "no-axiom vs.core/rt-call3"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

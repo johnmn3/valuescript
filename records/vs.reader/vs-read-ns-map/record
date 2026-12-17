@@ -21,8 +21,8 @@ leaf fn 14 "vs.reader/ns-map-key"
 leaf fn 15 "vs.reader/reader-accum-push"
 inline vs.reader/vs-read-map
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-read-ns-map" ["reader"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-read-ns-map" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.reader/reader-error!" [7 :var "reader"] [8 :const :other]] [9 :let "nsname" [10 :call "vs.reader/vs-read-ns-map-name" [11 :var "reader"]] [12 :let "_'1" [13 :call "vs.reader/vs-skip-whitespace" [14 :var "reader"]] [15 :if [16 :any "no-axiom not"] [17 :call "vs.reader/reader-error!" [18 :var "reader"] [19 :const :other]] [20 :let "m" [21 :call "vs.reader/vs-read-map" [22 :var "reader"]] [23 :let "n" [24 :any "no-axiom form-count"] [25 :call "vs.reader/__vs-makeMap" [26 :var "reader"] [27 :loop [["i" [28 :const 0]] ["a" [29 :call "vs.reader/reader-accum-new"]]] [30 :if [31 :any "no-axiom <"] [32 :recur [33 :any "no-axiom +"] [34 :call "vs.reader/reader-accum-push" [35 :call "vs.reader/reader-accum-push" [36 :var "a"] [37 :call "vs.reader/ns-map-key" [38 :any "no-axiom form-nth"] [39 :var "nsname"]]] [40 :any "no-axiom form-nth"]]] [41 :var "a"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

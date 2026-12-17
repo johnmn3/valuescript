@@ -22,8 +22,8 @@ type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t3 :lon
 typed 0 any,long,any,long>any fn$t0
 typed 1 any,double,any,double>any fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/wit-read-string" ["src" "i" "line" "col"] [1 :let "n" [2 :any "op interop-prop"] [3 :loop [["i'1" [4 :any "no-axiom +"]] ["line'1" [5 :var "line"]] ["col'1" [6 :any "no-axiom +"]] ["s" [7 :const :other]]] [8 :if [9 :let "and__0" [10 :any "no-axiom <"] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]] [15 :if [16 :let "and__0'1" [17 :any "no-axiom ="] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom <"] [21 :var "and__0'1"]]] [22 :let "s1" [23 :call "vs.analyzer/wit-step-char" [24 :var "src"] [25 :var "i'1"] [26 :var "line'1"] [27 :var "col'1"]] [28 :let "s2" [29 :call "vs.analyzer/wit-step-char" [30 :var "src"] [31 :any "no-axiom form-nth"] [32 :any "no-axiom form-nth"] [33 :any "no-axiom form-nth"]] [34 :recur [35 :any "no-axiom form-nth"] [36 :any "no-axiom form-nth"] [37 :any "no-axiom form-nth"] [38 :any "str of other than a text and a raw number"]]]] [39 :let "s1'1" [40 :call "vs.analyzer/wit-step-char" [41 :var "src"] [42 :var "i'1"] [43 :var "line'1"] [44 :var "col'1"]] [45 :recur [46 :any "no-axiom form-nth"] [47 :any "no-axiom form-nth"] [48 :any "no-axiom form-nth"] [49 :any "str of other than a text and a raw number"]]]] [50 :if [51 :any "no-axiom <"] [52 :call "vs.analyzer/accumulator-4" [53 :any "no-axiom +"] [54 :var "line'1"] [55 :any "no-axiom +"] [56 :var "s"]] [57 :call "vs.analyzer/accumulator-4" [58 :var "i'1"] [59 :var "line'1"] [60 :var "col'1"] [61 :var "s"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

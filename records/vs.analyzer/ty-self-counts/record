@@ -24,8 +24,8 @@ leaf fn 16 "reduce"
 leaf clo-fc4f77981957cbbf 0 "vs.analyzer/ty-self-counts"
 inline vs.analyzer/ty-node
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]] [:or :nil t0] t1 :none] :none]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-self-counts" ["n" "self-slot" "self-name" "acc"] [1 :let "m" [2 :call "vs.analyzer/ty-node" [3 :var "n"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :let "acc2" [8 :if [9 :any "no-axiom ="] [10 :let "h" [11 :call "vs.analyzer/ty-node" [12 :any "op interop-prop"]] [13 :if [14 :let "or__0" [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom some?"] [19 :any "no-axiom ="] [20 :const :other]] [21 :const :other]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom ="] [28 :const :other]]]] [29 :any "conj-receiver"] [30 :var "acc"]]] [31 :var "acc"]] [32 :any "no-axiom reduce"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-self-counts" ["n" "self-slot" "self-name" "acc"] [1 :let "m" [2 :call "vs.analyzer/ty-node" [3 :var "n"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :let "acc2" [8 :if [9 :any "no-axiom ="] [10 :let "h" [11 :call "vs.analyzer/ty-node" [12 :any "op interop-prop"]] [13 :if [14 :let "or__0" [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom some?"] [19 :any "no-axiom ="] [20 :const :false]] [21 :const :false]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom ="] [28 :const :false]]]] [29 :any "conj-receiver"] [30 :var "acc"]]] [31 :var "acc"]] [32 :any "no-axiom reduce"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

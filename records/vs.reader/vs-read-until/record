@@ -21,8 +21,8 @@ leaf fn 14 "js-nth"
 leaf fn 15 "vs.reader/reader-accum-push"
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.reader/eof-error!"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-read-until" ["reader" "closer"] [1 :let "cb" [2 :any "op interop"] [3 :loop [["items" [4 :call "vs.reader/reader-accum-new"]]] [5 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-read-until" ["reader" "closer"] [1 :let "cb" [2 :any "op interop"] [3 :loop [["items" [4 :call "vs.reader/reader-accum-new"]]] [5 :let "_" [6 :call "vs.reader/vs-skip-whitespace" [7 :var "reader"]] [8 :if [9 :call "vs.reader/cursor-at-end?" [10 :var "reader"]] [11 :call "vs.reader/eof-error!" [12 :var "reader"] [13 :var "closer"]] [14 :if [15 :any "no-axiom ="] [16 :let "_'1" [17 :call "vs.reader/cursor-advance-byte" [18 :var "reader"]] [19 :var "items"]] [20 :let "form" [21 :call "vs.reader/vs-read-form" [22 :var "reader"]] [23 :if [24 :call "vs.reader/eof-sentinel?" [25 :var "form"]] [26 :recur [27 :var "items"]] [28 :if [29 :call "vs.reader/skip-sentinel?" [30 :var "form"]] [31 :recur [32 :var "items"]] [33 :if [34 :call "vs.reader/splice-marker?" [35 :var "form"]] [36 :recur [37 :let "inner" [38 :call "vs.reader/splice-unwrap" [39 :var "form"]] [40 :loop [["i" [41 :const 0]] ["acc" [42 :var "items"]]] [43 :if [44 :any "no-axiom <"] [45 :recur [46 :any "no-axiom +"] [47 :call "vs.reader/reader-accum-push" [48 :var "acc"] [49 :any "no-axiom form-nth"]]] [50 :var "acc"]]]]] [51 :recur [52 :call "vs.reader/reader-accum-push" [53 :var "items"] [54 :var "form"]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

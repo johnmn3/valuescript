@@ -25,8 +25,8 @@ inline vs.analyzer/wit-token-text
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :string [:or :nil :string] :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/wit-expect" ["toks" "pos" "kind" "text" "fnm"] [1 :if [2 :call "vs.analyzer/wit-at?" [3 :var "toks"] [4 :var "pos"] [5 :var "kind"] [6 :var "text"]] [7 :any "no-axiom +"] [8 :let "t" [9 :call "vs.analyzer/wit-token" [10 :var "toks"] [11 :var "pos"]] [12 :call "vs.analyzer/wit-error" [13 :var "fnm"] [14 :var "t"] [15 :any "no-axiom str"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

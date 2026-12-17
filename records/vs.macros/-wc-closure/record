@@ -10,8 +10,8 @@ leaf fn 3 "vs.macros/-agg-defn-parts"
 inline vs.macros/-agg-sym?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-wc-closure" ["h" "cx"] [1 :if [2 :call "vs.macros/-agg-sym?" [3 :var "h"]] [4 :let "names" [5 :call "vs.macros/-fnth" [6 :var "cx"] [7 :const 1]] [8 :let "n" [9 :call "vs.form-runtime/formCount" [10 :var "names"]] [11 :let "nm" [12 :any "no-axiom reader-symbol-name"] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.macros/-val-eq" [19 :call "vs.macros/-fnth" [20 :var "names"] [21 :var "i"]] [22 :var "nm"]] [23 :call "vs.macros/-agg-defn-parts" [24 :call "vs.macros/-fnth" [25 :call "vs.macros/-fnth" [26 :var "cx"] [27 :const 2]] [28 :var "i"]]] [29 :recur [30 :any "no-axiom +"]]] [31 :const nil]]]]]] [32 :const nil]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

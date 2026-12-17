@@ -9,8 +9,8 @@ leaf fn 2 "identity"
 leaf fn 3 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/w5-rng-min
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join [:tuple :long t3] t6 t7] [:Join [:tuple :long t4] :nil t6] [:Join [:tuple :long t5] t7 t2] [:Join t3 t4 t5] [:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4] [:Seqable t0 t8] [:Seqable t1 t9]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-rng-band" ["a" "b"] [1 :let "pa" [2 :if [3 :any "no-axiom nil?"] [4 :const :other] [5 :any "no-axiom >="]] [6 :let "pb" [7 :if [8 :any "no-axiom nil?"] [9 :const :other] [10 :any "no-axiom >="]] [11 :if [12 :let "and__0" [13 :var "pa"] [14 :if [15 :var "and__0"] [16 :var "pb"] [17 :var "and__0"]]] [18 :any "vector-items"] [19 :if [20 :var "pa"] [21 :any "vector-items"] [22 :if [23 :var "pb"] [24 :any "vector-items"] [25 :const nil]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-rng-band" ["a" "b"] [1 :let "pa" [2 :if [3 :any "no-axiom nil?"] [4 :const :false] [5 :any "no-axiom >="]] [6 :let "pb" [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :any "no-axiom >="]] [11 :if [12 :let "and__0" [13 :var "pa"] [14 :if [15 :var "and__0"] [16 :var "pb"] [17 :var "and__0"]]] [18 :any "vector-items"] [19 :if [20 :var "pa"] [21 :any "vector-items"] [22 :if [23 :var "pb"] [24 :any "vector-items"] [25 :const nil]]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

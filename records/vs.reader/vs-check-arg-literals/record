@@ -19,8 +19,8 @@ leaf fn 12 "form-count"
 leaf fn 13 "js-nth"
 leaf fn 14 "vs.reader/vs-check-arg-literals"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :nil]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-check-arg-literals" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "n" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom >"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom ="] [16 :if [17 :var "and__2"] [18 :any "no-axiom not"] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "op throw"] [23 :const nil]]] [24 :if [25 :call "vs.reader/vs-anon-fn-form?" [26 :var "form"]] [27 :const nil] [28 :if [29 :any "no-axiom reader-array?"] [30 :let "n'1" [31 :any "no-axiom form-count"] [32 :loop [["i" [33 :const 0]]] [34 :if [35 :any "no-axiom <"] [36 :any "op do"] [37 :const nil]]]] [38 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-check-arg-literals" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "n" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom >"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom ="] [16 :if [17 :var "and__2"] [18 :any "no-axiom not"] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "op throw"] [23 :const nil]]] [24 :if [25 :call "vs.reader/vs-anon-fn-form?" [26 :var "form"]] [27 :const nil] [28 :if [29 :any "no-axiom reader-array?"] [30 :let "n'1" [31 :any "no-axiom form-count"] [32 :loop [["i" [33 :const 0]]] [34 :if [35 :any "no-axiom <"] [36 :let "_" [37 :call "vs.reader/vs-check-arg-literals" [38 :any "no-axiom form-nth"]] [39 :recur [40 :any "no-axiom inc"]]] [41 :const nil]]]] [42 :const nil]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

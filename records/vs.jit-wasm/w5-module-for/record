@@ -25,8 +25,8 @@ leaf fn 18 "\x02:emitted"
 inline vs.jit-wasm/w5-code-begin
 inline vs.jit-wasm/w5-form-result-byte
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-module-for" ["mb" "node"] [1 :let "result-byte" [2 :call "vs.jit-wasm/w5-form-result-byte" [3 :var "node"]] [4 :let "local-bytes" [5 :call "vs.jit-wasm/w5-local-bytes" [6 :var "node"]] [7 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-module-for" ["mb" "node"] [1 :let "result-byte" [2 :call "vs.jit-wasm/w5-form-result-byte" [3 :var "node"]] [4 :let "local-bytes" [5 :call "vs.jit-wasm/w5-local-bytes" [6 :var "node"]] [7 :let "_" [8 :call "vs.jit.wasm-builder/header" [9 :var "mb"]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/type-section-void" [12 :var "mb"] [13 :var "result-byte"]] [14 :let "_'2" [15 :call "vs.jit.wasm-builder/func-section-one" [16 :var "mb"]] [17 :let "_'3" [18 :call "vs.jit.wasm-builder/export-section-entry" [19 :var "mb"]] [20 :let "_'4" [21 :let "positions" [22 :call "vs.jit-wasm/w5-code-begin" [23 :var "mb"] [24 :var "local-bytes"]] [25 :let "_'5" [26 :call "vs.jit-wasm/emit-ir-node" [27 :var "mb"] [28 :var "node"]] [29 :call "vs.jit.wasm-builder/code-end" [30 :var "mb"] [31 :var "positions"]]]] [32 :const :kw]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -18,8 +18,8 @@ leaf fn 11 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-w6k-emit-lo
 inline vs.wasm.backend/w6k-s
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-node-p" ["cx"] [1 :let "s" [2 :call "vs.wasm.backend/w6k-s" [3 :var "cx"]] [4 :call "vs.compiler-utils/dsl-list3" [5 :any "op quote"] [6 :call "vs.compiler-utils/dsl-list3" [7 :any "op quote"] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :var "s"] [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.wasm.backend/d-w6k-emit-lo" [14 :var "cx"]] [15 :const 24]]] [16 :const 78]] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :var "s"] [20 :const 65]]]]]
 cost none :callee 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

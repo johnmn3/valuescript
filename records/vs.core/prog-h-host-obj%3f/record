@@ -20,8 +20,8 @@ leaf fn 13 "clojure.core/Delay"
 leaf fn 14 "values-equal"
 inline vs.core/prog--string?--1
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-host-obj?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-map?"] [3 :if [4 :any "no-axiom vs.core/rt-sorted?"] [5 :const :other] [6 :if [7 :any "no-axiom vs.core/rt-set?"] [8 :const :other] [9 :let "t" [10 :any "no-axiom vs.core/-c2-get3"] [11 :if [12 :any "no-axiom vs.core/prog--string?--1"] [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :const :other] [16 :any "no-axiom ="]] [17 :const :other]]]]] [18 :const :other]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-host-obj?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :if [8 :any "no-axiom vs.core/rt-set?"] [9 :const :false] [10 :let "t" [11 :any "no-axiom vs.core/-c2-get3"] [12 :if [13 :any "no-axiom vs.core/prog--string?--1"] [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :const :true] [17 :any "no-axiom ="]] [18 :const :false]]]]] [19 :const :false]]]
+cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

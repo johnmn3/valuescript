@@ -13,8 +13,8 @@ inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-name
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2] [:Join t3 :long :long]] [:fn [[t0 t1 t2 t3] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/import-table" ["mb" "mod-bytes" "field-bytes" "min"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/import-table" ["mb" "mod-bytes" "field-bytes" "min"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-name" [3 :var "mb"] [4 :var "mod-bytes"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/wasm-buffer-name" [7 :var "mb"] [8 :var "field-bytes"]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/wasm-buffer-byte" [11 :var "mb"] [12 :const 1]] [13 :let "_'3" [14 :call "vs.jit.wasm-builder/wasm-buffer-byte" [15 :var "mb"] [16 :const 112]] [17 :let "_'4" [18 :call "vs.jit.wasm-builder/wasm-buffer-byte" [19 :var "mb"] [20 :const 0]] [21 :let "_'5" [22 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [23 :var "mb"] [24 :var "min"]] [25 :const :kw]]]]]]]]
+cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

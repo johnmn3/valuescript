@@ -11,8 +11,8 @@ leaf fn 4 "values-equal"
 leaf fn 5 "vs.core"
 leaf fn 6 "cljs.core"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ua-hn" ["f"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :other]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :if [9 :any "no-axiom reader-symbol?"] [10 :let "q" [11 :any "no-axiom reader-symbol-ns"] [12 :if [13 :if [14 :any "no-axiom nil?"] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :any "no-axiom ="]]]] [23 :any "no-axiom reader-symbol-name"] [24 :const nil]]] [25 :const nil]]] [26 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ua-hn" ["f"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :if [9 :any "no-axiom reader-symbol?"] [10 :let "q" [11 :any "no-axiom reader-symbol-ns"] [12 :if [13 :if [14 :any "no-axiom nil?"] [15 :const :true] [16 :if [17 :any "no-axiom ="] [18 :const :true] [19 :if [20 :any "no-axiom ="] [21 :const :true] [22 :any "no-axiom ="]]]] [23 :any "no-axiom reader-symbol-name"] [24 :const nil]]] [25 :const nil]]] [26 :const nil]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

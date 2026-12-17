@@ -14,8 +14,8 @@ leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-core-ns-name?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f6-direct-head" ["x"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom >"] [7 :var "and__0"]]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :any "no-axiom reader-symbol?"] [12 :call "vs.analyzer/make-vector" [13 :call "vs.analyzer/accumulator-2" [14 :any "no-axiom reader-symbol-name"] [15 :let "n" [16 :any "no-axiom reader-symbol-ns"] [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.analyzer/f1-core-ns-name?" [23 :var "n"]]]]]]] [24 :call "vs.analyzer/make-vector" [25 :call "vs.analyzer/accumulator-2" [26 :const nil] [27 :const :other]]]]] [28 :call "vs.analyzer/make-vector" [29 :call "vs.analyzer/accumulator-2" [30 :const nil] [31 :const :other]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f6-direct-head" ["x"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom >"] [7 :var "and__0"]]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :any "no-axiom reader-symbol?"] [12 :call "vs.analyzer/make-vector" [13 :call "vs.analyzer/accumulator-2" [14 :any "no-axiom reader-symbol-name"] [15 :let "n" [16 :any "no-axiom reader-symbol-ns"] [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.analyzer/f1-core-ns-name?" [23 :var "n"]]]]]]] [24 :call "vs.analyzer/make-vector" [25 :call "vs.analyzer/accumulator-2" [26 :const nil] [27 :const :false]]]]] [28 :call "vs.analyzer/make-vector" [29 :call "vs.analyzer/accumulator-2" [30 :const nil] [31 :const :false]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

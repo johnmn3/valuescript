@@ -10,8 +10,8 @@ leaf fn 3 "less-or-equal"
 leaf fn 4 "vs.reader/cursor-advance-byte"
 leaf fn 5 "vs.reader/cursor-slice"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/cursor-slice"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-scan-hexdigits" ["reader"] [1 :let "start" [2 :call "vs.reader/cursor-pos" [3 :var "reader"]] [4 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-scan-hexdigits" ["reader"] [1 :let "start" [2 :call "vs.reader/cursor-pos" [3 :var "reader"]] [4 :let "_" [5 :loop [] [6 :let "b" [7 :call "vs.reader/cursor-peek-byte" [8 :var "reader"]] [9 :if [10 :let "or__0" [11 :let "and__0" [12 :any "no-axiom >="] [13 :if [14 :var "and__0"] [15 :any "no-axiom <="] [16 :var "and__0"]]] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "or__1" [21 :let "and__0'1" [22 :any "no-axiom >="] [23 :if [24 :var "and__0'1"] [25 :any "no-axiom <="] [26 :var "and__0'1"]]] [27 :if [28 :var "or__1"] [29 :var "or__1"] [30 :let "and__0'2" [31 :any "no-axiom >="] [32 :if [33 :var "and__0'2"] [34 :any "no-axiom <="] [35 :var "and__0'2"]]]]]]] [36 :let "_'1" [37 :call "vs.reader/cursor-advance-byte" [38 :var "reader"]] [39 :recur]] [40 :const nil]]]] [41 :call "vs.reader/cursor-slice" [42 :var "reader"] [43 :var "start"] [44 :call "vs.reader/cursor-pos" [45 :var "reader"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

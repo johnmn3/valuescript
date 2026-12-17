@@ -8,8 +8,8 @@ leaf fn 1 "tag"
 leaf fn 2 "vs.reader/reader-accum-push"
 leaf fn 3 "vs.reader/__vs-makeMap"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/__vs-makeMap"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.reader/meta-tag" ["tag"] [1 :call "vs.reader/__vs-makeMap" [2 :const nil] [3 :call "vs.reader/reader-accum-push" [4 :call "vs.reader/reader-accum-push" [5 :call "vs.reader/reader-accum-new"] [6 :any "no-axiom reader-keyword"]] [7 :var "tag"]]]]
 cost none :callee 5
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

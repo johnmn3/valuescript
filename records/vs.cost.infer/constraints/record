@@ -46,9 +46,9 @@ leaf clo-1c8be7ed9e826544 1 "get"
 leaf clo-b0270718b183105b 0 "\x02:rows"
 leaf clo-b0270718b183105b 1 "get"
 inline vs.cost.infer/v-from
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t1 [:map [:any :union-width] [:any :union-width]] t4] [:Seqable t0 t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/constraints" ["cir" "table" "callees" "dom"] [1 :let "table'1" [2 :let "or__0" [3 :var "table"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op var"]]] [8 :let "cd" [9 :any "no-axiom vs.core/rt-kvmap-own"] [10 :let "bl" [11 :call "vs.cost.infer/pass" [12 :any "no-axiom nth"] [13 :var "cir"] [14 :var "table'1"] [15 :var "cd"]] [16 :let "more" [17 :if [18 :any "no-axiom get"] [19 :op "vector" []] [20 :call "vs.cost.infer/v-keep" [21 :fn []] [22 :call "vs.cost.infer/v-from" [23 :any "op var"] [24 :const 1]]]] [25 :if [26 :any "no-axiom get"] [27 :var "bl"] [28 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t0 t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/constraints" ["cir" "table" "callees" "dom"] [1 :let "table'1" [2 :let "or__0" [3 :var "table"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op var"]]] [8 :let "cd" [9 :any "map-items"] [10 :let "bl" [11 :call "vs.cost.infer/pass" [12 :any "dom nth"] [13 :var "cir"] [14 :var "table'1"] [15 :var "cd"]] [16 :let "more" [17 :if [18 :any "dom get"] [19 :op "vector" []] [20 :call "vs.cost.infer/v-keep" [21 :fn []] [22 :call "vs.cost.infer/v-from" [23 :any "op var"] [24 :const 1]]]] [25 :if [26 :any "dom get"] [27 :var "bl"] [28 :any "map-items"]]]]]]]
 cost none :any 7
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

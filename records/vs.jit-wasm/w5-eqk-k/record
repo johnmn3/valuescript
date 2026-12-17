@@ -21,8 +21,8 @@ inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-eqk-k" ["test"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "test"] [4 :const 0]] [5 :let "a1" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 1]] [9 :let "k?" [10 :fn []] [11 :if [12 :any "op call"] [13 :const 1] [14 :if [15 :any "op call"] [16 :const 0] [17 :const -1]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-eqk-k" ["test"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "test"] [4 :const 0]] [5 :let "a1" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 1]] [9 :let "k?" [10 :fn []] [11 :if [12 :let "a" [13 :var "a1"] [14 :if [15 :call "vs.jit-wasm/w5-lit-i32?" [16 :var "a"]] [17 :let "v" [18 :call "vs.jit-wasm/ir-lit-int" [19 :var "a"]] [20 :let "and__0" [21 :any "no-axiom >="] [22 :if [23 :var "and__0"] [24 :any "no-axiom <="] [25 :var "and__0"]]]] [26 :const :false]]] [27 :const 1] [28 :if [29 :let "a'1" [30 :var "a0"] [31 :if [32 :call "vs.jit-wasm/w5-lit-i32?" [33 :var "a'1"]] [34 :let "v'1" [35 :call "vs.jit-wasm/ir-lit-int" [36 :var "a'1"]] [37 :let "and__0'1" [38 :any "no-axiom >="] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom <="] [42 :var "and__0'1"]]]] [43 :const :false]]] [44 :const 0] [45 :const -1]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

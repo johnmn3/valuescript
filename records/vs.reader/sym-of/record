@@ -5,8 +5,8 @@ span sha256:fdf8779f5c087e05d3768996c22fa21664f96559ecfc94861502efb6337949c8 45
 module fn fn.wasm sha256:9d5cf75369dca4b0d796237587f7a48b8e1dcc8c18d6c02805ee091705a5269c 356 kind=1
 leaf fn 0 "vs.reader/reader-symbol"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/reader-symbol"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.reader/sym-of" ["nm" "ns"] [1 :call "vs.reader/reader-symbol" [2 :var "nm"] [3 :var "ns"]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

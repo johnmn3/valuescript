@@ -9,8 +9,8 @@ leaf fn 2 "vs.analyzer/map-set"
 leaf fn 3 "vs.analyzer/host-map-has"
 leaf fn 4 "pure"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/purity-cache-name" ["cache" "name-sym"] [1 :let "meta" [2 :call "vs.analyzer/reader-symbol-meta" [3 :var "name-sym"]] [4 :let "nm" [5 :any "no-axiom reader-symbol-name"] [6 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/purity-cache-name" ["cache" "name-sym"] [1 :let "meta" [2 :call "vs.analyzer/reader-symbol-meta" [3 :var "name-sym"]] [4 :let "nm" [5 :any "no-axiom reader-symbol-name"] [6 :let "_" [7 :if [8 :let "and__0" [9 :var "meta"] [10 :if [11 :var "and__0"] [12 :any "op interop-prop"] [13 :var "and__0"]]] [14 :call "vs.analyzer/map-set" [15 :var "cache"] [16 :var "nm"] [17 :const :other]] [18 :if [19 :any "no-axiom not"] [20 :call "vs.analyzer/map-set" [21 :var "cache"] [22 :var "nm"] [23 :const :other]] [24 :const nil]]] [25 :const nil]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

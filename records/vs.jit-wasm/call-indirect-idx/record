@@ -11,9 +11,9 @@ leaf fn 4 "_slotFnEnv"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 leaf fn 6 "_funcrefParamSlots"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-set-has"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/call-indirect-idx" ["mb" "node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "slot" [8 :call "vs.jit-wasm/ir-get" [9 :var "f"] [10 :const :other]] [11 :let "v" [12 :call "vs.jit.wasm-builder/wasm-buffer-map-get-or" [13 :any "op interop-prop"] [14 :var "slot"] [15 :const -1]] [16 :if [17 :any "no-axiom >="] [18 :var "v"] [19 :if [20 :call "vs.jit.wasm-builder/wasm-buffer-set-has" [21 :any "op interop-prop"] [22 :var "slot"]] [23 :const -2] [24 :const -1]]]]] [25 :const -1]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

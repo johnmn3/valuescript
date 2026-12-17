@@ -13,9 +13,9 @@ leaf fn 6 "vs.analyzer-scope/nsc-name"
 leaf fn 7 "/"
 leaf fn 8 "str"
 leaf fn 9 "reset!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-analyze" ["form" "scope" "ns" "opts"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :if [5 :any "no-axiom form-list?"] [6 :any "no-axiom nil?"] [7 :const :other]] [8 :const :other]] [9 :let "tn" [10 :call "vs.analyzer/f1-top-name" [11 :var "form"]] [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/vs-analyze-root" [15 :var "form"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"]] [19 :any "op do"]]] [20 :call "vs.analyzer/vs-analyze-root" [21 :var "form"] [22 :var "scope"] [23 :var "ns"] [24 :var "opts"]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-analyze" ["form" "scope" "ns" "opts"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :if [5 :any "no-axiom form-list?"] [6 :any "no-axiom nil?"] [7 :const :false]] [8 :const :false]] [9 :let "tn" [10 :call "vs.analyzer/f1-top-name" [11 :var "form"]] [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/vs-analyze-root" [15 :var "form"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"]] [19 :let "_" [20 :any "dom reset!"] [21 :let "r" [22 :call "vs.analyzer/vs-analyze-root" [23 :var "form"] [24 :var "scope"] [25 :var "ns"] [26 :var "opts"]] [27 :let "_'1" [28 :any "dom reset!"] [29 :var "r"]]]]]] [30 :call "vs.analyzer/vs-analyze-root" [31 :var "form"] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

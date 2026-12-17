@@ -26,8 +26,8 @@ leaf fn 19 "vs.analyzer/eo-settle!"
 inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Get t0 [:key :classes] [:or :nil t2]] [:Get t0 [:key :locals] [:or :nil t5]] [:Get t0 [:key :ns] [:or :nil t6]] [:Get t2 t3 t4] [:Join :nil t4 [:or :nil t7]] [:Join [:tuple] t8 t1] [:Join t5 [:vec [:any [:no-summary "form-nth"]]] t8] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-form-in-env" ["form" "env"] [1 :let "e" [2 :call "vs.analyzer/eo-env-frame!" [3 :var "env"]] [4 :let "ns" [5 :any "no-axiom get"] [6 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-form-in-env" ["form" "env"] [1 :let "e" [2 :call "vs.analyzer/eo-env-frame!" [3 :var "env"]] [4 :let "ns" [5 :any "dom get"] [6 :let "_" [7 :any "dom reset!"] [8 :let "_'1" [9 :any "dom reset!"] [10 :let "_'2" [11 :any "dom reset!"] [12 :let "res" [13 :if [14 :call "vs.analyzer/eo-fn-lit?" [15 :var "form"] [16 :var "e"]] [17 :let "_'3" [18 :any "no-axiom vs.core/rt-drop-own"] [19 :call "vs.analyzer/eo-inline-fn" [20 :var "form"] [21 :const nil] [22 :const nil] [23 :var "e"]]] [24 :call "vs.analyzer/eo-walk" [25 :var "form"] [26 :var "e"]]] [27 :let "_'4" [28 :call "vs.analyzer/eo-settle!"] [29 :var "res"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

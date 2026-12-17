@@ -14,8 +14,8 @@ leaf fn 7 "vs.core/rt-num?"
 leaf fn 8 "vs.core/rt-nkind"
 inline vs.core/prog--quot--2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-xfc-take" ["r"] [1 :let "ns" [2 :any "no-axiom vs.core/prog--quot--2"] [3 :loop [["k" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom ="] [9 :let "n" [10 :any "no-axiom vs.core/rt-seqat"] [11 :if [12 :if [13 :any "no-axiom vs.core/rt-num?"] [14 :any "no-axiom ="] [15 :const :other]] [16 :if [17 :any "no-axiom <"] [18 :const 0] [19 :var "n"]] [20 :const -2]]] [21 :recur [22 :any "no-axiom +"]]] [23 :const -1]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-xfc-take" ["r"] [1 :let "ns" [2 :any "no-axiom vs.core/prog--quot--2"] [3 :loop [["k" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom ="] [9 :let "n" [10 :any "no-axiom vs.core/rt-seqat"] [11 :if [12 :if [13 :any "no-axiom vs.core/rt-num?"] [14 :any "no-axiom ="] [15 :const :false]] [16 :if [17 :any "no-axiom <"] [18 :const 0] [19 :var "n"]] [20 :const -2]]] [21 :recur [22 :any "no-axiom +"]]] [23 :const -1]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

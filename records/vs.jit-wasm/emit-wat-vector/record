@@ -12,8 +12,8 @@ leaf fn 5 "\x02:emitted"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/emit-wat-vector" ["mb" "node" "pos"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/emit-wat-vector" ["mb" "node" "pos"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-call" [3 :var "mb"] [4 :const 0]] [5 :let "_'1" [6 :let "n" [7 :call "vs.jit-wasm/ir-vec-count" [8 :var "node"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "_'2" [14 :call "vs.jit-wasm/w2-emit-elem" [15 :var "mb"] [16 :call "vs.jit-wasm/vec-item" [17 :var "node"] [18 :var "i"]]] [19 :let "_'3" [20 :call "vs.jit.wasm-builder/wasm-buffer-call" [21 :var "mb"] [22 :const 1]] [23 :recur [24 :any "no-axiom inc"]]]] [25 :const nil]]]] [26 :const :kw]]]]
+cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-stringlit-pred
 source src/vs/jit_wasm.vs
 span sha256:1d960fbd6f53acef280761b0ea0f8c6faa29cf93fb6375446781895b35be2d07 1917
-module fn fn.wasm sha256:b3c17c4147ae2a5b8ca2452683268bab2ec0e5658ee79440838615edbd4f8f38 1332 kind=1
+module fn fn.wasm sha256:739aaa7439ef87340af537d2fb9a929c2f053b7524141a8c91b76fd0022f7b8e 1301 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"
 leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
@@ -23,9 +23,8 @@ leaf fn 16 "vs.jit-wasm/boxbool-fi"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 18 "vs.jit-wasm/w6-mt-host"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :long]]]
-typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-stringlit-pred" ["mb" "operand" "env"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-stringlit-pred" ["mb" "operand" "env"] [1 :let "_" [2 :call "vs.jit-wasm/w6-emit-host-operand" [3 :var "mb"] [4 :var "operand"] [5 :var "env"]] [6 :let "_'1" [7 :call "vs.jit.wasm-builder/memory-size" [8 :var "mb"]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/i32-const-int" [11 :var "mb"] [12 :const 65536]] [13 :let "_'3" [14 :call "vs.jit.wasm-builder/i32-mul" [15 :var "mb"]] [16 :let "_'4" [17 :call "vs.jit.wasm-builder/i32-ge-u" [18 :var "mb"]] [19 :let "_'5" [20 :call "vs.jit.wasm-builder/if-result-i32" [21 :var "mb"]] [22 :let "_'6" [23 :call "vs.jit.wasm-builder/i32-const" [24 :var "mb"] [25 :const 0]] [26 :let "_'7" [27 :call "vs.jit.wasm-builder/wasm-buffer-else" [28 :var "mb"]] [29 :let "_'8" [30 :call "vs.jit-wasm/w6-emit-host-operand" [31 :var "mb"] [32 :var "operand"] [33 :var "env"]] [34 :let "_'9" [35 :call "vs.jit.wasm-builder/i32-load" [36 :var "mb"] [37 :const 2] [38 :const 0]] [39 :let "_'10" [40 :call "vs.jit.wasm-builder/i32-const" [41 :var "mb"] [42 :const -1684234958]] [43 :let "_'11" [44 :call "vs.jit.wasm-builder/i32-eq" [45 :var "mb"]] [46 :let "_'12" [47 :call "vs.jit-wasm/w6-emit-host-operand" [48 :var "mb"] [49 :var "operand"] [50 :var "env"]] [51 :let "_'13" [52 :call "vs.jit.wasm-builder/i32-load" [53 :var "mb"] [54 :const 2] [55 :const 16]] [56 :let "_'14" [57 :call "vs.jit.wasm-builder/i32-const" [58 :var "mb"] [59 :const 1]] [60 :let "_'15" [61 :call "vs.jit.wasm-builder/i32-gt-s" [62 :var "mb"]] [63 :let "_'16" [64 :call "vs.jit-wasm/w6-emit-host-operand" [65 :var "mb"] [66 :var "operand"] [67 :var "env"]] [68 :let "_'17" [69 :call "vs.jit.wasm-builder/i32-load8-u" [70 :var "mb"] [71 :const 0] [72 :const 24]] [73 :let "_'18" [74 :call "vs.jit.wasm-builder/i32-const" [75 :var "mb"] [76 :const 1]] [77 :let "_'19" [78 :call "vs.jit.wasm-builder/i32-eq" [79 :var "mb"]] [80 :let "_'20" [81 :call "vs.jit.wasm-builder/i32-and" [82 :var "mb"]] [83 :let "_'21" [84 :call "vs.jit-wasm/w6-emit-host-operand" [85 :var "mb"] [86 :var "operand"] [87 :var "env"]] [88 :let "_'22" [89 :call "vs.jit.wasm-builder/i32-load" [90 :var "mb"] [91 :const 2] [92 :const 20]] [93 :let "_'23" [94 :call "vs.jit.wasm-builder/i32-const" [95 :var "mb"] [96 :const 1415050245]] [97 :let "_'24" [98 :call "vs.jit.wasm-builder/i32-ne" [99 :var "mb"]] [100 :let "_'25" [101 :call "vs.jit.wasm-builder/i32-and" [102 :var "mb"]] [103 :let "_'26" [104 :call "vs.jit.wasm-builder/i32-eqz" [105 :var "mb"]] [106 :let "_'27" [107 :call "vs.jit.wasm-builder/i32-and" [108 :var "mb"]] [109 :let "_'28" [110 :call "vs.jit.wasm-builder/wasm-buffer-end" [111 :var "mb"]] [112 :let "_'29" [113 :call "vs.jit.wasm-builder/wasm-buffer-call" [114 :var "mb"] [115 :call "vs.jit-wasm/boxbool-fi" [116 :var "mb"]]] [117 :call "vs.jit-wasm/w6-mt-host"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

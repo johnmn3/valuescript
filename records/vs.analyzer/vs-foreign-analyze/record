@@ -20,9 +20,9 @@ leaf fn 13 "str"
 leaf fn 14 "reset!"
 leaf fn 15 "vs.analyzer/accumulator-push"
 inline vs.analyzer/vs-analyze
-type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-foreign-analyze" ["acc" "wm" "fb" "scope" "opts"] [1 :let "mctx" [2 :call "vs.analyzer-scope/nsc-new" [3 :call "vs.analyzer-scope/nsmod-ns" [4 :var "wm"]]] [5 :let "forms" [6 :any "no-axiom form-nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :any "op do"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/nsmod-at"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1]] :nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-foreign-analyze" ["acc" "wm" "fb" "scope" "opts"] [1 :let "mctx" [2 :call "vs.analyzer-scope/nsc-new" [3 :call "vs.analyzer-scope/nsmod-ns" [4 :var "wm"]]] [5 :let "forms" [6 :any "no-axiom form-nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "_" [10 :call "vs.analyzer-scope/nsmod-set-bound!" [11 :var "wm"] [12 :any "no-axiom form-nth"]] [13 :let "_'1" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :let "_'2" [19 :call "vs.analyzer/accumulator-push" [20 :var "acc"] [21 :call "vs.analyzer/vs-analyze" [22 :any "no-axiom form-nth"] [23 :var "scope"] [24 :var "mctx"] [25 :var "opts"]]] [26 :recur [27 :any "no-axiom +"]]] [28 :const nil]]] [29 :const nil]]]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

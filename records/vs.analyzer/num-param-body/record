@@ -15,8 +15,8 @@ leaf fn 8 "vs.analyzer/make-vector"
 leaf fn 9 "vs.analyzer/__vs-jsConcat"
 leaf fn 10 "vs.analyzer/accumulator-1"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/num-param-body" ["convs" "names" "eff"] [1 :if [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :const :other] [7 :if [8 :any "no-axiom js-nth"] [9 :const :other] [10 :recur [11 :any "no-axiom +"]]]]] [12 :let "binds" [13 :call "vs.analyzer/reader-accum-new"] [14 :any "op do"]] [15 :var "eff"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/num-param-body" ["convs" "names" "eff"] [1 :if [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :const :false] [7 :if [8 :any "no-axiom js-nth"] [9 :const :true] [10 :recur [11 :any "no-axiom +"]]]]] [12 :let "binds" [13 :call "vs.analyzer/reader-accum-new"] [14 :let "_" [15 :loop [["i'1" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "_'1" [20 :let "c" [21 :any "no-axiom js-nth"] [22 :let "nm" [23 :call "vs.analyzer/reader-symbol" [24 :any "no-axiom js-nth"]] [25 :let "_'2" [26 :call "vs.analyzer/accumulator-push" [27 :var "binds"] [28 :var "nm"]] [29 :call "vs.analyzer/accumulator-push" [30 :var "binds"] [31 :if [32 :var "c"] [33 :call "vs.analyzer/make-list" [34 :call "vs.analyzer/accumulator-2" [35 :call "vs.analyzer/reader-symbol" [36 :var "c"]] [37 :var "nm"]]] [38 :var "nm"]]]]]] [39 :recur [40 :any "no-axiom +"]]] [41 :const nil]]] [42 :call "vs.analyzer/accumulator-1" [43 :call "vs.analyzer/make-list" [44 :call "vs.analyzer/__vs-jsConcat" [45 :call "vs.analyzer/accumulator-2" [46 :call "vs.analyzer/reader-symbol" [47 :const :other]] [48 :call "vs.analyzer/make-vector" [49 :var "binds"]]] [50 :var "eff"]]]]]] [51 :var "eff"]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

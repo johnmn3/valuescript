@@ -12,8 +12,8 @@ leaf fn 5 ":Call"
 leaf fn 6 "values-equal"
 leaf fn 7 "conj"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t1 t2 t3] [:Counted t4] [:Get t0 [:key :lz] [:or :nil t7]] [:Get t0 [:key :preds] t8] [:Get t5 :long t6] [:Join :nil t9 [:or :nil t5]] [:Join [:tuple] t10 t1] [:Join t3 t1 t10] [:Join t8 t9 t4] [:Seqable t11 t2] [:Seqable t4 t11] [:Seqable t7 t9]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-cs-calls" ["cs"] [1 :let "lz" [2 :any "no-axiom get"] [3 :let "ps" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom get"] [7 :any "no-axiom nth"]] [8 :let "dead" [9 :if [10 :any "no-axiom nil?"] [11 :const nil] [12 :any "no-axiom nth"]] [13 :loop [["i" [14 :const 0]] ["a" [15 :op "vector" []]]] [16 :if [17 :any "no-axiom <"] [18 :let "p" [19 :any "no-axiom nth"] [20 :recur [21 :any "no-axiom +"] [22 :if [23 :if [24 :any "no-axiom ="] [25 :if [26 :any "no-axiom nil?"] [27 :const :other] [28 :any "no-axiom nil?"]] [29 :const :other]] [30 :any "conj-receiver"] [31 :var "a"]]]] [32 :var "a"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-cs-calls" ["cs"] [1 :let "lz" [2 :any "dom get"] [3 :let "ps" [4 :if [5 :any "no-axiom nil?"] [6 :any "dom get"] [7 :any "dom nth"]] [8 :let "dead" [9 :if [10 :any "no-axiom nil?"] [11 :const nil] [12 :any "dom nth"]] [13 :loop [["i" [14 :const 0]] ["a" [15 :op "vector" []]]] [16 :if [17 :any "no-axiom <"] [18 :let "p" [19 :any "dom nth"] [20 :recur [21 :any "no-axiom +"] [22 :if [23 :if [24 :any "no-axiom ="] [25 :if [26 :any "no-axiom nil?"] [27 :const :true] [28 :any "no-axiom nil?"]] [29 :const :false]] [30 :any "conj-receiver"] [31 :var "a"]]]] [32 :var "a"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

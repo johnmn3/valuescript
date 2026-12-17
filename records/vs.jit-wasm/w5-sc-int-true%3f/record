@@ -6,8 +6,8 @@ module fn fn.wasm sha256:e90cab3bf359ddccd4b8f2c769a91b91f8e7e2a75d360c6ce5c0ce4
 leaf fn 0 "vs.jit-wasm/w5-rung-test?"
 leaf fn 1 "vs.jit-wasm/w5-rung-intfold?"
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-sc-int-true?" ["test" "env"] [1 :let "and__0" [2 :call "vs.jit-wasm/w5-rung-test?" [3 :var "test"] [4 :var "env"]] [5 :if [6 :var "and__0"] [7 :call "vs.jit-wasm/w5-rung-intfold?" [8 :var "test"] [9 :var "env"]] [10 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -15,9 +15,9 @@ leaf fn 8 "greater-or-equal"
 leaf fn 9 "vs.jit-wasm/w5-typed-park"
 leaf fn 10 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/w5-typed-calls-of
-type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil [:tuple [:any [:no-instance :Seqable "[:tuple :long [:any :ambiguous]]"]] [:any :ambiguous]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-typed-site" ["mb" "node" "env"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "m" [5 :call "vs.jit-wasm/w5-typed-sig" [6 :var "node"] [7 :var "env"]] [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :let "s" [12 :any "no-axiom nth"] [13 :let "fi" [14 :call "vs.jit-wasm/w5-typed-call-fi" [15 :var "mb"] [16 :var "s"]] [17 :if [18 :let "and__0" [19 :any "no-axiom >="] [20 :if [21 :var "and__0"] [22 :any "no-axiom >="] [23 :var "and__0"]]] [24 :any "vector-items"] [25 :const nil]]]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil [:tuple [:any [:no-instance :Seqable "[:tuple :long [:any [:no-summary \"vs.analyzer/ty-typed-sigs\"]]]"]] [:any :ambiguous]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-typed-site" ["mb" "node" "env"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "m" [5 :call "vs.jit-wasm/w5-typed-sig" [6 :var "node"] [7 :var "env"]] [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :let "s" [12 :any "dom nth"] [13 :let "fi" [14 :call "vs.jit-wasm/w5-typed-call-fi" [15 :var "mb"] [16 :var "s"]] [17 :if [18 :let "and__0" [19 :any "no-axiom >="] [20 :if [21 :var "and__0"] [22 :any "no-axiom >="] [23 :var "and__0"]]] [24 :op "vector" ["any" "any"] [25 :var "s"] [26 :var "fi"]] [27 :const nil]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

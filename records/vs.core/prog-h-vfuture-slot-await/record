@@ -5,7 +5,7 @@ span sha256:a939990c0b80916f72cfe4b9ed9144671e767d91760eb6020a16dbdfcdaeba68 53
 module fn fn.wasm sha256:3dac57cd4929474e21a4fef75ad681064c9f2fcb0374b7e46191a386a6f76c84 343 kind=1
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog-h-vfuture-slot-await" ["slot" "timeout-ms"] [1 :const -1]]
 cost lp c.1 0
 cost lp b.1 0
@@ -15,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -30,8 +30,8 @@ inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any :ambiguous] [:or :boolean :nil]] [:tuple [:tuple :long :long :string]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-lazy-body" ["f" "from" "env" "spawn?"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-lazy-body" ["f" "from" "env" "spawn?"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :let "r" [6 :call "vs.analyzer/eo-site-root!" [7 :const 1]] [8 :let "saved" [9 :any "dom deref"] [10 :let "_'2" [11 :any "dom reset!"] [12 :let "_'3" [13 :call "vs.analyzer/eo-escape!" [14 :call "vs.analyzer/eo-body" [15 :var "f"] [16 :var "from"] [17 :var "env"]]] [18 :let "_'4" [19 :any "dom reset!"] [20 :call "vs.analyzer/eo-of" [21 :var "r"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

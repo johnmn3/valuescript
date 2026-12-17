@@ -6,8 +6,8 @@ module fn fn.wasm sha256:960f25002605ea1d39ecc0ce8610c3d8f3c4d811b88fbc34fa5cfe2
 leaf fn 0 "vs.analyzer/reader-symbol"
 inline vs.analyzer/gd-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-symbol"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/gd-opd" ["x" "nm" "direct?"] [1 :if [2 :var "direct?"] [3 :var "x"] [4 :if [5 :call "vs.analyzer/gd-lit?" [6 :var "x"]] [7 :var "x"] [8 :call "vs.analyzer/reader-symbol" [9 :var "nm"]]]]]
 cost none :callee 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

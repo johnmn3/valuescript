@@ -5,8 +5,8 @@ span sha256:06fd96035577b143ea5d82b7d6aa25b7f60787ade5bece29ef65fe47292ea3ca 58
 module fn fn.wasm sha256:ccb75e31a528a8ec1afeca2da757189f68bde0bd5b7e3132c4b792f1de8ca652 379 kind=1
 leaf fn 0 "vs.jit-wasm/w5-range-safe-env?"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-range-safe?" ["node"] [1 :call "vs.jit-wasm/w5-range-safe-env?" [2 :var "node"] [3 :const nil]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

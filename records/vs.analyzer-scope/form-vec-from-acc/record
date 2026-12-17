@@ -7,8 +7,8 @@ leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.analyzer-scope/frame-create-form"
 leaf fn 2 "js-nth"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/form-vec-from-acc" ["acc"] [1 :let "n" [2 :if [3 :any "no-axiom nil?"] [4 :const 0] [5 :any "no-axiom scope-form-count"]] [6 :let "b" [7 :call "vs.analyzer-scope/frame-create-form" [8 :const 1986356000] [9 :var "n"]] [10 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer-scope/form-vec-from-acc" ["acc"] [1 :let "n" [2 :if [3 :any "no-axiom nil?"] [4 :const 0] [5 :any "no-axiom scope-form-count"]] [6 :let "b" [7 :call "vs.analyzer-scope/frame-create-form" [8 :const 1986356000] [9 :var "n"]] [10 :let "_" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "_'1" [16 :call "vs.analyzer-scope/frame-set-slot-offset" [17 :var "b"] [18 :var "i"] [19 :any "no-axiom form-nth"]] [20 :recur [21 :any "no-axiom +"]]] [22 :const nil]]] [23 :var "b"]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -10,9 +10,9 @@ leaf fn 3 "vs.analyzer/java-lowering?"
 leaf fn 4 "vs.analyzer-scope/nsc-lang?"
 leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/gd-site?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 :string t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/td-head?" ["head" "nm" "form" "n" "scope" "ns"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "vs.analyzer/sbv-core-fn-head?" [5 :var "head"] [6 :var "nm"] [7 :var "scope"] [8 :var "ns"]] [9 :if [10 :call "vs.analyzer/gd-site?" [11 :var "ns"]] [12 :if [13 :any "no-axiom nil?"] [14 :any "no-axiom not"] [15 :const :other]] [16 :const :other]] [17 :const :other]] [18 :const :other]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 :string t1 t2 [:or :nil t3] [:or :nil t4]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/td-head?" ["head" "nm" "form" "n" "scope" "ns"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "vs.analyzer/sbv-core-fn-head?" [5 :var "head"] [6 :var "nm"] [7 :var "scope"] [8 :var "ns"]] [9 :if [10 :call "vs.analyzer/gd-site?" [11 :var "ns"]] [12 :if [13 :any "no-axiom nil?"] [14 :any "no-axiom not"] [15 :const :true]] [16 :const :false]] [17 :const :false]] [18 :const :false]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

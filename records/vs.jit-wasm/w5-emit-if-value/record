@@ -26,8 +26,8 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-test
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-if-value" ["mb" "node" "env"] [1 :let "rt" [2 :call "vs.jit-wasm/w5-value-mt" [3 :var "node"] [4 :var "env"]] [5 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-if-value" ["mb" "node" "env"] [1 :let "rt" [2 :call "vs.jit-wasm/w5-value-mt" [3 :var "node"] [4 :var "env"]] [5 :let "_" [6 :call "vs.jit-wasm/w5-emit-test" [7 :var "mb"] [8 :call "vs.jit-wasm/ir-if-test" [9 :var "node"]] [10 :var "env"]] [11 :let "_'1" [12 :if [13 :any "no-axiom ="] [14 :call "vs.jit.wasm-builder/if-result-f64" [15 :var "mb"]] [16 :call "vs.jit.wasm-builder/if-result-i32" [17 :var "mb"]]] [18 :let "_'2" [19 :call "vs.jit-wasm/w5-emit-as" [20 :var "mb"] [21 :call "vs.jit-wasm/ir-if-then" [22 :var "node"]] [23 :var "env"] [24 :var "rt"]] [25 :let "_'3" [26 :call "vs.jit.wasm-builder/wasm-buffer-else" [27 :var "mb"]] [28 :let "_'4" [29 :let "els" [30 :call "vs.jit-wasm/ir-if-else" [31 :var "node"]] [32 :if [33 :any "no-axiom nil?"] [34 :if [35 :any "no-axiom ="] [36 :call "vs.jit-wasm/emit-gap"] [37 :call "vs.jit.wasm-builder/i32-const" [38 :var "mb"] [39 :const 0]]] [40 :call "vs.jit-wasm/w5-emit-as" [41 :var "mb"] [42 :var "els"] [43 :var "env"] [44 :var "rt"]]]] [45 :let "_'5" [46 :call "vs.jit.wasm-builder/wasm-buffer-end" [47 :var "mb"]] [48 :var "rt"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

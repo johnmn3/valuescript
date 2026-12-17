@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-idoor-size
 source src/vs/jit_wasm.vs
 span sha256:66ba485166cedd81d2bb4397aa4e1ac5f936aadf858c22baf67357b80ce56597 753
-module fn fn.wasm sha256:e873c47af6377bb393da06a9b0f2739f6e631434d158a9539d63ee0305ac6dd8 2868 kind=1
+module fn fn.wasm sha256:0729ecf26aa8e9e840d065cbe99aafdaf221ec2820136560f5fcd0dedf2cd6b8 2843 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -16,9 +16,8 @@ inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
-typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-idoor-size" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "no-axiom ="] [9 :const 0] [10 :if [11 :any "no-axiom ="] [12 :let "nb" [13 :call "vs.jit-wasm/nbinds" [14 :var "node"]] [15 :loop [["i" [16 :const 0]] ["s" [17 :call "vs.jit-wasm/w5-idoor-size" [18 :call "vs.jit-wasm/ir-body" [19 :var "node"]]]]] [20 :if [21 :let "or__0" [22 :any "no-axiom <"] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :any "no-axiom >="]]] [27 :if [28 :any "no-axiom <"] [29 :const -1] [30 :any "no-axiom +"]] [31 :let "q" [32 :call "vs.jit-wasm/w5-idoor-size" [33 :call "vs.jit-wasm/bind-init" [34 :var "node"] [35 :var "i"]]] [36 :recur [37 :any "no-axiom inc"] [38 :if [39 :any "no-axiom <"] [40 :const -1] [41 :any "no-axiom +"]]]]]]] [42 :if [43 :let "or__0'1" [44 :any "no-axiom ="] [45 :if [46 :var "or__0'1"] [47 :var "or__0'1"] [48 :let "or__1" [49 :any "no-axiom ="] [50 :if [51 :var "or__1"] [52 :var "or__1"] [53 :let "or__2" [54 :any "no-axiom ="] [55 :if [56 :var "or__2"] [57 :var "or__2"] [58 :let "or__3" [59 :any "no-axiom ="] [60 :if [61 :var "or__3"] [62 :var "or__3"] [63 :let "or__4" [64 :any "no-axiom ="] [65 :if [66 :var "or__4"] [67 :var "or__4"] [68 :let "or__5" [69 :any "no-axiom ="] [70 :if [71 :var "or__5"] [72 :var "or__5"] [73 :let "or__6" [74 :any "no-axiom ="] [75 :if [76 :var "or__6"] [77 :var "or__6"] [78 :let "or__7" [79 :any "no-axiom ="] [80 :if [81 :var "or__7"] [82 :var "or__7"] [83 :any "no-axiom ="]]]]]]]]]]]]]]]]] [84 :let "s'1" [85 :call "vs.jit-wasm/w5-idoor-size-kids" [86 :var "node"] [87 :var "tk"]] [88 :if [89 :any "no-axiom <"] [90 :const -1] [91 :any "no-axiom +"]]] [92 :const -1]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

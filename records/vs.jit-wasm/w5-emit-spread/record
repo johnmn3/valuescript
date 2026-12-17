@@ -23,8 +23,8 @@ inline vs.jit-wasm/w5-spread-off
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-spread" ["mb" "node" "env" "vc" "vj" "d1"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "soff" [5 :call "vs.jit-wasm/w5-spread-off" [6 :var "node"] [7 :var "argc"]] [8 :if [9 :any "no-axiom <"] [10 :call "vs.jit-wasm/emit-gap"] [11 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-spread" ["mb" "node" "env" "vc" "vj" "d1"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "soff" [5 :call "vs.jit-wasm/w5-spread-off" [6 :var "node"] [7 :var "argc"]] [8 :if [9 :any "no-axiom <"] [10 :call "vs.jit-wasm/emit-gap"] [11 :let "_" [12 :call "vs.jit.wasm-builder/wasm-buffer-call" [13 :var "mb"] [14 :var "vc"]] [15 :let "_'1" [16 :loop [["i" [17 :const 0]]] [18 :if [19 :any "no-axiom <"] [20 :let "_'2" [21 :call "vs.jit-wasm/w6-emit-host-operand" [22 :var "mb"] [23 :call "vs.jit-wasm/call-arg" [24 :var "node"] [25 :var "i"]] [26 :var "env"]] [27 :let "_'3" [28 :call "vs.jit.wasm-builder/wasm-buffer-call" [29 :var "mb"] [30 :var "vj"]] [31 :recur [32 :any "no-axiom inc"]]]] [33 :const nil]]] [34 :let "_'4" [35 :call "vs.jit-wasm/w5-emit-dcall" [36 :var "mb"] [37 :var "soff"] [38 :var "d1"]] [39 :call "vs.jit-wasm/w6-mt-host"]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

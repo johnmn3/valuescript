@@ -8,8 +8,8 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit.wasm-builder/frame-create"
 inline vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-slab-u8" ["mb"] [1 :let "len" [2 :call "vs.jit.wasm-builder/frame-slot-int" [3 :var "mb"] [4 :const 1]] [5 :let "nwords" [6 :any "no-axiom bit-shift-right"] [7 :let "out" [8 :call "vs.jit.wasm-builder/frame-create" [9 :any "op var"] [10 :any "no-axiom +"]] [11 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-slab-u8" ["mb"] [1 :let "len" [2 :call "vs.jit.wasm-builder/frame-slot-int" [3 :var "mb"] [4 :const 1]] [5 :let "nwords" [6 :any "no-axiom bit-shift-right"] [7 :let "out" [8 :call "vs.jit.wasm-builder/frame-create" [9 :any "op var"] [10 :any "no-axiom +"]] [11 :let "_" [12 :call "vs.jit.wasm-builder/frame-set-slot-int" [13 :var "out"] [14 :const 0] [15 :var "len"]] [16 :let "_'1" [17 :loop [["w" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :let "i" [22 :any "no-axiom *"] [23 :let "c" [24 :call "vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at" [25 :var "mb"] [26 :var "i"]] [27 :let "_'2" [28 :call "vs.jit.wasm-builder/frame-set-slot-int" [29 :var "out"] [30 :any "no-axiom +"] [31 :call "vs.jit.wasm-builder/frame-slot-int" [32 :var "c"] [33 :any "no-axiom bit-shift-right"]]] [34 :recur [35 :any "no-axiom inc"]]]]] [36 :const nil]]] [37 :var "out"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

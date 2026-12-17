@@ -5,8 +5,8 @@ span sha256:763459e74d0dbe4760cba157603bfa048f3988cf4b0f640e84b5564a760692a0 129
 module fn fn.wasm sha256:f7ace3b8079c13c497f352fe91b226f4171d0bec3b7eee82646248fd892ae6b4 385 kind=1
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/interop-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.backend/d-host-operand" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-host-operand-c" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.wasm.backend/d-host-operand" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-host-operand-c" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :const :true]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

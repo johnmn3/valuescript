@@ -9,8 +9,8 @@ leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 3 "vs.core/rt-drop-own"
 leaf fn 4 "\x02:ok"
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-sleb" ["mb" "n"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-sleb" ["mb" "n"] [1 :let "_" [2 :loop [["n'1" [3 :var "n"]]] [4 :let "b" [5 :any "no-axiom bit-and"] [6 :let "more" [7 :any "no-axiom bit-shift-right"] [8 :let "sign-set" [9 :any "no-axiom not="] [10 :let "done" [11 :let "or__0" [12 :let "and__0" [13 :any "no-axiom ="] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "and__0'1" [22 :any "no-axiom ="] [23 :if [24 :var "and__0'1"] [25 :var "sign-set"] [26 :var "and__0'1"]]]]] [27 :if [28 :var "done"] [29 :call "vs.jit.wasm-builder/wasm-buffer-put-byte" [30 :var "mb"] [31 :var "b"]] [32 :let "_'1" [33 :any "no-axiom vs.core/rt-drop-own"] [34 :recur [35 :var "more"]]]]]]]]] [36 :const :kw]]]
+cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

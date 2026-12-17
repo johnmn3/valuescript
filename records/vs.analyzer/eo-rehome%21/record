@@ -25,8 +25,8 @@ inline vs.analyzer/eo-m!
 inline vs.analyzer/eo-p!
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-rehome!" ["p" "cv"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "m" [4 :any "no-axiom count"] [5 :loop [["q" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "hw" [10 :call "vs.analyzer/eo-vhas?" [11 :any "no-axiom nth"] [12 :var "p"]] [13 :let "hp" [14 :call "vs.analyzer/eo-vhas?" [15 :any "no-axiom nth"] [16 :var "p"]] [17 :any "op do"]]] [18 :const nil]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-rehome!" ["p" "cv"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "m" [4 :any "no-axiom count"] [5 :loop [["q" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "hw" [10 :call "vs.analyzer/eo-vhas?" [11 :any "dom nth"] [12 :var "p"]] [13 :let "hp" [14 :call "vs.analyzer/eo-vhas?" [15 :any "dom nth"] [16 :var "p"]] [17 :let "_" [18 :if [19 :if [20 :let "or__0" [21 :var "hw"] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :var "hp"]]] [26 :any "no-axiom not"] [27 :const :false]] [28 :loop [["i" [29 :const 0]]] [30 :if [31 :any "no-axiom <"] [32 :let "a" [33 :any "dom nth"] [34 :let "_'1" [35 :if [36 :call "vs.analyzer/eo-frame-cell?" [37 :var "a"]] [38 :let "_'2" [39 :if [40 :var "hw"] [41 :call "vs.analyzer/eo-rh-add!" [42 :var "q"] [43 :any "dom nth"]] [44 :const nil]] [45 :if [46 :var "hp"] [47 :call "vs.analyzer/eo-rph-add!" [48 :var "q"] [49 :any "dom nth"]] [50 :const nil]]] [51 :if [52 :any "no-axiom ="] [53 :const nil] [54 :let "_'3" [55 :if [56 :var "hw"] [57 :call "vs.analyzer/eo-m!" [58 :var "q"] [59 :const 2]] [60 :const nil]] [61 :if [62 :var "hp"] [63 :call "vs.analyzer/eo-p!" [64 :var "q"] [65 :const 2]] [66 :const nil]]]]] [67 :recur [68 :any "no-axiom +"]]]] [69 :const nil]]] [70 :const nil]] [71 :recur [72 :any "no-axiom +"]]]]] [73 :const nil]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -17,8 +17,8 @@ leaf fn 10 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 11 "\x02:ok"
 inline vs.jit.runtime-abi/typed-bodies-close
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t4] [:Seqable t2 t5] [:Seqable t3 t6] [:Seqable t4 t7]] [:fn [[t0 t1 t2 t3 t4] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.runtime-abi/uni-typed-bodies" ["mb" "fr" "sn" "pe" "sigs"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.runtime-abi/uni-typed-bodies" ["mb" "fr" "sn" "pe" "sigs"] [1 :let "_" [2 :if [3 :any "no-axiom >"] [4 :let "slots" [5 :any "dom nth"] [6 :let "noted" [7 :any "dom nth"] [8 :let "positions" [9 :any "dom nth"] [10 :let "efi" [11 :any "dom nth"] [12 :let "_'1" [13 :loop [["k" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :let "_'2" [18 :call "vs.jit-wasm/w5-emit-raw-instance" [19 :var "mb"] [20 :var "fr"] [21 :var "slots"] [22 :var "noted"] [23 :any "dom nth"] [24 :var "efi"]] [25 :let "_'3" [26 :call "vs.jit-wasm/w5-typed-note!" [27 :call "vs.jit-wasm/w5-typed-def-qn"] [28 :var "k"] [29 :any "dom nth"] [30 :op "str" ["any" "raw"] [31 :const :other] [32 :var "k"]]] [33 :recur [34 :any "no-axiom inc"]]]] [35 :const nil]]] [36 :call "vs.jit.runtime-abi/typed-bodies-close" [37 :var "mb"] [38 :var "positions"] [39 :const 1] [40 :any "no-axiom count"]]]]]]] [41 :const nil]] [42 :const :kw]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

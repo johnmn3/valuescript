@@ -8,8 +8,8 @@ leaf fn 1 " unreproducible/non-idempotent.\x0a  If step with initk is unreproduc
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 " the definitions of the functions, as well as the body.\x1f  (letfn [fnspecs*] exprs*)\x1f-\x1eclojure.core/line-seq\x1ff\x1f([rdr])\x1fReturns the lines of text from rdr as a lazy sequence of strings.\x0a  rdr must implement java.io.BufferedReader.\x1f\x1f\x1eclojure.core/list\x1ff\x1f([& items])\x1fCreates a new list containing the items.\x1f\x1f\x1eclojure.core/list*\x1ff\x1f([args] [a args] [a b args] [a b c args] [a b c d & more])\x1fCreates a new seq containing the items prepended to the rest, the\x0a  last of which will be treated as a sequence.\x1f\x1f\x1eclojure.core/list?\x1ff\x1f([x])\x1fReturns true if x implements IPersistentList\x1f\x1f\x1eclojure.core/load\x1ff\x1f([& paths])\x1fLoads Clojure code from resources in classpath. A path is interpreted as\x0a  classpath-relative if it begins with a slash or relative to the root\x0a  directory for the current namespace otherwise.\x1f\x1f\x1eclojure.core/load-file\x1ff\x1f([name])\x1fSequentially read and evaluate the set of forms contained in the file.\x1f\x1f"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog-h-doc-chunk-11" [] [1 :any "no-axiom vs.core/rt-scat"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

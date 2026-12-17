@@ -15,11 +15,11 @@ inline vs.jit-wasm/w5-emit-pow2
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mul-window
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t4 t5] [:Join t1 :long :long] [:Join t1 t2 t6] [:Join t2 :long :long] [:Join t5 t4 t7] [:Join t6 :long :long]] [:fn [[t0 t1 t2 t3 t4] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t4 t5] [:Join t1 t2 t7] [:Join t5 t4 t6]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-mul-fits" ["mb" "s0" "s1" "ks" "kv"] [1 :if [2 :any "no-axiom <"] [3 :any "op do"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit.wasm-builder/i32-const" [7 :var "mb"] [8 :const 1]] [9 :call "vs.jit-wasm/w5-emit-fits" [10 :var "mb"] [11 :if [12 :any "no-axiom ="] [13 :var "s0"] [14 :var "s1"]] [15 :call "vs.jit-wasm/w5-mul-window" [16 :var "kv"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-mul-fits" ["mb" "s0" "s1" "ks" "kv"] [1 :if [2 :any "no-axiom <"] [3 :let "_" [4 :call "vs.jit.wasm-builder/local-get" [5 :var "mb"] [6 :var "s0"]] [7 :let "_'1" [8 :call "vs.jit-wasm/w5-emit-pow2" [9 :var "mb"] [10 :const 31]] [11 :let "_'2" [12 :call "vs.jit-wasm/w5-op" [13 :var "mb"] [14 :const 124]] [15 :let "_'3" [16 :call "vs.jit.wasm-builder/local-get" [17 :var "mb"] [18 :var "s1"]] [19 :let "_'4" [20 :call "vs.jit-wasm/w5-emit-pow2" [21 :var "mb"] [22 :const 31]] [23 :let "_'5" [24 :call "vs.jit-wasm/w5-op" [25 :var "mb"] [26 :const 124]] [27 :let "_'6" [28 :call "vs.jit-wasm/w5-op" [29 :var "mb"] [30 :const 132]] [31 :let "_'7" [32 :call "vs.jit-wasm/w5-i64-const" [33 :var "mb"] [34 :const 32]] [35 :let "_'8" [36 :call "vs.jit-wasm/w5-op" [37 :var "mb"] [38 :const 136]] [39 :call "vs.jit-wasm/w5-op" [40 :var "mb"] [41 :const 80]]]]]]]]]]] [42 :if [43 :any "no-axiom ="] [44 :call "vs.jit.wasm-builder/i32-const" [45 :var "mb"] [46 :const 1]] [47 :call "vs.jit-wasm/w5-emit-fits" [48 :var "mb"] [49 :if [50 :any "no-axiom ="] [51 :var "s0"] [52 :var "s1"]] [53 :call "vs.jit-wasm/w5-mul-window" [54 :var "kv"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -44,8 +44,8 @@ inline vs.core/prog-h-stream-closed?
 inline vs.core/prog-h-stream-pop-putter
 inline vs.core/prog-h-stream-putters
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog--poll!--1" ["s"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog--poll!--1" ["s"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-stream-check"] [3 :let "old" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :any "no-axiom vs.core/prog-h-stream-closed?"] [7 :const nil] [8 :let "ps" [9 :any "no-axiom vs.core/prog-h-stream-putters"] [10 :if [11 :any "no-axiom ="] [12 :const nil] [13 :let "p" [14 :any "no-axiom vs.core/rt-seqat"] [15 :let "_'1" [16 :any "no-axiom vs.core/prog--vfuture-resolve--2"] [17 :any "no-axiom vs.core/rt-seqat"]]]]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

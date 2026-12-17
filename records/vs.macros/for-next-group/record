@@ -11,8 +11,8 @@ leaf fn 4 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t3] [:Arith :add t2 :long t4] [:Join t3 t4 t2]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/for-next-group" ["bindings" "i"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "bindings"]] [4 :loop [["j" [5 :any "no-axiom +"]]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :any "no-axiom reader-keyword?"] [12 :var "and__0"]]] [13 :recur [14 :any "no-axiom +"]] [15 :var "j"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

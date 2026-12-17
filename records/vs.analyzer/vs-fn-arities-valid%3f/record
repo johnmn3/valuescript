@@ -6,8 +6,8 @@ module fn fn.wasm sha256:bdce0b4e08b55f8afc252cba86759c1c82971717a0d608dc2354a08
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 type 1 [:all [t0 t1 t2] [[:Join t1 t2 t2] [:Num t2]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-fn-arities-valid?" ["form" "idx"] [1 :loop [["i" [2 :var "idx"]]] [3 :if [4 :any "no-axiom >="] [5 :const :other] [6 :let "arity" [7 :any "no-axiom form-nth"] [8 :if [9 :let "and__0" [10 :any "no-axiom form-list?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom form-vector?"] [14 :var "and__0"]]] [15 :recur [16 :any "no-axiom inc"]] [17 :const :other]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-fn-arities-valid?" ["form" "idx"] [1 :loop [["i" [2 :var "idx"]]] [3 :if [4 :any "no-axiom >="] [5 :const :true] [6 :let "arity" [7 :any "no-axiom form-nth"] [8 :if [9 :let "and__0" [10 :any "no-axiom form-list?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom form-vector?"] [14 :var "and__0"]]] [15 :recur [16 :any "no-axiom inc"]] [17 :const :false]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

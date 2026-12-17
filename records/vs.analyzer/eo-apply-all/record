@@ -18,8 +18,8 @@ leaf fn 11 "vs.analyzer/eo-join"
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-repeat
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Conj t3 [:tuple t4 t4 t4] t5] [:Conj t6 t1 t7] [:Counted t0] [:Counted t10] [:Counted t11] [:Counted t12] [:Counted t3] [:Counted t6] [:Counted t8] [:Counted t9] [:Join [:tuple [:tuple :long :long :string]] t14 t15] [:Join [:tuple [:tuple :long :long :string]] t15 t16] [:Join [:tuple] t16 t10] [:Join [:tuple] t3 t2] [:Join [:tuple] t7 t6] [:Join t11 [:tuple [:tuple :long :long :string]] t12] [:Join t11 [:vec [:tuple :long :long :string]] t14] [:Join t2 t13 t3] [:Join t3 t5 t13] [:Join t8 [:tuple [:tuple :long :long :string]] t9] [:Join t9 [:vec [:tuple :long :long :string]] t11] [:Seqable t0 t17] [:Seqable t10 t23] [:Seqable t11 t20] [:Seqable t12 t21] [:Seqable t17 :long] [:Seqable t18 :long] [:Seqable t19 :long] [:Seqable t20 :long] [:Seqable t21 :long] [:Seqable t22 t24] [:Seqable t23 t4] [:Seqable t3 t22] [:Seqable t6 t8] [:Seqable t8 t18] [:Seqable t9 t19]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-apply-all" ["es" "all"] [1 :loop [["i" [2 :const 0]] ["out" [3 :any "op var"]]] [4 :if [5 :any "no-axiom <"] [6 :let "e" [7 :any "no-axiom nth"] [8 :any "op do"]] [9 :var "out"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-apply-all" ["es" "all"] [1 :loop [["i" [2 :const 0]] ["out" [3 :any "op var"]]] [4 :if [5 :any "no-axiom <"] [6 :let "e" [7 :any "dom nth"] [8 :let "_" [9 :if [10 :any "no-axiom ="] [11 :const nil] [12 :call "vs.analyzer/eo-label!" [13 :const 64]]] [14 :recur [15 :any "no-axiom +"] [16 :call "vs.analyzer/eo-join" [17 :var "out"] [18 :call "vs.analyzer/eo-apply-vals" [19 :var "e"] [20 :call "vs.analyzer/eo-repeat" [21 :var "all"] [22 :any "dom nth"]]]]]]] [23 :var "out"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

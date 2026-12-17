@@ -4,8 +4,8 @@ source src/vs/jit_wasm.vs
 span sha256:0234e25df6e37d7b66d9e237b7154d6e9d577b0f45cafc4285a9ca36c4d473c3 29
 module value value.wasm sha256:58d001eb636671f2fac4f5209386260d443d05fb2fdd91680c218cf024b8510a 319 kind=2
 type 1 :long
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/-U5-IRSYMREF" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

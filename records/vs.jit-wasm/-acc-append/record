@@ -17,8 +17,8 @@ inline vs.jit-wasm/-acc-data-copy
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul t1 :long t3] [:Join :long t3 t4] [:Num t1]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/-acc-append" ["d" "n" "x"] [1 :let "d2" [2 :if [3 :let "or__0" [4 :any "no-axiom not"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom not"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :any "no-axiom >="]]]]] [14 :call "vs.jit-wasm/-acc-data-copy" [15 :var "d"] [16 :var "n"] [17 :call "vs.jit-wasm/-acc-cap-for" [18 :any "no-axiom inc"]]] [19 :var "d"]] [20 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/-acc-append" ["d" "n" "x"] [1 :let "d2" [2 :if [3 :let "or__0" [4 :any "no-axiom not"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom not"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :any "no-axiom >="]]]]] [14 :call "vs.jit-wasm/-acc-data-copy" [15 :var "d"] [16 :var "n"] [17 :call "vs.jit-wasm/-acc-cap-for" [18 :any "no-axiom inc"]]] [19 :var "d"]] [20 :let "_" [21 :call "vs.jit-wasm/frame-set-slot-int" [22 :var "d2"] [23 :var "n"] [24 :var "x"]] [25 :let "_'1" [26 :call "vs.jit-wasm/frame-set-slot-int" [27 :var "d2"] [28 :const -2] [29 :any "no-axiom inc"]] [30 :var "d2"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

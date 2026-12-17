@@ -25,8 +25,8 @@ leaf fn 18 "\\u00"
 leaf fn 19 "0123456789abcdef"
 leaf fn 20 "vs.core/__vs-strConcat"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-str-all"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/vs-json-escape-str" ["x"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/vs-json-escape-str" ["x"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :let "_" [6 :any "no-axiom vs.core/rt-accpush"] [7 :loop [["i" [8 :const 0]] ["from" [9 :const 0]]] [10 :if [11 :any "no-axiom >="] [12 :let "_'1" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom vs.core/rt-accpush"] [16 :const nil]] [17 :let "_'2" [18 :any "no-axiom vs.core/rt-accpush"] [19 :let "k" [20 :any "no-axiom vs.core/rt-seqkind"] [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :any "no-axiom vs.core/rt-str-all"]]]]] [25 :let "c" [26 :any "no-axiom vs.core/rt-str-byte-at"] [27 :let "piece" [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :if [32 :any "no-axiom ="] [33 :const :other] [34 :if [35 :any "no-axiom ="] [36 :const :other] [37 :if [38 :any "no-axiom ="] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :const :other] [43 :if [44 :any "no-axiom ="] [45 :const :other] [46 :if [47 :any "no-axiom ="] [48 :const :other] [49 :if [50 :any "no-axiom <"] [51 :let "hi" [52 :if [53 :any "no-axiom <"] [54 :const 0] [55 :const 1]] [56 :let "lo" [57 :any "no-axiom -"] [58 :any "no-axiom vs.core/__vs-strConcat"]]] [59 :const nil]]]]]]]]] [60 :if [61 :any "no-axiom nil?"] [62 :recur [63 :any "no-axiom +"] [64 :var "from"]] [65 :let "_'3" [66 :if [67 :any "no-axiom <"] [68 :any "no-axiom vs.core/rt-accpush"] [69 :const nil]] [70 :let "_'4" [71 :any "no-axiom vs.core/rt-accpush"] [72 :recur [73 :any "no-axiom +"] [74 :any "no-axiom +"]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

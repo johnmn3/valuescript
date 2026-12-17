@@ -29,8 +29,8 @@ inline vs.macros/-vec3
 inline vs.macros/-wc-atom?
 inline vs.macros/-wc-sym
 type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "vs.form-runtime/makeList"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] :string] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-wc-args" ["f" "i" "acc" "C" "cx" "c"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "f"]] [4 :if [5 :any "no-axiom <"] [6 :let "a" [7 :call "vs.macros/-fnth" [8 :var "f"] [9 :var "i"]] [10 :if [11 :call "vs.macros/-wc-atom?" [12 :var "a"]] [13 :call "vs.macros/-wc-args" [14 :var "f"] [15 :any "no-axiom +"] [16 :call "vs.macros/-form-conj" [17 :var "acc"] [18 :var "a"]] [19 :var "C"] [20 :var "cx"] [21 :var "c"]] [22 :let "t" [23 :call "vs.macros/-wc-sym" [24 :call "vs.macros/-fnth" [25 :var "cx"] [26 :const 0]] [27 :var "c"]] [28 :let "r" [29 :call "vs.macros/-wc-args" [30 :var "f"] [31 :any "no-axiom +"] [32 :call "vs.macros/-form-conj" [33 :var "acc"] [34 :var "t"]] [35 :var "C"] [36 :var "cx"] [37 :any "no-axiom +"]] [38 :if [39 :any "no-axiom nil?"] [40 :const nil] [41 :call "vs.macros/-wc-norm" [42 :var "a"] [43 :call "vs.macros/-vec3" [44 :call "vs.macros/-kw" [45 :const :other]] [46 :var "t"] [47 :call "vs.macros/-fnth" [48 :var "r"] [49 :const 0]]] [50 :var "cx"] [51 :call "vs.macros/-fnth" [52 :var "r"] [53 :const 1]]]]]]]] [54 :call "vs.macros/-wc-plug" [55 :if [56 :call "vs.form-runtime/isVector" [57 :var "f"]] [58 :var "acc"] [59 :call "vs.macros/-make-list" [60 :call "vs.macros/-acc-from" [61 :var "acc"] [62 :const 0]]]] [63 :var "C"] [64 :var "c"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

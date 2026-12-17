@@ -9,9 +9,9 @@ leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/vs-stmt-form"
 leaf fn 4 "vs.analyzer/reader-accum-push"
 leaf fn 5 "vs.analyzer/make-list"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/stmt-rebuild" ["form" "lo" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :loop [["j" [6 :const 0]] ["changed" [7 :const :other]]] [8 :if [9 :any "no-axiom <"] [10 :let "f" [11 :any "no-axiom form-nth"] [12 :let "g" [13 :if [14 :any "no-axiom <"] [15 :const nil] [16 :call "vs.analyzer/vs-stmt-form" [17 :var "f"] [18 :var "scope"] [19 :var "ns"]]] [20 :any "op do"]]] [21 :if [22 :var "changed"] [23 :call "vs.analyzer/make-list" [24 :var "acc"]] [25 :const nil]]]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/stmt-rebuild" ["form" "lo" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :loop [["j" [6 :const 0]] ["changed" [7 :const :false]]] [8 :if [9 :any "no-axiom <"] [10 :let "f" [11 :any "no-axiom form-nth"] [12 :let "g" [13 :if [14 :any "no-axiom <"] [15 :const nil] [16 :call "vs.analyzer/vs-stmt-form" [17 :var "f"] [18 :var "scope"] [19 :var "ns"]]] [20 :let "_" [21 :call "vs.analyzer/reader-accum-push" [22 :var "acc"] [23 :if [24 :any "no-axiom nil?"] [25 :var "f"] [26 :var "g"]]] [27 :recur [28 :any "no-axiom +"] [29 :if [30 :any "no-axiom nil?"] [31 :var "changed"] [32 :const :true]]]]]] [33 :if [34 :var "changed"] [35 :call "vs.analyzer/make-list" [36 :var "acc"]] [37 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

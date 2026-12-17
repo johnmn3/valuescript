@@ -8,8 +8,8 @@ leaf fn 1 " to force any effects. Walks through the successive nexts of\x0a  the
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "urns the error-mode of agent a.  See set-error-mode!\x1f\x1f\x1eclojure.core/eval\x1ff\x1f([form])\x1fEvaluates the form data structure (not text!) and returns the result.\x1f\x1f\x1eclojure.core/even?\x1ff\x1f([n])\x1fReturns true if n is even, throws an exception if n is not an integer\x1f\x1f\x1eclojure.core/every-pred\x1ff\x1f([p] [p1 p2] [p1 p2 p3] [p1 p2 p3 & ps])\x1fTakes a set of predicates and returns a function f that returns true if all of its\x0a  composing predicates return a logical true value against all of its arguments, else it returns\x0a  false. Note that f is short-circuiting in that it will stop execution on the first\x0a  argument that triggers a logical false result against the original predicates.\x1f\x1f\x1eclojure.core/every?\x1ff\x1f([pred coll])\x1fReturns true if (pred x) is logical true for every x in coll, else\x0a  false.\x1f\x1f\x1eclojure.core/ex-cause\x1ff\x1f([ex])\x1fReturns the cause of ex if ex is a Throwable.\x0a  Otherwise returns nil.\x1f\x1f"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog-h-doc-chunk-7" [] [1 :any "no-axiom vs.core/rt-scat"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

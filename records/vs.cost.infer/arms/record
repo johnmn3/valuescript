@@ -12,8 +12,8 @@ leaf fn 5 "\x02:true"
 leaf fn 6 "\x02:false"
 leaf fn 7 "vs.cost.infer/kids"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t1] [:Get t0 [:key :axioms] t7] [:Get t0 [:key :dom] t2] [:Get t2 :none t3] [:Get t4 [:key :false-of] [:or :nil t5]] [:Get t4 [:key :true-of] [:or :nil t6]] [:Get t7 [:tuple :none :none] t4] [:Join t3 [:or :nil :string] :string] [:Join t5 [:tuple] t8] [:Join t6 [:tuple] t9] [:Seqable t1 :none] [:Seqable t8 t11] [:Seqable t9 t10]] [:fn [[t0 t1] [:any :union-width]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/arms" ["ctx" "n"] [1 :let "t" [2 :if [3 :any "no-axiom ="] [4 :call "vs.cost.infer/tv" [5 :var "ctx"] [6 :any "no-axiom nth"]] [7 :const nil]] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :if [12 :any "no-axiom ="] [13 :any "vector-items"] [14 :call "vs.cost.infer/kids" [15 :var "n"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/arms" ["ctx" "n"] [1 :let "t" [2 :if [3 :any "no-axiom ="] [4 :call "vs.cost.infer/tv" [5 :var "ctx"] [6 :any "dom nth"]] [7 :const nil]] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :if [12 :any "no-axiom ="] [13 :any "vector-items"] [14 :call "vs.cost.infer/kids" [15 :var "n"]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

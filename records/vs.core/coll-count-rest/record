@@ -33,8 +33,8 @@ leaf fn 26 "count: can't apply to "
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 type 1 [:fn [[[:any :recursive-type]] [:any [:interop "length"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/coll-count-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :if [5 :any "no-axiom ref-instance?"] [6 :let "tb" [7 :any "no-axiom type-byte"] [8 :if [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :if [16 :any "no-axiom ="] [17 :const :other] [18 :if [19 :any "no-axiom ="] [20 :const :other] [21 :any "no-axiom ="]]]]] [22 :any "no-axiom vs.core/vs-count"] [23 :any "no-axiom vs.core/-hostless-wall"]]] [24 :if [25 :any "op call"] [26 :if [27 :any "no-axiom vs.core/coll-jsmap-tagged?"] [28 :call "/" [29 :any "no-axiom alength"] [30 :const 2]] [31 :any "no-axiom alength"]] [32 :if [33 :any "no-axiom ="] [34 :if [35 :any "no-axiom ="] [36 :any "op throw"] [37 :any "op interop-prop"]] [38 :if [39 :any "no-axiom ="] [40 :any "no-axiom vs.core/-hostless-wall"] [41 :any "op throw"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/coll-count-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :if [5 :any "no-axiom ref-instance?"] [6 :let "tb" [7 :any "no-axiom type-byte"] [8 :if [9 :if [10 :any "no-axiom ="] [11 :const :true] [12 :if [13 :any "no-axiom ="] [14 :const :true] [15 :if [16 :any "no-axiom ="] [17 :const :true] [18 :if [19 :any "no-axiom ="] [20 :const :true] [21 :any "no-axiom ="]]]]] [22 :any "no-axiom vs.core/vs-count"] [23 :any "no-axiom vs.core/-hostless-wall"]]] [24 :if [25 :any "op call"] [26 :if [27 :any "no-axiom vs.core/coll-jsmap-tagged?"] [28 :call "/" [29 :any "no-axiom alength"] [30 :const 2]] [31 :any "no-axiom alength"]] [32 :if [33 :any "no-axiom ="] [34 :if [35 :any "no-axiom ="] [36 :any "op throw"] [37 :any "op interop-prop"]] [38 :if [39 :any "no-axiom ="] [40 :any "no-axiom vs.core/-hostless-wall"] [41 :any "op throw"]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

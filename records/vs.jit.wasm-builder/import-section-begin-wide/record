@@ -12,8 +12,8 @@ inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 inline vs.jit.wasm-builder/wasm-buffer-uleb5-ph
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/import-section-begin-wide" ["mb" "nimports"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/import-section-begin-wide" ["mb" "nimports"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 2]] [5 :let "size-pos" [6 :call "vs.jit.wasm-builder/wasm-buffer-length" [7 :var "mb"]] [8 :let "_'1" [9 :call "vs.jit.wasm-builder/wasm-buffer-uleb5-ph" [10 :var "mb"]] [11 :let "content-start" [12 :call "vs.jit.wasm-builder/wasm-buffer-length" [13 :var "mb"]] [14 :let "_'2" [15 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [16 :var "mb"] [17 :var "nimports"]] [18 :op "vector" ["any" "any"] [19 :var "size-pos"] [20 :var "content-start"]]]]]]]]
+cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

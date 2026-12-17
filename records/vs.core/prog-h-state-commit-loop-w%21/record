@@ -37,8 +37,8 @@ inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-own?
 inline vs.core/prog-h-state-pinned-apply
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long t0 t1 t2] [:any [:no-summary "vs.core/rt-call2"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-state-commit-loop-w!" ["a" "f" "x" "y" "n" "q0" "q1" "q2"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :any "no-axiom vs.core/prog-h-state-pinned-apply"] [12 :let "own" [13 :any "no-axiom vs.core/prog-h-state-own?"] [14 :if [15 :any "no-axiom ="] [16 :any "op do"] [17 :any "op do"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-state-commit-loop-w!" ["a" "f" "x" "y" "n" "q0" "q1" "q2"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :any "no-axiom vs.core/prog-h-state-pinned-apply"] [12 :let "own" [13 :any "no-axiom vs.core/prog-h-state-own?"] [14 :if [15 :any "no-axiom ="] [16 :let "_" [17 :any "no-axiom vs.core/rt-atom-retire!"] [18 :let "_'1" [19 :if [20 :any "no-axiom not"] [21 :any "no-axiom vs.core/rt-atom-mark!"] [22 :const nil]] [23 :any "no-axiom vs.core/prog-h-state-tail"]]] [24 :let "_'2" [25 :if [26 :any "no-axiom >="] [27 :any "no-axiom vs.core/rt-epoch-unpin"] [28 :const nil]] [29 :if [30 :any "no-axiom <"] [31 :recur [32 :any "no-axiom +"]] [33 :any "no-axiom vs.core/prog-h-state-cap-exhausted"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

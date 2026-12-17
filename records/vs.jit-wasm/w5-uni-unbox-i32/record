@@ -4,9 +4,9 @@ source src/vs/jit_wasm.vs
 span sha256:bb316c682cff45f493c0517e0047a5bf713c9eaac262375dc7c6252f60c9747b 56
 module fn fn.wasm sha256:ae1ee2c5bb23a2c291e0e059e85e898a98ed9c197e70c83335f6ba4b5862ec05 377 kind=1
 leaf fn 0 "vs.jit-wasm/w5-uni-unbox-int"
-type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-uni-unbox-i32" ["mb"] [1 :call "vs.jit-wasm/w5-uni-unbox-int" [2 :var "mb"] [3 :const :other]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-uni-unbox-i32" ["mb"] [1 :call "vs.jit-wasm/w5-uni-unbox-int" [2 :var "mb"] [3 :const :false]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

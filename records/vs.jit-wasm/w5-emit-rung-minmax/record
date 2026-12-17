@@ -14,9 +14,9 @@ leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-minmax" ["mb" "node" "env" "op"] [1 :let "s0" [2 :call "vs.jit-wasm/w5-rung-s" [3 :var "mb"] [4 :const 0]] [5 :let "s1" [6 :call "vs.jit-wasm/w5-rung-s" [7 :var "mb"] [8 :const 1]] [9 :any "op do"]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-minmax" ["mb" "node" "env" "op"] [1 :let "s0" [2 :call "vs.jit-wasm/w5-rung-s" [3 :var "mb"] [4 :const 0]] [5 :let "s1" [6 :call "vs.jit-wasm/w5-rung-s" [7 :var "mb"] [8 :const 1]] [9 :let "_" [10 :call "vs.jit-wasm/w5-emit-rung" [11 :var "mb"] [12 :call "vs.jit-wasm/call-arg" [13 :var "node"] [14 :const 0]] [15 :var "env"] [16 :const 242]] [17 :let "_'1" [18 :call "vs.jit-wasm/w5-emit-rung" [19 :var "mb"] [20 :call "vs.jit-wasm/call-arg" [21 :var "node"] [22 :const 1]] [23 :var "env"] [24 :const 242]] [25 :let "_'2" [26 :call "vs.jit.wasm-builder/local-set" [27 :var "mb"] [28 :var "s1"]] [29 :let "_'3" [30 :call "vs.jit.wasm-builder/local-set" [31 :var "mb"] [32 :var "s0"]] [33 :let "_'4" [34 :call "vs.jit.wasm-builder/local-get" [35 :var "mb"] [36 :var "s0"]] [37 :let "_'5" [38 :call "vs.jit.wasm-builder/local-get" [39 :var "mb"] [40 :var "s1"]] [41 :let "_'6" [42 :call "vs.jit.wasm-builder/local-get" [43 :var "mb"] [44 :var "s0"]] [45 :let "_'7" [46 :call "vs.jit.wasm-builder/local-get" [47 :var "mb"] [48 :var "s1"]] [49 :let "_'8" [50 :call "vs.jit-wasm/w5-op" [51 :var "mb"] [52 :if [53 :any "no-axiom ="] [54 :const 83] [55 :const 85]]] [56 :call "vs.jit-wasm/w5-op" [57 :var "mb"] [58 :const 27]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

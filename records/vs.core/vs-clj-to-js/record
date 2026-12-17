@@ -5,8 +5,8 @@ span sha256:723d95f5f3d13b4befe8b4c2c1785816a835b0fb4c7bd6c0b8579db11dae74de 351
 module fn fn.wasm sha256:4b03df230bfb6db4f94cf3197b8d9049287945e41fe08412858cf5b5f105e43b 348 kind=1
 leaf fn 0 "vs.core/clj-to-js"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/clj-to-js"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/vs-clj-to-js" ["x"] [1 :any "no-axiom vs.core/clj-to-js"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

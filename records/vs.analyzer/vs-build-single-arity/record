@@ -22,8 +22,8 @@ leaf clo-9d520c6f881a5165 4 "vs.analyzer/form-slice"
 leaf clo-9d520c6f881a5165 5 "vs.analyzer/expand-with-shape"
 inline vs.analyzer/accumulator-from-args
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/host-js-obj"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-build-single-arity" ["params" "body-forms"] [1 :let "shape" [2 :call "vs.analyzer/single-arity-shape" [3 :var "params"] [4 :var "body-forms"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :call "vs.analyzer/host-js-obj" [9 :const :other] [10 :call "vs.analyzer/arity-shape-fixed-count" [11 :var "shape"]] [12 :const :other] [13 :if [14 :call "vs.analyzer/arity-shape-rest-param" [15 :var "shape"]] [16 :const :other] [17 :const :other]] [18 :const :other] [19 :fn []]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-build-single-arity" ["params" "body-forms"] [1 :let "shape" [2 :call "vs.analyzer/single-arity-shape" [3 :var "params"] [4 :var "body-forms"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :call "vs.analyzer/host-js-obj" [9 :const :other] [10 :call "vs.analyzer/arity-shape-fixed-count" [11 :var "shape"]] [12 :const :other] [13 :if [14 :call "vs.analyzer/arity-shape-rest-param" [15 :var "shape"]] [16 :const :true] [17 :const :false]] [18 :const :other] [19 :fn []]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

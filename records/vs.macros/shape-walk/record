@@ -16,8 +16,8 @@ inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:interop "undefined"]] t0] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.macros/shape-walk" ["form" "opts"] [1 :let "out" [2 :call "vs.macros/shape-walk-inner" [3 :var "form"] [4 :var "opts"]] [5 :if [6 :let "and__0" [7 :call "vs.macros/-truthy?" [8 :var "out"]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.macros/-js-obj?" [17 :var "out"]] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :call "vs.macros/-truthy?" [22 :var "form"]] [23 :if [24 :var "and__3"] [25 :let "and__4" [26 :call "vs.macros/-truthy?" [27 :call "vs.macros/-js-get" [28 :var "form"] [29 :const :other]]] [30 :if [31 :var "and__4"] [32 :any "no-axiom not"] [33 :var "and__4"]]] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :any "op do"] [39 :var "out"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.macros/shape-walk" ["form" "opts"] [1 :let "out" [2 :call "vs.macros/shape-walk-inner" [3 :var "form"] [4 :var "opts"]] [5 :if [6 :let "and__0" [7 :call "vs.macros/-truthy?" [8 :var "out"]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.macros/-js-obj?" [17 :var "out"]] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :call "vs.macros/-truthy?" [22 :var "form"]] [23 :if [24 :var "and__3"] [25 :let "and__4" [26 :call "vs.macros/-truthy?" [27 :call "vs.macros/-js-get" [28 :var "form"] [29 :const :other]]] [30 :if [31 :var "and__4"] [32 :any "no-axiom not"] [33 :var "and__4"]]] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :let "_" [39 :call "vs.macros/-copy-meta" [40 :var "out"] [41 :var "form"]] [42 :var "out"]] [43 :var "out"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

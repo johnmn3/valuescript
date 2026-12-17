@@ -5,8 +5,8 @@ span sha256:fc75bad882807854e42b68a8ed5b87fa4b65d6974867d43a66ba658a6dfb71d8 30
 module fn fn.wasm sha256:b1566ccc37fe193bc3c8fc5d17a9cad5ad7d65a261c17717d9c5a6c9d399c951 350 kind=1
 leaf fn 0 "vs.macros/-fnth"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-wc-kw" ["d"] [1 :call "vs.macros/-fnth" [2 :var "d"] [3 :const 0]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

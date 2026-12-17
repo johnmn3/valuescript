@@ -10,9 +10,9 @@ leaf fn 3 "/"
 leaf fn 4 "str"
 leaf fn 5 "vs.macros/carried-macro?"
 inline vs.analyzer/local-head?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer-scope/nsc-resolve-refer"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/carried-macro-qname" ["h" "ns" "scope"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :let "hn" [9 :any "no-axiom reader-symbol-name"] [10 :let "hns" [11 :any "no-axiom reader-symbol-ns"] [12 :let "q" [13 :if [14 :any "no-axiom nil?"] [15 :if [16 :call "vs.analyzer/local-head?" [17 :var "hn"] [18 :var "scope"]] [19 :const nil] [20 :call "vs.analyzer-scope/nsc-resolve-refer" [21 :var "ns"] [22 :var "hn"]]] [23 :let "a" [24 :call "vs.analyzer-scope/nsc-resolve-alias" [25 :var "ns"] [26 :var "hns"]] [27 :any "no-axiom str"]]] [28 :if [29 :let "and__0'1" [30 :any "no-axiom not"] [31 :if [32 :var "and__0'1"] [33 :call "vs.macros/carried-macro?" [34 :var "q"]] [35 :var "and__0'1"]]] [36 :var "q"] [37 :const nil]]]]] [38 :const nil]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

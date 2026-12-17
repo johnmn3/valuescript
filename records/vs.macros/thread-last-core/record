@@ -13,8 +13,8 @@ leaf fn 6 "vs.form-runtime/isVector"
 leaf fn 7 "vs.form-runtime/makeList"
 inline vs.macros/-list2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/thread-last-core" ["x" "forms"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "forms"]] [4 :loop [["i" [5 :const 0]] ["result" [6 :var "x"]]] [7 :if [8 :any "no-axiom <"] [9 :let "form" [10 :call "vs.macros/-fnth" [11 :var "forms"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :call "vs.form-runtime/isList" [17 :var "form"]] [18 :call "vs.macros/-list-snoc" [19 :var "form"] [20 :var "result"]] [21 :call "vs.macros/-list2" [22 :var "form"] [23 :var "result"]]]]] [24 :var "result"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -60,8 +60,8 @@ leaf clo-e7fd67eecf20509a 0 "values-equal"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/claim-unq
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :vs.cost/dom] t2] [:Seqable t1 t4] [:Seqable t2 t3]] [:fn [[t0 t1] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/doms" ["m" "pnames"] [1 :let "f" [2 :call "vs.cost.infer/claim-unq" [3 :any "no-axiom get"]] [4 :if [5 :any "no-axiom nil?"] [6 :op "vector" []] [7 :if [8 :any "no-axiom map?"] [9 :call "vs.cost.infer/v-sort-by" [10 :fn []] [11 :any "no-axiom reduce"]] [12 :call "vs.cost.infer/bad-claim" [13 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/doms" ["m" "pnames"] [1 :let "f" [2 :call "vs.cost.infer/claim-unq" [3 :any "dom get"]] [4 :if [5 :any "no-axiom nil?"] [6 :op "vector" []] [7 :if [8 :any "no-axiom map?"] [9 :call "vs.cost.infer/v-sort-by" [10 :fn []] [11 :any "no-axiom reduce"]] [12 :call "vs.cost.infer/bad-claim" [13 :op "map" ["any" "any"] [14 :const :kw] [15 :var "f"]]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

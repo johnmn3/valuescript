@@ -8,8 +8,8 @@ leaf fn 1 "values-equal"
 leaf fn 2 "count"
 inline vs.analyzer/eo-vec=?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t0] [:Counted t1] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Join [:tuple] t2 t4] [:Join [:tuple] t3 t5] [:Seqable t0 t2] [:Seqable t1 t3] [:Seqable t2 t6] [:Seqable t3 t7] [:Seqable t4 t8] [:Seqable t5 t9]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-ent=?" ["a" "b"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom ="] [7 :if [8 :call "vs.analyzer/eo-vec=?" [9 :any "no-axiom nth"] [10 :any "no-axiom nth"]] [11 :if [12 :call "vs.analyzer/eo-vec=?" [13 :any "no-axiom nth"] [14 :any "no-axiom nth"]] [15 :call "vs.analyzer/eo-vec=?" [16 :if [17 :any "no-axiom <"] [18 :op "vector" []] [19 :any "no-axiom nth"]] [20 :if [21 :any "no-axiom <"] [22 :op "vector" []] [23 :any "no-axiom nth"]]] [24 :const :other]] [25 :const :other]] [26 :const :other]] [27 :const :other]] [28 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-ent=?" ["a" "b"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom ="] [7 :if [8 :call "vs.analyzer/eo-vec=?" [9 :any "dom nth"] [10 :any "dom nth"]] [11 :if [12 :call "vs.analyzer/eo-vec=?" [13 :any "dom nth"] [14 :any "dom nth"]] [15 :call "vs.analyzer/eo-vec=?" [16 :if [17 :any "no-axiom <"] [18 :op "vector" []] [19 :any "dom nth"]] [20 :if [21 :any "no-axiom <"] [22 :op "vector" []] [23 :any "dom nth"]]] [24 :const :false]] [25 :const :false]] [26 :const :false]] [27 :const :false]] [28 :const :false]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

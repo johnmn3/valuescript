@@ -19,9 +19,9 @@ leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.analyzer-scope/nsmod-from"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-compile-error!
-type 1 [:all [t0] [] [:fn [[:string [:or :nil :string] t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-lay-path" ["lname" "mem" "ns"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :let "a" [5 :call "vs.analyzer/vs-kw-text" [6 :var "mem"]] [7 :let "tns" [8 :call "vs.analyzer-scope/nsc-resolve-alias" [9 :var "ns"] [10 :var "a"]] [11 :let "fm" [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "vs.analyzer/vs-foreign-mod" [16 :var "ns"] [17 :var "tns"]]] [18 :any "op do"]]]]]]
+type 1 [:all [t0] [] [:fn [[:string [:or :nil :string] t0] [:any [:no-summary "vs.analyzer-scope/nsmod-from"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-lay-path" ["lname" "mem" "ns"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :let "a" [5 :call "vs.analyzer/vs-kw-text" [6 :var "mem"]] [7 :let "tns" [8 :call "vs.analyzer-scope/nsc-resolve-alias" [9 :var "ns"] [10 :var "a"]] [11 :let "fm" [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "vs.analyzer/vs-foreign-mod" [16 :var "ns"] [17 :var "tns"]]] [18 :let "_" [19 :if [20 :let "or__0" [21 :any "no-axiom nil?"] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :any "no-axiom not"]]] [26 :call "vs.analyzer/vs-compile-error!" [27 :any "no-axiom str"]] [28 :const nil]] [29 :call "vs.analyzer-scope/nsmod-from" [30 :var "fm"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -35,8 +35,8 @@ inline vs.reader/vs-octal-char?
 inline vs.reader/vs-read-char-uhex
 inline vs.reader/vs-unicode-char?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-read-char" ["reader"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-read-char" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :call "vs.reader/cursor-at-end?" [6 :var "reader"]] [7 :call "vs.reader/reader-error!" [8 :var "reader"] [9 :const :other]] [10 :if [11 :call "vs.reader/vs-named-char" [12 :var "reader"] [13 :const :other]] [14 :any "no-axiom vs.core/rt-char-of-code"] [15 :if [16 :call "vs.reader/vs-named-char" [17 :var "reader"] [18 :const :other]] [19 :any "no-axiom vs.core/rt-char-of-code"] [20 :if [21 :call "vs.reader/vs-named-char" [22 :var "reader"] [23 :const :other]] [24 :any "no-axiom vs.core/rt-char-of-code"] [25 :if [26 :call "vs.reader/vs-named-char" [27 :var "reader"] [28 :const :other]] [29 :any "no-axiom vs.core/rt-char-of-code"] [30 :if [31 :call "vs.reader/vs-named-char" [32 :var "reader"] [33 :const :other]] [34 :any "no-axiom vs.core/rt-char-of-code"] [35 :if [36 :call "vs.reader/vs-named-char" [37 :var "reader"] [38 :const :other]] [39 :any "no-axiom vs.core/rt-char-of-code"] [40 :if [41 :let "and__0" [42 :any "no-axiom ="] [43 :if [44 :var "and__0"] [45 :let "b" [46 :call "vs.reader/cursor-peek-byte" [47 :var "reader"] [48 :const 1]] [49 :let "and__0'1" [50 :any "no-axiom >="] [51 :if [52 :var "and__0'1"] [53 :let "and__1" [54 :any "no-axiom not"] [55 :if [56 :var "and__1"] [57 :any "no-axiom not"] [58 :var "and__1"]]] [59 :var "and__0'1"]]]] [60 :var "and__0"]]] [61 :call "vs.reader/reader-error!" [62 :var "reader"] [63 :any "no-axiom str"]] [64 :if [65 :call "vs.reader/vs-unicode-char?" [66 :var "reader"]] [67 :call "vs.reader/vs-read-char-uhex" [68 :var "reader"]] [69 :if [70 :call "vs.reader/vs-octal-char?" [71 :var "reader"]] [72 :call "vs.reader/vs-read-char-octal" [73 :var "reader"]] [74 :any "no-axiom vs.core/rt-char-of-text"]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

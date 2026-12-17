@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-items
 source src/vs/core.vs
 span sha256:97c7754e45c97bf2acb40b9b010a71e5e35f41913be76006edc51c0b98f7910f 566
-module fn fn.wasm sha256:c5b929d3f36a592315ed9b3091fc38e8b15eec3fef4879d03dc48ec06c313b27 1345 kind=1
+module fn fn.wasm sha256:5b749cbf93a0c69d624f22380c03a239b076d1af7a50c1fbb067971c5f0770ce 1253 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,11 +15,9 @@ leaf fn 8 "vs.core/-c2-nth2"
 leaf fn 9 "vs.core/prog-h-cpr"
 leaf fn 10 " "
 leaf fn 11 "vs.core/prog--next"
-leaf fn 12 "vs.core/rt-lng-bits"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long :string [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-scat"]]]]
-typed 0 any,any,long,any,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-cpr-items" ["s0" "st" "d" "sep" "entries?"] [1 :let "pl" [2 :any "no-axiom vs.core/rt-seqat"] [3 :loop [["s" [4 :var "s0"]] ["i" [5 :const 0]] ["acc" [6 :const :other]]] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :var "acc"] [10 :if [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :const :other] [14 :any "no-axiom >="]] [15 :any "no-axiom vs.core/rt-scat"] [16 :let "e" [17 :any "no-axiom vs.core/prog--first"] [18 :let "p" [19 :if [20 :var "entries?"] [21 :any "no-axiom vs.core/rt-scat"] [22 :any "no-axiom vs.core/prog-h-cpr"]] [23 :recur [24 :any "no-axiom vs.core/prog--next"] [25 :any "no-axiom +"] [26 :any "no-axiom vs.core/rt-scat"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-cpr-items" ["s0" "st" "d" "sep" "entries?"] [1 :let "pl" [2 :any "no-axiom vs.core/rt-seqat"] [3 :loop [["s" [4 :var "s0"]] ["i" [5 :const 0]] ["acc" [6 :const :other]]] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :var "acc"] [10 :if [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :const :false] [14 :any "no-axiom >="]] [15 :any "no-axiom vs.core/rt-scat"] [16 :let "e" [17 :any "no-axiom vs.core/prog--first"] [18 :let "p" [19 :if [20 :var "entries?"] [21 :any "no-axiom vs.core/rt-scat"] [22 :any "no-axiom vs.core/prog-h-cpr"]] [23 :recur [24 :any "no-axiom vs.core/prog--next"] [25 :any "no-axiom +"] [26 :any "no-axiom vs.core/rt-scat"]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

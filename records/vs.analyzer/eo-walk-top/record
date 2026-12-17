@@ -23,8 +23,8 @@ leaf fn 16 "println"
 inline vs.analyzer/eo-trace!
 inline vs.analyzer/eo-trace?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-walk-top" ["form" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom <"] [6 :call "vs.analyzer/eo-cand-let?" [7 :var "form"] [8 :var "ns"]] [9 :const :other]] [10 :const :other]] [11 :let "w" [12 :call "vs.analyzer/eo-walk-form" [13 :var "form"] [14 :call "vs.analyzer/eo-bound-names" [15 :var "form"] [16 :op "vector" []]] [17 :var "ns"]] [18 :if [19 :any "no-axiom nil?"] [20 :var "form"] [21 :any "op do"]]] [22 :var "form"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-walk-top" ["form" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom <"] [6 :call "vs.analyzer/eo-cand-let?" [7 :var "form"] [8 :var "ns"]] [9 :const :false]] [10 :const :false]] [11 :let "w" [12 :call "vs.analyzer/eo-walk-form" [13 :var "form"] [14 :call "vs.analyzer/eo-bound-names" [15 :var "form"] [16 :op "vector" []]] [17 :var "ns"]] [18 :if [19 :any "no-axiom nil?"] [20 :var "form"] [21 :let "_" [22 :if [23 :call "vs.analyzer/eo-trace?"] [24 :call "vs.analyzer/eo-trace!" [25 :any "str of other than a text and a raw number"]] [26 :const nil]] [27 :var "w"]]]] [28 :var "form"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
