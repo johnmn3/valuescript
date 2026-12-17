@@ -35,7 +35,7 @@
     (is (pos-rat? (get (:coef b) "n")) "each iteration conj's: the coefficient on n is positive")
     (is (= 1 (count (lp-lines cert))) "one counted loop, one potential p.N (R7)")
     ;; the certificate's solution is the solver's least solution of the generated program
-    (let [lp (infer/constraints (cir-of cert) nil {})
+    (let [lp (infer/constraints (cir-of cert) nil {} nil)
           sol (infer/solve lp)]
       (is (nil? (:none lp)))
       (is (= sol (:lp (infer/parse-certificate cert)))))))

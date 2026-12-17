@@ -32274,18 +32274,26 @@
     (let [op (.-op n) c (fn [x] (cost-core ts (cost-anode x)))]
       (cond
         (= op "local") [:local (.-slot n) (.-name n) (cost-ty ts (.-slot n))]
-        (= op "literal") (let [k (vs.ir/__vs-litKind (.-value n))] [:lit k (if (= k "int") (.-value n) nil)])
+        ;; an integer's value; a keyword's printed length, which says whether its text fits the kernel's key memo (U7
+        ;; §2.8 (B): a longer key is minted at each map literal and get)
+        (= op "literal") (let [k (vs.ir/__vs-litKind (.-value n))]
+                           [:lit k (cond (= k "int") (.-value n) (= k "kw") (count (ty-kw-text n)) :else nil)])
         (= op "let") [:let (cost-binds ts (.-bindings n)) (c (.-body n))]
         (= op "loop") [:loop (cost-binds ts (.-bindings n)) (c (.-body n))]
         (= op "if") [:if (c (.-test n)) (c (.-then n)) (c (.-else n))]
         (= op "recur") [:recur (cost-list (.-args n) (fn [x] (cost-core ts x)))]
         (= op "vector") [:vector (cost-list (.-items n) (fn [x] (cost-core ts x)))]
-        (= op "fn") [:fn []]
-        (= op "do") (let [fs (cost-list (.-forms n) (fn [x] (cost-core ts x)))] (if (= 1 (count fs)) (nth fs 0) [:other "do"]))
+        ;; one arity and no rest: its params and body (U7 §2.8 (B), closure-call), else opaque. The body is its own
+        ;; frame's: its slots are not the definition's, so no type of ts is read for them
+        (= op "fn") (if (if (.-multi n) false (not (.-variadic n)))
+                      [:fn (cost-list (.-params n) (fn [b] [(.-slot b) (.-name b) nil])) (cost-core nil (cost-anode (.-body n)))]
+                      [:fn []])
+        (= op "do") (let [fs (cost-list (.-forms n) (fn [x] (cost-core ts x)))] (if (= 1 (count fs)) (nth fs 0) [:do fs]))
         (= op "call")
         (let [f (cost-anode (.-fn n)) as (cost-list (.-args n) (fn [x] (cost-core ts x)))]
           (cond (= (.-op f) "var") [:call (.-name f) as]
                 (if (= (.-op f) "local") (< (.-slot f) 0) false) [:self as]
+                (= (.-op f) "local") [:lcall (.-slot f) as]
                 :else [:other "call"]))
         :else [:other op]))))
 (defn cost-core-of [qn fnnode]   ;; nil for a multi-arity or variadic fn (one CIR an arity is a later unit)

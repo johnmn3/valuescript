@@ -8,11 +8,15 @@
    its claim, and each row is pinned at two sizes. At the done bar every row carries at least ^:balanced; a row is
    strengthened to ^:no-alloc or ^{:alloc '(<= …)} with the form its certificate proves, in the board and here in one
    commit. Until then a row carries a claim only once it proves (U7 §2.8, amended 2026-12-16): all 34 carried
-   ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. MEASURED on unit 7's
-   probe pair pmt8 (ts/unit-7 96db8c89b67, main 775cfae3270's row bodies), 2026-12-16 9:52 PM ET: 149 passed, 54
-   failed. The 54 are the 18 rows that carry no claim yet, three assertions each. The 16 claimed rows pass every
-   assertion, their pins included; f1 and fd carry ^:balanced so that defn-call-long and defn-call-double have their
-   callees' bounds (pmt6, twelve claimed rows: 129 passed, 66 failed; pmt5, eight: 109 passed, 78 failed)."
+   ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. A row whose bound
+   holds only for a kind of argument states it in a domain line, ^{:balanced true :vs.cost/dom '{m :map}}, and its
+   claim reads "balanced for m a map" (U7 §2.8 (B)). MEASURED on unit 7's probe pair pmt10 (ts/unit-7 c720d33dc67),
+   2026-12-17 3:57 AM ET: 199 passed, 24 failed. The 24 are the 8 rows that carry no claim yet, three assertions
+   each: hof-call, multimethod-call, lazy-map-reduce, list-walk, vec-seq-walk, vec-reduce, record-field and
+   stored-record. The 26 claimed rows pass every assertion, their pins included; f1 and fd carry ^:balanced so that
+   defn-call-long and defn-call-double have their callees' bounds (pmt9, twenty-four claimed rows: 189 passed, 30
+   failed; pmt8, sixteen: 149 passed, 54 failed; pmt6, twelve: 129 passed, 66 failed; pmt5, eight: 109 passed, 78
+   failed)."
   (:require [vs.cost.check :as check]
             [vs.cost.infer :as infer]
             [vs.cost.pin :as pin]
@@ -45,23 +49,23 @@
 (defn ^:balanced double-cmp [n] (loop [i 0 x 0.25 c 0] (if (< i n) (recur (inc i) (+ (* x 0.5) 0.75) (if (> x 1.0) (inc c) c)) c)))
 (defn ^:balanced defn-call-long [n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 (bit-xor i z)))) acc))))
 (defn ^:balanced defn-call-double [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (fd x 0.999)) x)))
-(defn closure-call [n k] (let [g (fn [x] (+ x k)) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc))))
+(defn ^:balanced closure-call [n k] (let [g (fn [x] (+ x k)) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc))))
 (defn hof-call [n] (apply-f f1 n))
 (defn ^:balanced protocol-mono [n] (let [t (T1. 3) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t (bit-xor i z)))) acc))))
 (defn ^:balanced protocol-bi [n] (let [a (T1. 3) b (T2. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc))))
 (defn multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc))))
-(defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
-(defn map-get-int [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{m :map}} kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{m :map}} map-get-int [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) acc)))
 (defn ^:balanced map-assoc [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))
-(defn vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{v :vector}} vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
 (defn ^:balanced vec-conj [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
-(defn vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
+(defn ^{:balanced true :vs.cost/dom '{v :vector}} vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
 (defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
 (defn ^:balanced record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
 (defn ^:balanced str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
-(defn char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
-(defn aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
-(defn aset-long [n ^longs a] (loop [i 0] (if (< i n) (do (aset a (rem i 1000) i) (recur (inc i))) (aget a 999))))
+(defn ^{:balanced true :vs.cost/dom '{s :text}} char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
+(defn ^{:balanced true :vs.cost/dom '{a :longs}} aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{a :longs}} aset-long [n ^longs a] (loop [i 0] (if (< i n) (do (aset a (rem i 1000) i) (recur (inc i))) (aget a 999))))
 (defn list-walk [n l] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
 (defn vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
 (defn vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
@@ -71,8 +75,8 @@
 (defn ^:balanced alloc-map2 [n] (loop [i 0 m {:a 0 :b 0}] (if (< i n) (recur (inc i) {:a i :b (:a m)}) (+ (:a m) (:b m)))))
 (defn ^:balanced kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
 (defn stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
-(defn stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
-(defn stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
+(defn ^{:balanced true :vs.cost/dom '{a :atom/map}} stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
+(defn ^{:balanced true :vs.cost/dom '{a :atom/vector}} stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
 
 ;; ── the arguments, built as -main builds them, before any lap
 (def v (vec (range 1000)))

@@ -16,7 +16,8 @@
        0 records and read GREEN);
      · vs.cost.check refuses a record's certificate, a `cost claim` line it does not prove included (§2.7);
      · a `cost callee <q> <resource> <lf>` line names a bound the callee's own record does not carry (§2.6: the checker
-       takes a callee's bound as given; this gate is where it is compared);
+       takes a callee's bound as given; this gate is where it is compared), a `cost callee <q> dom $j <kind>` line a
+       domain it does not state, or a caller that takes a bound of q leaves out one of q's `cost dom` lines (§2.8 (B));
      · src/vs/cost/check.vs is over 400 lines, or requires anything but clojure.string and vs.cost.axioms (§2.7);
      · a row the board runs (`(row "x"` / `(srow "x"` in test/perf/scoreboard/prim_rows.clj), or a definition the copy
        u7_scoreboard_claims_test.vs and the board both hold, has a `(defn` line in the copy not byte-equal to the
@@ -56,14 +57,28 @@
   (let [[a b & more] (str/split l #" ")]
     (str/join " " (concat [a (first (str/split b #"@"))] more))))
 
-(defn- callee-misses [by-name ls]   ;; the `cost callee` lines whose bound the callee's record does not carry
-  (keep (fn [l]
-          (when (str/starts-with? l "cost callee ")
-            (let [[_ _ q r & lf] (str/split l #" ")
-                  want (if (= r "kept") (str "cost kept blocks " (str/join " " lf)) (str "cost bound " r " " (str/join " " lf)))
-                  have (set (map unarity (get by-name q)))]
-              (when-not (contains? have want) [q want]))))
-        ls))
+(defn- doms-by-pos [ls]   ;; a record's `cost dom p kind` lines as `$j kind`, j p's place among its `cost cir` parameters
+  (let [ps (some (fn [l] (when (str/starts-with? l "cost cir ") (nth (read-string (subs l 9)) 3))) ls)]
+    (set (keep (fn [l] (when (str/starts-with? l "cost dom ")
+                         (let [[_ _ p kd] (str/split l #" ") j (first (keep-indexed (fn [j x] (when (= x p) j)) ps))]
+                           (when j (str "$" j " " kd)))))
+               ls))))
+
+;; the `cost callee` lines whose bound or stated domain the callee's record does not carry, and each domain line of a
+;; callee the caller takes a bound of but does not list (§2.8 (B), the coordinator's condition 1: a caller takes a
+;; callee's bound only for arguments of the kinds it states)
+(defn- callee-misses [by-name ls]
+  (let [cs (keep (fn [l] (when (str/starts-with? l "cost callee ") (str/split l #" "))) ls)
+        listed (set (keep (fn [[_ _ q r & m]] (when (= r "dom") (str q " " (str/join " " m)))) cs))]
+    (concat
+      (keep (fn [[_ _ q r & lf]]
+              (if (= r "dom")
+                (when-not (contains? (doms-by-pos (get by-name q)) (str/join " " lf)) [q (str "cost dom " (str/join " " lf))])
+                (let [want (if (= r "kept") (str "cost kept blocks " (str/join " " lf)) (str "cost bound " r " " (str/join " " lf)))]
+                  (when-not (contains? (set (map unarity (get by-name q))) want) [q want]))))
+            cs)
+      (for [q (distinct (map (fn [c] (nth c 2)) cs)) d (doms-by-pos (get by-name q)) :when (not (contains? listed (str q " " d)))]
+        [q (str "unlisted cost callee dom " d)]))))
 
 (defn- defn-lines [src]   ;; name -> its `(defn` line: the name is the last word before the param vector
   (into {} (keep (fn [l] (when (str/starts-with? l "(defn ")

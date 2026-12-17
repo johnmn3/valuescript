@@ -5114,16 +5114,16 @@
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
-  (if (rt-nil? c)
-    out
-    (let [it (rt-lix (rt-items c))
-          k (rt-seqkind it)
-          m (if (= k 0) 0 (rt-seqn it k))]
-      (loop [i 0]
-        (if (< i m)
-          (do (rt-accpush out (rt-seqat it k i))
-              (recur (+ i 1)))
-          out)))))
+  ;; by the kernel's walk: $pcat (program_runtime.vs:24081) through its export rt-acc-cat (f1147), the index an i32.
+  ;; The loop that stood here walked its own index into rt-seqat, and an index past 65,535 crossed that call boxed:
+  ;; one class-3 block for each item past 65,535 in every transient of a vector, every cons onto a seqable and every
+  ;; builder seq made here (docs/type-system/U7-cost-certificates.md §2.8, the seeding's index box). $pcat is the
+  ;; same walk: nil adds nothing, an items kind of 0 adds no item, any other kind adds its $seqn items by $seqat, in
+  ;; order. f1147's own note reads the same box off concat's walk.
+  ;; MEASURED on pmt10 (2026-12-17): copying 100,000 items allocated 34,479 blocks by the loop and 14 through
+  ;; rt-acc-cat, the 34,465 fewer all class 3. The two builders were equal for vectors of 0 to 100,000 items, a list,
+  ;; a string, a map, a set, () and nil.
+  (rt-acc-cat out c))
 ;; cons: onto a delayed seq core.vs's cell (the tail unforced); onto nil or a seqable a kernel LIST with x in
 ;; front (a list shares its tail) — onto a collection a Cons (UP1 A5, RT.cons: its conj carries no metadata), onto nil
 ;; a PersistentList; a value the list cannot hold inline makes x and c's items a builder SEQ; onto a string, a map or a

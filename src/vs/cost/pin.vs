@@ -222,7 +222,7 @@
   (let [table (into {} (map (fn [[[op reps :as k] row]]
                               [k (if (some #{"box"} reps) (assoc row :blocks 0 :size (mapv (fn [_] 0) reps)) row)])
                             axioms/rows))
-        lp (infer/constraints (:cir c) table (:callees c))]
+        lp (infer/constraints (:cir c) table (:callees c) (:dom c))]
     (when-not (:none lp) (get (infer/solve lp) "c.1"))))
 
 (defn pin!
