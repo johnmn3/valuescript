@@ -528,6 +528,13 @@
    "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
    "sigma-node" "sigma-entry"])
 
+;; the table's id is taken over every row's text, which vs.cost.axioms escapes and refuses outside printable ASCII, and
+;; a pair whose table does not escape refuses every certificate it writes (MEASURED 2026-12-16, probe pair pmt7: an em
+;; dash in the assoc! row's :why; gate 22 read 8,820 absent and 0 certified, and this file walled at its compile). A
+;; program reads the rows from source, so this runs on the pair before the one that bakes them
+(deftest the-table-has-an-id
+  (is (str/starts-with? (axioms/axioms-id) "sha256:")))
+
 (deftest every-row-is-pinned-here
   (is (= (set (map (fn [[_ row]] (:pin row)) axioms/rows))
          (set (map (fn [nm] (str "u7_axiom_pins_test/" nm)) pinned))))
