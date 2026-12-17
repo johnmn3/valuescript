@@ -1919,3 +1919,42 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   - `lb_nested_carry_test` 5 passed, 0 failed;
   - the same five rows printed right by `bin/vs run`;
   - `test/vs/u2_bound_edge_fn_frame_test.vs` and the rung tests (`test/vs/rung_*`, `jit_long_rung*`) as on main's pair.
+
+### The fix's probe pair, 2026-12-16 (8:39:59 – 9:06:25 PM ET): green on its list
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/lbfix` on `be2c41fb04`, alone, in the background, with
+  a log; rc 0.
+  - `VS-BUILD stale set: 1 records in 1 files` (8:41:17 PM ET): `jit_wasm.vs`, the one changed form.
+  - `HARVEST: src/vs/jit_wasm.vs · minter a0388bd686e1352b · stale 0`.
+  - `RECORDS-CHECK: definitions 23619 · stale 0 · doubled 0 · layout value 17495 c` (8:52:08 PM ET).
+  - DROPDEL-VERIFY OK; UNRESOLVED-CALLEES `sites=1142 names=42` CLEAN; ARM-CHECK CLEAN.
+  - `VS-BUILD linked /home/user/un-work/lbfix/link/byform.wasm c7eae9f00b11b8cc` (9:06:25 PM ET). The pair is a probe
+    and stays out of the tree.
+- **The records it wrote** are commit `04a492b7e7` (tier 1 green). It changes 1,563 files in four namespaces:
+  `vs.jit-wasm` 1,380, `vs.wasm.backend` 146, `vs.jit.runtime-abi` 35, `vs.wasm.encode` 2.
+  - 331 files are modified: 248 records and 78 `fn.wasm`.
+  - 1,231 built stamps are renamed to new hashes, and 1 stamp is deleted.
+  - The fix's own outputs are `w5-lb-env` and its two callers in `jit_wasm.vs`, `w5-lb-plan` and `w5-emit-lb-loop`.
+- **Not explained, for the coordinator: the harvest rewrites forms the fix does not touch.**
+  - Of the 248 records, 74 gain `typed` lines (91 lines in all) and 5 lose some (6 lines). 67 `leaf` lines are
+    added and 22 removed.
+  - Main's committed records do not have those lines under the same minter, `a0388bd686e1352b`. For example,
+    `vs.jit-wasm/call-arg` gains `typed 0 any,long>any fn$t0` and `typed 1 any,double>any fn$t1`.
+  - So a harvest by main's dev image does not reproduce main's own records for these forms. The cause is not
+    measured.
+- **On the pair** (`VALUESCRIPT_PATH=/home/user/un-work/lbfix/link/byform.wasm`):
+  - `lb_nested_carry_test`: `VS-TEST: files=1 pass=1 fail=0 walled=0` (9:07 PM ET). On main's pair it was 2 passed,
+    3 failed.
+  - The five rows printed by `bin/vs run` (9:10 PM ET): `[10 10 10]`, `[]`, `10`, `[2 2 2 2]`, `[[35 36 39]]`.
+  - `eb0`, the 12-line copy of `records.vs`'s each-body with no guard, ran out of slab on main's pair. On this pair it
+    answers `[[35 36 39]]`.
+  - In eb0's module text, `local.set 43` falls from 6 to 4, loop bodies from 12 to 10, and each-body from 2,455 to
+    2,047 lines. The inner loop no longer copies its bound into the outer loop's local.
+- **The rung tests answer as on main's pair.** The command is `bin/vs test 'rung_|jit_long_rung|u2_bound_edge'`:
+  - main's pair (8:30:18 – 8:39:38 PM ET): `VS-TEST: files=17 pass=16 fail=1 walled=0`;
+  - the fix pair (9:11:46 – 9:21:17 PM ET): `VS-TEST: files=17 pass=16 fail=1 walled=0`;
+  - the one red on both is `vs/rung_param_arm_test.vs (8 passed, 3 failed)`, so it predates the fix.
+- **What is next.**
+  - `ts/unit-n-lbfix` is ready to land: the fix, its test, its records and this ledger.
+  - Once it lands, `lb_nested_carry_test.vs` moves to `test/vs/`.
+  - Then L2 merges main and rebuilds its pair on a compiler that carries the fix.
