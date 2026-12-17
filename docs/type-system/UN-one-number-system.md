@@ -295,7 +295,9 @@ call; under D1 only the named checked functions pay it.
 ### 2.3 New core vocabulary and the checked functions (owner: this unit; `src/vs/core.vs`, `analyzer.vs`)
 
 **AS BUILT (N.2, §9):** no analyzer route for the exact functions and no `vs.core/num-intx`; the rung types the
-resolved names over proven longs and every other operand takes the shims as today.
+resolved names over proven longs and every other operand takes the shims as today. **Written 2026-12-17 (C, John's
+order to implement every unit, NOT BUILT, NOT TESTED):** analyzer.vs `num-exact-name` routes every spelling of the table
+in `num-full-name`, and core.vs `num-intx` is a defn beside `prog-h-int-cast` (not a kernel row: no port change).
 
 **The byte functions** the compiler and the toolchain call by name, once their namespaces read chars:
 

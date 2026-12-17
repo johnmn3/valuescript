@@ -24396,9 +24396,28 @@
 ;; clojure.core/<name> is the routed name; vs.core/<name>, for a name A2 routes, is the language's own fn (UP1 A2
 ;; slice 6): a user namespace's `byte` is Clojure's checked cast, and `vs.core/byte` the one-byte string vs/docs/abi.md
 ;; §Bytes names — MEASURED on chain s6: (vs.core/byte 65) ran to RUN-TRIP vs.core/byte, the name bound to no row
+;; THE CHECKED FUNCTIONS BY NAME (type-system unit N §2.3): Clojure's and Java's spellings of the exact arithmetic route
+;; straight to the kernel's "long overflow" rows, so a call takes the rung's checked op and never the shim chain
+;; (clojure.math → java.lang.Math → StrictMath, a generic call each). MEASURED before (unit N's board on landing #19's
+;; pair a0388bd686e1352b, 2026-12-16): the add-exact row, a loop of clojure.math/add-exact, read ×1616 the JVM's. A
+;; qualified name cannot be shadowed by a local; a refer of clojure.math's name resolves to the qualified name first.
+;; Math/toIntExact routes to core.vs's num-intx ("integer overflow"). floor-div and floor-mod keep their shims (§2.3).
+(defn num-exact-name [full]
+  (let [cm (if (string-starts-with? full "clojure.math/") (substring-from full 13) nil)
+        jm (if (string-starts-with? full "java.lang.Math/") (substring-from full 15)
+             (if (string-starts-with? full "Math/") (substring-from full 5) nil))]
+    (cond (or (= cm "add-exact") (= jm "addExact")) "vs.core/num-addx"
+          (or (= cm "subtract-exact") (= jm "subtractExact")) "vs.core/num-subx"
+          (or (= cm "multiply-exact") (= jm "multiplyExact")) "vs.core/num-mulx"
+          (or (= cm "increment-exact") (= jm "incrementExact")) num-incx-name
+          (or (= cm "decrement-exact") (= jm "decrementExact")) num-decx-name
+          (or (= cm "negate-exact") (= jm "negateExact")) "vs.core/num-negx"
+          (= jm "toIntExact") "vs.core/num-intx"
+          :else nil)))
 (defn num-full-name [ns full]
   (if (num-ns? ns)
     (cond
+      (num-exact-name full) (num-exact-name full)
       (string-starts-with? full "clojure.core/")
       (let [t (num-ovf-name ns (num-name (substring-from full 13)))]
         (if t t full))

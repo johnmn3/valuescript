@@ -15239,6 +15239,14 @@
           (throw (prog-h-throwable "java.lang.ArithmeticException" "integer overflow"))
           l))
       (prog-h-cast-error x))))
+;;@arity vs.core/num-intx 1
+;; Math/toIntExact, routed here by the analyzer (type-system unit N §2.3, num-exact-name): the long itself inside the int
+;; range, past it Java's ArithmeticException "integer overflow". It replaces StrictMath.vs's toIntExact on a direct
+;; call, which computed over doubles; a caller taking Math/toIntExact as a value still reaches the shim.
+(defn num-intx [a]
+  (if (if (< a -2147483648) true (> a 2147483647))
+    (throw (prog-h-throwable "java.lang.ArithmeticException" "integer overflow"))
+    a))
 ;; a quotient that is no number — an infinity or NaN: Clojure's BigDecimal conversion raises NumberFormatException
 (defn prog-h-quot-finite [q]
   (if (vs.core/rt-finite? q) q (throw (prog-h-throwable "java.lang.NumberFormatException" "Infinite or NaN"))))
