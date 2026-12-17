@@ -69,8 +69,18 @@
 (deftest the-mode-is-a-launch-word-of-the-compile
   (is (str/includes? boot "`ovfthrow`") "boot.vs names the word")
   (is (str/includes? boot "(wasm/defn- ovf_word_p [stg]") "and reads it from the command line")
-  (is (= 2 (dec (count (str/split boot #"\(wasm/when \(ovf_word_p stg\) \(ovf_mark\)\)"))))
-      "at both verbs that compile: `compile` and `session`")
+  (is (= 1 (dec (count (str/split boot #"\(wasm/when \(ovf_word_p stg\) \(ovf_mark\)\)"))))
+      "THE SESSION asks for the word and marks it at once: it reads nothing before")
+  ;; `compile` asks before its source read, whose iovec and filestat reuse the argv pointer array. MEASURED before
+  ;; (main 7a1a33a5e97's pair, 2026-12-16): this row counted the session's line twice, once for `compile`, whose arm
+  ;; asked after the read, so the windowed compile's `compile pair w<S>:<C> ovfthrow …` (the word at argv[4]) compiled
+  ;; in wrap: mode_keys 9 of 13 (UN §9)
+  (testing "`compile` reads the word in $start before the first source read, and its arm marks from that reading"
+    (let [s (str/index-of boot "(wasm/defn start {")
+          w (when s (str/index-of boot "(wasm/set! ovfw (ovf_word_p stg))" s))
+          rd (when s (str/index-of boot "wasi_snapshot_preview1/fd_read" s))]
+      (is (and w rd (< w rd)) "the word is read before the source")
+      (is (str/includes? boot "(wasm/when ovfw (ovf_mark))") "the compile arm marks from it")))
   (is (str/includes? (text "src/vs/kernel/wasm/program_runtime.vs") "\"prog:__vs-long-overflow-throw?\"")
       "program-runtime answers the mark")
   (is (str/includes? (region analyzer "(defn ovf-throw?") "(__vs-long-overflow-throw?)") "the analyzer asks the row")

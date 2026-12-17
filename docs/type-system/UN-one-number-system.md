@@ -2018,3 +2018,41 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     a probe pair has no landed dev image beside it; so the expected count is 12 of 13;
   - `lb_nested_carry_test` 1 passed, as on the bound-edge pair;
   - `un_table_mode_test` and `un_mode_test` under `--long-overflow throw`, as on main's pair.
+
+### The overflow fix's probe pair, 2026-12-16 (9:50:57 – 10:05:09 PM ET): green on its list but one row, which was mine
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/ovfwin` on `93bd994ac0`, alone, in the background,
+  with a log; rc 0, 14 min 12 s.
+  - `VS-BUILD stale set: 2 records in 1 files` (9:52:02 PM ET): `boot.vs`'s `ovf_word_p` and `start`.
+  - `kernel boot: defns 512 · written 512 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY: 512/512 equal · 0 refused ·
+    0 differ`.
+  - `RECORDS-CHECK: definitions 23619 · stale 0 · doubled 0 · layout value 17495 c` (9:59:05 PM ET).
+  - UNRESOLVED-CALLEES `sites=1142 names=42` CLEAN; ARM-CHECK CLEAN; DROPDEL-VERIFY OK.
+  - `VS-BUILD linked /home/user/un-work/ovfwin/link/byform.wasm fa00bfea79d076c7` (10:05:09 PM ET). The pair is a
+    probe and stays out of the tree.
+- **Its records** are commit `326566ca90` (tier 1 green): 514 files, all of `vs.kernel.wasm.boot`.
+- **On the pair**, each check judged by its own lines (10:05 – 10:12 PM ET):
+  - by hand, `compile pair w0:1000000 ovfthrow` records `vs.core/num-addx` and `num-mulx`; without the word, `num-add`
+    and `num-mul`. On main's pair the first line recorded `num-add`.
+  - `mode_keys` (main's compile of it; its children run `bin/vs` on this pair): `MODE-KEYS: FAIL 12/13`. The four
+    throw rows are right: `run throw` twice answers `long overflow`, and `-e throw` exits 1 naming it. The one red is
+    `records trees of the file` (want 2, got none), which is the landing's dev image key, above. On main's pair:
+    9 of 13.
+  - `lb_nested_carry_test`: `VS-TEST: files=1 pass=1 fail=0`.
+  - `bin/vs test --long-overflow throw 'un_table_mode|un_mode_test'`: un_table_mode passes; `un_mode_test.vs (34
+    passed, 1 failed)`.
+- **The un_mode row was a pin of the defect.** `the-mode-is-a-launch-word-of-the-compile` counted the text
+  `(wasm/when (ovf_word_p stg) (ovf_mark))` in `boot.vs` and wanted 2: one for `session`, one for `compile`. The
+  fixed tree has 1, main's has 2.
+  - The row reads the source, not the pair: main's pair read the same 34 passed, 1 failed over the fixed tree (10:12
+    PM ET).
+  - Restated: the session's line once; and in `$start`, `(wasm/set! ovfw (ovf_word_p stg))` before the first
+    `fd_read`, with the compile arm's `(wasm/when ovfw (ovf_mark))`. It now checks where the word is read, which the
+    old row could not see.
+  - On the fix pair it passes in both modes: `--long-overflow throw` `VS-TEST: files=1 pass=1 fail=0` (10:14:38 PM
+    ET), wrap `files=1 pass=1 fail=0` (10:15:33 PM ET). On main's tree it is red: main's `boot.vs` has no `ovfw` and
+    two of the session's line.
+- **What is next.**
+  - `ts/unit-n-ovfwin` is ready to land. It carries the bound-edge fix (`ts/unit-n-lbfix`), so landing its tip
+    lands both with one build.
+  - Once it lands, mode_keys reads 13 of 13 only when the landed dev image's key names the landed records tree.
