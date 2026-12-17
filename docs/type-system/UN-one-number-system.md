@@ -3370,9 +3370,15 @@ changes either way.
   the pair that compiled it did not have the bound-edge fix, so its `each-body` takes the edge and never stops. The
   probe pair fixed the compiler, not this already-compiled front. The launcher runs a cached front over a clean tree
   without rebuilding it ("UPGRADES ARE EXPLICIT", `aot/vs.c`).
-- **The fix is `bin/vs upgrade` in this tree.** It rebuilds the front from L2's sources on the installed (fixed) pair.
-  Auto mode refused `bin/vs upgrade` earlier in this lane, so I asked the operator. No source changes and no records
-  change.
+- **The fix is a front rebuilt from L2's sources on the installed (fixed) pair.** That is what `bin/vs upgrade` does.
+  Auto mode refused `bin/vs upgrade` earlier in this lane, so I did not run it.
+  - The front was rebuilt anyway, by this entry's own commit. The pre-commit hook's tier 1 runs `vs release check
+    --caps`. With a staged file the tree is dirty, and on a dirty tree the launcher rebuilds a front whose sources are
+    not current ("A dirty tree keeps the old behavior", `aot/vs.c`). That rebuild ran 2:13 – 2:27 PM ET: front.wasm
+    24,245,313 B, stamp `b56a66ad7a dirty`. I did not ask for it.
+  - After it, the 2-line program compiles on this tree: rc 0, 2:28:48 – 2:30:13 PM ET. Its `RECORDS-EVESTREAM-STALE
+    vs.interop/__form44` and `java.lang.System/__form0` lines are L2's own unmarked sources, which the build re-mints.
+  - No source changes and no records change.
 - **The change list is unchanged** (items 1–14 above). The third build is charged to this defect (rule 22). The 2:07 PM
   build would have needed the upgrade first, and I did not check which front the build runs. That miss is mine, about
   11 minutes of build.
