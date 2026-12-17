@@ -107,9 +107,9 @@
   (is (nil? (chk/param-kinds '[:fn [[[:fn [[] :nil]]] :nil]])) "a fn parameter is no row")
   (is (nil? (chk/param-kinds '[:fn [[:long] :long] [[:long :long] :long]])) "two arities are no row")
   (is (nil? (chk/param-kinds '[:atom :nil])) "a value is no row")
-  (is (= {:def "a.b/c" :params '[[p0 :long]] :runs 20 :max-no-claim 1.0 :marked true}
+  (is (= {:def "a.b/c" :params '[[p0 :long]] :runs 20 :max-no-claim 1.0 :fuel 500 :marked true}
          (chk/def-row "a.b/c" '[:fn [[:long] :long]] true)))
-  (is (= {:def "a.b/c" :params [] :runs 1 :max-no-claim 1.0} (chk/def-row "a.b/c" '[:fn [[] :long]] false))))
+  (is (= {:def "a.b/c" :params [] :runs 1 :max-no-claim 1.0 :fuel 500} (chk/def-row "a.b/c" '[:fn [[] :long]] false))))
 
 (deftest a-marked-rows-number-disagreement-waits-on-unit-n
   (is (true? (chk/unit-n? {:marked true} {:args [9007199254740993] :vs {:ok "x"} :model {:value "y"}})))

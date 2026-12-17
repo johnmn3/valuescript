@@ -631,9 +631,13 @@ claim about `eval` at fuel n uses the claim at n − 1.
   - `:agree`: `done ok`, and `VsM.observe` equals the observed value;
   - `:throws`: the model says `thrown`, and VS throws the same class;
   - `:no-claim`: `timeout` or `noclaim`. The model runs first, and on a no-claim the compiled fn is not called. Once
-    the model has timed out on two calls of a row, the row's remaining calls are no-claims it does not run
-    (`timeout-cutoff`). MEASURED 2026-12-17 on #20's pair: `vs.ir/-ir-wrap32`, whose loop runs 2^21 times on 2^53,
-    did not finish its 20 calls in 60 s, and vs.ir's part of rows 0–63 ran 22 minutes without answering;
+    the model has timed out on a call of a row, the row's remaining calls are no-claims it does not run
+    (`timeout-cutoff`; the inputs come edges first, small before large). A recorded definition's row runs the model
+    at fuel 500 (`corpus-fuel`), not the default 10000: a call that runs out of fuel costs time that grows faster than
+    the fuel. MEASURED 2026-12-17 on #20's pair: `vs.ir/-ir-wrap32` on 2^53, a loop over doubles, ran out of fuel 250
+    in 26.6 s and of fuel 500 in 82.4 s; its row of 20 calls did not finish in 900 s at fuel 10000; vs.ir's part of
+    rows 0–63 ran 22 minutes without answering. `VsM.mkDouble` allocates a block a double, and a free keeps the
+    cell, marked freed, in the heap's list;
   - `:model-bug`: anything else, including `stuck` where VS answered;
   - `:resource`.
 

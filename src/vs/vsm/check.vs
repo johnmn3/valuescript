@@ -156,15 +156,23 @@
           (let [ks (mapv (fn [p] (type-kind p cs)) ps)]
             (when (every? some? ks) ks)))))))
 
+(def corpus-fuel
+  "the model's fuel a call of a recorded definition's row (the default is 10000). A call that runs out of it costs
+   time that grows faster than its fuel: MEASURED 2026-12-17 on #20's pair (main f7957e9f391), vs.ir/-ir-wrap32 on
+   2^53, a loop over doubles, ran out of fuel 250 in 26.6 s and of fuel 500 in 82.4 s, and its row of 20 calls did not
+   finish in 900 s at fuel 10000. The source says why it grows: VsM.mkDouble allocates a block a double, and a free
+   marks its cell freed and keeps it in the heap's list, which every cell read walks"
+  500)
+
 (defn def-row
   "the differential's row of the recorded definition nm (\"ns/name\") whose type is ty, or nil (param-kinds): 20 runs,
-   one for a fn of no parameters. :marked names a definition whose namespace carries {:vs/lang true}: its compiled
-   code answers JavaScript's numbers until unit N moves it (U6 §2.6)"
+   one for a fn of no parameters, each at corpus-fuel. :marked names a definition whose namespace carries
+   {:vs/lang true}: its compiled code answers JavaScript's numbers until unit N moves it (U6 §2.6)"
   [nm ty marked?]
   (let [ks (param-kinds ty)]
     (when (some? ks)
       (cond-> {:def nm :params (vec (map-indexed (fn [i k] [(symbol (str "p" i)) k]) ks))
-               :runs (if (empty? ks) 1 20) :max-no-claim 1.0}
+               :runs (if (empty? ks) 1 20) :max-no-claim 1.0 :fuel corpus-fuel}
         marked? (assoc :marked true)))))
 
 ;; ── the two sides ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -317,11 +325,12 @@
       (str "refused " (:reason refused)))))
 
 (def ^:private timeout-cutoff
-  "the model's timeouts after which a row's remaining calls are not run. MEASURED 2026-12-17 on #20's pair (main
+  "the model's timeouts after which a row's remaining calls are not run: the first. A row's inputs are generated edges
+   first, small ones before large, so its calls after a timeout are mostly larger. MEASURED 2026-12-17 on #20's pair (main
    f7957e9f391): vs.ir/-ir-wrap32, whose loop runs 2^21 times on 2^53 and 2^31 on -2^63, did not finish its 20 calls
    alone in 60 s, while vs.ir's other first 12 rows took 0.6-19 s each, and vs.ir's part of rows 0-63 ran 22 minutes
    without answering"
-  2)
+  1)
 
 (def ^:private timeout-skipped
   (str "timeout: not run, the model timed out on " timeout-cutoff " calls of this row"))
