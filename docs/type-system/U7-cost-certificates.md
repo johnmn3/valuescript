@@ -374,7 +374,11 @@ one (a character of the alphabet other than `_` is itself; any other printable A
 digits). `:size` and `:c15-size` are optional (no size term); **`:c15` absent means class 15 is not bounded** (§2.4);
 `:of` names the receiver the row was read for (§2.3); `:holds true` marks a result that may hold what its arguments
 hold (§2.4a); `:answers "number"` or `"boolean"` marks an op whose result is a scalar (S1, S6), and `:fresh true` one
-whose result no one else holds (S4). The table as built (43 rows): `vector` (1 block), `conj` onto a
+whose result no one else holds (S4). (B)'s rows add four fields (§2.8): `:dom true` marks a row that holds only for a
+receiver of its `:of` kind, which the checker re-derives; `:key` names the class of the row's keys (`:kw`, a keyword
+literal of at most 62 B printed, or `:int`, an integer within 32 bits), read from the operands `:at` names, else the
+second; and `:stores true` marks an op that keeps its value past the call (S8). The table as built (63 rows: the 43
+below, (A)'s nine and (B)'s eleven, §2.8): `vector` (1 block), `conj` onto a
 vector with a raw, boxed or other element (10, 9, 9), `count` of a vector (0), `fn` (1), fourteen raw rows at 0
 (`< > <= >= + - * inc dec quot rem bit-and bit-or bit-xor`), the same fourteen ops in value position (§2.4b, rep
 `"box"`: the generic `num-*` row and what the emitter does around it, `+ - * quot rem` 7 blocks, `inc dec` 4,
@@ -670,6 +674,109 @@ bin/vs -e "(ns c {:vs.cost/certs true} (:require [vs.cost.check :as check])) (de
 ```bash
 bin/vs -e "(ns c {:vs.cost/certs true} (:require [vs.cost.check :as check])) (defn f1 [x] (+ x 3)) (defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n)))) (println (check/cert-of (var lazy-map-reduce)))"
 ```
+
+*(B), written 2026-12-16 and 17.* A domain line states a parameter's kind. It is written on the definition as
+`^{:balanced true :vs.cost/dom '{m :map}}`, and in its certificate as `cost dom m map`. The four conditions are
+above. A refusal names the domain: "does not prove its claim balanced for m a map".
+- **CIR in vs.cost.infer:**
+  - The get, nth, deref, reset!, aget and aset doors are read back as written (`door-read`). Each becomes an op of
+    the receiver's kind (`dom-op` over `kind-of`):
+    - `get-map`: the key is a keyword literal whose printed form is at most 62 B (the key memo's bound, `kw-lit?`),
+      or an integer within 32 bits (`int-key?`: a literal, or a rem by a nonzero literal of at most 2^31);
+    - `nth-vector`, `deref-atom`, `aget-longs` and `aset-longs`;
+    - `reset-atom`: the value must be of the atom's content kind.
+
+    Any other receiver or key is `:any "dom <f>"`.
+  - A vector literal of one to six locals or literals is `vector`. A map literal of one to three pairs keyed by
+    keywords is `map`.
+  - `(do …)` is read as its forms.
+  - A call of a let-bound single-arity fn literal is read as that fn's body (`:lcall`), when the kernel inlines it
+    (THE INLINED CLOSURE: one arity, at most 8 parameters, a body of at most 64 IR nodes, no reference to itself).
+- **The analyzer's core** writes a keyword literal's printed length (`ty-kw-text`). Before, it wrote the length of
+  `str` of the reader's keyword object, 9 for every keyword (MEASURED in the fast check below: `[:lit "kw" 9]` for
+  `:a` and for a 71-byte keyword alike).
+- **vs.cost.check, 400 lines:**
+  - `kind` re-derives a receiver's kind from the domain lines: a parameter, a deref of an atom kind, a literal.
+  - `dom-fails` refuses `:dom` for each of these:
+    - a domain line that names no parameter;
+    - an op whose row reads its receiver's kind (`:of`) applied to another kind, or (`:dom`) to an unknown one;
+    - a reset-atom whose value is not of the atom's content kind;
+    - a key not of its row's class (`kc`: `:kw`, or `:int`);
+    - a callee's, a self call's or a recur's argument not of the stated kind.
+  - S8: a body with an op whose row `:stores` keeps all it allocates.
+- **Rows**, each pinned in u7_axiom_pins_test:
+  - `get-map` with a keyword key and with an integer key;
+  - `nth-vector`, `deref-atom`, `aget-longs`, `aset-longs` and `reset-atom`;
+  - `vector` of two items, any or raw;
+  - `map` of two pairs, any or raw.
+- **The fast check on pmt8** (`84d843e7bb4b9a9b`) compiles renamed copies of the tree's vs.cost.infer and
+  vs.cost.check, reads the rows from source, and mirrors the analyzer's core. It ran 2026-12-16 at 11:07 PM ET, and
+  at 11:27 PM ET after the keyword fix. Eight rows prove: kw-lookup, map-get-int, vec-nth, aget-long, aset-long, stored-map2,
+  stored-vec2 and closure-call. Each of these is refused:
+  - stored-vec2 with a domain of atom/map: `:dom`;
+  - a stored-vec2 certificate whose dom line was edited to atom/map: `:dom` at nodes 8 and 16;
+  - a 71-byte keyword in a get or a map literal;
+  - a get key of `(rem i 4294967296)`, and a get key that is a local.
+- **Measured on pmt8 a trip, allocations only** (.work/st st5, the board's bodies and arguments):
+  - 0: map-get-int, record-field over its board record, char-scan over the board's ASCII text;
+  - 6/7: char-scan over a text of `a` and `é`;
+  - about 2, and a box once i passes 65,535: stored-record;
+  - vec-assoc over a 1,000-item vector: 43 blocks over the call, and a box each trip once i passes 65,535.
+
+- **A loop pin takes the reading its windows agree on** (u7_axiom_pins_test `alloc-more`). Before, it took the
+  most of three windows at 2n trips less the fewest at n. On pmt8 one window in six read 5 blocks short, twice:
+  - rm-cxv-loop, each window less an empty one's: [1330000 1329995 1330000] at 70,000 trips and
+    [2660000 2660000 2659995] at 140,000, so 1,330,005 against its row's 19 a trip;
+  - read whole, a two-item vector store: [2018 2018 2013] at 1,000 trips and [4018 4018 4018] at 2,000.
+
+  Neither repeats when read again apart. rm-cxv-loop's window read 19n + 20 and the empty one's 18, in each of three
+  windows at 1,000, 70,000 and 140,000 trips (.work/st st7). The two vector stores read 2,020 in each of thirty
+  windows, and an empty thunk 18 in each of thirty (st8). So a loop is now read at each size until two windows agree.
+  A trip's blocks are in every window, so agreement never leaves one out. When no two of seven windows agree, the pin
+  falls back to the old reading. The rows stay as they were.
+
+*(B), what does not prove on this pair.*
+- **list-walk, vec-seq-walk and vec-reduce: the bound is a product.**
+  - Each row's fold (`prog-h-c9-vsum`, the c9 site) answers when every element is an INT32 box. Otherwise its rerun
+    arm walks the collection with a boxed add an element.
+  - MEASURED (st5), blocks an outer trip:
+
+    | row | the board's all-int collection | a collection ending in 1.5 |
+    | --- | --- | --- |
+    | list-walk | 2 | 1,006 |
+    | vec-seq-walk | 3 | 997 |
+    | vec-reduce | 6 | 1,060 |
+
+  - The cost is (n/1000)·|l|, a product of two sizes. A certificate's bound is a linear form: vs.cost.infer's R7
+    takes a constant potential and refuses any other (`cost none :loop`).
+  - Proving these rows needs bounds with products of two sizes, in the certificate's form and in check.vs's
+    arithmetic. Ruled (C, 2026-12-16 11:23 PM ET): not in this unit. The three rows stay unclaimed on the board and
+    keep their rows, and check.vs's cap stays at 400 lines.
+- **record-field and stored-record: the record's long path.**
+  - `(:a r)` reads the slot through the get door when :a holds a value: 0 a trip.
+  - When :a holds nil, or r's type has no :a, the door answers no door. Then src/vs/core.vs:5480 prog--get--2 asks
+    prog-h-iface-method, which calls the var ` vs-iface-method` through the type's interfaces.
+  - The record kind cannot promise either. MEASURED (.work/st st6 on pmt8, 2026-12-16 11:26 PM ET), allocations a
+    trip of `(if (nil? (:a r)) …)`:
+    - `:a` holding 6: 0 (-1 a window, the lap's own);
+    - `:a` nil, a record type with no `:a`, records extending one and three protocols, and a record whose `:a` was
+      assoc'd nil: 3 a trip, all of class 3, none kept (2,999 at n 1,000; 210,000 at n 70,000).
+
+    The reading does not change with the protocols the type extends.
+  - Ruled (C, 11:23 PM ET): both rows stay unclaimed on this pair. The producer fix is the next unit's: the kernel door
+    answers a declared field's nil itself (pm_get_door's record arm), and the domain names the record's type, whose
+    fields the checker can read.
+- **vec-assoc and char-scan: the next unit** (C, 11:23 PM ET), its change list frozen here:
+  1. Boolean constants in the CIR (`[n :const :true]`, `[n :const :false]`), and a test the domain decides. Examples:
+     `(vector? v)` on a vector; `rt-map?` on a text; `num-int?` on a raw operand. infer and check cost only the arm
+     the test takes, and `pure?` and `kept` skip the other.
+  2. vec-assoc's rows:
+     - `transient` of a vector: the builder's copy, a weight on |v|;
+     - the transient write door at a raw index: its core arm when the index is a raw scalar;
+     - `persistent!` and `count` of the builder.
+  3. char-scan's rows: `rt-text-ascii-base`, `rt-text-count`, `mmap/u8`, `num-int?` and `num-long` on a raw; the
+     slow arm's `nth` of a text (a char block a non-ASCII char); `prog-h-text-miss!`'s throw.
+  4. A pin for each row, then one probe pair.
 
 ### 2.9 Where it runs
 

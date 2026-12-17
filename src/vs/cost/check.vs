@@ -1,16 +1,13 @@
 (ns vs.cost.check
   "vs.cost.check — the certificate checker (type-system unit 7, docs/type-system/U7-cost-certificates.md §2.7).
-
    The part of unit 7 a reader has to trust, so kept to 400 lines (test/vs/u7_check_rules_test.vs holds the ceiling).
    A certificate is text, the lines of §2.6. `check` parses them, regenerates the constraints of rules R1–R12 (§2.4)
-   and S1–S6 (§2.4b) from the certificate's own CIR and the axiom table, and SUBSTITUTES the stored solution into
-   them. It never solves, searches or infers; it requires nothing of the analyzer or of vs.cost.infer.
-
-   A pass means: for the certificate's CIR, under the axiom table its head names and the callee bounds it lists,
+   and S1–S8 (§2.4b) from the certificate's own CIR and the axiom table, re-derives its stated domain (§2.8 (B)), and
+   SUBSTITUTES the stored solution into them. It never solves, searches or infers; it requires nothing of the analyzer
+   or of vs.cost.infer. A pass means: for the certificate's CIR, under the axiom table its head names and the callee bounds it lists,
    every stated bound is an upper bound by the rules and every `cost claim` line follows. Not: that the CIR is the
    compiled code's (unit 6's differential check and the measured pins tie those), or that a `cost callee` line is
    that callee's own bound (step 7's gate compares it with the callee's certificate).
-
    Numbers are exact non-negative rationals [num den] in lowest terms, both parts at most 2^31 - 1: a product of two
    parts is under 2^62, a sum of two under 2^63, so no step overflows whether long arithmetic wraps or throws (PLAN
    §3a). A part past the cap is refused (:overflow), never computed with."
@@ -22,13 +19,10 @@
 
 (defn- stop [why m] (throw (ex-info (str "vs.cost.check: " (name why)) {::stop (assoc m :why why)})))
 (defn- gcd [a b] (if (= 0 b) a (recur b (rem a b))))
-
 (defn rat [n d]                                 ;; n/d in lowest terms, for 0 <= n and 0 < d; refused past the cap
   (let [g (gcd n d) n (quot n g) d (quot d g)] (if (or (> n cap) (> d cap)) (stop :overflow {:num n :den d}) [n d])))
-
 (defn r+ [[a b] [c d]] (rat (+ (* a d) (* c b)) (* b d)))
-(defn r* [[a b] [c d]] (rat (* a c) (* b d)))
-(defn r<= [[a b] [c d]] (<= (* a d) (* c b)))
+(defn r* [[a b] [c d]] (rat (* a c) (* b d)))  (defn r<= [[a b] [c d]] (<= (* a d) (* c b)))
 
 ;; a linear form c0 + Σ cv·|v|: {:const r :coef {name r}}, no zero coefficient kept
 (defn lf [c m] {:const c :coef (into {} (remove (fn [[_ v]] (= 0 (first v))) m))})
@@ -38,19 +32,16 @@
 (defn lf<= [x y]                                ;; x <= y term by term
   (and (r<= (:const x) (:const y)) (every? (fn [[k v]] (r<= v (get (:coef y) k [0 1]))) (:coef x))))
 (defn lf-zero? [x] (and (some? x) (lf<= x zero)))
-(defn- lf-max [x y]
-  (let [mx (fn [a b] (if (r<= a b) b a))] (lf (mx (:const x) (:const y)) (merge-with mx (:coef x) (:coef y)))))
+(defn- lf-max [x y] (let [mx (fn [a b] (if (r<= a b) b a))] (lf (mx (:const x) (:const y)) (merge-with mx (:coef x) (:coef y)))))
 
 ;; ── the text of §2.6 ────────────────────────────────────────────────────────────────────────────────────────────
 (defn- int-of [s]
   (cond (not (re-matches #"[0-9]+" s)) (stop (if (str/starts-with? s "-") :negative :syntax) {:text s})
         (or (> (count s) 10) (> (parse-long s) cap)) (stop :overflow {:text s})
         :else (parse-long s)))
-
 (defn- rat-of [s]
   (let [i (str/index-of s "/") d (when i (int-of (subs s (inc i))))]
     (cond (nil? i) [(int-of s) 1] (= 0 d) (stop :syntax {:text s}) :else (rat (int-of (subs s 0 i)) d))))
-
 (defn lf-of [s]                    ;; a linear form's text: the constant, then name:coefficient terms — `3 m:2 n:1/32`
   (let [[c & ts] (str/split s #" ")]
     (lf (rat-of c)
@@ -58,14 +49,12 @@
                   (let [i (str/last-index-of t ":") k (when i (subs t 0 i))]
                     (if (or (nil? i) (= "" k) (contains? m k)) (stop :syntax {:text s}) (assoc m k (rat-of (subs t (inc i)))))))
                 {} ts))))
-
 (defn- claim-of [s]
   (let [[k r] (str/split s #" " 2)]
     (cond (and (nil? r) (contains? #{"no-alloc" "unboxed" "balanced"} k)) [(keyword k)]
           (and r (contains? #{"alloc" "sigma"} k)) [(keyword k) (lf-of r)]
           (and r (= "sink-only" k)) [:sink-only (int-of r)]
           :else (stop :syntax {:text s}))))
-
 (defn- put [c ks v line] (if (some? (get-in c ks)) (stop :syntax {:line line}) (assoc-in c ks v)))
 
 (defn parse
@@ -84,7 +73,10 @@
           "lp" (put c [:lp a] (lf-of (or rest2 "")) line)
           "bound" (put c [:bounds a] (lf-of (or rest2 "")) line)
           "kept" (if (= "blocks" a) (put c [:kept] (lf-of (or rest2 "")) line) (stop :syntax {:line line}))
-          "callee" (put c [:callees a b] (lf-of (or d "")) line)
+          "callee" (if (= "dom" b)                                ;; `cost callee q dom $j kind`: q's stated domain
+                     (let [[j kd & more] (str/split (or d "") #" ")] (if (and kd (nil? more) (re-matches #"\$[0-9]+" j)) (put c [:cdom a j] kd line) (stop :syntax {:line line})))
+                     (put c [:callees a b] (lf-of (or d "")) line))
+          "dom" (if (and b (nil? d)) (put c [:dom a] b line) (stop :syntax {:line line}))   ;; `cost dom p kind` (§2.8 (B))
           "claim" (update c :claims conj (claim-of r))
           "none" (if (and b (nil? d) (re-matches #":[a-z-]+" a))
                    (put c [:none] [(keyword (subs a 1)) (int-of b)] line)
@@ -99,7 +91,7 @@
        (let [[_ k a b] n c (count n)]
          (case k
            :var (and (= 3 c) (string? a))
-           :const (and (= 3 c) (or (nil? a) (= :other a) (integer? a)))
+           :const (and (= 3 c) (or (nil? a) (#{:other :kw} a) (integer? a)))
            :let (and (= 5 c) (string? a))
            :if (= 5 c)
            :op (and (<= 4 c) (string? a) (vector? b) (= (count b) (- c 4)) (every? #{"raw" "box" "any"} b))
@@ -141,10 +133,7 @@
 
 (defn- tails [nm n]                ;; n's tail leaves through :if branches and :let bodies; nil past a :let of nm
   (let [[_ k a b c] n]
-    (case k
-      :if (let [x (tails nm b) y (tails nm c)] (when (and x y) (concat x y)))
-      :let (when (not= a nm) (tails nm c))
-      [n])))
+    (case k :if (let [x (tails nm b) y (tails nm c)] (when (and x y) (concat x y))) :let (when (not= a nm) (tails nm c)) [n])))
 
 ;; [rule |t|] when the loop counts a parameter up from a constant (R7) or walks a parameter's seq (R8); else nil
 (defn- counted [params sh [_ _ binds body]]      ;; `sh`: the names bound around the loop
@@ -263,9 +252,7 @@
 
 ;; ── substitution ────────────────────────────────────────────────────────────────────────────────────────────────
 (def ^:private resources                       ;; a resource's variable prefixes and its fields of an axiom row
-  [["blocks" {:c "c." :p "p." :A :blocks :B :size}]
-   ["c15" {:c "b." :p "q." :A :c15 :B :c15-size}]
-   ["sigma" {:c "s." :p "r." :A :sigma :B :sigma-size}]])
+  [["blocks" {:c "c." :p "p." :A :blocks :B :size}] ["c15" {:c "b." :p "q." :A :c15 :B :c15-size}] ["sigma" {:c "s." :p "r." :A :sigma :B :sigma-size}]])
 
 (defn- q [x] (cond (nil? x) [0 1] (integer? x) (rat x 1) :else (rat (first x) (second x))))
 
@@ -297,10 +284,10 @@
       (if-let [s (::stop (ex-data e))] (merge {:rule rule :node node :resource name} s) (throw e)))))
 
 ;; ── what the result may keep (§2.4a): the tail rule ─────────────────────────────────────────────────────────────
-;; an upper bound on the blocks of the call's own its result holds, nil when unknown: a constant, a parameter and a
-;; :recur hold none; a let's local what its init holds (`sh`, name -> that), a loop's local `all`; an op its row's :kept
-;; and, when the row :holds them, what its arguments hold; a callee its `cost callee … kept` form and what its arguments
-;; hold; anything else all the call allocated (`all`, its blocks bound, nil when none), which also caps a sum past it
+;; an upper bound on the blocks of the call's own its result holds, nil when unknown: a constant, a parameter and a :recur hold none; a
+;; let's local what its init holds (`sh`, name -> that), a loop's local `all`; an op its row's :kept and, when the row :holds them, what its
+;; arguments hold; a callee its `cost callee … kept` form and what its arguments hold; anything else all the call allocated (`all`, its blocks
+;; bound, nil when none), which also caps a sum past it
 (defn- capped [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
 (defn- kept [ctx sh all n]
   (let [[_ k a b c] n
@@ -345,9 +332,25 @@
               (every? (fn [t] (every? (fn [[name rs]] (or (= "sigma" name) (lf-zero? (term lp rs name t)))) res)) ts) nil
               :else (no :exceeds))))))
 
+;; ── the domain (§2.8 (B)) ───────────────────────────────────────────────────────────────────────────────────────
+;; `cost dom p kind` states parameter p's kind. Every op whose row reads its receiver's kind (:of) and whose receiver is of a known kind — p, a deref-atom of an atom kind
+;; (atom/map -> map), a vector or map literal — is re-derived against it, a row for that kind alone (:dom) takes no other receiver, a reset-atom only a value of its content's kind,
+;; a row's :key is the class of its keys (kc; operands :at, else the second); a callee with a stated domain (`cost callee … dom`), a self call and a recur keep the kinds by position
+(defn- kc [[_ k a _ _ [_ yk y] :as x]] (cond (and (= :const k) (integer? a) (<= -2147483648 a 2147483647)) :int (and (= :op k) (= "rem" a) (= 6 (count x)) (= :const yk) (integer? y) (not= 0 y) (<= -2147483648 y 2147483648)) :int :else a))   ;; :int, 32 bits: a literal, a rem by one
+(defn- kind [c [_ k a _ x]]
+  (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
+(defn- dom-fails [c ns [_ _ self ps body]]
+  (let [own (into {} (keep-indexed (fn [j p] (when-let [kd (get (:dom c) p)] [(str "$" j) kd])) ps))
+        of? (fn [y of] (and y (or (= y of) (str/starts-with? y (str of "/")))))]
+    (concat (for [p (keys (:dom c)) :when (not (some #{p} ps))] {:why :dom :param p})
+            (for [[i k a b x :as n] ns :let [r (when (= :op k) (axioms/row a b))] :when (or (and (:of r) (or (:dom r) (kind c x)) (not (of? (kind c x) (:of r)))) (and (= "reset-atom" a) (not= (kind c x) (str "atom/" (kind c (get n 5))))) (some (fn [p] (not= (:key r) (kc (get n (+ 4 p))))) (when (:key r) (:at r [1]))))]
+              {:why :dom :node i :of (:of r)})
+            (for [[i k a & xs] ns [j kd] (when (= :call k) (if (= a self) own (get (:cdom c) a)))
+                  :when (not= kd (kind c (nth (vec xs) (parse-long (subs j 1)) nil)))] {:why :dom :node i :callee a})
+            (for [r (recurs body) [j kd] own :when (not= kd (kind c (nth r (+ 2 (parse-long (subs j 1))) nil)))] {:why :dom :node (first r)}))))
+
 ;; ── the check ───────────────────────────────────────────────────────────────────────────────────────────────────
-(defn- check*
-  [text]
+(defn- check* [text]
   (let [c (parse text)
         ns (nodes (:cir c))
         [_ _ self ps body] (:cir c)
@@ -361,18 +364,19 @@
                          (or (seq (:lp c)) (seq (:bounds c)) (not (some (fn [n] (= (second (:none c)) (first n))) ns)))))
             (stop :syntax {:detail :head}))
         rws (when bounded? (rows ctx #{} body))
-        bad (when bounded?
-              (concat
+        bad (concat
+              (dom-fails c ns (:cir c))
+              (when bounded? (concat
                 (for [[name rs] res n ns :when (nil? (get (:lp c) (str (:c rs) (first n))))]
                   {:why :missing-var :var (str (:c rs) (first n))})
                 (for [[name rs] res r rws :let [x (broken (:lp c) rs name r)] :when x] x)
                 (for [[name rs] res                                           ;; (6): the bound is C(1)
                       :let [b (get (:bounds c) name) c1 (get (:lp c) (str (:c rs) 1))]
                       :when (not (and b c1 (= b c1)))]
-                  {:why :bound :resource name :bound b :lp c1})))
+                  {:why :bound :resource name :bound b :lp c1}))))
         all (when bounded? (get (:bounds c) "blocks"))
-        k (when (pure? ctx ns)                                                ;; and the result's own box (S6)
-            (try (some-> (kept ctx {} all body) (lf+ (if (seq (:boxed ctx)) one zero)) (capped all)) (catch :default _ nil)))
+        k (when (pure? ctx ns)                       ;; S8: a body that stores (a row's :stores) keeps all it allocates; and the result's own box (S6)
+            (try (some-> (if (some (fn [[_ k a b]] (:stores (when (= :op k) (axioms/row a b)))) ns) all (kept ctx {} all body)) (lf+ (if (seq (:boxed ctx)) one zero)) (capped all)) (catch :default _ nil)))
         bad (concat bad
                     (when (and (:kept c) (not (and k (lf<= k (:kept c))))) [{:why :bound :resource "kept" :bound (:kept c) :lp k}])
                     (when (empty? bad) (keep (fn [cl] (claim-fails c ns rws (:lp c) res cl)) (:claims c))))]
@@ -385,16 +389,12 @@
   "a certificate's verdict: {:ok true :bound lf :c15 lf-or-nil :kept lf-or-nil :sigma lf-or-nil :claims […]} (:c15 the
    class-15 bound in bytes, :sigma σ's, each nil when the certificate does not list it), for a `cost none` certificate {:ok true
    :none [reason node] :kept … :claims […]}, or {:ok false :refused [{:why w …} …]} with w one of :syntax :negative
-   :overflow :axioms :cir-order :missing-var :constraint :bound :claim"
+   :overflow :axioms :cir-order :missing-var :constraint :bound :claim :dom"
   [text]
   (try (check* text)
-       (catch :default e
-         {:ok false :refused [(or (::stop (ex-data e)) {:why :syntax :detail (str e)})]})))
+       (catch :default e {:ok false :refused [(or (::stop (ex-data e)) {:why :syntax :detail (str e)})]})))
 
-(defn check-record
-  "the same over a record file's text: its `cost` lines; a record with none answers {:ok true :none :absent}"
-  [raw]
-  (let [ls (filter (fn [l] (str/starts-with? l "cost ")) (str/split-lines raw))]
-    (if (empty? ls) {:ok true :none :absent} (check (str/join "\n" ls)))))
+(defn check-record                             ;; the same over a record file's text: its `cost` lines; none: {:ok true :none :absent}
+  [raw] (let [ls (filter (fn [l] (str/starts-with? l "cost ")) (str/split-lines raw))] (if (empty? ls) {:ok true :none :absent} (check (str/join "\n" ls)))))
 
 (defn cert-of [v] (:vs.cost/cert (meta v)))    ;; a definition's certificate: its var's :vs.cost/cert metadata (§2.6)

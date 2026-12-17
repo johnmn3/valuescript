@@ -384,6 +384,64 @@
       "a changed number is another table")
   (is (not= (axioms/axioms-id) (axioms/id-of (assoc-in axioms/rows [["vector" []] :why] "another reading")))))
 
+;; §2.8 (B): a domain line states a parameter's kind, and the checker re-derives every op whose row reads its receiver's
+;; kind (:of) against it. (defn g [m] (:b m)), m a map: get-map's keyword row
+(def kw-get [0 :defn "t/g" ["m"] [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const :kw]]])
+(deftest a-domain-line-is-re-derived
+  (let [cert (infer/certificate kw-get {:dom [["m" "map"]]})
+        r (check/check cert)]
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= "cost dom m map" (line cert "cost dom ")))
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom m vector")) :dom) "a domain the body contradicts")
+    (is (contains? (whys (edit cert (fn [l] (when-not (str/starts-with? l "cost dom ") l)))) :dom)
+        "a row for one kind takes no receiver of unknown kind")
+    (is (contains? (whys (str cert "\ncost dom q map")) :dom) "a domain line for no parameter")))
+
+;; a get's key is of its row's class: a keyword literal (:kw), or of a map an integer within 32 bits (:int: a literal, or
+;; a rem by a nonzero literal of at most 2^31): (defn gi [m i] (get m (rem i 1000)))
+(def int-get [0 :defn "t/gi" ["m" "i"] [1 :op "get-map" ["any" "box"] [2 :var "m"] [3 :op "rem" ["box" "box"] [4 :var "i"] [5 :const 1000]]]])
+(deftest a-key-is-of-its-rows-class
+  (let [cert (infer/certificate int-get {:dom [["m" "map"]]})]
+    (is (:ok (check/check cert)) (pr-str (:refused (check/check cert))))
+    (is (contains? (whys (str/replace cert "[5 :const 1000]" "[5 :const 0]")) :dom) "a rem by zero")
+    (is (:ok (check/check (str/replace cert "[5 :const 1000]" "[5 :const 2147483647]"))) "a rem by i32's largest"))
+  (let [var-key [0 :defn "t/gv" ["m" "i"] [1 :op "get-map" ["any" "box"] [2 :var "m"] [3 :var "i"]]]
+        int-kw [0 :defn "t/gk" ["m"] [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const 7]]]
+        lit-int [0 :defn "t/gl" ["m"] [1 :op "get-map" ["any" "box"] [2 :var "m"] [3 :const -7]]]]
+    (is (contains? (whys (infer/certificate var-key {:dom [["m" "map"]]})) :dom) "a local key: no class")
+    (is (contains? (whys (infer/certificate int-kw {:dom [["m" "map"]]})) :dom) "an integer on the keyword row")
+    (is (:ok (check/check (infer/certificate lit-int {:dom [["m" "map"]]}))) "an integer literal on the integer row")))
+
+;; a map literal's keys are its row's :at operands: (defn m [x] {:a x :b x})
+(def kv-map [0 :defn "t/m" ["x"] [1 :op "map" ["any" "any" "any" "any"] [2 :const :kw] [3 :var "x"] [4 :const :kw] [5 :var "x"]]])
+(deftest a-map-literals-keys-are-its-rows
+  (let [cert (infer/certificate kv-map {})]
+    (is (:ok (check/check cert)) (pr-str (:refused (check/check cert))))
+    (is (contains? (whys (str/replace cert "[4 :const :kw]" "[4 :const 7]")) :dom) "an integer key")
+    (is (contains? (whys (str/replace cert "[4 :const :kw]" "[4 :const :other]")) :dom) "a keyword past the key memo")))
+
+;; (defn s [a] (reset! a [])): a store takes a value of the atom's content kind, and what it stores outlives the call,
+;; so a body that stores keeps all it allocates (S8)
+(def store-vec [0 :defn "t/s" ["a"] [1 :op "reset-atom" ["any" "any"] [2 :var "a"] [3 :op "vector" []]]])
+(deftest a-store-keeps-what-it-stores
+  (let [cert (infer/certificate store-vec {:dom [["a" "atom/vector"]]})
+        r (check/check cert)]
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= (:bound r) (:kept r)) "S8: kept is the blocks bound")
+    (is (contains? (whys (swap-line cert "cost kept blocks " "cost kept blocks 0")) :bound))
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom a atom/map")) :dom) "a vector stored in an atom of maps")))
+
+;; the analyzer's core writes a keyword literal's printed length, and cir-of reads one past 62 B (the kernel's key memo,
+;; program_runtime.vs kkl_slot) as no keyword class
+(deftest cir-of-reads-a-long-keyword-as-other
+  (let [lit (fn [len] (nth (infer/cir-of [:defn "t/k" [[0 "m" nil]] [:lit "kw" len]]) 4))
+        g (fn [len] (nth (infer/cir-of-in [:defn "t/k" [[0 "m" nil]] [:call "get" [[:local 0 "m" nil] [:lit "kw" len]]]]
+                                          [["m" "map"]] {}) 4))]
+    (is (= [1 :const :kw] (lit 62)))
+    (is (= [1 :const :other] (lit 63)))
+    (is (= [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const :kw]] (g 62)))
+    (is (= [1 :any "dom get"] (g 63)) "a keyword past the key memo takes no row")))
+
 ;; §2.7: the checker is the part a reader has to trust, so its size is a rule: 400 lines, held here until step 7's
 ;; gate holds it over the tree. It solves nothing: it requires the axiom table and no other part of unit 7
 (deftest the-checker-is-small

@@ -316,19 +316,39 @@
             :else (recur (inc k) l)))))
 ;; Nor do the allocations agree: the retire sinks the frees run on are allocated as they run (src/vs/kernel/wasm/
 ;; retire.vs:791, class 4, :212 RT_SINK_CLASS), so they land unlike too (MEASURED 2026-12-16 7:14 PM ET, pmt6: at
-;; 40,000 trips 20 class-4 blocks in one window, 18 in the next, every other class equal). So a loop pin reads an upper
-;; bound: the most blocks of three windows at 2n trips less the fewest of three at n, each window less an empty one's
-;; (pin/measure's pairing). A window's noise can only raise that difference, never hide a trip's blocks.
+;; 40,000 trips 20 class-4 blocks in one window, 18 in the next, every other class equal). And a window can read a
+;; few blocks short of its fellows: on pmt8 (2026-12-16) rm-cxv-loop read [1330000 1329995 1330000] at 70,000 trips
+;; and [2660000 2660000 2659995] at 140,000, each window less an empty one's (11:25 PM ET); read whole, a two-item
+;; vector store read [2018 2018 2013] at 1,000 trips and [4018 4018 4018] at 2,000 (11:36 PM ET). Read again apart,
+;; neither repeats: rm-cxv-loop's window 19n + 20 and the empty one's 18 in each of three windows at 1,000, 70,000 and
+;; 140,000 trips (.work/st st7), and thirty whole windows each of the two vector stores at 1,000 trips, 2,020 every
+;; time, and of an empty thunk, 18 every time (st8, 11:40 PM ET). The most of the windows at 2n less the fewest at n
+;; turned one such window into 5 blocks over the trips, against rows the loops meet exactly.
+;; So a loop is read at each size until two of its windows agree, and that reading is the loop's: a trip's blocks are
+;; in every window, so the windows' agreement never leaves one out. A window is read whole; what it allocates for
+;; itself (the lap's own, 18 blocks) is in both sizes' readings and cancels. When no two of seven windows agree, the
+;; pin reads the upper bound instead: the most at 2n less the fewest at n
 (defn- alloc-window [thunk] (settle!) (thunk) (memstat/lap!))
 (defn- alloc-blocks [thunk]
-  (let [e (alloc-window (fn [] nil)) r (alloc-window (fn [] (thunk) nil))]
-    (reduce + 0 (subvec (mapv - r e) 0 15))))
-(defn- alloc-reads [thunk] (thunk) [(alloc-blocks thunk) (alloc-blocks thunk) (alloc-blocks thunk)])
+  (let [r (alloc-window (fn [] (thunk) nil))]
+    (reduce + 0 (subvec (vec r) 0 15))))
+(defn- alloc-reads
+  "a loop's windows, read until two agree (at most seven): {:reads [...] :agreed <reading or nil>}"
+  [thunk]
+  (thunk)
+  (loop [rs []]
+    (let [x (alloc-blocks thunk) rs (conj rs x)]
+      (cond (some (fn [y] (= x y)) (pop rs)) {:reads rs :agreed x}
+            (>= (count rs) 7) {:reads rs :agreed nil}
+            :else (recur rs)))))
 (defn- alloc-more [f n]
   (let [n2 (nth [(* 2 n)] 0)
         a (alloc-reads (fn [] (f n)))
         b (alloc-reads (fn [] (f n2)))]
-    {:blocks (- (apply max b) (apply min a)) :at-n a :at-2n b}))
+    {:blocks (if (and (some? (:agreed a)) (some? (:agreed b)))
+               (- (:agreed b) (:agreed a))
+               (- (apply max (:reads b)) (apply min (:reads a))))
+     :at-n (:reads a) :at-2n (:reads b)}))
 
 (deftest map-empty
   (let [row (axioms/row "map" []) m (pin/marginal (fn [] (v-map-empty)))]
@@ -348,6 +368,118 @@
         e (:blocks (pin/marginal (fn [] (v-map-empty))))
         m (pin/marginal (fn [] (v-map-tp)))]
     (is (<= (- (:blocks m) e) (:blocks row)) (str (pr-str m) " less {}'s " e))))
+
+;; a receiver of a stated kind (U7 §2.8 (B)): a keyword get of a map, hit and miss, over an array map and hash maps of
+;; keyword and integer keys; nth of a kernel vector and of a tuple, at an INT32 and a Double index; a deref; a long
+;; array's read, its elements past i32 and 2^53 (a box each), and its write in a loop, the value a long the loop holds
+;; raw (from 0, past 65,535 and past i32) or a Double the write casts
+(defn v-get-kw [m] (sink (:b m)))
+(defn v-get-kw2 [m] (sink (get m :b)))
+(defn v-nth [v i] (sink (nth v i)))
+(defn v-deref [a] (sink @a))
+(defn v-aget [a i] (sink (aget a i)))
+(defrecord PR [a b])
+(def kmaps [(zipmap [:a :b :c] [1 2 3]) (zipmap (mapv (fn [i] (keyword (str "k" i))) (range 40)) (range 40))
+            (zipmap (range 1000) (range 1000)) (assoc (zipmap (range 1000) (range 1000)) :b 7)])
+(def la (let [a (long-array 1000)] (aset a 5 70000) (aset a 6 8589934592) (aset a 7 1152921504606846976) a))
+(defn aset-loop [a n] (loop [i 0] (if (< i n) (do (aset a (rem i 1000) i) (recur (inc i))) (< i 0))))
+(defn aset-big-loop [a n] (let [e (+ 70000 n)] (loop [i 70000] (if (< i e) (do (aset a (rem i 1000) i) (recur (inc i))) (< i 0)))))
+(defn aset-long-loop [a n]
+  (let [e (+ 8589934592 n)] (loop [i 8589934592] (if (< i e) (do (aset a (rem i 1000) i) (recur (inc i))) (< i 0)))))
+(defn aset-dbl-loop [a n] (loop [i 0 x 0.5] (if (< i n) (do (aset a (rem i 1000) x) (recur (inc i) (+ x 1.0))) (< i 0))))
+
+(deftest get-map-kw
+  (let [row (axioms/row "get-map" ["any" "any"])]
+    (doseq [m kmaps f [v-get-kw v-get-kw2]]
+      (let [x (pin/marginal (fn [] (f m)))]
+        (is (under? row x) (str (count m) " entries: " (pr-str x)))))))
+;; an integer key within 32 bits (:key :int): a raw scalar or an INT32 box, hit and miss, zero, negative, past 65,535
+;; and at both ends of i32, over every map above and over maps keyed by them; and the board's form, (get m (rem i 1000))
+;; in a loop, n more trips within n of the row and rem's box
+(defn v-get-int [m k] (sink (get m k)))
+(defn mgi-loop [m n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) (< acc 0))))
+(def ikeys [0 5 999 1000 -3 70000 2147483647 -2147483648])
+(deftest get-map-int
+  (let [row (axioms/row "get-map" ["any" "box"]) rr (axioms/row "rem" ["box" "box"])]
+    (doseq [m (conj kmaps (zipmap ikeys (range 8)) (zipmap (range -500 500) (range 1000))) k ikeys]
+      (let [x (pin/marginal (fn [] (v-get-int m k)))]
+        (is (under? row x) (str (count m) " entries at " k ": " (pr-str x)))))
+    (doseq [n [1000 20000]]
+      (let [d (alloc-more (fn [j] (mgi-loop (nth kmaps 2) j)) n)]
+        (is (<= (:blocks d) (* n (+ (:blocks row) (:blocks rr)))) (str n " more trips: " (pr-str d)))))))
+(deftest nth-vector
+  (let [row (axioms/row "nth-vector" ["any" "box"]) v (mk 1000) t [7 8]]
+    (doseq [[c i] [[v 0] [v 5] [v 999] [v 5.0] [v 998.5] [t 0] [t 1] [t 1.0]]]
+      (let [x (pin/marginal (fn [] (v-nth c i)))]
+        (is (under? row x) (str (count c) " items at " i ": " (pr-str x)))))))
+(deftest deref-atom
+  (let [row (axioms/row "deref-atom" ["any"])]
+    (doseq [v [(PR. 5 2) {:a 1 :b 2} [1 2] nil 70000]]
+      (let [a (atom v)
+            y (pin/marginal (fn [] (v-deref a)))]
+        (is (under? row y) (str (pr-str v) ": " (pr-str y)))))))
+(deftest aget-longs
+  (let [row (axioms/row "aget-longs" ["any" "box"])]
+    (doseq [i [0 5 6 7 999 6.0]]
+      (let [x (pin/marginal (fn [] (v-aget la i)))]
+        (is (under? row x) (str "at " i ": " (pr-str x)))))
+    (is (= 1 (:blocks (pin/marginal (fn [] (v-aget la 6))))) "a Long past i32 is boxed: the measurement sees it")))
+(deftest aset-longs
+  (let [row (axioms/row "aset-longs" ["any" "box" "raw"]) rr (axioms/row "rem" ["box" "box"]) a (long-array 1000)]
+    (doseq [f [aset-loop aset-big-loop aset-long-loop aset-dbl-loop] n [1000 20000]]
+      (let [d (more (fn [k] (f a k)) n)]
+        (is (<= (:blocks d) (* n (+ (:blocks row) (:blocks rr)))) (str n " more trips: " (pr-str d)))))))
+
+;; the store and the literals it stores (U7 §2.8 (B), stored-map2 and stored-vec2), allocations only (alloc-more): a
+;; reset!'s gated flush frees a different count in each window, so pin/measure's windows do not agree there (MEASURED,
+;; pmt8 .work/st/st.vs, 2026-12-16). Each literal by every path its row takes: a key from the memo and minted (the memo
+;; filled first by 4,000 keywords, THE KEYWORD'S KEY MEMO's 256 slots), the chain (:q2478 and :q12842, whose 24-bit
+;; FNV-1a fingerprints are equal), the vector path (a value `(if t k k)` is a temporary, which allocates nothing), and
+;; the numbers boxed past 65,535 and past i32
+(defn fill-memo [n] (loop [i 0 acc 0] (if (< i n) (let [k (keyword (str "zfill" i))] (recur (inc i) (+ acc (count {k i})))) acc)))
+(defn rk-loop [a v n] (loop [i 0] (if (< i n) (do (reset! a v) (recur (inc i))) (< i 0))))
+(defn rv-loop [a k n] (loop [i 0] (if (< i n) (do (reset! a [k k]) (recur (inc i))) (< i 0))))
+(defn rvc-loop [a k n] (let [t (some? k)] (loop [i 0] (if (< i n) (do (reset! a [(if t k k) (if t k k)]) (recur (inc i))) (< i 0)))))
+(defn sv-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a [i i]) (recur (inc i))) (< i 0)))))
+(defn rm-loop [a k n] (loop [i 0] (if (< i n) (do (reset! a {:a k :b k}) (recur (inc i))) (< i 0))))
+(defn rm-miss-loop [a k n] (loop [i 0] (if (< i n) (do (reset! a {:mzz1 k :mzz2 k}) (recur (inc i))) (< i 0))))
+(defn rm-cx-loop [a k n] (loop [i 0] (if (< i n) (do (reset! a {:q2478 k :q12842 k}) (recur (inc i))) (< i 0))))
+(defn rm-cxv-loop [a k n] (let [t (some? k)] (loop [i 0] (if (< i n) (do (reset! a {:q2478 (if t k k) :q12842 (if t k k)}) (recur (inc i))) (< i 0)))))
+(defn sm-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a {:a i :b i}) (recur (inc i))) (< i 0)))))
+(defn sm-cx-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a {:q2478 i :q12842 i}) (recur (inc i))) (< i 0)))))
+(defn- store-pin [row loop-of fs]
+  (let [rs (axioms/row "reset-atom" ["any" "any"])]
+    (doseq [f fs n [1000 70000]]
+      (let [d (alloc-more (loop-of f (atom nil)) n)]
+        (is (<= (:blocks d) (* n (+ (:blocks row) (:blocks rs)))) (str n " more trips: " (pr-str d)))))))
+(defn- kw-of [f a] (fn [n] (f a :k n)))
+(defn- from [s] (fn [f a] (fn [n] (f a s n))))
+(deftest reset-atom
+  (let [row (axioms/row "reset-atom" ["any" "any"])]
+    (doseq [v [:k (PR. 5 2) [1 2] {:a 1}] n [1000 70000]]
+      (let [d (alloc-more (fn [k] (rk-loop (atom nil) v k)) n)]
+        (is (<= (:blocks d) (* n (:blocks row))) (str (pr-str v) ", " n " more trips: " (pr-str d)))))))
+(deftest vector-two-any
+  (store-pin (axioms/row "vector" ["any" "any"]) kw-of [rv-loop rvc-loop]))
+(deftest vector-two-raw
+  (doseq [s [0 70000 8589934592]]
+    (store-pin (axioms/row "vector" ["raw" "raw"]) (from s) [sv-loop])))
+(deftest map-two-any
+  (fill-memo 4000)
+  (store-pin (axioms/row "map" ["any" "any" "any" "any"]) kw-of [rm-loop rm-miss-loop rm-cx-loop rm-cxv-loop])
+  (is (< 10000 (:blocks (alloc-more (kw-of rm-cx-loop (atom nil)) 1000))) "the chain: the measurement sees it"))
+(deftest map-two-raw
+  (fill-memo 4000)
+  (doseq [s [0 70000 8589934592]]
+    (store-pin (axioms/row "map" ["any" "raw" "any" "raw"]) (from s) [sm-loop sm-cx-loop])))
+
+;; THE INLINED CLOSURE read back (vs.cost.infer :lcall, no row of its own): a call of a let-bound fn literal the kernel
+;; admits costs its body and no more (MEASURED before, pmt8 .work/lc/lc.vs: 0 blocks over 1,000 and 70,000 more trips)
+(defn lc-loop [k n] (let [g (fn [x] (+ x k)) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) (< acc 0)))))
+(deftest inlined-closure
+  (doseq [k [3 70000] n [1000 70000]]
+    (let [d (more (fn [m] (lc-loop k m)) n)]
+      (is (<= (:blocks d) 0) (str k ", " n " more trips: " (pr-str d))))))
 
 ;; ── what the runtime allocates FOR a call (S1-S6, U7 §2.4b) ─────────────────────────────────────────────────────
 ;; A scope row is measured as the construct compiled: a call's whole window (pin/measure, the value dropped) less
@@ -526,7 +658,9 @@
    "lt-box" "gt-box" "le-box" "ge-box" "identical-any" "even-raw" "even-box" "str-text-raw" "count-text"
    "map-empty" "assoc-map-raw" "count-map" "scope-map-builder"
    "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
-   "sigma-node" "sigma-entry"])
+   "sigma-node" "sigma-entry"
+   "get-map-kw" "get-map-int" "nth-vector" "deref-atom" "aget-longs" "aset-longs"
+   "reset-atom" "vector-two-any" "vector-two-raw" "map-two-any" "map-two-raw"])
 
 ;; the table's id is taken over every row's text, which vs.cost.axioms escapes and refuses outside printable ASCII, and
 ;; a pair whose table does not escape refuses every certificate it writes (MEASURED 2026-12-16, probe pair pmt7: an em
