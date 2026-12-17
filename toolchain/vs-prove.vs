@@ -39,7 +39,8 @@
                          compiled program does not intern a definition the core carries as a var (resolve answers nil
                          for it, MEASURED 2026-12-17), so each namespace's rows are a program of their own that calls
                          each definition directly (vs.vsm.check/corpus-driver-source), written under <cache home>/vs/
-                         prove/<its sha256>/, compiled there once by `<tree>/bin/vs compile` and built native once by
+                         prove/<its key>/ (its text, the vs.vsm sources, the pair's and the engine's stat signatures),
+                         compiled there once by `<tree>/bin/vs compile` and built native once by
                          `vs-aot --build` (a program that does not build is split in two, down to one row, counted a
                          :resource `no-program`). It is run by vs-aot in parts of 64 rows, a process a part (its words
                          <tree> <from> <n>, its line `VSM-DIFF-PART: {…}`), split in two when a part gives no line, as
@@ -245,13 +246,28 @@
         rows (vec (keep (fn [e] (chk/def-row (:name e) (:type e) (marked? (:source e)))) es))]
     {:defs (count es) :unmapped (- (count es) (count rows)) :rows rows}))
 
+(defn- driver-key
+  "the key of a part program: its text, the text of every vs.vsm source it links, and the stat signatures of the pair
+   it is linked against and of the engine that builds it, so an edit of the model or a new pair compiles it again. A
+   key of its text alone reused the program linked against the translator before a97ce23faf (MEASURED 2026-12-17,
+   12:54-12:59 PM ET: the namespace's parts ran in 664 ms and read its :stale-record no-claims unchanged)"
+  [root src]
+  (let [vd (str root "/src/vs/vsm")]
+    (crypto/sha256-hex
+     (str src
+          (apply str (map (fn [nm] (str "\n;; " nm "\n" (or (fs/read-text (str vd "/" nm)) "")))
+                          (sort (or (fs/list-names vd) []))))
+          (apply str (map (fn [p] (str "\n;; " p " " (fs/stat-sig (str root "/" p))))
+                          ["src/vs/kernel/wasm/valuescript.wasm" "src/vs/kernel/wasm/valuescript-core.wasm"
+                           "src/engine/aot/out/vs-aot"]))))))
+
 (defn- driver-for
-  "the namespace's part program (vs.vsm.check/corpus-driver-source), under <cache home>/vs/prove/<its sha256>/,
+  "the namespace's part program (vs.vsm.check/corpus-driver-source), under <cache home>/vs/prove/<driver-key>/,
    compiled there once (`<tree>/bin/vs compile`, VS_SOURCEMAP=0) and built native once (`vs-aot --build`), a file
    `built` marking both done: {:wasm :names} or {:failed <the step> :tail <its last lines>}"
   [root rows]
   (let [src (chk/corpus-driver-source rows)
-        dir (str (cache-home) "/vs/prove/" (subs (crypto/sha256-hex src) 0 16))
+        dir (str (cache-home) "/vs/prove/" (subs (driver-key root src) 0 16))
         drv (str dir "/vsm_corpus_driver.vs")
         wasm (str dir "/vsm_corpus_driver.wasm")
         names (str dir "/vsm_corpus_driver.names")
