@@ -17,6 +17,8 @@
      :no-claim   the model answers timeout or noclaim, or a value it cannot observe; or the row is refused
      :resource   the model's run itself failed (the runner's stack), or VS ran out of a resource
      :model-bug  anything else
+   The model runs first: when it gives no claim (timeout, noclaim), the compiled fn is not called, so a row's runs end
+   when the model's do (a generated input can drive a corpus loop to 2^63).
    Then, for :agree and :throws, the cost verdict: :cost-bug when a measured class count (classes 0-14) is above the
    model's count plus the scope allowance for the scopes the model opened, plus — when the model's answer is a raw
    long — the call shape's box of it (shape-boxes; ruling (ii), Q10: no bound counts it). The model's cost is an upper
@@ -30,6 +32,9 @@
    (scope-allowance) → the 16 class counts one scope costs the runtime, measured
    (baseline)        → the 16 class counts the observer itself allocates around a call, measured
    (census names)    → what the translator does with each named definition: {:defs :translated :refused {reason n}}
+   (def-row nm ty marked?) → a recorded definition's row from unit 1's type of it (param-kinds), or nil
+   (unit-n? row call) → does a bug wait on unit N: a :marked row's disagreement about numbers
+   (unit-n-line c)   → \"VSM-DIFF-UNIT-N: model-bug <m> of <M> cost-bug <k> of <K>\"
    (driver-source rows) → the program `vs prove --diff` runs: the rows compiled, then the check"
   (:require [clojure.string :as str]
             [vs.vsm.model :as m]
@@ -47,6 +52,11 @@
 (def ^:private long-string
   "a string past 10,216 bytes (semantics.md:234)"
   (apply str (repeat 10217 "s")))
+
+(def ^:private any-pool
+  "the values of kind :any, a type variable's or an [:any …] parameter's: a long at each edge the box range has, then
+   every other kind once"
+  [0 1 -1 7 65536 2147483648 9223372036854775807 nil true "" "a" :k [] [1 2] {} {:a 1}])
 
 (defn- lcg
   "the next state of a Lehmer generator (48271, 2^31 - 1): its products stay far inside a long"
@@ -83,6 +93,7 @@
       :small-vec (pick [[] [1] [1 2 3] [100000 :a "s"]])
       :double (pick [0.0 1.0 -1.5 0.1 1.0e10 3.5])
       :nil nil
+      :any (pick any-pool)
       (throw (ex-info (str "vs.vsm.check: no input kind " kind) {:vsm/check kind})))))
 
 (defn inputs
@@ -92,6 +103,65 @@
     (vec (:inputs row))
     (mapv (fn [i] (vec (map-indexed (fn [j p] (value-of (second p) row-index i j)) (:params row))))
           (range (or (:runs row) 20)))))
+
+;; ── a recorded definition's row, from unit 1's type of it ────────────────────────────────────────────────────────────
+
+(def ^:private scalar-kinds
+  {:long :long :boolean :boolean :string :string :keyword :keyword :double :double :nil :nil})
+
+(defn- mentions?
+  "does the type x name the type variable v anywhere"
+  [x v]
+  (cond (= x v) true
+        (vector? x) (some (fn [y] (mentions? y v)) x)
+        :else false))
+
+(defn- var-kind
+  "the kind of type variable v under the constraints cs: a long under an arithmetic one, a map under a lookup or an
+   update, a vector under a count, a seq or a conj, else :any"
+  [v cs]
+  (let [heads (set (keep (fn [c] (when (and (vector? c) (mentions? c v)) (nth c 0))) cs))]
+    (cond (or (contains? heads :Arith) (contains? heads :Num)) :long
+          (or (contains? heads :Get) (contains? heads :Assoc) (contains? heads :Dissoc)) :small-map
+          (or (contains? heads :Counted) (contains? heads :Seqable) (contains? heads :Conj)) :small-vec
+          :else :any)))
+
+(defn- type-kind
+  "the input kind of a parameter of type t under the constraints cs, or nil when no kind generates it (a fn, an atom,
+   a char)"
+  [t cs]
+  (cond (keyword? t) (get scalar-kinds t)
+        (symbol? t) (var-kind t cs)
+        (not (vector? t)) nil
+        :else
+        (let [h (nth t 0 nil)]
+          (cond (= h :any) :any
+                (= h :or) (let [ks (keep (fn [u] (when (not= u :nil) (type-kind u cs))) (rest t))]
+                            (if (seq ks) (first ks) (when (some (fn [u] (= u :nil)) (rest t)) :nil)))
+                (or (= h :vec) (= h :tuple) (= h :list) (= h :seq)) :small-vec
+                :else nil))))
+
+(defn param-kinds
+  "unit 1's type of a definition (its record's `type 1 <type>`, read) → the input kinds of its parameters, one a
+   parameter, or nil: not a fn of one arity, a rest parameter, or a parameter no kind generates"
+  [ty]
+  (let [[cs f] (if (and (vector? ty) (= :all (nth ty 0 nil)) (= 4 (count ty))) [(nth ty 2) (nth ty 3)] [[] ty])]
+    (when (and (vector? f) (= :fn (nth f 0 nil)) (= 2 (count f)) (vector? (nth f 1)) (vector? (nth (nth f 1) 0)))
+      (let [ps (nth (nth f 1) 0)]
+        (when-not (some (fn [p] (= p '&)) ps)
+          (let [ks (mapv (fn [p] (type-kind p cs)) ps)]
+            (when (every? some? ks) ks)))))))
+
+(defn def-row
+  "the differential's row of the recorded definition nm (\"ns/name\") whose type is ty, or nil (param-kinds): 20 runs,
+   one for a fn of no parameters. :marked names a definition whose namespace carries {:vs/lang true}: its compiled
+   code answers JavaScript's numbers until unit N moves it (U6 §2.6)"
+  [nm ty marked?]
+  (let [ks (param-kinds ty)]
+    (when (some? ks)
+      (cond-> {:def nm :params (vec (map-indexed (fn [i k] [(symbol (str "p" i)) k]) ks))
+               :runs (if (empty? ks) 1 20) :max-no-claim 1.0}
+        marked? (assoc :marked true)))))
 
 ;; ── the two sides ────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -240,9 +310,12 @@
     (if (some? (:refused t))
       {:calls (mapv (fn [args] {:verdict :no-claim :args args :detail (str "refused " (:reason (:refused t)))}) ins)}
       {:calls
+       ;; the model first: an input it cannot finish in its fuel (a loop to 2^63) is a no-claim, and the compiled fn is
+       ;; not called on it, so a row's runs end when the model's do (a corpus row's inputs are generated)
        (mapv (fn [args]
-               (let [ob (obs/observe f args)
-                     mo (model-run (:term t) args fuel)
+               (let [mo (model-run (:term t) args fuel)
+                     skip? (and (nil? (:runner-threw mo)) (or (= :timeout (:ans mo)) (= :noclaim (:ans mo))))
+                     ob (if skip? {:result {:ok nil} :allocs (vec (repeat 16 0))} (obs/observe f args))
                      [v detail] (value-verdict mo ob)
                      cost (when (and (or (= v :agree) (= v :throws)) (some? (:cost mo))) (cost-verdict mo ob))]
                  {:verdict v :args args :detail detail :cost-bug cost
@@ -251,6 +324,34 @@
              ins)})))
 
 (defn- add-tally [a b] (merge-with + a (select-keys b (keys a))))
+
+(defn- past-2-53? [x] (and (integer? x) (or (> x 9007199254740992) (< x -9007199254740992))))
+
+(defn- numeric-in? [x]
+  (cond (number? x) true
+        (or (sequential? x) (set? x)) (some (fn [y] (numeric-in? y)) x)
+        (map? x) (some (fn [kv] (or (numeric-in? (key kv)) (numeric-in? (val kv)))) x)
+        :else false))
+
+(defn unit-n?
+  "does this call's disagreement wait on unit N: its row is :marked (a {:vs/lang true} definition, whose compiled code
+   answers JavaScript's numbers until unit N moves it, U6 §2.6), and the disagreement is about numbers — an argument a
+   long past ±2^53, an answer holding a number on either side, or a thrown ArithmeticException on either side"
+  [row c]
+  (boolean
+   (and (:marked row)
+        (or (some (fn [a] (past-2-53? a)) (:args c))
+            (numeric-in? (get-in c [:vs :ok]))
+            (numeric-in? (get-in c [:model :value]))
+            (= "ArithmeticException" (get-in c [:vs :thrown]))
+            (= "ArithmeticException" (get-in c [:model :class]))
+            (= "ArithmeticException" (get-in c [:model :thrown :class]))))))
+
+(defn unit-n-line
+  "the line naming the bugs that wait on unit N: `VSM-DIFF-UNIT-N: model-bug <m> of <M> cost-bug <k> of <K>`"
+  [c]
+  (str "VSM-DIFF-UNIT-N: model-bug " (count (filter (fn [b] (:unit-n b)) (:model-bugs c))) " of " (:model-bug c)
+       " cost-bug " (count (filter (fn [b] (:unit-n b)) (:cost-bugs c))) " of " (:cost-bug c)))
 
 (defn check-rows
   "the differential over the rows. The baseline and the scope allowance are measured first: the first observed call of
@@ -275,9 +376,10 @@
      :agree (n-of :agree) :throws (n-of :throws) :no-claim (n-of :no-claim) :model-bug (n-of :model-bug)
      :resource (n-of :resource)
      :cost-bug (count (filter (fn [c] (some? (:cost-bug c))) calls))
-     :model-bugs (mapv (fn [c] {:row (named c) :args (:args c) :detail (:detail c) :vs (:vs c) :model (:model c)})
+     :model-bugs (mapv (fn [c] {:row (named c) :args (:args c) :detail (:detail c) :vs (:vs c) :model (:model c)
+                                :unit-n (unit-n? (nth rows (:row c)) c)})
                        (filter (fn [c] (= :model-bug (:verdict c))) calls))
-     :cost-bugs (mapv (fn [c] (assoc (:cost-bug c) :row (named c) :args (:args c)))
+     :cost-bugs (mapv (fn [c] (assoc (:cost-bug c) :row (named c) :args (:args c) :unit-n (unit-n? (nth rows (:row c)) c)))
                       (filter (fn [c] (some? (:cost-bug c))) calls))
      :no-claims (frequencies (map :detail (filter (fn [c] (= :no-claim (:verdict c))) calls)))
      :over-no-claim (mapv :row over)
