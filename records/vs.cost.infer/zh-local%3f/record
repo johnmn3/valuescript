@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/zh-local?
+source src/vs/cost/infer.vs
+span sha256:4d8dcece840fec8074002f8e847d961642600086bdc768fc7ede9eafc4c407d5 174
+module fn fn.wasm sha256:65716532abdfe40d5a12e0a49dffe9c51ec5997ef0f8bd48e2458ae705f0d253 541 kind=1
+leaf fn 0 "\x02:local"
+leaf fn 1 "first"
+leaf fn 2 "values-equal"
+leaf fn 3 "second"
+leaf fn 4 "get"
+leaf fn 5 "\x02:zh"
+leaf fn 6 "some?"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:any [:no-summary "second"]] t2] [:Get t2 [:key :zh] t3] [:Seqable t1 t4]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/zh-local?" ["env" "x"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom some?"] [4 :const :other]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

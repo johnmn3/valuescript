@@ -6,4 +6,4 @@ module kbody k1.body sha256:f047c5f62107d813f40d1d5b951d7ab1db93a4bc3a02d96e80f3
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-var-cas-meta!"
 layout kernel
-minter db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

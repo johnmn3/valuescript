@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.axioms/divmod-box-why
+source src/vs/cost/axioms.vs
+span sha256:49014836bbd022ec06c22fd8beb16d5e9fc7d7020fcfdbf266dcc62065b088ca 222
+module value value.wasm sha256:56950809bee61eb5a9d7455bbd45c8f219b0a6b3ca2ca33d50a2c2f007ed2f8d 602 kind=2
+leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4359-4360, the num-quot and num-rem rows -> :4018 n_qr (a zero divisor throws, :4021 nr_div0): "
+leaf value 1 "vs.cost.axioms/box-result"
+leaf value 2 "lookup-value"
+leaf value 3 ". "
+leaf value 4 "vs.cost.axioms/box-around"
+leaf value 5 ". So 3 + 3 + 1 = 7"
+leaf value 6 "str"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/divmod-box-why" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

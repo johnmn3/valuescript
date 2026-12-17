@@ -1,0 +1,16 @@
+vs-record 1
+name vs.cost.axioms/bit-box-why
+source src/vs/cost/axioms.vs
+span sha256:cf990eb88d6a396bf39cf352cb48ce776bb7dd2074fed5bd1f5a2f0eb47ce07d 791
+module value value.wasm sha256:22dd420655c02315a8de4c976583a0e38f55a10be98f98cf3a9ab3950b7ff60b 1144 kind=2
+leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4735-4737, the num-band num-bor num-bxor rows -> :4719 n_bitop (a Long's bits; any other operand throws): "
+leaf value 1 "vs.cost.axioms/box-result"
+leaf value 2 "lookup-value"
+leaf value 3 ", outside a rung frame. In one the op is always taken raw (src/vs/jit_wasm.vs:6512 THE BIT DOOR): an operand the rung classes long raw, any other read through the num-bnot row (program_runtime.vs:4745 fa5bnot, mk_lng of its complement: 1 block for a Long past i32, none for one in i32, a throw for anything else) and complemented back; in value position the answer is boxed once (jit_wasm.vs:7612 K8, :7643 w5-emit-box-rung: 3 at most). So 1 + 1 + 3 = 5. MEASURED (#19's pair, u7 boxp2): two operand Longs past i32, 2 blocks, the two doors' complements, the answer read raw by the inlined callee"
+leaf value 4 "str"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.axioms/bit-box-why" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,25 +1,27 @@
 vs-record 1
 name vs.cost.infer/cir-of
 source src/vs/cost/infer.vs
-span sha256:5e62a6c1f3ac86823e1044aec4c512f50e9d720207cea65efdcdc4fc4811e194 560
-module fn fn.wasm sha256:6350de520a13557eb78f4f55e855378e8eca4407415a2fb3dad61f02cf0327d5 1237 kind=1
+span sha256:2b2319d4601e08338bcda0ee66cba514cd5c13cf4eea1dca97c15297be8c38dd 590
+module fn fn.wasm sha256:1187560000292a0870c62ebb873ec0cd645368020334b09a113d630f85369e57 1316 kind=1
 module clo-aebffa279ca657a0 clo-aebffa279ca657a0.wasm sha256:7380e3da3fc1e8a8b616a26fa510c4f903752a5f84fc1275fffc9ea08f82bc25 743 kind=1 cid=clo-aebffa279ca657a0 capc=1 argc=1
 module clo-387424096b3082db clo-387424096b3082db.wasm sha256:168eab71fbe676085bffa5b6365c164aa4017b06a470d668d5250b09c3cec502 663 kind=1 cid=clo-387424096b3082db capc=0 argc=2
 leaf fn 0 "nth"
 leaf fn 1 "\x02:vs.cost.infer/self-name"
-leaf fn 2 "vs.core/rt-kvmap-own"
-leaf fn 3 "atom"
-leaf fn 4 "identity"
-leaf fn 5 "clo-aebffa279ca657a0"
-leaf fn 6 "vs.cost.infer/v-map"
-leaf fn 7 "clo-387424096b3082db"
-leaf fn 8 "count"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "vs.cost.infer/m-of"
-leaf fn 12 "vs.cost.infer/cir-walk"
-leaf fn 13 "\x02:defn"
-leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 2 "\x02:vs.cost.infer/self-vec"
+leaf fn 3 "vs.cost.infer/vec-exit?"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "atom"
+leaf fn 6 "identity"
+leaf fn 7 "clo-aebffa279ca657a0"
+leaf fn 8 "vs.cost.infer/v-map"
+leaf fn 9 "clo-387424096b3082db"
+leaf fn 10 "count"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "vs.cost.infer/m-of"
+leaf fn 14 "vs.cost.infer/cir-walk"
+leaf fn 15 "\x02:defn"
+leaf fn 16 "vs.core/rt-vec-lit"
 leaf clo-aebffa279ca657a0 0 "nth"
 leaf clo-aebffa279ca657a0 1 "deref"
 leaf clo-aebffa279ca657a0 2 "\x02:vs.cost.infer/seen"
