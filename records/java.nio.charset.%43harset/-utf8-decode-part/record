@@ -16,8 +16,8 @@ leaf fn 9 "values-equal"
 leaf fn 10 "conj!"
 leaf fn 11 "\xef\xbf\xbd"
 type 1 [:all [t0 t1 t2] [[:Join t0 :long t2]] [:fn [[:string t0 [:or :nil t1]] [:tuple [:any :apply-unknown] :long]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.nio.charset.Charset/-utf8-decode-part" ["bs" "k" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["j" [4 :var "k"]] ["run" [5 :var "k"]] ["out" [6 :any "no-axiom clojure.core/transient"]]] [7 :if [8 :any "no-axiom >="] [9 :let "out'1" [10 :any "no-axiom clojure.core/persistent!"] [11 :any "vector-items"]] [12 :let "u" [13 :call "java.nio.charset.Charset/utf8-unit" [14 :var "bs"] [15 :var "j"] [16 :var "n"] [17 :var "eof?"]] [18 :if [19 :any "no-axiom >"] [20 :recur [21 :any "no-axiom +"] [22 :var "run"] [23 :var "out"]] [24 :if [25 :any "no-axiom ="] [26 :let "out'2" [27 :any "no-axiom clojure.core/persistent!"] [28 :any "vector-items"]] [29 :recur [30 :any "no-axiom -"] [31 :any "no-axiom -"] [32 :any "no-axiom clojure.core/conj!"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.charset.Charset/-utf8-decode-part" ["bs" "k" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["j" [4 :var "k"]] ["run" [5 :var "k"]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom >="] [9 :any "vector-items"] [10 :let "u" [11 :call "java.nio.charset.Charset/utf8-unit" [12 :var "bs"] [13 :var "j"] [14 :var "n"] [15 :var "eof?"]] [16 :if [17 :any "no-axiom >"] [18 :recur [19 :any "no-axiom +"] [20 :var "run"] [21 :var "out"]] [22 :if [23 :any "no-axiom ="] [24 :any "vector-items"] [25 :recur [26 :any "no-axiom -"] [27 :any "no-axiom -"] [28 :any "no-axiom clojure.core/conj!"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

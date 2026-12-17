@@ -68,8 +68,8 @@ inline eve.deftype-proto.coalesc/max-descs
 inline eve.deftype-proto.coalesc/spin-lock!
 inline eve.deftype-proto.coalesc/unlock!
 type 1 [:all [t0 t1] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/coalesc-free!" ["region" "data-off-in-region"] [1 :let "dt-off" [2 :call "eve.deftype-proto.coalesc/desc-table-offset" [3 :var "region"]] [4 :let "max-desc" [5 :call "eve.deftype-proto.coalesc/max-descs" [6 :var "region"]] [7 :let "idx" [8 :call "eve.deftype-proto.coalesc/find-desc-by-data-offset" [9 :var "region"] [10 :var "dt-off"] [11 :var "max-desc"] [12 :var "data-off-in-region"]] [13 :if [14 :any "no-axiom =="] [15 :const :other] [16 :if [17 :call "eve.deftype-proto.coalesc/spin-lock!" [18 :var "region"] [19 :var "dt-off"] [20 :var "max-desc"] [21 :var "idx"] [22 :const 400]] [23 :let "status" [24 :call "eve.deftype-proto.coalesc/desc-load" [25 :var "region"] [26 :var "dt-off"] [27 :var "max-desc"] [28 :var "idx"] [29 :any "op var"]] [30 :if [31 :any "no-axiom =="] [32 :let "rfield" [33 :call "eve.deftype-proto.coalesc/desc-rung-field" [34 :var "region"] [35 :var "dt-off"] [36 :var "max-desc"] [37 :var "idx"]] [38 :if [39 :any "no-axiom vs.core/num-pos?"] [40 :any "op do"] [41 :any "op do"]]] [42 :any "op do"]]] [43 :const :other]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

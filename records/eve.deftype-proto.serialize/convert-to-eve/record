@@ -34,8 +34,8 @@ leaf fn 8 "nth"
 leaf fn 9 "eve.deftype-proto.serialize/default-sio-fn"
 inline eve.deftype-proto.serialize/default-sio
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/convert-to-eve" ["sio" "v"] [1 :let "bs" [2 :any "no-axiom deref"] [3 :let "n" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "vec__0" [12 :let "r__gdf1574351105_1" [13 :any "no-axiom vs.core/rt-nth-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--nth--2"] [17 :var "r__gdf1574351105_1"]]] [18 :let "pred" [19 :any "no-axiom clojure.core/nth"] [20 :let "builder" [21 :any "no-axiom clojure.core/nth"] [22 :if [23 :any "op call"] [24 :any "op call"] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]]]]]]] [28 :const nil]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
