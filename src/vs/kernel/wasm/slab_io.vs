@@ -34,7 +34,7 @@
 
 (def module-form
   '(wasm/module
-     (wasm/import env/memory :memory 1 32768 :shared)
+     (wasm/import env/memory :memory 1 65536 :shared)
      (wasm/import kernel/eve_is_nil [:i32] :- :i32)
 
      (wasm/defn tr {:export true :return :i32} [off]

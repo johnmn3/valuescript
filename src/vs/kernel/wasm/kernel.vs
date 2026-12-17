@@ -88,7 +88,7 @@
 
 (def module-body
   (reduce into []
-    [ '[(wasm/import env/memory :memory 1 32768 :shared :as data)]
+    [ '[(wasm/import env/memory :memory 1 65536 :shared :as data)]
       ;; NOTE (PT-12): kernel.wasm deliberately imports ONLY env/memory.
       ;; The page-CID salt is HOST-PROVISIONED (VSv1 architecture: the JS
       ;; host supplied entropy via node:crypto/getRandomValues; the kernel

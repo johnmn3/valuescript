@@ -52,7 +52,7 @@
      ;; ============================================================
      ;; Imports
      ;; ============================================================
-     (wasm/import env/memory :memory 1 32768 :shared :as data)
+     (wasm/import env/memory :memory 1 65536 :shared :as data)
      ;; alloc.vs alloc_block — claims a block in the requested size class and
      ;; returns its absolute offset in `data`. Class 3 (32 B) fits a
      ;; 20-byte INT32 block (and a 16-byte BOOL block).

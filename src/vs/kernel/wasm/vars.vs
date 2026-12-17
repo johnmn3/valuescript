@@ -90,7 +90,7 @@
 ;; atomic load. No word of a Var is written after it is published.
 
 (def module-form
-  '(wasm/module (wasm/import env/memory :memory 1 32768 :shared)
+  '(wasm/module (wasm/import env/memory :memory 1 65536 :shared)
                 (wasm/import kernel/size_to_class [:i32])
                 (wasm/import kernel/alloc_block [:i32])
                 (wasm/import kernel/free_block_off [:i32])

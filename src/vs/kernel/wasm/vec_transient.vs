@@ -116,7 +116,7 @@
 (def body
   '[
      ;; ── Imports ───────────────────────────────────────────────────
-     (wasm/import env/memory :memory 1 32768 :shared :as data)
+     (wasm/import env/memory :memory 1 65536 :shared :as data)
 
      ;; ── Vec layout constants (mirror vec.vs's VEC_* verbatim; the slot width is extcid.vs EXTCID_CORE, which
      ;;    runtime.vs — assembled apart with this body's twin — declares as its equal copy) ────────

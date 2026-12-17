@@ -6,4 +6,4 @@ module kbody k1.body sha256:ecfe1f3952883af43afc98ef3e9ea16a9d9a7cb8b10996a6fbc0
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "var-value"
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

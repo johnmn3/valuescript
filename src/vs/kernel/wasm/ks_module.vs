@@ -45,5 +45,5 @@
 (def module-form
   (apply list
     (cons 'wasm/module
-      (cons '(wasm/import env/memory :memory 1 32768 :shared :as data)
+      (cons '(wasm/import env/memory :memory 1 65536 :shared :as data)
         (concat a/body sha/body aes/body ks/body probes)))))

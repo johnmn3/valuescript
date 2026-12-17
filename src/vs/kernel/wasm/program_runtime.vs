@@ -76,7 +76,7 @@
 
 (def module-form
   '(wasm/module
-     (wasm/import env/memory :memory 256 32768 :shared)
+     (wasm/import env/memory :memory 256 65536 :shared)
      ;; ── kernel closure (kernel.*) ─────────────────────────────────────────────
      (wasm/import kernel/alloc_block [:i32])
      (wasm/import kernel/size_to_class [:i32])

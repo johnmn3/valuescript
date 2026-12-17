@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.slab-io/module-form
 source src/vs/kernel/wasm/slab_io.vs
-span sha256:bfd3195b31ecf1c4117a9873bfad6beccefb713431a4593c1ba26b8308326aac 169
-module kcontext context sha256:bfd3195b31ecf1c4117a9873bfad6beccefb713431a4593c1ba26b8308326aac 169
-port sha256:33a15138bb3bc9e0256d7f8089880bed4f1dff569bcd520a03dface0f0d96a34
+span sha256:c4e2b1b42c6623b6677c38f975fdba925b3d6cf69cf9aae9aa8ed55a74823bb0 169
+module kcontext context sha256:c4e2b1b42c6623b6677c38f975fdba925b3d6cf69cf9aae9aa8ed55a74823bb0 169
+port sha256:9cc372071ce21eba5de952749706947336c0a37e777a3f1d08ccea7cfe830f6b
 link kernel-context   # the module items every defn body of this port is written against
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

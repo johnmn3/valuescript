@@ -127,7 +127,7 @@
      ;; (hm_dump_kv, rb_dump_kv, rb_node_val_off, rb_node_val_len
      ;; stay unimported — nothing here walks entries).
      ;; ============================================================
-     (wasm/import env/memory  :memory 1 32768 :shared :as data)
+     (wasm/import env/memory  :memory 1 65536 :shared :as data)
      (wasm/import env/scratch :memory 1 16 :shared :as scratch)
 
      ;; hamt.vs — hm_get writes (val_off, val_len) to out_off on hit

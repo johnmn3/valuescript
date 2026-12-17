@@ -72,7 +72,7 @@
 
 (def module-form
   '(wasm/module
-     (wasm/import env/memory :memory 1 32768 :shared)
+     (wasm/import env/memory :memory 1 65536 :shared)
      (wasm/import wasi_snapshot_preview1/args_sizes_get [:i32 :i32])
      (wasm/import wasi_snapshot_preview1/args_get [:i32 :i32])
      (wasm/import wasi_snapshot_preview1/fd_prestat_get [:i32 :i32])
@@ -8637,8 +8637,8 @@
                   0 end 0 sid 0 sz 0 q 0 sC 0 nb 0 j 0 bl 0 bp 0 def 0 store 0 name 0 v 0 nclo 0 a 0]
          (wasm/set! snap (wasm/shl (wasm/memory-size) 16))
          (wasm/set! pages 4096)
-         (wasm/when (wasm/>u pages (wasm/- 32768 (wasm/memory-size)))
-           (wasm/set! pages (wasm/- 32768 (wasm/memory-size))))
+         (wasm/when (wasm/>u pages (wasm/- 65536 (wasm/memory-size)))
+           (wasm/set! pages (wasm/- 65536 (wasm/memory-size))))
          (wasm/when (wasm/<u pages 512) (die 120))
          (wasm/when (wasm/< (wasm/memory-grow pages) 0) (die 121))
          (wasm/set! L snap)
@@ -14186,8 +14186,8 @@
          ;; MEASURED: the kernel driver (vs-to-wat.vs + 36 libraries, 344 forms, every one emitted
          ;; by 28,321 pages) died 78 at $lk_alloc in a fixed template + 32 MB.
          (wasm/set! pages (wasm/+ (wasm/shr-u (wasm/+ tlen 268435456) 16) 1))
-         (wasm/when (wasm/>u pages (wasm/- 32768 (wasm/memory-size)))
-           (wasm/set! pages (wasm/- 32768 (wasm/memory-size))))
+         (wasm/when (wasm/>u pages (wasm/- 65536 (wasm/memory-size)))
+           (wasm/set! pages (wasm/- 65536 (wasm/memory-size))))
          (wasm/when (wasm/<u pages (wasm/+ (wasm/shr-u (wasm/+ tlen 33554432) 16) 1))
            (die 124))
          (wasm/when (wasm/< (wasm/memory-grow pages) 0) (die 125))
@@ -19777,8 +19777,8 @@
          (wasm/set! end (wasm/i32-load L :offset 4))
          (wasm/when (wasm/not= end (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
          (wasm/set! pg (wasm/+ (wasm/shr-u (wasm/- need end) 16) 257))
-         (wasm/when (wasm/>u (wasm/+ (wasm/memory-size) pg) 32768)
-           (wasm/set! pg (wasm/- 32768 (wasm/memory-size))))
+         (wasm/when (wasm/>u (wasm/+ (wasm/memory-size) pg) 65536)
+           (wasm/set! pg (wasm/- 65536 (wasm/memory-size))))
          (wasm/when (wasm/zero? pg) (wasm/return 0))
          (wasm/when (wasm/< (wasm/memory-grow pg) 0) (wasm/return 0))
          (wasm/set! end (wasm/+ end (wasm/shl pg 16)))
