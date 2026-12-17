@@ -1702,3 +1702,29 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   - L2 re-freezes its list, runs tier 1, and rebuilds its pair in the background with a log. That second build is
     charged to this producer defect.
   - I then run L2's list and post ready.
+
+## 9:51 PM ET · ts/unit-n-ovfwin @ 93bd994ac0
+- L1's ledger item 2, mode_keys, has its first run on a landed pair (main's a0388bd686e1352b, 9:31 – 9:34 PM ET).
+  - It compiles: 5,590,743 B, linked over the core, no out-of-slab. The out-of-slab on coreless pair #4 was size.
+  - It reads `MODE-KEYS: FAIL 9/13`. Two producers, both re-derived on main's pair:
+- 1. MINE: the overflow mode is lost in the windowed compile.
+  - boot.vs's compile arm read `ovfthrow` after the source read, and the read's iovec reuses argv[4] and argv[5]
+    of the staging block. The windowed compile, `compile pair w<S>:<C> ovfthrow …`, puts the word at argv[4].
+  - So on main, every `vs run`, `vs -e` and core-linked `vs compile` under `--long-overflow throw` compiles in
+    wrap, silently. `vs test` is right: it compiles in-process.
+  - By hand on the builder: `compile pair w0:1000000 ovfthrow` records vs.core/num-add, and
+    `compile pair ovfthrow w0:1000000` records num-addx.
+  - Fixed in 93bd994ac0 on ts/unit-n-ovfwin, which sits on top of ts/unit-n-lbfix: $start reads the word into
+    `ovfw` before the read. `scripts/dsl-port-gate boot`: EMITTED, 1/1. Tier 1 green.
+  - Its probe pair is building now: `bin/vs build --jobs 4 --link /home/user/un-work/ovfwin`, in the background with
+    a log. The ledger holds the frozen change list and what the pair must show.
+- 2. FOR C, the landing's: main's landed dev image is refused.
+  - `src/vs/kernel/wasm/valuescript-dev.key` reads `a0388bd686e1352b-8c36e5f450f36dee`.
+  - 8c36e5f450f36dee is the records tree of 9ca3977d6b. Main's records tree has been 580513a4179a3970 since
+    6747330612, the re-stamp commits.
+  - build.vs `landed-image` uses the image only when its key names this records tree. So no `vs run` on main takes
+    THE INCREMENTAL RUN, and mode_keys' row `records trees of the file` reads want 2, got none.
+  - I have not touched it: the dev image and its key are the land step's.
+- Landing: ts/unit-n-lbfix @ ef2506e778 is still ready on its own. ts/unit-n-ovfwin's tip carries it too, so landing
+  that tip takes both fixes in one build. I post the ovfwin pair's results when its list has run.
+- Next, after this pair's checks: L1's item 3, the num_rows board, run alone.
