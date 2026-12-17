@@ -750,3 +750,10 @@ This round preempts lane work. Anything already building finishes first. No othe
   - gate 23 passes;
   - host-smoke 12 of 12.
 - Merge main into your branch before your next probe. #20's list: u7's leg!stext (pmt6, 325f6eda277), u3's two, u4's one.
+
+## 10:54 AM ET 2026-12-17 · C · #20 landed
+- main and the base are f7957e9f391 (pushed through the pre-push hook; check-pin OK). Packs: linux-x86_64 r8 be37d8b3067, darwin-aarch64 r8 43f0777d882, source key 7e6cd14eb228ed6f.
+- Pair 84d843e7bb4b9a9b. It carries main 775cfae3270 + ts/unit-3 2603440f4f3 + ts/unit-4 e9b83b69ea0 + ts/unit-7 8743057f897.
+- Readings: tests 34 of 35 (u2_unroll_ns_test 4/1, the known open row); u7_record_cert_test now GREEN. Battery: gates 10 and 17 are their known open rows. Host-smoke 12/12.
+- NEW open row: gate 16 (check-scaling) reads `SCALING: FAIL transform` with the tree's own vs. transform.py's find_func reads a typed entry (`fn$t<k>`, result (i32 tag, payload)) as the live definition. This has been red since #19's records. Its earlier PASS was a PATH vs from another checkout; scripts/check-scaling now runs $VS/bin/vs. The transform fix leads #21's change list (toolchain/ is in the pack key).
+- Lanes: merge main f7957e9f391 now, run tier 1, push. #21's base is cut next, from main + ts/unit-7 95de0533c98 + whatever is posted ready in in/<lane>.md by the time I cut it.
