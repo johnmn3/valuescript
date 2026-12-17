@@ -1,0 +1,929 @@
+# Unit 5, step 0 — the raw rows behind README.md §7. linux-x86_64, 4 cores, the shipped pair of main 118cc688a50,
+# Fri 2026-12-11 ET. One section a command; each ends with its EXIT line.
+
+## bin/vs run test/perf/pipelines/xf_bench.vs
+START xf_bench 2026-12-11 17:49:55 ET
+SIZE 10000
+ROW loop n=10000 result=25000000 ms=0 alloc=68544 freed=512 kept=68032 pages=32768
+ROW sink-alone n=10000 result=5000 ms=1 alloc=681472 freed=520448 kept=161024 pages=32768
+ROW sink-alone-sized n=10000 result=5000 ms=0 alloc=563000 freed=520448 kept=42552 pages=32768
+ROW transduce n=10000 result=25000000 ms=0 alloc=5376 freed=65832 kept=-60456 pages=32768
+ROW into-xf n=10000 result=5000 ms=1 alloc=579744 freed=1984 kept=577760 pages=32768
+ROW filterv-mapv n=10000 result=5000 ms=7 alloc=1452160 freed=1504 kept=1450656 pages=32768
+ROW eduction n=10000 result=25000000 ms=0 alloc=5504 freed=1344 kept=4160 pages=32768
+ROW sequence n=10000 result=25000000 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW thread-last n=10000 result=25000000 ms=0 alloc=5664 freed=1536 kept=4128 pages=32768
+ROW thread-last-nofuse n=10000 result=25000000 ms=31 alloc=2388528 freed=1928352 kept=460176 pages=32768
+ROW lazy-nested n=10000 result=25000000 ms=0 alloc=5664 freed=1536 kept=4128 pages=32768
+ROW seq-walk n=10000 result=10000 ms=30 alloc=1768288 freed=1581984 kept=186304 pages=32768
+ROW vec-lazy n=10000 result=5000 ms=24 alloc=1836224 freed=1109184 kept=727040 pages=32768
+ROW hold-head n=10000 result=50000000 ms=46 alloc=2490848 freed=2495472 kept=-4624 pages=32768
+ROW iterate-take-xf n=10000 result=49995000 ms=17 alloc=321856 freed=1049184 kept=-727328 pages=32768
+ROW iterate-take-lazy n=10000 result=49995000 ms=221 alloc=23993376 freed=24319936 kept=-326560 pages=32768
+SIZE 100000
+ROW loop n=100000 result=2500000000 ms=0 alloc=3008 freed=512 kept=2496 pages=32768
+ROW sink-alone n=100000 result=50000 ms=19 alloc=7537664 freed=5167616 kept=2370048 pages=32768
+ROW sink-alone-sized n=100000 result=50000 ms=10 alloc=6121688 freed=5167680 kept=954008 pages=32768
+ROW transduce n=100000 result=2500000000 ms=0 alloc=5568 freed=1376 kept=4192 pages=32768
+ROW into-xf n=100000 result=50000 ms=27 alloc=6515936 freed=2176 kept=6513760 pages=32768
+ROW filterv-mapv n=100000 result=50000 ms=73 alloc=17611872 freed=1760 kept=17610112 pages=32768
+ROW eduction n=100000 result=2500000000 ms=0 alloc=5696 freed=775744 kept=-770048 pages=32768
+ROW sequence n=100000 result=2500000000 ms=0 alloc=5792 freed=1568 kept=4224 pages=32768
+ROW thread-last n=100000 result=2500000000 ms=0 alloc=6048 freed=1824 kept=4224 pages=32768
+ROW thread-last-nofuse n=100000 result=2500000000 ms=361 alloc=28051088 freed=22008608 kept=6042480 pages=32768
+ROW lazy-nested n=100000 result=2500000000 ms=0 alloc=6048 freed=1824 kept=4224 pages=32768
+ROW seq-walk n=100000 result=100000 ms=234 alloc=22817360 freed=13031104 kept=9786256 pages=32768
+ROW vec-lazy n=100000 result=50000 ms=164 alloc=22549440 freed=10449888 kept=12099552 pages=32768
+ROW hold-head n=100000 result=5000000000 ms=338 alloc=28861280 freed=25893904 kept=2967376 pages=32768
+ROW iterate-take-xf n=100000 result=4999950000 ms=147 alloc=4297696 freed=9165056 kept=-4867360 pages=32768
+ROW iterate-take-lazy n=100000 result=4999950000 ms=2100 alloc=242199072 freed=242539456 kept=-340384 pages=32768
+SIZE 1000000
+ROW loop n=1000000 result=250000000000 ms=0 alloc=3104 freed=576 kept=2528 pages=32768
+ROW sink-alone n=1000000 result=500000 ms=182 alloc=68151984 freed=51620416 kept=16531568 pages=32768
+ROW sink-alone-sized n=1000000 result=500000 ms=161 alloc=66574400 freed=51620448 kept=14953952 pages=32768
+ROW transduce n=1000000 result=250000000000 ms=1 alloc=5664 freed=1440 kept=4224 pages=32768
+ROW into-xf n=1000000 result=500000 ms=232 alloc=68155216 freed=2176 kept=68153040 pages=32768
+ROW filterv-mapv n=1000000 result=500000 ms=775 alloc=154409120 freed=1728 kept=154407392 pages=32768
+ROW eduction n=1000000 result=250000000000 ms=1 alloc=5792 freed=1568 kept=4224 pages=32768
+ROW sequence n=1000000 result=250000000000 ms=1 alloc=5696 freed=1504 kept=4192 pages=32768
+ROW thread-last n=1000000 result=250000000000 ms=1 alloc=5952 freed=1760 kept=4192 pages=32768
+ROW thread-last-nofuse n=1000000 result=250000000000 ms=3490 alloc=336336320 freed=265020544 kept=71315776 pages=32768
+ROW lazy-nested n=1000000 result=250000000000 ms=2 alloc=5952 freed=1760 kept=4192 pages=32768
+ROW seq-walk n=1000000 result=1000000 ms=2741 alloc=278530912 freed=146698496 kept=131832416 pages=32768
+ROW vec-lazy n=1000000 result=500000 ms=2217 alloc=261487808 freed=122029696 kept=139458112 pages=32768
+ROW hold-head n=1000000 result=500000000000 ms=3736 alloc=352333056 freed=267590880 kept=84742176 pages=32768
+ROW iterate-take-xf n=1000000 result=499999500000 ms=1528 alloc=61897696 freed=117169600 kept=-55271904 pages=32768
+ROW iterate-take-lazy n=1000000 result=499999500000 ms=19937 alloc=2459799072 freed=2460137664 kept=-338592 pages=32768
+DONE
+EXIT 0 wall 107 s END 17:51:42 ET
+
+## bin/vs run test/perf/pipelines/xf_bench2.vs
+START xf_bench2 2026-12-11 17:51:42 ET
+SIZE 100000
+ROW loop-fnval n=100000 result=2500000000 ms=22 alloc=3198208 freed=2214752 kept=983456 pages=32768
+ROW reduce-range n=100000 result=4999950000 ms=106 alloc=2262416 freed=351648 kept=1910768 pages=32768
+ROW reduce-eager-vec n=100000 result=2500000000 ms=69 alloc=16925696 freed=2080 kept=16923616 pages=32768
+ROW count-sequence n=100000 result=50000 ms=245 alloc=17821440 freed=27806000 kept=-9984560 pages=32768
+ROW count-lazy n=100000 result=50000 ms=2 alloc=84592 freed=1115040 kept=-1030448 pages=32768
+ROW transduce-fn n=100000 result=2500000000 ms=30 alloc=2154368 freed=2449632 kept=-295264 pages=32768
+ROW into-transient n=100000 result=50000 ms=18 alloc=6515936 freed=2176 kept=6513760 pages=32768
+ROW sink-alone-transient n=100000 result=50000 ms=14 alloc=5739072 freed=1216 kept=5737856 pages=32768
+ROW transduce-user-xf n=100000 result=2500000000 ms=116 alloc=6330272 freed=13103008 kept=-6772736 pages=32768
+SIZE 1000000
+ROW loop-fnval n=1000000 result=250000000000 ms=297 alloc=30946496 freed=35978272 kept=-5031776 pages=32768
+ROW reduce-range n=1000000 result=499999500000 ms=1248 alloc=281680 freed=366528 kept=-84848 pages=32768
+ROW reduce-eager-vec n=1000000 result=250000000000 ms=824 alloc=148242896 freed=466112 kept=147776784 pages=32768
+ROW count-sequence n=1000000 result=500000 ms=2431 alloc=208884592 freed=248378784 kept=-39494192 pages=32768
+ROW count-lazy n=1000000 result=500000 ms=7 alloc=85392 freed=1982928 kept=-1897536 pages=32768
+ROW transduce-fn n=1000000 result=250000000000 ms=329 alloc=30954368 freed=31265616 kept=-311248 pages=32768
+ROW into-transient n=1000000 result=500000 ms=224 alloc=68155216 freed=2176 kept=68153040 pages=32768
+ROW sink-alone-transient n=1000000 result=500000 ms=186 alloc=68152560 freed=1216 kept=68151344 pages=32768
+ROW transduce-user-xf n=1000000 result=250000000000 ms=1171 alloc=92730368 freed=198199472 kept=-105469104 pages=32768
+DONE
+EXIT 0 wall 60 s END 17:52:42 ET
+
+## bin/vs run test/perf/pipelines/xf_bench3.vs
+START xf_bench3 2026-12-11 17:58:13 ET
+SIZE 100000 (map, string, early termination, buffering, user lazy-seq)
+ROW map-reduce-kv n=100000 result=4999950000 ms=75 alloc=11519808 freed=7739616 kept=3780192 pages=32768
+ROW map-reduce-entries n=100000 result=4999950000 ms=208 alloc=127340480 freed=123738464 kept=3602016 pages=32768
+ROW map-transduce-vals n=100000 result=4999950000 ms=1167 alloc=625129120 freed=628965216 kept=-3836096 pages=32768
+ROW map-lazy-vals n=100000 result=4999950000 ms=1090 alloc=625119264 freed=624828896 kept=290368 pages=32768
+ROW str-lazy-count n=100000 result=100000 ms=171 alloc=15047216 freed=9940672 kept=5106544 pages=32768
+ROW str-transduce-count n=100000 result=100000 ms=268 alloc=19774464 freed=25568960 kept=-5794496 pages=32768
+ROW take10-lazy n=100000000 result=45 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW take10-xf n=100000000 result=45 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW first-filter-lazy n=100000000 result=101 ms=0 alloc=5792 freed=1482768 kept=-1476976 pages=32768
+ROW first-filter-xf n=100000000 result=101 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW juxt-first-sequence-mapcat n=100000 result=0 ms=0 alloc=17312 freed=7552 kept=9760 pages=32768
+ROW juxt-first-lazy-mapcat n=100000 result=0 ms=18 alloc=1932944 freed=576896 kept=1356048 pages=32768
+ROW lz-nats-take-reduce n=10000 result=49995000 ms=220 alloc=25913632 freed=27028304 kept=-1114672 pages=32768
+ROW lz-nats-take-reduce n=100000 result=4999950000 ms=2285 alloc=261399296 freed=261720032 kept=-320736 pages=32768
+SIZE 100000
+ROW vec-loop n=100000 result=2500000000 ms=11 alloc=1106016 freed=1103456 kept=2560 pages=32768
+ROW vec-sink-alone n=100000 result=50000 ms=22 alloc=6841440 freed=6270528 kept=570912 pages=32768
+ROW vec-sink-alone-sized n=100000 result=50000 ms=23 alloc=7224440 freed=6270464 kept=953976 pages=32768
+ROW vec-reduce-plain n=100000 result=4999950000 ms=2 alloc=1463016 freed=47680 kept=1415336 pages=32768
+ROW vec-lazy n=100000 result=2500000000 ms=4 alloc=80272 freed=385088 kept=-304816 pages=32768
+ROW vec-transduce n=100000 result=2500000000 ms=3 alloc=82384 freed=385968 kept=-303584 pages=32768
+ROW vec-into-xf n=100000 result=50000 ms=92 alloc=6516896 freed=1888 kept=6515008 pages=32768
+ROW vec-sequence-twice n=100000 result=5000000000 ms=234 alloc=15204640 freed=19984352 kept=-4779712 pages=32768
+ROW mapcat-lazy n=100000 result=9999900000 ms=0 alloc=5504 freed=1312 kept=4192 pages=32768
+ROW mapcat-xf n=100000 result=9999900000 ms=0 alloc=5504 freed=1312 kept=4192 pages=32768
+ROW cat-xf n=100000 result=9999900000 ms=616 alloc=157733248 freed=159571424 kept=-1838176 pages=32768
+ROW partition-all-lazy n=100000 result=100000 ms=324 alloc=48049520 freed=42872384 kept=5177136 pages=32768
+ROW partition-all-xf n=100000 result=100000 ms=126 alloc=17634624 freed=18344352 kept=-709728 pages=32768
+SIZE 1000000
+ROW vec-loop n=1000000 result=250000000000 ms=206 alloc=29906016 freed=29903456 kept=2560 pages=32768
+ROW vec-sink-alone n=1000000 result=500000 ms=393 alloc=96494272 freed=81523328 kept=14970944 pages=32768
+ROW vec-sink-alone-sized n=1000000 result=500000 ms=374 alloc=96477280 freed=81523296 kept=14953984 pages=32768
+ROW vec-reduce-plain n=1000000 result=499999500000 ms=17 alloc=286480 freed=40224 kept=246256 pages=32768
+ROW vec-lazy n=1000000 result=250000000000 ms=15 alloc=79856 freed=372512 kept=-292656 pages=32768
+ROW vec-transduce n=1000000 result=250000000000 ms=12 alloc=81552 freed=385424 kept=-303872 pages=32768
+ROW vec-into-xf n=1000000 result=500000 ms=896 alloc=68156304 freed=2016 kept=68154288 pages=32768
+ROW vec-sequence-twice n=1000000 result=500000000000 ms=2343 alloc=162805664 freed=184095920 kept=-21290256 pages=32768
+ROW mapcat-xf n=1000000 result=999999000000 ms=1 alloc=5504 freed=1312 kept=4192 pages=32768
+ROW partition-all-lazy n=1000000 result=1000000 ms=3483 alloc=510763040 freed=479313248 kept=31449792 pages=32768
+ROW partition-all-xf n=1000000 result=1000000 ms=1522 alloc=196847168 freed=191594688 kept=5252480 pages=32768
+DONE
+EXIT 0 wall 104 s END 17:59:57 ET
+
+## VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v   (the red tests, before any unit 5 code)
+START 18:01:23 ET
+  WALLED(compile rc 75: X 2 0 801 Unable to resolve symbol: pipeline-explain in this context) u5_certificate_test.vs
+  FAIL    u5_early_exit_test.vs  (8 passed, 8 failed)
+  FAIL    u5_legality_test.vs  (119 passed, 2 failed)
+  FAIL    u5_map_entries_test.vs  (8 passed, 4 failed)
+  FAIL    u5_sink_only_test.vs  (18 passed, 11 failed)
+VS-TEST: files=5 pass=0 fail=4 walled=1
+EXIT 1 wall 281 s
+
+## bin/vs run docs/receipts/2026-12-11-type-system-phase0/u5-hand-shapes.vs
+START 18:11:44 ET
+CORES 4
+ROW e-take-xf r 15 15 allocs 26 30
+ROW h-take-xf r 15 15 allocs 7 7
+ROW e-take-chain r 15 15 allocs 25 30
+ROW e-take-while r 45 45 allocs 25 30
+ROW h-take-while r 45 45 allocs 7 7
+ROW h-first r 1001 1001 allocs 12 12
+ROW h-reduced r 820 820 allocs 12 12
+ROW e-reduced r 820 820 allocs 31 36
+ROW e-iterate r 15 1275 allocs 55 52
+ROW h-iterate r 15 1275 allocs 7 7
+ROWT e-first n 10000 r 1001 ms 0 allocs 31
+ROWT e-some n 10000 r 11 ms 0 allocs 31
+ROWT e-first n 10000000 r 1001 ms 0 allocs 36
+ROWT e-some n 10000000 r 11 ms 0 allocs 36
+ROWT h-first n 10000000 r 1001 ms 0 allocs 12
+ROWT w-sum n 1000000 r 250000500000 ms 1 allocs 39
+ROWT h-sum n 1000000 r 250000500000 ms 0 allocs 9
+ROWT w-sum n 4000 r 4002000 ms 0 allocs 33
+ROWT h-sum n 4000 r 4002000 ms 0 allocs 8
+ROWT w-reduce-range n 1000000 r 499999500000 ms 1673 allocs 702
+ROWT h-reduce-range n 1000000 r 499999500000 ms 0 allocs 9
+ROWT w-iter-xf n 1000000 r 499999500000 ms 1411 allocs 1934145
+ROWT h-iter-xf n 1000000 r 499999500000 ms 177 allocs 934474
+ROWT h-iter-xf-inplace n 1000000 r 499999500000 ms 0 allocs 9
+ROWT w-iter-lazy n 100000 r 4999950000 ms 1796 allocs 3703071
+ROWT h-iterate n 1000000 r 500000500000 ms 177 allocs 934474
+EXIT 0 wall 173 s
+
+== the tests added with steps 1 and 3: VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v u5_sources (shipped pair of main 118cc688a50) ==
+Fri Dec 11 18:50:06 EST 2026
+  WALLED(compile rc 75: X 2 0 801 Unable to resolve symbol: pipeline-explain in this context) u5_sources_certificate_test.vs
+  FAIL    u5_sources_test.vs  (222 passed, 2 failed)
+VS-TEST: files=2 pass=0 fail=1 walled=1
+EXIT 1
+Fri Dec 11 18:51:49 EST 2026
+
+== the values behind u5_sources_test.vs's two failures, and the take probe: bin/vs run u5-take-probe.vs ==
+Fri Dec 11 18:52:29 EST 2026
+s30 1000 [499500 757] 3000000 [4499998500000 704]
+s41 5 [10 214] 50 [1225 1788]
+s40 5 [15 52] 50 [1275 52]
+g-calls [0 0] [0 0] [3 2]
+g-calls-chain [0 0] [3 2]
+g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
+take0-lit [0 0] no-fuse [0 1]
+take-n 0 [0 0] no-fuse [0 1]
+take-n -1 [0 0] no-fuse [0 1]
+take-n 2 [3 2] no-fuse [3 2]
+take-n-into 0 [[] 0] no-fuse [[] 1]
+EXIT 0
+Fri Dec 11 18:54:07 EST 2026
+
+== the take test before the fix: VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v u5_take_count ==
+Fri Dec 11 19:00:33 EST 2026
+  FAIL    u5_take_count_test.vs  (23 passed, 16 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+EXIT 1
+Fri Dec 11 19:01:09 EST 2026
+
+== the program that prints the expected values (check.clj, run with Babashka; a record, not a source file of the tree) ==
+(println "clojure" (clojure-version))
+(defn s02 [n v] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 v) @c]))
+(defn s03 [n v] (let [c (atom 0)] [(into [] (comp (map (fn [x] (swap! c inc) x)) (take n)) v) @c]))
+(defn s04 [n v] (let [c (atom 0)] [(transduce (comp (filter (fn [x] (swap! c inc) (odd? x))) (take n)) + 0 v) @c]))
+(defn s05 [n v] (let [c (atom 0)] [(reduce + 0 (eduction (map (fn [x] (swap! c inc) x)) (take n) v)) @c]))
+(defn s06 [n] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 (range 10)) @c]))
+(defn s07 [n] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 (iterate inc 0)) @c]))
+(defn s08 [n v] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take (- n 1))) + 0 v) @c]))
+(defn s09 [n v] (let [c (atom 0)] [(transduce (comp (take 2) (map (fn [x] (swap! c inc) x)) (take n)) + 0 v) @c]))
+(defn s10 [n v] (let [c (atom 0)] [(transduce (comp (take n) (map (fn [x] (swap! c inc) x))) + 0 v) @c]))
+(defn s11 [n v] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + v) @c]))
+(defn s20 [n v] (reduce + 0 (take n (map inc v))))
+(def v [1 2 3])
+(println "s02" (mapv #(s02 % v) [0 -1 1 2 5]) "empty" (s02 0 []))
+(println "s05" (mapv #(s05 % v) [0 -1 1 2 5]))
+(println "s11" (mapv #(s11 % v) [0 -1 1 2 5]))
+(println "s03" (mapv #(s03 % v) [0 -1 2]))
+(println "s04" (s04 0 [2 4 5 7]) (s04 1 [2 4 5 7]) (s04 0 [2 4]))
+(println "s06" (mapv s06 [0 -2 2]))
+(println "s07" (mapv s07 [0 -2 2]))
+(println "s08" (s08 1 v) (s08 3 v))
+(println "s09" (s09 0 v) (s09 5 v))
+(println "s10" (s10 0 v) (s10 2 v))
+(println "s20" (s20 0 v) (s20 -1 v) (s20 2 v))
+(defn g-calls [n]
+  (let [c (atom 0)]
+    [(transduce (take n) + 0 (iterate (fn [x] (swap! c inc) (inc x)) 0)) @c]))
+(defn g-calls-chain [n]
+  (let [c (atom 0)]
+    [(reduce + 0 (take n (iterate (fn [x] (swap! c inc) (inc x)) 0))) @c]))
+(defn g-order []
+  (let [log (atom [])]
+    (transduce (comp (map (fn [x] (swap! log conj [:m x]) x)) (take 3))
+               (completing (fn [a x] (swap! log conj [:f x]) (+ a x)))
+               0
+               (iterate (fn [x] (swap! log conj [:g x]) (inc x)) 0))
+    @log))
+(println "g-calls" (g-calls 0) (g-calls 1) (g-calls 3))
+(println "g-calls-chain" (g-calls-chain 1) (g-calls-chain 3))
+(println "g-order" (g-order))
+
+== the expected values: bb check.clj (babashka v1.13.231), 2026-12-11 7:04 PM ET ==
+clojure 1.12.8-SCI
+s02 [[0 1] [0 1] [1 1] [3 2] [6 3]] empty [0 0]
+s05 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s11 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s03 [[[] 1] [[] 1] [[1 2] 2]]
+s04 [0 3] [5 3] [0 2]
+s06 [[0 1] [0 1] [1 2]]
+s07 [[0 1] [0 1] [1 2]]
+s08 [0 1] [3 2]
+s09 [0 1] [3 2]
+s10 [0 0] [3 2]
+s20 0 0 5
+g-calls [0 0] [0 0] [3 2]
+g-calls-chain [0 0] [3 2]
+g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
+EXIT 0
+
+== the same program on the JVM: java -cp /usr/local/lib/clojure/libexec/clojure-tools-1.12.0.1530.jar clojure.main check.clj ==
+Fri Dec 11 19:46:32 EST 2026
+clojure 1.12.0
+s02 [[0 1] [0 1] [1 1] [3 2] [6 3]] empty [0 0]
+s05 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s11 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s03 [[[] 1] [[] 1] [[1 2] 2]]
+s04 [0 3] [5 3] [0 2]
+s06 [[0 1] [0 1] [1 2]]
+s07 [[0 1] [0 1] [1 2]]
+s08 [0 1] [3 2]
+s09 [0 1] [3 2]
+s10 [0 0] [3 2]
+s20 0 0 5
+g-calls [0 0] [0 0] [3 2]
+g-calls-chain [0 0] [3 2]
+g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
+EXIT 0
+
+== the two test files themselves on the JVM (the one-line command of the README's §7) ==
+Fri Dec 11 19:47:17 EST 2026
+#object[clojure.lang.Namespace 0x7e3060d8 "clojure.core"]
+#'clojure.core/no-fuse
+#object[clojure.lang.Namespace 0x160c3ec1 "vs.core"]
+#'vs.core/start-alloc-tracking
+#'vs.core/stop-alloc-tracking
+#object[clojure.lang.Namespace 0x1dfd5f51 "user"]
+1.12.0 21.0.13.1
+#'u5-take-count-test/a-take-in-front-and-a-lazy-take-read-nothing
+#'u5-sources-test/a-written-source-builds-no-carrier
+
+Testing u5-take-count-test
+
+Testing u5-sources-test
+
+Ran 7 tests containing 263 assertions.
+0 failures, 0 errors.
+{:test 7, :pass 263, :fail 0, :error 0, :type :summary}
+EXIT 0
+
+== how a compiler switch reaches a compile: the probe p.vs (q/p.vs, a/p.vs and b/p.vs are copies) ==
+(ns parprobe)
+(defn heavy [x]
+  (loop [i 0 a x]
+    (if (< i 2000) (recur (inc i) (bit-and (+ (* a 31) i) 1048575)) a)))
+(defn work [x] (if (< (heavy x) 0) -1 x))
+(defn stop-at [v k] (reduce (fn [a x] (if (>= x k) (reduced a) (+ a x))) 0 (map work v)))
+(let [v (vec (range 4000))
+      t0 (System/nanoTime)
+      r (stop-at v 0)]
+  (println (str "PROBE result=" r " ms=" (long (/ (- (System/nanoTime) t0) 1000000.0)))))
+
+== runs A, B, C, D ==
+Fri Dec 11 19:53:44 EST 2026
+== A default
+PROBE result=0 ms=1050
+EXIT 0
+== B VS_PAR=0, same file
+PROBE result=0 ms=1232
+EXIT 0
+== C VS_PAR=0 VS_RUN_SESSION=0, same file
+PROBE result=0 ms=1136
+EXIT 0
+== D VS_PAR=0, a fresh copy at another path
+PROBE result=0 ms=1
+EXIT 0
+Fri Dec 11 19:56:14 EST 2026
+
+== run E (par_stop_bench.vs first version, two readings a site: 1 default, 2 VS_PAR=0 from a copy) and F (vs compile, 3) ==
+Fri Dec 11 19:59:08 EST 2026
+== 1 default, the tree's file
+SIZE 1000
+ROW sum-all n=1000 k=- result=499500 ms=1465 alloc=2629648 freed=557808 kept=2071840
+ROW stop-at n=1000 k=0 result=0 ms=320 alloc=198816 freed=245136 kept=-46320
+ROW stop-at-split n=1000 k=0 result=0 ms=477 alloc=198944 freed=237440 kept=-38496
+ROW stop-at n=1000 k=500 result=124750 ms=1063 alloc=343712 freed=1275040 kept=-931328
+ROW stop-at-split n=1000 k=500 result=124750 ms=1011 alloc=323104 freed=289504 kept=33600
+ROW stop-at n=1000 k=1000 result=499500 ms=1741 alloc=438032 freed=384496 kept=53536
+ROW stop-at-split n=1000 k=1000 result=499500 ms=1311 alloc=437904 freed=658096 kept=-220192
+ROW first-at n=1000 k=0 result=0 ms=342 alloc=198816 freed=421376 kept=-222560
+ROW first-at-split n=1000 k=0 result=0 ms=277 alloc=198816 freed=112736 kept=86080
+ROW first-at n=1000 k=500 result=500 ms=1038 alloc=318432 freed=211040 kept=107392
+ROW first-at-split n=1000 k=500 result=500 ms=991 alloc=318432 freed=164192 kept=154240
+ROW first-at n=1000 k=1000 result= ms=1545 alloc=417360 freed=311072 kept=106288
+ROW first-at-split n=1000 k=1000 result= ms=1323 alloc=417360 freed=749040 kept=-331680
+ROW some-at n=1000 k=0 result=0 ms=373 alloc=198816 freed=415856 kept=-217040
+ROW some-at-split n=1000 k=0 result=0 ms=359 alloc=198816 freed=95360 kept=103456
+ROW some-at n=1000 k=500 result=500 ms=1092 alloc=359392 freed=1995360 kept=-1635968
+ROW some-at-split n=1000 k=500 result=500 ms=986 alloc=318432 freed=266624 kept=51808
+ROW some-at n=1000 k=1000 result= ms=1411 alloc=417360 freed=500960 kept=-83600
+ROW some-at-split n=1000 k=1000 result= ms=1184 alloc=417360 freed=626096 kept=-208736
+SIZE 8000
+ROW sum-all n=8000 k=- result=31996000 ms=10765 alloc=1314480 freed=1439152 kept=-124672
+ROW stop-at n=8000 k=0 result=0 ms=2597 alloc=851104 freed=1124320 kept=-273216
+ROW stop-at-split n=8000 k=0 result=0 ms=3410 alloc=851104 freed=88672 kept=762432
+ROW stop-at n=8000 k=4000 result=7998000 ms=9695 alloc=1124960 freed=1881120 kept=-756160
+ROW stop-at-split n=8000 k=4000 result=7998000 ms=8362 alloc=1104352 freed=594944 kept=509408
+ROW stop-at n=8000 k=8000 result=31996000 ms=11147 alloc=1314320 freed=1735472 kept=-421152
+ROW stop-at-split n=8000 k=8000 result=31996000 ms=8890 alloc=1314192 freed=1126448 kept=187744
+ROW first-at n=8000 k=0 result=0 ms=1930 alloc=851104 freed=1077712 kept=-226608
+ROW first-at-split n=8000 k=0 result=0 ms=1969 alloc=851104 freed=121024 kept=730080
+ROW first-at n=8000 k=4000 result=4000 ms=9281 alloc=987808 freed=535808 kept=452000
+ROW first-at-split n=8000 k=4000 result=4000 ms=9905 alloc=987808 freed=172160 kept=815648
+ROW first-at n=8000 k=8000 result= ms=13405 alloc=1069648 freed=315136 kept=754512
+ROW first-at-split n=8000 k=8000 result= ms=11914 alloc=1069648 freed=1329920 kept=-260272
+ROW some-at n=8000 k=0 result=0 ms=2728 alloc=851104 freed=1124848 kept=-273744
+ROW some-at-split n=8000 k=0 result=0 ms=2810 alloc=851104 freed=107488 kept=743616
+ROW some-at n=8000 k=4000 result=4000 ms=11499 alloc=987808 freed=881120 kept=106688
+ROW some-at-split n=8000 k=4000 result=4000 ms=8366 alloc=987808 freed=475008 kept=512800
+ROW some-at n=8000 k=8000 result= ms=9638 alloc=1069648 freed=316928 kept=752720
+ROW some-at-split n=8000 k=8000 result= ms=11466 alloc=1069648 freed=1331152 kept=-261504
+EXIT 0
+Fri Dec 11 20:02:53 EST 2026
+== 2 VS_PAR=0, a fresh copy at a path no run used
+SIZE 1000
+ROW sum-all n=1000 k=- result=499500 ms=1427 alloc=2629488 freed=463088 kept=2166400
+ROW stop-at n=1000 k=0 result=0 ms=337 alloc=198816 freed=488432 kept=-289616
+ROW stop-at-split n=1000 k=0 result=0 ms=330 alloc=198944 freed=83584 kept=115360
+ROW stop-at n=1000 k=500 result=124750 ms=1117 alloc=323232 freed=327008 kept=-3776
+ROW stop-at-split n=1000 k=500 result=124750 ms=1057 alloc=323104 freed=443840 kept=-120736
+ROW stop-at n=1000 k=1000 result=499500 ms=1512 alloc=438032 freed=360704 kept=77328
+ROW stop-at-split n=1000 k=1000 result=499500 ms=1355 alloc=437904 freed=414768 kept=23136
+ROW first-at n=1000 k=0 result=0 ms=380 alloc=198816 freed=409728 kept=-210912
+ROW first-at-split n=1000 k=0 result=0 ms=390 alloc=198816 freed=262400 kept=-63584
+ROW first-at n=1000 k=500 result=500 ms=1187 alloc=318432 freed=582880 kept=-264448
+ROW first-at-split n=1000 k=500 result=500 ms=1207 alloc=318432 freed=288000 kept=30432
+ROW first-at n=1000 k=1000 result= ms=1587 alloc=417360 freed=583904 kept=-166544
+ROW first-at-split n=1000 k=1000 result= ms=1417 alloc=417360 freed=602656 kept=-185296
+ROW some-at n=1000 k=0 result=0 ms=387 alloc=198816 freed=91456 kept=107360
+ROW some-at-split n=1000 k=0 result=0 ms=378 alloc=198816 freed=71712 kept=127104
+ROW some-at n=1000 k=500 result=500 ms=1094 alloc=318432 freed=207776 kept=110656
+ROW some-at-split n=1000 k=500 result=500 ms=1063 alloc=318432 freed=271392 kept=47040
+ROW some-at n=1000 k=1000 result= ms=1831 alloc=417360 freed=235808 kept=181552
+ROW some-at-split n=1000 k=1000 result= ms=1528 alloc=417360 freed=661936 kept=-244576
+SIZE 8000
+ROW sum-all n=8000 k=- result=31996000 ms=9817 alloc=1334960 freed=1524672 kept=-189712
+ROW stop-at n=8000 k=0 result=0 ms=2024 alloc=851104 freed=1135216 kept=-284112
+ROW stop-at-split n=8000 k=0 result=0 ms=1977 alloc=851104 freed=614336 kept=236768
+ROW stop-at n=8000 k=4000 result=7998000 ms=11036 alloc=1104480 freed=511872 kept=592608
+ROW stop-at-split n=8000 k=4000 result=7998000 ms=9526 alloc=1104352 freed=385088 kept=719264
+ROW stop-at n=8000 k=8000 result=31996000 ms=9104 alloc=1314320 freed=1155616 kept=158704
+ROW stop-at-split n=8000 k=8000 result=31996000 ms=9840 alloc=1314192 freed=888928 kept=425264
+ROW first-at n=8000 k=0 result=0 ms=1901 alloc=851104 freed=190240 kept=660864
+ROW first-at-split n=8000 k=0 result=0 ms=1864 alloc=851104 freed=55904 kept=795200
+ROW first-at n=8000 k=4000 result=4000 ms=6846 alloc=987808 freed=191104 kept=796704
+ROW first-at-split n=8000 k=4000 result=4000 ms=6188 alloc=987808 freed=812224 kept=175584
+ROW first-at n=8000 k=8000 result= ms=12976 alloc=1069648 freed=308736 kept=760912
+ROW first-at-split n=8000 k=8000 result= ms=10870 alloc=1069648 freed=1221728 kept=-152080
+ROW some-at n=8000 k=0 result=0 ms=2019 alloc=851104 freed=1111904 kept=-260800
+ROW some-at-split n=8000 k=0 result=0 ms=2567 alloc=861344 freed=1606944 kept=-745600
+ROW some-at n=8000 k=4000 result=4000 ms=8078 alloc=987808 freed=214848 kept=772960
+ROW some-at-split n=8000 k=4000 result=4000 ms=7872 alloc=987808 freed=320960 kept=666848
+ROW some-at n=8000 k=8000 result= ms=11679 alloc=1069648 freed=355776 kept=713872
+ROW some-at-split n=8000 k=8000 result= ms=9735 alloc=1069648 freed=1449632 kept=-379984
+EXIT 0
+Fri Dec 11 20:05:56 EST 2026
+== 3 vs compile, cache off: default (a) against VS_PAR=0 (b)
+5
+5
+5
+12680
+V 0 409 753
+V 1 1793 769
+V 2 1876 769
+V 3 8139 849
+V 4 463 849
+S 0 0 0 0
+E 729 15484 0 0
+Z 6060 2441899 4215 10275
+I 1003 1587 1717 12879
+B 974 1512 65 35205
+L 2190581 37 5 71
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+EXIT 0
+5
+5
+5
+12680
+V 0 409 753
+V 1 1793 769
+V 2 1876 769
+V 3 8139 849
+V 4 463 849
+S 0 0 0 0
+E 729 15484 0 0
+Z 6060 2441899 4215 10275
+I 1003 1587 1717 12879
+B 974 1512 65 35205
+L 2190581 37 5 71
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+EXIT 0
+-rw-r--r-- 1 root root 2192532 Dec 12 01:06 /tmp/claude-0/s/335380874512/scratchpad/par/cmp/a/p.wasm
+-rw-r--r-- 1 root root 2192532 Dec 12 01:06 /tmp/claude-0/s/335380874512/scratchpad/par/cmp/b/p.wasm
+dcd922aa1b1c1190b8b59038eee634ae790f23f6e2633c1bb8b76f5b62eec034  /tmp/claude-0/s/335380874512/scratchpad/par/cmp/a/p.wasm
+dcd922aa1b1c1190b8b59038eee634ae790f23f6e2633c1bb8b76f5b62eec034  /tmp/claude-0/s/335380874512/scratchpad/par/cmp/b/p.wasm
+BYTE-EQUAL
+Fri Dec 11 20:06:07 EST 2026
+
+== par_stop_bench.vs first version, three readings a site, each -one row right after its split rows (superseded) ==
+Fri Dec 11 20:08:06 EST 2026
+4
+SIZE 1000
+ROW sum-all n=1000 k=- result=499500 ms=1011 alloc=2629584 freed=422928 kept=2206656
+ROW sum-all-one n=1000 k=- result=499500 ms=984 alloc=188486016 freed=188779536 kept=-293520
+ROW stop-at n=1000 k=0 result=0 ms=190 alloc=198816 freed=249664 kept=-50848
+ROW stop-at-split n=1000 k=0 result=0 ms=205 alloc=198944 freed=85856 kept=113088
+ROW stop-at-one n=1000 k=0 result=0 ms=10 alloc=191488 freed=143872 kept=47616
+ROW stop-at n=1000 k=500 result=124750 ms=626 alloc=374432 freed=1165952 kept=-791520
+ROW stop-at-split n=1000 k=500 result=124750 ms=803 alloc=323104 freed=173696 kept=149408
+ROW stop-at-one n=1000 k=500 result=124750 ms=640 alloc=94425920 freed=93809760 kept=616160
+ROW stop-at n=1000 k=1000 result=499500 ms=877 alloc=438032 freed=461120 kept=-23088
+ROW stop-at-split n=1000 k=1000 result=499500 ms=871 alloc=437904 freed=765248 kept=-327344
+ROW stop-at-one n=1000 k=1000 result=499500 ms=971 alloc=188485632 freed=188513440 kept=-27808
+ROW first-at n=1000 k=0 result=0 ms=229 alloc=198816 freed=307776 kept=-108960
+ROW first-at-split n=1000 k=0 result=0 ms=321 alloc=198816 freed=93408 kept=105408
+ROW first-at-one n=1000 k=0 result=0 ms=8 alloc=191488 freed=191904 kept=-416
+ROW first-at n=1000 k=500 result=500 ms=770 alloc=318432 freed=179904 kept=138528
+ROW first-at-split n=1000 k=500 result=500 ms=726 alloc=318432 freed=197216 kept=121216
+ROW first-at-one n=1000 k=500 result=500 ms=881 alloc=94421504 freed=92778272 kept=1643232
+ROW first-at n=1000 k=1000 result= ms=1337 alloc=417360 freed=566656 kept=-149296
+ROW first-at-split n=1000 k=1000 result= ms=1357 alloc=417360 freed=749936 kept=-332576
+ROW first-at-one n=1000 k=1000 result= ms=988 alloc=188465216 freed=188635456 kept=-170240
+ROW some-at n=1000 k=0 result=0 ms=371 alloc=198816 freed=289856 kept=-91040
+ROW some-at-split n=1000 k=0 result=0 ms=358 alloc=198816 freed=517024 kept=-318208
+ROW some-at-one n=1000 k=0 result=0 ms=13 alloc=191488 freed=206272 kept=-14784
+ROW some-at n=1000 k=500 result=500 ms=1021 alloc=318432 freed=215424 kept=103008
+ROW some-at-split n=1000 k=500 result=500 ms=953 alloc=318432 freed=1907424 kept=-1588992
+ROW some-at-one n=1000 k=500 result=500 ms=853 alloc=94421504 freed=93312832 kept=1108672
+ROW some-at n=1000 k=1000 result= ms=1115 alloc=417360 freed=514640 kept=-97280
+ROW some-at-split n=1000 k=1000 result= ms=1164 alloc=417360 freed=666192 kept=-248832
+ROW some-at-one n=1000 k=1000 result= ms=968 alloc=188465216 freed=188821520 kept=-356304
+SIZE 8000
+ROW sum-all n=8000 k=- result=31996000 ms=8874 alloc=1314480 freed=1559376 kept=-244896
+ROW sum-all-one n=8000 k=- result=31996000 ms=7695 alloc=1508589440 freed=1509573648 kept=-984208
+ROW stop-at n=8000 k=0 result=0 ms=2681 alloc=851104 freed=266080 kept=585024
+ROW stop-at-split n=8000 k=0 result=0 ms=3156 alloc=851104 freed=50464 kept=800640
+ROW stop-at-one n=8000 k=0 result=0 ms=9 alloc=191488 freed=188736 kept=2752
+ROW stop-at n=8000 k=4000 result=7998000 ms=10439 alloc=1104480 freed=746432 kept=358048
+ROW stop-at-split n=8000 k=4000 result=7998000 ms=8626 alloc=1104480 freed=654464 kept=450016
+ROW stop-at-one n=8000 k=4000 result=7998000 ms=6025 alloc=754375072 freed=755768160 kept=-1393088
+ROW stop-at n=8000 k=8000 result=31996000 ms=7123 alloc=1314320 freed=1196912 kept=117408
+ROW stop-at-split n=8000 k=8000 result=31996000 ms=9482 alloc=1314192 freed=2014416 kept=-700224
+ROW stop-at-one n=8000 k=8000 result=31996000 ms=7664 alloc=1508589056 freed=1509649760 kept=-1060704
+ROW first-at n=8000 k=0 result=0 ms=2652 alloc=851104 freed=283680 kept=567424
+ROW first-at-split n=8000 k=0 result=0 ms=2423 alloc=851104 freed=64032 kept=787072
+ROW first-at-one n=8000 k=0 result=0 ms=14 alloc=191488 freed=758560 kept=-567072
+ROW first-at n=8000 k=4000 result=4000 ms=9259 alloc=987808 freed=280576 kept=707232
+ROW first-at-split n=8000 k=4000 result=4000 ms=8443 alloc=987808 freed=900448 kept=87360
+ROW first-at-one n=8000 k=4000 result=4000 ms=7997 alloc=754258656 freed=747705632 kept=6553024
+ROW first-at n=8000 k=8000 result= ms=9342 alloc=1069648 freed=514080 kept=555568
+ROW first-at-split n=8000 k=8000 result= ms=10553 alloc=1069648 freed=1294688 kept=-225040
+ROW first-at-one n=8000 k=8000 result= ms=7784 alloc=1508344640 freed=1509294080 kept=-949440
+ROW some-at n=8000 k=0 result=0 ms=2480 alloc=851104 freed=290144 kept=560960
+ROW some-at-split n=8000 k=0 result=0 ms=2111 alloc=851104 freed=45120 kept=805984
+ROW some-at-one n=8000 k=0 result=0 ms=3 alloc=191488 freed=137536 kept=53952
+ROW some-at n=8000 k=4000 result=4000 ms=9775 alloc=987808 freed=311168 kept=676640
+ROW some-at-split n=8000 k=4000 result=4000 ms=8140 alloc=987808 freed=1599648 kept=-611840
+ROW some-at-one n=8000 k=4000 result=4000 ms=8014 alloc=754258656 freed=748276288 kept=5982368
+ROW some-at n=8000 k=8000 result= ms=10113 alloc=1069648 freed=555360 kept=514288
+ROW some-at-split n=8000 k=8000 result= ms=9602 alloc=1069648 freed=1652480 kept=-582832
+ROW some-at-one n=8000 k=8000 result= ms=8105 alloc=1508344640 freed=1509521312 kept=-1176672
+EXIT 0
+Fri Dec 11 20:12:26 EST 2026
+
+== par_stop_bench.vs first version as committed in 4c1f6f27d (boxed stage, every row lapped; the line after the date: nproc) ==
+Fri Dec 11 20:14:46 EST 2026
+4
+SIZE 1000
+ROW sum-all-one n=1000 k=- result=499500 ms=1002 alloc=190241664 freed=188585888 kept=1655776
+ROW stop-at-one n=1000 k=0 result=0 ms=1 alloc=191488 freed=240800 kept=-49312
+ROW stop-at-one n=1000 k=500 result=124750 ms=495 alloc=94426048 freed=94626464 kept=-200416
+ROW stop-at-one n=1000 k=1000 result=499500 ms=997 alloc=188485760 freed=188678816 kept=-193056
+ROW first-at-one n=1000 k=0 result=0 ms=1 alloc=191488 freed=384608 kept=-193120
+ROW first-at-one n=1000 k=500 result=500 ms=491 alloc=94421504 freed=94593600 kept=-172096
+ROW first-at-one n=1000 k=1000 result= ms=1005 alloc=188465216 freed=188569568 kept=-104352
+ROW some-at-one n=1000 k=0 result=0 ms=1 alloc=191488 freed=384512 kept=-193024
+ROW some-at-one n=1000 k=500 result=500 ms=490 alloc=94421504 freed=94593600 kept=-172096
+ROW some-at-one n=1000 k=1000 result= ms=987 alloc=188465216 freed=188678720 kept=-213504
+ROW sum-all n=1000 k=- result=499500 ms=1340 alloc=2549584 freed=645648 kept=1903936
+ROW stop-at n=1000 k=0 result=0 ms=334 alloc=198816 freed=421632 kept=-222816
+ROW settle n=1000 k=0 result=499500 ms=1473 alloc=438608 freed=459744 kept=-21136
+ROW stop-at-split n=1000 k=0 result=0 ms=372 alloc=198816 freed=425056 kept=-226240
+ROW settle n=1000 k=0 result=499500 ms=1684 alloc=438224 freed=478144 kept=-39920
+ROW stop-at n=1000 k=500 result=124750 ms=1094 alloc=323104 freed=585696 kept=-262592
+ROW settle n=1000 k=500 result=499500 ms=1651 alloc=438224 freed=395696 kept=42528
+ROW stop-at-split n=1000 k=500 result=124750 ms=619 alloc=322976 freed=609440 kept=-286464
+ROW settle n=1000 k=500 result=499500 ms=1375 alloc=438224 freed=370496 kept=67728
+ROW stop-at n=1000 k=1000 result=499500 ms=1169 alloc=438032 freed=515216 kept=-77184
+ROW stop-at-split n=1000 k=1000 result=499500 ms=1142 alloc=437904 freed=744032 kept=-306128
+ROW first-at n=1000 k=0 result=0 ms=306 alloc=198816 freed=455952 kept=-257136
+ROW settle n=1000 k=0 result=499500 ms=1373 alloc=438224 freed=440336 kept=-2112
+ROW first-at-split n=1000 k=0 result=0 ms=292 alloc=198816 freed=426112 kept=-227296
+ROW settle n=1000 k=0 result=499500 ms=1344 alloc=458704 freed=1049088 kept=-590384
+ROW first-at n=1000 k=500 result=500 ms=825 alloc=318432 freed=576592 kept=-258160
+ROW settle n=1000 k=500 result=499500 ms=1296 alloc=438224 freed=689632 kept=-251408
+ROW first-at-split n=1000 k=500 result=500 ms=567 alloc=318432 freed=662480 kept=-344048
+ROW settle n=1000 k=500 result=499500 ms=1391 alloc=438224 freed=836192 kept=-397968
+ROW first-at n=1000 k=1000 result= ms=978 alloc=417360 freed=599424 kept=-182064
+ROW first-at-split n=1000 k=1000 result= ms=946 alloc=417360 freed=497088 kept=-79728
+ROW some-at n=1000 k=0 result=0 ms=230 alloc=198816 freed=484272 kept=-285456
+ROW settle n=1000 k=0 result=499500 ms=1173 alloc=438224 freed=289488 kept=148736
+ROW some-at-split n=1000 k=0 result=0 ms=340 alloc=198816 freed=386016 kept=-187200
+ROW settle n=1000 k=0 result=499500 ms=1495 alloc=438224 freed=707520 kept=-269296
+ROW some-at n=1000 k=500 result=500 ms=715 alloc=318432 freed=616912 kept=-298480
+ROW settle n=1000 k=500 result=499500 ms=1619 alloc=438224 freed=310880 kept=127344
+ROW some-at-split n=1000 k=500 result=500 ms=690 alloc=318432 freed=513824 kept=-195392
+ROW settle n=1000 k=500 result=499500 ms=1632 alloc=438224 freed=450032 kept=-11808
+ROW some-at n=1000 k=1000 result= ms=1284 alloc=417360 freed=604992 kept=-187632
+ROW some-at-split n=1000 k=1000 result= ms=1333 alloc=417360 freed=667440 kept=-250080
+SIZE 4000
+ROW sum-all-one n=4000 k=- result=7998000 ms=3816 alloc=754471584 freed=755348960 kept=-877376
+ROW stop-at-one n=4000 k=0 result=0 ms=1 alloc=191488 freed=374496 kept=-183008
+ROW stop-at-one n=4000 k=2000 result=1999000 ms=1911 alloc=377194624 freed=377405056 kept=-210432
+ROW stop-at-one n=4000 k=4000 result=7998000 ms=3768 alloc=754186144 freed=754371360 kept=-185216
+ROW first-at-one n=4000 k=0 result=0 ms=1 alloc=191488 freed=384608 kept=-193120
+ROW first-at-one n=4000 k=2000 result=2000 ms=1893 alloc=377142080 freed=377306656 kept=-164576
+ROW first-at-one n=4000 k=4000 result= ms=3854 alloc=754069600 freed=754111936 kept=-42336
+ROW some-at-one n=4000 k=0 result=0 ms=1 alloc=191488 freed=384512 kept=-193024
+ROW some-at-one n=4000 k=2000 result=2000 ms=1939 alloc=377142080 freed=377339360 kept=-197280
+ROW some-at-one n=4000 k=4000 result= ms=4076 alloc=754069600 freed=754240288 kept=-170688
+ROW sum-all n=4000 k=- result=7998000 ms=4418 alloc=858064 freed=780112 kept=77952
+ROW stop-at n=4000 k=0 result=0 ms=1037 alloc=522784 freed=105216 kept=417568
+ROW settle n=4000 k=0 result=7998000 ms=5633 alloc=858192 freed=494576 kept=363616
+ROW stop-at-split n=4000 k=0 result=0 ms=1360 alloc=522784 freed=723728 kept=-200944
+ROW settle n=4000 k=0 result=7998000 ms=6150 alloc=858192 freed=1007968 kept=-149776
+ROW stop-at n=4000 k=2000 result=1999000 ms=3265 alloc=712160 freed=1076320 kept=-364160
+ROW settle n=4000 k=2000 result=7998000 ms=5036 alloc=858192 freed=468912 kept=389280
+ROW stop-at-split n=4000 k=2000 result=1999000 ms=3450 alloc=712032 freed=1112288 kept=-400256
+ROW settle n=4000 k=2000 result=7998000 ms=5617 alloc=858192 freed=592096 kept=266096
+ROW stop-at n=4000 k=4000 result=7998000 ms=3373 alloc=858000 freed=1098032 kept=-240032
+ROW stop-at-split n=4000 k=4000 result=7998000 ms=3596 alloc=857872 freed=598544 kept=259328
+ROW first-at n=4000 k=0 result=0 ms=858 alloc=522784 freed=285408 kept=237376
+ROW settle n=4000 k=0 result=7998000 ms=4556 alloc=868432 freed=1264976 kept=-396544
+ROW first-at-split n=4000 k=0 result=0 ms=1169 alloc=522784 freed=748416 kept=-225632
+ROW settle n=4000 k=0 result=7998000 ms=4329 alloc=858192 freed=586720 kept=271472
+ROW first-at n=4000 k=2000 result=2000 ms=2470 alloc=659488 freed=254656 kept=404832
+ROW settle n=4000 k=2000 result=7998000 ms=4999 alloc=858192 freed=625200 kept=232992
+ROW first-at-split n=4000 k=2000 result=2000 ms=3973 alloc=659488 freed=877984 kept=-218496
+ROW settle n=4000 k=2000 result=7998000 ms=5581 alloc=858192 freed=660288 kept=197904
+ROW first-at n=4000 k=4000 result= ms=4672 alloc=741328 freed=987152 kept=-245824
+ROW first-at-split n=4000 k=4000 result= ms=5038 alloc=741328 freed=484736 kept=256592
+ROW some-at n=4000 k=0 result=0 ms=1262 alloc=522784 freed=786720 kept=-263936
+ROW settle n=4000 k=0 result=7998000 ms=5943 alloc=858192 freed=684496 kept=173696
+ROW some-at-split n=4000 k=0 result=0 ms=1422 alloc=522784 freed=732048 kept=-209264
+ROW settle n=4000 k=0 result=7998000 ms=6359 alloc=858192 freed=627152 kept=231040
+ROW some-at n=4000 k=2000 result=2000 ms=3635 alloc=659488 freed=1001680 kept=-342192
+ROW settle n=4000 k=2000 result=7998000 ms=4655 alloc=858192 freed=767248 kept=90944
+ROW some-at-split n=4000 k=2000 result=2000 ms=3598 alloc=659488 freed=816304 kept=-156816
+ROW settle n=4000 k=2000 result=7998000 ms=6357 alloc=858192 freed=403824 kept=454368
+ROW some-at n=4000 k=4000 result= ms=4713 alloc=741328 freed=493376 kept=247952
+ROW some-at-split n=4000 k=4000 result= ms=4300 alloc=741328 freed=971296 kept=-229968
+EXIT 0
+Fri Dec 11 20:18:44 EST 2026
+
+== stage probe s.vs (every row lapped) ==
+;; probe: does a full pass gain from the split on this pair, by what its stage does?
+;; each stage is read over a vector (the engine takes it) and over a list (the site's one-thread arm).
+(ns scaleprobe (:require [vs.memstat :as m]))
+
+(defn measure [label n k f]
+  (m/lap!)
+  (let [t0 (System/nanoTime)
+        r (f)
+        t (/ (- (System/nanoTime) t0) 1000000.0)
+        lap (m/lap!)
+        ab (m/lap-bytes lap)]
+    (println (str "ROW " label " n=" n " k=" k " result=" r " ms=" (long t)
+                  " alloc=" (nth ab 0) " freed=" (nth ab 1) " kept=" (- (nth ab 0) (nth ab 1))))))
+
+;; the bench's stage: 2,000 steps of boxed arithmetic
+(defn heavy [x] (loop [i 0 a x] (if (< i 2000) (recur (inc i) (bit-and (+ (* a 31) i) 1048575)) a)))
+(defn work [x] (if (< (heavy x) 0) -1 x))
+;; a counter and nothing else
+(defn spin [x] (loop [i 0] (if (< i 6000) (recur (inc i)) x)))
+;; no arithmetic: walk a fixed vector by nth over a fixed index vector
+(def idx (vec (range 64)))
+(defn walk [x] (loop [s idx r 0] (if (< r 40) (recur (if (identical? (nth s 0) x) s s) (if (identical? (nth s r) nil) r (count [r]))) x)))
+;; a string per element
+(defn text [x] (count (str x "-" x "-" x)))
+
+(defn pass-work [c] (reduce + 0 (map work c)))
+(defn pass-spin [c] (reduce + 0 (map spin c)))
+(defn pass-text [c] (reduce + 0 (map text c)))
+
+(let [n 2000 v (vec (range n)) l (apply list v)
+      n2 200000 v2 (vec (range n2)) l2 (apply list v2)]
+  (measure "work-one" n n (fn [] (pass-work l)))
+  (measure "spin-one" n n (fn [] (pass-spin l)))
+  (measure "text-one" n2 n2 (fn [] (pass-text l2)))
+  (measure "work" n n (fn [] (pass-work v)))
+  (measure "spin" n n (fn [] (pass-spin v)))
+  (measure "text" n2 n2 (fn [] (pass-text v2)))
+  (measure "work-one" n n (fn [] (pass-work l)))
+  (measure "spin-one" n n (fn [] (pass-spin l)))
+  (measure "text-one" n2 n2 (fn [] (pass-text l2)))
+  (measure "work" n n (fn [] (pass-work v)))
+  (measure "spin" n n (fn [] (pass-spin v)))
+  (measure "text" n2 n2 (fn [] (pass-text v2))))
+
+== s.vs, bin/vs run --max-threads 4 ==
+Fri Dec 11 20:21:27 EST 2026
+4
+ROW work-one n=2000 k=2000 result=1999000 ms=2116 alloc=377006528 freed=381768336 kept=-4761808
+ROW spin-one n=2000 k=2000 result=1999000 ms=2 alloc=1207680 freed=1285664 kept=-77984
+ROW text-one n=200000 k=200000 result=3666670 ms=457 alloc=196306208 freed=196581024 kept=-274816
+ROW work n=2000 k=2000 result=1999000 ms=2305 alloc=2730128 freed=567792 kept=2162336
+ROW spin n=2000 k=2000 result=1999000 ms=4 alloc=618512 freed=369440 kept=249072
+ROW text n=200000 k=200000 result=3666670 ms=331 alloc=25134320 freed=25183024 kept=-48704
+ROW work-one n=2000 k=2000 result=1999000 ms=2137 alloc=377006528 freed=396675280 kept=-19668752
+ROW spin-one n=2000 k=2000 result=1999000 ms=2 alloc=1207680 freed=1110560 kept=97120
+ROW text-one n=200000 k=200000 result=3666670 ms=464 alloc=196306208 freed=196189984 kept=116224
+ROW work n=2000 k=2000 result=1999000 ms=2714 alloc=618512 freed=977728 kept=-359216
+ROW spin n=2000 k=2000 result=1999000 ms=3 alloc=618512 freed=173152 kept=445360
+ROW text n=200000 k=200000 result=3666670 ms=309 alloc=24741008 freed=24283392 kept=457616
+EXIT 0
+Fri Dec 11 20:22:24 EST 2026
+
+== stage probe t.vs (every row lapped) ==
+;; probe: a string-building stage at the bench's sizes, one thread (list) against the split (vector)
+(ns scaleprobe2 (:require [vs.memstat :as m]))
+
+(defn measure [label n k f]
+  (m/lap!)
+  (let [t0 (System/nanoTime)
+        r (f)
+        t (/ (- (System/nanoTime) t0) 1000000.0)
+        lap (m/lap!)
+        ab (m/lap-bytes lap)]
+    (println (str "ROW " label " n=" n " k=" k " result=" r " ms=" (long t)
+                  " alloc=" (nth ab 0) " freed=" (nth ab 1) " kept=" (- (nth ab 0) (nth ab 1))))))
+
+;; 400 short strings an element, no arithmetic on a value the loop carries
+(defn work [x] (loop [i 0 r x] (if (< i 400) (recur (inc i) (if (= (count (str x "-" i)) 0) -1 r)) r)))
+(defn pass [c] (reduce + 0 (map work c)))
+
+(let [n 2000 v (vec (range n)) l (apply list v)]
+  (measure "str-one" n n (fn [] (pass l)))
+  (measure "str" n n (fn [] (pass v)))
+  (measure "str-one" n n (fn [] (pass l)))
+  (measure "str" n n (fn [] (pass v))))
+
+== t.vs, bin/vs run --max-threads 4 ==
+Fri Dec 11 20:24:46 EST 2026
+ROW str-one n=2000 k=2000 result=1999000 ms=677 alloc=155113280 freed=155144544 kept=-31264
+ROW str n=2000 k=2000 result=1999000 ms=679 alloc=2730128 freed=770208 kept=1959920
+ROW str-one n=2000 k=2000 result=1999000 ms=688 alloc=155063680 freed=155531632 kept=-467952
+ROW str n=2000 k=2000 result=1999000 ms=682 alloc=618512 freed=656336 kept=-37824
+EXIT 0
+Fri Dec 11 20:25:28 EST 2026
+
+== stage probe c.vs (no library: THE INCREMENTAL RUN) ==
+;; probe: how many cores a split full pass uses on this pair. Each row is printed when it ends; the sampler reads the
+;; CPU the process tree used between two printed lines.
+(ns scaleprobe3)
+
+(defn heavy [x] (loop [i 0 a x] (if (< i 2000) (recur (inc i) (bit-and (+ (* a 31) i) 1048575)) a)))
+(defn work [x] (if (< (heavy x) 0) -1 x))
+(defn strs [x] (loop [i 0 r x] (if (< i 400) (recur (inc i) (if (= (count (str x "-" i)) 0) -1 r)) r)))
+(defn text [x] (count (str x "-" x "-" x)))
+
+(defn row [label f]
+  (let [t0 (System/nanoTime) r (f)]
+    (println (str "ROW " label " result=" r " ms=" (quot (- (System/nanoTime) t0) 1000000)))))
+
+(println "START")
+(let [n 4000 v (vec (range n)) l (apply list v)
+      n2 400000 v2 (vec (range n2)) l2 (apply list v2)]
+  (println "SEEDS")
+  (row "work-one" (fn [] (reduce + 0 (map work l))))
+  (row "work" (fn [] (reduce + 0 (map work v))))
+  (row "strs-one" (fn [] (reduce + 0 (map strs l))))
+  (row "strs" (fn [] (reduce + 0 (map strs v))))
+  (row "text-one" (fn [] (reduce + 0 (map text l2))))
+  (row "text" (fn [] (reduce + 0 (map text v2))))
+  ;; a vector walked by a loop of the program's own, no engine: one thread over the vector
+  (row "text-loop" (fn [] (loop [i 0 a 0] (if (< i n2) (recur (inc i) (+ a (text (nth v2 i)))) a)))))
+
+== c.vs under the CPU sampler (each line: wall and cores since the line before) ==
+Fri Dec 11 20:26:09 EST 2026
+[ 90.62 s wall, 0.02 cores, peak 4.05] SEEDS
+[  0.05 s wall, 1.08 cores, peak 0.00] ROW work-one result=7998000 ms=46
+[  0.02 s wall, 0.57 cores, peak 0.00] ROW work result=7998000 ms=17
+[  1.37 s wall, 1.02 cores, peak 1.03] ROW strs-one result=7998000 ms=1369
+[  1.34 s wall, 1.01 cores, peak 1.03] ROW strs result=7998000 ms=1344
+[  4.01 s wall, 1.02 cores, peak 1.03] ROW text-one result=7666670 ms=4011
+[  1.87 s wall, 1.02 cores, peak 1.03] ROW text result=7666670 ms=1870
+[  0.62 s wall, 1.02 cores, peak 1.07] ROW text-loop result=7666670 ms=617
+[  0.04 s wall, 1.05 cores, peak 1.03] START
+[  0.60 s wall, 1.02 cores, peak 1.03] SEEDS
+[  4.26 s wall, 1.02 cores, peak 1.07] ROW work-one result=7998000 ms=4255
+[  4.72 s wall, 3.77 cores, peak 4.01] ROW work result=7998000 ms=4716
+[  1.44 s wall, 1.02 cores, peak 1.03] ROW strs-one result=7998000 ms=1438
+[  0.93 s wall, 3.87 cores, peak 4.07] ROW strs result=7998000 ms=924
+[  0.93 s wall, 1.01 cores, peak 1.87] ROW text-one result=7666670 ms=930
+[  0.56 s wall, 3.14 cores, peak 3.30] ROW text result=7666670 ms=564
+[  0.48 s wall, 1.03 cores, peak 1.47] ROW text-loop result=7666670 ms=476
+EXIT 0
+Fri Dec 11 20:28:03 EST 2026
+
+== stage probe m.vs (requires vs.memstat: a whole compile) ==
+;; probe: a whole compile (it requires vs.memstat), CPU-sampled; the same rows before the tracking is armed and after
+(ns scaleprobe4 (:require [vs.memstat :as m]))
+
+(defn heavy [x] (loop [i 0 a x] (if (< i 2000) (recur (inc i) (bit-and (+ (* a 31) i) 1048575)) a)))
+(defn work [x] (if (< (heavy x) 0) -1 x))
+(defn strs [x] (loop [i 0 r x] (if (< i 400) (recur (inc i) (if (= (count (str x "-" i)) 0) -1 r)) r)))
+
+(defn row [label f]
+  (let [t0 (System/nanoTime) r (f)]
+    (println (str "ROW " label " result=" r " ms=" (quot (- (System/nanoTime) t0) 1000000)))))
+
+(defn rows [tag]
+  (let [n 4000 v (vec (range n)) l (apply list v)
+        w 1000 vw (vec (range w)) lw (apply list vw)]
+    (println (str "SEEDS " tag))
+    (row (str "strs-one " tag) (fn [] (reduce + 0 (map strs l))))
+    (row (str "strs " tag) (fn [] (reduce + 0 (map strs v))))
+    (row (str "work-one " tag) (fn [] (reduce + 0 (map work lw))))
+    (row (str "work " tag) (fn [] (reduce + 0 (map work vw))))))
+
+(rows "not-armed")
+(m/lap!)
+(rows "armed")
+(m/lap!)
+(rows "armed-again")
+
+== m.vs under the CPU sampler ==
+Fri Dec 11 20:29:53 EST 2026
+[ 47.79 s wall, 0.02 cores, peak 4.02] SEEDS not-armed
+[  1.27 s wall, 1.04 cores, peak 1.03] ROW strs-one not-armed result=7998000 ms=1271
+[  0.78 s wall, 3.90 cores, peak 4.03] ROW strs not-armed result=7998000 ms=784
+[  0.95 s wall, 1.02 cores, peak 2.75] ROW work-one not-armed result=499500 ms=945
+[  0.94 s wall, 3.70 cores, peak 3.94] ROW work not-armed result=499500 ms=939
+[  0.01 s wall, 0.00 cores, peak 0.00] SEEDS armed
+[  1.35 s wall, 1.03 cores, peak 1.03] ROW strs-one armed result=7998000 ms=1354
+[  1.18 s wall, 3.43 cores, peak 3.74] ROW strs armed result=7998000 ms=1175
+[  1.02 s wall, 1.02 cores, peak 1.03] ROW work-one armed result=499500 ms=1020
+[  1.42 s wall, 3.77 cores, peak 4.01] ROW work armed result=499500 ms=1421
+[  0.01 s wall, 1.39 cores, peak 0.00] SEEDS armed-again
+[  1.36 s wall, 1.02 cores, peak 3.22] ROW strs-one armed-again result=7998000 ms=1358
+[  1.02 s wall, 3.86 cores, peak 4.02] ROW strs armed-again result=7998000 ms=1015
+[  0.98 s wall, 1.02 cores, peak 1.59] ROW work-one armed-again result=499500 ms=976
+[  1.06 s wall, 3.62 cores, peak 3.71] ROW work armed-again result=499500 ms=1061
+EXIT 0
+Fri Dec 11 20:30:54 EST 2026
+
+== d.vs ==
+(ns dbl)
+(println "A top-level println")
+(def y (do (println "B inside a def") 2))
+(let [x 1] (println "C inside a let" x))
+(defn f [] (println "D inside a called fn"))
+(f)
+
+== bin/vs run d.vs, twice ==
+Fri Dec 11 20:29:03 EST 2026
+B inside a def
+A top-level println
+C inside a let 1
+D inside a called fn
+EXIT 0
+== second run, same file
+B inside a def
+A top-level println
+C inside a let 1
+D inside a called fn
+EXIT 0
+Fri Dec 11 20:29:32 EST 2026
+
+== VS_RUN_SESSION=0 bin/vs run d.vs ==
+Fri Dec 11 20:35:28 EST 2026
+A top-level println
+B inside a def
+C inside a let 1
+D inside a called fn
+EXIT 0
+Fri Dec 11 20:35:58 EST 2026
+
+== bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs, as committed, under the CPU sampler (the line after the date: nproc) ==
+Fri Dec 11 20:32:17 EST 2026
+4
+[ 69.09 s wall, 0.02 cores, peak 4.10] SIZE 2000
+[  0.62 s wall, 1.04 cores, peak 1.07] ROW sum-all-one n=2000 k=- result=1999000 ms=624
+[  0.00 s wall, 0.00 cores, peak 0.00] ROW stop-at-one n=2000 k=0 result=0 ms=0
+[  0.31 s wall, 1.04 cores, peak 1.03] ROW stop-at-one n=2000 k=1000 result=499500 ms=309
+[  0.63 s wall, 1.02 cores, peak 1.03] ROW stop-at-one n=2000 k=2000 result=1999000 ms=628
+[  0.00 s wall, 0.00 cores, peak 0.00] ROW first-at-one n=2000 k=0 result=0 ms=0
+[  0.32 s wall, 1.01 cores, peak 1.03] ROW first-at-one n=2000 k=1000 result=1000 ms=316
+[  0.62 s wall, 1.03 cores, peak 1.03] ROW first-at-one n=2000 k=2000 result= ms=623
+[  0.00 s wall, 0.00 cores, peak 0.00] ROW some-at-one n=2000 k=0 result=0 ms=0
+[  0.31 s wall, 1.00 cores, peak 0.99] ROW some-at-one n=2000 k=1000 result=1000 ms=311
+[  0.62 s wall, 1.03 cores, peak 1.03] ROW some-at-one n=2000 k=2000 result= ms=622
+[  0.54 s wall, 3.80 cores, peak 3.98] ROW sum-all n=2000 k=- result=1999000 ms=537
+[  0.13 s wall, 3.95 cores, peak 0.00] ROW stop-at n=2000 k=0 result=0 ms=126
+[  0.62 s wall, 3.63 cores, peak 3.98] ROW settle n=2000 k=0 result=1999000 ms=616
+[  0.14 s wall, 3.84 cores, peak 0.00] ROW stop-at-split n=2000 k=0 result=0 ms=138
+[  0.60 s wall, 3.86 cores, peak 4.00] ROW settle n=2000 k=0 result=1999000 ms=600
+[  0.38 s wall, 3.64 cores, peak 3.56] ROW stop-at n=2000 k=1000 result=499500 ms=382
+[  0.66 s wall, 3.83 cores, peak 4.05] ROW settle n=2000 k=1000 result=1999000 ms=662
+[  0.45 s wall, 3.87 cores, peak 3.93] ROW stop-at-split n=2000 k=1000 result=499500 ms=445
+[  0.65 s wall, 3.77 cores, peak 3.89] ROW settle n=2000 k=1000 result=1999000 ms=651
+[  0.61 s wall, 3.63 cores, peak 3.94] ROW stop-at n=2000 k=2000 result=1999000 ms=610
+[  0.58 s wall, 3.86 cores, peak 3.94] ROW stop-at-split n=2000 k=2000 result=1999000 ms=583
+[  0.14 s wall, 3.93 cores, peak 0.00] ROW first-at n=2000 k=0 result=0 ms=141
+[  0.68 s wall, 3.69 cores, peak 3.86] ROW settle n=2000 k=0 result=1999000 ms=681
+[  0.15 s wall, 3.84 cores, peak 3.42] ROW first-at-split n=2000 k=0 result=0 ms=146
+[  0.63 s wall, 3.80 cores, peak 3.92] ROW settle n=2000 k=0 result=1999000 ms=634
+[  0.40 s wall, 3.74 cores, peak 3.98] ROW first-at n=2000 k=1000 result=1000 ms=399
+[  0.73 s wall, 3.59 cores, peak 3.66] ROW settle n=2000 k=1000 result=1999000 ms=732
+[  0.49 s wall, 3.85 cores, peak 3.94] ROW first-at-split n=2000 k=1000 result=1000 ms=485
+[  0.72 s wall, 3.63 cores, peak 3.78] ROW settle n=2000 k=1000 result=1999000 ms=718
+[  0.68 s wall, 3.57 cores, peak 3.86] ROW first-at n=2000 k=2000 result= ms=683
+[  0.57 s wall, 3.73 cores, peak 3.99] ROW first-at-split n=2000 k=2000 result= ms=573
+[  0.13 s wall, 3.89 cores, peak 0.00] ROW some-at n=2000 k=0 result=0 ms=127
+[  0.62 s wall, 3.83 cores, peak 3.90] ROW settle n=2000 k=0 result=1999000 ms=623
+[  0.14 s wall, 3.88 cores, peak 3.72] ROW some-at-split n=2000 k=0 result=0 ms=132
+[  0.64 s wall, 3.67 cores, peak 3.98] ROW settle n=2000 k=0 result=1999000 ms=638
+[  0.38 s wall, 3.85 cores, peak 3.75] ROW some-at n=2000 k=1000 result=1000 ms=382
+[  0.65 s wall, 3.77 cores, peak 3.94] ROW settle n=2000 k=1000 result=1999000 ms=643
+[  0.43 s wall, 3.84 cores, peak 3.54] ROW some-at-split n=2000 k=1000 result=1000 ms=427
+[  0.59 s wall, 3.52 cores, peak 3.90] ROW settle n=2000 k=1000 result=1999000 ms=593
+[  0.54 s wall, 3.45 cores, peak 3.54] ROW some-at n=2000 k=2000 result= ms=539
+[  0.53 s wall, 3.44 cores, peak 3.83] ROW some-at-split n=2000 k=2000 result= ms=531
+[  0.01 s wall, 0.74 cores, peak 0.00] SIZE 8000
+[  2.55 s wall, 1.01 cores, peak 1.43] ROW sum-all-one n=8000 k=- result=31996000 ms=2546
+[  0.00 s wall, 0.00 cores, peak 0.00] ROW stop-at-one n=8000 k=0 result=0 ms=0
+[  1.27 s wall, 1.02 cores, peak 1.07] ROW stop-at-one n=8000 k=4000 result=7998000 ms=1268
+[  2.46 s wall, 1.02 cores, peak 1.03] ROW stop-at-one n=8000 k=8000 result=31996000 ms=2458
+[  0.00 s wall, 0.00 cores, peak 0.00] ROW first-at-one n=8000 k=0 result=0 ms=0
+[  1.23 s wall, 1.02 cores, peak 1.07] ROW first-at-one n=8000 k=4000 result=4000 ms=1231
+[  2.43 s wall, 1.02 cores, peak 1.03] ROW first-at-one n=8000 k=8000 result= ms=2429
+[  0.00 s wall, 0.00 cores, peak 0.00] ROW some-at-one n=8000 k=0 result=0 ms=0
+[  1.22 s wall, 1.02 cores, peak 1.03] ROW some-at-one n=8000 k=4000 result=4000 ms=1224
+[  2.46 s wall, 1.01 cores, peak 1.03] ROW some-at-one n=8000 k=8000 result= ms=2463
+[  2.09 s wall, 3.78 cores, peak 4.02] ROW sum-all n=8000 k=- result=31996000 ms=2093
+[  0.55 s wall, 3.86 cores, peak 3.98] ROW stop-at n=8000 k=0 result=0 ms=547
+[  2.39 s wall, 3.78 cores, peak 4.02] ROW settle n=8000 k=0 result=31996000 ms=2394
+[  0.60 s wall, 3.73 cores, peak 3.98] ROW stop-at-split n=8000 k=0 result=0 ms=601
+[  2.44 s wall, 3.67 cores, peak 4.02] ROW settle n=8000 k=0 result=31996000 ms=2437
+[  1.69 s wall, 3.97 cores, peak 4.01] ROW stop-at n=8000 k=4000 result=7998000 ms=1689
+[  2.72 s wall, 3.75 cores, peak 4.02] ROW settle n=8000 k=4000 result=31996000 ms=2722
+[  1.59 s wall, 3.95 cores, peak 4.02] ROW stop-at-split n=8000 k=4000 result=7998000 ms=1590
+[  2.64 s wall, 3.65 cores, peak 4.04] ROW settle n=8000 k=4000 result=31996000 ms=2638
+[  2.48 s wall, 3.85 cores, peak 4.02] ROW stop-at n=8000 k=8000 result=31996000 ms=2484
+[  2.37 s wall, 3.78 cores, peak 3.98] ROW stop-at-split n=8000 k=8000 result=31996000 ms=2372
+[  0.58 s wall, 3.96 cores, peak 3.98] ROW first-at n=8000 k=0 result=0 ms=572
+[  2.36 s wall, 3.59 cores, peak 4.06] ROW settle n=8000 k=0 result=31996000 ms=2363
+[  0.46 s wall, 3.98 cores, peak 4.02] ROW first-at-split n=8000 k=0 result=0 ms=457
+[  2.28 s wall, 3.89 cores, peak 4.03] ROW settle n=8000 k=0 result=31996000 ms=2286
+[  1.25 s wall, 3.82 cores, peak 3.98] ROW first-at n=8000 k=4000 result=4000 ms=1249
+[  2.26 s wall, 3.70 cores, peak 4.02] ROW settle n=8000 k=4000 result=31996000 ms=2258
+[  1.30 s wall, 3.98 cores, peak 4.02] ROW first-at-split n=8000 k=4000 result=4000 ms=1296
+[  1.76 s wall, 3.76 cores, peak 4.02] ROW settle n=8000 k=4000 result=31996000 ms=1765
+[  1.80 s wall, 3.72 cores, peak 4.13] ROW first-at n=8000 k=8000 result= ms=1802
+[  2.21 s wall, 3.77 cores, peak 4.02] ROW first-at-split n=8000 k=8000 result= ms=2212
+[  0.57 s wall, 3.75 cores, peak 3.94] ROW some-at n=8000 k=0 result=0 ms=566
+[  2.09 s wall, 3.69 cores, peak 4.02] ROW settle n=8000 k=0 result=31996000 ms=2094
+[  0.44 s wall, 3.96 cores, peak 3.42] ROW some-at-split n=8000 k=0 result=0 ms=433
+[  2.47 s wall, 3.76 cores, peak 4.01] ROW settle n=8000 k=0 result=31996000 ms=2472
+[  1.64 s wall, 3.90 cores, peak 4.02] ROW some-at n=8000 k=4000 result=4000 ms=1637
+[  2.68 s wall, 3.78 cores, peak 4.02] ROW settle n=8000 k=4000 result=31996000 ms=2679
+[  1.53 s wall, 3.65 cores, peak 3.98] ROW some-at-split n=8000 k=4000 result=4000 ms=1532
+[  2.61 s wall, 3.80 cores, peak 4.02] ROW settle n=8000 k=4000 result=31996000 ms=2611
+[  2.05 s wall, 3.80 cores, peak 4.02] ROW some-at n=8000 k=8000 result= ms=2054
+[  2.10 s wall, 3.76 cores, peak 4.05] ROW some-at-split n=8000 k=8000 result= ms=2098
+EXIT 0
+Fri Dec 11 20:34:54 EST 2026

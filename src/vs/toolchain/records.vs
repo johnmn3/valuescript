@@ -1438,6 +1438,23 @@
       (let [i (if (< k n) (find-bytes s sep st) -1)]
         (if (< i 0) (conj out (vs.core/byte-subs s st len)) (recur (inc i) (inc k) (conj out (vs.core/byte-subs s st i))))))))
 
+;; THE PIPELINE CERTIFICATES (type-system unit 5, step 8; docs/type-system/U5-fused-pipelines.md §2.3): a fused or
+;; refused site of a form is one record line `pipeline <k> <edn>` — k its place in the form's site order, edn its
+;; description (vs.analyzer pl-ir) on one line — after the `inline` lines (and after unit 1's `type` line and unit 2's
+;; `typed` / `typed-call` lines where those are written), inside record-digest: a changed certificate is a changed record. The session's `Q` row carries it, keyed by
+;; the form's first record as the `J` row is, so the lines go to the unit the `inline` lines go to: a record is named by
+;; its form's first root (entry-name), so a fused def's is p/reduce__zhcap, never p/f, and no name could key them.
+(defn pipeline-line "\"<k> <edn>\" -> its record line" [t] (cat* "pipeline " t))
+(defn pipeline-lines
+  "a record's text -> its `pipeline` lines' texts, \"<k> <edn>\", in order (unit 7's checker reads them)"
+  [raw]
+  (let [n (vs.core/byte-count raw)]   ;; bytes, as line-end and at? read them (unit N: count counts chars)
+    (loop [p 0 out []]
+      (if (>= p n)
+        out
+        (let [e (line-end raw p n)]
+          (recur (inc e) (if (at? raw p "pipeline ") (conj out (vs.core/byte-subs raw (+ p 9) e)) out)))))))
+
 
 ;; THE TYPED ENTRY (type-system unit 2, step 4; docs/type-system/U2-unboxing.md §2.2 (c)): a definition's typed instances
 ;; and the typed calls it makes are record lines `typed <k> <param-ids,…>'>'<result-id> <export>` and `typed-call
@@ -1476,7 +1493,7 @@
               out))
           [] ls))
 
-(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X" "F"})
+(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "Q" "X" "F"})
 
 (defn type-row-entry
   "an F row's line (THE SESSION's `F <id> 0 0 0 0 0 <name> <text>`) -> [name text], or nil for any other line"
@@ -1717,6 +1734,9 @@
                        (cond
                          (= tag "Y") (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
                          (= tag "J") (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
+                         ;; THE PIPELINE CERTIFICATES (type-system unit 5): `Q <first record> 0 0 0 0 0 <k> <edn>`, a form's
+                         ;; site rows in its site order, kept by its first record as the J rows are
+                         (= tag "Q") (let [r0 (to-int (nth f 1))] (assoc st :qs (assoc (:qs st) r0 (conj (get (:qs st) r0 []) (nth f 7)))))
                          ;; THE TYPED ENTRY (type-system unit 2): a named def's typed / typed-call lines; a later form of the
                          ;; same name replaces them
                          (= tag "X") (let [r0 (to-int (nth f 1)) e (typed-row-entry (nth f 7))]
@@ -1743,8 +1763,9 @@
                                  (assoc st :tys (assoc (:tys st) nm t))))
                              st))
                          :else st)))
-                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
-        js (:js p1) cby (:cby p1) facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
+                   {:ys {} :js {} :qs {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
+        js (:js p1) cby (:cby p1) qs (:qs p1)                     ;; qs: U5's pipeline lines, by the unit's first row
+        facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -1863,7 +1884,7 @@
                                    units (get @late rid []))
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
-                                   (swap! u assoc :inline (get js (:r0 @u) []))
+                                   (swap! u assoc :inline (get js (:r0 @u) []) :pipeline (get qs (:r0 @u) []))
                                    (unit-facts! u facts)
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
@@ -2058,8 +2079,9 @@
 ;; §2.4a; `write --overflow=throw`). A throw record carries the line `overflow throw` — a line of the record, not a
 ;; provenance line, so its digest differs from the default mode's record of the same source (vs.toolchain.session
 ;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
-(defn- record-text [name source span mods drop-hc inline seq tc type overflow]   ;; tc: [typed-lines cost-lines]
-  (let [[typed cost] tc
+;; tc: [typed-lines cost-lines pipeline-lines] — U5's pipeline certificates ride in tc, so the arity stays at ten
+(defn- record-text [name source span mods drop-hc inline seq tc type overflow]
+  (let [[typed cost pipes] tc
         offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (vs.core/byte-count span)))])
@@ -2075,6 +2097,9 @@
                    (when (some? type) [(type-line type)])   ;; inside record-digest: not a provenance line (U1 §2.6)
                    ;; THE TYPED ENTRY (U2): typed / typed-call lines, sorted and deduplicated, as the inline lines
                    (sort-strs (vec (set typed)))
+                   ;; THE PIPELINE CERTIFICATES (U5): one a site, in the definition's site order (not sorted: the order is
+                   ;; the certificate's), after the type and typed lines
+                   (map pipeline-line pipes)
                    (when drop-hc ["link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member"])
                    ;; THE RECORD CERTIFICATE (U7 §2.6, §3 step 6): the `cost` lines in the certificate's own order, after the
                    ;; `link` line and before `layout` — inside record-digest (not provenance): a caller's bound is computed from
@@ -2184,7 +2209,8 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0)
+                          [(or (:typed m0) []) (or (:cost m0) []) (or (:pipeline m0) [])] (:type m0)
                           (:overflow ctx))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))

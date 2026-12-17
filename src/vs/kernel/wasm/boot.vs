@@ -243,6 +243,10 @@
      (wasm/import compiler/vs.analyzer/ns-add-def [:i32 :i32])   ;; THE CACHE: a C-answered def binds its name (ses_unit)
      (wasm/import compiler/vs.analyzer/form-vec [:i32])
      (wasm/import compiler/vs.analyzer/ses-load-now? [:i32])   ;; THE MACROS POSTURE: is this reader form loaded before the next? (Lane D's rule, U2.5)
+     ;; THE PIPELINE CERTIFICATES (type-system unit 5, step 8): a form's site rows, armed before its stage 2 and taken
+     ;; back after its emit (ses_unit, the Q rows) — driver → corpus edges, as ses-load-now? is
+     (wasm/import compiler/vs.analyzer/pl-rows-arm! [])
+     (wasm/import compiler/vs.analyzer/pl-rows-take [])
      ;; THE TYPED ROWS (type-system unit 2, step 4): a form's typed / typed-call rows, armed before its stage 2 and taken back
      ;; after its emit (ses_unit, the X rows) — driver → corpus edges, as ses-load-now? is
      (wasm/import compiler/vs.analyzer/ty-typed-rows-arm! [])
@@ -16389,6 +16393,9 @@
              (wasm/when ck
                (wasm/set! deps (program/accnew))
                (wasm/drop (program/macedges deps)))
+             ;; THE PIPELINE CERTIFICATES: the form's site rows armed, so the analyzer's F1 walk keeps one a site it lowers
+             ;; or refuses (vs.analyzer/pl-rows-arm!); taken back after the emit, with the J rows
+             (wasm/drop (compiler/vs.analyzer/pl-rows-arm!))
              ;; THE TYPED ROWS: armed, so the emit notes each typed instance and typed call (vs.analyzer/ty-typed-rows-arm!);
              ;; taken back after the emit, with the J rows
              (wasm/drop (compiler/vs.analyzer/ty-typed-rows-arm!))
@@ -16519,6 +16526,19 @@
                    (ses_row ss 74 rec0 0 0 0 0 0 (program/fnth inl ii))
                    (wasm/set! ii (wasm/+ ii 1))
                    (wasm/br jl))))
+             ;; `Q <first record> 0 0 0 0 0 <k> <description>`: one per site the form's F1 walk lowered or refused, in the
+             ;; form's site order (vs.analyzer/pl-rows-take, which disarms them; a form with no record writes none) —
+             ;; records.vs writes them as `pipeline` lines of the unit at that record, as it does the J rows (type-system
+             ;; unit 5)
+             (wasm/set! inl (compiler/vs.analyzer/pl-rows-take))
+             (wasm/when (wasm/bit-and (wasm/>u inl 0) (wasm/>u (ses_nrec stg) rec0))
+               (wasm/set! ii 0)
+               (wasm/block pqd
+                 (wasm/loop pql
+                   (wasm/br-if pqd (wasm/>= ii (program/uzp1 (program/fc inl))))
+                   (ses_row ss 81 rec0 0 0 0 0 0 (program/fnth inl ii))
+                   (wasm/set! ii (wasm/+ ii 1))
+                   (wasm/br pql))))
              ;; `X <first record> 0 0 0 0 0 <ns/name> typed <k> <sig> <export>` / `… <ns/name> typed-call <callee> <sig>`: one per
              ;; typed instance or typed call the form's emit noted (vs.analyzer/ty-typed-rows-take, which disarms them; a form
              ;; with no record writes none) — records.vs writes them as the named record's typed / typed-call lines (U2 §2.2 (c))

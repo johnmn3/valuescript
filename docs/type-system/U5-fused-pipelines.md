@@ -127,7 +127,8 @@ One site is one map. It is the analyzer's working value **and** the certificate'
 ```
 
 A refused site is `{:vs/pipeline 1 :site k :refused <reason> :form <form>}`; the reasons are `:impure-stage` (with
-`:stage i :row …`), `:shared-source`, `:unknown-step`, `:shadowed-head`, `:no-fuse`.
+`:stage i :row …`), `:shared-source`, `:unknown-step`, `:shadowed-head`, `:no-fuse`; as built (§8) also
+`:take-not-positive` and `:take-count`, each with `:stage i`.
 
 ### 2.3 Functions U5 adds (owner U5, all in `analyzer.vs` unless named)
 
@@ -181,6 +182,13 @@ row within `#{:alloc}` (a fresh allocation nobody else can see).
    (`transducers-from-the-ground-up.md` §5.3, `pkt_a4_lazy_test.vs:52-61`). Today `transducify-thread` fuses it by
    head name (`is-transducible?`, macros.vs:8901).
 6. `no-fuse`, a user macro call, `is` / `are` / `assert` are not entered (as `f1-walk`, :8831-8837).
+7. **The rows are unit 3's, and so is their one assumption** (coordinator ruling to unit 3, mailbox out/u3.md
+   2026-12-12 2:19 AM ET, "a comparison is a read"): a lookup in a sorted root, or a `get` / `contains?` on a hash
+   map whose keys are a deftype, reads as a read, on Clojure's contract that a comparator, `-equiv` and `-hash` are
+   pure. Rules 2 and 3 inherit it: a stage whose only effect hides in a comparator or a key's `-equiv` / `-hash`
+   reads silent, and fusion reorders it as it would any silent stage. The type system does not check that contract;
+   this unit adds no check of its own. (Unit 4 charges such a fn's capabilities where it is handed to the root, as
+   a fn escaping into data — out/u4.md 2:19 AM ET.)
 
 ### 2.6 The sink
 
@@ -340,6 +348,19 @@ Per-element claims are made as differences between two sizes, so a call's consta
 | | | impure-stages | a printing `map` under `reduce` is refused `:impure-stage`; under `transduce` it is fused by `:element-context` | 2 |
 | | | reduced-is-a-tag-for-a-literal-rf | `:exit :tag` for a literal rf, `:frame` for a named one; `:law/reduced-tag` present | 6 |
 | | | an-escaping-source-is-refused | `:refused :shared-source` | 7 |
+| `u5_sources_test.vs` | TS-U5.3 | a-written-range-answers-its-unfused-twin | 19 sites over a `(range …)` written in the site (literal and bound parts, a step up, down and the wrong way, no end, an empty span, a non-int part, every sink, both sides of the engine's 4,095) equal their `no-fuse` twins | 3 |
+| | | a-step-less-reduce-over-a-range-answers-its-unfused-twin | 7 step-less sites, `(reduce F INIT (range …))` for `+ - * max bit-xor`, a Double seed and the two-arity reduce, equal their twins | 3 |
+| | | a-written-iterate-answers-its-unfused-twin | 8 sites over an `(iterate g x)` (a take transducer, a take chain, `take-while`, `first` / `filter`, `into`; `g` a keyword, a call, a local) equal their twins | 3 |
+| | | g-runs-as-often-as-iterate-runs-it | `g`'s call count for 0, 1 and 3 elements read, and the order of `g`, a logging stage and a logging rf: JVM Clojure 1.12.0's values (§8, the JVM re-check) | 3 |
+| | | a-written-source-builds-no-carrier | a step-less reduce over a range, a take chain and a take transducer over an iterate: the same allocation count over two source sizes | 3 |
+| `u5_sources_certificate_test.vs` | TS-U5.5 | a-written-range-is-a-counter | `:cursor :range` and `:counted :static` for a bound end and for three Long literals; `:dispatch` for a three-argument range with a bound part; `(range)` not counted and never `:par`; a step-less reduce is a site with no stage | 1 and 3 |
+| | | an-early-stop-is-not-split | `(first (filter …))`: `:ctx :first`, `:exit :frame`, no `:par`, `:law/sink-first` | 1 and 3 |
+| | | a-written-iterate-is-a-loop-local | `:cursor :gen`, not counted, no `:par`; an iterate under a mapcat step is no site | 1 and 3 |
+| | | the-walk-order-and-the-laws | a threaded two-arity reduce's laws in walk order; two sites in one form numbered 1, 2 | 1 |
+| | | refusals-and-what-is-never-evaluated | `:unknown-step`, `:impure-stage` (the form's atom untouched), `:not-walked` inside a `deftest` | 1 |
+| | | a-take-behind-a-stage-is-guarded-or-refused | a take transducer behind another stage: `:guard :positive` for a count read at run time, none for a literal above 0 or a take in front; `:refused :take-not-positive` for a literal 0, `:take-count` for a reduced eduction | 1 and 2 |
+| `u5_take_count_test.vs` | TS-U5.4 | a-take-transducer-reads-one-element-whatever-its-count | `transduce`, `into`, a reduced eduction and the three-argument transduce with a counting stage in front of `(take n)`, n = 0, −1, 1, 2, 5, a literal 0, a call form, two takes, a filter in front, a written range and a written iterate: [value, calls] equal JVM Clojure 1.12.0's (§8, the JVM re-check) and the `no-fuse` twin's | 2 (§8) |
+| | | a-take-in-front-and-a-lazy-take-read-nothing | a take in front of every stage, and the lazy `(take n coll)`: no element read for n ≤ 0 | 2 (§8) |
 
 TS-U5.6 (the record line) is checked by unit 7's checker, not a VS test.
 
@@ -374,6 +395,72 @@ VS_PIPE=0 vs compile test/perf/pipelines/xf_bench.vs -o "$SCRATCH/xf_bench_f1.wa
 (the run line is the transducers doc's, §4; run each heavy job alone, in the background, with a log — CLAUDE.md "Heavy
 jobs run alone"). The compile-time cost of the planner: the `t-edit` price row of `toolchain/prices.tsv` re-read on the
 probe pair against the shipped pair, unmeasured: phase 0 receipt.
+
+**Before and after are whole compiles with the switch named** (coordinator, 2026-12-11, verbatim: "For before/after
+comparisons, use whole compiles with the switch named, and say so in the receipt."). The lines above are those: each
+bench requires `vs.memstat`, so each `vs run` and `vs compile` of it is a whole compile, and the after line names
+`VS_PIPE=0`. What the switch does not do yet is the coordinator's front defect (c) (the phase 0 receipt's §7): on the
+shipped pair `VS_PAR=0` reached the compile in one run of five, and `vs compile` wrote byte-equal modules with and
+without it; the switch is not in the compile key. It is not worked around here. So each A/B also compares its two
+modules (`cmp "$SCRATCH/xf_bench.wasm" "$SCRATCH/xf_bench_f1.wasm"`), and the receipt reports a byte-equal pair as a
+comparison that measured nothing, with that line.
+
+### 5.1 Step 0, measured, and the expected delta per row
+
+Measured Fri 2026-12-11, 5:49–6:14 PM ET, on the shipped pair of main `118cc688a50` (linux-x86_64, 4 cores); the
+tables and the raw rows are `docs/receipts/2026-12-11-type-system-phase0/README.md` §7 and `u5-step0-rows.txt`. Every
+"today" below is from that run, n = 10^6 unless noted. An expected delta is stated only with its basis: the bar of
+this section (bytes: `sink-alone` of the same outputs, 0 an element for a scalar sink; time: ≤ `loop` + `sink-alone`)
+applied to the measured row, or a hand shape — the loop the step emits, written by hand and measured in the same
+receipt. Where neither exists the cell says so.
+
+The bars measured: `loop` 0 ms / 3,104 B; `sink-alone` 182 ms / 68,151,984 B (500,000 outputs, 136 B an output);
+`sink-alone-sized` 161 ms / 66,574,400 B; `sink-alone-transient` 186 ms / 68,152,560 B; `map-reduce-kv`, the map
+cursor alone, 75 ms / 11,519,808 B at n = 10^5 (115 B an entry).
+
+| row | today, ms / bytes | expected after its step | basis | step |
+| --- | --- | --- | --- | --- |
+| `iterate-take-lazy` | 19,937 / 2,459,799,072 | 0 B an element; the row's time at the loop's | hand shape `h-iter-xf-inplace`: 0 ms and 9 allocations a call at n = 10^6 | 3, in this change list |
+| `iterate-take-xf` | 1,528 / 61,897,696 | the same loop | the same hand shape | 3, in this change list |
+| `reduce-range` | 1,248 / 281,680 | 0 ms; the call's constant | hand shape `h-reduce-range`: 702 allocations and 1,673 ms as written, 9 and 0 ms as the counter loop | 3, in this change list |
+| `transduce`, `eduction`, `sequence`, `thread-last`, `lazy-nested` | 1–2 / 5,664–5,952 | already 0 B an element; the call's constant falls | hand shape `h-sum`: 39 allocations a call as written, 9 as the counter loop | 3, in this change list |
+| `take10-*`, `first-filter-*` (10^8 range) | 0 / 5,408–5,792 | unchanged in bytes an element; the same constant fall | hand shapes `h-take-xf`, `h-first`: 26–36 allocations a call as written, 7 and 12 by hand, the same over 10^4 and 10^8 | 3, in this change list |
+| `into-xf` | 232 / 68,155,216 | ≤ 68,151,984 B (−3,232 B) and ≤ 182 ms (−50 ms); 0 B an element where the read-once rule takes the `count` around it | the bar; §2.6 | 4 |
+| `into-transient` | 224 / 68,155,216 | ≤ 68,152,560 B (−2,656 B) and ≤ 186 ms (−38 ms) | the bar | 4 |
+| `filterv-mapv` | 775 / 154,409,120 | ≤ 68,151,984 B (−86,257,136 B, −55.9 %) and ≤ 182 ms (−593 ms) | the bar; the inner vector must be owned (U3 `own-of`) | 4 |
+| `vec-lazy` (xf_bench: `count` of `vec` of a chain) | 2,217 / 261,487,808 | ≤ 68,151,984 B (−193,335,824 B, −73.9 %) and ≤ 182 ms (−2,035 ms) | the bar | 4 |
+| `reduce-eager-vec` | 824 / 148,242,896 | not named by §5's lists; 0 B an element if step 4's read-once rule covers a reduce over an owned `mapv` | no measurement of mine | 4, if claimed |
+| `count-sequence` | 2,431 / 208,884,592 | 0 B an element (a scalar sink), the row at `count-lazy`'s 7 ms / 85,392 B | `count-lazy`, the same fold spelled as a chain, measured in the same run | 4 (the `count` sink over a `sequence` view; no type needed) |
+| `transduce-fn` | 329 / 30,954,368 | 0 B an element, the row at `transduce`'s 1 ms / 5,664 B | `transduce`, the same fold with `+`, same run | 6 (a multi-arity literal rf inlined) |
+| `vec-into-xf` | 896 / 68,156,304 | bytes already under `sink-alone`'s; ≤ 393 ms (`vec-sink-alone`, −503 ms) | the bar; `xf` is a var, so the site needs U1's type of `(comp (map f) …)` | 4, with U1 |
+| `vec-lazy` (xf_bench3), `vec-transduce`, `vec-reduce-plain` | 12–17 / 79,856–286,480 | already 0 B an element | — | — |
+| `map-reduce-entries` (10^5) | 208 / 127,340,480 | ≤ 11,519,808 B (−115,820,672 B, −91.0 %), ≤ 75 ms | the bar: `map-reduce-kv` | 5 |
+| `map-transduce-vals` (10^5) | 1,167 / 625,129,120 | ≤ 11,519,808 B (−613,609,312 B, −98.2 %), ≤ 75 ms | the same | 5 |
+| `map-lazy-vals` (10^5) | 1,090 / 625,119,264 | ≤ 11,519,808 B (−613,599,456 B, −98.2 %), ≤ 75 ms | the same | 5 |
+| `str-lazy-count` (10^5) | 171 / 15,047,216 | 0 B an element beyond the string cursor's own | unknown until a string-cursor floor row exists: none is in the benches | 3, with U1 |
+| `str-transduce-count` (10^5) | 268 / 19,774,464 | not claimed: its rf is a `completing` call, not a literal or a known reducer | — | — |
+| `hold-head`, `vec-sequence-twice` | 3,736 / 352,333,056 · 2,343 / 162,805,664 | 0: a chain read twice is `:shared` and stays the library's | §5 | — |
+| `thread-last-nofuse` | 3,490 / 336,336,320 | 0: the author wrote `no-fuse` | — | — |
+| `seq-walk`, `lz-nats-take-reduce`, `cat-xf`, `transduce-user-xf`, `partition-all-*`, `juxt-*` | see the receipt | 0: not sites U5 reads (§5; open question 2) | — | — |
+
+Two rows move that §5 above lists as not claimed or not at all. `iterate-take-lazy` is a chain read by one `reduce` in
+the same form over an `(iterate f x)` written in the site, which step 3 names; it was the largest row of the
+receipt's gap table. `reduce-range` was listed as claimed and is a step-less reduce, which F1 left to core's `reduce`.
+
+**The red tests, and what steps 1 and 3 of this change list are expected to turn on the probe pair** (before any unit
+5 code: `VS-TEST: files=5 pass=0 fail=4 walled=1`, the receipt's §7). None of this is run until the probe pair exists:
+the analyzer cannot be driven from a program (§3), so each line is a reading of the code against the test.
+
+| file | before | expected on a probe pair of steps 1 and 3 alone |
+| --- | --- | --- |
+| `u5_certificate_test.vs` | walled: `Unable to resolve symbol: pipeline-explain` | compiles. `impure-stages` green; `the-ir-names…` green for the range site, red for `:cursor :vec`, `:map-kv`, `:law/owned-sink`, `:law/prealloc`, `:law/entry-elide` (U1, steps 4 and 5); `any-source-dispatches` red on `:prealloc :if-counted` (step 4); the last two deftests red (steps 6 and 7) |
+| `u5_early_exit_test.vs` | 8 passed, 8 failed | `early-exit-costs-what-it-reads` green (every site is a range or an iterate written in the site); `a-literal-rf-stops-without-a-frame` red (step 6) |
+| `u5_sink_only_test.vs` | 18 passed, 11 failed | unchanged: every source is a defn parameter, so its cursor is `:dispatch` until U1 |
+| `u5_map_entries_test.vs` | 8 passed, 4 failed | unchanged (step 5) |
+| `u5_legality_test.vs` | 119 passed, 2 failed | unchanged (steps 2 and 7); `fused-answers-equal-the-unfused` must stay green over its range inputs |
+| `u5_sources_test.vs` (added with step 3) | 222 passed, 2 failed: `a-written-source-builds-no-carrier` for the step-less reduce (757 allocations for 1,000 elements, 704 for 3,000,000) and the take chain over an iterate (214 for 5, 1,788 for 50); the take transducer over an iterate already allocates 52 for both, and every answer, `g`'s call counts and the order already equal Clojure's | green: the two cost rows turn, the 222 hold |
+| `u5_sources_certificate_test.vs` (added with steps 1 and 3) | walled: `Unable to resolve symbol: pipeline-explain` | green |
+| `u5_take_count_test.vs` (added with the take fix, §8) | 23 passed, 16 failed: every fused site with a count of 0 or less behind a stage answers 0 calls for Clojure's 1 (the iterate rows pass today: the plain-source gate refuses them) | green |
 
 ## 6. Dependencies
 
@@ -413,3 +500,722 @@ probe pair against the shipped pair, unmeasured: phase 0 receipt.
    keyed by definition") takes the owned sink.
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
+
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4, 5a, 6, 7 and 8 written, unbuilt
+
+What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
+below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
+on the shipped pair of main `118cc688a50`: both files compile, every form (`scripts/corpus-emit macros.vs`, 6:27 PM
+ET, 227 s: 638 of 649 forms emitted, rc 0, no trip, no gap; `scripts/corpus-emit analyzer.vs`, 6:32 PM ET, 259 s:
+1,646 of 1,707; the forms with no row are each file's `declare`s, 11 and 61, which is why the tool's own verdict line
+reads `DIED … rc 0 with N forms unreported`), and tier 1 is green (`scripts/check-tier1`, 21 checks). With the take
+fix below (commit `2d082d9e1`), the same two checks again: `scripts/corpus-emit macros.vs`, 7:01 PM ET, 201 s, 641 of
+652 forms emitted; `scripts/corpus-emit analyzer.vs`, 7:05 PM ET, 256 s, 1,648 of 1,709; each rc 0, no trip, no gap,
+the forms without a row the same 11 and 61 `declare`s; tier 1 green in that commit's hook. The loops the
+emitter writes were measured as hand shapes (§5.1); the tests they should turn are the second table of §5.1.
+
+**Step 0.** The rows `sink-alone`, `sink-alone-sized` (`xf_bench.vs`), `sink-alone-transient` (`xf_bench2.vs`),
+`vec-loop`, `vec-sink-alone`, `vec-sink-alone-sized` (`xf_bench3.vs`); the measurement and the expected delta per row
+are §5.1 and the receipt's §7.
+
+**Step 1, the description and `pipeline-explain`.**
+
+- `(pipeline-explain FORM)` is answered by the walk (`analyzer.vs` `pl-explain`, the first arm of `f1-walk`): FORM is
+  walked in explain mode, where a site is recorded (`pl-note!`, `pl-ir`) instead of lowered and a candidate a gate
+  refused is recorded with the gate's note (`pl-off!`, `pl-note-off!`). The builtin macro of the same name
+  (`macros.vs` `expand-pipeline-explain`) is what an unwalked form answers: `[{:vs/pipeline 1 :refused :not-walked}]`.
+- **The description says what is emitted at this commit, not what the unit will emit.** So until their steps land:
+  `:sink :prealloc` is `:none` (step 4 sizes the builder; `any-source-dispatches` asserts `:if-counted`), no
+  `:law/owned-sink` / `:law/prealloc`, `:exit` is `:frame` for every reducing fn that is not a never-reduced core
+  reducer (step 6's `:tag`), no `:shared-source` refusal (step 7), `:cursor` is `:range`, `:gen` or `:dispatch` only
+  (`:vec`, `:map-kv` need U1's type of a local), and there is no `:source :type` or stage `:row` (U1, U3).
+- Keys beyond §2.2: `:legal :by` names the verdict that stood in for the effect row (`:f1-purity`, or `:context` for
+  an element context); `:par true` marks a site PAR lowers to its run-time choice between this pipeline and the
+  ordered engine; a sink the walk does not know is `:kind :rf` with the fn under `:rf` (the two-arity reduce's `:init`
+  is `:first-element`); a `take` / `take-nth` stage carries its bound under `:n`. `:site` numbers the sites of the
+  explained form from 1 in walk order. F6's producer, where it accepts a site F1 offers it, is not reported.
+- Refusals recorded: `:impure-stage` with `:stage` (counted in the order an element meets the stages),
+  `:unknown-step`, `:shadowed-head`, `:not-walked`, and the two of "A defect found" below. A plain
+  `(into [] CHAIN)` is a chunked context although the site it becomes is a transduce.
+- Names: §2.3's `pl-plan` is `pl-ir` + `pl-note!`; `pl-cursor` takes `[x ks locals ns]` (the walk's locals and
+  namespace are the environment it has until U1's table; `ks` because an iterate under a `mapcat` step is `dispatch`).
+  The section sits in two parts, each above its first user (the corpus defines before use): the switch, the explain
+  state and the cursor after `f1-why-mode`; the description above `f1-walk`. `VS_PIPE=0` turns the planner off: every
+  site is lowered as F1 lowers it and `pipeline-explain` answers `:not-walked`.
+
+**Step 3, the sources that need no type table.**
+
+- The spec vector grows by four past F1's ten only for a known cursor: `[10]` the cursor (`"range"` / `"gen"`), `[11]`
+  the sink (`false` until step 4), `[12]` the exit (`"none"` / `"frame"`), `[13]` the cursor's parts. A `dispatch` site
+  hands the emitter F1's ten elements, so its bytes are unchanged.
+- **`(range)`, `(range E)`, `(range A E)`** written in the site: one counter loop, no door chain, no carrier
+  (`macros.vs` `-f1-armr`). A part that is a Long literal stands in place; any other part is bound once where X was
+  (A before E) and tested at run time: the counter loop runs when each bound part is an int, spelled `(long …)` so the
+  counter stays unboxed; any other value (a Double, a BigInt, not a number) takes the seq walk over
+  `(clojure.core/range a e)` built from the values already evaluated — today's elements and today's exceptions.
+  **`(range A E S)`** only when A, E and S are Long literals within ±10^9 and S is not 0; any other three-argument
+  range is `dispatch`.
+- **`(iterate g x)`** written in the site, with no `mapcat` step: one loop whose element is a local (`-f1-armg`); the
+  next element is `(g x)` computed when the loop reads it, under the take guard, so `g` runs exactly as often and in
+  the same order against the stage fns and the reducing fn as Clojure's `Iterate` runs it (n elements read are n − 1
+  calls). A chain with a `take` / `take-while` step over a written iterate is now a site (F1's plain-source gate
+  refused it).
+- **A step-less `(reduce F INIT (range …))`** with F one of core's never-reduced numeric reducers is a site (the
+  counter loop with F in it). Unverified until the probe pair: whether C9, which runs before F1, takes the form first.
+- **PAR.** Three sites the ordered engine no longer takes while the planner is on: a reducing fn literal that mentions
+  `reduced` (the walk's own `first` / `some` sinks included — the engine runs the whole chain over a slice before F
+  sees its first output, §2.7), a written iterate, and a bare `(range)`. For a written `(range E)` / `(range A E)` seed
+  the parts are bound instead of the carrier; the sequential arm is the counter loop, and the carrier is built only on
+  the way into the engine, behind the same three questions as before (not a worker, more than one processor, more
+  than MIN elements).
+  - **The first of the three is a policy, and it is open until it is measured.** Operator, 2026-12-11, verbatim: "The
+    changed parallel policy (a reducing fn that uses `reduced` is no longer handed to the parallel engine) must be
+    measured on their pair, not argued." The other two change no run: an iterate and a bare `(range)` are not counted
+    seeds, and the engine's go test passes only for a vector or a line view (`vs.core/prog-h-fold-counted?`).
+  - **The instrument** is `test/perf/pipelines/par_stop_bench.vs`, one run and no switch:
+    `bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs`. Each early-stop site is read three ways in
+    one compile. As written, over a vector: the policy's site. With the same reducing fn handed in by name
+    (`-split`): the policy reads the site's text (`pl-stops-early?`: F a fn literal that mentions `reduced`), does
+    not see it, and the engine takes the site as PAR did before. And the as-written site over a list of the same
+    elements (`-one`): the engine's own run-time test sends it down the site's one-thread arm. Stops are at the
+    first element, the middle and never (k = 0, n/2, n); `sum-all` is the control.
+    Its stage builds 400 short strings an element and no row laps `vs.memstat`: the first version's 2,000 steps of
+    boxed arithmetic kept four cores busy and gained nothing from them, and arming the tracking took part of the
+    split's gain (the bench's header and the receipt's §7 have both measurements).
+  - **On the probe pair** a row and its `-split` twin differ by the policy and by nothing else, and the `-one` row
+    says what the plain row should read.
+  - **It can be read before the probe pair is built.** On a pair without unit 5 the plain and `-split` rows are both
+    the split and the `-one` row is the loop the policy would run instead. So the frozen change list can hold the
+    policy the measurement chose.
+  - **No switch, because a switch is not read here.** On the shipped pair `VS_PAR=0` was read by one run in five:
+    not on a second `vs run` of a file, not by a whole compile, not by `vs compile` (byte-equal modules). The
+    receipt's §7 has the six rows. `VS_PIPE=0` is read the same way; §5 has what that means for its A/B.
+  - **A stop does not stop the workers.** The engine walks its slices' futures lazily and cancels none
+    (`vs.core/prog-h-fold-site`), so a split site that stops early answers while slices it no longer needs are still
+    running. MEASURED with the first version's stage (the receipt's §7, n = 8,000): a one-thread row placed right
+    after such a row read 6,025–8,014 ms for 4,001 elements where 8,000 elements read 7,664–8,105 ms. The time a split
+    row answers in does not hold that cost. So the bench runs its `-one` rows first and a full pass (`settle`) after
+    every vector row that can stop early.
+  - **This box's rows** (the shipped pair of main `118cc688a50`, 4 cores, 2026-12-11 8:32–8:34 PM ET; the
+    receipt's §7 has every row and n = 2,000), n = 8,000, ms:
+
+    | site | k | as written, vector: ms | `-split`, F by name: ms | `-one`, list seed: ms |
+    | --- | ---: | ---: | ---: | ---: |
+    | `sum-all` (control) | – | 2,093 | – | 2,546 |
+    | `stop-at` | 0 | 547 | 601 | 0 |
+    | `stop-at` | 4,000 | 1,689 | 1,590 | 1,268 |
+    | `stop-at` | 8,000 | 2,484 | 2,372 | 2,458 |
+    | `first-at` | 0 | 572 | 457 | 0 |
+    | `first-at` | 4,000 | 1,249 | 1,296 | 1,231 |
+    | `first-at` | 8,000 | 1,802 | 2,212 | 2,429 |
+    | `some-at` | 0 | 566 | 433 | 0 |
+    | `some-at` | 4,000 | 1,637 | 1,532 | 1,224 |
+    | `some-at` | 8,000 | 2,054 | 2,098 | 2,463 |
+
+    On this pair the as-written and `-split` rows are both the split, and they read alike at every k. A stop at the
+    first element answers in 433–601 ms split and 0 ms on one thread; a stop in the middle, 1,249–1,689 ms split and
+    1,224–1,268 ms on one thread; a site that never stops, 1,802–2,484 ms split and 2,429–2,463 ms on one thread. The
+    control, `sum-all`, read 2,093 ms split against 2,546 ms on one thread, and the twelve `settle` passes, the same
+    full pass split, 1,765–2,722 ms; every split row ran with 3.4 to 4.0 cores busy. So here a split full pass takes
+    from 7 % more to 31 % less time than one thread, for four cores. The policy gives that up on a site that never
+    stops (here from 1 % more to 26 % less), and it takes back what the split spends on a stop: from 1 % to 34 % more
+    at the middle, and 433–601 ms where one thread needs none at the first element. At n = 2,000 the shape is the same
+    (the receipt's §7). These are one box's rows on a pair without unit 5: what to expect, not the verdict.
+  - **To take the policy out**: drop the first test of `pl-par-refuses?` (`analyzer.vs`); with it goes one assertion,
+    `u5_sources_certificate_test.vs` an-early-stop-is-not-split's `(nil? (:par s))`. A reducing fn passed by name is
+    split under either choice: seeing a stop through a name takes unit 3's summary.
+- Not done in this change list, though no type is needed: `(count (sequence xf xs))` as a sink (row
+  `count-sequence`), a multi-arity literal reducing fn inlined (row `transduce-fn`), `cat` read as `mapcat identity`
+  (open question 2), a take bound that is a call written unboxed (the receipt's §7, last paragraph) — and a take
+  bound that is a number LITERAL, which the emitter also binds to a let temp (`auto-walk-fold`'s `views` loop takes
+  every slot that is not a symbol, a keyword or a beta-reducible fn): by the same reading it boxes the counter each
+  step. Not measured: the rows that hold a literal take read 5 to 400 elements.
+
+**A defect found and fixed in this change list: the take transducer whose count is not positive (§2.5 rule 1).**
+
+- Clojure's `(take n)` transducer reads one element whatever n is: a count of 0 or less passes nothing on and stops at
+  the first element that reaches it, so every stage in front of it has run on that element. The lazy `(take n coll)`
+  reads nothing. F1's take is a counter the loop's head tests before it reads — the lazy reading, used for both.
+- MEASURED (shipped pair of main `118cc688a50`, 4 cores, 2026-12-11 6:52 PM ET; `c` counts the map stage's calls;
+  the receipt's §7 has the rows): `(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 [1 2 3])` answered
+  `[0 0]` for n = 0 and n = −1, and for a literal 0; `(into [] (comp … (take 0)) v)` `[[] 0]`. Under `no-fuse` each
+  answers `[0 1]` / `[[] 1]`, Clojure's. n = 2 answers `[3 2]` both ways. The fused loop is otherwise exact: an
+  element context needs no gate only because the loop IS the transducer's order, and here it was not.
+- The fix, by the take's count, for a take BEHIND another stage (a take in front of every stage runs nothing in
+  Clojure either):
+  - a number literal above 0: the loop, unchanged;
+  - a number literal of 0 or less: no site, the form runs as written (`analyzer.vs` `pl-take-never` in `f1-site0`'s
+    transduce arm; `:refused :take-not-positive`);
+  - any other form, in a transduce-mode site (`transduce`, and the `into` F1 reads as one): the loop behind one test
+    a call, `(if (number? n) (< 0 n) true)`; when it fails the call is `clojure.core/transduce` over the parts the
+    site has already evaluated, in Clojure's order — the same steps, F, INIT and the source (`macros.vs`
+    `-f1-take-test`, `-f1-lib`). Nothing is asked an element, and the loop's bytes are today's. The description says
+    `:guard :positive` on the stage;
+  - any count that is not a literal above 0, in a reduced eduction: no site (`pl-take-open` in `f1-view-site`;
+    `:refused :take-count`). That site is the reduce mode's, which the emitter cannot tell from a lazy chain's, so it
+    carries no test; the library's reduce of the eduction is exact. A `sequence` view's stages passed the purity
+    gate, so no call is there to count.
+- Left as it is, named: a stage in front of such a take that THROWS on the first element throws in Clojure and not in
+  a fused `(reduce F INIT (sequence XF X))` or a lazy chain C9 or F1 reads as pure — the lazy chain is right (it reads
+  nothing), the sequence view is not, and telling them apart needs unit 3's `:throw` row (§2.5 rule 3).
+- Pinned by `u5_take_count_test.vs` and `u5_sources_certificate_test.vs` a-take-behind-a-stage-is-guarded-or-refused.
+
+**The JVM re-check of the expected values.** Operator, 2026-12-11, verbatim: "The expected values came from Babashka,
+not the JVM. Clojure on the JVM is the reference, so they re-check those rows with the JVM before the tests move to
+green."
+
+- The rows are every assertion of `u5_take_count_test.vs` (39) and the 6 of `u5_sources_test.vs`
+  g-runs-as-often-as-iterate-runs-it: the ones that hold a written expected value. Everything else in the unit's
+  tests compares a site with its `no-fuse` twin or counts allocations, which no Clojure answers.
+- Both files run as they are on JVM Clojure with `no-fuse` defined as the identity; the command is one line, in the
+  phase 0 receipt's §7 (each file's header points there).
+- MEASURED on this branch, 2026-12-11 7:47 PM ET: Clojure 1.12.0 on Java 21.0.13.1 (the Clojure CLI's bundled jar,
+  no download), `Ran 7 tests containing 263 assertions. 0 failures, 0 errors.` Babashka 1.13.231 had printed the same
+  values at 7:04 PM ET; no row differs between the two.
+- That run is the branch's own. The gate on moving `test/xfail/type-system/u5/u5_take_count_test.vs` and
+  `u5_sources_test.vs` to green is the coordinator's run of the same command, on the tree being landed.
+
+**Step 6, reduced as a tag (§2.7): written 2026-12-11, unbuilt.** Coordinator, 2026-12-11, verbatim: "do NOT harvest
+analyzer.vs or build a probe pair from it yet: on that pair a whole-file harvest of analyzer.vs runs the slab out" and
+"Meanwhile, write steps 2 and 4–8 against U1 §6's ty- names exactly as §6 spells them, unbuilt." So nothing below has
+compiled; its brackets balance, and that is all that was checked.
+
+- One question, asked by both halves: `analyzer.vs` `pl-exit` answers `"none"` (F never answers reduced, `pl-nored?`),
+  `"tag"` (`vs.macros/f1-tag?` holds, the planner on) or `"frame"`. `f1-emit` writes it as the spec's `[12]`;
+  `pl-ir`'s `:exit` is the same answer; `pl-laws` adds `:law/reduced-tag` where the exit is `"tag"` and F names
+  `reduced` (a literal with no reduced call is a `"tag"` exit by its untested tails alone, and no `(reduced e)` was
+  rewritten).
+- `f1-tag?` (`macros.vs`, THE REDUCED TAG, above B3): F is a fn literal of two params BETA inlines (`-f1-beta`), and
+  every tail of its body, walked through `if`, `if-not`, `when`, `when-not`, `cond`, `let` and `do`, is one of
+  `(reduced e)` with `e` free of reduced, or a form free of reduced; a reduced anywhere else (a test, a binding's
+  init, an argument, a nested fn) answers no, and F keeps the one frame test after the call. The tails are written:
+  `(reduced e)` → `e`, the loop's value (the frame path's `(unreduced a)` sits at the same tail of the same loop, so
+  a transduce's completion and the two-arity reduce's first-element flag see what they saw); a value no reduced can
+  be — `nil`, a number, a keyword, a vector or map literal, a call of core's numeric, comparing or constructing fns
+  that no binding of F shadows — → the recur, untested; any other value → the frame test at that tail alone. A
+  binding F destructures may shadow any name, so under one no call is called plain.
+- The emitter reads `"tag"` only past the thirteenth element: a `"dispatch"` site whose exit is `"tag"` gets the
+  fourteen-element spec (cursor `"dispatch"`, sink false, parts false); every other `"dispatch"` site keeps F1's ten,
+  so its bytes are what they were. `auto-walk-fold` marks F's beta flag `"tag"` in the site's context, which
+  `-f1-body`'s last arm reads; arm 1's helper keeps the frame test (its walk is F1's).
+- A known gap of the description, not of the emission: `f1-emit` asks about the WALKED F and `pl-ir` about F as
+  written. They differ only where F holds a site of its own, whose loop has a recur, so `-f1-beta` refuses the walked
+  F and the emission is `"frame"` while the description says `:tag`.
+- Should turn, on the probe pair: `u5_certificate_test.vs` reduced-is-a-tag-for-a-literal-rf (`:exit :tag` and the
+  law for `c-tag`, `:frame` and no law for `c-frame`, whose F is a named defn), and the `e-reduced` row of
+  `u5_early_exit_test.vs` (the stop builds nothing). Not yet measured: whether the untested recur moves the
+  allocation rows of a literal F with no reduced call.
+
+**Step 2, legality from effect rows (§2.5): written 2026-12-11, unbuilt** (the same instruction as step 6's). It calls
+unit 3's `row-of`. That has been on this branch since ts/unit-3 `a6bd5c1aa` was merged, 2026-12-11 11:05 PM ET, on
+the coordinator's ruling, without waiting for unit 3's landing. `row-of` is defined at analyzer.vs 9681, before F1's
+gates (`f1-step-pure?` is at 10011), and its caller is at 10045, so no `declare` is written.
+
+- THE STAGE ROWS (`analyzer.vs`, after `f1-step-pure?`): `pl-legal [kinds gs F locals ns]` answers `[rule nil nil]`
+  or `[nil i row]`: rule 2 (`"silent-stages"`, every stage's row within `#{:alloc}`), rule 3
+  (`"throwing-stages-silent-rf"`, every stage within `#{:alloc :throw}` and F within `#{:alloc :read-cell}`), else
+  the refused stage — the first, in the order an element meets them, outside `#{:alloc :throw}`, else the first that
+  throws. A stage fn is asked as `row-of` asks a fn literal (the row of calling it); any other form `g` as
+  `(fn [pl__e0] (g pl__e0))`, so a named fn's row is its summary's, a local's is `:any`, and a form that builds the
+  fn counts its own effects. A take / take-nth count is not asked. The env is `{:locals <F1's locals> :ns <nsc>
+  :classes nil}`: no binding class is known at the walk, so every local is `:shared` to unit 3.
+- The three chunked gates ask it under the planner, in place of `f1-step-pure?`: `f1-site0`'s lazy reduce chain,
+  `f1-view-site`'s `sequence`, and `f1-into2` (F nil: the sink is the transient the site makes). Under `VS_PIPE=0`
+  each is F1's purity, as before. PAR's judgment and C9's reader keep `f1-step-pure?`: they are not this step's.
+- The description: each fn stage carries `:row`; a chunked site's `:legal` says the rows' rule, `:by :rows` (was
+  `:f1-purity`); a refusal `:impure-stage` carries `:stage i :row`. A row is written as a vector form of its keywords
+  in unit 3's label order, not a set: the reader host builds no set form. `:rule :no-rule` would mean the gate and
+  the description disagree, a planner defect.
+- Rule 5, the threaded chain: `vs.macros` `expand-auto-thread-last` asks `-auto-chain-ok?` before it groups a `->>`
+  chain's transducible steps into `(sequence (comp …))`; the analyzer passes the predicate (`pl-chain-silent?`) for
+  the length of the whole-program hook's analysis of one form (`auto-walk-analyze`) and clears it after. One step
+  whose row is not silent leaves the whole chain threaded as written: a group upstream of it changes the chunks it is
+  handed (a lazy `filter` hands on a chunk's survivors, `sequence` 32 outputs), a group downstream changes how far it
+  is pulled. Rule 3 is not asked there: a threaded chain has no F. No predicate — `VS_PIPE=0`, or an `auto>>` written
+  by hand — groups as before; `x>>`, `=>>` and `auto>` are not asked. The hook's form is top level, so the predicate
+  runs with no locals: a stage that reads one asks unit 3 of a symbol it cannot place.
+- Left as it is, named: a consumer in the chain that is not a transducible step (a fn of the whole seq) is handed
+  `sequence`'s chunks where the lazy chain handed it the source's, and nothing here reads it.
+- Should turn, on the probe pair (with unit 3): `u5_legality_test.vs` a-threaded-chain-with-an-impure-stage-realizes-
+  a-chunk (the `->>` chain stays lazy, and its map runs for one chunk of 32 source items), and keep
+  an-impure-stage-keeps-the-chunked-order, an-element-context-interleaves; `u5_certificate_test.vs` impure-stages.
+  - Corrected 2026-12-12 (ET), from a measurement: the "keep" of an-impure-stage-keeps-the-chunked-order was never
+    measured, and it is wrong. The shipped main pair 95a011ef answers it red, with `([:m 0] [:f 0] [:m 1] [:f 1])`
+    (probe s8), as does the variant pair 82ff6974. Clojure logs 32 `:m` first. So it is a red this unit fixes, not a
+    keep. The no-fuse twin keeps the chunked order (s12: `([:m 0] [:m 1] [:m 2] [:m 3])`). The variant's
+    `pipeline-explain` refuses the site (`:impure-stage :stage 0.0 :row [:alloc :write-cell]`, s3), so a pass other
+    than F1 interleaves it; its producer is graded below.
+
+**Step 4, the sinks (§2.6): written 2026-12-11, unbuilt** (the same instruction as step 6's).
+
+- What VS's into already is, read in `core.vs`: `(transient [])` is `(prog-h-cat (rt-accnew) [])`, an `rt-acc`
+  builder (`prog--transient--1`, 14618), and `persistent!` of one is `rt-accvec` and the builder marked spent
+  (`prog--persistent!--1`, 14633). So F1's `(persistent! (transduce XF conj! (transient []) X))` already has one
+  builder; what it adds is a `conj!` call and a reduced test an output, the completion's `(conj! r)`, and no size.
+- THE OWNED TARGET (`analyzer.vs`, above `f1-into-form`): an empty literal with no metadata is the site's own; `[]`
+  as before, and under the planner `#{}` and `{}` too, in `f1-into-form` and `f1-into2` alike (into/3 is the same
+  transduce over `(transient T)` for them).
+- THE SINK the emitter writes (`pl-sink-kind`, the spec's `[11]`): `"vector-sized"` when every stage keeps the count
+  (map, map-indexed, or none), `"vector"`, `"set"`, `"map"`, else false. `vs.macros` `auto-walk-fold` and `-f1-body`
+  (THE OWNED SINK): a vector sink pushes each output with `vs.core/rt-accpush`; a set or map sink keeps F (the
+  transient's `conj!`); neither tests for reduced, and the completion is not called. A vector sink's INIT is the
+  builder itself — `(vs.core/rt-accnew)`, or, sized at a dispatch site, bound after the source:
+  `(if (counted? s) (vs.core/rt-acc-sized (count s)) (vs.core/rt-accnew))`. A range or iterate cursor's sized sink is
+  unsized (no `s` is bound there). The into's own `persistent!` around the site seals the builder once.
+- THE SOURCE'S TYPE: the description's `:prealloc :source-count` (else `:if-counted`) reads `(ty-summary "ns/name")`
+  for a source that is a var of this namespace with no local of its name (unit 1 §2.3, through `ty-read`'s head);
+  the emission is the run-time `counted?` test either way. A local's type is not read: the walk runs before unit 1
+  infers the root it walks, so that root's frame facts (`ty-slot-types`) are not there yet and the last root's are
+  another form's (unit 1 §7 Q4). So `u5_certificate_test.vs` c-vec's `:cursor :vec` and c-vec-map's
+  `:prealloc :source-count` (both read a let-bound local) stay red until that ordering is settled; the allocation
+  rows do not depend on it.
+  - `ty-summary` is unit 1's. Its contract has been on this branch since ts/unit-1 `66bb369b9` was merged,
+    2026-12-11 11:27 PM ET, on the coordinator's 11:40 note. It is defined at analyzer.vs 28749, after the `declare`
+    at 10832, so the declare publishes nothing over it.
+  - It answers nil for every name until unit 1's step 4 fills `ty-env`. nil reads as no type, so the run-time
+    `counted?` test decides.
+  - Only the description calls it (`pl-ir`). Since step 8 that includes every real compile, not only explain mode.
+    The emission calls no unit 1 function.
+- THE SINK READ ONCE (`pl-sink-source`, in F1's reader chain before `f1-sink`): `(count (into [] XF X))` is read as
+  `(reduce (fn [a x] (inc a)) 0 (eduction XF X))`; a nest of `mapv` / `filterv` over one collection as one
+  `(into [] (comp …) X)`, only when both fns are silent (rule 2: the nest runs the inner fn over every element before
+  the outer sees one) and each is a symbol, a keyword or a fn literal. `:law/sink-source` with premise
+  `[:owned :inner]`.
+- The description: an into sink names its target (`:kind :vector` / `:set` / `:map`), `:init` the target literal,
+  `:owned true`, `:prealloc` as above; laws `:law/owned-sink` (premise `[:owned :sink]`) and, sized,
+  `:law/prealloc`.
+- Should turn, on the probe pair: `u5_sink_only_test.vs` the-vector-sink-is-the-only-allocation,
+  a-set-sink-builds-one-set, a-read-once-sink-is-never-built; and `u5_certificate_test.vs` any-source-dispatches
+  (`:if-counted`).
+
+**Step 5a, the map read in place (§2.10): written 2026-12-11 (ET), unbuilt** (the same instruction as step 6's). No kernel
+change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 94382), which mints no MapEntry.
+
+- THE MAP READ IN PLACE, the analyzer's half (`analyzer.vs`, above `f1-emit`): `pl-kv?` marks a site when, under the
+  planner, its cursor is "dispatch", it is not the two-arity reduce, every stage is map, keep, filter, remove or
+  take-while, core's `key` `val` `first` `second` `nth` are core's at the site, and every fn that reads the element
+  while it is still an entry (`pl-kv-readers`: the stages up to and including the first map or keep, else every
+  stage and F) is core's `key` / `val` / `first` / `second`, or a fn literal whose entry parameter unit 3's
+  `param-use` answers `:borrowed-read` (F only as a literal). The mark is the spec's `[14]`, and a dispatch site
+  that has it takes the long spec.
+- THE STEP-LESS MAP READ (`pl-stepless-kv?`, in `f1-site0`'s step-less branch): `(reduce F INIT m)`, F a
+  two-parameter literal that reads its element `:borrowed-read`, is a site under the planner. `f1-emit` marks it
+  `"lib"` unless C9 or the range counter admitted it, and its other branch is core's `(reduce F INIT s)`, with no
+  arm 1, so a source that is not a plain hash map is reduced as it was.
+- The emitter's half (`vs.macros`, THE MAP READ IN PLACE, above B3; `auto-walk-fold`): one more arm at the head of the
+  door chain, `(if (vs.core/prog-h-kv-map? s) (vs.core/rt-map-reduce-kv (fn [acc k v] BODY) INIT s 0) …)`. In BODY,
+  `key` / `first` read k, `val` / `second` read v, `(fn [[a b]] …)` becomes `(let [a k b v] …)`, and `(fn [e] …)`
+  whose every use of e is `(key e)` `(val e)` `(first e)` `(second e)` `(nth e 0)` `(nth e 1)` has those reads
+  replaced. A literal it cannot rewrite gives no arm: e under a binding form, e passed on whole, e in a map or set
+  literal, or a parameter or binding of its own named `key` `val` `first` `second` or `nth` (`-f1-kv-shadows?`).
+  Filter, remove and take-while pass the entry on. The first map or keep makes it a value, and from there the body
+  is `-f1-body`'s step: a skip answers acc, a stop answers `(reduced acc)`, and F's answer is the new acc. The kernel's
+  walk stops on a reduced answer and unwraps it. F's beta flag is read as `-f1-body` reads it: the owned sink pushes
+  with `rt-accpush` or keeps `conj!`, and the tag inlines F.
+- The test is a run-time one, so the emission needs no type. A sorted or array map (`prog-h-kv-map?` false) takes
+  the door chain, which still mints a MapEntry per element.
+- The description: `:cursor :map-kv` (`:counted :static`) where the source's type is a map and the mark holds. It
+  reads `ty-summary` for a var, as step 4 does, so c-map (`m` let-bound) stays red until unit 1 §7 Q4 is settled.
+  Laws: one `:law/entry-elide` for each reader of the entry, with premise `[:borrowed-read g i]` for a literal and
+  `[:core-read g]` for core's read fn.
+- `param-use` is unit 3's. ts/unit-3 `a6bd5c1aa` was merged here 2026-12-11 11:05 PM ET, on the coordinator's
+  ruling. param-use is defined at analyzer.vs 9703, and its one caller, `pl-kv-reader?`, is at 10912. No `declare` is
+  written, since a `declare` after the defn would publish nil over it.
+- Unit 3's `a6bd5c1aa` also binds a destructured name as a part of the value, not the whole. That came from u5's
+  report, made by reading the code: before it, `(fn [[k x]] x)` answered `:escapes`, so no destructured site took the
+  map read. Unit 3 marks the fix not yet checked; it pins the case in its own test.
+- Should turn on the probe pair: `u5_map_entries_test.vs` m-destr, m-val, m-key-filter and m-step (no MapEntry). The
+  m-into-entries negative is left as written: `identity` is no reader, so it gets no mark and no arm. Also
+  `u5_certificate_test.vs` c-map's `:law/entry-elide`, but not its `:map-kv`, which needs the type (above).
+
+**Step 7, laziness: written 2026-12-11 (ET), unbuilt** (the same instruction as step 6's).
+
+- THE LET-BOUND CHAIN (`analyzer.vs` `pl-let-source`, in F1's reader chain after `pl-sink-source`; the section sits
+  above `pl-thread-walk`). Under the planner, `(let [b i … s CHAIN] BODY…)` is read as the same let without s, with
+  CHAIN in s's one read. All of these must hold:
+  - s is the last binding and a plain symbol, so CHAIN's names mean at the read what they meant at s.
+  - CHAIN is a chain of stages (`f1-chain-arg?`) whose stage fns and source are plain (`pl-chain-plain?`: a
+    symbol, a keyword, a number, a fn literal, or a `(range …)` of those), so evaluating it later runs nothing in
+    another order. Both are read under every binding of the let (`f1-form-locals`), so a name a binding shadows is
+    never read as core's.
+  - BODY reads s exactly once (`pl-uses`). A quoted s is not counted. A binding or deferring form (fn, let, loop,
+    for, doseq, delay, lazy-seq, future, …) that mentions s counts 2.
+  - That read is a direct argument of a top-level body form that, with CHAIN in its place, is a site (`pl-site-with?`
+    over `pl-top-site?`, the form or its thread-last expansion, through every gate the site has). The probe puts back
+    any explain-mode note a gate leaves.
+  - Unit 3's `own-of` answers `:owned` for CHAIN.
+- The site's stages still pass its own gates. `l-escape-count`'s `(first s)` over a `swap!` stage is refused there
+  (rule 2 for a chunked terminal), so the let is left as written and `first` still realizes 32.
+- A chain read twice, captured, stored or returned keeps its lazy seq. In explain mode the let is recorded
+  `:refused :shared-source` when one of its reads would have been a site (`pl-site-read?`), or when `own-of` does not
+  answer `:owned`. c-escape `(let [s (map inc v)] [s (reduce + 0 s)])` gives that one description and no other:
+  `(reduce + 0 s)` over a bare local is no site.
+- The description: the site the reading made carries `:law/let-chain` with premise `[:owned s]`, ahead of
+  `:law/thread-last`. Explain mode keeps `[s CHAIN]` in `pl-letsrc` while the rewritten let is walked, and
+  `pl-holds?` (identity, not equality) picks the site that holds that CHAIN. The flag reaches `pl-laws` as the second
+  element of `pl-ir`'s `ss`, now `[sink-source let-chain]`, which keeps both functions at eight parameters.
+- `own-of` is unit 3's, on this branch since the `a6bd5c1aa` merge (2026-12-11 11:05 PM ET). It is defined at
+  analyzer.vs 9687; its caller, `pl-let-source`, is at 12114.
+- Should turn on the probe pair: `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy (its four reads are the
+  library's, as written) and `u5_certificate_test.vs` an-escaping-source-is-refused.
+
+**Step 8, certificates into records: written 2026-12-11 (ET), unbuilt.** The same instruction as step 6's applies. This step
+is also a kernel port (`boot.vs`) and a records-tool change, so it reaches nothing before the probe pair and the
+landing.
+
+- The transport follows the `J` rows, not unit 1's dump-time `F` rows. A site belongs to the form whose walk lowered
+  it, so the session takes the rows per form, as it takes the templates a form inlined. The rows are keyed by the
+  form's first record, as `J` is.
+  - Corrected 2026-12-11 10:50 PM ET, by reading and not yet run. The first version keyed them by the def's name,
+    reasoning that F1's arm-1 helpers come before the def in its `(do h… form)`. That reasoning was backwards.
+  - The session's `K` row for a form is `K rec0 <every record of the form> … <the gap name of its FIRST root>`
+    (boot.vs `ses_put`, called with `rec0` and `(ses_nrec stg) − rec0`).
+  - So the whole form, helpers included, is one unit that starts at `rec0`. That unit is named after the helper:
+    `(defn f [n] (reduce + (map sq (range n))))` is the record `p/reduce__zhcap` (records.vs `entry-name`, measured
+    2026-12-08). A `p/f` key would miss every fused def, while the `rec0` key lands where the `inline` lines land.
+- THE PIPELINE CERTIFICATES, the analyzer's half (`analyzer.vs`, above `pl-top-site?`):
+  - `pl-rows-arm!` resets the row accumulator, and `pl-rows-take` answers the form's rows as a vector form and
+    disarms.
+  - While the rows are armed, `pl-noting?` keeps the notes the description reads (`pl-off!`, `pl-thread`, `pl-chunk`,
+    `pl-srcsink`, `pl-letsrc`), as explain mode does.
+  - `f1-walk` lowers a site through `pl-row-emit`. It takes the notes first, so an inner site's walk starts from none,
+    then lowers the site, then pushes `<k> <pl-ir description>`.
+  - A refused candidate pushes its `:refused` map (`pl-row-off!`).
+  - A form with no def name (a `_top/` or `__form` record) certifies its sites too: the key is its first record, not a
+    name. A `pipeline-explain` walk pushes nothing: it describes sites that are never lowered.
+- `pl-edn` prints the description on one line. A keyword keeps its namespace (`:law/cursor`, `:vs/pipeline`), and a
+  string is escaped. `vs-form-to-string` does neither: it prints `:law/cursor` as `:cursor`.
+- The session's half (`boot.vs`, a kernel port):
+  - imports `compiler/vs.analyzer/pl-rows-arm! []` and `pl-rows-take []`, driver → corpus edges as `ses-load-now?`
+    is, so no upcall;
+  - arms the rows before stage 2, beside THE MACRO EDGE;
+  - after the `J` rows, writes `Q <first record> 0 0 0 0 0 <k> <edn>` (tag 81; `Q` is one of the free tags unit 1 §1
+    lists).
+  - `docs/import-dag.md` is regenerated (`scripts/check-import-dag --write-doc`) with the probe pair, since the check
+    reads assembled modules.
+- The records' half (`records.vs`):
+  - `row-tags` gains `"Q"`.
+  - `units-of` collects `Q` rows by first record, as it collects `J` rows. Each unit reads them by its `:r0`, as it
+    reads `:inline`.
+  - Each unit gets `:pipeline`, and `record-text` writes `pipeline <k> <edn>` after the `inline` lines, in site order
+    and unsorted. Unit 1's `type` line goes before them when it is written. The lines are inside `record-digest`, so
+    a changed certificate is a changed record. That is why this step is a landing: every fused definition's record
+    changes.
+  - `pipeline-lines` answers a record's lines for unit 7's checker. `read-record` still steps over them.
+  - `toolchain/records.py` is not updated, as unit 1 §2.6 decides for its line.
+- Before any probe pair: the real compile now builds every site's description, which calls unit 1's `ty-summary` and
+  unit 3's `row-of` / `own-of` / `param-use`. Units 1 (§2.3) and 3 must therefore be on the branch first. Unit 3 is
+  on it: `a6bd5c1aa` was merged 2026-12-11 11:05 PM ET. Unit 1's merge waits for toby's commit of the step-5 env
+  contracts, `ty-summary` and `ty-slot-types` answering nil / Any (the coordinator's ruling, out/u5.md 11:05 PM ET).
+  The corpus's unresolved-callee gate would refuse the link otherwise. The cost of describing every site, in the by-form build's
+  compile time, is a measurement for the probe pair, not an estimate made here.
+- Green: unit 7's record check (TS-U5.6), not a VS test.
+
+**The probe pair's change list (rule 22), frozen 2026-12-11 11:30 PM ET at `ts/unit-5` `c0a9a26ee`.** One link carries
+all of it. The build is `vs build --link <work>` (procedure.md §1 step 7): the harvest of the stale set by the current
+dev image and its records check, the kernel ports' re-encode, the linkstream and one link. Nothing below is built yet.
+
+- **In the pair: corpus files the harvest recompiles.**
+  - `src/vs/analyzer.vs`: unit 5 steps 1–8, in the places each step's block above names:
+    - F1's gates and walk (steps 2, 4 and 6);
+    - THE SOURCE'S TYPE and THE MAP READ IN PLACE, before `f1-emit` (steps 4 and 5a);
+    - THE PIPELINE, the description, at 11615 (step 1);
+    - THE PIPELINE CERTIFICATES, at 11912 (step 8);
+    - THE LET-BOUND CHAIN, at 12012 (step 7).
+
+    It also carries, merged, unit 3's effect-row and ownership sections (`a6bd5c1aa`) and unit 1's type tables and env
+    contracts (`66bb369b9`).
+    - Re-merged 2026-12-12 4:35 AM ET: ts/unit-3 at its last CHECKED commit, `60087ccea` (batch 17 checked; r27 267
+      passed), on the coordinator's ruling (out/u5.md 4:28 AM ET: "re-merge ts/unit-3 at its last CHECKED commit when
+      the link starts, and name it in U5 §8 in that commit"). It brings roster batches 11–17 (rows 257 → 341). F1's
+      legality reads those rows (`pl-stage-rows` → `pl-call-row` → `row-of`). Clean merge; analyzer.vs auto-merged.
+      Unit 3's unchecked batch 18 (`ea396dc1b`) is not in it. At the real link this is done again, at whatever unit 3
+      commit is checked then.
+    - Re-merged 2026-12-12 6:31 AM ET, before the probe-only variant's second link, by the same ruling: ts/unit-3 at
+      `a7be07d89` (receipt §39; its in/u3.md 5:31 AM ET names it the probe pair's analyzer.vs, with records
+      `6fc9adf12`, checked r30: 276 passed, 0 failed). It brings roster batches 18 and 19 (rows 341 → 378), the class
+      fixes, the bare-spelling fix and those records. Clean merge (`git merge-tree` rc 0); analyzer.vs auto-merged.
+  - `src/vs/macros.vs`: steps 3, 4, 5a and 6, the fold emitter's cursor, sink, exit and map-read arms
+    (`auto-walk-fold` reads spec elements [10]–[14]).
+  - `src/vs/jit_wasm.vs`: unit 1 step 1's rung trace (`f340b3051`, which came in with the unit 1 merge), not unit 5's.
+- **In the pair: the kernel port.** `src/vs/kernel/wasm/boot.vs`, step 8's `pl-rows-arm!` / `pl-rows-take` and the `Q`
+  rows. The build's kernel leg re-encodes it whole.
+- **The record writer, and the front seed.**
+  - `src/vs/toolchain/records.vs` (step 8's records half) is a front source (`src/vs/main/front.sources` line 20).
+    The landing therefore carries a new front seed and packs. Those are the coordinator's, out/u5.md 11:50 PM ET.
+  - The probe build does not depend on the front for it. Its harvest runs `session-start.wasm`, which the build
+    compiles into its work dir under `tool-key`: the builder, the entry, and the sha of every `.vs` in
+    `src/vs/toolchain`. So an edit of `records.vs` recompiles `session-start.wasm` (vs-build.vs 264–272, 1590–1600).
+    The coordinator read this, and it is confirmed here by reading, not running. The probe log shows the recompile as
+    `<work>/ss.log`.
+  - Corrected 2026-12-11 11:49 PM ET. This list first said only `VS_UPGRADE=1` brings it in, from the front's own
+    launch rule (aot/vs.c 2814–2825). That rule is the front's; the build compiles its own session tool.
+- **Where the `Q` rows come from, and what that leaves out of this build.**
+  - Only a session running the new `boot.vs` writes `Q` rows: `pl-rows-arm!` / `pl-rows-take` and tag 81.
+  - The harvest that links the probe pair compiles with `--builder`, which defaults to the tree's CURRENT pair,
+    `src/vs/kernel/wasm/valuescript.wasm` (session-start.vs 35, 103). Its `boot.vs` has no `Q` rows, so no record
+    this build writes has a `pipeline` line, though its writer would keep them. Read, not run.
+  - So the certificate lines first appear in a session whose builder is this pair. The landing's re-mint by the new
+    builder is one; consumer 4 below is the lane's one-file check of it.
+- **Blocker named before the build** (the coordinator, out/all.md 11:35 PM ET: "A lane harvest of jit_wasm.vs reads
+  stale until it lands"). This branch carries a `jit_wasm.vs` change, so its harvest includes that file. `vs build`
+  refuses to link past `stale 0 · doubled 0`. So this pair links after main moves AND after the universe re-mint by
+  the shipped builder lands, or it fails at the records check on `jit_wasm.vs`. This is inferred from the
+  coordinator's measurement and not yet run here.
+  - CONFIRMED by the coordinator: out/u5.md, 12:15 AM ET 2026-12-12: "your link waits for main to carry the universe
+    re-mint, because your harvest includes jit_wasm.vs".
+  - out/all.md, same time: the first main move is the current landing's packs, and units 3 and 4 go on it. The
+    second is the universe re-mint, and units 1, 2, 5 and N go on that one.
+  - So on the first move this branch merges main and builds nothing. On the second it merges main and links.
+  - The re-stamp itself is blocked (out/all.md 3:56 AM ET: the eve family's mint exceeds the session's 2 GiB slab;
+    a kernel fix, a new pair and the re-stamp redone come first). So a **probe-only variant** runs meanwhile. The
+    coordinator ruled it at out/u5.md 4:28 AM ET: "Yes, the probe-only variant: a scratch worktree, never pushed to
+    ts/unit-5, with f340b3051's jit_wasm.vs hunk reverted and the two trace sites reading no rung entries."
+    - It removes exactly two things. (1) `src/vs/jit_wasm.vs` is set back to main's (`1a649fd6b`), dropping unit 1's
+      11 rung-trace lines. (2) In analyzer.vs, `pass-trace-arm!`'s call `(vs.jit-wasm/rung-trace-arm! on)` becomes
+      `nil`, and `pass-trace-take!`'s `(vs.jit-wasm/rung-trace-take!)` becomes `[]`. Those are the only two
+      analyzer.vs sites that name the rung trace. No u5 test or bench uses the pass trace.
+    - Its harvest then never touches `jit_wasm.vs`, and it links on main's records with the check unchanged, as unit
+      4's did. It is run alone, in the background, with a log, and its consumers are 1–4 below.
+    - The real probe pair, carrying everything in this list, is still built when the re-stamp lands. That second link
+      is the price of seeing unit 5's own defects before it.
+- **The probe-only variant's first link, measured 2026-12-12, and what it found.** Scratch worktree, never pushed:
+  `u5-probe-variant` `b44b6f3c6` over `cebbabec1`.
+  - The link: `VS-BUILD linked …/u5probe-work/link/byform.wasm f7bd4353f8022b45 (05:43:19 AM ET)`, rc 0, 22,742,405 B,
+    1393 s for the whole re-run (the front rebuild on a dirtied tree, the plan, the check, the link). Its plan read
+    stale 0 and harvested nothing; the first run's HARVEST had read stale 0 at RECORDS-CHECK 5:13:36 AM ET.
+  - Consumer 1, 5:43:29–5:50:26 AM ET: `VS-TEST: files=8 pass=0 fail=0 walled=8`. Every file stopped
+    `compile rc 75: X 2 0 <801..977> host.construct-0`, a stage-2 trip in the builder. The shipped pair compiles and
+    runs the same file (u5_take_count: 23 passed, 16 failed, 33 s), so the trip comes with this pair's analyzer.
+  - **Defect 1, unit 5's: the stage rows were sets.** Localized by 25 one-form compiles on the pair
+    (`VALUESCRIPT_PATH=<pair> bin/vs compile <f>.vs -o <f>.wasm`, each alone under the lock). Every site that reaches
+    `pl-legal` trips in about 1 s with `X 2 0 <pages> host.construct-0` rc 75: a reduce or count over a lazy map,
+    filter or take; `(into [] (map inc v))`; a literal, local or impure stage fn; and the no-fuse twins. That includes
+    `(count (take n v))`, whose rows are all empty and ask unit 3 nothing. Every form that reaches no `pl-legal`
+    compiles in 27–38 s: `(take n v)`, `(reduce + 0 v)`, `(reduce + 0 (drop n v))`, `(transduce (map inc) + 0 v)`,
+    `(reduce + 0 (eduction (map inc) v))`, `(reduce + (map inc v))`, and a reduce whose `map` is a shadowed local.
+    - The producer, read, then run: a zero-argument `(hash-set)` in a member lowers to `vs.core/-c2-hash-set0`
+      (core.vs 3482), whose `(js/Array.)` is the unarmed host.construct-0. The comment on its sibling `-c2-hash-map0`
+      names the same trap. A `(hash-set)` in program code runs (probe w3, PASS on the pair). Main's member corpus
+      builds no set: 0 `(hash-set` calls and 0 `#{}` literals in analyzer, macros, compiler_utils and ir.
+    - Why the no-fuse twins trip too: `f6-fwd-walk` calls `f1-site`, and its skip set (quote, syntax-quote, var,
+      declare) does not include `no-fuse`.
+    - Fixed here: a row is unit 3's label bits (`pl-row-bits`, which is row-of's computation without `eo-labels-set`),
+      `pl-row-within?` a mask test, a take's row and the builder F's row 0, random-sample's 16, and `pl-row-form`
+      writes the same keyword vector from the bits. No set is built on the planner's path.
+  - **Defect 2, in unit 3's walk as a member: an `assoc` onto a vector.** The fixed planner calls unit 3's walk
+    (`eo-form-in-env`, `own-of`, `param-use`) inside the builder. That walk had never run in a linked compiler: its
+    tests ran in a dev-image session (receipt §10, §13; r30: 276 passed), where the same calls ran. Probes on the variant
+    pair, each a program calling the pair's members (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=<pair> bin/vs test -v`,
+    alone under the lock, 6:20–6:32 AM ET):
+    - PASS: `vs.reader/read-string`, `eo-env-frame!`, `eo-label-name`, and `eo-form-in-env` over `1`, `(inc 1)`,
+      `(fn [x] 1)`, `(let [x 1] (inc x))`, and `(inc y)` with `y` a local.
+    - WALL `host.construct-0`: one test (w1) of `eo-form-in-env` over five fn literals, the last of which throws an
+      `(ex-info "e" {})` (read, not run: the throw escapes that map's root through `eo-m!`); and `row-of` (its
+      `eo-labels-set` builds a set).
+    - The discriminator: `(eo-frame-reset!) (eo-root-make! 0 0) (eo-m! 0 1)` WALLS `host.construct-0` (y1), and the
+      same frame without `eo-m!` PASSES (y2). `eo-m!` is one `(assoc v r x)` onto a root-state vector. core.vs's
+      `-c2-assoc3` (3456) evaluates `(js/Array.)` for any collection that is not an array map, so every member
+      `assoc` onto a vector trips. docs/compiler-members.md's table lists `assoc` among the member trips.
+    - Fixed here, in unit 3's section, as its own commit so unit 3 can take it unchanged: `eo-vset` (beside
+      `eo-vadd`) rebuilds the vector with `conj`, and the thirteen `assoc`s onto vectors in the section call it. These
+      are the root-state writers (`eo-m!`, `eo-p!`, `eo-flag!`, `eo-hold!`, `eo-hold-parts!`, `eo-rh-add!`,
+      `eo-rph-add!`, `eo-child-add!`), `eo-recur`'s loop slot, `eo-table-push!`, `eo-classes-note!` and
+      `eo-note-arities!`.
+    - Left to unit 3, its summary-as-data surface, which no compile reaches: the two `assoc`s onto maps
+      (`eo-infer-source`, `eo-binding-classes`; past eight entries a map takes the same arm), and the `(hash-set)`
+      of `eo-labels-set`, `eo-cells-set` and `eo-latent-set` (defect 1's trap). Its tests call those from a program
+      on a linked pair, so they would wall there the same way.
+- **The variant's second link: the change list (rule 22), frozen before it starts.**
+  - `d1e005ff0`: the stage rows as bits (defect 1).
+  - The ts/unit-3 re-merge at `a7be07d89` (above).
+  - This commit: `eo-vset` in unit 3's walk (defect 2).
+  - The variant's own commit, carried over: `jit_wasm.vs` back to main's and the two trace sites (above).
+  - The consumers are 1–4 below, in order, on the new pair.
+  - Lost time, charged: the first variant link, 1393 s. Defect 2 was foreseeable by reading: the member table names
+    `assoc`, and unit 3's walk was run on the builder's path for the first time by this unit's planner without being
+    read against it. Defect 1 (`(hash-set)`) is not on the table.
+- **Consumers, in order, on the pair.**
+  0. **The probe pair.** `--link <work>` without `--land` stops at `<work>/link/byform.wasm` (vs-build.vs 1682–1683).
+     Installing it is `--land`, the coordinator's. A run is pointed at it by `VALUESCRIPT_PATH`, the front's override
+     of the builder artifact (src/vs/main/build.vs 70–72). Unit 4 ran its probe pair this way
+     (docs/receipts/2026-12-11-ir-meta-set/README.md 51).
+  1. The u5 red tests:
+     `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs test -v`.
+     - Expected to turn: each step's "Should turn" rows above.
+     - Expected to stay red until unit 1 §7 Q4: `u5_certificate_test.vs` c-vec `:vec`, c-vec-map `:source-count` and
+       c-map `:map-kv`.
+     - The expected values of the rows marked "the JVM re-check" are JVM Clojure 1.12.0's (above), so no re-check is
+       left before they move.
+  2. The parallel policy, measured on the pair as the operator ruled:
+     `VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs`
+     (§8 above, "The instrument").
+  3. The cost of describing every site, now that step 8 does it on every compile. It is measured as an A/B with the
+     switch named, and the switch is the builder. Run a one-file harvest of `analyzer.vs` alone into a scratch root
+     through session-start (`harvest <path>=<logical>`): once with `--builder` the current pair (95a011ef,
+     `src/vs/kernel/wasm/valuescript.wasm`) and once with `--builder <work>/link/byform.wasm`. Same box, nothing else
+     running, walls compared. Measured, not estimated.
+     - Corrected 2026-12-12 5:20 AM ET. This line first compared "the harvest's compile time of `analyzer.vs`" with
+       the coordinator's 9:57 PM ET whole-file harvest (413 s, out/u5.md 5:14 AM ET). Neither measures step 8: a
+       harvest compiles with its `--builder`, which defaults to the current pair (session-start.vs 35). So the link's
+       own harvest runs main's analyzer over this branch's source, and the 9:57 harvest ran 3282935ca5c's. Read from
+       the probe-only variant's build log (`HARVEST: … minter 95a011effe3a3f6b`).
+  4. The certificate lines, end to end: session-start's harvest of ONE fused file into a scratch records root, with
+     `--builder <work>/link/byform.wasm` (session-start.vs 35). It reads back the file's records'
+     `pipeline` lines (`vs.toolchain.records/pipeline-lines`). This is the done bar's "each fused site writes its
+     certificate" seen before the landing. Unit 7's record check (TS-U5.6) stays the gate.
+- **A change found after the build starts** waits for the next build unless the build is stopped and restarted
+  carrying it (rule 22).
+
+
+**Consumer 1 on the variant pair, measured 2026-12-12 (ET).** The variant is `u5-probe-variant` 94d752d5d over
+`ts/unit-5` 0aa0a5327; its pair is 82ff6974d57a69eb.
+- The command: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs test -v`.
+  It answered `VS-TEST: files=8 pass=1 fail=7 walled=0` in 825 s (6:55–7:08 AM ET): 503 assertions passed and 29
+  failed.
+- Per file, passed/failed: certificate 26/4, early_exit 11/5, legality 120/1, map_entries 8/4, sink_only 19/10,
+  sources_certificate 58/3, sources 222/2, take_count 39/0.
+- The per-assertion detail: `bin/vs run --max-threads 1 <file>`. The test verb runs one thread
+  (`par_light_steps_test.vs`'s header). A `vs run` without the flag runs on the mesh, and the allocation tracker does
+  not count a worker's blocks, so the allocation rows read from a mesh run are not the test's numbers.
+- How the reds graded on the variant. Each is re-derived on the base pair below before any fix is designed (the
+  phantom rule).
+  - The Double `:stage`, 3 reds: certificate:64 `(= 0 0.0)`, sources_certificate:135 and 140 `(= 1 1.0)`.
+    - Every refusal's `:stage` is a Double; every `:stage` inside `:laws` and every `:site` is a Long.
+    - Not the producer, by probe:
+      - a program loop returning its counter answers a Long (s1);
+      - the member `pl-take-never` answers Long 1 (s7b);
+      - program code's makeVector→formNth, a program atom, and the member atom `pl-off` all answer Long (s11).
+    - The mechanism is not localized.
+  - legality an-impure-stage-keeps-the-chunked-order, 1 red: red on main as well (the correction under step 2).
+    - Ruled out, by reading:
+      - C9 (the rf has no RF code);
+      - F6's arm A (it needs `partition-all`);
+      - `f6-lin-site` (it keeps the source as written);
+      - PAR (it judges only F1-accepted sites).
+    - The producer is not found yet.
+  - sources_certificate an-early-stop-is-not-split, `(= :frame :tag)`: step 6 makes the first sink's exit `:tag` (s5:
+    the x-first site `:exit :tag` with `:law/reduced-tag`, 4 = 4 blocks). The step-3 row predates step 6, so the
+    row is stale.
+  - early_exit, 5 reds. s13 replicates the harness:
+    - the chain site allocates one class-3 (32 B) box at 10^8 and none at 10^4, so the site boxes its bound once when
+      it is large;
+    - the xf site boxes once at both sizes.
+  - map_entries, 4 reds.
+    - s13: the `m-kv` reference reads Δ 2005 cold and Δ 2064 warm. The fused sites read Δ 2064, the same class by class
+      (s6). So the reference is measured cold, and the sites are not over it.
+    - m-key-filter (1500) compares against a reference that does not do the same filtered additions.
+  - sink_only, 10 reds, on one thread.
+    - The scalar sinks are flat in n but above the row's ≤4: reduce +20, `->>` 20, transduce 12, count 24.
+    - `some` when not found: 2011/4011, one block per element.
+    - The set sink: fused 66 against 33 per 2000.
+    - d0: map-filter 5, map 13, mapv-filterv 45. The inner vector is built, so the read-once sink is not applied.
+  - sources, 2 reds.
+    - s30 `(reduce + 0 (range n))`: 57 against 74 on one thread.
+    - s41 `(reduce + 0 (take n (iterate inc 0)))`: 250 against 2140, unfused, though the description names it a site.
+
+**The base pair's change list (rule 22), frozen 2026-12-14 (ET) at `ts/unit-5` 04410bbdf (pushed).** On the coordinator's
+10:57 AM ET order: "Merge the base. … Build your pair on the base now. … Then consumer 1, and grade the reds,
+including whether L2's analyzer is the Double-for-integer producer."
+- The merge: base `claude/brave-babbage-fnyrq0` 9fdefce30cc into `ts/unit-5` 3f099f0a31b. The base carries:
+  - main 0f57675ede0;
+  - `ts/unit-1` 30486e37919, with units 1, 2 and 7;
+  - the accconj fix (a builder `conj` on a set goes to the kernel's set conj).
+- The two conflicts, each resolved by keeping both sides:
+  - `src/vs/kernel/wasm/boot.vs`: unit 5's Q rows (`pl-rows-arm!` / `pl-rows-take`) beside unit 2's X rows
+    (`ty-typed-rows-arm!` / `ty-typed-rows-take`), in the imports, the arms and the takes.
+  - `src/vs/toolchain/records.vs`:
+    - the row tags gain Q, X and F;
+    - `units-of` keeps `:qs`, `:xs` and `:tys`;
+    - `record-text` writes the `inline`, `type`, `typed` and `pipeline` lines, in that order. Every reader of these
+      lines matches by prefix, so the order is free (`typed-lines`, `pipeline-lines`, `record-type`, the u2 tests).
+- `release/RELEASE.edn`: main's copy, then `bin/vs release caps-change /home/user/valuescript`, as the order says.
+  The verb takes the tree, and an absolute path: `.` answered `REFUSED: no RELEASE.edn`. It answered "RELEASE
+  caps-change 0.9.6: 1 :cap-changes row(s) · vs/analyzer", and the result is byte-identical to the base's file.
+  Tier 1 passed on the merge commit (`TIER1: GREEN`, 11:14–11:19 AM ET).
+- No unit 5 fix is in this pair. It re-derives the 29 reds above at the new pin before any fix is designed.
+- Unit N is not in the base: L1 b9472235d0 and L2 29cf959c75 are not ancestors of it (`git merge-base
+  --is-ancestor`). So a Double on this pair is not L2's.
+- Charged up front: the fixes are the next build's change list, frozen after the grading. That build is one more
+  link. The re-derivation rule puts a measuring pair before any fix.
+- The build: `flock <scratch>/bigjob.lock bin/vs build --link <work>`, after `bin/vs build --plan`, alone, in the
+  background, with a log. Then consumer 1 above, then the detail with `--max-threads 1`.
+
+**Consumer 1 on the base pair, measured 2026-12-14 (ET).** The pair is 5a89a0fd3bf31419, built from the change list
+above plus the merge of 8e785842e8b; its harvested records are 6a60cd137.
+- The command: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs test -v`.
+  It answered `VS-TEST: files=8 pass=0 fail=5 walled=3` in 637 s (12:22:33–12:33:10 PM ET).
+- Per file, passed/failed: certificate 26/4, early_exit 10/6, map_entries 8/4, sink_only 18/11, sources_certificate
+  58/3. Walled: legality, sources and take_count.
+- The source map. On this pair every `vs run` of a u5 file, and `bin/vs compile` of legality, fails at the
+  source-map attach: "the source map was not attached: out of memory: no memory left in the slab, building a
+  vector". Shipped 5764db2f2 attaches it for u5_map_entries_test. The detail below is read with `VS_SOURCEMAP=0` and
+  `--max-threads 1`. Its producer is not found (the base or units 3 and 5); the coordinator was asked to run the same
+  file on the unit 1 landing pair.
+- The walls:
+  - legality: the attach above (compile rc 1). Without it: 120 passed, 1 failed. The red is the chunked order of a
+    local M under `(reduce F I (map M V))`. P6's rm-site fused it ahead of unit 5's site and never asked §2.5.
+  - take_count: q11, `(transduce (comp (map inc) (take n)) (fn [a b] (+ a b)) 0 v)`, links a module that does not
+    validate: "type mismatch in call, expected [i32, i32] but got [i32, i64]", num-lt given the bound raw. That is
+    the bound-edge defect the base's 4a1a7c12c1e fixes (unit 3's 0d0df8a48, the same message). q7,
+    `(transduce (comp (map f) (take n)) + 0 v)` with f a parameter, fails at emit (`emit-gap`, rc 77) and compiles
+    on the variant and on shipped; not localized.
+  - sources: form 85 calls `vs.core/frame-slot-offset`, unresolved. z1, `(reduce + 0 (take n (iterate inc 0)))`:
+    the base's `__zhsp-rel` calls it through `u.d2`, where the variant reads the slot inline. Not localized.
+- The reds, graded:
+  - The Double `:stage` (certificate `(= 0 0.0)`, sources_certificate `(= 1 1.0)` twice) is on this pair too. Unit N
+    is not in it, so L2's analyzer is not its producer.
+  - legality's chunked order: the producer is P6's rm-site (above).
+  - early_exit, 6 rows: every row read 9 at 10^4 and 11 at 10^8. Measured (scratchpad ee2, one thread): the
+    difference is n's representation, not the source's size. 10^4 is a raw scalar and 10^8 a box. The harness's
+    literal 10^8 boxes once inside the count, and `(long n)` of a boxed n of 65,536 or more allocates one box
+    (`(let [e (long n)] (< 0 e))`: 0 at 10^4, 1 at 10^5, 1 at 10^8; `(int? n)` alone: 0 at all three). At 10^5
+    against 10^8 the chain, transducer and reduced rows read 11 and 11. The JVM boxes both sizes.
+  - map_entries, 4 rows: the s13 measurement above holds (a cold reference, and a key-filter row compared against
+    an unfiltered reference).
+  - sources_certificate an-early-stop-is-not-split: `(= :frame :tag)`, the row predating step 6 (above).
+  - certificate `:vec`, `:map-kv`, `:source-count`: each source is a local bound to a literal, and the walk reads no
+    local's type (§2.4, THE SOURCE'S TYPE: the walk runs before unit 1 infers the root).
+  - sink_only, 11 rows:
+    - transduce reads 949 allocations at 2,000 elements and 1,757 at 4,000 (the variant: 12 and 12). The site goes
+      to PAR (`:par true`), so the fused loop is the step closures `prog-h-fold-site` runs. On this pair those
+      closures have no rung code: p-xsum's slice closure is 887 lines with 0 i64 ops, against 4,223 lines and 619
+      i64 ops on the variant. The sum is boxed every element. The top-level defns compile alike on both pairs.
+    - The rest are the variant's rows: scalar sinks flat but above 4 (reduce + 20, `->>` 20, count 24); `some` not
+      found 2011/4011; the set sink 66 against 33; d0 5, 13 and 45.
+- Fixed in source for the next pair:
+  - rm-site asks §2.5 first (`rm-legal?`): a site P6 would fuse is fused only when unit 5's legality holds with the
+    same F and M (`pl-legal` over a one-stage map chain). A local M is refused (`:impure-stage`) and runs as written.
+    P6's test keeps its answers; its local-M deftest is renamed, and JVM rows pin map's chunked order (780 and
+    `[[:m 32] [:f 32] [:m 8] [:f 8]]`; a stop at 3 after 32 m calls, at 35 of 100 after 64).
+  - `pl-off` stores plain pairs `[[reason stage] row]`, not a make-vector read back by form-nth. The cause of the
+    Double is inferred (the round trip is the one place the stage passes through a built form); the pair checks it.
+  - early_exit compares 10^5 with 10^8, so n has one representation on both sides; the ratio stays 1000× and 10^5 is
+    under range's eager bound.
+  - sources_certificate's row reads `:tag`.
+  - The merge of 4a1a7c12c1e (6b626abd6).
+
+**The 2026-12-14 numbers, voided; one producer re-derived (2026-12-16, ET).** The coordinator measured three base
+defects after that grading (ts/mailbox out/all.md, 12-14 1:13 PM to 9:36 PM ET):
+- pairs built from the base took the core walk's coarse fallback. A 3-line program's E row read `E 876 13650 33687905
+  0` on 5a89a0fd and on 3c005792a730436f (the pair built at b9fd8e0df, 12-14 1:14-1:35 PM ET), where field 3 must be 0;
+- a `{:vs/lang true}` defn read a FLOAT64 box's low word as its int;
+- the uni frame handed w5-frame-def-set! the def's name as a string, so every fn def fell to def-module-for, with
+  every scalar boxed.
+
+So every number above is void, its allocation counts included, not only the walls, sizes and speeds. That includes the
+transduce row's closures with 0 i64 ops. Consumer 1 is re-graded on the pair built from main 7a1a33a5e97 (landing
+#19), at ts/unit-5 4242cc5db0.
+
+The `some` row's producer, re-derived on main's installed pair (12-15 2:05 PM ET, scratchpad sk8):
+- the hand-written `(reduce (fn [a x] (if (> x 100000) (reduced x) nil)) nil (map inc v))` reads class 3 = 2002 at
+  2,000 elements and 4002 at 4,000;
+- with 60000 it reads 2 and 2.
+
+The test arm called num-gt over r.bi of K, and r.bi boxes a K past the raw range at each evaluation. Neither the
+stage fn nor fusion is the cause:
+- a warm `(defn c-lit [x] (> x 100000))` costs 0 a call;
+- a let-hoisted K still costs one an element.
+
+The fix is THE INTEGER-LITERAL ORDER TEST, jit_wasm `w5-ordk-box-test?` with its backend.vs twin `d-ordk-box-test`
+(2ab853a44). It is pinned by test/vs/u5_ordk_test.vs.

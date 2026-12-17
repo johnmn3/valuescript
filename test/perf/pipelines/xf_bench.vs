@@ -8,6 +8,11 @@
 ;; System/nanoTime, and the vs.memstat lap over the call: bytes allocated, bytes freed by the lap, kept = alloc - freed,
 ;; slab pages after. One call of a fn per row, so L24's scope per fn body applies.
 ;;
+;; RE-MEASURED 2026-12-11 5:49-6:00 PM ET on the shipped pair of main 118cc688a50 (`bin/vs run`, 4 cores), with the
+;; sink-alone rows added for type-system unit 5: the rows are docs/receipts/2026-12-11-type-system-phase0/README.md §7
+;; and u5-step0-rows.txt, the bar and the expected delta per row docs/type-system/U5-fused-pipelines.md §5.1. The block
+;; below is the 2026-11-05 measurement the transducers doc cites; it is history, not this pair's numbers.
+;;
 ;; MEASURED 2026-11-05 2:01-2:04 PM ET, pair e000a1ff8 (builder d96a5aa51e72963b / core d05c7d289148e479), wasmtime
 ;; 45.0.1, 4 cores, 15 GB, no mesh host; compile 8.9 s warm:
 ;;   SIZE 10000
@@ -109,9 +114,27 @@
 (defn v-iterate-take-xf [n] (transduce (take n) + 0 (iterate inc 0)))
 (defn v-iterate-take-lazy [n] (reduce + 0 (take n (iterate inc 0))))
 
+;; THE SINK ALONE (type-system unit 5's bar for a vector sink, docs/type-system/U5-fused-pipelines.md §2.6 and §5):
+;; into-xf's outputs — (inc i) for each even i below n — pushed into one builder and sealed once. No source carrier, no
+;; stage, no reducing fn: what a fused (into [] xf xs) may allocate, and `loop` + this is what it may take.
+;; `sink-alone` grows its builder; `sink-alone-sized` is given the output count up front (what a pipeline whose stages
+;; keep the count is given: :prealloc :source-count).
+(defn v-sink-alone [n]
+  (loop [i 0 b (vs.core/rt-accnew)]
+    (if (< i n)
+      (recur (inc i) (if (even? i) (vs.core/rt-accpush b (inc i)) b))
+      (count (vs.core/rt-accvec b)))))
+(defn v-sink-alone-sized [n]
+  (loop [i 0 b (vs.core/rt-acc-sized (quot (inc n) 2))]
+    (if (< i n)
+      (recur (inc i) (if (even? i) (vs.core/rt-accpush b (inc i)) b))
+      (count (vs.core/rt-accvec b)))))
+
 (defn run-size [n]
   (println (str "SIZE " n))
   (measure "loop" n v-loop)
+  (measure "sink-alone" n v-sink-alone)
+  (measure "sink-alone-sized" n v-sink-alone-sized)
   (measure "transduce" n v-transduce)
   (measure "into-xf" n v-into-xf)
   (measure "filterv-mapv" n v-filterv-mapv)

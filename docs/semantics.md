@@ -710,6 +710,14 @@ dispatch decision is the quoted form's metadata: `:vs/dispatch` ∈ `#{:parallel
 and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a seed under
 the cost gate, a stateful transducer with no split-merge recipe — or nil.
 
+**`pipeline-explain`** answers, quoted and without evaluating its form, the vector of the pipeline descriptions of
+every site the fused fold's walk finds in the form, in walk order: one map a site — `:vs/pipeline 1`, `:site`, `:ctx`,
+`:source` (its form, its `:cursor` and whether it is `:counted`), `:stages`, `:sink`, `:exit`, `:legal` and `:laws`,
+the rewrites applied in order — or, for a candidate a gate refused, `{:vs/pipeline 1 :site k :refused <reason> :form
+…}`. The description says what the walk lowers the site to at that position and nothing it does not do. Where no walk
+reaches the form (a compiler namespace, `VS_F1=0`, `VS_PIPE=0`, an `is`, a user macro's argument) it answers
+`[{:vs/pipeline 1 :refused :not-walked}]`. The keys are `docs/type-system/U5-fused-pipelines.md` §2.2 and §2.8.
+
 **`fold` and the fold engine.** `fold` is the parallel fold over a splittable source, with Eve's three arities:
 `(fold reducef coll)`, `(fold combinef reducef coll)`, `(fold n combinef reducef coll)` — `n` elements per slice,
 or the measured chunk size `K = max(117, ⌈N/W⌉)` (the floor is Eve's ten-times rule, measured: a slice's work is at
