@@ -582,11 +582,14 @@
 (deftest scope-builder-seeded
   (let [row (axioms/row "scope/builder" ["any"])
         zero (nth [0] 0)]
-    (doseq [v (map mk [0 5 33 1100 3000])]
+    ;; past 65,535 items the copy boxes its index (core.vs prog-h-cat, rt-seqat): MEASURED on pmt9 (st12), 37,709
+    ;; blocks at 100,000 items, over the row before (5 + 13s/80: 16,255), which is corrected, not this pin
+    (doseq [v (map mk [0 5 33 1100 3000 100000])]
       (let [m (pin/measure (fn [] (grow-from v zero)))
             x (- (:blocks m) (:blocks (axioms/row "scope/carry" [])))]
         (is (within? row x (count v)) (str (count v) " items seeded: " (pr-str (dissoc m :value))))
-        (is (= 1 (class-of m 3)) (str (count v) " items seeded: the builder's handle, class 3"))))))
+        (is (= (+ 1 (max 0 (- (count v) 65535))) (class-of m 3))
+            (str (count v) " items seeded: the builder's handle, class 3, and a box of each index past 65,535"))))))
 
 (defn let-unused [] (let [a []] 5))
 
@@ -675,6 +678,82 @@
     (is (<= m (+ e w)) (str m))
     (is (pos? m) "a call spends σ: the measurement sees it")))
 
+;; ── the vec-assoc and char-scan unit (U7 §2.8): the type predicates a stated kind decides, the vector builder's write
+;; door, THE TEXT CURSOR's reads. MEASURED first on pmt9 (b557bbcbbca3e1eb), .work/st st9-st11, 2026-12-17 1:15-1:55 AM ET
+(defn v-vq [v] (if (vector? v) 1 2))
+(defn v-mq [s] (if (vs.core/rt-map? s) 1 2))
+(deftest vector-pred
+  (let [row (axioms/row "vector?" ["any"])]
+    (is (= ["vector"] (:true-of row)))
+    (doseq [v [[] [7 8] (mk 3) (mk 1000) (mk 40000)]]
+      (let [x (pin/marginal (fn [] (v-vq v)))]
+        (is (under? row x) (str (count v) " items: " (pr-str x)))
+        (is (= 1 (v-vq v)) (str (count v) " items: a vector of the kind is a vector?"))))
+    (doseq [y [{:a 1} "text" nil 5]]
+      (is (under? row (pin/marginal (fn [] (v-vq y)))) (pr-str y)))))
+(def ptexts [(apply str (repeat 1000 "a")) (apply str (repeat 1000 "\u00e9")) (apply str (repeat 500 "\uD83D\uDE00")) "" (apply str (repeat 70000 "x"))])
+(deftest rt-map-pred
+  (let [row (axioms/row "rt-map?" ["any"])]
+    (is (= ["text"] (:false-of row)))
+    (doseq [s ptexts]
+      (is (under? row (pin/marginal (fn [] (v-mq s)))) (str (count s) " chars"))
+      (is (= 2 (v-mq s)) (str (count s) " chars: a text is no map")))))
+;; vec-assoc's transient arm: (assoc v k x) in a loop over a vector, ZH's builder and its write door
+(defn va-loop [v n] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
+(defn va-big-loop [v n] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) (+ 100000 i))) (count v))))
+(defn va-dbl-loop [v n] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) (+ 0.5 i))) (count v))))
+(defn va-far-loop [v n] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (+ 65536 (rem i 1000)) i)) (count v))))
+(defn va-push-loop [v n] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v i i)) (count v))))
+(deftest assoc-vector-raw
+  (let [row (axioms/row "assoc!-vector" ["any" "raw" "raw"]) v (mk 1000) w (mk 70000) e (mk 0)]
+    (doseq [[nm f] [["below" (fn [j] (va-loop v j))] ["a value past 65,535" (fn [j] (va-big-loop v j))]
+                    ["a double" (fn [j] (va-dbl-loop v j))] ["an index past 65,535" (fn [j] (va-far-loop w j))]
+                    ["a push a trip" (fn [j] (va-push-loop e j))]]
+            n [1000 20000]]
+      (let [d (alloc-more f n)]
+        (is (<= (:blocks d) (* n (:blocks row))) (str nm ", " n " more trips: " (pr-str d)))))))
+(defn v-tab [s] (if (< 0 (vs.core/num-long (vs.core/rt-text-ascii-base s))) 1 2))
+(deftest text-ascii-base
+  (let [row (axioms/row "text-ascii-base" ["any"])]
+    (doseq [s ptexts]
+      (is (under? row (pin/marginal (fn [] (v-tab s)))) (str (count s) " chars")))))
+(defn v-miss [s i] (vs.core/prog-h-text-miss! s i))
+(deftest text-miss
+  (doseq [[s i] [["abc" 5] ["abc" 1] ["" 0] [(apply str (repeat 1000 "a")) 1000]]]
+    (is (= :thrown (try (v-miss s i) (catch :default e :thrown))) (str (count s) " chars at " i ": it returns on no path"))))
+(defn v-cc [c] (if (< 0 (vs.core/num-long (vs.core/rt-ch-code c))) 1 2))
+(deftest ch-code
+  (let [row (axioms/row "ch-code" ["any"])]
+    (doseq [c [\a \u00e9 (nth (nth ptexts 2) 0) (nth (nth ptexts 2) 1)]]
+      (is (under? row (pin/marginal (fn [] (v-cc c)))) (pr-str c)))))
+(defn long-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a (vs.core/num-long (rem i 1000)))) (< a 0))))
+(defn int-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (vs.core/num-int? (rem i 1000)) (inc a) a)) (< a 0))))
+(defn eq-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (= (rem i 7) 3) (inc a) a)) (< a 0))))
+;; the scoreboard's char-scan: over an ASCII text THE TEXT CURSOR's arm (u8, long, int?, =), over any other its nth arm
+(defn cs-loop [s n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
+(deftest long-raw (raw-pin (axioms/row "long" ["raw"]) long-loop) (raw-pin (axioms/row "long" ["raw"]) (fn [n] (cs-loop (nth ptexts 0) n))))
+(deftest int-raw (raw-pin (axioms/row "int?" ["raw"]) int-loop) (raw-pin (axioms/row "int?" ["raw"]) (fn [n] (cs-loop (nth ptexts 0) n))))
+(deftest u8-raw (raw-pin (axioms/row "u8" ["raw"]) (fn [n] (cs-loop (nth ptexts 0) n))))
+(deftest eq-raw
+  (let [row (axioms/row "=" ["raw" "raw"])]
+    (raw-pin row eq-loop)
+    (raw-pin row (fn [n] (cs-loop (nth ptexts 0) n)))))
+(defn v-nt [s i] (sink (nth s i)))
+(deftest nth-text-box
+  (let [row (axioms/row "nth-text" ["any" "box"]) rr (axioms/row "rem" ["box" "box"]) er (axioms/row "=" ["raw" "raw"])]
+    (doseq [s (take 3 ptexts) i [0 1 999]]
+      (is (under? row (pin/marginal (fn [] (v-nt s i)))) (str (count s) " chars at " i)))
+    (doseq [s (take 3 ptexts) n [1000 20000]]
+      (let [d (alloc-more (fn [j] (cs-loop s j)) n)]
+        (is (<= (:blocks d) (* n (+ (:blocks row) (:blocks rr) (:blocks er)))) (str (count s) " chars, " n " more trips: " (pr-str d)))))))
+;; the nth door at the call over a text, its index a rem bound first and held raw (analyzer.vs gd-nth-form)
+(defn ntr-loop [s n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a (vs.core/num-long (vs.core/rt-ch-code (nth s (rem i 1000)))))) (< a 0))))
+(deftest nth-text-raw
+  (let [row (axioms/row "nth-text" ["any" "raw"]) cr (axioms/row "ch-code" ["any"])]
+    (doseq [s (take 3 ptexts) n [1000 20000]]
+      (let [d (alloc-more (fn [j] (ntr-loop s j)) n)]
+        (is (<= (:blocks d) (* n (+ (:blocks row) (:blocks cr)))) (str (count s) " chars, " n " more trips: " (pr-str d)))))))
+
 ;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
 (def pinned
   ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
@@ -686,7 +765,9 @@
    "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
    "sigma-node" "sigma-entry"
    "get-map-kw" "get-map-int" "nth-vector" "deref-atom" "aget-longs" "aset-longs"
-   "reset-atom" "vector-two-any" "vector-two-raw" "map-two-any" "map-two-raw"])
+   "reset-atom" "vector-two-any" "vector-two-raw" "map-two-any" "map-two-raw"
+   "vector-pred" "rt-map-pred" "assoc-vector-raw" "text-ascii-base" "text-miss" "ch-code" "long-raw" "int-raw" "u8-raw"
+   "eq-raw" "nth-text-box" "nth-text-raw"])
 
 ;; the table's id is taken over every row's text, which vs.cost.axioms escapes and refuses outside printable ASCII, and
 ;; a pair whose table does not escape refuses every certificate it writes (MEASURED 2026-12-16, probe pair pmt7: an em

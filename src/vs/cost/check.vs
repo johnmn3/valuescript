@@ -17,16 +17,14 @@
 ;; ── exact arithmetic ────────────────────────────────────────────────────────────────────────────────────────────
 (def ^:private cap 2147483647)
 
-(defn- stop [why m] (throw (ex-info (str "vs.cost.check: " (name why)) {::stop (assoc m :why why)})))
-(defn- gcd [a b] (if (= 0 b) a (recur b (rem a b))))
+(defn- stop [why m] (throw (ex-info (str "vs.cost.check: " (name why)) {::stop (assoc m :why why)})))  (defn- gcd [a b] (if (= 0 b) a (recur b (rem a b))))
 (defn rat [n d]                                 ;; n/d in lowest terms, for 0 <= n and 0 < d; refused past the cap
   (let [g (gcd n d) n (quot n g) d (quot d g)] (if (or (> n cap) (> d cap)) (stop :overflow {:num n :den d}) [n d])))
 (defn r+ [[a b] [c d]] (rat (+ (* a d) (* c b)) (* b d)))
 (defn r* [[a b] [c d]] (rat (* a c) (* b d)))  (defn r<= [[a b] [c d]] (<= (* a d) (* c b)))
 
 ;; a linear form c0 + Σ cv·|v|: {:const r :coef {name r}}, no zero coefficient kept
-(defn lf [c m] {:const c :coef (into {} (remove (fn [[_ v]] (= 0 (first v))) m))})
-(def zero (lf [0 1] {}))
+(defn lf [c m] {:const c :coef (into {} (remove (fn [[_ v]] (= 0 (first v))) m))})  (def zero (lf [0 1] {}))
 (defn lf+ [x y] (lf (r+ (:const x) (:const y)) (merge-with r+ (:coef x) (:coef y))))
 (defn lf* [r x] (lf (r* r (:const x)) (into {} (map (fn [[k v]] [k (r* r v)]) (:coef x)))))
 (defn lf<= [x y]                                ;; x <= y term by term
@@ -91,7 +89,7 @@
        (let [[_ k a b] n c (count n)]
          (case k
            :var (and (= 3 c) (string? a))
-           :const (and (= 3 c) (or (nil? a) (#{:other :kw} a) (integer? a)))
+           :const (and (= 3 c) (or (nil? a) (#{:other :kw :true :false} a) (integer? a)))
            :let (and (= 5 c) (string? a))
            :if (= 5 c)
            :op (and (<= 4 c) (string? a) (vector? b) (= (count b) (- c 4)) (every? #{"raw" "box" "any"} b))
@@ -213,6 +211,10 @@
                       (when (some (fn [m] (heap? ctx m)) (leaves n)) [(ax "scope/keep" [])]))
         nil))))
 
+(defn- kind [c [_ k a _ x]]
+  (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
+(defn- tv [c [_ k a b d]] (case k :const (#{:true :false} a) :if ({:true (tv c b) :false (tv c d)} (tv c a)) :op (let [r (axioms/row a b) y (kind c d)] (cond (some #{y} (:true-of r)) :true (some #{y} (:false-of r)) :false)) nil))   ;; a test's value its receiver's stated kind decides (a row's :true-of, :false-of), else nil
+(defn- arms [c [_ k a b d :as n]] (let [t (when (= :if k) (tv c a))] (remove (fn [m] (= m ({:true d :false b} t))) (kids n))))   ;; kids, less the arm a decided test never runs
 (defn- rows [ctx sh n]             ;; the constraints of n and everything under it, the children's first
   (let [[i k a b c] n
         params (:params ctx)
@@ -225,7 +227,7 @@
       :any [{:rule :R11 :node i}]
       :fn [(row :R10 [[:ax (axioms/row "fn" []) []]])]
       :let (concat (sub sh b) (sub (conj sh a) c) [(row :R3 (cs [b c]))])
-      :if (concat (sub sh a) (sub sh b) (sub sh c) [(row :R4 (cs [a b])) (row :R4 (cs [a c]))])
+      :if (let [xs (rest (arms ctx n))] (concat (mapcat (fn [m] (sub sh m)) (cons a xs)) (map (fn [m] (row :R4 (cs [a m]))) xs)))   ;; R4, an arm a decided test runs
       :recur (concat (mapcat (fn [x] (sub sh x)) (drop 2 n)) [(row :R6 (cs (drop 2 n)))])
       :op (let [xs (drop 4 n)]
             (concat (mapcat (fn [x] (sub sh x)) xs) [(row :R2 (into [[:ax (axioms/row a b) (sizes xs)]] (cs xs)))]))
@@ -299,7 +301,7 @@
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
       :let (kept ctx (assoc sh a (kept ctx sh all b)) all c)
       :loop (kept ctx (into sh (map (fn [[nm]] [nm (if (contains? (:raws ctx) nm) zero all)]) a)) all b)   ;; a raw local holds nothing
-      :if (let [x (kept ctx sh all b) y (kept ctx sh all c)] (when (and x y) (lf-max x y)))
+      :if (let [ks (map (fn [m] (kept ctx sh all m)) (rest (arms ctx n)))] (when (every? some? ks) (reduce lf-max ks)))
       :op (let [r (axioms/row a b)]
             (cond (or (nil? r) (nil? (:kept r))) all
                   (:holds r) (with (lf (q (:kept r)) {}) (drop 4 n))
@@ -337,8 +339,6 @@
 ;; (atom/map -> map), a vector or map literal — is re-derived against it, a row for that kind alone (:dom) takes no other receiver, a reset-atom only a value of its content's kind,
 ;; a row's :key is the class of its keys (kc; operands :at, else the second); a callee with a stated domain (`cost callee … dom`), a self call and a recur keep the kinds by position
 (defn- kc [[_ k a _ _ [_ yk y] :as x]] (cond (and (= :const k) (integer? a) (<= -2147483648 a 2147483647)) :int (and (= :op k) (= "rem" a) (= 6 (count x)) (= :const yk) (integer? y) (not= 0 y) (<= -2147483648 y 2147483648)) :int :else a))   ;; :int, 32 bits: a literal, a rem by one
-(defn- kind [c [_ k a _ x]]
-  (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
 (defn- dom-fails [c ns [_ _ self ps body]]
   (let [own (into {} (keep-indexed (fn [j p] (when-let [kd (get (:dom c) p)] [(str "$" j) kd])) ps))
         of? (fn [y of] (and y (or (= y of) (str/starts-with? y (str of "/")))))]
@@ -354,7 +354,7 @@
   (let [c (parse text)
         ns (nodes (:cir c))
         [_ _ self ps body] (:cir c)
-        ctx (facts {:params (set ps) :names ps :self self :bounds (:bounds c) :callees (:callees c)} ns body)
+        ctx (facts {:params (set ps) :names ps :self self :bounds (:bounds c) :callees (:callees c) :dom (:dom c)} ns body)
         _ (when (not= (:axioms c) (axioms/axioms-id)) (stop :axioms {:named (:axioms c) :table (axioms/axioms-id)}))
         bounded? (nil? (:none c))
         res (filter (fn [[name _]] (some #{name} (:resources c))) resources)   ;; `blocks`, then `c15`, `sigma` or both
@@ -375,7 +375,7 @@
                       :when (not (and b c1 (= b c1)))]
                   {:why :bound :resource name :bound b :lp c1}))))
         all (when bounded? (get (:bounds c) "blocks"))
-        k (when (pure? ctx ns)                       ;; S8: a body that stores (a row's :stores) keeps all it allocates; and the result's own box (S6)
+        k (when (pure? ctx (tree-seq (fn [m] (seq (arms ctx m))) (fn [m] (arms ctx m)) body))                       ;; S8: a body that stores (a row's :stores) keeps all it allocates; and the result's own box (S6)
             (try (some-> (if (some (fn [[_ k a b]] (:stores (when (= :op k) (axioms/row a b)))) ns) all (kept ctx {} all body)) (lf+ (if (seq (:boxed ctx)) one zero)) (capped all)) (catch :default _ nil)))
         bad (concat bad
                     (when (and (:kept c) (not (and k (lf<= k (:kept c))))) [{:why :bound :resource "kept" :bound (:kept c) :lp k}])

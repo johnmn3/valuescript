@@ -240,7 +240,7 @@ definition:
 | --- | --- | --- | --- | --- |
 | S1 keep | an `:op` whose row `:holds`; a `:call` of another definition, or a self call when the result may be heap; a `:loop` whose value may be heap | ½ block each: a closing scope's value is kept into the open one, the first in its frame, the next 26 in one keep block, then a block per 2,553, so k kept values make at most k/2 | `scope/keep`, [1 2] | `tally.vs:4126` `tally_scope_close` → `:3624` `tl_keep_in_owned`, `:3640`, `:3655`; freed at the toss, `:3964` |
 | S2 carry | a `:loop` that binds a held name | 1: the carry scope's keep block, freed at the exit | `scope/carry`, 1 | `jit_wasm.vs:12499` `w5-emit-loop-at2`, `:11819`; `tally.vs:3672` `tally_keep_set`, `:3267` |
-| S3 builder | a `:loop` binding of a held name seeded by `[]` or by a name | 4 seeded by `[]`; 5 + 13·\|s\|/80 by a name with s items | `scope/builder` [] and ["any"] | `analyzer.vs:12318` ZH/P9; `program_runtime.vs:20759` `accnew`, `:23786` `accvec`; `vec.vs:1713` |
+| S3 builder | a `:loop` binding of a held name seeded by `[]` or by a name | 4 seeded by `[]`; 5 + 32·\|s\|/31 by a name with s items | `scope/builder` [] and ["any"] | `analyzer.vs:12318` ZH/P9; `program_runtime.vs:20759` `accnew`, `:23786` `accvec`; `vec.vs:1713` |
 | S4 drop | a `:let` whose init is a `:call` or a `:fresh` op | 1: the sink its last-use drop runs in, freed | `scope/drop`, 1 | `analyzer.vs:23195` A1; `program_runtime.vs:30864`; `retire.vs:827` → `:785` → `:791` |
 | S5 supersede | each `:recur` argument that is an op whose row `:holds` | 1 a trip: the same sink | `scope/supersede`, 1 | `analyzer.vs:23203` A2; `program_runtime.vs:30867`; `retire.vs:835` |
 | S6 box | each boxed leaf, of a definition that is not raw-result | 3: the box the result holds and, for a long past 32 bits, a block for each word outside −1,024..65,535, freed (a double 2) | `scope/box`, 3 | `jit_wasm.vs:4874` `w5-emit-box-local`; `program_runtime.vs:21809` `cbox_i32`, `:21849` `box-f64`; `vs.core/rt-lng-bits`, `num-double` |
@@ -378,13 +378,15 @@ hold (§2.4a); `:answers "number"` or `"boolean"` marks an op whose result is a 
 whose result no one else holds (S4). (B)'s rows add four fields (§2.8): `:dom true` marks a row that holds only for a
 receiver of its `:of` kind, which the checker re-derives; `:key` names the class of the row's keys (`:kw`, a keyword
 literal of at most 62 B printed, or `:int`, an integer within 32 bits), read from the operands `:at` names, else the
-second; and `:stores true` marks an op that keeps its value past the call (S8). The table as built (63 rows: the 43
-below, (A)'s nine and (B)'s eleven, §2.8): `vector` (1 block), `conj` onto a
+second; and `:stores true` marks an op that keeps its value past the call (S8). The vec-assoc and char-scan unit adds
+two (§2.8): `:true-of` and `:false-of` list the kinds of operand on which a type predicate answers true, or false, so a
+test the domain decides costs only its arm. The table as built (75 rows: the 43 below, (A)'s nine, (B)'s eleven and
+the vec-assoc and char-scan unit's twelve, §2.8): `vector` (1 block), `conj` onto a
 vector with a raw, boxed or other element (10, 9, 9), `count` of a vector (0), `fn` (1), fourteen raw rows at 0
 (`< > <= >= + - * inc dec quot rem bit-and bit-or bit-xor`), the same fourteen ops in value position (§2.4b, rep
 `"box"`: the generic `num-*` row and what the emitter does around it, `+ - * quot rem` 7 blocks, `inc dec` 4,
 `bit-and bit-or bit-xor` 5, `< > <= >=` 6, the answer a cached BOOL box), the seven rows of S1–S6 (§2.4b):
-`scope/keep` ½, `scope/carry` 1, `scope/builder` 4 and 5 + 13·|s|/80, `scope/drop` 1, `scope/supersede` 1, `scope/box` 3, and σ's two
+`scope/keep` ½, `scope/carry` 1, `scope/builder` 4 and 5 + 32·|s|/31, `scope/drop` 1, `scope/supersede` 1, `scope/box` 3, and σ's two
 (`sigma/node`, `sigma/entry`, §3 step 9). Each row's
 bound is set from the code it describes (`vec.vs`'s path copy, the box rule past 65,535, the tally's keep blocks) and
 pinned by a measured test; no value is written here (rule 19). A row the pin exceeds fails its pin; the row is fixed,
@@ -786,7 +788,7 @@ above. A refusal names the domain: "does not prove its claim balanced for m a ma
   - Ruled (C, 11:23 PM ET): both rows stay unclaimed on this pair. The producer fix is the next unit's: the kernel door
     answers a declared field's nil itself (pm_get_door's record arm), and the domain names the record's type, whose
     fields the checker can read.
-- **vec-assoc and char-scan: the next unit** (C, 11:23 PM ET), its change list frozen here:
+- **vec-assoc and char-scan: the next unit** (C, 11:23 PM ET), its change list frozen here (written below):
   1. Boolean constants in the CIR (`[n :const :true]`, `[n :const :false]`), and a test the domain decides. Examples:
      `(vector? v)` on a vector; `rt-map?` on a text; `num-int?` on a raw operand. infer and check cost only the arm
      the test takes, and `pure?` and `kept` skip the other.
@@ -797,6 +799,71 @@ above. A refusal names the domain: "does not prove its claim balanced for m a ma
   3. char-scan's rows: `rt-text-ascii-base`, `rt-text-count`, `mmap/u8`, `num-int?` and `num-long` on a raw; the
      slow arm's `nth` of a text (a char block a non-ASCII char); `prog-h-text-miss!`'s throw.
   4. A pin for each row, then one probe pair.
+
+*The vec-assoc and char-scan unit, written 2026-12-17* (C, 1:38 AM ET: "Go ahead with vec-assoc and char-scan on the
+frozen list").
+- **A test the domain decides.**
+  - The CIR carries boolean constants, `[n :const :true]` and `[n :const :false]`.
+  - A row may list `:true-of` or `:false-of`: the kinds of operand on which its predicate answers true, or false.
+    `(vector? v)` is true of a vector; `(rt-map? s)` is false of a text.
+  - A test is decided (`tv`) when it is a boolean constant, an op whose row lists its operand's kind, or an `:if` of
+    decided tests. An `:if` over a decided test costs only the arm it takes (`arms`): the rows under it, R4,
+    `kept` and `pure?` read the live arms alone. `facts`, S8's `:stores` and `dom-fails` still read every node, the
+    dead arm's included, in infer and check alike.
+  - vs.cost.infer's `constraints` takes the domain as a fourth argument. vs.cost.pin passes the certificate's; the two
+    tests that call it pass nil.
+- **CIR in vs.cost.infer:**
+  - `true` and `false` literals;
+  - the type predicates `vector?` and `rt-map?` as ops;
+  - ZH's vector seed, a loop accumulator bound to a local of kind vector, and its write door read as `assoc!-vector`
+    at a raw index (`zh-vec?`). Any other receiver of the door is `:any "assoc!-receiver"`;
+  - THE TEXT CURSOR's reads over a text: `rt-text-ascii-base`, `rt-text-count` (as `count-text`),
+    `prog-h-text-miss!`, `rt-ch-code`, `num-long`, `num-int?` and `mmap/u8`, and `nth` of a text as `nth-text`;
+  - `num-equals` as `=` when both operands are numbers or chars (`num-or-char?`), else `:any`. A deftype's `=` runs
+    its own equiv, so it is never read as a number's.
+- **Rows** (twelve), each pinned in u7_axiom_pins_test:
+
+  | row | blocks | kept | note |
+  | --- | --- | --- | --- |
+  | `["vector?" ["any"]]` | 0 | 0 | `:true-of ["vector"]` |
+  | `["rt-map?" ["any"]]` | 0 | 0 | `:false-of ["text"]` |
+  | `["assoc!-vector" ["any" "raw" "raw"]]` | 8 | 5 | box-around 3 + 3, a push's doubling copy 1, the trie at the exit 1 |
+  | `["text-ascii-base" ["any"]]` | 1 | 1 | `:dom` text: the address of an ASCII text's bytes, a box past 65,535 |
+  | `["text-miss" ["any" "raw"]]` | 0 | 0 | `:dom` text: it returns on no path |
+  | `["ch-code" ["any"]]` | 1 | 1 | a char's code, a box past 65,535 |
+  | `["long" ["raw"]]`, `["int?" ["raw"]]`, `["u8" ["raw"]]` | 0 | 0 | the rung's own reads |
+  | `["=" ["raw" "raw"]]` | 6 | 0 | box-around for two operands; MEASURED 0 a trip |
+  | `["nth-text" ["any" "box"]]` | 2 | 2 | `:dom` text: a surrogate half's char, 2 blocks |
+  | `["nth-text" ["any" "raw"]]` | 5 | 2 | `:dom` text: the box row, and its index boxed for the door, 3 |
+
+- **Measured on pmt9** (`b557bbcbbca3e1eb`), allocations only, 2026-12-17 1:15 to 2:00 AM ET (.work/st st9 to st12):
+  - vec-assoc's transient and `persistent!` over a vector of v items: 44 blocks at 1,000 items, 77 at 2,000, 1,069 at
+    32,800 and 6,742 at 70,000. The same for small integer, large integer and double items.
+  - vec-assoc's writes, a trip: 0 for small integers, 1 for an item past 65,535 (its box), 2 for a double (one freed).
+    Pushes past the end free what they copy, beyond the final vector.
+  - char-scan over the board's ASCII text: 1 block in all, 0 a trip. Over a text of é: 857 for 1,000 trips (one
+    block an é). Over astral chars: 1,846 for 1,000 trips (two blocks a surrogate half).
+  - A cursor index outside the text throws, as `text-miss`'s row says.
+- **A row corrected: `scope/builder ["any"]`.** Its bound, 5 + 13·|s|/80 for a builder seeded by a vector of s items,
+  is exceeded past about 75,000 items. src/vs/core.vs:5116 prog-h-cat boxes its loop index for rt-seqat past 65,535,
+  so the transient's seeding allocates one class-3 block for each item past 65,535, whatever the items are. MEASURED on
+  pmt9 (st11, st12): 4,479 blocks at 70,000 items (4,466 of class 3), 37,709 at 100,000 (the old row: 16,255) and
+  140,935 at 200,000 (the old row: 32,505). The row is now 5 + 32·|s|/31. Its pin, `scope-builder-seeded`, reads
+  sizes up to 100,000 and counts the class-3 blocks past 65,535.
+- **How the frozen list landed.** The transient of a vector and its `persistent!` at the exit are S3's seeded builder,
+  `scope/builder ["any"]` (corrected above); the write door is `assoc!-vector`; the exit's count is `count` of a
+  vector. char-scan's items are the rows above; its slow arm's `nth` is `nth-text`.
+- **The fast check on pmt9** (`b557bbcbbca3e1eb`, 2026-12-17, done 2:05 AM ET) compiles renamed copies of the tree's
+  vs.cost.axioms, vs.cost.infer and vs.cost.check (75 rows read from source) and mirrors the analyzer's core:
+  - vec-assoc with `{v :vector}` proves balanced: `cost bound blocks 9 n:17/2 v:32/31`, kept 1. Its CIR's
+    `(vector? v)` test is decided true, and the arm that assoc's a non-vector (`:any "no-axiom assoc"`) is not costed;
+  - char-scan with `{s :text}` proves balanced: `cost bound blocks 5 n:15`, kept 1. Its slow arm's `(rt-map? s)` is
+    decided false, and the map arm (`:any "dom get"`, a call through `vs.interop/invoke`) is not costed;
+  - refused `:any`: vec-assoc with no domain and with `{v :map}`, char-scan with no domain;
+  - the eight earlier proofs and five earlier refusals read as before, and so do the tampered dom line and the
+    undomained refusal.
+- **u7_axiom_pins_test on pmt9, the 75 rows read from source** (a copy whose table is the tree's vs.cost.axioms):
+  passed 930 and failed 0, done 2:13 AM ET. No pin exceeds its row, so the rows go into the pair as written.
 
 ### 2.9 Where it runs
 

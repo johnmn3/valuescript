@@ -549,6 +549,39 @@
 (defn- row-at [ctx sh n st rule rhs]
   (add st rule (first n) (str (:c (:res ctx)) (first n)) (v-cat rhs (scope-terms ctx sh n))))
 
+;; ── a test the domain decides (U7 §2.8, the vec-assoc and char-scan unit) ──────────────────────────────────────
+;; A type predicate's row may say what it answers for a receiver of a stated kind (vs.cost.axioms :true-of, :false-of):
+;; (vector? v) for v a vector, (rt-map? s) for s a text. An :if whose test that decides runs one arm, and only that arm
+;; is costed (R4), kept or read for purity; the other stays in the CIR as written. vs.cost.check re-derives the same.
+(defn- cir-kind
+  "the stated kind of CIR node x (vs.cost.check's kind): a parameter's domain, a vector or map literal's own kind, a
+   deref-atom's content kind; else nil"
+  [ctx x]
+  (case (second x)
+    :var (get (:dom ctx) (nth x 2))
+    :op (cond (in? ["vector" "map"] (nth x 2)) (nth x 2)
+              (and (= "deref-atom" (nth x 2)) (< 4 (count x)))
+              (let [y (cir-kind ctx (nth x 4))] (if (and (string? y) (s-starts? y "atom/")) (subs y 5) nil))
+              :else nil)
+    nil))
+(defn- tv
+  "the value, :true or :false, of CIR test node x that its receiver's stated kind decides, else nil"
+  [ctx x]
+  (case (second x)
+    :const (if (in? [:true :false] (nth x 2)) (nth x 2) nil)
+    :if (let [t (tv ctx (nth x 2))] (cond (= t :true) (tv ctx (nth x 3)) (= t :false) (tv ctx (nth x 4)) :else nil))
+    :op (let [r (get (:axioms ctx) [(nth x 2) (nth x 3)]) y (if (< 4 (count x)) (cir-kind ctx (nth x 4)) nil)]
+          (cond (nil? y) nil
+                (in? (or (:true-of r) []) y) :true
+                (in? (or (:false-of r) []) y) :false
+                :else nil))
+    nil))
+(defn- arms "n's kids, less the arm a decided test (tv) never runs" [ctx n]
+  (let [t (if (= :if (second n)) (tv ctx (nth n 2)) nil)]
+    (cond (= t :true) [(nth n 2) (nth n 3)] (= t :false) [(nth n 2) (nth n 4)] :else (kids n))))
+(defn- live-into "acc and n's nodes in all-nodes' order, less those of an arm a decided test never runs (arms)" [ctx acc n]
+  (reduce (fn [a m] (live-into ctx a m)) (conj acc n) (arms ctx n)))
+
 (defn- walk [ctx st sh n]
   (let [[i k a b c] n
         res (:res ctx)
@@ -563,7 +596,8 @@
       :any (none! :any i)                                                                 ;; R11
       :fn (row st :R10 [[:lf (axiom ctx i "fn" [] [])]])
       :let (row (walk ctx (walk ctx st sh b) (conj sh a) c) :R3 (vars [b c]))
-      :if (let [st (down st sh [a b c])] (row (row st :R4 (vars [a b])) :R4 (vars [a c])))
+      :if (let [xs (v-from (arms ctx n) 1) st (down st sh (v-cat [a] xs))]              ;; R4, each arm the test runs
+            (reduce (fn [st m] (row st :R4 (vars [a m]))) st xs))
       :recur (let [xs (v-from n 2)] (row (down st sh xs) :R6 (vars xs)))
       :op (let [xs (v-from n 4)]
             (row (down st sh xs) :R2 (v-cat [[:lf (axiom ctx i a b (sizes xs))]] (vars xs))))
@@ -594,9 +628,9 @@
 ;; pass's try body as a defn: a try's body is a closure over what it reads, and this one read res table callees self ps
 ;; body, six, packed through vs-vector's INTRINSIC stub in the linked builder (C 2026-12-14 11:10 PM ET: pass ->
 ;; DIRECT/shape-6 -> vs-vector; counted's note above). The try now captures four: res cir table callees
-(defn- pass-solved [res cir table callees]
+(defn- pass-solved [res cir table cd]   ;; cd {:callees … :dom …}: four captured, as before
   (let [[_ _ self ps body] cir
-        st (walk (with-facts {:res res :params (vec ps) :self self :axioms table :callees callees} body)
+        st (walk (with-facts {:res res :params (vec ps) :self self :axioms table :callees (:callees cd) :dom (:dom cd)} body)
                  {:rows [] :sol {} :self []} [] body)
         ns (all-nodes body)]
     (when (and (< 0 (count (:self st))) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
@@ -607,9 +641,9 @@
 
 (defn- pass
   "one resource's constraints over the definition, solved: {:rows :sol :vars} or {:none reason :node n}"
-  [res cir table callees]
+  [res cir table cd]
   (try
-    (pass-solved res cir table callees)
+    (pass-solved res cir table cd)
     (catch :default e
       (if-let [x (::none (ex-data e))] {:none (first x) :node (second x)} (throw e)))))
 
@@ -619,14 +653,15 @@
    :any :recursion :no-axiom :loop :size :callee :overflow. `table` nil is vs.cost.axioms/rows; `callees` maps a
    callee's qualified name to {\"blocks\" lf \"c15\" lf \"sigma\" lf \"kept\" lf}, each over $0 $1 …, its parameters by
    position. c15 and sigma are each listed when their pass bounds them: a loop the rules do not count (R9) and a self
-   call bound no σ, since a trip and a call each cost σ"
-  [cir table callees]
+   call bound no σ, since a trip and a call each cost σ. `dom` the stated domain, {param kind} (nil: none): a test it
+   decides runs one arm (tv)"
+  [cir table callees dom]
    (let [table (or table axioms/rows)
-         callees (or callees {})
-         bl (pass (nth resources 0) cir table callees)
+         cd {:callees (or callees {}) :dom (or dom {})}
+         bl (pass (nth resources 0) cir table cd)
          more (if (:none bl)
                 []
-                (v-keep (fn [res] (let [x (pass res cir table callees)] (when-not (:none x) (assoc x :name (:name res)))))
+                (v-keep (fn [res] (let [x (pass res cir table cd)] (when-not (:none x) (assoc x :name (:name res)))))
                         (v-from resources 1)))]
      (if (:none bl)
        bl
@@ -653,7 +688,8 @@
       :var (cond (m-has? sh a) (get sh a) (in? (:params ctx) a) zero :else all)
       :let (kept ctx (assoc sh a (kept ctx sh all b)) all c)
       :loop (kept ctx (reduce (fn [m [nm]] (assoc m nm (if (in? (:raws ctx) nm) zero all))) sh a) all b)   ;; a raw local holds nothing
-      :if (let [x (kept ctx sh all b) y (kept ctx sh all c)] (when (and x y) (lf-max x y)))
+      :if (let [ks (v-map (fn [m] (kept ctx sh all m)) (v-from (arms ctx n) 1))]     ;; each arm the test runs
+            (if (v-every? (fn [x] (some? x)) ks) (reduce (fn [x y] (lf-max x y)) (first ks) (v-from ks 1)) nil))
       :op (let [r (get (:axioms ctx) [a b])]
             (cond (or (nil? r) (nil? (:kept r))) all
                   (:holds r) (with (lf (q (:kept r)) {}) (v-from n 4))
@@ -691,7 +727,8 @@
   [cir opts]
    (let [table (or (:axioms opts) axioms/rows)
          callees (or (:callees opts) {})
-         lp (constraints cir table callees)
+         dm (m-of (v-of (:dom opts)))
+         lp (constraints cir table callees dm)
          head (fn [rs] (str "cost v1 resources=" (v-join "," rs) " axioms="
                             (if (:axioms opts) (axioms/id-of table) (axioms/axioms-id))))
          cir-line (str "cost cir " (pr-str cir))
@@ -705,12 +742,12 @@
          (let [sol (solve lp)
                [_ _ self ps body] cir
                ns (all-nodes body)
-               ctx (with-facts {:params (vec ps) :self self :axioms table :callees callees} body)
+               ctx (with-facts {:params (vec ps) :self self :axioms table :callees callees :dom dm} body)
                called (v-sort (v-distinct (v-keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
                ;; S8: a body that stores a value into an argument (an op whose row :stores, reset-atom) may leave any
                ;; block it allocated reachable from that argument, so what it keeps is all it allocates
                st? (v-some (fn [x] (and (= :op (nth x 1)) (:stores (get table [(nth x 2) (nth x 3)])))) ns)
-               k (when (pure? ctx ns)            ;; and the result's own box (S6)
+               k (when (pure? ctx (live-into ctx [] body))   ;; each node a decided test runs; and the result's own box (S6)
                    (try (some-> (if st? (get sol "c.1") (kept ctx {} (get sol "c.1") body))
                                 (lf+ (if (< 0 (count (:boxed ctx))) (lf [1 1] {}) zero))
                                 (capped (get sol "c.1")))
@@ -847,7 +884,9 @@
   {"vs.core/num-add" "+" "vs.core/num-sub" "-" "vs.core/num-mul" "*" "vs.core/num-inc" "inc" "vs.core/num-dec" "dec"
    "vs.core/num-quot" "quot" "vs.core/num-rem" "rem" "vs.core/num-lt" "<" "vs.core/num-lte" "<=" "vs.core/num-gt" ">"
    "vs.core/num-gte" ">=" "vs.core/num-band" "bit-and" "vs.core/num-bor" "bit-or" "vs.core/num-bxor" "bit-xor"
-   "vs.core/num-even?" "even?"})
+   "vs.core/num-even?" "even?"
+   ;; THE TEXT CURSOR's reads (analyzer.vs tc-read, U7 §2.8): a long of its operand, its int? test, a byte at an address
+   "vs.core/num-long" "long" "vs.core/num-int?" "int?" "mmap/u8" "u8"})
 
 (defn- vec-type? [t] (and (string? t) (or (s-starts? t "[:vec ") (s-starts? t "[:tuple"))))
 (defn- num-type? [t] (or (= ":long" t) (= ":double" t)))
@@ -904,6 +943,8 @@
       nil)))
 (defn- zh-map? "is core node x a loop local ZH bound to a transient of {} (or a let bound to one)" [env x]
   (if (= :local (first x)) (= :map (:zh (get env (second x)))) false))
+(defn- zh-vec? "is core node x a loop local ZH bound to a transient of [] or of a vector of the stated kind" [env x]
+  (if (= :local (first x)) (= :vec (:zh (get env (second x)))) false))
 (defn- zh-persistent "the ZH local of a (clojure.core/persistent! v), else nil" [env init]
   (if (and (= :call (first init)) (= "clojure.core/persistent!" (second init)) (= 1 (count (nth init 2)))
            (zh-local? env (first (nth init 2))))
@@ -1016,12 +1057,49 @@
         (= f "get") (cond (kw-lit? (nth xs 1)) (cond (= kd "map") "get-map" (= kd "record") "get-record" :else nil)
                           (and (= kd "map") (int-key? (nth xs 1))) "get-map"
                           :else nil)
-        (= f "nth") (if (= kd "vector") "nth-vector" nil)
+        (= f "nth") (cond (= kd "vector") "nth-vector" (= kd "text") "nth-text" :else nil)
         (= f "deref") (if (s-starts? kd "atom/") "deref-atom" nil)
         (= f "reset!") (if (and (s-starts? kd "atom/") (= (subs kd 5) kv)) "reset-atom" nil)
         (= f "aget") (if (= kd "longs") "aget-longs" nil)
         (= f "aset") (if (= kd "longs") "aset-longs" nil)
         :else nil))
+
+;; ── the type predicates and the text cursor (U7 §2.8, the vec-assoc and char-scan unit) ──────────────────────────
+(def ^:private preds {"clojure.core/vector?" "vector?" "vs.core/rt-map?" "rt-map?"})   ;; as written -> its row's op
+(def ^:private text-ops   ;; THE TEXT CURSOR's calls on its text (analyzer.vs tc-loop-site, tc-read) -> [op, argument count]
+  {"vs.core/rt-text-ascii-base" ["text-ascii-base" 1] "vs.core/rt-text-count" ["count-text" 1]
+   "vs.core/prog-h-text-miss!" ["text-miss" 2]})
+(defn- ctv
+  "the value, :true or :false, of core test x that a stated kind decides (tv's, on the typed core: a type predicate's
+   row, vs.cost.axioms :true-of and :false-of), else nil"
+  [env x]
+  (case (first x)
+    :lit (cond (= "true" (second x)) :true (= "false" (second x)) :false :else nil)
+    :if (let [t (ctv env (nth x 1))] (cond (= t :true) (ctv env (nth x 2)) (= t :false) (ctv env (nth x 3)) :else nil))
+    :call (let [r (get axioms/rows [(get preds (second x)) ["any"]])
+                y (if (= 1 (count (nth x 2))) (kind-of env (first (nth x 2))) nil)]
+            (cond (or (nil? r) (nil? y)) nil
+                  (in? (or (:true-of r) []) y) :true
+                  (in? (or (:false-of r) []) y) :false
+                  :else nil))
+    nil))
+(defn- num-or-char?
+  "can core node x answer only a number or a char, never a deftype instance, whose = runs its own equiv
+   (program_runtime.vs:28240 fa5eq: jdt_p, the jequiv hook): an int or char literal; a local unit 1 types :long or
+   :double; a num op (num-ops: long, int? and u8 among them) or rt-ch-code; a text's nth; prog-h-text-miss!, which
+   never returns; a let whose body is one; an if each arm of which it runs (ctv) is one"
+  [env x]
+  (case (first x)
+    :lit (in? ["int" "char"] (second x))
+    :local (num-type? (nth x 3))
+    :let (num-or-char? env (nth x 2))
+    :if (let [t (ctv env (nth x 1))]
+          (cond (= t :true) (num-or-char? env (nth x 2))
+                (= t :false) (num-or-char? env (nth x 3))
+                :else (and (num-or-char? env (nth x 2)) (num-or-char? env (nth x 3)))))
+    :call (or (m-has? num-ops (second x)) (= "vs.core/prog-h-text-miss!" (second x)) (= "vs.core/rt-ch-code" (second x))
+              (and (= "nth" (second x)) (= 2 (count (nth x 2))) (= "text" (kind-of env (first (nth x 2))))))
+    false))
 
 ;; ── THE INLINED CLOSURE read back (§2.8 (B), closure-call) ──────────────────────────────────────────────────────
 ;; A call of a let-bound fn literal (analyzer cost-core :lcall) is inlined by the kernel's IR pass where it admits the
@@ -1115,7 +1193,8 @@
                  (leaf [i :var (:name e)])))
       ;; a keyword literal is :kw, the key class a row's :key names (vs.cost.axioms get-map, map): interned, nothing
       ;; allocated, its text within the key memo (kw-lit?); a longer one is :other
-      :lit (leaf [i :const (cond (= "int" (second n)) (nth n 2) (= "null" (second n)) nil (kw-lit? n) :kw :else :other)])
+      :lit (leaf [i :const (cond (= "int" (second n)) (nth n 2) (= "null" (second n)) nil (= "true" (second n)) :true
+                                 (= "false" (second n)) :false (kw-lit? n) :kw :else :other)])
       :let (let [bs (second n)]
              (if (= 0 (count bs))
                (cir-walk st env (nth n 2) i raw?)
@@ -1153,6 +1232,7 @@
                                              [(conj ps [bn ci])
                                               (assoc e slot (if (nil? zs) en (assoc en :zh (cond (= :vector (first zs)) :vec
                                                                                                     (empty-map? zs) :map
+                                                                                                    (= "vector" (kind-of e zs)) :vec
                                                                                                     :else :seeded))))
                                               j2]))
                                          [[] env (inc i)] bs2)
@@ -1249,9 +1329,26 @@
                       [(v-cat [i :op "map" (v-map (fn [x] (if (= "raw" (rep-of x)) "raw" "any")) ys)] cs) j])
                     (leaf [i :any "map-items"])))
                 (and (= f "assoc!") (= 3 (count xs)))
-                (if (zh-map? env (first xs))
-                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "assoc!" ["any" (rep-of (second xs)) (rep-of (nth xs 2))]] cs) j])
-                  (leaf [i :any "assoc!-receiver"]))
+                (cond (zh-map? env (first xs))
+                      (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "assoc!" ["any" (rep-of (second xs)) (rep-of (nth xs 2))]] cs) j])
+                      ;; the write door on a vector's builder (U7 §2.8): vec-assoc's (assoc v k x), ZH's transient twin
+                      (zh-vec? env (first xs))
+                      (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "assoc!-vector" ["any" (rep-of (second xs)) (rep-of (nth xs 2))]] cs) j])
+                      :else (leaf [i :any "assoc!-receiver"]))
+                ;; a type predicate: its row decides it where its receiver's kind is stated (tv, ctv)
+                (and (m-has? preds f) (= 1 (count xs)))
+                (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op (get preds f) ["any"]] cs) j])
+                ;; THE TEXT CURSOR on a text of the stated kind: its base, its count, its miss (text-ops)
+                (and (m-has? text-ops f) (< 0 (count xs)) (= (count xs) (nth (get text-ops f) 1)) (= "text" (kind-of env (first xs))))
+                (let [[cs j] (args xs (inc i) false)]
+                  [(v-cat [i :op (nth (get text-ops f) 0) (v-cat ["any"] (v-map (fn [x] (rep-of x)) (v-from xs 1)))] cs) j])
+                (and (= f "vs.core/rt-ch-code") (= 1 (count xs)))
+                (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "ch-code" ["any"]] cs) j])
+                ;; = over numbers and chars only (num-or-char?), the rung's compare in a consumed position
+                (and (= f "vs.core/num-equals") (= 2 (count xs)))
+                (if (and (num-or-char? env (first xs)) (num-or-char? env (second xs)))
+                  (let [[cs j] (args xs (inc i) raw?)] [(v-cat [i :op "=" (v-fill 2 (if raw? "raw" "box"))] cs) j])
+                  (leaf [i :any "= of other than numbers and chars"]))
                 (and (= f "vs.core/char-count") (= 1 (count xs)))
                 (cond (vecish? (first xs)) (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count" ["any"]] cs) j])
                       (text-node? env (first xs)) (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count-text" ["any"]] cs) j])

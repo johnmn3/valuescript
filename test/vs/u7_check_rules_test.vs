@@ -85,7 +85,7 @@
              "vector's root, the carry scope (1), the builder (4) and the loop's keep of its vector (a half)"))
     (is (= "cost lp p.1 23/2" (line cert "cost lp p.1 ")))
     (is (= (:bound r) (:kept r)) "the loop's vector is the result: it may hold all the call allocated")
-    (is (= (infer/solve (infer/constraints half nil {})) (:lp (infer/parse-certificate cert))))
+    (is (= (infer/solve (infer/constraints half nil {} nil)) (:lp (infer/parse-certificate cert))))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 9")) :constraint))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 10 n:1")) :constraint)
         "a potential is a constant")))
