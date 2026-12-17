@@ -681,7 +681,14 @@ claim about `eval` at fuel n uses the claim at n − 1.
   (`vs.vsm.check/corpus-driver-source`), compiled once by `<tree>/bin/vs compile`, built native once by
   `vs-aot --build`, and run by `vs-aot` in parts of 64 rows (`VSM-DIFF-PART: <part-summary>`), a process a part. A
   second probe the same day showed what that needs: a corpus fn as a value, in a map, a private definition
-  (`vs.reader/ratio-integral`) and `*command-line-args*` under `vs-aot` all answer (compile 37 s, run 0 s).
+  (`vs.reader/ratio-integral`) and `*command-line-args*` under `vs-aot` all answer (compile 37 s, run 0 s). The
+  second version's first run on `vs.compiler-utils` (12:43-12:50 PM ET, its program compiled and built in 142 s) read
+  `VSM-DIFF: rows 26 agree 0 … no-claim 482`: every row refused, 262 calls `:unmodelled-fn` and 220 `:stale-record`.
+  The stale ones were the translator's: a record's span length counts UTF-8 bytes, `subs` counts characters
+  (`(count "a—b")` is 3), and the span search read that many characters, past any span holding a `—` or `…`. Every one
+  of the namespace's spans matches its source byte for byte under `sha256sum`, and the kernel's sha256 hashes a
+  string's UTF-8 bytes (its digest of `—` is `bda0…8d`, as `sha256sum`'s). `byte-span` now takes the characters whose
+  encoding is the span's bytes. The 2026-12-14 census counted every such definition `stale-record` too.
 
 ### 2.7 The one foreign step: `vs recheck`
 

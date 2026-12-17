@@ -730,13 +730,33 @@
             (swap! sources assoc path src)
             src)))))
 
+(defn- utf8-len
+  "the UTF-8 bytes of a character code: a surrogate half counts 2, so a pair counts 4"
+  [c]
+  (cond (< c 128) 1
+        (< c 2048) 2
+        (and (>= c 55296) (<= c 57343)) 2
+        (< c 65536) 3
+        :else 4))
+
+(defn- byte-span
+  "the characters from p whose UTF-8 encoding is len bytes, or nil when no run of them is exactly len. A record's span
+   counts bytes and `count` and `subs` count characters (MEASURED 2026-12-17, main f7957e9f391: (count \"a—b\") is 3),
+   so len characters from p ran past a span holding a `—` or a `…`, and every such definition read :stale-record: 11
+   of vs.compiler-utils's 26 rows, each of whose spans `sha256sum` matches byte for byte"
+  [text p len]
+  (let [t (subs text p (min (count text) (+ p len)))]
+    (loop [s (seq t) k 0 b 0]
+      (cond (= b len) (subs t 0 k)
+            (or (nil? s) (> b len)) nil
+            :else (recur (next s) (inc k) (+ b (utf8-len (int (first s)))))))))
+
 (defn- span-text
-  "the text of nm's definition in src: the len characters from the `(` that opens a line, whose sha256 is sha (what
-   the record's span states). The lines tried are the ones that open a form in which nm is written; nil when none is
-   the span"
+  "the text of nm's definition in src: the characters from the `(` that opens a line whose UTF-8 encoding is len bytes
+   (byte-span) and whose sha256 is sha (what the record's span states). The lines tried are the ones that open a form
+   in which nm is written; nil when none is the span"
   [src nm sha len]
-  (let [text (:text src)
-        n (count text)]
+  (let [text (:text src)]
     (loop [from 0 tried -1]
       (let [q (str/index-of text nm from)]
         (when (some? q)
@@ -744,7 +764,7 @@
                 p (cond (some? p0) (inc p0)
                         (str/starts-with? text "(") 0
                         :else nil)
-                t (when (and (some? p) (not= p tried) (<= (+ p len) n)) (subs text p (+ p len)))]
+                t (when (and (some? p) (not= p tried)) (byte-span text p len))]
             (if (and (some? t) (= sha (sha/hex t)))
               t
               (recur (inc q) (if (some? p) p tried)))))))))
