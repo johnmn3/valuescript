@@ -865,7 +865,7 @@ frozen list").
 - **u7_axiom_pins_test on pmt9, the 75 rows read from source** (a copy whose table is the tree's vs.cost.axioms):
   passed 930 and failed 0, done 2:13 AM ET. No pin exceeds its row, so the rows go into the pair as written.
 - **Open unit: the seeding's index box** (C, 2:15 AM ET 12-17: a defect, not a row property; ledgered here, fixed
-  after pmt10, not on it). Producer: src/vs/core.vs:5116 `prog-h-cat`. A transient of a vector (core.vs:14674
+  after pmt10, not on it). Closed by 473a25bddae; its unit and pmt11's read are below. Producer: src/vs/core.vs:5116 `prog-h-cat`. A transient of a vector (core.vs:14674
   `prog--transient--1`, :14676) copies the vector's items into the builder in `prog-h-cat`'s loop. The loop passes its
   index `i` to `rt-seqat` for each item, and an index past 65,535 is boxed for that call: one class-3 block an item
   past 65,535, freed after the call. Its other callers, the cons and builder-seq paths (:5162, :5175, :5186, :5216,
@@ -963,6 +963,26 @@ its stale set 20 records in axioms.vs and infer.vs).
   Consumers, read on pmt11: u7_axiom_pins_test; the repro above (at 100,000 items, a class-3 count of 1); the fast
   check's vec-assoc certificate, which moves with the row; the mint and gate 22; the sixteen u7 tests and the xfails;
   the claims test; and the board.
+
+*Read on pmt11* (`26510afd6f32b947`, ts/unit-7 `473a25bddae`), 2026-12-17. The build ran 4:48 to 5:15 AM ET (26:26).
+Its stale set was 2 records, `vs.core/prog-h-cat` and `vs.cost.axioms/rows`; RECORDS-CHECK stale 0.
+- **The repro** (5:19 AM ET, exit 0) reads `100000 3244 [3 1 0]` and `200000 6470 [3 1 0]`, where pmt10 read 37,709 and
+  140,935. The one class-3 block is the builder's handle.
+- **st13 and st14 on pmt11** (5:21 to 5:24 AM ET, exit 0): `prog-h-cat` and `rt-acc-cat` both allocate 14 blocks at
+  70,000 and at 100,000 items, and every builder compared equal. The seeding table equals pmt10's blocks less the
+  index boxes at all 22 sizes, and every class but class 3 is unchanged.
+- **u7_axiom_pins_test** passed 932 and failed 0 (5:19 AM ET). `scope-builder-seeded`'s seven sizes, 100,000
+  included, are within 16 + |s|/28, with one class-3 block each.
+- **Gate 22 over pmt11's universe mint reads GREEN** (5:55 AM ET; the mint took 21:48, the gate 8:14): 8,849 records,
+  8,849 certified, 0 absent, 0 refused, board rows 37/37, check.vs 400 lines. All 8,849 certificates name
+  `axioms=sha256:f4a3342aab64…`, the table the fast check read from source.
+- **Fifteen of the sixteen u7 tests pass**, with the same counts as on pmt10. u7_record_cert_test passed 2 and failed
+  3, on the same two lines. Its five assertions over pmt11's own mint (.work/st rc11) passed 5 and failed 0, so the red
+  is still the tree's records, stamped under an older table, until a landing re-stamps `records/`.
+- **u7_scoreboard_claims_test** passed 199 and failed 24 (6:32 AM ET), the same 24 as on pmt10: the direct run's
+  output equals pmt10's but for its timings.
+- **The board** exits 0 with 31 `ROW` lines and 3 `SROW` lines (6:38 AM ET). The (C) commands read as before: the
+  certificate's `cost none :any 2`, and the claim form refused (exit 75).
 
 ### 2.9 Where it runs
 
