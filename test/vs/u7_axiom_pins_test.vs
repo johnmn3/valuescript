@@ -582,14 +582,15 @@
 (deftest scope-builder-seeded
   (let [row (axioms/row "scope/builder" ["any"])
         zero (nth [0] 0)]
-    ;; past 65,535 items the copy boxes its index (core.vs prog-h-cat, rt-seqat): MEASURED on pmt9 (st12), 37,709
-    ;; blocks at 100,000 items, over the row before (5 + 13s/80: 16,255), which is corrected, not this pin
-    (doseq [v (map mk [0 5 33 1100 3000 100000])]
+    ;; the copy is the kernel's (core.vs prog-h-cat -> rt-acc-cat, $pcat), its index an i32. Its own loop boxed each
+    ;; index of 65,535 or more for rt-seqat: MEASURED on pmt9 and pmt10, 37,709 blocks at 100,000 items, 34,465 of them
+    ;; class-3 boxes (U7 2.8, the seeding's index box). 1,057 items is the row's closest size in st14's table
+    (doseq [v (map mk [0 5 33 1057 3000 33000 100000])]
       (let [m (pin/measure (fn [] (grow-from v zero)))
             x (- (:blocks m) (:blocks (axioms/row "scope/carry" [])))]
         (is (within? row x (count v)) (str (count v) " items seeded: " (pr-str (dissoc m :value))))
-        (is (= (+ 1 (max 0 (- (count v) 65535))) (class-of m 3))
-            (str (count v) " items seeded: the builder's handle, class 3, and a box of each index past 65,535"))))))
+        (is (= 1 (class-of m 3))
+            (str (count v) " items seeded: the builder's handle, class 3, and no box of an index"))))))
 
 (defn let-unused [] (let [a []] 5))
 

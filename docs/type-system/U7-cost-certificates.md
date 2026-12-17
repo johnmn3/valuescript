@@ -240,7 +240,7 @@ definition:
 | --- | --- | --- | --- | --- |
 | S1 keep | an `:op` whose row `:holds`; a `:call` of another definition, or a self call when the result may be heap; a `:loop` whose value may be heap | ½ block each: a closing scope's value is kept into the open one, the first in its frame, the next 26 in one keep block, then a block per 2,553, so k kept values make at most k/2 | `scope/keep`, [1 2] | `tally.vs:4126` `tally_scope_close` → `:3624` `tl_keep_in_owned`, `:3640`, `:3655`; freed at the toss, `:3964` |
 | S2 carry | a `:loop` that binds a held name | 1: the carry scope's keep block, freed at the exit | `scope/carry`, 1 | `jit_wasm.vs:12499` `w5-emit-loop-at2`, `:11819`; `tally.vs:3672` `tally_keep_set`, `:3267` |
-| S3 builder | a `:loop` binding of a held name seeded by `[]` or by a name | 4 seeded by `[]`; 5 + 32·\|s\|/31 by a name with s items | `scope/builder` [] and ["any"] | `analyzer.vs:12318` ZH/P9; `program_runtime.vs:20759` `accnew`, `:23786` `accvec`; `vec.vs:1713` |
+| S3 builder | a `:loop` binding of a held name seeded by `[]` or by a name | 4 seeded by `[]`; 16 + \|s\|/28 by a name with s items | `scope/builder` [] and ["any"] | `analyzer.vs:12318` ZH/P9; `program_runtime.vs:20759` `accnew`, `:23786` `accvec`; `vec.vs:1713` |
 | S4 drop | a `:let` whose init is a `:call` or a `:fresh` op | 1: the sink its last-use drop runs in, freed | `scope/drop`, 1 | `analyzer.vs:23195` A1; `program_runtime.vs:30864`; `retire.vs:827` → `:785` → `:791` |
 | S5 supersede | each `:recur` argument that is an op whose row `:holds` | 1 a trip: the same sink | `scope/supersede`, 1 | `analyzer.vs:23203` A2; `program_runtime.vs:30867`; `retire.vs:835` |
 | S6 box | each boxed leaf, of a definition that is not raw-result | 3: the box the result holds and, for a long past 32 bits, a block for each word outside −1,024..65,535, freed (a double 2) | `scope/box`, 3 | `jit_wasm.vs:4874` `w5-emit-box-local`; `program_runtime.vs:21809` `cbox_i32`, `:21849` `box-f64`; `vs.core/rt-lng-bits`, `num-double` |
@@ -386,7 +386,7 @@ vector with a raw, boxed or other element (10, 9, 9), `count` of a vector (0), `
 (`< > <= >= + - * inc dec quot rem bit-and bit-or bit-xor`), the same fourteen ops in value position (§2.4b, rep
 `"box"`: the generic `num-*` row and what the emitter does around it, `+ - * quot rem` 7 blocks, `inc dec` 4,
 `bit-and bit-or bit-xor` 5, `< > <= >=` 6, the answer a cached BOOL box), the seven rows of S1–S6 (§2.4b):
-`scope/keep` ½, `scope/carry` 1, `scope/builder` 4 and 5 + 32·|s|/31, `scope/drop` 1, `scope/supersede` 1, `scope/box` 3, and σ's two
+`scope/keep` ½, `scope/carry` 1, `scope/builder` 4 and 16 + |s|/28, `scope/drop` 1, `scope/supersede` 1, `scope/box` 3, and σ's two
 (`sigma/node`, `sigma/entry`, §3 step 9). Each row's
 bound is set from the code it describes (`vec.vs`'s path copy, the box rule past 65,535, the tally's keep blocks) and
 pinned by a measured test; no value is written here (rule 19). A row the pin exceeds fails its pin; the row is fixed,
@@ -923,6 +923,46 @@ its stale set 20 records in axioms.vs and infer.vs).
   - The row's `:why` now begins "a byte read through mmap/u8". Its bounds are unchanged. The table's id changes with
     its text: pmt10's `da67afd471e6…` is now `2adf2aeeea12…` (read from source, 75 rows). The record re-harvested by
     `bin/vs build` (4:19 AM ET, stale 0) carries the new text.
+
+*The seeding's index box, fixed: the unit, written 2026-12-17* (C, 2:15 AM ET: fixed after pmt10, not on it; C,
+4:31 AM ET: the change list frozen here before any pair).
+- **The fix.** `prog-h-cat` (src/vs/core.vs:5116) now calls the kernel's `rt-acc-cat` (program_runtime.vs:30589,
+  f1147), which runs `$pcat` (:24081). `$pcat` is the same walk with its index an i32: nil adds nothing, an items kind
+  of 0 adds no item, and any other kind adds its `$seqn` items by `$seqat`, in order. f1147's own note reads the same
+  box off concat's walk in core.vs. The form keeps its twelve lines, so every later `core.vs:<line>` cite still holds.
+- **The fast check, on pmt10** (`ed62fe278a28480e`, .work/st st13, 4:35 AM ET, exit 0). The old loop (called as
+  `vs.core/prog-h-cat`) and `rt-acc-cat`, each into a new builder:
+  - the builders are equal for vectors of 0, 5, 33, 1,100, 70,000 and 100,000 items, `'(1 2 3)`, `"abc"`, `{:a 1}`,
+    `#{7}`, `()`, `(range 5)` and nil;
+  - the blocks are equal up to 1,100 items (2, 2, 4, 9). At 70,000 items the loop allocates 4,479 and `rt-acc-cat` 14;
+    at 100,000, 34,479 and 14. The difference is all class 3: 4,465 and 34,465 blocks, one an index of 65,535 or more.
+- **The seeding's reading without the box** (pmt10, .work/st st14, 4:37 AM ET, exit 0). A loop seeded by a vector of s
+  integers, run 0 trips, as the pin measures it. x below is its blocks less the class-3 blocks past the handle, less
+  the carry's 1:
+
+  | s | 0 | 1 | 5 | 33 | 65 | 100 | 1,024 | 1,057 | 1,100 | 3,000 | 32,768 | 33,000 | 65,536 | 100,000 | 200,000 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | x | 3 | 4 | 4 | 7 | 10 | 12 | 43 | 47 | 48 | 108 | 1,072 | 1,083 | 2,130 | 3,243 | 6,469 |
+
+  Class 12, the trie `persistent!` builds, is most of it: 1,068 of 33,000's blocks, 3,229 of 100,000's and 6,455 of
+  200,000's. That is s/32 leaves with one node for each 32 below it (under s/31), plus a rounding node at each level.
+  The rest is the builder's handle and its storage as the copy fills it: 7 blocks at 33 items, 15 at 200,000.
+  x − s/31 is largest at 33,000 items, 18.45.
+- **The row, corrected to that reading: `scope/builder ["any"]` is now 16 + |s|/28.** Over s/31, the slope's extra
+  s/28 − s/31 grows faster than the rounding nodes and the builder's growth, which add a block or so a level and a
+  size class. At the table's sizes, the row is closest at 1,057 items: x 47 against 53.75. The old row, 5 + 32·|s|/31,
+  bounded the box: one block an item.
+- **The frozen change list** for the unit's one pair, pmt11:
+  1. src/vs/core.vs:5115-5126 `prog-h-cat`, as above (twelve lines kept);
+  2. src/vs/cost/axioms.vs `scope/builder ["any"]`: `:blocks 16 :size [[1 28]]`, its `:why` rewritten for the copy
+     without a box (75 rows, so the table's id moves);
+  3. test/vs/u7_axiom_pins_test.vs `scope-builder-seeded`: the sizes 0, 5, 33, 1,057, 3,000, 33,000 and 100,000,
+     and the class-3 count exactly 1 (the builder's handle) at each;
+  4. this entry and the lines above (§2.4's S3 row, §2.5's list).
+
+  Consumers, read on pmt11: u7_axiom_pins_test; the repro above (at 100,000 items, a class-3 count of 1); the fast
+  check's vec-assoc certificate, which moves with the row; the mint and gate 22; the sixteen u7 tests and the xfails;
+  the claims test; and the board.
 
 ### 2.9 Where it runs
 
