@@ -143,7 +143,7 @@
       (imp+ "u" "d3" 5) (imp+ "u" "d4" 6) (imp+ "u" "tr" 1) (imp+ "u" "d5" 7) (imp+ "u" "d6" 8) (imp+ "k" "vc" 0)
       (imp+ "k" "vj" 3) (imp+ "u" "m1" 3) (imp+ "u" "mp" 4)))
 
-(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-wrap d-sc-open d-sc-close-all d-cx-keep-ps d-door-x)
+(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-wrap d-sc-open d-sc-close-all d-cx-keep-ps d-door-x d-emit-typed-self-call)
 
 (defn- loop-form
   "w5-loop-open … end over a tail-walked body: `(wasm/loop L :- T body)` — the emitter writes `loop (result T)` for
@@ -393,9 +393,14 @@
                                  (if (< i arity) (recur (inc i) (cu/acc+ (cu/acc+ (cu/acc+ v (lsym i)) :-) :i32)) v)))
             ;; THE RAW INSTANCE: per signature its [body tag], or 0 for the boxing adapter
             ;; (d-typed-raw answers the unwrapped parts; the wrap and $entry's let are put on here, as a loop, not a closure)
+            ;; THE INSTANCE'S SELF-CALL (jw/w5-typed-self): instance k is $entry's funcidx + the own entries before the
+            ;; instances (1, or 5 with invoke-defns' four: write-uni-module!'s nown) + k
+            ifi0 (+ self (if (and (<= arity 8) (true? (__vs-session-exec?))) 5 1))
             raws (loop [k 0 v []]
                    (if (< k (count ts))
-                     (let [r (d-typed-raw cx irfn env gp rs (nth ts k))
+                     (let [_ (jw/w5-typed-self-set! (cx-mb cx) (nth ts k) (+ ifi0 k))
+                           r (d-typed-raw cx irfn env gp rs (nth ts k))
+                           _ (jw/w5-typed-self-set! nil nil 0)
                            rb (if (nil? r) nil (if (nil? (nth r 0)) nil (if sc (d-sc-wrap cx ibody sk env (nth r 0) 0xF2) (nth r 0))))
                            fb (if (nil? r) nil (if (some? rb) nil (if sc (d-sc-wrap cx ibody sk env (nth r 1) host-type) (nth r 1))))
                            x (cond (nil? r) 0
@@ -2592,8 +2597,11 @@
       (cu/pair (call-fi cx (jw/self-funcidx mb)
                 (cu/form-concat (cu/form-concat (cu/dsl-list1 argc) (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env host-type)))))
                       (cu/form-range-from argc mm (fn [i] 0)))) host-type)
-      (cu/pair (call-fi cx (jw/self-funcidx mb)
-                (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env (jw/w5-env-get env i)))))) rb))))
+      (let [ts (jw/w5-typed-self-of mb)]   ;; THE INSTANCE'S SELF-CALL (jw/w5-emit-typed-self-call's twin)
+        (if (and (some? ts) (jw/w5-typed-self-fits? node env (nth ts 1)) (>= (jw/w5-typed-park mb env (nth ts 1)) 0))
+          (d-emit-typed-self-call cx node env (nth ts 1) (nth ts 2))
+          (cu/pair (call-fi cx (jw/self-funcidx mb)
+                    (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env (jw/w5-env-get env i)))))) rb))))))
 
 (defn d-emit-loop-value "w5-emit-loop-value: d-emit-loop-at at the value walk's own type" [cx node env] (d-emit-loop-at cx node env -1))
 (declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop d-emit-lb-loop)
@@ -4712,6 +4720,25 @@
                (cu/dsl-list6 'wasm/if :- :i32 tc hd (d-box-local cx lp (if (= r "long") 0xF2 0xF3)))
                :else (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop tc) lp))]
     (jw/w5-typed-call-note! (nth (jw/w5-typed-calls-of mb) 3) (jw/uni-callee-name node) sig)
+    (cu/pair form host-type)))
+
+(defn d-emit-typed-self-call
+  "jw/w5-emit-typed-self-call (THE INSTANCE'S SELF-CALL): the instance itself at funcidx fi over the arguments raw at the
+   signature's valtypes, no name leaf — `(wasm/typed-self l<p> fi sig arg…)`, which vs.wasm.encode writes as the arguments,
+   `call fi` and the payload set into the park, the tag left; then tag 1 the handle, tag 0 the scalar boxed once, an any
+   result the handle whatever the tag -> [form mt]"
+  [cx node env sig fi]
+  (let [mb (cx-mb cx) ps (nth sig 0) r (nth sig 1) pi (jw/w5-typed-park mb env sig) lp (lsym pi)
+        args (cu/form-range (count ps)
+                            (fn [i] (let [t (nth ps i) a (jw/call-arg node i)]
+                                      (cond (= t "long") (d-emit-rung cx a env 0xF2)
+                                            (= t "double") (d-emit-rung cx a env 0xF3)
+                                            :else (d-host-operand cx a env)))))
+        tc (cu/dsl-list* 'wasm/typed-self (cu/form-concat (cu/dsl-list3 lp fi sig) args))
+        hd (cu/dsl-list2 'wasm/i32-wrap-i64 (if (= r "double") (cu/dsl-list2 'wasm/i64-reinterpret-f64 lp) lp))
+        form (if (or (= r "long") (= r "double"))
+               (cu/dsl-list6 'wasm/if :- :i32 tc hd (d-box-local cx lp (if (= r "long") 0xF2 0xF3)))
+               (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop tc) lp))]
     (cu/pair form host-type)))
 
 (defn d-door-x

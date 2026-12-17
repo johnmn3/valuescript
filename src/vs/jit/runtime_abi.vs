@@ -576,7 +576,9 @@
     (let [slots (nth sn 0) noted (nth sn 1) positions (nth pe 0) efi (nth pe 1)]
     (loop [k 0]
       (when (< k (count sigs))
+        (vs.jit-wasm/w5-typed-self-set! mb (nth sigs k) (+ (+ efi 1) k))   ;; THE INSTANCE'S SELF-CALL: instance k is efi + 1 + k
         (vs.jit-wasm/w5-emit-raw-instance mb fr slots noted (nth sigs k) efi)
+        (vs.jit-wasm/w5-typed-self-set! nil nil 0)
         (vs.jit-wasm/w5-typed-note! (vs.jit-wasm/w5-typed-def-qn) k (nth sigs k) (str "fn$t" k))
         (recur (inc k))))
     (typed-bodies-close mb positions 1 (count sigs))))

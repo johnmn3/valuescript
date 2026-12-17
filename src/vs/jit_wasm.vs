@@ -4599,9 +4599,31 @@
     (if (and (some? d) (identical? (nth d 0) node))
       (let [r (nth sig 1)] (or (= r "long") (and (= r "double") (= (nth d 1) 0x7c))))
       false)))
+;; THE INSTANCE'S SELF-CALL (U2 §2.2 (c), the item left "not yet written" on 2026-12-12; C 2026-12-17, NOT BUILT, NOT
+;; TESTED): [mb sig fi] while an instance's body is walked (runtime_abi.vs uni-typed-bodies; vs.wasm.backend uni-module's
+;; raws, its twin) — sig the instance's signature, fi its own funcidx. A fixed-arity self-call in that body whose every
+;; argument matches sig (w5-typed-self-fits?: a "long" / "double" param an argument whose w5-rung-mt is that scalar, an
+;; "any" param anything) calls the instance itself, its arguments raw, and takes the tag as a typed call's boxed context
+;; does (w5-emit-typed-self-call); any other self-call goes through $entry, boxed, as before. Its arguments are read raw,
+;; through the aliases, so the watch notes no boxed read of a guarded parameter for it. Read by the buffer's identity,
+;; so no other frame reads it; set and cleared around each instance, and cleared with the typed calls' table
+(def w5-typed-self (atom nil))
+(defn w5-typed-self-set! [mb sig fi] (reset! w5-typed-self (if (some? mb) [mb sig fi] nil)) nil)
+(defn w5-typed-self-of [mb] (let [t (deref w5-typed-self)] (if (and (some? t) (identical? (nth t 0) mb)) t nil)))
+(defn w5-typed-self-fits? [node env sig]
+  (let [ps (nth sig 0) argc (ir-call-argc node)]
+    (if (= (count ps) argc)
+      (loop [i 0]
+        (if (< i argc)
+          (let [p (nth ps i)]
+            (if (or (= p "any") (= p (w5-typed-arg-name (w5-rung-mt (call-arg node i) env)))) (recur (+ i 1)) false))
+          true))
+      false)))
+(declare w5-typed-park w5-emit-typed-self-call)
 (defn w5-typed-calls-set! [mb fi0 sigs caller]
   (reset! w5-typed-calls (if (and (some? mb) (some? caller) (> (count sigs) 0)) [mb fi0 sigs caller] nil))
   (reset! w5-door-typed nil)
+  (reset! w5-typed-self nil)
   nil)
 (defn w5-typed-calls-of [mb] (let [t (deref w5-typed-calls)] (if (and (some? t) (identical? (nth t 0) mb)) t nil)))
 (defn w5-typed-call-fi [mb sig]   ;; the frame's import of sig, -1 when it has none
@@ -8929,14 +8951,18 @@
             (recur (inc i))))
         (vs.jit.wasm-builder/wasm-buffer-call mb (self-funcidx mb))
         (w6-mt-host))
-      ;; fixed-arity self-call (UNCHANGED → byte-identical, fixed-point safe)
-      (do
-        (loop [i 0]                                  ;; args coerced to each param's declared type
-          (when (< i argc)
-            (w5-emit-as mb (call-arg node i) env (w5-env-get env i))
-            (recur (inc i))))
-        (vs.jit.wasm-builder/wasm-buffer-call mb (self-funcidx mb))  ;; self = the module-root fn ($entry; funcidx 0 in w4, after-imports in wext)
-        rb))))
+      ;; fixed-arity self-call (UNCHANGED → byte-identical, fixed-point safe), but in an instance's body whose signature
+      ;; its arguments match: THE INSTANCE'S SELF-CALL, the instance itself over the arguments raw (w5-typed-self)
+      (let [ts (w5-typed-self-of mb)]
+        (if (and (some? ts) (w5-typed-self-fits? node env (nth ts 1)) (>= (w5-typed-park mb env (nth ts 1)) 0))
+          (w5-emit-typed-self-call mb node env (nth ts 1) (nth ts 2))
+          (do
+            (loop [i 0]                                  ;; args coerced to each param's declared type
+              (when (< i argc)
+                (w5-emit-as mb (call-arg node i) env (w5-env-get env i))
+                (recur (inc i))))
+            (vs.jit.wasm-builder/wasm-buffer-call mb (self-funcidx mb))  ;; self = the module-root fn ($entry; funcidx 0 in w4, after-imports in wext)
+            rb))))))
 
 ;; ── =/not= over STRING operands — interned-offset identity ─────────────
 ;; A string/keyword literal interns (DEDUPED) to ONE slab offset (w1-emit-interned
@@ -13046,6 +13072,32 @@
       (do (vs.jit.wasm-builder/wasm-buffer-drop mb)          ;; an any result: the handle, whatever the tag
           (vs.jit.wasm-builder/local-get mb p)))
     (w5-typed-call-note! (nth (w5-typed-calls-of mb) 3) (uni-callee-name node) sig)
+    (w6-mt-host)))
+;; THE INSTANCE'S SELF-CALL (w5-typed-self): the arguments raw at sig's valtypes, as a typed call's, then `call fi` — the
+;; instance itself, whose functype is the params at their valtypes -> (i32 tag, payload), no name leaf — the payload
+;; parked; tag 1 its low word the handle, tag 0 the scalar boxed once; an any result the handle whatever the tag. Not a
+;; door's site (the door reads a typed call's mark only) and not a typed-call row: the callee is the def itself
+(defn w5-emit-typed-self-call [mb node env sig fi]
+  (let [ps (nth sig 0) r (nth sig 1) p (w5-typed-park mb env sig)]
+    (loop [i 0]
+      (when (< i (count ps))
+        (let [t (nth ps i)]
+          (cond (= t "long") (w5-emit-rung mb (call-arg node i) env 0xF2)
+                (= t "double") (w5-emit-rung mb (call-arg node i) env 0xF3)
+                :else (w6-emit-host-operand mb (call-arg node i) env)))
+        (recur (+ i 1))))
+    (vs.jit.wasm-builder/wasm-buffer-call mb fi)
+    (vs.jit.wasm-builder/local-set mb p)                     ;; the payload parked, the tag on top
+    (if (or (= r "long") (= r "double"))
+      (do (vs.jit.wasm-builder/if-result-i32 mb)             ;; tag 1: the payload's low word is the handle
+          (vs.jit.wasm-builder/local-get mb p)
+          (when (= r "double") (w5-op mb 0xbd))              ;; i64.reinterpret_f64
+          (w5-op mb 0xa7)                                    ;; i32.wrap_i64
+          (vs.jit.wasm-builder/wasm-buffer-else mb)          ;; tag 0: the scalar, boxed once
+          (w5-emit-box-local mb p (if (= r "long") (w6-mt-long) (w6-mt-dbl)))
+          (vs.jit.wasm-builder/wasm-buffer-end mb))
+      (do (vs.jit.wasm-builder/wasm-buffer-drop mb)
+          (vs.jit.wasm-builder/local-get mb p)))
     (w6-mt-host)))
 ;; THE TYPED CALL AT A DOOR (U2 step 5b, §2.2 (d); C, out/u2.md 7:02 AM ET). A door takes an operand x the rung does not
 ;; class, evaluates it boxed into the derived i32 scratch t and tests t: T1's long and double doors (w5-emit-t1-door-l / -d,

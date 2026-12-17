@@ -257,8 +257,17 @@ LINK):
       - Parity: `toolchain/dsl-backend-parity`'s ENCODE column compares the two routes per root. No def has signatures
         until unit 1's table lands, so no root measures this yet; every root today has no instance, and its bytes
         route is unchanged but for the watch calls, which write nothing.
-    - Not yet written: the instance's own calls of its def (a self-call) go through `$entry`, boxed. A raw call from
-      a rung context is §2.2 (d)'s, step 5.
+    - THE INSTANCE'S SELF-CALL (written 2026-12-17 by C, NOT BUILT, NOT TESTED; `jit_wasm.vs` `w5-typed-self`,
+      `w5-emit-typed-self-call`, `w5-emit-self-call`; `runtime_abi.vs` `uni-typed-bodies`; `backend.vs`
+      `d-emit-typed-self-call`, `d-emit-self-call`, uni-module's raws; `encode.vs` `wasm/typed-self`). While an
+      instance's body is walked, the frame knows the instance's signature and its own funcidx (byte route: $entry's + 1
+      + k; DSL route: $entry's + 1, or + 5 with invoke-defns' four, + k). A fixed-arity self-call whose every argument
+      matches the signature (a long / double param an argument of that rung class, an any param anything) calls the
+      instance itself: the arguments raw, `call`, the payload parked, then tag 1 the handle and tag 0 the scalar boxed
+      once, as a typed call's boxed context. It reads its arguments through the aliases, so the watch notes no boxed
+      read for it, and a body whose only boxed read of a guarded parameter was a self-call's argument now qualifies as
+      THE RAW INSTANCE. Any other self-call goes through `$entry`, boxed, as before. Not written: tag 0 continuing raw
+      in a rung context (a self-call is no door's typed site, and `w5-rung-mt` gives it no rung class), §2.2 (d)'s.
 - **The result** is the table's union with `any`, as `(i32 tag, payload)`. Tag 0 means the payload is the scalar. Tag 1
   means the payload's low word is an `any` handle. This is P3 §5.2's `:tag` for `union`, and it is what lets a Var
   rebound at run time answer a non-scalar without a wrong answer (§7 Q2).

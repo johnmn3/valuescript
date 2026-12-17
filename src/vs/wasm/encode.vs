@@ -404,6 +404,7 @@
         (= h 'wasm/try-table) (let [k (tt-skip form)] (if (typed? form k) (typed-type form k) nil))
         (= h 'wasm/call-indirect) (cu/form-nth (cu/form-nth (mx-row st 1 (cu/form-nth form 2) "type") 1) 3)
         (= h 'wasm/typed-call) :i32                                       ;; U2 step 5a: the tag (enc-form!)
+        (= h 'wasm/typed-self) :i32                                       ;; THE INSTANCE'S SELF-CALL: the tag
         (= h 'wasm/select) (ftype st (cu/form-nth form 1) hint)         ;; U4.4-S1: the kernel arms
         (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy) (= h 'wasm/atomic-fence)) nil
         (= h 'wasm/local-tee) (local-type st (cu/form-nth form 1))
@@ -1035,6 +1036,20 @@
                 (enc! st (cu/form-nth form (+ 4 k)) (cond (= p "long") :i64 (= p "double") :f64 :else :i32) labels))
               (recur (inc k))))
           (enc! st (cu/form-nth form (+ 4 n)) :i32 labels)
+          (b! st 0x10) (uleb! st (cu/form-nth form 2))
+          (b! st 0x21) (uleb! st (local-index st (cu/form-nth form 1)))
+          :i32)
+        ;; (wasm/typed-self park fi sig arg…): THE INSTANCE'S SELF-CALL (vs.wasm.backend d-emit-typed-self-call) — the args
+        ;; at the signature's valtypes, `call fi` (the instance itself: no name leaf), the payload set into the park; the
+        ;; tag is left -> :i32
+        (= h 'wasm/typed-self)
+        (let [ps (nth (cu/form-nth form 3) 0) n (count ps)]
+          (when (not (= (cu/form-count form) (+ 4 n))) (refuse! (str "wasm/typed-self: arity " (- (cu/form-count form) 4))))
+          (loop [k 0]
+            (when (< k n)
+              (let [p (nth ps k)]
+                (enc! st (cu/form-nth form (+ 4 k)) (cond (= p "long") :i64 (= p "double") :f64 :else :i32) labels))
+              (recur (inc k))))
           (b! st 0x10) (uleb! st (cu/form-nth form 2))
           (b! st 0x21) (uleb! st (local-index st (cu/form-nth form 1)))
           :i32)
