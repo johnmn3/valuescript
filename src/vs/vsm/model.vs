@@ -984,11 +984,26 @@
         ((big n) (VsM.Res.noclaim "exact-to-double" s))
         ((ratio n d) (VsM.Res.noclaim "exact-to-double" s))
         (nan (VsM.notNum s))))
+    ;; a number op's arguments: the first that is no number decides the class, as Clojure's Numbers does — nil is a
+    ;; NullPointerException, anything else a ClassCastException (k answers that one, through VsM.notNum). MEASURED
+    ;; 2026-12-17 on main f7957e9f391's pair: vs.reader/vs-token-end? on nil, (< b 0), throws NullPointerException
+    (def VsM.npe [s VsM.S] VsM.Res (VsM.Res.stuck "NullPointerException" s))
+    (def VsM.isVnil [v VsM.V] Bool (match v (vnil true) (_ false)))
     (def VsM.num1 [vs (List VsM.V), s VsM.S, k (=> VsM.Num VsM.S VsM.Res)] VsM.Res
-      (VsM.args1 vs (fun [a VsM.V] (k (VsM.numOf (VsM.S.heap s) a) s)) (VsM.arity s)))
+      (VsM.args1 vs
+                 (fun [a VsM.V]
+                   (if (VsM.Num.isNum (VsM.numOf (VsM.S.heap s) a))
+                     (k (VsM.numOf (VsM.S.heap s) a) s)
+                     (if (VsM.isVnil a) (VsM.npe s) (k (VsM.numOf (VsM.S.heap s) a) s))))
+                 (VsM.arity s)))
     (def VsM.num2 [vs (List VsM.V), s VsM.S, k (=> VsM.Num VsM.Num VsM.S VsM.Res)] VsM.Res
       (VsM.args2 vs
-                 (fun [a VsM.V, b VsM.V] (k (VsM.numOf (VsM.S.heap s) a) (VsM.numOf (VsM.S.heap s) b) s))
+                 (fun [a VsM.V, b VsM.V]
+                   (if (VsM.Num.isNum (VsM.numOf (VsM.S.heap s) a))
+                     (if (VsM.Num.isNum (VsM.numOf (VsM.S.heap s) b))
+                       (k (VsM.numOf (VsM.S.heap s) a) (VsM.numOf (VsM.S.heap s) b) s)
+                       (if (VsM.isVnil b) (VsM.npe s) (k (VsM.numOf (VsM.S.heap s) a) (VsM.numOf (VsM.S.heap s) b) s)))
+                     (if (VsM.isVnil a) (VsM.npe s) (k (VsM.numOf (VsM.S.heap s) a) (VsM.numOf (VsM.S.heap s) b) s))))
                  (VsM.arity s)))
     ;; the bit operations are i64's, on two longs
     (def VsM.long2 [vs (List VsM.V), s VsM.S, f (=> Int Int Int)] VsM.Res

@@ -186,6 +186,16 @@
     (is (= :stuck (:ans r)))
     (is (not (str/blank? (:class r))) "the class VS throws, which the differential check compares")))
 
+(deftest nil-in-arithmetic-is-a-null-pointer
+  ;; the first argument that is no number decides: nil is NullPointerException, as VS throws (MEASURED 2026-12-17:
+  ;; vs.reader/vs-token-end? on nil, its (< b 0)); a keyword stays ClassCastException
+  (is (= {:ans :stuck :class "NullPointerException"}
+         (select-keys (run (prim :lt [:lit [:vnil]] (lng 0))) [:ans :class])))
+  (is (= "NullPointerException" (:class (run (prim :add (lng 1) [:lit [:vnil]])))))
+  (is (= "NullPointerException" (:class (run (prim :inc [:lit [:vnil]])))))
+  (is (= "ClassCastException" (:class (run (prim :add [:lit [:vkw "a"]] [:lit [:vnil]])))))
+  (is (= "NullPointerException" (:class (run (prim :add [:lit [:vnil]] [:lit [:vkw "a"]]))))))
+
 (deftest unmodelled-is-noclaim-never-done
   (let [r (run (prim :spawn (lng 0)))]
     (is (= :noclaim (:ans r)))

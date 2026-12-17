@@ -92,6 +92,14 @@
     (is (every? (heads (:term r)) [:loop1 :recur1 :if1]))
     (is (contains? (prim-ops (:term r)) :bit-shift-right))))
 
+(deftest a-span-counts-bytes
+  ;; a record's span length counts UTF-8 bytes; `subs` counts characters. vs.compiler-utils/form-concat's 327-byte
+  ;; span holds a `—`, and read as 327 characters it ran past the form and was refused :stale-record (MEASURED
+  ;; 2026-12-17, `vs prove --diff-corpus vs.compiler-utils`: 11 of 26 rows)
+  (doseq [nm '[vs.compiler-utils/form-concat vs.compiler-utils/dsl-list1 vs.compiler-utils/fresh-label]]
+    (testing (str nm)
+      (is (not= :stale-record (get-in (tr/translate-def nm) [:refused :reason]))))))
+
 (deftest a-term-is-a-kernel-term-of-type-E
   ;; the translator's answer is VsM syntax the kernel types, not an encoding beside it
   (let [entry (:entry (:term (tr/translate-form '(fn [x] (+ x 1)))))
