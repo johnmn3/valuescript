@@ -27,6 +27,11 @@
      close
          the split harvest's stamps, records check and HARVEST line, from --work's harvest.specs and harvest.write;
          exit 1 when a record is stale or doubled.
+     stamp
+         a harvest round's stamps (vs-build's corpus rounds): every definition's built/ stamps against the tree's
+         current records but those of the files --work's harvest.pending names (the rounds still to come), which keep
+         theirs and so stay stale for their own round; prints HARVEST-STAMP. --only (harvest): harvest exactly the
+         files named, adding none of the stamps' closure, and recompile --restamp's names of those files only.
      exec <cmd>…
          THE SESSION started through a pipe (vs.host/proc-open) as start_session starts it — inst, every stale file's
          forms re-presented one at a time, a file whose form answers an E row loaded whole — START on stderr, then the
@@ -68,7 +73,7 @@
 
 (def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt" "aot" "restamp"})
 
-(def flag-opts #{"no-cwasm" "keep-work" "quiet" "split"})
+(def flag-opts #{"no-cwasm" "keep-work" "quiet" "split" "only"})
 
 (defn- parse-args
   "{:opts {k v | k [v …] for ns} :pos [positional …]}: --k v, --k=v, flags; nil on an unknown option"
@@ -119,7 +124,8 @@
      :aot (get o "aot")
      :restamp (get o "restamp")
      :quiet (get o "quiet")
-     :split (get o "split")}))
+     :split (get o "split")
+     :only (get o "only")}))
 
 (def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
 
@@ -241,11 +247,16 @@
 ;; write keeps its old minter with this builder as a cutoff when its output is byte-equal. Its dependents are not
 ;; added: they are built against its digest, which a byte-equal re-mint does not change, and the check after the
 ;; write reads them by it.
-(defn- restamp [p file]
+(defn- restamp [p file srcs root]
   (if (nil? file)
     p
     (let [names (set (remove (fn [l] (= l "")) (map strip (s/split-on (slurp file) 10))))
-          moved (vec (filter (fn [n] (contains? names n)) (:fresh p)))]
+          ;; under --only (srcs, the round's logical names) a name of a later round's file stays fresh: its round
+          ;; recompiles it, and until then it is installed from the bundle as the rounds before it need it
+          mine? (fn [n] (or (nil? srcs)
+                            (let [raw (slurp (s/join (s/join root (records/def-rel n)) "record"))]
+                              (and (some? raw) (contains? srcs (:source (records/read-record raw)))))))
+          moved (vec (filter (fn [n] (and (contains? names n) (mine? n))) (:fresh p)))]
       (when (seq moved) (err "HARVEST-RESTAMP: " (count moved) " installed definitions recompiled for their minter line"))
       (if (empty? moved)
         p
@@ -290,13 +301,16 @@
         p (partition! c true)
         partition-ms (- (now) t0)
         closure-files (:stale-files p)
-        p (restamp p (:restamp c))
-        specs (reduce (fn [specs src]
+        p (restamp p (:restamp c) (when (:only c) (set (map (fn [sp] (second (spec-parts sp))) specs))) (:records c))
+        ;; THE ROUNDS (--only, vs-build's corpus rounds): exactly the files named; the closure's other files are later
+        ;; rounds' (MEASURED 2026-12-17 5:49 PM ET: one session over the collation's 2,856 stale corpus forms, every
+        ;; form of 18 files, reached 31,761 of the builder's 32,768 pages and trapped at jit_wasm.vs, its 19th load)
+        specs (if (:only c) (vec specs) (reduce (fn [specs src]
                         (if (some (fn [sp] (= (second (spec-parts sp)) src)) specs)
                           specs
                           (do (err "HARVEST-CLOSURE: " src " added (a definition there was built against one that recompiles)")
                               (conj specs (str (s/join (:vsdir c) src) "=" src)))))
-                      (vec specs) closure-files)
+                      (vec specs) closure-files))
         t1 (now)
         [bundle _] (bundle! c p)
         bundle-ms (- (now) t1)
@@ -380,6 +394,15 @@
    <work>/harvest.write) -> dies 1 when a record is stale or doubled"
   [c]
   (close-tail! c (:work c) (split-lines c "close" "harvest.specs") (split-minter (split-lines c "close" "harvest.write"))))
+
+(defn- stamp-mode
+  "stamp: a round's stamps — every definition's but those whose source <work>/harvest.pending names"
+  [c]
+  (let [pending (set (split-lines c "stamp" "harvest.pending"))
+        names (vec (keep (fn [[_ _ raw]] (let [r (records/read-record raw)] (when-not (contains? pending (:source r)) (:name r))))
+                         (records/all-defs (:records c))))]
+    (records/stamp-all (:vsdir c) (:records c) names)
+    (println (str "HARVEST-STAMP: " (count names) " definitions stamped · " (count pending) " files pending"))))
 
 (defn- exec-requests
   "the user's commands as [op payload] requests (session-start.py mode_exec's verbs): eval <form> · evalfile <path> ·
@@ -658,6 +681,7 @@
       (= mode "harvest") (harvest (config opts) (vec (rest pos)))
       (and (= mode "write") (= (count pos) 1)) (write-mode (config opts))
       (and (= mode "close") (= (count pos) 1)) (close-mode (config opts))
+      (and (= mode "stamp") (= (count pos) 1)) (stamp-mode (config opts))
       (= mode "exec") (exec-mode (config opts) (vec (rest pos)))
       (and (= mode "serve") (= (count pos) 1)) (serve-mode (config opts))
       :else (usage))))

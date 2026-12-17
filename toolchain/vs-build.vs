@@ -1511,14 +1511,34 @@
    corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale. Without
    wasmtime on the PATH THE SESSION runs on the native launcher (session-start --aot): MEASURED 2026-12-07 9:14 PM ET,
    the harvest of encode.vs's 14 records died `proc: wasmtime: No such file or directory` on a box with no wasmtime"
-  [tree root w files host-cmd ss]
+  [tree root w files host-cmd ss only?]
   (let [stale (set files)
         specs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) (str root "/vs/" f "=" f)))) corpus-order))]
     (when (seq specs)
       (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest")])
           (into (if (> (mp/file-size (str w "/restamp")) 0) ["--restamp" (str w "/restamp")] []))
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
+          (into (if only? ["--only"] []))
           (into ["--split" "harvest"]) (into specs)))))
+
+(defn- corpus-rounds
+  "THE CORPUS ROUNDS: the stale corpus files in corpus order, grouped so no round's files pass VS_HARVEST_ROUND_BYTES
+   of source (default 3,000,000; a file larger than that is a round alone). Each round is its own session: the session
+   compiles every form of each file it loads and keeps what each compile allocated, so one session over the whole
+   corpus outgrows the builder's memory. MEASURED 2026-12-17 5:49 PM ET (the collation over landing 21): one session
+   over 18 stale files reached 31,761 of the builder's 32,768 pages and trapped `unreachable` taking in jit_wasm.vs,
+   its 19th load; reader through analyzer (3,007,476 bytes) had reached 18,753 pages, core.vs (1,702,869) added 12,688"
+  [tree files]
+  (let [stale (set files)
+        fs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) f))) corpus-order))
+        b (let [e (System/getenv "VS_HARVEST_ROUND_BYTES")] (if (and e (not= e "")) (parse-long e) 3000000))]
+    (loop [i 0 cur [] cb 0 out []]
+      (if (< i (count fs))
+        (let [f (nth fs i) sz (mp/file-size (str tree "/" f))]
+          (if (and (> (count cur) 0) (> (+ cb sz) b))
+            (recur (inc i) [f] sz (conj out cur))
+            (recur (inc i) (conj cur f) (+ cb sz) out)))
+        (if (> (count cur) 0) (conj out cur) out)))))
 
 (defn- restamp-run!
   "THE RE-STAMP (docs/procedure.md §1 step 5): after a landing installs its pair, the pair re-mints every record it can
@@ -1739,7 +1759,9 @@
           host-cmd (let [h (System/getenv "VS_HOST_CMD")] (if (and h (not= h "")) (split-words h) ["vs-aot" "--host" "--inherit-env" "--dir" "/::/"]))
           ss (let [s (System/getenv "VS_SESSION_START_WASM")] (if (and s (not= s "")) s (str w "/session-start.wasm")))
           _ (say "kernel ports and corpus harvest side by side (jobs " jobs ")")
-          hv (harvest-argv tree root w (of "corpus") host-cmd ss)
+          rounds (corpus-rounds tree (of "corpus"))
+          nr (count rounds)
+          hv (when (> nr 0) (harvest-argv tree root w (first rounds) host-cmd ss (> nr 1)))
           ;; the session-start tool, compiled into the build's work dir when no other is named and kept while its key
           ;; stands (tool-key: the builder, its entry, src/vs/toolchain). MEASURED 2026-12-07: it was compiled once and
           ;; reused whatever its sources said (as ke.wasm was too, until kernel-tool-key), so a fix of the record writer in
@@ -1755,19 +1777,41 @@
           [rk kout unchecked] (kernel-leg tree w (of "kernel") jobs minter (first host-cmd))
           [rc cout] (if (nil? hid)
                       [0 ""]
-                      (let [r (host/proc-wait hid)
-                            ;; THE SPLIT HARVEST (session-start --split): the harvest stops at its rows, then its write and
+                      (let [;; THE SPLIT HARVEST (session-start --split): the harvest stops at its rows, then its write and
                             ;; its close (stamps, check, the HARVEST line) each run as a fresh process of the same tool, in
                             ;; turn, each only after the one before it ended 0: one process over every phase ran out of the
-                            ;; slab (MEASURED 2026-12-14, session-start.vs THE SPLIT HARVEST)
-                            part! (fn [mode] (host/proc-run (into host-cmd [ss "--root" root "--work" (str w "/harvest") mode])
+                            ;; slab (MEASURED 2026-12-14, session-start.vs THE SPLIT HARVEST). Over THE CORPUS ROUNDS
+                            ;; (corpus-rounds) each round is harvest · write · stamp (session-start stamp: every definition
+                            ;; but the later rounds' files', which stay stale for their own round), the last round's
+                            ;; close in place of its stamp, over every round's files
+                            hw (str w "/harvest")
+                            part! (fn [mode] (host/proc-run (into host-cmd [ss "--root" root "--work" hw mode])
                                                             {:cwd root :in :null :out :file :out-file (str w "/harvest-" mode ".log")
                                                              :err :file :err-file (str w "/harvest-" mode ".err")}))
                             logs (fn [stem] (str (file/read-file (str w "/" stem ".log")) (try (file/read-file (str w "/" stem ".err")) (catch Exception e ""))))
-                            log0 (logs "harvest")
-                            wr (when (and (= (:exit r) 0) (contains-text? log0 "HARVEST-ROWS: ")) (part! "write"))
-                            cl (when (and wr (= (:exit wr) 0)) (part! "close"))
-                            log (str log0 (if wr (logs "harvest-write") "") (if cl (logs "harvest-close") ""))
+                            lines-of (fn [v] (str (apply str (interpose "\n" v)) "\n"))
+                            log (loop [k 0 r (host/proc-wait hid) acc ""]
+                                  (let [last? (= k (dec nr))
+                                        log0 (logs "harvest")
+                                        wr (when (and (= (:exit r) 0) (contains-text? log0 "HARVEST-ROWS: ")) (part! "write"))
+                                        wok (and wr (= (:exit wr) 0))
+                                        _ (when wok
+                                            (if last?
+                                              (file/write-file (str hw "/harvest.specs") (lines-of (vec (apply concat rounds))))
+                                              (file/write-file (str hw "/harvest.pending") (lines-of (vec (apply concat (drop (inc k) rounds)))))))
+                                        mode (if last? "close" "stamp")
+                                        cl (when wok (part! mode))
+                                        acc (str acc (if (> nr 1) (str "HARVEST-ROUND " (inc k) "/" nr ": " (apply str (interpose " " (nth rounds k))) "\n") "")
+                                                 log0 (if wr (logs "harvest-write") "") (if cl (logs (str "harvest-" mode)) ""))]
+                                    (if (and (not last?) cl (= (:exit cl) 0))
+                                      (do (say "corpus round " (inc k) "/" nr " written and stamped")
+                                          (delete-tree! hw)
+                                          (recur (inc k)
+                                                 (host/proc-run (harvest-argv tree root w (nth rounds (inc k)) host-cmd ss true)
+                                                                {:cwd root :in :null :out :file :out-file (str w "/harvest.log")
+                                                                 :err :file :err-file (str w "/harvest.err")})
+                                                 acc))
+                                      acc)))
                             hl (last (filter (fn [l] (mp/starts-with? l "HARVEST:")) (text-lines log)))
                             ok (and hl (or (contains-text? hl "stale 0")
                                            (let [i (mp/index-of hl " doubled 0" 0)] (and (>= i 0) (contains-text? (.slice hl 0 i) "stale ")))))]
