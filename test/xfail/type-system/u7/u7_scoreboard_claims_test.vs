@@ -23,7 +23,11 @@
 ;; ── the board's support definitions, as written there
 (defn f1 [x] (+ x 3))
 (defn fd [x y] (+ (* x y) 0.5))
-(defn apply-f [g n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g i))) acc)))
+;; z = (bit-and n (quot n (inc n))) is 0 for every n >= 0, but no compiler can prove it. The six rows that add a
+;; function of i XOR it into i, so their loop cannot be summed in closed form and skipped: after landing #19 VS did
+;; (long-add took the same time at every n and the board read 0 ns). Built from bit-and, quot and inc, ops the cost
+;; checker bounds, and on the JVM it is a primitive long computed once per call.
+(defn apply-f [g n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc))))
 (defprotocol P (pm [this x]))
 (deftype T1 [k] P (pm [_ x] (+ x k)))
 (deftype T2 [k] P (pm [_ x] (- x k)))
@@ -33,15 +37,15 @@
 (defmethod mm :b [_] 2)
 
 ;; ── the rows, each with its claim (one line each, as on the board)
-(defn ^:balanced long-add [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))
+(defn ^:balanced long-add [n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (bit-xor i z))) acc))))
 (defn double-add [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x 1.5)) x)))
 (defn double-mul-add [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (+ (* x 0.999) 0.5)) x)))
 (defn double-cmp [n] (loop [i 0 x 0.25 c 0] (if (< i n) (recur (inc i) (+ (* x 0.5) 0.75) (if (> x 1.0) (inc c) c)) c)))
-(defn defn-call-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 i))) acc)))
+(defn defn-call-long [n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 (bit-xor i z)))) acc))))
 (defn defn-call-double [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (fd x 0.999)) x)))
-(defn closure-call [n k] (let [g (fn [x] (+ x k))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g i))) acc))))
+(defn closure-call [n k] (let [g (fn [x] (+ x k)) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc))))
 (defn hof-call [n] (apply-f f1 n))
-(defn protocol-mono [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc))))
+(defn protocol-mono [n] (let [t (T1. 3) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t (bit-xor i z)))) acc))))
 (defn protocol-bi [n] (let [a (T1. 3) b (T2. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc))))
 (defn multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc))))
 (defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
@@ -60,7 +64,7 @@
 (defn vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
 (defn vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
 (defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n))))
-(defn ^:balanced atom-swap [n] (let [a (atom 0)] (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a))))
+(defn ^:balanced atom-swap [n] (let [a (atom 0) z (bit-and n (quot n (inc n)))] (loop [i 0] (if (< i n) (do (swap! a + (bit-xor i z)) (recur (inc i))) @a))))
 (defn ^:balanced alloc-vec2 [n] (loop [i 0 v [0 0]] (if (< i n) (recur (inc i) [i (nth v 0)]) (+ (nth v 0) (nth v 1)))))
 (defn ^:balanced alloc-map2 [n] (loop [i 0 m {:a 0 :b 0}] (if (< i n) (recur (inc i) {:a i :b (:a m)}) (+ (:a m) (:b m)))))
 (defn kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
