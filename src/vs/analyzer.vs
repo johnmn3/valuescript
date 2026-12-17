@@ -485,9 +485,34 @@
 ;; otherwise. The flag keeps the door call's own vector operand bare, as lit-meta-skip keeps a wrapped
 ;; literal's; a literal carrying meta keeps the meta paths (lit-typed-form / with-meta) — force never
 ;; preempts them. The guard is user-def-meta?'s, as the meta arms': a named namespace, every one since unit N.
+;; VS_SHAPE_OFF (type-system unit 8 §2.1; written 2026-12-17, NOT BUILT, NOT TESTED): the per-pass A/B switch. A
+;; comma list of pass keys — tuple esc ua zh-loop ksr sbv rv rvm cvw lu ls rng sc tc rm zh-sp zh-reduce f6-lin arrow —
+;; read once a process, as f1-on? reads VS_F1; unset, every pass runs. Each pass asks (shape-off? its-key) at its entry,
+;; before any other test, and answers what it answers for a form it does not take (nil, -1, or the form unchanged). It
+;; lives only until the last retirement (U8 §3 step 5), and its key goes with each retired pass
+(def shape-off-keys (atom nil))
+(defn shape-off-parse [v]
+  (loop [i 0 st 0 out []]
+    (if (< i (count v))
+      (if (= (subs v i (+ i 1)) ",")
+        (recur (+ i 1) (+ i 1) (if (> i st) (conj out (subs v st i)) out))
+        (recur (+ i 1) st out))
+      (if (> i st) (conj out (subs v st i)) out))))
+(defn shape-off? [k]
+  (let [ks0 (deref shape-off-keys)
+        ks (if (nil? ks0)
+             (let [v (System/getenv "VS_SHAPE_OFF")
+                   p (if (nil? v) [] (shape-off-parse v))]
+               (reset! shape-off-keys p)
+               p)
+             ks0)]
+    (loop [i 0] (if (< i (count ks)) (if (= (nth ks i) k) true (recur (+ i 1))) false))))
+(declare sbv-on?)
+(defn sbv-shape-on? [] (if (shape-off? "sbv") false (sbv-on?)))
 (def tuple-force-skip (atom false))
 (defn tuple-force? [form ns]
   (and (= (System/getenv "VS_TUPLE") "force")
+       (not (shape-off? "tuple"))
        (not @tuple-force-skip)
        (user-def-meta? ns)
        (nil? (vs.analyzer/reader-form-meta-form form))
@@ -528,6 +553,7 @@
     :else 0))
 (defn tuple-lit? [form ns]
   (and (= (System/getenv "VS_TUPLE") "lit")
+       (not (shape-off? "tuple"))
        (not @tuple-force-skip)
        (user-def-meta? ns)
        (nil? (vs.analyzer/reader-form-meta-form form))
@@ -1006,7 +1032,7 @@
                    (if (< i n) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b p) (if (< i m) g nil)) b))))
         (accumulator-2 t b)))))
 (defn sbv-let-hit? [bv]
-  (if (sbv-on?)
+  (if (sbv-shape-on?)
     (loop [i 0]
       (if (< (+ i 1) (form-count bv))
         (if (and (sbv-pat? (form-nth bv i)) (form-vector? (form-nth bv (+ i 1)))) true (recur (+ i 2)))
@@ -1030,7 +1056,7 @@
 ;; ---- the loop: plan = per binding pair its pattern's width, or -1 for a pair kept as it was ----
 (declare sbv-loop-plan0)
 (defn sbv-loop-plan [bv]
-  (if (sbv-on?) (sbv-loop-plan0 bv) nil))
+  (if (sbv-shape-on?) (sbv-loop-plan0 bv) nil))
 (defn sbv-loop-plan0 [bv]
   (loop [i 0 a (vs.analyzer/reader-accum-new) hit false]
     (if (< (+ i 1) (form-count bv))
@@ -1167,7 +1193,7 @@
 ;; the fn with its self-recurring arities on slots; nil when none is
 (declare sbv-fn-form0)
 (defn sbv-fn-form [form scope nsc]
-  (if (sbv-on?) (sbv-fn-form0 form scope nsc) nil))
+  (if (sbv-shape-on?) (sbv-fn-form0 form scope nsc) nil))
 (defn sbv-fn-form0 [form scope nsc]
   (let [n (form-count form)
         i0 (if (and (> n 1) (reader-symbol? (form-nth form 1))) 2 1)
@@ -1248,7 +1274,7 @@
   (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j w) (recur (+ j 1) (vs.analyzer/reader-accum-push a (sbv-sym k (str s j)))) a)))
 ;; the reduce as a vector slot loop beside the reduce; nil when not exact
 (defn sbv-reduce-form [form scope nsc]
-  (if (and (sbv-on?) (= (form-count form) 4) (sbv-core-fn-head? (form-nth form 0) "reduce" scope nsc))
+  (if (and (sbv-shape-on?) (= (form-count form) 4) (sbv-core-fn-head? (form-nth form 0) "reduce" scope nsc))
     (let [f (form-nth form 1) init (form-nth form 2) c (form-nth form 3)
           nf (if (form-list? f) (form-count f) 0)
           ps (if (> nf 2) (form-nth f 1) nil)]
@@ -4053,6 +4079,8 @@
         (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector b2) inner))))))
 ;; the pass's door: nil, or the form to analyze in form's place
 (defn rv-form [form head scope ns]
+  (if (shape-off? "rv") nil
+  (do
   (if (nil? (deref view-types))
     nil
     (if (java-lowering? ns)
@@ -4061,7 +4089,7 @@
           (rv-let-form form scope ns)
           nil)
         (rv-direct-form form scope ns))
-      nil)))
+      nil)))))
 ;; ── THE VIEW'S METHODS (P, 2026-12-07) ────────────────────────────────────────────────────────────────────────────
 ;; A value of a view type built in the frame is its fields, as locals (above) — and a protocol method called on it is
 ;; the type's own inline method, known where the value is built: in `(let [t (T. e …)] … (m t a …) …)` the call IS
@@ -4245,6 +4273,8 @@
 (defn rvm-arg [r i] (vs.reader-host/sym (str "vwa--" r "--" i) nil))
 ;; f, a call (m r a …) of a method the view serves by its bare name: the index of its key among names — else -1
 (defn rvm-hit [f h r names scope ns]
+  (if (shape-off? "rvm") -1
+  (do
   (let [n (form-count f)]
     (if (> n 1)
       (let [t (form-nth f 1)]
@@ -4253,7 +4283,7 @@
             (rv-index names (str "#" (reader-symbol-name h) "/" (- n 2)))
             -1)
           -1))
-      -1)))
+      -1)))))
 ;; the call (m r a …) as the method's body in its place (k: its key's index): the arguments read as rv-sub reads any
 ;; argument and evaluated once, in order, where they stand; the params bound to them — one param directly, two or more
 ;; through vwa--<r>--<i> (an argument must not read a param bound before it); then the body over the view
@@ -4605,6 +4635,8 @@
 ;; the pass's door (vs-loop, a loop of plain names): nil, or the loop to analyze in form's place — the first binding,
 ;; in order, that goes on slots (the loop it answers comes back through here for the next)
 (defn cvw-loop-form [form scope ns]
+  (if (shape-off? "cvw") nil
+  (do
   (if (if (sbv-on?) (if (nil? ns) false (java-lowering? ns)) false)
     (let [bv (form-nth form 1)
           nb2 (form-count bv)]
@@ -4616,7 +4648,7 @@
             (let [t (if (cvw-cand? bv j ns) (cvw-loop-at form bv j scope ns) nil)]
               (if (nil? t) (recur (+ j 2)) t))
             nil))))
-    nil))
+    nil))))
 (defn vs-deftype [form scope ns opts]
   ;; the native lowering (macros.vs expand-deftype-leg) — the type's key,
   ;; a map-building `T--vs-new`, `->T`, and an extend-type for inline
@@ -5346,7 +5378,7 @@
               body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
-    (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
+    (if (if (shape-off? "rv") false (rv-head? head scope ns)) (not (nil? (rv-pins form))) false)
       (vs-analyze (rv-pinned-form head form (rv-pins form)) scope ns opts)
     (and (reader-symbol? head) (nil? (reader-symbol-ns head))
          (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name head)))
@@ -6035,6 +6067,8 @@
     false))
 (defn ls-source [x] (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "line-source" "vs.interop") (form-nth x 1))))
 (defn line-src-form [form uname scope ns]
+  (if (shape-off? "ls") nil
+  (do
   (if (if uname (java-lowering? ns) false)
     (let [n (form-count form)
           lst (form-nth form (- n 1))]
@@ -6054,7 +6088,7 @@
                                                           form 2 n))
                                   (ls-source (form-nth (form-nth form 1) 1))))
         :else nil))
-    nil))
+    nil))))
 ;; ── THE COUNTED RANGE (perf-C 2026-12-01; the cursor over a range is a number) ─────────────────────────────────────────
 ;; `(doseq [B (range N)] body…)` and `(doseq [B (range A E)] body…)`, where doseq and range are the core's (no local,
 ;; refer or def of this namespace spells either), are the counting loop Clojure's own walk of that range is:
@@ -6081,6 +6115,8 @@
 (defn esc-bound-local? [x scope]
   (and (reader-symbol? x) (nil? (reader-symbol-ns x)) (not (nil? (scope-local scope (reader-symbol-name x))))))
 (defn rng-doseq-form [form uname scope ns]
+  (if (shape-off? "rng") nil
+  (do
   (if (if (= uname "doseq") (java-lowering? ns) false)
     (let [n (form-count form)
           bv (if (>= n 2) (form-nth form 1) nil)
@@ -6123,7 +6159,7 @@
                                             lp)))))
             nil))
         nil))
-    nil))
+    nil))))
 ;; ── THE UNSHARED ATOM (perf-C 2026-12-01; docs/wave8-perf/PLAN.md U2 "in the frame", for an atom) ────────────────────────
 ;; `(let [a (atom INIT) …] statement… value)` whose atom NOTHING BUT THIS FRAME'S OWN STATEMENTS ever touches is no atom:
 ;; its value is a local, each (swap! a f x…) the rebinding `a` to (f a x…), each (reset! a v) to v, each @a the local,
@@ -6846,6 +6882,8 @@
       cur)))
 ;; THE CELL MAP over the let `form`: the rewritten let, or nil when no binding qualifies
 (defn esc-sra-let [form uname scope ns]
+  (if (shape-off? "esc") nil
+  (do
   (if (if (= uname "let") (if (java-lowering? ns) (ls-core-name? "get" scope ns) false) false)
     (let [n (form-count form)
           bv (if (> n 2) (form-nth form 1) nil)
@@ -6895,7 +6933,7 @@
                 (recur (+ i 2) off cur hit)))
             (do (reset! ua-bad false) (if hit (esc-guarded form cur) nil))))
         nil))
-    nil))
+    nil))))
 ;; the let's value form: a loop carries the cells, anything else is a READ
 ;; ESC — THE CELL'S COLLECTION IS ZH'S: a carried loop's cells are loop locals seeded from the let's init, so the loop is
 ;; ZH's owned accumulator shape (THE OWNED LOOP ACCUMULATOR, P9's local seed) — but ZH walks the root form BEFORE this
@@ -6949,7 +6987,7 @@
     :else x))
 (defn ua-let-form [form uname scope ns]
   (let [sra (esc-sra-let form uname scope ns)]   ;; ESC: a map of cells only its keys read is its cells (below)
-    (if (nil? sra) (ua-let-form1 form uname scope ns) sra)))
+    (if (nil? sra) (if (shape-off? "ua") nil (ua-let-form1 form uname scope ns)) sra)))
 ;; THE HOISTED CORE READ UNDONE INSIDE A CELL'S LET: T8 (h8-loop-site) wraps a loop as (let [conj__h8 clojure.core/conj …]
 ;; loop) before ESC reads the let, so a cell write (vswap! v conj i) reaches ZH as (conj__h8 v i), which ZH does not know
 ;; as conj: the carried loop stayed persistent (MEASURED 2026-12-07, pair 1eb0b433e56e9bb4: q-loop-stmt 10,000 51,192
@@ -16313,6 +16351,8 @@
                                 (f6-direct-l3 (f6-direct-core "prog-h-lin-seal") (f6-direct-l4 head f2 i c) i)))))
 ;; the site's emission, or nil (the form stays as written and the walk goes on into it)
 (defn f6-lin-site [x cx]
+  (if (shape-off? "f6-lin") nil
+  (do
   (if (if (form-list? x) (if (= (form-count x) 4) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
     (let [kv (f6-c9-core? (form-nth x 0) "reduce-kv" cx)]
       (if (if kv true (f6-c9-core? (form-nth x 0) "reduce" cx))
@@ -16333,7 +16373,7 @@
                 nil))
             nil))
         nil))
-    nil))
+    nil))))
 
 ;; x's elements walked: an accumulator of all of x, or nil when none changed (an unchanged form keeps its own
 ;; object — its locations and its metadata). The children of a binding form see its names (f1-form-locals,
@@ -17450,6 +17490,8 @@
             :else (recur (+ p 2))))
         -1))))
 (defn zh-loop-site [f locals ns]
+  (if (shape-off? "zh-loop") nil
+  (do
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)
         p (if (nil? bv) -1 (if (form-vector? bv) (if (= 0 (bit-and (form-count bv) 1)) (zh-seed-pos bv locals ns) -1) -1))]
     ;; U3 step 7: a binding's seed a fresh call (any position) — bound once in front of the loop, the loop read with that
@@ -17466,7 +17508,7 @@
           (zh-loop-site-at f locals ns)
           (do (zh-push-seed! ss)   ;; the loop as written, where the seed test sends it, still owns the seed: A2 reads it fresh
               (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector (accumulator-2 ss (form-nth bv (+ p 1)))) r)))))
-      (zh-loop-site-at f locals ns))))
+      (zh-loop-site-at f locals ns))))))
 (defn zh-loop-site-at [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
     (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
@@ -17525,6 +17567,8 @@
 ;; (reduce F INIT C) / (reduce-kv F INIT C), INIT an empty collection literal and F linear in its accumulator:
 ;; (persistent! (reduce F! (transient INIT) C)), C walked; nil otherwise
 (defn zh-site [f locals ns]
+  (if (shape-off? "zh-reduce") nil
+  (do
   (if (= (form-count f) 4)
     (let [h (form-nth f 0)
           kv (f1-core-head? h "reduce-kv" locals ns)]
@@ -17556,7 +17600,7 @@
                                                           (zh-l (accumulator-4 h (form-nth f 1) ss c2))))))
                 site))))
         nil))
-    nil))
+    nil))))
 ;; ── THE LAZY SPINE (zh-sp): the linearity treatment on a singly-consumed lazy pipeline. Where a terminal walk
 ;; (reduce / reduce with no init / count / last) consumes a pipeline whose every layer and whose source are
 ;; provably fresh (zh-sp-fresh?), the walk and each pipeline layer are rewritten to releasing variants
@@ -17989,6 +18033,8 @@
     (not (reader-symbol? x))))
 ;; a terminal walk over a proven pipeline becomes the releasing walk, guarded on every var it substitutes
 (defn zh-sp-site [f locals ns]
+  (if (shape-off? "zh-sp") nil
+  (do
   (if (if (nil? (deref zh-top)) true (zh-sp-f1-takes? f locals ns))
     nil
     (let [h (form-nth f 0)
@@ -18039,7 +18085,7 @@
             (let [svars (deref zh-site-vars)]
               (zh-sp-use! term ns)
               (reset! zh-site-vars prev-vars)
-              (if (nil? svars) fast (zh-guard svars fast (zh-sp-fallback f svars) ns)))))))))
+              (if (nil? svars) fast (zh-guard svars fast (zh-sp-fallback f svars) ns)))))))))))
 ;; zh-has?'s cheap shape test for a possible spine site (a false positive only costs the walk)
 (defn zh-sp-shape? [form hn n]
   (and (> n 1)
@@ -18248,6 +18294,8 @@
                           inner
                           r)))))
 (defn sc-loop-site [f locals ns]
+  (if (shape-off? "sc") nil
+  (do
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
     (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
       (let [nv (form-count bv)
@@ -18292,7 +18340,7 @@
                                                 slow)))))
                 (recur (+ p 2))))
             nil)))
-      nil)))
+      nil)))))
 ;; THE TEXT CURSOR (P, 2026-12-07; binary-native §5.2's root rule, P2-reads' raw read of a held immutable value): a loop
 ;; that reads a text S by index,
 ;;   (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt S (rem i 1000)) \a) (inc acc) acc)) acc))
@@ -18461,6 +18509,8 @@
       (let [acc (zh-walk-kids lp (f1-form-locals lp locals) ns)] (if (nil? acc) lp (vs.analyzer/make-list acc)))
       h)))
 (defn tc-loop-site [f locals ns]
+  (if (shape-off? "tc") nil
+  (do
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
     (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
       (let [s (tc-find f)
@@ -18483,7 +18533,7 @@
                                           fast)
                                 (tc-rest f locals ns))))
           nil))
-      nil)))
+      nil)))))
 ;; THE FUSED REDUCE-MAP (P6, 2026-12-03; GEOMEAN-LEVERS §4.2 P6): (reduce F I (map M V)), V a kernel vector at run time, is
 ;; ONE walk of V's items in core (prog-h-reduce-vmap) — (F acc (M x)), a Reduced ending it with its value — where the form
 ;; as written built map's lazy chunked seq and reduce walked its cells. F, I, M and V are evaluated once, in that order, as the form
@@ -18516,6 +18566,8 @@
     true))
 (defn rm-by-var [s] (zh-sp-l2 (zh-sym "deref") (zh-sp-l2 (vs.reader-host/sym "var" nil) s)))   ;; (deref (var s))
 (defn rm-site [f locals ns]
+  (if (shape-off? "rm") nil
+  (do
   (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c (form-nth f 3)]
       (if (if (zh-core? c "map" locals ns)
@@ -18538,7 +18590,7 @@
                       (accumulator-4 rf (form-nth f 1) ri (form-nth f 2)) rm) (form-nth c 1)) rv) (form-nth c 2))]
           (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector binds) guarded))
         nil))
-    nil))
+    nil))))
 ;; THE HOISTED CORE READ (T8 hoist, 2026-12-03; GEOMEAN-LEVERS §4.1 T8): a clojure.core fn named as a VALUE inside a loop's
 ;; body — `+` in (swap! a + i), `inc` in (update m k inc), a reducing fn handed on — is read by name on every iteration
 ;; (prog:lookup-value: an identity-cache miss, then a by-string scan; MEASURED before, §4.1 T8: atom-swap 9 %, the
@@ -20906,9 +20958,11 @@
     :else form))
 
 (defn ksr-walk-top [form ns]
+  (if (shape-off? "ksr") form
+  (do
   (reset! ksr-sites 0)
   (reset! ksr-temps 0)
-  (ksr-walk form ns (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
+  (ksr-walk form ns (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))))
 
 (declare esc-cap-wants?)
 (defn auto-walk-eligible? [form scope ns opts]
@@ -21670,7 +21724,7 @@
         ;; THE STAGE ROW GATE (vs.macros, above expand-auto-thread-last): the auto>> this form's `->>` chains become asks
         ;; pl-chain-silent? in this namespace before it groups their steps, while the form is analyzed
         _g (vs.macros/xf-chain-gate! (if (pl-on?) (fn [forms] (pl-chain-silent? forms ns)) nil))
-        w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
+        w (if (if (shape-off? "arrow") false (auto-walk-has? f1)) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
     (vs.macros/xf-chain-gate! nil)
     (reset! auto-walk-busy false)
@@ -29149,6 +29203,8 @@
 
 ;; ── A1: the let rewrite — nil when nothing is dropped ──
 (defn lu-let-form [form ns scope]
+  (if (shape-off? "lu") nil
+  (do
   (let [bv (form-nth form 1)
         bn (form-count bv)
         n (form-count form)]
@@ -29199,7 +29255,7 @@
               (nil? tail) nil
               (lu-body-has-recur? form 2)
                 (vs.analyzer/make-list (vs.analyzer/reader-accum-push (mx-acc-onto (accumulator-2 (form-nth form 0) (vs.analyzer/make-vector nb)) form 2 (- n 1)) tail))
-              :else (vs.analyzer/make-list (accumulator-3 (form-nth form 0) (vs.analyzer/make-vector nb) tail)))))))))
+              :else (vs.analyzer/make-list (accumulator-3 (form-nth form 0) (vs.analyzer/make-vector nb) tail)))))))))))
 
 ;; ── A2: the loop rewrite — nil when nothing is superseded ──
 (defn lu-rw-recur [f ps xs]   ;; ps / xs: accumulators of the positions and their names
@@ -29221,6 +29277,8 @@
             (vs.analyzer/make-list a)))
         (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (lu-rw-recur (form-nth f j) ps xs))) (vs.analyzer/make-list a)))))))
 (defn lu-loop-form [form ns scope]
+  (if (shape-off? "lu") nil
+  (do
   (let [bv (form-nth form 1)
         bn (form-count bv)
         n (form-count form)]
@@ -29246,22 +29304,26 @@
         (if (= (js-length ps) 0)
           nil
           (loop [j 2 a (accumulator-2 (form-nth form 0) bv)]
-            (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (lu-rw-recur (form-nth form j) ps xs))) (vs.analyzer/make-list a))))))))
+            (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (lu-rw-recur (form-nth form j) ps xs))) (vs.analyzer/make-list a))))))))))
 
 ;; ── C2: a statement whose value is fresh is dropped where it is made ──
 (defn lu-stmt-form [f ns scope]
+  (if (shape-off? "lu") f
+  (do
   (if (lu-fresh-form? f ns scope)
     (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-drop-own" "vs.core") f))
-    f))
+    f))))
 
 ;; ── C3: a map / set literal built at run time, through the row that owns its input vector — nil for a literal of
 ;; constants only (the emitter's own path keeps it) ──
 (defn lu-literal-form [form set?]
+  (if (shape-off? "lu") nil
+  (do
   (if (lu-live-lit? form)
     (let [n (form-count form)]
       (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (if set? "rt-setof-own" "rt-kvmap-own") "vs.core")
                                 (if (= n 0) nil (vs.analyzer/make-vector (mx-acc-onto (vs.analyzer/reader-accum-new) form 0 n))))))
-    nil))
+    nil))))
 
 ;; ══ THE TYPE FACTS (type-system U1) ═════════════════════════════════════════════════════════════
 ;; Every name in this section is prefixed ty- (U1 §2). Step 1 lands ty-anode-shape here, ahead of

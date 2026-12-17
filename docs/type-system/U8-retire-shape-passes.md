@@ -228,6 +228,27 @@ runs only.
 5. **Move the green files** from `test/xfail/type-system/u8/` to `test/vs/`, in the commit that turns each green
    (test/xfail/type-system/README.md). Remove `VS_SHAPE_OFF` once its last key is gone, in a commit that says why.
 
+### 3.1 Status, 2026-12-17 (C, on John's order to implement every lane; NOT BUILT, NOT TESTED)
+
+- **Step 1 written.** `VS_SHAPE_OFF` is in analyzer.vs (`shape-off-keys`, `shape-off-parse`, `shape-off?`, before THE
+  SMALL VECTOR). Each key is asked at its pass's entry, before any other test, and the pass answers what it answers for
+  a form it does not take:
+  - wrapped at the defn's entry: `esc-sra-let` (esc), `zh-loop-site` (zh-loop), `ksr-walk-top` (ksr, the form),
+    `rv-form` (rv), `rvm-hit` (rvm, -1), `cvw-loop-form` (cvw), `lu-let-form`, `lu-loop-form`, `lu-literal-form` and
+    `lu-stmt-form` (lu; the statement unchanged), `line-src-form` (ls), `rng-doseq-form` (rng), `sc-loop-site` (sc,
+    which reaches `sc-fold-site`), `tc-loop-site` (tc), `rm-site` (rm), `zh-sp-site` (zh-sp), `zh-site` (zh-reduce),
+    `f6-lin-site` (f6-lin);
+  - inline: `tuple-force?` and `tuple-lit?` (tuple); `ua-let-form`'s second half (ua; ESC keeps its own key);
+    `vs-analyze-list-tail`'s pinned view (rv); `auto-walk-analyze`'s `->>` walk (arrow); SBV's four entries through
+    `sbv-shape-on?` (sbv), so THE VIEW CARRIED, which reads `sbv-on?`, keeps its own key.
+  - build.vs `guest-env-args` and `guest-switches` carry `VS_SHAPE_OFF`, `VS_ZH`, `VS_SBV`, `VS_KSR`, `VS_PAR`, `VS_F3i`
+    (and `VS_F3j` in the env list). build.vs is a front source: the landing re-seeds the front and its packs.
+  - `dvw` takes no key: §7 Q1's recommendation, which this step follows, measures it by deleting it in step 3e's
+    landing against step 1's pair.
+- **Steps 2 to 5 are not done.** Each deletion is conditional on its A/B: a pass whose pins fail with its key off, or
+  whose board row moves past 4 %, stays (§0, §3 step 2). Which of rows 1 to 21 are deleted is decided by those
+  measurements, so no deletion commit is written before they run.
+
 ## 4. Tests (`test/xfail/type-system/u8/`)
 
 | file | gaps | what it pins |

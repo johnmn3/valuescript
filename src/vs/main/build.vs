@@ -257,12 +257,15 @@
   (vec (mapcat (fn [n] (when-let [v (env ctx n)] ["--env" (str n "=" v)]))
                ["VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h"
                 "VS_F3r" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC"
-                "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_T1"])))
+                "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_T1"
+                ;; type-system unit 8 §2.1 (written 2026-12-17, NOT BUILT): the per-pass A/B switch, and the pass switches
+                ;; the guest did not see (§1.1: a VS_ZH=0 test could run the pass it means to turn off)
+                "VS_SHAPE_OFF" "VS_ZH" "VS_SBV" "VS_KSR" "VS_PAR" "VS_F3i" "VS_F3j"])))
 
 (def guest-switches
   ["VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG"
    "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD"
-   "VS_F6_LINES" "VS_ROW" "VS_BYTEROW" "VS_T1"])
+   "VS_F6_LINES" "VS_ROW" "VS_BYTEROW" "VS_T1" "VS_SHAPE_OFF" "VS_ZH" "VS_SBV" "VS_KSR" "VS_PAR" "VS_F3i"])
 
 ;; ── the artifact's table, the core ───────────────────────────────────────────────────────────────────────────────────
 
