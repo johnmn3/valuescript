@@ -88,7 +88,7 @@
     (is (= (infer/solve (infer/constraints half nil {} nil)) (:lp (infer/parse-certificate cert))))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 9")) :constraint))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 10 n:1")) :constraint)
-        "a potential is a constant")))
+        "a potential under a trip's cost, or one whose product with the count the bound does not cover")))
 
 ;; a loop that counts DOWN: no rule counts its trips, but nothing in it costs anything (R9). It answers a boolean
 (def down
@@ -244,6 +244,9 @@
     (is (= (lf [1 1] {}) (:kept r)))
     (is (= "cost callee t/callee blocks 2 $0:3" (line cert "cost callee t/callee blocks ")))
     (is (contains? (whys (swap-line cert "cost lp c.1 " "cost lp c.1 2 xs:2")) :constraint))
+    ;; a callee's kept form past linear terms is read as all the call allocated, so a kept of 1 no longer follows. Before
+    ;; (the products unit, U7 §2.8): the checker read the linear terms alone, and the kept of 1 checked
+    (is (= #{:bound} (whys (swap-line cert "cost callee t/callee kept " "cost callee t/callee kept 1 $0,$1:1"))))
     ;; with no bound for the callee there is none for the caller
     (is (= "cost none :callee 1" (line (infer/certificate caller {}) "cost none ")))
     ;; a callee's size term on an argument that has no size
@@ -431,6 +434,75 @@
     (is (contains? (whys (swap-line cert "cost kept blocks " "cost kept blocks 0")) :bound))
     (is (contains? (whys (swap-line cert "cost dom " "cost dom a atom/map")) :dom) "a vector stored in an atom of maps")))
 
+;; a record of a type a domain names (the record unit): (defn rf [r] (:a r)), r a record/t/R of fields :a :b, and
+;; (defn rs [a i] (reset! a (R. i 2))). The certificate carries the type's fields, and the checker re-derives each read's
+;; key and each constructor's arity against them
+(def rec-get [0 :defn "t/rf" ["r"] [1 :op "get-record" ["any" "any"] [2 :var "r"] [3 :const ":a"]]])
+(def rec-store [0 :defn "t/rs" ["a" "i"] [1 :op "reset-atom" ["any" "any"] [2 :var "a"]
+                                          [3 :op "record" ["any" "raw" "any"] [4 :const "t/R"] [5 :var "i"] [6 :const 2]]]])
+(deftest a-records-fields-are-its-types
+  (infer/note-record-type! "t/R" [":a" ":b"])
+  (let [cert (infer/certificate rec-get {:dom [["r" "record/t/R"]]})]
+    (is (:ok (check/check cert)) (pr-str (:refused (check/check cert))))
+    (is (= "cost fields t/R :a :b" (line cert "cost fields ")))
+    (is (contains? (whys (str/replace cert "[3 :const \":a\"]" "[3 :const \":c\"]")) :dom) "a key naming no field")
+    (is (contains? (whys (swap-line cert "cost fields " "cost fields t/R :b")) :dom) "a type without the field")
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom r map")) :dom) "a map is no record"))
+  (let [cert (infer/certificate rec-store {:dom [["a" "atom/record/t/R"]]})]
+    (is (:ok (check/check cert)) (pr-str (:refused (check/check cert))))
+    (is (contains? (whys (swap-line cert "cost fields " "cost fields t/R :a :b :c")) :dom) "a constructor of another arity")
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom a atom/map")) :dom) "a record stored in an atom of maps")))
+
+;; THE SUM SITE (U7 2.8, the walks unit; vs.cost.infer sum-site): the spine's and C9's stage-less + sum are read back
+;; as ONE op of the collection's stated kind, the collection first, its row's cost by the collection's size; a counted
+;; loop around it costs that times its count, a product of sizes. A rerun with anything but the analyzer's own in it,
+;; and C9's var read outside its guard, are no such site
+(defn- sum-def [site]
+  [:defn "t/w" [[0 "n" nil] [1 "l" nil]]
+   [:loop [[2 "k" ":long" [:lit "int" 0]] [3 "acc" nil [:lit "int" 0]]]
+    [:if [:call "vs.core/num-lt" [[:local 2 "k" ":long"] [:local 0 "n" nil]]]
+     [:recur [[:call "vs.core/num-inc" [[:local 2 "k" ":long"]]] site]]
+     [:local 3 "acc" nil]]]])
+(defn- spine [rest]
+  [:let [[4 "s__scv" nil [:local 1 "l" nil]]]
+   [:let [[5 "s__scr" nil [:call "vs.core/prog-h-c9-vsum" [[:local 3 "acc" nil] [:local 4 "s__scv" nil]]]]]
+    [:if [:call "clojure.core/identical?" [[:local 5 "s__scr" nil] [:lit "kw" 14 ":vs.fold/rerun"]]] rest [:local 5 "s__scr" nil]]]])
+(defn- c9 [rest]
+  [:let [[4 "i--vs-c9" nil [:local 3 "acc" nil]] [5 "b--vs-c9" nil [:local 1 "l" nil]]]
+   [:let [[6 "rs--vs-c9" nil [:call "vs.core/prog-h-c9-vsum" [[:local 4 "i--vs-c9" nil] [:local 5 "b--vs-c9" nil]]]]]
+    [:if [:call "clojure.core/identical?" [[:local 6 "rs--vs-c9" nil] [:lit "kw" 14 ":vs.fold/rerun"]]] rest [:local 6 "rs--vs-c9" nil]]]])
+(def ^:private c9-guard
+  [:call "clojure.core/identical?" [[:call "clojure.core/deref" [[:call "vs.core/rt-var-of" [[:lit "string" nil]]]]] [:other "var"]]])
+(def ^:private spine-rest
+  [:if [:call "clojure.core/vector?" [[:local 4 "s__scv" nil]]]
+   [:call "clojure.core/nth" [[:local 4 "s__scv" nil] [:lit "int" 0] [:lit "null" nil]]]
+   [:loop [[6 "s" nil [:call "clojure.core/seq" [[:local 4 "s__scv" nil]]]] [7 "a" nil [:local 3 "acc" nil]]]
+    [:if [:local 6 "s" nil] [:recur [[:call "next" [[:local 6 "s" nil]]] [:call "vs.core/num-add" [[:local 7 "a" nil] [:call "first" [[:local 6 "s" nil]]]]]]]
+     [:local 7 "a" nil]]]])
+(def ^:private c9-rest [:call "reduce" [[:other "var"] [:local 4 "i--vs-c9" nil] [:local 5 "b--vs-c9" nil]]])
+(defn- sum-ops [cir] (filter (fn [x] (and (vector? x) (= :op (second x)) (str/starts-with? (str (nth x 2)) "sum-"))) (tree-seq vector? seq cir)))
+(defn- anys [cir] (set (map (fn [x] (nth x 2)) (filter (fn [x] (and (vector? x) (= :any (second x)))) (tree-seq vector? seq cir)))))
+(deftest a-sum-site-is-one-op-of-its-kind
+  (let [rd (fn [site kd] (infer/cir-of-in (sum-def site) (if kd [["l" kd]] []) {}))]
+    (doseq [[nm site] [["the spine's" (spine spine-rest)] ["C9's, guarded" [:if c9-guard (c9 c9-rest) [:other "call"]]]]]
+      (let [[op] (sum-ops (rd site "list"))]
+        (is (= "sum-list" (nth op 2)) nm)
+        (is (= [:var "l"] (subvec (nth op 4) 1)) (str nm ": the collection first"))
+        (is (= [:var "acc"] (subvec (nth op 5) 1)) (str nm ": the accumulator"))
+        (is (= 6 (count op)) nm))
+      (is (= "sum-vector" (nth (first (sum-ops (rd site "vector"))) 2)) nm)
+      (is (contains? (anys (rd site nil)) "sum of other than a vector or a list") (str nm ": no stated kind")))
+    (is (empty? (sum-ops (rd (spine [:call "t/f" [[:local 4 "s__scv" nil]]]) "list"))) "a rerun that calls the program")
+    (is (empty? (sum-ops (rd (c9 c9-rest) "list"))) "C9's var read outside its guard")
+    (is (empty? (sum-ops (rd [:if c9-guard (c9 c9-rest) [:call "t/f" []]] "list"))) "a guard whose other arm is no fallback"))
+  (let [cert (infer/certificate (infer/cir-of-in (sum-def (spine spine-rest)) [["l" "list"]] {}) {:dom [["l" "list"]] :claims [[:balanced]]})
+        r (check/check cert)]
+    (is (:ok r) (pr-str (:refused r)))
+    (is (str/includes? (line cert "cost bound blocks ") "l,n:2") "a trip's cost by |l|, times the count n: the product")
+    (is (str/includes? (line cert "cost bound c15 ") "l,n:16"))
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom l vector")) :dom) "a vector's row over a list")
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom l map")) :dom) "a map is no list")))
+
 ;; the analyzer's core writes a keyword literal's printed length, and cir-of reads one past 62 B (the kernel's key memo,
 ;; program_runtime.vs kkl_slot) as no keyword class
 (deftest cir-of-reads-a-long-keyword-as-other
@@ -439,6 +511,7 @@
                                           [["m" "map"]] {}) 4))]
     (is (= [1 :const :kw] (lit 62)))
     (is (= [1 :const :other] (lit 63)))
+    (is (= [1 :const ":a"] (nth (infer/cir-of [:defn "t/k" [[0 "m" nil]] [:lit "kw" 2 ":a"]]) 4)) "and its text, where the core gives it")
     (is (= [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const :kw]] (g 62)))
     (is (= [1 :any "dom get"] (g 63)) "a keyword past the key memo takes no row")))
 

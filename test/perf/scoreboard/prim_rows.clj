@@ -50,15 +50,15 @@
 ;; signature). Where the record must exist nothing got cheaper (a field read of a record passed in: 909 ns; a record
 ;; carried to the next iteration: 11,729 ns). Now the read's record is an argument made at run time, and the built
 ;; record is carried to the next iteration and read there.
-(defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{r :record/R}} record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
 (defn ^:balanced record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
 (defn ^:balanced str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
 (defn ^{:balanced true :vs.cost/dom '{s :text}} char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
 (defn ^{:balanced true :vs.cost/dom '{a :longs}} aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
 (defn ^{:balanced true :vs.cost/dom '{a :longs}} aset-long [n ^longs a] (loop [i 0] (if (< i n) (do (aset a (rem i 1000) i) (recur (inc i))) (aget a 999))))
-(defn list-walk [n l] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
-(defn vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
-(defn vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
+(defn ^{:balanced true :vs.cost/dom '{l :list}} list-walk [n l] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{v :vector}} vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn ^{:balanced true :vs.cost/dom '{v :vector}} vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
 (defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n))))
 (defn ^:balanced atom-swap [n] (let [a (atom 0) z (bit-and n (quot n (inc n)))] (loop [i 0] (if (< i n) (do (swap! a + (bit-xor i z)) (recur (inc i))) @a))))
 (defn ^:balanced alloc-vec2 [n] (loop [i 0 v [0 0]] (if (< i n) (recur (inc i) [i (nth v 0)]) (+ (nth v 0) (nth v 1)))))
@@ -73,7 +73,7 @@
 ;; replaces. They print as `SROW` lines: the scoreboard shows them as a second table with its own geomean, beside the 31
 ;; rows and outside the headline, so the cost of a value that must exist stays on the board whatever a compiler elides
 ;; in a frame. The atom is an ARGUMENT made in -main, so eliding a frame-local atom cannot empty these rows either.
-(defn stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
+(defn ^{:balanced true :vs.cost/dom '{a :atom-record/R}} stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
 (defn ^{:balanced true :vs.cost/dom '{a :atom/map}} stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
 (defn ^{:balanced true :vs.cost/dom '{a :atom/vector}} stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
 

@@ -984,6 +984,102 @@ Its stale set was 2 records, `vs.core/prog-h-cat` and `vs.cost.axioms/rows`; REC
 - **The board** exits 0 with 31 `ROW` lines and 3 `SROW` lines (6:38 AM ET). The (C) commands read as before: the
   certificate's `cost none :any 2`, and the claim form refused (exit 75).
 
+*The eight unclaimed rows, written 2026-12-17* (C, 1:45 PM ET: "Work those 8 now, on ts/unit-7 over the base
+93048a17f3d"; it lifts the 11:23 PM ET ruling of 12-16 that kept the product bounds and the record rows out of the
+unit before). The eight are record-field, stored-record, list-walk, vec-seq-walk, vec-reduce, hof-call,
+multimethod-call and lazy-map-reduce. Five check in the fast check (a renamed copy of this tree's vs.cost.* run on the
+committed pair, .work/binf): each certificate `{:ok true :claims [[:balanced]]}`. Those five are this unit's pair,
+pmt12. The other three are the next unit (below).
+- **The records.** The kernel's get door answers a field the record's type declares, nil included: pm_get_door's
+  record arm (program_runtime.vs, `rec_kw_field`) returns the slot's word when the keyword is one of the type's fields.
+  Before, a nil field fell to prog--get--2 and its interface walk, 3 blocks a trip (st6 above). The analyzer notes a
+  deftype's fields (`note-record-type!`); a domain line names the type, `{r :record/R}` and `{a :atom-record/R}`; the
+  certificate writes its fields (`cost fields R :a :b`), so the checker reads them. Rows: `get-record ["any" "any"]`
+  (a keyword literal the type declares) and `record ["any" "raw" "any"]` (the constructor), each with its pin.
+- **Products of two sizes.** A bound's key may be a monomial, its factors' names sorted and joined by a comma: "l,n"
+  is |l|·|n| (vs.cost.infer `mono`, `lf-x`; check.vs `lf-x`). R7 now takes a loop potential times a size and multiplies
+  the two forms; R7's refusal of a non-constant coefficient is gone. vs.cost.pin's `size-at` multiplies a monomial's
+  factors. check.vs stays at 400 lines (two blank lines removed and two arglist lines joined).
+- **The sum site, read back.** The analyzer compiles `(reduce + ACC c)` (C9, f6-c9-emit) and the seq walk
+  `(loop [s (seq c) a ACC] (if s (recur (next s) (+ a (first s))) a))` (sc-fold-ask) to one shape: ask
+  core.vs:19839 prog-h-c9-vsum first, and on `:vs.fold/rerun` run the rerun the analyzer wrote over c. vs.cost.infer
+  `sum-site` matches that shape, and only when the rerun calls nothing but core's (`sum-heads`), the site's locals and
+  its own fn and loops. It reads the whole site as one op of the receiver's kind, `sum-vector` or `sum-list`, over
+  COLL and ACC. C9's site sits under a guard that `+` is still core's var (`guard-test?`), and its else arm calls `+`
+  through the var. The guard is read as its fast arm, as a callee's bound is read as loaded (R5). The var's value
+  hoisted to a local (`+__h8`) is a constant.
+- **The rows.** `sum-vector` is 9 + 4·|c| blocks and no class 15. `sum-list` is 13 + 2·|c| blocks and 696 + 16·|c|
+  bytes of class 15 (the rerun's builder). Each row takes ACC raw, boxed or any, six rows, each with its pin. No row
+  carries σ: the rerun's loops run in the definition's module, by the count. So a definition with a sum site has
+  blocks, class 15 and kept bounds, and no σ bound. MEASURED (pair 69b9c0351eaaff28, .work/st st16 and st17,
+  2026-12-17 2:28 to 2:42 PM ET), one more trip at 0 to 140,000 elements of Longs, Doubles and Longs of 2^61:
+  - vectors at most 9 + 4n; the most at 140,000 is 481,010 (C9 over Longs of 2^61);
+  - lists at most 13 + 2n; class 15 at 140,000 is 1,560,688 bytes, under 16n + 696.
+
+  A vector of 65,536 or more on a second processor sums on the mesh's workers. lap! counts the calling instance's
+  blocks only (alloc.vs:489); each worker sums its range in place.
+- **What the fast check reads** (2:45 to 2:48 PM ET): list-walk `l,n:1/500 n:13/1000` blocks and `l,n:2/125
+  n:87/125` class 15; vec-seq-walk and vec-reduce `n:9/1000 n,v:1/250` blocks, no class 15. All three are balanced
+  for their domains (`{l :list}`, `{v :vector}`).
+- **The frozen change list** for the unit's one pair, pmt12 (wt21 over efb3473f61e, kernel included):
+  1. src/vs/kernel/wasm/program_runtime.vs: pm_get_door's record arm, `rec_kw_field`;
+  2. src/vs/analyzer.vs: `cost-note-record!`, vs-deftype's `note-record-type!` call, the keyword literal's text;
+  3. src/vs/cost/infer.vs: record kinds, `get-record` and `record` ops, monomials and R7's product, `sum-site`,
+     `guard-test?`, the hoist read as a constant;
+  4. src/vs/cost/check.vs: `cost fields`, the record kind, monomials (400 lines). Also its kept rule: a callee's kept
+     form with a term past the linear ones ("$0,$1") is read as all the call allocated. It had read the linear terms
+     alone, so a certificate that kept too little would have checked once a callee's kept form had a product. Found
+     before the build, at 3:01 PM ET, and added here;
+  5. src/vs/cost/axioms.vs: two record rows and six sum rows;
+  6. src/vs/cost/pin.vs: `size-at` over a monomial;
+  7. the tests: u7_axiom_pins_test (two record pins, six sum pins), u7_check_rules_test (the records, the keyword's
+     text, the sum site, a callee's kept form past linear terms), u7_pin_test (a product's bound-at);
+  8. test/perf/scoreboard/prim_rows.clj and the claims test's copy: the five rows claimed with their domains;
+  9. this entry.
+
+  Gated before the build on the committed pair, with renamed copies of this tree's vs.cost.* (.work/pre8): the
+  check-rules test, the pin test and the axiom pins. Consumers, read on pmt12: u7_axiom_pins_test; the mint and gate
+  22; the sixteen u7 tests and the xfails; the claims test; and the board. The expected delta: the board's claimed
+  rows from 26 to 31 of 34, and the claims test's failures from 24 to 9 (three assertions a row).
+
+  **Where it stopped (3:10 PM ET):** C's order of 1:43 PM, which reached this session at 3:08 PM ("Stop work on unit 7
+  now, push anything unpushed to ts/unit-7, post your tip and the list of unfinished items in in/u7.md, then stand
+  down"), stopped the unit before pmt12 was built. The nine items above are written and pushed, but **no pair carries
+  them, so none of the five rows is proved on a pair**. What was measured:
+  - **The fast check (renamed copies on the base pair `69b9c0351eaaff28`):** all five rows print
+    `{:ok true :claims [[:balanced]]}`. That read predates item 4's kept fix.
+  - **The pre-build gates, read before item 4's kept fix and its assertion were written (2:54 to 3:04 PM ET):**
+    - u7_pin_test: 111 passed, 0 failed.
+    - u7_check_rules_test: 212 passed, 1 failed. The failing assertion was not read.
+    - u7_axiom_pins_test: `WALLED(run: form 93 vs.cost.pin/marginal)`. The gate file bundled the new axioms but took
+      vs.cost.pin from the pair, and the runner's windowed compile left it unresolved. That is the kit, not the
+      product. The corrected kit bundles this tree's pin.vs and runs the file with `vs run`, but it was stopped before
+      reading.
+  - Not run: pmt12's build, the mint and gate 22, the u7 tests on a pair, the claims test (its docstring's counts are
+    still pmt10's), and the board.
+
+- **The next unit: hof-call, multimethod-call, lazy-map-reduce.** The fast check's cores (2:51 to 2:53 PM ET):
+  - hof-call: apply-f calls its parameter g (`[:lcall 0 …]`, unit 1's type `[:fn [[:long] …]]`), and hof-call
+    passes `f1` as `[:other "var"]`, which names no var. The design: a call through a parameter costs a symbol `@g`
+    per call, in every resource; the loop multiplies it as it does a size ("@g,n"). The caller fills `@j` with
+    the passed definition's bounds, when they are constants. That needs the var's name in the core, a row for a call
+    through a value, and check.vs's callee arm reading monomials.
+    That code is written but neither measured nor run. It is kept in ts/mailbox as `in/u7-probes/g3a-hof-call.patch`
+    (infer.vs, check.vs, axioms.vs; it applies to ts/unit-7's tip, and check.vs stays at 400 lines). Still to do: its
+    `["call/value" []]` row is a placeholder (`:why "PROVISIONAL"`, 1 block, kept 1), awaiting the measurement
+    `.work/st/st18.vs` (written, not run), a real :why and a pin. The analyzer's cost core must name a var
+    (`(= op "var") [:other "var" (.-name n)]`), and the board and the claims test must claim `^:balanced` on apply-f and
+    hof-call.
+  - multimethod-call: the map literals `{:kind :a}` are `[:other "map"]`, with no entries; the call of `mm` is a
+    let-bound var value called (`callee__v`). The kernel's multimethod door (program_runtime.vs mfn_call) answers a
+    reader-keyword dispatch over a map from this thread's method cache: one atom word read a call once filled. The
+    read-back needs the defmulti's reader keyword and each defmethod's certificate. Its bound holds for the methods as
+    loaded, as R5's does for a callee.
+  - lazy-map-reduce: the fold site's guard, then `prog-h-fold-site` on the mesh when the range has two or more
+    elements and the box two or more processors. Its units build each slice's mapped vector on a worker. The serial
+    arm is a range loop calling f1. A bound needs what the fold site allocates on the calling instance, and what its
+    units allocate on the workers, which lap! does not count.
+
 ### 2.9 Where it runs
 
 - **Every compile:** claims are read and certificates inferred where compiling already runs (§2.2). Nothing reaches the

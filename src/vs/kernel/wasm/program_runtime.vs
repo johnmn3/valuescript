@@ -95711,7 +95711,10 @@
                (wasm/when (wasm/<=u (wasm/+ c 258) (wasm/shl (wasm/memory-size) 16))
                  (wasm/when (wasm/= (wasm/i32-load8-u c :offset 256) 26)
                    (wasm/set! rv (rt_rec_kw_get c k))
-                   (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))))))
+                   (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))
+                   ;; a declared field holding nil answers its nil here (rec_kw_field, A DECLARED FIELD'S NIL at the
+                   ;; module's end), not through get's long path
+                   (wasm/when (rec_kw_field c k) (wasm/return rv))))))
            (wasm/set! r (mm_rcv c))
            (wasm/when r
              (wasm/when (wasm/= r 1)
@@ -96791,6 +96794,61 @@
          (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
          (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
          0))
+     ;; ── A DECLARED FIELD'S NIL (U7 §2.8, the record unit, 2026-12-17; C, 2026-12-16 11:23 PM ET: "the kernel door
+     ;; answers a declared field's nil itself (pm_get_door's record arm)"). Appended LAST, so no function index moves.
+     ;; (rec_kw_field s k): 1 when s is a RECORD struct and k an unqualified keyword naming one of its fields, else 0:
+     ;; rt_rec_kw_get's tests and its walk of the shape, test for test, without the read. pm_get_door asks it only when
+     ;; rt_rec_kw_get answered nil, so a declared field holding nil is the door's answer, where before the door answered
+     ;; "no door" and get took its long path (core.vs prog--get--2: prog-h-iface-method, then -c2-get3 over the record
+     ;; map prog-h-rec-mat builds). MEASURED before (pair 84d843e7bb4b9a9b, .work/st st6, 2026-12-16 11:26 PM ET): `(:a r)`
+     ;; with :a nil read 3 blocks of class 3 a read, none kept; with :a holding 6, 0. A key that names no field takes
+     ;; the long path, as before.
+     (wasm/defn- rec_kw_field [s k]
+       (wasm/let [n 0 i 1 x -1 sh 0 c 0 f 0 kb 0 j 0]
+         ;; recp, in place
+         (wasm/when (wasm/<u s 65536) (wasm/return 0))
+         (wasm/when (wasm/>=u s (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ s 264) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/i32-load s) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load8-u s :offset 256) 26) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/bit-and (wasm/i32-load8-u s :offset 257) 224) 32) (wasm/return 0))
+         ;; pkwp, in place
+         (wasm/when (wasm/<u k 65536) (wasm/return 0))
+         (wasm/when (wasm/>=u k (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ k 24) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load k) 1802988646) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load k :offset 16))
+         (wasm/when (wasm/<u n 2) (wasm/return 0))
+         ;; ":ns/name" names no record field (the record map's keys are the unqualified keywords)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ k (wasm/+ 24 i))) 47) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         ;; shape_index_of, in place: the name is the text after the ':' — [k+25, k+25+n)
+         (wasm/set! n (wasm/- n 1))
+         (wasm/set! sh (wasm/i32-load s :offset 260))
+         (wasm/set! c (wasm/i32-load sh :offset 257))
+         (wasm/block found
+           (wasm/loop nxt
+             (wasm/br-if found (wasm/>=u j c))
+             (wasm/set! f (wasm/+ sh (wasm/+ 265 (wasm/shl j 4))))
+             (wasm/when (wasm/= (wasm/i32-load f :offset 4) n)
+               (wasm/set! kb (wasm/+ (wasm/i32-load f) 24))
+               (wasm/set! i 0)
+               (wasm/block ne
+                 (wasm/loop b
+                   (wasm/br-if ne (wasm/>=u i n))
+                   (wasm/br-if ne (wasm/not= (wasm/i32-load8-u (wasm/+ kb i)) (wasm/i32-load8-u (wasm/+ k (wasm/+ 25 i)))))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br b)))
+               (wasm/when (wasm/= i n)
+                 (wasm/set! x j)
+                 (wasm/br found)))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br nxt)))
+         (wasm/if (wasm/< x 0) 0 1)))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

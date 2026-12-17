@@ -79,6 +79,7 @@
   (let [n (count s)] (loop [i from] (cond (>= i n) nil (= ch (subs s i (inc i))) i :else (recur (inc i))))))
 (defn- s-last-index [s ch] (loop [i (dec (count s))] (cond (< i 0) nil (= ch (subs s i (inc i))) i :else (recur (dec i)))))
 (defn- s-starts? [s p] (and (<= (count p) (count s)) (= p (subs s 0 (count p)))))
+(defn- s-ends? [s p] (and (string? s) (<= (count p) (count s)) (= p (subs s (- (count s) (count p))))))
 (defn- s-find "the index of text p in s, or nil" [s p]
   (let [n (count s) m (count p)] (loop [i 0] (cond (> (+ i m) n) nil (= p (subs s i (+ i m))) i :else (recur (inc i))))))
 (defn- s-split
@@ -149,6 +150,15 @@
 (defn- lf-max [x y]
   (let [mx (fn [a b] (if (r<= a b) b a))] (lf (mx (:const x) (:const y)) (m-merge-with mx (:coef x) (:coef y)))))
 (defn- lf-zero? [x] (and (some? x) (lf<= x zero)))
+;; A PRODUCT OF SIZES (U7 §2.8, the walks unit): a counted loop whose trip costs a form over sizes the loop does not
+;; bind (its potential, R7 and R8) costs that form times its count, so a term's name may be a monomial, its factors the
+;; parameters' names sorted and joined by a comma, which no name holds (the reader reads it as whitespace): |l|·|n| is
+;; "l,n". vs.cost.check multiplies the same way (lf-x), and vs.cost.pin/bound-at reads a monomial as the product
+(defn- mono [a b] (v-join "," (v-sort (v-cat (s-split a "," 0) (s-split b "," 0)))))
+(defn- lf-x "x times y" [x y]
+  (reduce (fn [acc [k r]] (lf+ acc (lf [0 1] (m-of (v-cat [[k (r* r (:const y))]]
+                                                          (v-map (fn [[j t]] [(mono k j) (r* r t)]) (v-of (:coef y))))))))
+          (lf* (:const x) y) (v-of (:coef x))))
 
 ;; ── the text of a linear form (§2.6): the constant, then name:coefficient terms sorted by name ─────────────────
 (defn- rat-text [[n d]] (if (= 1 d) (str n) (str n "/" d)))
@@ -231,19 +241,37 @@
 ;; reads "balanced for m a map". A kind is a receiver test the axiom rows' :of names (vs.cost.axioms); the domain is
 ;; stated, never inferred, and the certificate carries it as `cost dom <param> <kind>` lines, so its claims are proved
 ;; for that domain alone and the checker re-derives every :of op on a domain parameter against it (vs.cost.check)
-(def ^:private dom-kinds ["map" "vector" "record" "text" "list" "longs" "atom/map" "atom/vector" "atom/record"])
+(def ^:private dom-kinds ["map" "vector" "text" "list" "longs" "atom/map" "atom/vector"])
+;; THE RECORD TYPES (U7 §2.8 (B), the record unit; C, 2026-12-16 11:23 PM ET: "the domain names the record's type, whose
+;; fields the checker can read"): a defrecord's qualified name -> its fields' keyword texts [":a" ":b"], noted by the
+;; analyzer (vs-deftype, cost-note-record!) for a record the view serves whose fields carry no hint, so each is a ref
+;; field of its struct (sstruct.vs type 4). A domain names one as :record/R ("record/<ns>/R": a RECORD struct of R's
+;; shape, as its constructor (R. …) makes it, never the map an assoc of another key makes, core.vs:18321) or
+;; :atom-record/R (an atom holding one, "atom/record/<ns>/R": one slash in the keyword, which tools.reader requires); a
+;; certificate carries its fields as a `cost fields <q> :a :b` line
+(def ^:private record-types (atom {}))
+(defn note-record-type! [q fields] (swap! record-types (fn [m] (assoc m q fields))) nil)
+(defn- dom-kind
+  "the kind a domain keyword's text t states in a definition of namespace nsn: one of dom-kinds, or a record type R of
+   nsn the analyzer noted, :record/R -> \"record/<nsn>/R\" and :atom-record/R -> \"atom/record/<nsn>/R\"; else nil"
+  [t nsn]
+  (cond (v-some (fn [x] (= x t)) dom-kinds) t
+        (s-starts? t "record/") (if (contains? @record-types (str nsn "/" (subs t 7))) (str "record/" nsn "/" (subs t 7)) nil)
+        (s-starts? t "atom-record/") (if (contains? @record-types (str nsn "/" (subs t 12))) (str "atom/record/" nsn "/" (subs t 12)) nil)
+        :else nil))
 
 (defn doms
   "a definition's stated domain, from its metadata map m: :vs.cost/dom's quoted map of parameter to kind keyword, as
-   [[name kind] …] sorted by name, kind a string of dom-kinds (:atom/map is \"atom/map\"); [] when none. Throws
-   {:vs.cost/claim-syntax …} for a name that is not one of pnames (the definition's parameters) or another kind"
-  [m pnames]
+   [[name kind] …] sorted by name, kind a string dom-kind reads in namespace nsn (:atom/map is \"atom/map\"); [] when
+   none. Throws {:vs.cost/claim-syntax …} for a name that is not one of pnames (the definition's parameters) or another
+   kind"
+  [m pnames nsn]
   (let [f (claim-unq (get m :vs.cost/dom))]
     (cond (nil? f) []
           (map? f) (v-sort-by (fn [d] (nth d 0))
                               (reduce (fn [acc [p k]]
-                                        (let [kt (if (keyword? k) (subs (str k) 1) nil)]
-                                          (if (and (symbol? p) (some? kt) (v-some (fn [x] (= x (name p))) pnames) (v-some (fn [x] (= x kt)) dom-kinds))
+                                        (let [kt (if (keyword? k) (dom-kind (subs (str k) 1) nsn) nil)]
+                                          (if (and (symbol? p) (some? kt) (v-some (fn [x] (= x (name p))) pnames))
                                             (conj acc [(name p) kt])
                                             (bad-claim {:vs.cost/dom f}))))
                                       [] f))
@@ -383,7 +411,7 @@
   (case k
     :var (get sol a zero)
     :lf a
-    :mul (lf* (:const (get sol a zero)) b)))
+    :mul (lf-x (get sol a zero) b)))
 
 (defn- total [sol terms] (reduce (fn [acc t] (lf+ acc (value sol t))) zero terms))
 
@@ -618,7 +646,6 @@
               (if t
                 (let [p (str (:p res) i)
                       st (add st (first t) i p (conj (vars [g x]) [:lf (axiom ctx i "sigma/node" [] [])]))]   ;; σ: a trip's own
-                  (when (< 0 (count (:coef (get (:sol st) p)))) (none! :loop i))          ;; a potential is a constant
                   (row st (first t) (v-cat [[:mul p (second t)]] (vars (v-cat [g y] inits)))))
                 (do (when-not (lf-zero? (total (:sol st) (vars z))) (none! :loop i))      ;; R9, or no bound
                     (row (conj-at st :rows {:rule :R9 :node i :zero (vars z)})
@@ -716,6 +743,10 @@
     :sink-only (str "cost claim sink-only " x)
     (str "cost claim " (name k))))
 
+(defn- rec-of "the record type q a domain kind names, \"record/<q>\" or \"atom/record/<q>\", else nil" [kd]
+  (cond (s-starts? kd "record/") (subs kd 7) (s-starts? kd "atom/record/") (subs kd 12) :else nil))
+(defn- rec-new "the record type q CIR node x constructs, [i :op \"record\" reps [j :const q] …], else nil" [x]
+  (if (and (= :op (nth x 1)) (= "record" (nth x 2))) (nth (nth x 4) 2) nil))
 (defn certificate
   "the certificate of a definition's CIR, as text: the lines of §2.6 joined by newlines. opts, a map ({} for none), each
    key optional: :axioms (a table; default vs.cost.axioms/rows), :callees (as `constraints` takes them), :claims
@@ -733,6 +764,10 @@
          cir-line (str "cost cir " (pr-str cir))
          ;; the stated domain (§2.8 (B)): the claims below are proved for it alone
          dom-lines (v-map (fn [d] (str "cost dom " (nth d 0) " " (nth d 1))) (v-of (:dom opts)))
+         ;; and the declared fields of each record type it or a constructor in the body names, which the checker reads
+         dom-lines (v-cat dom-lines (v-map (fn [q] (str "cost fields " q " " (v-join " " (get @record-types q []))))
+                                           (v-sort (v-distinct (v-cat (v-keep (fn [d] (rec-of (nth d 1))) (v-of (:dom opts)))
+                                                                      (v-keep rec-new (all-nodes (nth cir 4))))))))
          claim-lines (v-map (fn [c] (claim-text c)) (:claims opts))]
      (v-join
        "\n"
@@ -869,7 +904,7 @@
 ;; (vs.analyzer/cost-core-of), since unit 1 records no typed core of its own (§6). Its nodes:
 ;;   [:defn q [[slot name type] …] body]      the params; type: unit 1's slot text, or nil
 ;;   [:local slot name type]  [:let [[slot name type init] …] body]  [:loop [[slot name type init] …] body]
-;;   [:lit kind value]   value: an integer's, a keyword's printed length (kw-lit?), else nil
+;;   [:lit kind value]   value: an integer's, else nil;  [:lit "kw" length text]   a keyword's printed length and text
 ;;   [:if t th el]  [:call "<fn var name>" [arg …]]  [:self [arg …]]  [:recur [arg …]]  [:vector [item …]]
 ;;   [:do [form …]]  [:lcall slot [arg …]]   a call of the let-bound fn literal in slot
 ;;   [:fn params body]   a single-arity fn literal, read where it is called (:lcall); [:fn []] any other
@@ -1011,10 +1046,19 @@
           (and (< 0 (count bs)) (v-every? (fn [b] (or (some? (s-find (nth b 1) "__gd")) (some? (s-find (nth b 1) "__rd")))) bs))
           (let [d2 (door (unlet (nth n 2)))] (if d2 [:call (nth d2 1) (v-map (fn [x] (door-sub bs x)) (nth d2 2))] nil))
           :else nil)))
+(defn- new-type
+  "the record type q whose constructor core node x calls, (R. a b) as [:call \"<q>--vs-new\" [a b]] (door-sub), when
+   the analyzer noted q (note-record-type!) and x passes each of its fields; else nil"
+  [x]
+  (if (and (= :call (first x)) (string? (second x)) (< 8 (count (second x)))
+           (= "--vs-new" (subs (second x) (- (count (second x)) 8))))
+    (let [q (subs (second x) 0 (- (count (second x)) 8))]
+      (if (= (count (get @record-types q [])) (count (nth x 2))) (if (< 0 (count (nth x 2))) q nil) nil))
+    nil))
 (defn- kind-of
   "the domain kind of core node x (§2.8 (B)): a local's stated :dom; (deref a) of an atom-kind local, its content's
-   (\"atom/map\" -> \"map\"); a vector literal \"vector\" and a map literal \"map\" (analyzer lu-literal-form:
-   vs.core/rt-kvmap-own); else nil"
+   (\"atom/map\" -> \"map\"); a vector literal \"vector\", a map literal \"map\" (analyzer lu-literal-form:
+   vs.core/rt-kvmap-own) and a record's constructor \"record/<q>\" (new-type); else nil"
   [env x]
   (case (first x)
     :local (:dom (get env (second x)))
@@ -1022,6 +1066,7 @@
     :call (cond (and (= "deref" (second x)) (= 1 (count (nth x 2))))
                 (let [kd (kind-of env (first (nth x 2)))] (if (and (string? kd) (s-starts? kd "atom/")) (subs kd 5) nil))
                 (= "vs.core/rt-kvmap-own" (second x)) "map"
+                (some? (new-type x)) (str "record/" (new-type x))
                 :else nil)
     nil))
 (defn- dom-ok?
@@ -1045,6 +1090,11 @@
   (or (i32-lit? x)
       (and (= :call (first x)) (= "vs.core/num-rem" (second x)) (= 2 (count (nth x 2)))
            (let [y (nth (nth x 2) 1)] (and (= :lit (first y)) (= "int" (second y)) (integer? (nth y 2)) (not= 0 (nth y 2)) (<= -2147483648 (nth y 2) 2147483648))))))
+(defn- field-of?
+  "is keyword literal core node x ([:lit \"kw\" length text], analyzer cost-core) one of the declared fields of record
+   kind kd (\"record/<q>\", note-record-type!): the kernel door's record arm reads it in place (pm_get_door)"
+  [kd x]
+  (and (s-starts? kd "record/") (some? (v-some (fn [f] (= f (nth x 3 nil))) (get @record-types (subs kd 7) [])))))
 (defn- dom-op
   "the axiom row's op for (f receiver …) over arguments xs on a receiver of kind kd (kind-of; nil: unknown), else nil. A
    get's key is a keyword literal (its row's :key :kw) or, of a map, an integer that fits 32 bits (:key :int, int-key?):
@@ -1053,7 +1103,7 @@
    (kind-of), so a later read of the atom in this body meets that kind"
   [f kd kv xs]
   (cond (or (nil? kd) (not= (count xs) (get dom-fns f))) nil
-        (= f "get") (cond (kw-lit? (nth xs 1)) (cond (= kd "map") "get-map" (= kd "record") "get-record" :else nil)
+        (= f "get") (cond (kw-lit? (nth xs 1)) (cond (= kd "map") "get-map" (field-of? kd (nth xs 1)) "get-record" :else nil)
                           (and (= kd "map") (int-key? (nth xs 1))) "get-map"
                           :else nil)
         (= f "nth") (cond (= kd "vector") "nth-vector" (= kd "text") "nth-text" :else nil)
@@ -1163,6 +1213,81 @@
                 :else false)
     false))
 
+;; THE SUM SITE READ BACK (U7 §2.8, the walks unit). The analyzer's stage-less + sum asks core first:
+;;   (let [g COLL] (let [r (vs.core/prog-h-c9-vsum ACC g)] (if (identical? r :vs.fold/rerun) REST r)))
+;; the spine's (analyzer.vs sc-fold-ask over sc-loop-site: g is NAME__scv, REST the vector, kernel-list and seq arms of
+;; the loop as written) and C9's (f6-c9-emit: (let [i ACC b COLL] …) as i--vs-c9 b--vs-c9 rs--vs-c9, or (let [b COLL] …)
+;; with ACC 0; REST prog-h-c9-site-e, then F1's loop or the reduce as written). It is read as ONE op over [COLL ACC],
+;; sum-<kind>, whose row bounds every arm for its kind (vs.cost.axioms sum-vector, sum-list) — where REST is the
+;; analyzer's own: calls of sum-heads alone, locals, literals, its own fn and loops, and a var's value only under C9's
+;; guard (var?), which reads + and reduce where the site was written
+(def ^:private sum-heads
+  {"clojure.core/vector?" 1 "vs.core/char-count" 1 "vs.core/num-lt" 1 "vs.core/num-gt" 1 "vs.core/num-inc" 1
+   "vs.core/num-add" 1 "vs.core/num-sub" 1 "vs.core/num-mul" 1 "vs.core/num-shl" 1 "vs.core/num-int?" 1
+   "vs.core/num-long" 1 "clojure.core/nth" 1 "vs.core/rt-kroot?" 1 "vs.core/rt-klist?" 1 "vs.core/rt-lix" 1
+   "vs.core/rt-seqkind" 1 "vs.core/rt-seqat" 1 "clojure.core/seq" 1 "clojure.core/next" 1 "clojure.core/first" 1
+   "next" 1 "first" 1 "clojure.core/identical?" 1 "vs.core/prog-h-c9-site-e" 1 "vs.core/prog-h-fold-deopt!" 1
+   "vs.core/prog-h-c9-loop-src?" 1 "vs.core/rt-indexed?" 1 "vs.core/rt-nth-door" 1 "vs.core/rt-same?" 1
+   "vs.core/prog--nth--2" 1 "vs.core/rt-range-parts" 1 "clojure.core/reduce" 1 "reduce" 1})
+
+(defn- sum-rest-ok? [x var?]
+  (let [ok (fn [y] (sum-rest-ok? y var?))
+        bind-ok (fn [b] (sum-rest-ok? (nth b 3) var?))]
+    (case (first x)
+      :local true
+      :lit true
+      :other (and var? (= "var" (second x)))
+      :call (and (m-has? sum-heads (second x)) (v-every? ok (nth x 2)))
+      :let (and (v-every? bind-ok (second x)) (ok (nth x 2)))
+      :loop (and (v-every? bind-ok (second x)) (ok (nth x 2)))
+      :if (and (ok (nth x 1)) (ok (nth x 2)) (ok (nth x 3)))
+      :recur (v-every? ok (second x))
+      :vector (v-every? ok (second x))
+      :fn (ok (nth x 2))
+      false)))
+
+(defn- local-of? [x slot] (and (= :local (first x)) (= slot (second x))))
+
+(defn- sum-site
+  "[COLL ACC] of core node n, a let, when it is such a site; else nil"
+  [n var?]
+  (let [bs (second n)
+        b (nth n 2)
+        cb (if (and (= :let (first b)) (= 1 (count (second b)))) (first (second b)) nil)
+        call (if (nil? cb) nil (nth cb 3))
+        xs (if (and (some? call) (= :call (first call)) (= "vs.core/prog-h-c9-vsum" (second call)) (= 2 (count (nth call 2))))
+             (nth call 2)
+             nil)
+        g (if (and (some? xs) (= :local (first (second xs)))) (second (second xs)) nil)
+        gb (if (nil? g) nil (v-some (fn [x] (when (= g (first x)) x)) bs))
+        a (if (nil? gb) nil (first xs))
+        ab (if (and (some? a) (= :local (first a))) (v-some (fn [x] (when (= (second a) (first x)) x)) bs) nil)
+        t (if (nil? gb) nil (nth b 2))]
+    (when (and (some? t)
+               (or (s-ends? (nth gb 1) "__scv") (= "b--vs-c9" (nth gb 1)))
+               (or (nil? ab) (= "i--vs-c9" (nth ab 1)))
+               (= (count bs) (if (some? ab) 2 1))
+               (= :if (first t)) (local-of? (nth t 3) (first cb))
+               (let [c (nth t 1)]
+                 (and (= :call (first c)) (= "clojure.core/identical?" (second c)) (= 2 (count (nth c 2)))
+                      (local-of? (first (nth c 2)) (first cb)) (= ":vs.fold/rerun" (nth (second (nth c 2)) 3 nil))))
+               (sum-rest-ok? (nth t 2) var?))
+      [(nth gb 3) (if (some? ab) (nth ab 3) a)])))
+
+;; C9'S GUARD (analyzer.vs zh-guard): each core head's var checked against its value captured at load, (identical?
+;; (deref (var h)) h-at-load), chained by (if c1 c2 false). Its fast arm is the site; the other arm is the form as
+;; written through the vars, which runs only after a core fn is redefined. A certificate is of the definitions as
+;; loaded, as a callee's bound is (R5), so a guarded sum site is read as its fast arm
+(defn- guard-test? [t]
+  (case (first t)
+    :if (and (guard-test? (nth t 1)) (guard-test? (nth t 2)) (= :lit (first (nth t 3))) (= "false" (second (nth t 3))))
+    :call (and (= "clojure.core/identical?" (second t)) (= 2 (count (nth t 2)))
+               (let [x (first (nth t 2))]
+                 (and (= :call (first x)) (= "clojure.core/deref" (second x)) (= 1 (count (nth x 2)))
+                      (= :call (first (first (nth x 2)))) (= "vs.core/rt-var-of" (second (first (nth x 2))))))
+               (= :other (first (second (nth t 2)))) (= "var" (second (second (nth t 2)))))
+    false))
+
 (defn- cir-walk
   "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
   [st env n i raw?]
@@ -1181,7 +1306,14 @@
                                   (cond (non-num-type? (:type e)) "any" (:raw e) "raw" (num-type? (:type e)) "box" :else "any"))
                          :lit (if (= "int" (second x)) "box" "any")
                          :call (if (m-has? num-ops (second x)) "box" "any")
-                         "any"))]
+                         "any"))
+        ;; a sum site's [COLL ACC] (sum-site): the op of COLL's stated kind, COLL first (the row's :of reads its first
+        ;; argument), ACC by its representation; over any other COLL, :any
+        sum-node (fn [ca]
+                   (let [kd (kind-of env (nth ca 0))]
+                     (if (or (= "vector" kd) (= "list" kd))
+                       (let [[cs j] (args ca (inc i) false)] [(v-cat [i :op (str "sum-" kd) ["any" (rep-of (nth ca 1))]] cs) j])
+                       [[i :any "sum of other than a vector or a list"] (inc i)])))]
     (case k
       ;; a local with no binder in scope is the definition itself as a value (the analyzer's slot -1): opaque, as a var
       ;; passed as a value is (:any "op var"). MEASURED 2026-12-15 on #16's corpus records: vs.jit-wasm/w5-ci? and
@@ -1190,18 +1322,20 @@
                (if (nil? e)
                  (leaf [i :any (if (< (second n) 0) "self as a value" "a local the core does not bind")])
                  (leaf [i :var (:name e)])))
-      ;; a keyword literal is :kw, the key class a row's :key names (vs.cost.axioms get-map, map): interned, nothing
-      ;; allocated, its text within the key memo (kw-lit?); a longer one is :other
+      ;; a keyword literal is its text (":a"), of the key class :kw a row's :key names (vs.cost.axioms get-map, map,
+      ;; get-record): interned, nothing allocated, its text within the key memo (kw-lit?); a longer one is :other
       :lit (leaf [i :const (cond (= "int" (second n)) (nth n 2) (= "null" (second n)) nil (= "true" (second n)) :true
-                                 (= "false" (second n)) :false (kw-lit? n) :kw :else :other)])
+                                 (= "false" (second n)) :false (kw-lit? n) (if (string? (nth n 3 nil)) (nth n 3) :kw) :else :other)])
       :let (let [bs (second n)]
              (if (= 0 (count bs))
                (cir-walk st env (nth n 2) i raw?)
                (let [door (zh-door env n)
                      sd (sd-door n)
                      dr (if (or (some? door) (some? sd)) nil (door-read n))
-                     pv (zh-persistent env (nth (first bs) 3))]
+                     pv (zh-persistent env (nth (first bs) 3))
+                     sm (sum-site n false)]
                  (cond
+                   (some? sm) (sum-node sm)                                   ;; a sum site: one op (sum-site)
                    (some? door) (cir-walk st env door i raw?)                 ;; ZH's write door: the conj as written
                    (some? sd) (cir-walk st env sd i raw?)                     ;; the str door: the str as written
                    (some? dr) (cir-walk st env dr i raw?)                     ;; a get, nth or reset! door: the call as written
@@ -1211,7 +1345,11 @@
                    :else
                    (let [[slot nm ty init] (first bs)
                          bn (bind-name! st nm)   ;; named before its init is walked: the CIR's pre-order
-                         [ci j] (cir-walk st env init (inc i) true)
+                         ;; THE HOIST (analyzer.vs h8-local): a core fn's value read once, before the loop, into NAME__h8
+                         ;; — a load of its var, nothing allocated; a call of the local is :any, as any local's is
+                         [ci j] (if (and (= :other (first init)) (= "var" (second init)) (s-ends? nm "__h8"))
+                                  [[(inc i) :const :other] (+ i 2)]
+                                  (cir-walk st env init (inc i) true))
                          raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2)))
                                  (and (= :var (second ci)) (:raw (v-some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
                          en {:name bn :type ty :raw (and raw (not (non-num-type? ty))) :text (text-node? env init)
@@ -1237,10 +1375,16 @@
                                          [[] env (inc i)] bs2)
                   [cb j2] (cir-walk st (assoc env2 -3 {:loop true}) (nth n 2) j true)]   ;; -3: a recur inside is the loop's
               [[i :loop pairs cb] j2])
-      :if (let [[ct j] (cir-walk st env (nth n 1) (inc i) true)
-                [c1 j2] (cir-walk st env (nth n 2) j raw?)
-                [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
-            [[i :if ct c1 c2] j3])
+      ;; C9's guard over a sum site, the other arm the form as written through the vars (guard-test?): the site
+      :if (let [gs (if (and (guard-test? (nth n 1)) (= :let (first (nth n 2))) (= [:other "call"] (nth n 3)))
+                     (sum-site (nth n 2) true)
+                     nil)]
+            (if (some? gs)
+              (sum-node gs)
+              (let [[ct j] (cir-walk st env (nth n 1) (inc i) true)
+                    [c1 j2] (cir-walk st env (nth n 2) j raw?)
+                    [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
+                [[i :if ct c1 c2] j3])))
       ;; a recur outside every loop rebinds the definition's parameters: one with a stated kind takes an argument of it
       :recur (let [dp (if (nil? (get env -3)) (get @st ::dom-pos) nil)
                    bad (if (nil? dp) nil (v-some (fn [d] (when (not= (nth d 1) (kind-of env (nth (second n) (nth d 0)))) d)) dp))]
@@ -1327,6 +1471,17 @@
                     (let [[cs j] (args ys (inc i) false)]
                       [(v-cat [i :op "map" (v-map (fn [x] (if (= "raw" (rep-of x)) "raw" "any")) ys)] cs) j])
                     (leaf [i :any "map-items"])))
+                ;; a record's constructor as written, (R. a b) as (R--vs-new a b) (door-sub), of a type the analyzer
+                ;; noted (new-type) and no field a temporary (a local or a literal): its row is by the fields' reps, a raw
+                ;; number boxed for it ("raw"), any other passed as it is ("any"), after the type's name, an operand
+                ;; the checker reads the kind from ("record/<q>", vs.cost.check kind)
+                (some? (new-type n))
+                (if (v-every? (fn [x] (or (= :local (first x)) (= :lit (first x)))) xs)
+                  (let [[cs j] (args xs (+ i 2) false)]
+                    [(v-cat (v-cat [i :op "record" (v-cat ["any"] (v-map (fn [x] (if (= "raw" (rep-of x)) "raw" "any")) xs))]
+                                   [[(inc i) :const (new-type n)]])
+                            cs) j])
+                  (leaf [i :any "record-fields"]))
                 (and (= f "assoc!") (= 3 (count xs)))
                 (cond (zh-map? env (first xs))
                       (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "assoc!" ["any" (rep-of (second xs)) (rep-of (nth xs 2))]] cs) j])
@@ -1395,7 +1550,7 @@
 
 (defn dom-text
   "a stated domain as a claim reads it (the coordinator's condition 4): \" for m a map\", \" for m a map and a an
-   atom/record\", \"\" for none"
+   atom/vector\", \"\" for none"
   [dm]
   (if (= 0 (count dm))
     ""
@@ -1447,7 +1602,8 @@
         cls (claims nil m)]
     (when (or (< 0 (count cls)) (true? (get nm :vs.cost/certs)))
       ;; the stated domain (§2.8 (B)) names the definition's parameters; a definition with no typed core has none
-      (let [dm (if core (doms m (v-map (fn [p] (nth p 1)) (nth core 2))) [])
+      ;; (its record kinds resolved in the definition's namespace, the text of qualified before its first /)
+      (let [dm (if core (doms m (v-map (fn [p] (nth p 1)) (nth core 2)) (subs qualified 0 (or (s-find qualified "/") 0))) [])
             cir (if core (cir-of-in core dm @session-sigs) [0 :defn qualified [] [1 :any "no typed core"]])
             tc (def-cert qualified cir cls @session-sigs dm)
             sg (sig-of-cert (nth tc 1))]
