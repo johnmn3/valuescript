@@ -1,10 +1,10 @@
 vs-record 1
 name cohost.shim/__form434
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:2fe17ee9609b714212cff00a9d08efc4e1330bc45fc9df935c497d9878ae75aa 335
-module meta meta.wasm sha256:c861908ee5a37e25c5c730ef936f69798d3d1354a9e94e1a7f20181e4f6a6dd6 482 kind=0
-leaf meta 0 "cohost.shim/mf-prefers?"
+span sha256:2fe54106c51beb881b4c79a82eaec0d3522a2db7376b8558ffd0ac9b09fbe6aa 96
+module meta meta.wasm sha256:2016d029d45628bc189dce59b6f7ef9c0fdd4e9307d90b4545cb6e22bac37610 481 kind=0
+leaf meta 0 "cohost.shim/mf-parents"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

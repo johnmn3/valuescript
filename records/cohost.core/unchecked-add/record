@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-add
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2b618b02b2b01890c08b69d50b108d9f704669c9ad70b03f597d429647b50269 391
-module meta meta.wasm sha256:2f297277ba812b4a53e0f8afe8cc6256db46e221a7dcc1bec38b6539a3581f8e 991 kind=0
+module meta meta.wasm sha256:30473abf7390f2bbe987b45bc0cb152d65444b1d94f010692643ea44c9623268 991 kind=0
 module fn fn.wasm sha256:0f307ee066571006af0da8c6c39b273b2d0ec135ed09a28ed624dbfb93948d23 541 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the sum of x and y, both long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-fad04185a7ad7634"
+leaf meta 16 "clo-c90ac1fc828debde"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/unchecked-add" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

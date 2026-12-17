@@ -1,7 +1,7 @@
 vs-record 1
 name clo-8cfda81dd180a087
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-8cfda81dd180a087 clo-8cfda81dd180a087.wasm sha256:5954743608eaab9b14c2e94b84134adbd38bc7ad38acd36c5a00a620ab115c44 453 kind=1 cid=clo-8cfda81dd180a087 capc=1 argc=0 arity=65
 leaf clo-8cfda81dd180a087 0 "java.lang.Long/parseLong"
 layout value

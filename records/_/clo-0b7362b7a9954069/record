@@ -1,7 +1,7 @@
 vs-record 1
 name clo-0b7362b7a9954069
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-0b7362b7a9954069 clo-0b7362b7a9954069.wasm sha256:05302a1746e90fe8b6903ffa816a44e40ae5073246352fc101a5a6ac9c7e80c8 579 kind=1 cid=clo-0b7362b7a9954069 capc=0 argc=1 arity=65
 leaf clo-0b7362b7a9954069 0 "number?"
 leaf clo-0b7362b7a9954069 1 "double"

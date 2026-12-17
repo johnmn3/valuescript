@@ -1,7 +1,7 @@
 vs-record 1
 name clo-ec6552471ee1a11d
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-ec6552471ee1a11d clo-ec6552471ee1a11d.wasm sha256:d177b61f6d87efaf35e17f5a1fe51dbc6fb5ef6ce111c4c31db9a436be11552e 584 kind=1 cid=clo-ec6552471ee1a11d capc=0 argc=1 arity=65
 leaf clo-ec6552471ee1a11d 0 "number?"
 leaf clo-ec6552471ee1a11d 1 "double"

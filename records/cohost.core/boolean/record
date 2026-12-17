@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/boolean
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7245a64d357b5bc99bc208fc8cfebe486d703169f885f6c8c761f8ac0d315331 254
-module meta meta.wasm sha256:f47fbe1d5ad6ef64a6cf6989b12382c46963a2c143544a7be1ebf43ae42a24e8 889 kind=0
+module meta meta.wasm sha256:eedb2deb7790a64d80cc44855724f91ef028ceaf2833cc8b2da00647788332f8 889 kind=0
 module fn fn.wasm sha256:539d99e32a837b228e951b893df362fe70c7e845c4619fa981d58aa2539ef7f5 505 kind=1 arity=65
 leaf meta 0 "cohost.core/boolean"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to boolean"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-57cd7fa55c0f1493"
+leaf meta 15 "clo-0b0fa0ed9ade69ed"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/boolean" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

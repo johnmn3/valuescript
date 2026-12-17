@@ -26333,6 +26333,15 @@
           ;; `ClassCastException "#object[fn]"` at L's load — IG was the lazy install's stand-in fn (fn? true, map? false)
           ;; while L's class registered; the eve mint stopped so at eve.guard's LazyMap and LazyColl (E 1557, E 1558)
           (= hn "defprotocol") true
+          ;; … and every extension of one: Clojure's compiler has run a top-level extend-protocol / extend-type / extend
+          ;; before the next form, so a macro may call the protocol on the types it extends. MEASURED before (dev image
+          ;; 49864fb6c9476cf4-786b4c3437a2ab94, scratchpad rec41): compojure.response's `(extend-protocol Renderable …
+          ;; String …)` was never loaded at compile time, so `((GET "/" [] "hi") request)` in a macro threw `No
+          ;; implementation of method: :render of protocol: #'compojure.response/Renderable found for class:
+          ;; java.lang.String`
+          (= hn "extend-protocol") true
+          (= hn "extend-type") true
+          (= hn "extend") true
           ;; … and a top-level let that defines a var — `(let [x e] (defn f …))`, vs-let's rewrite to `(def f nil)` and
           ;; `(vs.core/rt-var-set! "<ns>/f" (fn f …))` — loads: Clojure's compiler has run it before the next form, so a
           ;; value def or a macro after it calls f. MEASURED before (dev image 49864fb6c9476cf4-ac62f330b274dc19, scratchpad

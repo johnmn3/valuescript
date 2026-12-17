@@ -3,7 +3,7 @@ name cohost.sql/params-of
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
 module meta meta.wasm sha256:bed219a23dae030ce4ab25139eb4e7da7ca5289868ea89a5bb30371f7a9754a9 795 kind=0
-module fn fn.wasm sha256:3d29942e149060f5dba21436e6b45e3635131bde8b40ed5bdc46ec6dce8d2bd4 989 kind=1 arity=65
+module fn fn.wasm sha256:92ca6f240cb0ffd7fae6bb84c8247e57b81ea2ec56e8ad3cab7e69a33a50e91f 989 kind=1 arity=65
 leaf meta 0 "cohost.sql/params-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "deref"
 leaf fn 4 "\x02:params"
 leaf fn 5 "identity"
-leaf fn 6 "clo-82cf0a7be5d9af96"
+leaf fn 6 "clo-41b87142d0aeda80"
 leaf fn 7 "seq"
 leaf fn 8 "vs.core/num-max"
 leaf fn 9 "lookup-value"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.sql/params-of" ["stmt"] [1 :let "ps" [2 :let "c__gdf1813640257_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1813640257_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1813640257_0"]]]] [10 :any "no-axiom vec"]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

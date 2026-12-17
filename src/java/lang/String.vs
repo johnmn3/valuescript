@@ -128,22 +128,27 @@
     (and (<= (count ps) (count us)) (match-at? us ps (- (count us) (count ps))))))
 
 ;; ── slicing ──────────────────────────────────────────────────────────────────────────────────────────
+;; charAt, substring, subSequence and length read the string itself: ValueScript's count, nth and subs already count
+;; UTF-16 units (program_runtime.vs B1: a 4-byte sequence two units, its surrogates; a lone surrogate held), so the
+;; units vector bought nothing. MEASURED before (K6, 2026-12-17, scratchpad rec45): each call built the vector of every
+;; unit of the string, 28.6 ms a (.subSequence s a b) of a 1,380-character string; instaparse's Segment reads its text
+;; through .subSequence and .charAt at every parse step
 (defn char-at
   "String.charAt: StringIndexOutOfBoundsException \"Index k out of bounds for length n\" (JDK 21)"
   [s k]
-  (let [us (units s) n (count us)]
+  (let [n (count s)]
     (if (or (< k 0) (>= k n))
       (sioobe! (str "Index " k " out of bounds for length " n))
-      (char (nth us k)))))
+      (nth s k))))
 
 (defn substring*
   "String.substring(begin) / (begin, end): StringIndexOutOfBoundsException \"begin b, end e, length n\""
-  ([s b] (substring* s b (count (units s))))
+  ([s b] (substring* s b (count s)))
   ([s b e]
-   (let [us (units s) n (count us)]
-     (cond (or (< b 0) (> b e) (> e n)) (sioobe! (str "begin " b ", end " e ", length " n))
-           (ascii? s us) (subs s b e)
-           :else (from-units (subvec us b e))))))
+   (let [n (count s)]
+     (if (or (< b 0) (> b e) (> e n))
+       (sioobe! (str "begin " b ", end " e ", length " n))
+       (subs s b e)))))
 
 (defn code-point-at
   [s k]
@@ -310,7 +315,7 @@
   {:super "java.lang.Object"
    :interfaces ["java.io.Serializable" "java.lang.Comparable" "java.lang.CharSequence"]
    :ctor new-string
-   :methods {"length"              (fn [this] (count (units this)))
+   :methods {"length"              (fn [this] (count this))
              "isEmpty"             (fn [this] (= this ""))
              "isBlank"             (fn [this] (every? c/whitespace-cp? (code-points (units this))))
              "charAt"              (fn [this k] (char-at this k))

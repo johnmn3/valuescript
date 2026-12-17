@@ -3,7 +3,7 @@ name cohost.core/for
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
 order 1000000
-module fn fn.wasm sha256:2bdd73df62679d6c366c87001b7d5cf38a7f3c09cdd6bb70bc254a967c8586cb 2330 kind=1 arity=68
+module fn fn.wasm sha256:6ee4a99684af38d703c21deda8263954f922576c57dfe772a298067a34619bb7 2330 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -29,7 +29,7 @@ leaf fn 21 "an even number of forms in binding vector"
 leaf fn 22 "clo-f0c4436086734199"
 leaf fn 23 "clo-2aa34307f867545e"
 leaf fn 24 "make-variadic-fn"
-leaf fn 25 "clo-2768742d01b406ce"
+leaf fn 25 "clo-068eceaed0ce69da"
 leaf fn 26 "\x01clojure.core\x00let"
 leaf fn 27 "list"
 leaf fn 28 "vector"

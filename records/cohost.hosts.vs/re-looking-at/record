@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.hosts.vs/re-looking-at
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:459bccc847ca6bc3cc2aed8f4a035d28a40210b4e9207e6ad1a70c3e655b4d76 387
+module meta meta.wasm sha256:8c8d35d73f463ceca304ce6be644dd2cdc9d8116d5bcfa36ddd0d215d69cdf69 823 kind=0
+module fn fn.wasm sha256:7f4f931b4612007223c7242ae829f34b000fb6925b79988d5c0afdda8a369f7a 1583 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/re-looking-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-looking-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01re"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "cohost.hosts.vs/re-anchored-of"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "^(?:"
+leaf fn 7 "(?x)"
+leaf fn 8 "vs.core/char-includes?"
+leaf fn 9 "\x0a"
+leaf fn 10 ""
+leaf fn 11 ")"
+leaf fn 12 "re-pattern"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "re-find"
+leaf fn 19 "string?"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "vec"
+leaf fn 22 "first"
+leaf fn 23 "vs.core/char-count"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.hosts.vs/re-looking-at" ["re" "s"] [1 :let "src" [2 :any "no-axiom str"] [3 :let "a" [4 :let "or__0" [5 :let "c__gdf544354599_0" [6 :any "no-axiom deref"] [7 :let "k__gdf544354599_0" [8 :var "src"] [9 :let "r__gdf544354599_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf544354599_0"]]]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "a'1" [19 :any "no-axiom re-pattern"] [20 :any "op do"]]]] [21 :let "m" [22 :any "no-axiom re-find"] [23 :if [24 :any "no-axiom not"] [25 :let "g" [26 :if [27 :any "no-axiom string?"] [28 :any "vector-items"] [29 :any "no-axiom vec"]] [30 :any "vector-items"]] [31 :const nil]]]]]]
+cost none :any 2
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

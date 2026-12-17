@@ -3,6 +3,7 @@ boolean
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 cohost.shim/h-re-find-at
+cohost.shim/h-re-looking-at
 deref
 first
 vs.core/num-zero?

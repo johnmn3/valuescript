@@ -1,7 +1,7 @@
 vs-record 1
 name clo-8a9df0f5e7b3f805
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-8a9df0f5e7b3f805 clo-8a9df0f5e7b3f805.wasm sha256:12fbf645b2803cd8a03494e8abdd5ec930d5c6da05bd91fad627b4e5e45b5deb 452 kind=1 cid=clo-8a9df0f5e7b3f805 capc=0 argc=1 arity=65
 leaf clo-8a9df0f5e7b3f805 0 "vs.core/char-upper-case"
 layout value

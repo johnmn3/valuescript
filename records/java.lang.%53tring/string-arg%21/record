@@ -2,22 +2,18 @@ vs-record 1
 name java.lang.String/string-arg!
 source src/java/lang/String.vs
 span sha256:1f77b514553ccd16445068f672b82e85e7ddad6b2b3f37c5a558e22eaa291f65 166
-module fn fn.wasm sha256:c80e85b94970b92c90b1e9a8cc61005546ba4fe80ad7e7a64030b6e71056b483 1058 kind=1 arity=65
+module fn fn.wasm sha256:c078dc9469be1328a87102d8152a83f16e268fc088293e0374163113b4acc047 961 kind=1 arity=65
 leaf fn 0 "string?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "java.lang.NullPointerException"
-leaf fn 3 "\x02:message"
-leaf fn 4 "Cannot read field \"value\" because \"anotherString\" is null"
-leaf fn 5 "\x02:cause"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "throw-error"
-leaf fn 8 "class "
-leaf fn 9 "vs.interop/class-name-of"
-leaf fn 10 " cannot be cast to class java.lang.String"
-leaf fn 11 "str"
-leaf fn 12 "java.lang.ClassCastException"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf fn 3 "vs.interop/throw!"
+leaf fn 4 "java.lang.ClassCastException"
+leaf fn 5 "class "
+leaf fn 6 "vs.interop/class-name-of"
+leaf fn 7 " cannot be cast to class java.lang.String"
+leaf fn 8 "str"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.String/string-arg!" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :var "x"] [4 :if [5 :any "no-axiom nil?"] [6 :call "java.lang.String/npe!" [7 :const :other]] [8 :call "java.lang.String/cast-string!" [9 :var "x"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

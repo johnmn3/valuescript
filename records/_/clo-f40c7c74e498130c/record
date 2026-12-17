@@ -1,0 +1,15 @@
+vs-record 1
+name clo-f40c7c74e498130c
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
+module clo-f40c7c74e498130c clo-f40c7c74e498130c.wasm sha256:e54c42386cce70953b2d438251c274d6fda6c4bb4b8b091c3c3c66a0abef03d2 1013 kind=1 cid=clo-f40c7c74e498130c capc=0 argc=2 arity=66
+leaf clo-f40c7c74e498130c 0 "nth"
+leaf clo-f40c7c74e498130c 1 "cohost.core/seq"
+leaf clo-f40c7c74e498130c 2 "lookup-value"
+leaf clo-f40c7c74e498130c 3 "cohost.shim/RT-contains"
+leaf clo-f40c7c74e498130c 4 "cohost.core/rest"
+leaf clo-f40c7c74e498130c 5 "cohost.core/cons"
+leaf clo-f40c7c74e498130c 6 "cohost.core/conj"
+leaf clo-f40c7c74e498130c 7 "clo-a0cbf155ca309154"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

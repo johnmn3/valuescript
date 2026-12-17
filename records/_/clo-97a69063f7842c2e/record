@@ -1,9 +1,0 @@
-vs-record 1
-name clo-97a69063f7842c2e
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
-module clo-97a69063f7842c2e clo-97a69063f7842c2e.wasm sha256:7e1c99809a503d8b78514b39b9c471c9b6761544f2ba1b7e6cc78dbcc10bcaa2 556 kind=1 cid=clo-97a69063f7842c2e capc=0 argc=2 arity=66
-leaf clo-97a69063f7842c2e 0 "clo-cb0f05b25f488ece"
-leaf clo-97a69063f7842c2e 1 "lazy-seq*"
-layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

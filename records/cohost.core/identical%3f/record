@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/identical?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:413b1c65b620a290dfe0cc06cbc1ea991ef758754d602321e92f90c3173e1ab3 314
-module meta meta.wasm sha256:672d7d692f93580d185730fe9b5e1fc498e31979b7c08fc817bff66e58fcf4b5 928 kind=0
+module meta meta.wasm sha256:29404c6f6e2b6fb2965b5b9c8d77616c30fa29d7737fe3818770994abfe66cf6 928 kind=0
 module fn fn.wasm sha256:cd6227513d6dc55319f968bb0ed880fc738e16e0176661922c07d7cff3b60da5 534 kind=1 arity=66
 leaf meta 0 "cohost.core/identical?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Tests if 2 arguments are the same object"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-17f5fae6e42a8b01"
+leaf meta 16 "clo-b0bc7abb203cdd03"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/identical?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

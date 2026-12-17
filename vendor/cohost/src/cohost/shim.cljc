@@ -89,6 +89,7 @@
 (def ^:private h-lower-case (host/capability :lower-case))
 (def ^:private h-re-find-at (host/capability :re-find-at))
 (def ^:private h-re-match-full (host/capability :re-match-full))
+(def ^:private h-re-looking-at (host/capability :re-looking-at))
 
 ;; the layer's transient check, sorted-guarded: a guarded transient is a
 ;; plain tagged map (memory/as-transient), never a sorted collection --
@@ -4001,8 +4002,14 @@
 (def -start (fn ([x] (if (thread/thread-value? x) (thread/start-thread! x) (nth (m-match x) 0)))
                 ([x i] (m-span x i 1))))
 (def -end (fn ([mt] (nth (m-match mt) 1)) ([mt i] (m-span mt i 2))))
-(def -lookingAt (fn [mt] (let [{:keys [s]} @(:state mt) r (h-re-find-at (:re mt) s 0)
-                               r (when (and r (zero? (first r))) r)]
+;; Matcher.lookingAt: the host's anchored match where it has one (:re-looking-at). MEASURED before (K6, 2026-12-17,
+;; scratchpad rec44): the first match at or after 0 walked every match of the whole subject on the VS host, and
+;; instaparse's GLL parser asks lookingAt at each position of a fresh subsequence: 500 asks over 1,380 characters 5.8 s,
+;; instaparse.abnf's parser built at load +6,272 pages and 254 s
+(def -lookingAt (fn [mt] (let [{:keys [s]} @(:state mt)
+                               r (if h-re-looking-at
+                                   (h-re-looking-at (:re mt) s)
+                                   (let [r (h-re-find-at (:re mt) s 0)] (when (and r (zero? (first r))) r)))]
                            (swap! (:state mt) assoc :m r) (boolean r))))
 (def -matches (fn ([mt] (let [r (h-re-match-full (:re mt) (:s @(:state mt)))]
                           (swap! (:state mt) assoc :m r) (boolean r)))

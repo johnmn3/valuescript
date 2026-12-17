@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:4f02d631bb53164a8c7374c73bf791cfcdd9e10fa0927ff56051938605e33492 6692
-module fn fn.wasm sha256:6565cfdadd0ebf8a68866fcbc98d65acfb8e945029359c3105b19b07230293eb 7982 kind=1
+span sha256:e5089e595c709db0eee1b02e30bbb702b11d6301241927ee0604806fedcf5ccd 7417
+module fn fn.wasm sha256:c6c1793049f2cad415901c1413afd447d1a093945e8533700debaf25012083f7 8320 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -42,16 +42,19 @@ leaf fn 35 "in-ns"
 leaf fn 36 "deftype"
 leaf fn 37 "defrecord"
 leaf fn 38 "defprotocol"
-leaf fn 39 "let"
-leaf fn 40 "let*"
-leaf fn 41 "vs.analyzer/cljs-def-kind"
+leaf fn 39 "extend-protocol"
+leaf fn 40 "extend-type"
+leaf fn 41 "extend"
+leaf fn 42 "let"
+leaf fn 43 "let*"
+leaf fn 44 "vs.analyzer/cljs-def-kind"
 inline vs.analyzer/cljs-let-defs?
 inline vs.analyzer/ses-class-decl?
 inline vs.analyzer/ses-file-work?
 inline vs.analyzer/ses-ns-has-macro?
 inline vs.analyzer/ses-var-store?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ses-load-now?" ["form"] [1 :if [2 :any "no-axiom deref"] [3 :const :other] [4 :if [5 :let "and__0" [6 :any "no-axiom form-list?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom >"] [11 :if [12 :var "and__1"] [13 :any "no-axiom reader-symbol?"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :let "h" [17 :any "no-axiom form-nth"] [18 :let "hn" [19 :any "no-axiom reader-symbol-name"] [20 :let "hs" [21 :any "no-axiom reader-symbol-ns"] [22 :let "core?" [23 :let "or__0" [24 :any "no-axiom nil?"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :let "or__1" [29 :any "no-axiom ="] [30 :if [31 :var "or__1"] [32 :var "or__1"] [33 :any "no-axiom ="]]]]] [34 :if [35 :any "no-axiom not"] [36 :let "or__0'1" [37 :call "vs.analyzer/ses-var-store?" [38 :var "hs"] [39 :var "hn"]] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :call "vs.analyzer/ses-class-decl?" [44 :var "hs"] [45 :var "hn"]]]] [46 :if [47 :any "no-axiom ="] [48 :const :other] [49 :if [50 :any "no-axiom ="] [51 :if [52 :any "no-axiom <"] [53 :const :other] [54 :let "init" [55 :any "no-axiom form-nth"] [56 :if [57 :let "and__0'1" [58 :any "no-axiom form-list?"] [59 :if [60 :var "and__0'1"] [61 :let "and__1'1" [62 :any "no-axiom >"] [63 :if [64 :var "and__1'1"] [65 :any "no-axiom reader-symbol?"] [66 :var "and__1'1"]]] [67 :var "and__0'1"]]] [68 :let "ih" [69 :any "no-axiom reader-symbol-name"] [70 :if [71 :let "or__0'2" [72 :any "no-axiom ="] [73 :if [74 :var "or__0'2"] [75 :var "or__0'2"] [76 :any "no-axiom ="]]] [77 :const :other] [78 :if [79 :call "vs.analyzer/ses-def-cell-head?" [80 :var "ih"]] [81 :const :other] [82 :if [83 :call "vs.analyzer/ses-ns-has-macro?" [84 :any "no-axiom vs.core/prog-h-load-ns"]] [85 :const :other] [86 :any "no-axiom not"]]]]] [87 :const :other]]]] [88 :if [89 :any "no-axiom ="] [90 :any "no-axiom >"] [91 :if [92 :any "no-axiom ="] [93 :const :other] [94 :if [95 :any "no-axiom ="] [96 :const :other] [97 :if [98 :any "no-axiom ="] [99 :const :other] [100 :if [101 :any "no-axiom ="] [102 :const :other] [103 :if [104 :any "no-axiom ="] [105 :const :other] [106 :if [107 :let "or__0'3" [108 :any "no-axiom ="] [109 :if [110 :var "or__0'3"] [111 :var "or__0'3"] [112 :any "no-axiom ="]]] [113 :let "ns" [114 :call "vs.analyzer-scope/nsc-registered" [115 :any "no-axiom vs.core/prog-h-load-ns"]] [116 :if [117 :any "no-axiom nil?"] [118 :const :other] [119 :call "vs.analyzer/cljs-let-defs?" [120 :var "form"] [121 :var "ns"]]]] [122 :const :other]]]]]]]]]]]]]]] [123 :const :other]]]]
+cost cir [0 :defn "vs.analyzer/ses-load-now?" ["form"] [1 :if [2 :any "no-axiom deref"] [3 :const :other] [4 :if [5 :let "and__0" [6 :any "no-axiom form-list?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom >"] [11 :if [12 :var "and__1"] [13 :any "no-axiom reader-symbol?"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :let "h" [17 :any "no-axiom form-nth"] [18 :let "hn" [19 :any "no-axiom reader-symbol-name"] [20 :let "hs" [21 :any "no-axiom reader-symbol-ns"] [22 :let "core?" [23 :let "or__0" [24 :any "no-axiom nil?"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :let "or__1" [29 :any "no-axiom ="] [30 :if [31 :var "or__1"] [32 :var "or__1"] [33 :any "no-axiom ="]]]]] [34 :if [35 :any "no-axiom not"] [36 :let "or__0'1" [37 :call "vs.analyzer/ses-var-store?" [38 :var "hs"] [39 :var "hn"]] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :call "vs.analyzer/ses-class-decl?" [44 :var "hs"] [45 :var "hn"]]]] [46 :if [47 :any "no-axiom ="] [48 :const :other] [49 :if [50 :any "no-axiom ="] [51 :if [52 :any "no-axiom <"] [53 :const :other] [54 :let "init" [55 :any "no-axiom form-nth"] [56 :if [57 :let "and__0'1" [58 :any "no-axiom form-list?"] [59 :if [60 :var "and__0'1"] [61 :let "and__1'1" [62 :any "no-axiom >"] [63 :if [64 :var "and__1'1"] [65 :any "no-axiom reader-symbol?"] [66 :var "and__1'1"]]] [67 :var "and__0'1"]]] [68 :let "ih" [69 :any "no-axiom reader-symbol-name"] [70 :if [71 :let "or__0'2" [72 :any "no-axiom ="] [73 :if [74 :var "or__0'2"] [75 :var "or__0'2"] [76 :any "no-axiom ="]]] [77 :const :other] [78 :if [79 :call "vs.analyzer/ses-def-cell-head?" [80 :var "ih"]] [81 :const :other] [82 :if [83 :call "vs.analyzer/ses-ns-has-macro?" [84 :any "no-axiom vs.core/prog-h-load-ns"]] [85 :const :other] [86 :any "no-axiom not"]]]]] [87 :const :other]]]] [88 :if [89 :any "no-axiom ="] [90 :any "no-axiom >"] [91 :if [92 :any "no-axiom ="] [93 :const :other] [94 :if [95 :any "no-axiom ="] [96 :const :other] [97 :if [98 :any "no-axiom ="] [99 :const :other] [100 :if [101 :any "no-axiom ="] [102 :const :other] [103 :if [104 :any "no-axiom ="] [105 :const :other] [106 :if [107 :any "no-axiom ="] [108 :const :other] [109 :if [110 :any "no-axiom ="] [111 :const :other] [112 :if [113 :any "no-axiom ="] [114 :const :other] [115 :if [116 :let "or__0'3" [117 :any "no-axiom ="] [118 :if [119 :var "or__0'3"] [120 :var "or__0'3"] [121 :any "no-axiom ="]]] [122 :let "ns" [123 :call "vs.analyzer-scope/nsc-registered" [124 :any "no-axiom vs.core/prog-h-load-ns"]] [125 :if [126 :any "no-axiom nil?"] [127 :const :other] [128 :call "vs.analyzer/cljs-let-defs?" [129 :var "form"] [130 :var "ns"]]]] [131 :const :other]]]]]]]]]]]]]]]]]] [132 :const :other]]]]
 cost none :any 2
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

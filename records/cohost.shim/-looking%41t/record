@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.shim/-lookingAt
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:371244af93b939cffddbf4f83a48af13aca60110e3d282c668892adedb900009 227
+span sha256:2775ff4749746bf8540350298c43a4733a35e0507a2a73b55eee16781dfc4a34 355
 module meta meta.wasm sha256:e0a9280812b39c96be9ea69846610e2edb320e775c0104d7b7f49656722600b4 490 kind=0
-module fn fn.wasm sha256:6ad9052f5a5fc0dd057c5f332d7a384ce6b49839c6d5df13e891311ee0ce8386 1366 kind=1 arity=65
+module fn fn.wasm sha256:c6fa52139c89e0fcbd061de2b432c6caf6899ff096156fba215da57bacae37d8 1536 kind=1 arity=65
 leaf meta 0 "cohost.shim/-lookingAt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,20 +14,21 @@ leaf fn 3 "deref"
 leaf fn 4 "seq?"
 leaf fn 5 "seq-to-map-for-destructuring"
 leaf fn 6 "\x02:s"
-leaf fn 7 "cohost.shim/h-re-find-at"
+leaf fn 7 "cohost.shim/h-re-looking-at"
 leaf fn 8 "lookup-value"
 leaf fn 9 "\x02:re"
-leaf fn 10 "first"
-leaf fn 11 "vs.core/num-zero?"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "assoc"
-leaf fn 16 "\x02:m"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "boolean"
+leaf fn 10 "cohost.shim/h-re-find-at"
+leaf fn 11 "first"
+leaf fn 12 "vs.core/num-zero?"
+leaf fn 13 "vs.core/rt-win-open"
+leaf fn 14 "vs.core/rt-win-q1"
+leaf fn 15 "vs.core/rt-win-q2"
+leaf fn 16 "assoc"
+leaf fn 17 "\x02:m"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "boolean"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "cohost.shim/-lookingAt" ["mt"] [1 :let "map__0" [2 :any "no-axiom deref"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "s" [9 :let "r__gdf863425246_2" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf863425246_2"]]] [15 :let "r" [16 :let "callee__v" [17 :any "op var"] [18 :any "op call"]] [19 :let "r'1" [20 :if [21 :let "and__0" [22 :var "r"] [23 :if [24 :var "and__0"] [25 :any "no-axiom vs.core/num-zero?"] [26 :var "and__0"]]] [27 :var "r"] [28 :const nil]] [29 :any "op do"]]]]]]]
+cost cir [0 :defn "cohost.shim/-lookingAt" ["mt"] [1 :let "map__0" [2 :any "no-axiom deref"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "s" [9 :let "r__gdf399328643_2" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf399328643_2"]]] [15 :let "r" [16 :if [17 :any "op var"] [18 :let "callee__v" [19 :any "op var"] [20 :any "op call"]] [21 :let "r'1" [22 :let "callee__v'1" [23 :any "op var"] [24 :any "op call"]] [25 :if [26 :let "and__0" [27 :var "r'1"] [28 :if [29 :var "and__0"] [30 :any "no-axiom vs.core/num-zero?"] [31 :var "and__0"]]] [32 :var "r'1"] [33 :const nil]]]] [34 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

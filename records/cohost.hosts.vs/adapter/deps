@@ -15,6 +15,7 @@ cohost.hosts.vs/macro-var?
 cohost.hosts.vs/mark-macro!
 cohost.hosts.vs/re-find-at
 cohost.hosts.vs/re-group-count
+cohost.hosts.vs/re-looking-at
 cohost.hosts.vs/read-forms
 cohost.hosts.vs/refer!
 cohost.hosts.vs/refer-all!

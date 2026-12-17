@@ -272,6 +272,24 @@
       (first (re-walk re s from))
       (when (< i n) (nth w i)))))
 
+;; Matcher.lookingAt: one search of re anchored at the subject's start, ^(?:re). The anchored regex is made once per
+;; source; under (?x) a `#` comment runs to the line's end, so a newline closes re before the group does (re-group-count's
+;; reason). MEASURED before (K6, 2026-12-17, scratchpad rec44): the adapter's default asked re-find-at from 0, which
+;; walks every match of the subject (re-walk), per ask: instaparse's parser asks at each position of a fresh subsequence,
+;; 500 asks over 1,380 characters 5.8 s, and instaparse.abnf's parser built at load cost +6,272 pages and 254 s
+(def ^:private re-anchored-of (atom {}))
+
+(defn- re-looking-at [re s]
+  (let [src (str re)
+        a (or (get @re-anchored-of src)
+              (let [a (re-pattern (str "^(?:" src (if (string/includes? src "(?x)") "\n" "") ")"))]
+                (swap! re-anchored-of assoc src a)
+                a))
+        m (re-find a s)]
+    (when-not (nil? m)
+      (let [g (if (string? m) [m] (vec m))]
+        [0 (count (first g)) g]))))
+
 (def ^:private re-groups-of (atom {}))
 
 (defn- re-group-count
@@ -449,6 +467,7 @@
    :upper-case (fn [s] (string/upper-case s))
    :lower-case (fn [s] (string/lower-case s))
    :re-find-at re-find-at
+   :re-looking-at re-looking-at
    :re-match-full (fn [re s] (let [m (re-matches re s)] (when-not (nil? m) [0 (count s) (if (string? m) [m] (vec m))])))
    :re-group-count re-group-count
    ;; the core's edn reader by its member name (core.vs prog--clojure-edn--read-string--&, one param: the call's args

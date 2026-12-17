@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bd42dfe907cb5d2e
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-bd42dfe907cb5d2e clo-bd42dfe907cb5d2e.wasm sha256:6a68067abd2d2a4cf29633747fd1ef4809597a4be82ac8de8ee5e7bb3636c060 452 kind=1 cid=clo-bd42dfe907cb5d2e capc=0 argc=1 arity=65
 leaf clo-bd42dfe907cb5d2e 0 "vs.core/char-lower-case"
 layout value

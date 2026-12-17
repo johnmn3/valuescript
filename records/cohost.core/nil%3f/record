@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/nil?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:eaaead99d45ad3a1d2b87c92f6c673c0f3f17ac621aa2158de586567a6aee2a3 252
-module meta meta.wasm sha256:99e733be840470190b2fd14880b3b9a5d44915e27d05eab7c004b48662ac3a15 975 kind=0
+module meta meta.wasm sha256:06b48c9fb321962b2efb82f0801f4fb0c2590a8cf5899aff5bec51ffa22c62ca 975 kind=0
 module fn fn.wasm sha256:1617e87b80acf46e4c730f145aa7fd47b9e17ed494c20fcf52612656d5698744 523 kind=1 arity=65
 leaf meta 0 "cohost.core/nil?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,7 +22,7 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-384c58df6561ce7e"
+leaf meta 18 "clo-3a78c817477d3ec0"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/nil?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

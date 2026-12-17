@@ -3,7 +3,7 @@ name vacohost.core/doseq
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:290cac6f44ec8cfa84dd19f0a06c2e6d1097b17604e88881a112833c98699c34 2025 kind=1 arity=68
+module fn fn.wasm sha256:32ae9a77f0b9a4738a41346c32228f96cb2087be628dd027e4868a12835f8b07 2025 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -26,7 +26,7 @@ leaf fn 18 "throw-error"
 leaf fn 19 "cohost.core/even?"
 leaf fn 20 "cohost.core/count"
 leaf fn 21 "an even number of forms in binding vector"
-leaf fn 22 "clo-bd0484c62d872139"
+leaf fn 22 "clo-be49bccc8d0904e1"
 leaf fn 23 "cohost.core/nth"
 leaf fn 24 "cohost.core/seq"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333

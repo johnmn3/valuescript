@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/reduced?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2d2d7f8e9b1a56df6220f646a2693fcecdf0c2127b3ed6c23b6b305fa7f850ef 301
-module meta meta.wasm sha256:f39bd0eca27b4a0eab5c57c2b416e3ccbda9d17850a26a1641377af704969123 926 kind=0
+module meta meta.wasm sha256:1ed0ab3b7ab6f2890ac809e4dac5a72b0192b36b6a70352483a1d3da34caa3a8 926 kind=0
 module fn fn.wasm sha256:a8109574b92faa4fa15ba4f3723c8d8941e1980d228381d528d34f74c4398efd 437 kind=1 arity=65
 leaf meta 0 "cohost.core/reduced?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns true if x is the result of a call to reduced"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-2f186e1ede1449c8"
+leaf meta 15 "clo-1f39f1a145bfa09e"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.5"
 leaf meta 18 "merge"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/reduced?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

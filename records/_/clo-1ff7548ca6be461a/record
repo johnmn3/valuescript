@@ -1,8 +1,0 @@
-vs-record 1
-name clo-1ff7548ca6be461a
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
-module clo-1ff7548ca6be461a clo-1ff7548ca6be461a.wasm sha256:cf0df9949a43a3b0164ae0e3da72cbff9f6f3d1d79605236201beb875fe43c32 478 kind=1 cid=clo-1ff7548ca6be461a capc=2 argc=0 arity=66
-leaf clo-1ff7548ca6be461a 0 "clo-384e7baddfc30c3a"
-layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

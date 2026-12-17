@@ -207,6 +207,7 @@
    :lower-case      [['s] "String.toLowerCase"]
    :re-find-at      [['re 's 'from] "the first match of re in s at or after index from: [start end [group0 group1 ...]] (nil for an unmatched group), or nil"]
    :re-match-full   [['re 's] "re matching all of s: [0 (count s) groups], or nil"]
+   :re-looking-at   [['re 's] "Matcher.lookingAt(): re matching a prefix of s, [0 end groups], or nil (default nil: the shim asks :re-find-at from 0 and keeps a match at 0)"]
    :re-group-count  [['re] "the number of capturing groups in re"]
    :re-source       [['re] "Pattern.pattern(): re's source string (default: (str re))"]
    :re-pattern      [['s] "Pattern.compile(s): the host's regex of the JVM source string s (default: the host's re-pattern)"]
@@ -482,6 +483,7 @@ namespace cohost_err {
     :lower-case (unsupported :lower-case)
     :re-find-at (unsupported :re-find-at)
     :re-match-full (unsupported :re-match-full)
+    :re-looking-at nil
     :re-group-count (unsupported :re-group-count)
     :string-builder generic-sb
     :sb-append! generic-sb-append!

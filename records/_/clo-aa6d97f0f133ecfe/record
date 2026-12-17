@@ -1,7 +1,7 @@
 vs-record 1
 name clo-aa6d97f0f133ecfe
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
+span sha256:75722e52e60a3f057abb3bc0a70c7a81d562406126562aa0a24dfe4d3270a829 12082
 module clo-aa6d97f0f133ecfe clo-aa6d97f0f133ecfe.wasm sha256:2d8fbcec1451e9e143845f666adf6644ffc2e6e19ee2e9b95fac006d9a903d06 821 kind=1 cid=clo-aa6d97f0f133ecfe capc=0 argc=2 arity=66
 leaf clo-aa6d97f0f133ecfe 0 "*ns*"
 leaf clo-aa6d97f0f133ecfe 1 "vs.core/prog-h-load-ns"
@@ -14,4 +14,4 @@ leaf clo-aa6d97f0f133ecfe 7 "clo-c13912a58bea9191"
 leaf clo-aa6d97f0f133ecfe 8 "clo-162e40408396c845"
 leaf clo-aa6d97f0f133ecfe 9 "try-runtime"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

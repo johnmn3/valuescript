@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aset
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dba6628d7069318c9d697c5cd851327e0a42cb4d4d213bc8c7a7c08e93536727 502
-module meta meta.wasm sha256:851bbe47c7791441387ad930c1a0d22dcec668f6a9f6366e3399225f0e969b31 1031 kind=0
+module meta meta.wasm sha256:c4e485b29b8cd908c956ec23b049b6d7076c3854d16a3b25e173d53dc5da2ef4 1031 kind=0
 module fn fn.wasm sha256:8c9c86250b974a4cd609bd259ab53774d5ffa6ec9772b3e8f36f3998a1f79747 2066 kind=1 arity=67
 leaf meta 0 "cohost.core/aset"
 leaf meta 1 "vs.core/rt-var-of"
@@ -24,7 +24,7 @@ leaf meta 16 "list"
 leaf meta 17 "\x02:doc"
 leaf meta 18 "Sets the value at the index/indices. Works on Java arrays of\x0a  reference types. Returns val."
 leaf meta 19 "\x02:inline"
-leaf meta 20 "clo-a71cdf35235eb9ac"
+leaf meta 20 "clo-fcaafe51e6e17c12"
 leaf meta 21 "\x02:added"
 leaf meta 22 "1.0"
 leaf meta 23 "merge"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/aset" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

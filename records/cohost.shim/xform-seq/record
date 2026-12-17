@@ -3,7 +3,7 @@ name cohost.shim/xform-seq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
 module meta meta.wasm sha256:cb9654554aa5c091172840fe70218b26894d7e1c917bbc3a4243b940177d0c95 812 kind=0
-module fn fn.wasm sha256:ce50da0df53b2d16854f5b36c6b7e4c98a7276958639e14b9aa6390b3b0e6500 1010 kind=1 arity=66
+module fn fn.wasm sha256:688f1b19b221821c80d5f6416ad4df6f06127d62cae37d2fc44c84a46a117748 1010 kind=1 arity=66
 leaf meta 0 "cohost.shim/xform-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,9 +31,9 @@ leaf fn 6 "make-arity-fn"
 leaf fn 7 "clo-0c46ea0143b37eba"
 leaf fn 8 "vector"
 leaf fn 9 "clo-7e019c88e8e4799d"
-leaf fn 10 "clo-3326686213ab3a5d"
+leaf fn 10 "clo-27a4ac329e09f815"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/xform-seq" ["xform" "its"] [1 :let "out" [2 :any "no-axiom atom"] [3 :let "done" [4 :any "no-axiom atom"] [5 :let "rf" [6 :any "op call"] [7 :let "finish!" [8 :fn []] [9 :let "pull!" [10 :fn []] [11 :let "step" [12 :fn []] [13 :any "op call"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

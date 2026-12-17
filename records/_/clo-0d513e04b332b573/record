@@ -1,7 +1,7 @@
 vs-record 1
 name clo-0d513e04b332b573
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-0d513e04b332b573 clo-0d513e04b332b573.wasm sha256:2222502db4971fc6e26ba074f882859e1b8e4ed7b70780dedc576625bbc75036 435 kind=1 cid=clo-0d513e04b332b573 capc=0 argc=1 arity=65
 leaf clo-0d513e04b332b573 0 "delay?"
 layout value

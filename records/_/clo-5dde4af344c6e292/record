@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5dde4af344c6e292
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:4ab2179a038c735eefda15f49d0682925a6a170d81effe469327a3f492890ea8 12059
+span sha256:75722e52e60a3f057abb3bc0a70c7a81d562406126562aa0a24dfe4d3270a829 12082
 module clo-5dde4af344c6e292 clo-5dde4af344c6e292.wasm sha256:97071e29ee976166aa1b055c5bc0d0ac96ad6fb70fd6f4dac6b6f4b6b2e95458 922 kind=1 cid=clo-5dde4af344c6e292 capc=0 argc=0 arity=64
 leaf clo-5dde4af344c6e292 0 "vs.core/rt-kvmap-own"
 leaf clo-5dde4af344c6e292 1 "clo-f30288fb64de177e"
@@ -20,4 +20,4 @@ leaf clo-5dde4af344c6e292 13 "lookup-value"
 leaf clo-5dde4af344c6e292 14 "vals"
 leaf clo-5dde4af344c6e292 15 "every?"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

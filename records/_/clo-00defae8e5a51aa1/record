@@ -1,7 +1,7 @@
 vs-record 1
 name clo-00defae8e5a51aa1
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-00defae8e5a51aa1 clo-00defae8e5a51aa1.wasm sha256:327b0239afba32d4c7fdf7579fc034c829e9aa22827362e975d152625dd10cd5 2683 kind=1 cid=clo-00defae8e5a51aa1 capc=0 argc=2 arity=66
 leaf clo-00defae8e5a51aa1 0 "\x02:vs-type"
 leaf clo-00defae8e5a51aa1 1 "vs.core/rt-get-door"

@@ -1,25 +1,19 @@
 vs-record 1
 name java.lang.String/char-at
 source src/java/lang/String.vs
-span sha256:52418546b27610603b276f76e71f298cb830eec7f8b16f4f67fdaa64c5dee4a3 276
-module fn fn.wasm sha256:ef1ec9bf9bcd0ec85460f7b5306fd61737e34e83090d1a446079470365dfa344 999 kind=1 arity=66
-leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
-leaf fn 2 "less-than"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "Index "
-leaf fn 5 " out of bounds for length "
-leaf fn 6 "str"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "nth"
-leaf fn 14 "char"
+span sha256:42b57aa1b5cc5c315683cffe27840d8e0ae485b8f37223fe422fec407807c31f 254
+module fn fn.wasm sha256:535680204380446e6b45042997320b097c6ef706839b29a369c44794b701eff3 858 kind=1 arity=66
+leaf fn 0 "count"
+leaf fn 1 "less-than"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "Index "
+leaf fn 4 " out of bounds for length "
+leaf fn 5 "str"
+leaf fn 6 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 7 "vs.interop/throw!"
+leaf fn 8 "nth"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.lang.String/char-at" ["s" "k"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :if [7 :let "or__0" [8 :any "no-axiom <"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom >="]]] [13 :call "java.lang.String/sioobe!" [14 :any "no-axiom str"]] [15 :any "no-axiom char"]]]]]
-cost none :callee 2
+cost cir [0 :defn "java.lang.String/char-at" ["s" "k"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :let "or__0" [5 :any "no-axiom <"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom >="]]] [10 :call "java.lang.String/sioobe!" [11 :any "no-axiom str"]] [12 :any "no-axiom nth"]]]]
+cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -3,7 +3,7 @@ name cohost.sql/execute-batch!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
 module meta meta.wasm sha256:fda9fe0f7eae1850ebcdf20b142ebab0fdd29b2eafb6b71b52dddecd22e2868c 745 kind=0
-module fn fn.wasm sha256:05e6b8c837d8628f3334850f95c08af68267320aac0989bc1d326020727ad37f 969 kind=1 arity=65
+module fn fn.wasm sha256:44d8a69eb1cddf4a9fbeac31a927baee7886a3e8bfe65fd71a12d38eae49fa9c 969 kind=1 arity=65
 leaf meta 0 "cohost.sql/execute-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,10 +29,10 @@ leaf fn 7 "vs.core/rt-win-q2"
 leaf fn 8 "assoc"
 leaf fn 9 "lookup-value"
 leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 11 "clo-b3de452c089c9b59"
+leaf fn 11 "clo-714c481d1cc9059b"
 leaf fn 12 "vec"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.sql/execute-batch!" ["stmt"] [1 :let "b" [2 :let "c__gdf464474994_0" [3 :any "no-axiom deref"] [4 :let "r__gdf464474994_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf464474994_0"]]]] [10 :any "op do"]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/rem
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3fbb3ff82dbff18752eed9fbc71e83b0af4351981b3e2fba5a0370b168d3e5c3 340
-module meta meta.wasm sha256:7dfbd5b2ea0836e67d4c4e810c2a7f7345a0189aded65d69f6f7cd1cbbce507c 964 kind=0
+module meta meta.wasm sha256:b1015f129b87664c4aa87396caecb2c92c744a3368f0320eddc8a7096baa667b 964 kind=0
 module fn fn.wasm sha256:15cb2c147d7d344a43ef5ff3d0452b8e84e8744712faa4eb054b55cbc2445da4 537 kind=1 arity=66
 leaf meta 0 "cohost.core/rem"
 leaf meta 1 "vs.core/rt-var-of"
@@ -23,7 +23,7 @@ leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
 leaf meta 18 "\x02:inline"
-leaf meta 19 "clo-324bec61a3c40d4f"
+leaf meta 19 "clo-557b8c966136deed"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-remainder"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.core/rem" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-651d94da187eabd2
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:e9b6b97d75b42b029421783fbf742fff000a0fa50b22981adc57c67f0e484a70 7257
+span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
 module clo-651d94da187eabd2 clo-651d94da187eabd2.wasm sha256:2b9f8aa7297125447ab9efafdef3132dbabde63609129b7d2e3cb42b9042862c 468 kind=1 cid=clo-651d94da187eabd2 capc=0 argc=2 arity=66
 leaf clo-651d94da187eabd2 0 "var-set"
 layout value

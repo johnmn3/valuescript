@@ -1,0 +1,13 @@
+vs-record 1
+name clo-acce2c18cfcbce4d
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cf08ea4ee6f6bbce5eaaa2de2d45e7457eec1c82bb3477117b5fd4eb7ab8931d 264
+module clo-acce2c18cfcbce4d clo-acce2c18cfcbce4d.wasm sha256:718dec694eba37a81e9c498dfc7b604d06f1e8efffe75a1ba5c004a125999dae 567 kind=1 cid=clo-acce2c18cfcbce4d capc=0 argc=1 arity=65
+leaf clo-acce2c18cfcbce4d 0 "\x01."
+leaf clo-acce2c18cfcbce4d 1 "list"
+leaf clo-acce2c18cfcbce4d 2 "\x01clojure.lang.RT"
+leaf clo-acce2c18cfcbce4d 3 "\x01cohost.core\x00doubleCast"
+leaf clo-acce2c18cfcbce4d 4 "concat"
+leaf clo-acce2c18cfcbce4d 5 "seq"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

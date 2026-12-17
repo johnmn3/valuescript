@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.hosts.vs/re-anchored-of
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:49757ff7037bb172f0351bb6a56844999ea9479ef8d3b753872ae74c6c3acc37 40
+module value value.wasm sha256:1785d0bd64e42fe367823ff4b4dd481d3740067aab517b1cab642333d53858be 526 kind=2
+module meta meta.wasm sha256:8ea421cc3f05296c18dfb0c4e3dfc0bd6cd199016c8b1d2ea485b28d374727e3 708 kind=0
+leaf value 0 "cohost.hosts.vs/re-anchored-of"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.hosts.vs/re-anchored-of"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-anchored-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.hosts.vs/re-anchored-of" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

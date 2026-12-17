@@ -1,0 +1,38 @@
+vs-record 1
+name clo-744b85b1bbbc4bae
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-744b85b1bbbc4bae clo-744b85b1bbbc4bae.wasm sha256:4bf08b4ceba7fe94513f09798ee82ed0ec57d33c75e7ddd84c1fff30e2256dcb 4390 kind=1 cid=clo-744b85b1bbbc4bae capc=0 argc=4 arity=68
+leaf clo-744b85b1bbbc4bae 0 "seq"
+leaf clo-744b85b1bbbc4bae 1 "first"
+leaf clo-744b85b1bbbc4bae 2 "next"
+leaf clo-744b85b1bbbc4bae 3 "cohost.shim/h-sorted?"
+leaf clo-744b85b1bbbc4bae 4 "lookup-value"
+leaf clo-744b85b1bbbc4bae 5 "map?"
+leaf clo-744b85b1bbbc4bae 6 "\x02:cohost.memory/transient"
+leaf clo-744b85b1bbbc4bae 7 "\x02:cohost/kind"
+leaf clo-744b85b1bbbc4bae 8 "vs.core/rt-get-door"
+leaf clo-744b85b1bbbc4bae 9 "vs.core/prog--get--2"
+leaf clo-744b85b1bbbc4bae 10 "identical?"
+leaf clo-744b85b1bbbc4bae 11 "cohost.memory/t-get"
+leaf clo-744b85b1bbbc4bae 12 "cohost.memory/hosting"
+leaf clo-744b85b1bbbc4bae 13 "deref"
+leaf clo-744b85b1bbbc4bae 14 "\x02:value?"
+leaf clo-744b85b1bbbc4bae 15 "boolean"
+leaf clo-744b85b1bbbc4bae 16 "\x02:vector"
+leaf clo-744b85b1bbbc4bae 17 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-744b85b1bbbc4bae 18 "\x02:type"
+leaf clo-744b85b1bbbc4bae 19 "\x02:cohost.memory/no-hosting"
+leaf clo-744b85b1bbbc4bae 20 "\x02:op"
+leaf clo-744b85b1bbbc4bae 21 "\x02:kind"
+leaf clo-744b85b1bbbc4bae 22 "vs.core/rt-kvmap-own"
+leaf clo-744b85b1bbbc4bae 23 "ex-info"
+leaf clo-744b85b1bbbc4bae 24 "throw-error"
+leaf clo-744b85b1bbbc4bae 25 "vs.core/num-integer?"
+leaf clo-744b85b1bbbc4bae 26 "\x02:ops"
+leaf clo-744b85b1bbbc4bae 27 "\x02:get"
+leaf clo-744b85b1bbbc4bae 28 "clo-744b85b1bbbc4bae"
+leaf clo-744b85b1bbbc4bae 29 "cohost.core/assoc"
+leaf clo-744b85b1bbbc4bae 30 "cohost.core/apply"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

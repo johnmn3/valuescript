@@ -1,10 +1,10 @@
 vs-record 1
 name cohost.shim/__form117
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:e3748d4231d7063f14c1d71b17c57c43234f8c46d997e1831a0dbf70aa86e70a 292
-module meta meta.wasm sha256:53f1b0801e4169a11cf39e3703d942ae8b2aa380dca247cffd97be4f89709d37 481 kind=0
-leaf meta 0 "cohost.shim/check-cast"
+span sha256:9af11cd588166f2aa540df308cdbf83f90872d44812dd8cb465d7e2bb08dba16 93
+module meta meta.wasm sha256:9336cd6461313e2879da4fb688d70727e50e73b79f76f15ac767c8c162d3a659 483 kind=0
+leaf meta 0 "cohost.shim/cast-message"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

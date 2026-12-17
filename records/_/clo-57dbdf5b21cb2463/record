@@ -1,0 +1,41 @@
+vs-record 1
+name clo-57dbdf5b21cb2463
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-57dbdf5b21cb2463 clo-57dbdf5b21cb2463.wasm sha256:2f86a93c521c29f5f3af551a0321b7d7f327b9757c3cc1d0c36c0d4668580343 2694 kind=1 cid=clo-57dbdf5b21cb2463 capc=0 argc=3 arity=67
+leaf clo-57dbdf5b21cb2463 0 "cohost.core/str"
+leaf clo-57dbdf5b21cb2463 1 "lookup-value"
+leaf clo-57dbdf5b21cb2463 2 "vec__"
+leaf clo-57dbdf5b21cb2463 3 "cohost.shim/id-counter"
+leaf clo-57dbdf5b21cb2463 4 "vs.core/num-inc"
+leaf clo-57dbdf5b21cb2463 5 "swap!"
+leaf clo-57dbdf5b21cb2463 6 "symbol"
+leaf clo-57dbdf5b21cb2463 7 "seq__"
+leaf clo-57dbdf5b21cb2463 8 "first__"
+leaf clo-57dbdf5b21cb2463 9 "\x01&"
+leaf clo-57dbdf5b21cb2463 10 "vs.core/rt-vec-lit"
+leaf clo-57dbdf5b21cb2463 11 "vs.core/rt-setof-own"
+leaf clo-57dbdf5b21cb2463 12 "cohost.core/some"
+leaf clo-57dbdf5b21cb2463 13 "cohost.core/conj"
+leaf clo-57dbdf5b21cb2463 14 "cohost.core/list"
+leaf clo-57dbdf5b21cb2463 15 "\x01cohost.core\x00seq"
+leaf clo-57dbdf5b21cb2463 16 "cohost.core/seq"
+leaf clo-57dbdf5b21cb2463 17 "cohost.core/first"
+leaf clo-57dbdf5b21cb2463 18 "cohost.core/="
+leaf clo-57dbdf5b21cb2463 19 "cohost.core/next"
+leaf clo-57dbdf5b21cb2463 20 "clo-afc2ea81e121ce0c"
+leaf clo-57dbdf5b21cb2463 21 "\x02:as"
+leaf clo-57dbdf5b21cb2463 22 "\x02:else"
+leaf clo-57dbdf5b21cb2463 23 "cohost.shim/new-Exception"
+leaf clo-57dbdf5b21cb2463 24 "Unsupported binding form, only :as can follow & parameter"
+leaf clo-57dbdf5b21cb2463 25 "throw-error"
+leaf clo-57dbdf5b21cb2463 26 "\x01cohost.core\x00first"
+leaf clo-57dbdf5b21cb2463 27 "list"
+leaf clo-57dbdf5b21cb2463 28 "concat"
+leaf clo-57dbdf5b21cb2463 29 "seq"
+leaf clo-57dbdf5b21cb2463 30 "\x01cohost.core\x00next"
+leaf clo-57dbdf5b21cb2463 31 "apply"
+leaf clo-57dbdf5b21cb2463 32 "\x01cohost.core\x00nth"
+leaf clo-57dbdf5b21cb2463 33 "cohost.shim/Numbers-inc"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
