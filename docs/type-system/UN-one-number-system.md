@@ -1958,3 +1958,63 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   - `ts/unit-n-lbfix` is ready to land: the fix, its test, its records and this ledger.
   - Once it lands, `lb_nested_carry_test.vs` moves to `test/vs/`.
   - Then L2 merges main and rebuilds its pair on a compiler that carries the fix.
+
+### mode_keys on main's pair, 2026-12-16 (9:31 – 9:50 PM ET): the overflow mode is lost in the windowed compile
+
+- **The first run on a landed pair** (ledger item 2): `bin/vs compile test/xfail/type-system/un/mode_keys.vs`, then
+  `vs-aot --host --inherit-env --dir /::/ mode_keys.wasm /home/user/un-main <scratch>`, on main's pair
+  `a0388bd686e1352b`, from `ts/unit-n-lbfix` `ef2506e778`.
+  - The compile: rc 0, 5,590,743 B, 9:31:04 – 9:32:54 PM ET. It links over the core (`LINK-TEMPLATE
+    valuescript-core+rx+lib.wasm`). It does not run out of slab, so the out-of-slab on coreless pair #4 (above) was
+    the program's size over the whole builder.
+  - The run (9:32:54 – 9:34:06 PM ET): `MODE-KEYS: FAIL 9/13`.
+    - Every wrap row is right, and so are the four refusals of `(--vs-long-overflow …)` (exit 75).
+    - The four throw rows (`run` twice and `-e`) print `-9223372036854775808` with exit 0.
+    - `records trees of the file`: want 2, got none.
+- **Re-derived by hand** on the same pair:
+  - `bin/vs -e '(+ 9223372036854775807 (count [1]))' --long-overflow throw` prints `-9223372036854775808`, rc 0. It
+    does the same with `VS_RUN_CACHE=0 VS_COMPILE_CACHE=0`, so it is not a cache. (aot/vs.c's -e entry refuses a
+    line with any word but `-q` after the form, so the front serves this line.)
+  - `bin/vs compile --long-overflow throw` of a three-line file writes the same bytes as the wrap compile.
+  - By route, a body never compiled before (`(defn g7q [x y] (+ (* x 3) y 40961))`, throw mode):
+    - in-process (`VS_LINK_CORE=0`): the run throws `long overflow`;
+    - windowed (`VS_COMPILE_WINDOW_BYTES=1`), with the core and without it: the run wraps.
+  - `VS_TEST_DIR=test/xfail/type-system/un bin/vs test --long-overflow throw un_table_mode`: `files=1 pass=1 fail=0
+    long-overflow=throw`. The test route compiles in-process (`compile ovfthrow …`).
+  - The builder itself (`vs-aot … valuescript.wasm compile <words> ovf2.vs`, the records' arithmetic names):
+    - `pair ovfthrow`, `ovfthrow pair` and `pair ovfthrow w0:1000000` record `vs.core/num-addx` and `num-mulx`;
+    - `pair w0:1000000 ovfthrow`, `pair w0:5 ovfthrow`, `pair w1:1000000 ovfthrow` and `pair w0:1000000 x ovfthrow`
+      record `vs.core/num-add` and `num-mul`.
+- **The cause.** `boot.vs`'s compile arm asked `ovf_word_p` after the source read. The read's iovec is stg+32/+36,
+  which is argv[4] and argv[5] of the staging block's pointer array. The windowed compile's
+  `compile pair w<S>:<C> ovfthrow …` holds the word at argv[4].
+- **What users saw.** Under `--long-overflow throw`, every `vs run` and `vs -e` (mesh-run compiles windowed) and a
+  `vs compile` beside a core compiled in wrap, silently. `vs test` was right.
+- **The records-trees row is another producer, the landing's.** The landed dev image's key,
+  `src/vs/kernel/wasm/valuescript-dev.key`, reads `a0388bd686e1352b-8c36e5f450f36dee`. `8c36e5f450f36dee` is the
+  records tree of `9ca3977d6b`. Main's records tree has been `580513a4179a3970` since `6747330612`, the re-stamp
+  commits. The front uses a landed image only when its key names this records tree (build.vs `landed-image`), so no
+  `vs run` on main takes THE INCREMENTAL RUN, and the row finds no trees. It is reported to the coordinator and not
+  fixed here.
+- **The fix.** `$start` reads the word into a local, `ovfw`, right after its verb scan and before anything writes the
+  staging block. The compile arm marks from `ovfw`. THE SESSION already asks before its first read.
+
+### The overflow fix's probe pair: the change list, frozen before the build
+
+- It carries:
+  1. `ts/unit-n-lbfix` `ef2506e778`: the bound-edge fix, its records and its ledger;
+  2. `src/vs/kernel/wasm/boot.vs`: `ovfw`, its comment, and `ovf_word_p`'s comment;
+  3. this ledger;
+  4. nothing else.
+- Gated first, on the fast path: `scripts/dsl-port-gate boot` must read EMITTED. It did, 9:49:03 PM ET:
+  `DSL-PORT boot EMITTED 183225 B … windows=19 defns=513/513`, `DSL-PORT: 1/1 emitted`.
+- The command: `bin/vs build --jobs 4 --link /home/user/un-work/ovfwin` on `ts/unit-n-ovfwin`. It runs alone, in the
+  background, with a log, and is judged by its own lines. The last build of this kind, the bound-edge fix's, took
+  26 min 26 s.
+- What the pair must show:
+  - the records check `stale 0 · doubled 0`, and its RECORDS-CHANGED set;
+  - by hand, `compile pair w0:1000000 ovfthrow` records `vs.core/num-addx`;
+  - `mode_keys` with `VALUESCRIPT_PATH` at the pair: the four throw rows right. The records-trees row stays red, since
+    a probe pair has no landed dev image beside it; so the expected count is 12 of 13;
+  - `lb_nested_carry_test` 1 passed, as on the bound-edge pair;
+  - `un_table_mode_test` and `un_mode_test` under `--long-overflow throw`, as on main's pair.
