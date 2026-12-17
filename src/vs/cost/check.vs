@@ -31,6 +31,8 @@
   (and (r<= (:const x) (:const y)) (every? (fn [[k v]] (r<= v (get (:coef y) k [0 1]))) (:coef x))))
 (defn lf-zero? [x] (and (some? x) (lf<= x zero)))
 (defn- lf-max [x y] (let [mx (fn [a b] (if (r<= a b) b a))] (lf (mx (:const x) (:const y)) (merge-with mx (:coef x) (:coef y)))))
+(defn- lf-x [x y]                               ;; x times y: a product of sizes is a monomial, "l,n" for |l|·|n| (vs.cost.infer mono)
+  (reduce lf+ (lf* (:const x) y) (for [[k r] (:coef x)] (lf [0 1] (into {k (r* r (:const y))} (for [[j t] (:coef y)] [(str/join "," (sort (concat (str/split k #",") (str/split j #",")))) (r* r t)]))))))
 
 ;; ── the text of §2.6 ────────────────────────────────────────────────────────────────────────────────────────────
 (defn- int-of [s]
@@ -58,8 +60,7 @@
 (defn parse
   "a certificate's lines as data: {:resources :axioms :cir :lp {var lf} :bounds {resource lf} :kept lf
    :callees {name {resource-or-kept lf}} :claims [claim …] :none [reason node]}. Throws on a line out of grammar"
-  [text]
-  (reduce
+  [text] (reduce
     (fn [c line]
       (let [[_ k r] (re-matches #"cost ([a-z0-9]+) (.+)" line)
             [a b d] (when r (str/split r #" " 3))
@@ -75,6 +76,7 @@
                      (let [[j kd & more] (str/split (or d "") #" ")] (if (and kd (nil? more) (re-matches #"\$[0-9]+" j)) (put c [:cdom a j] kd line) (stop :syntax {:line line})))
                      (put c [:callees a b] (lf-of (or d "")) line))
           "dom" (if (and b (nil? d)) (put c [:dom a] b line) (stop :syntax {:line line}))   ;; `cost dom p kind` (§2.8 (B))
+          "fields" (put c [:fields (str "record/" a)] (if rest2 (str/split rest2 #" ") []) line)   ;; `cost fields q :a :b`, record q's
           "claim" (update c :claims conj (claim-of r))
           "none" (if (and b (nil? d) (re-matches #":[a-z-]+" a))
                    (put c [:none] [(keyword (subs a 1)) (int-of b)] line)
@@ -89,7 +91,7 @@
        (let [[_ k a b] n c (count n)]
          (case k
            :var (and (= 3 c) (string? a))
-           :const (and (= 3 c) (or (nil? a) (#{:other :kw :true :false} a) (integer? a)))
+           :const (and (= 3 c) (or (nil? a) (string? a) (#{:other :kw :true :false} a) (integer? a)))
            :let (and (= 5 c) (string? a))
            :if (= 5 c)
            :op (and (<= 4 c) (string? a) (vector? b) (= (count b) (- c 4)) (every? #{"raw" "box" "any"} b))
@@ -212,7 +214,7 @@
         nil))))
 
 (defn- kind [c [_ k a _ x]]
-  (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
+  (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "record" a) (str "record/" (get x 2)) (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
 (defn- tv [c [_ k a b d]] (case k :const (#{:true :false} a) :if ({:true (tv c b) :false (tv c d)} (tv c a)) :op (let [r (axioms/row a b) y (kind c d)] (cond (some #{y} (:true-of r)) :true (some #{y} (:false-of r)) :false)) nil))   ;; a test's value its receiver's stated kind decides (a row's :true-of, :false-of), else nil
 (defn- arms [c [_ k a b d :as n]] (let [t (when (= :if k) (tv c a))] (remove (fn [m] (= m ({:true d :false b} t))) (kids n))))   ;; kids, less the arm a decided test never runs
 (defn- rows [ctx sh n]             ;; the constraints of n and everything under it, the children's first
@@ -266,7 +268,7 @@
   (let [v (fn [pre] (or (get lp (str pre a)) (stop :missing-var {:var (str pre a)})))]
     (case k
       :c (v (:c res))
-      :p (if (seq (:coef (v (:p res)))) (stop :constraint {:detail :potential :var (str (:p res) a)}) (lf* (:const (v (:p res))) b))
+      :p (lf-x (v (:p res)) b)
       :ax (if (or (nil? a) (nil? (get a (:A res))))
             (stop :constraint {:detail :no-axiom})
             (lf+ (lf (q (get a (:A res))) {}) (weigh (map q (get a (:B res))) b)))
@@ -306,9 +308,9 @@
             (cond (or (nil? r) (nil? (:kept r))) all
                   (:holds r) (with (lf (q (:kept r)) {}) (drop 4 n))
                   :else (lf (q (:kept r)) {})))
-      :call (let [f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept")) xs (drop 3 n)
-                  ws (when f (map (fn [j] (get (:coef f) (str "$" j) [0 1])) (range (count xs))))]
-              (if f (with (lf+ (lf (:const f) {}) (weigh ws (map (fn [x] (size (:params ctx) sh x)) xs))) xs) all))
+      :call (let [xs (drop 3 n) f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept")) js (map (fn [j] (str "$" j)) (range (count xs)))]
+              (if (and f (every? (set js) (keys (:coef f))))   ;; a callee's kept form past linear terms ("$0,$1"): all
+                (with (lf+ (lf (:const f) {}) (weigh (map (fn [j] (get (:coef f) j [0 1])) js) (map (fn [x] (size (:params ctx) sh x)) xs))) xs) all))
       all)))
 
 (defn- pure? [ctx ns]              ;; every op has a row, every callee a kept form: nothing else can hold a block
@@ -337,13 +339,14 @@
 ;; ── the domain (§2.8 (B)) ───────────────────────────────────────────────────────────────────────────────────────
 ;; `cost dom p kind` states parameter p's kind. Every op whose row reads its receiver's kind (:of) and whose receiver is of a known kind — p, a deref-atom of an atom kind
 ;; (atom/map -> map), a vector or map literal — is re-derived against it, a row for that kind alone (:dom) takes no other receiver, a reset-atom only a value of its content's kind,
-;; a row's :key is the class of its keys (kc; operands :at, else the second); a callee with a stated domain (`cost callee … dom`), a self call and a recur keep the kinds by position
-(defn- kc [[_ k a _ _ [_ yk y] :as x]] (cond (and (= :const k) (integer? a) (<= -2147483648 a 2147483647)) :int (and (= :op k) (= "rem" a) (= 6 (count x)) (= :const yk) (integer? y) (not= 0 y) (<= -2147483648 y 2147483648)) :int :else a))   ;; :int, 32 bits: a literal, a rem by one
+;; a row's :key is the class of its keys (kc; operands :at, else the second); a callee with a stated domain (`cost callee … dom`), a self call and a recur keep the kinds by position;
+;; a record constructor ("record", its type the first operand: kind record/<q>) passes each field `cost fields q …` names, and a get-record's key is one of them
+(defn- kc [[_ k a _ _ [_ yk y] :as x]] (cond (and (= :const k) (integer? a) (<= -2147483648 a 2147483647)) :int (and (= :op k) (= "rem" a) (= 6 (count x)) (= :const yk) (integer? y) (not= 0 y) (<= -2147483648 y 2147483648)) :int (and (= :const k) (string? a)) :kw :else a))   ;; :int, 32 bits: a literal, a rem by one; :kw, a keyword's text
 (defn- dom-fails [c ns [_ _ self ps body]]
   (let [own (into {} (keep-indexed (fn [j p] (when-let [kd (get (:dom c) p)] [(str "$" j) kd])) ps))
         of? (fn [y of] (and y (or (= y of) (str/starts-with? y (str of "/")))))]
     (concat (for [p (keys (:dom c)) :when (not (some #{p} ps))] {:why :dom :param p})
-            (for [[i k a b x :as n] ns :let [r (when (= :op k) (axioms/row a b))] :when (or (and (:of r) (or (:dom r) (kind c x)) (not (of? (kind c x) (:of r)))) (and (= "reset-atom" a) (not= (kind c x) (str "atom/" (kind c (get n 5))))) (some (fn [p] (not= (:key r) (kc (get n (+ 4 p))))) (when (:key r) (:at r [1]))))]
+            (for [[i k a b x :as n] ns :let [r (when (= :op k) (axioms/row a b))] :when (or (and (:of r) (or (:dom r) (kind c x)) (not (of? (kind c x) (:of r)))) (and (= "reset-atom" a) (not= (kind c x) (str "atom/" (kind c (get n 5))))) (case (when (= :op k) a) "get-record" (not (some #{(get (get n 5) 2)} (get (:fields c) (kind c x)))) "record" (not= (count (get (:fields c) (kind c n))) (- (count n) 5)) false) (some (fn [p] (not= (:key r) (kc (get n (+ 4 p))))) (when (:key r) (:at r [1]))))]
               {:why :dom :node i :of (:of r)})
             (for [[i k a & xs] ns [j kd] (when (= :call k) (if (= a self) own (get (:cdom c) a)))
                   :when (not= kd (kind c (nth (vec xs) (parse-long (subs j 1)) nil)))] {:why :dom :node i :callee a})
@@ -390,11 +393,8 @@
    class-15 bound in bytes, :sigma σ's, each nil when the certificate does not list it), for a `cost none` certificate {:ok true
    :none [reason node] :kept … :claims […]}, or {:ok false :refused [{:why w …} …]} with w one of :syntax :negative
    :overflow :axioms :cir-order :missing-var :constraint :bound :claim :dom"
-  [text]
-  (try (check* text)
+  [text] (try (check* text)
        (catch :default e {:ok false :refused [(or (::stop (ex-data e)) {:why :syntax :detail (str e)})]})))
-
 (defn check-record                             ;; the same over a record file's text: its `cost` lines; none: {:ok true :none :absent}
   [raw] (let [ls (filter (fn [l] (str/starts-with? l "cost ")) (str/split-lines raw))] (if (empty? ls) {:ok true :none :absent} (check (str/join "\n" ls)))))
-
 (defn cert-of [v] (:vs.cost/cert (meta v)))    ;; a definition's certificate: its var's :vs.cost/cert metadata (§2.6)

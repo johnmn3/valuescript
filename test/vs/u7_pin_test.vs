@@ -72,6 +72,7 @@
   (is (= [3 1] (pin/bound-at {:const [3 1] :coef {}} {})))
   (is (= [1003 1] (pin/bound-at {:const [3 1] :coef {"n" [10 1]}} {"n" 100})))
   (is (= [17 2] (pin/bound-at {:const [1 2] :coef {"n" [1 4] "m" [3 1]}} {"n" 8 "m" 2})))
+  (is (= [2003 1] (pin/bound-at {:const [3 1] :coef {"l,n" [2 1]}} {"l" 10 "n" 100})) "a monomial: its sizes' product")
   (is (some? (try (pin/bound-at {:const [0 1] :coef {"n" [1 1]}} {"n" nil}) nil (catch :default e e)))
       "a term whose parameter has no size is not silently zero"))
 

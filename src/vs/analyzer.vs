@@ -3748,6 +3748,11 @@
             (if (if (= (form-nth e 0) tname) (= (form-nth e 1) nsn) false) (form-nth e 2) (recur (- i 1)))))))))
 ;; does the view serve this deftype / defrecord form: every field a plain symbol with no layout hint, none mutable, no
 ;; lookup of its own
+;; a defrecord's fields for vs.cost (U7 §2.8 (B), the record unit): the keyword texts of names, a vector form of field
+;; names (view-type-fields), ":a" for field a; vs.cost.infer's record domain :record/R reads them
+(defn cost-note-record! [q names]
+  (vs.cost.infer/note-record-type!
+    q (loop [j 0 a []] (if (< j (form-count names)) (recur (+ j 1) (conj a (str ":" (form-nth names j)))) a))))
 (defn view-type-ok? [form field-vec mut ns]
   (if (if (= (form-count mut) 0) (not (cljs-lowering? ns)) false)
     (let [names (leg-field-names field-vec)
@@ -4542,8 +4547,11 @@
                   (recur (+ j 1))))
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
               (ty-struct-impls-note! (str (vs.analyzer-scope/nsc-name ns) "/" type-name) form)   ;; the struct row's "impls" (U2)
-              (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
-                              (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
+              (let [vn (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new)))]
+                (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name vn)
+                ;; a record the view serves (no hint, no lookup of its own): its fields, for vs.cost's record domain
+                (when (if (= kind 1) (> (form-count vn) 0) false)
+                  (cost-note-record! (str (vs.analyzer-scope/nsc-name ns) "/" type-name) vn)))
               (let [node
               (if (and (cljs-lowering? ns) (cljs-type-form? form ns))
                 (do
@@ -32275,9 +32283,12 @@
       (cond
         (= op "local") [:local (.-slot n) (.-name n) (cost-ty ts (.-slot n))]
         ;; an integer's value; a keyword's printed length, which says whether its text fits the kernel's key memo (U7
-        ;; §2.8 (B): a longer key is minted at each map literal and get)
+        ;; §2.8 (B): a longer key is minted at each map literal and get), and its text, which a record's field read
+        ;; names (the record unit)
         (= op "literal") (let [k (vs.ir/__vs-litKind (.-value n))]
-                           [:lit k (cond (= k "int") (.-value n) (= k "kw") (count (ty-kw-text n)) :else nil)])
+                           (if (= k "kw")
+                             [:lit k (count (ty-kw-text n)) (ty-kw-text n)]
+                             [:lit k (if (= k "int") (.-value n) nil)]))
         (= op "let") [:let (cost-binds ts (.-bindings n)) (c (.-body n))]
         (= op "loop") [:loop (cost-binds ts (.-bindings n)) (c (.-body n))]
         (= op "if") [:if (c (.-test n)) (c (.-then n)) (c (.-else n))]

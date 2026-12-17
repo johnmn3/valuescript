@@ -62,7 +62,8 @@
   (:require [vs.memstat :as m]
             [vs.cost.axioms :as axioms]
             [vs.cost.check :as check]
-            [vs.cost.infer :as infer]))
+            [vs.cost.infer :as infer]
+            [clojure.string]))
 
 (def ^:private nothing (fn [] nil))
 
@@ -142,13 +143,16 @@
         (string? x) (count x)
         :else nil))
 
+(defn- size-at [sizes k]   ;; a parameter's size, or a monomial's ("l,n", vs.cost.infer mono): its factors' product
+  (reduce (fn [p f]
+            (let [s (get sizes f)]
+              (when (nil? s) (throw (ex-info (str "vs.cost.pin: no size for " f) {:vs.cost/no-size {:param f :sizes sizes}})))
+              (* p s)))
+          1 (clojure.string/split k #",")))
 (defn bound-at
   "the linear form at these sizes ({\"n\" 1000 …}) -> [num den]. Throws when a term's parameter has no size"
   [lf sizes]
-  (reduce (fn [acc [k c]]
-            (let [s (get sizes k)]
-              (when (nil? s) (throw (ex-info (str "vs.cost.pin: no size for " k) {:vs.cost/no-size {:param k :sizes sizes}})))
-              (check/r+ acc (check/r* c (check/rat s 1)))))
+  (reduce (fn [acc [k c]] (check/r+ acc (check/r* c (check/rat (size-at sizes k) 1))))
           (:const lf) (:coef lf)))
 
 (defn- over? [x r] (and (some? r) (> (* x (second r)) (first r))))

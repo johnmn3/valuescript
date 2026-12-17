@@ -499,6 +499,27 @@
   (doseq [s [0 70000 8589934592]]
     (store-pin (axioms/row "map" ["any" "raw" "any" "raw"]) (from s) [sm-loop sm-cx-loop])))
 
+;; a record of a type a domain names (U7 §2.8 (B), the record unit): a declared field's read over every value a field
+;; holds, nil among them (the kernel door's record arm answers it, rec_kw_field); and the constructor the board's
+;; stored-record stores, by every path its operands take: the number in flight under and past 16 bits and past i32, the
+;; second a literal within 16 bits, past 65,535, past i32 and a double, and a keyword local
+(defn v-get-rec [r] (sink (:a r)))
+(defn v-get-rec2 [r] (sink (:b r)))
+(deftest get-record
+  (let [row (axioms/row "get-record" ["any" "any"])]
+    (doseq [v [5 70000 8589934592 2.5 nil :k [1 2]] f [v-get-rec v-get-rec2]]
+      (let [r (PR. v nil) x (pin/marginal (fn [] (f r)))]
+        (is (under? row x) (str (pr-str v) ": " (pr-str x)))))))
+(defn rr-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a (PR. i 2)) (recur (inc i))) (< i 0)))))
+(defn rrw-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a (PR. i 70000)) (recur (inc i))) (< i 0)))))
+(defn rrl-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a (PR. i 8589934592)) (recur (inc i))) (< i 0)))))
+(defn rrd-loop [a s n] (let [e (+ s n)] (loop [i s] (if (< i e) (do (reset! a (PR. i 2.5)) (recur (inc i))) (< i 0)))))
+(defn rrk-loop [a k n] (loop [i 0] (if (< i n) (do (reset! a (PR. i k)) (recur (inc i))) (< i 0))))
+(deftest record-two-raw
+  (doseq [s [0 70000 8589934592]]
+    (store-pin (axioms/row "record" ["any" "raw" "any"]) (from s) [rr-loop rrw-loop rrl-loop rrd-loop]))
+  (store-pin (axioms/row "record" ["any" "raw" "any"]) kw-of [rrk-loop]))
+
 ;; THE INLINED CLOSURE read back (vs.cost.infer :lcall, no row of its own): a call of a let-bound fn literal the kernel
 ;; admits costs its body and no more (MEASURED before, pmt8 .work/lc/lc.vs: 0 blocks over 1,000 and 70,000 more trips)
 (defn lc-loop [k n] (let [g (fn [x] (+ x k)) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) (< acc 0)))))
@@ -518,6 +539,56 @@
   (let [[bn bd] (if (vector? (:blocks row)) (:blocks row) [(:blocks row) 1])
         [[sn sd]] (or (:size row) [[0 1]])]
     (<= (* x bd sd) (+ (* bn sd) (* sn bd s)))))
+
+;; THE SUM SITE (U7 2.8, the walks unit; vs.cost.infer sum-site): one more trip of a loop whose trip is the site, by the
+;; accumulator's representation - raw (a loop local seeded 0), box (the literal seed), any (a parameter, a Long and a
+;; Double) - in both spellings, C9's (reduce + ACC c) and the spine's seq walk, over the elements every number row takes:
+;; Longs, Doubles, and Longs of 2^61, whose partial passes 2^62 (prog-h-c9-vsum's and prog-h-ld-sum's rerun). The raw
+;; pins run past 65,536 (the fold's two slices of the floor, and the index's box past 65,535) and C9 over 140,000 Longs
+;; of 2^61, the most an element MEASURED (.work/st/st16.vs); the per-element arms are the ACC's alike, so the box and any
+;; pins run the once-paid sizes
+(defn sr-raw [c t] (loop [k 0 acc 0] (if (< k t) (recur (inc k) (reduce + acc c)) acc)))
+(defn sr-box [c t] (loop [k 0 acc 0] (if (< k t) (recur (inc k) (reduce + 0 c)) acc)))
+(defn sr-any [c a t] (loop [k 0 acc a] (if (< k t) (recur (inc k) (reduce + a c)) acc)))
+(defn ss-raw [c t] (loop [k 0 acc 0] (if (< k t) (recur (inc k) (loop [s (seq c) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn ss-box [c t] (loop [k 0 acc 0] (if (< k t) (recur (inc k) (loop [s (seq c) a 0] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn ss-any [c b t] (loop [k 0 acc b] (if (< k t) (recur (inc k) (loop [s (seq c) a b] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn- sum-colls [ms list?]
+  (for [m ms e [(fn [i] i) (fn [i] (+ 0.5 i)) (fn [_] 2305843009213693952)]]
+    (let [v (mapv e (range m))] (if list? (apply list v) v))))
+(defn- trip-more
+  "one more trip of (f c t), and the class-15 bytes one trip grows"
+  [f c]
+  (let [ts [1 2]
+        a (pin/measure (fn [] (f c (nth ts 0))))
+        b (pin/measure (fn [] (f c (nth ts 1))))]
+    {:blocks (- (:blocks b) (:blocks a)) :c15 (:c15-grown a)}))
+(defn- sum-pin [row fs colls]
+  (doseq [c colls f fs]
+    (let [m (trip-more f c)
+          n (count c)
+          [[w d]] (or (:c15-size row) [[0 1]])]
+      (is (within? row (:blocks m) n) (str (count c) " items, first " (pr-str (first c)) ": " (pr-str m)))
+      (is (<= (* (:c15 m) d) (+ (* (:c15 row) d) (* w n))) (str (count c) " items, class 15: " (pr-str m))))))
+(def ^:private sum-small [0 1 33 1000])
+(deftest sum-vector-raw
+  (let [row (axioms/row "sum-vector" ["any" "raw"])]
+    (sum-pin row [sr-raw ss-raw] (sum-colls [0 1 33 1000 70000] false))
+    (sum-pin row [sr-raw] [(vec (repeat 140000 2305843009213693952))])))
+(deftest sum-vector-box
+  (sum-pin (axioms/row "sum-vector" ["any" "box"]) [sr-box ss-box] (sum-colls sum-small false)))
+(deftest sum-vector-any
+  (sum-pin (axioms/row "sum-vector" ["any" "any"])
+           [(fn [c t] (sr-any c 0 t)) (fn [c t] (sr-any c 0.5 t)) (fn [c t] (ss-any c 0 t)) (fn [c t] (ss-any c 0.5 t))]
+           (sum-colls sum-small false)))
+(deftest sum-list-raw
+  (sum-pin (axioms/row "sum-list" ["any" "raw"]) [sr-raw ss-raw] (sum-colls [0 1 33 1000 2000 70000] true)))
+(deftest sum-list-box
+  (sum-pin (axioms/row "sum-list" ["any" "box"]) [sr-box ss-box] (sum-colls (conj sum-small 2000) true)))
+(deftest sum-list-any
+  (sum-pin (axioms/row "sum-list" ["any" "any"])
+           [(fn [c t] (sr-any c 0 t)) (fn [c t] (sr-any c 0.5 t)) (fn [c t] (ss-any c 0 t)) (fn [c t] (ss-any c 0.5 t))]
+           (sum-colls (conj sum-small 2000) true)))
 
 (defn kv [x] (conj [] x))                         ;; a vector the caller's scope keeps
 (defn keeps1 [a] (count (kv a)))
@@ -766,7 +837,8 @@
    "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
    "sigma-node" "sigma-entry"
    "get-map-kw" "get-map-int" "nth-vector" "deref-atom" "aget-longs" "aset-longs"
-   "reset-atom" "vector-two-any" "vector-two-raw" "map-two-any" "map-two-raw"
+   "reset-atom" "vector-two-any" "vector-two-raw" "map-two-any" "map-two-raw" "get-record" "record-two-raw"
+   "sum-vector-raw" "sum-vector-box" "sum-vector-any" "sum-list-raw" "sum-list-box" "sum-list-any"
    "vector-pred" "rt-map-pred" "assoc-vector-raw" "text-ascii-base" "text-miss" "ch-code" "long-raw" "int-raw" "u8-raw"
    "eq-raw" "nth-text-box" "nth-text-raw"])
 
