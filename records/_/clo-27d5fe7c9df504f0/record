@@ -1,7 +1,7 @@
 vs-record 1
 name clo-27d5fe7c9df504f0
 source src/java/lang/StringBuilder.vs
-span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
 module clo-27d5fe7c9df504f0 clo-27d5fe7c9df504f0.wasm sha256:1acc017cf24f2d6f45e262d3346c37d9670556482f5d3c6d301d737403627fec 1615 kind=1 cid=clo-27d5fe7c9df504f0 capc=0 argc=2 arity=66
 leaf clo-27d5fe7c9df504f0 0 "\x02:buf"
 leaf clo-27d5fe7c9df504f0 1 "get"
@@ -24,4 +24,4 @@ leaf clo-27d5fe7c9df504f0 17 "toString"
 leaf clo-27d5fe7c9df504f0 18 "vs.interop/invoke"
 leaf clo-27d5fe7c9df504f0 19 "reset!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3e19415d1272fe2d
 source src/java/lang/StringBuilder.vs
-span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
+span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
 module clo-3e19415d1272fe2d clo-3e19415d1272fe2d.wasm sha256:40bcab54081fe9efeb2f7df5a1d29a51f84d4c161948eac637ddedf2a6c5dd94 490 kind=1 cid=clo-3e19415d1272fe2d capc=0 argc=1 arity=65
 leaf clo-3e19415d1272fe2d 0 "\x02:buf"
 leaf clo-3e19415d1272fe2d 1 "get"
@@ -9,4 +9,4 @@ leaf clo-3e19415d1272fe2d 2 "deref"
 leaf clo-3e19415d1272fe2d 3 ""
 leaf clo-3e19415d1272fe2d 4 "values-equal"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

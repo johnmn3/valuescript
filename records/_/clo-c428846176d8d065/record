@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c428846176d8d065
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-c428846176d8d065 clo-c428846176d8d065.wasm sha256:8498257c95ca9b3f8cc4c54ea8f13a94555006d1289adb9b4a18b99cee9fb5d9 662 kind=1 cid=clo-c428846176d8d065 capc=0 argc=1 arity=65
 leaf clo-c428846176d8d065 0 "\x0d\x0a|\x0d|\x0a"
 leaf clo-c428846176d8d065 1 "re-pattern"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3fc0aa3734d08084
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-3fc0aa3734d08084 clo-3fc0aa3734d08084.wasm sha256:cb3bc18aedd63ca0f48be6bbbd1f96d4de211c9afffe322967b6f193f57ec3d8 1773 kind=1 cid=clo-3fc0aa3734d08084 capc=0 argc=3 arity=67
 leaf clo-3fc0aa3734d08084 0 "java.lang.NullPointerException"
 leaf clo-3fc0aa3734d08084 1 "Cannot invoke \"String.length()\" because \"regex\" is null"

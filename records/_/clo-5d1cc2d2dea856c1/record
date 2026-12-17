@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5d1cc2d2dea856c1
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-5d1cc2d2dea856c1 clo-5d1cc2d2dea856c1.wasm sha256:4c7d51890256b0dffe4091daa84b6be3ea4f90ea8e2a62cb32710291f9c3452c 3215 kind=1 cid=clo-5d1cc2d2dea856c1 capc=0 argc=1 arity=65
 leaf clo-5d1cc2d2dea856c1 0 "java.lang.Character/whitespace-cp?"
 leaf clo-5d1cc2d2dea856c1 1 "lookup-value"

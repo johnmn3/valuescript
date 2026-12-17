@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StringBuilder/set-char-at!
 source src/java/lang/StringBuilder.vs
 span sha256:2048d94c872ccc73b9e7f8a7661a0373e4d827d0d8d6a15edd9c3b38e045b92e 245
-module fn fn.wasm sha256:6fea23da0ac632166b2d8c1e6ae72e22a77dc7ca589582a82edf197786179a20 2367 kind=1 arity=67
+module fn fn.wasm sha256:b0bd69caacbc07dba150b69d5b9a5b665564e9eaa6e131af2b41cc1ba9f1e519 2290 kind=1 arity=67
 leaf fn 0 "\x02:buf"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -13,26 +13,22 @@ leaf fn 6 "greater-or-equal"
 leaf fn 7 "Index "
 leaf fn 8 " out of bounds for length "
 leaf fn 9 "str"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 12 "\x02:message"
-leaf fn 13 "\x02:cause"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "throw-error"
-leaf fn 16 "int"
-leaf fn 17 "assoc"
-leaf fn 18 "lookup-value"
-leaf fn 19 "char"
-leaf fn 20 "transient"
-leaf fn 21 "persistent!"
-leaf fn 22 "nth"
-leaf fn 23 "less-or-equal"
-leaf fn 24 "conj!"
-leaf fn 25 "map"
-leaf fn 26 "apply"
-leaf fn 27 "reset!"
+leaf fn 10 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 11 "vs.interop/throw!"
+leaf fn 12 "int"
+leaf fn 13 "assoc"
+leaf fn 14 "lookup-value"
+leaf fn 15 "char"
+leaf fn 16 "transient"
+leaf fn 17 "persistent!"
+leaf fn 18 "nth"
+leaf fn 19 "less-or-equal"
+leaf fn 20 "conj!"
+leaf fn 21 "map"
+leaf fn 22 "apply"
+leaf fn 23 "reset!"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.StringBuilder/set-char-at!" ["sb" "k" "ch"] [1 :let "us" [2 :call "java.lang.String/units" [3 :call "java.lang.StringBuilder/content" [4 :var "sb"]]] [5 :let "n" [6 :any "no-axiom count"] [7 :if [8 :let "or__0" [9 :any "no-axiom <"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom >="]]] [14 :call "java.lang.StringBuilder/sioobe!" [15 :any "no-axiom str"]] [16 :any "op do"]]]]]
 cost none :callee 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

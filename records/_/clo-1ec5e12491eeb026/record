@@ -1,7 +1,7 @@
 vs-record 1
 name clo-1ec5e12491eeb026
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-1ec5e12491eeb026 clo-1ec5e12491eeb026.wasm sha256:ae2aa19b540c70d0c840f1a22c7fb5aad6875f1c9604fe7c08451b45680d7bef 485 kind=1 cid=clo-1ec5e12491eeb026 capc=0 argc=2 arity=66
 leaf clo-1ec5e12491eeb026 0 "java.lang.String/compareTo*"
 layout value

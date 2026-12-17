@@ -1,8 +1,36 @@
 vs-record 1
 name clo-54da84eed6912ce3
 source src/java/lang/StringBuilder.vs
-span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
-module clo-54da84eed6912ce3 clo-54da84eed6912ce3.wasm sha256:05df131ca26ef1e304d401d0b2b7b9529716d6b1a158951284095c8b2b8640e6 603 kind=1 cid=clo-54da84eed6912ce3 capc=0 argc=4 arity=68
-leaf clo-54da84eed6912ce3 0 "java.lang.StringBuilder/replace!"
+span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
+module clo-54da84eed6912ce3 clo-54da84eed6912ce3.wasm sha256:26ba1fa60d29d13e2a1051bbd297ad1c0e23d899e6c2cacd8ee1b4ff437d9a3d 2271 kind=1 cid=clo-54da84eed6912ce3 capc=0 argc=4 arity=68
+leaf clo-54da84eed6912ce3 0 "\x02:buf"
+leaf clo-54da84eed6912ce3 1 "get"
+leaf clo-54da84eed6912ce3 2 "deref"
+leaf clo-54da84eed6912ce3 3 "count"
+leaf clo-54da84eed6912ce3 4 "less-than"
+leaf clo-54da84eed6912ce3 5 "greater-than"
+leaf clo-54da84eed6912ce3 6 "start "
+leaf clo-54da84eed6912ce3 7 ", end "
+leaf clo-54da84eed6912ce3 8 ", length "
+leaf clo-54da84eed6912ce3 9 "str"
+leaf clo-54da84eed6912ce3 10 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-54da84eed6912ce3 11 "vs.interop/throw!"
+leaf clo-54da84eed6912ce3 12 "subs"
+leaf clo-54da84eed6912ce3 13 "string?"
+leaf clo-54da84eed6912ce3 14 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-54da84eed6912ce3 15 "\" is null"
+leaf clo-54da84eed6912ce3 16 "java.lang.NullPointerException"
+leaf clo-54da84eed6912ce3 17 "map?"
+leaf clo-54da84eed6912ce3 18 "\x02:vs-type"
+leaf clo-54da84eed6912ce3 19 "some?"
+leaf clo-54da84eed6912ce3 20 "java.lang.CharSequence"
+leaf clo-54da84eed6912ce3 21 "vs.interop/instance-of?"
+leaf clo-54da84eed6912ce3 22 "toString"
+leaf clo-54da84eed6912ce3 23 "vs.interop/invoke"
+leaf clo-54da84eed6912ce3 24 "java.lang.ClassCastException"
+leaf clo-54da84eed6912ce3 25 "class "
+leaf clo-54da84eed6912ce3 26 "vs.interop/class-name-of"
+leaf clo-54da84eed6912ce3 27 " cannot be cast to class java.lang.String"
+leaf clo-54da84eed6912ce3 28 "reset!"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

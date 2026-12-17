@@ -2,15 +2,11 @@ vs-record 1
 name java.lang.StringBuilder/sioobe!
 source src/java/lang/StringBuilder.vs
 span sha256:eb78bdef3e996d5e86c6f348dae29df5dff215124a45e511b64d62a1d57a67ab 79
-module fn fn.wasm sha256:512abcbd442dafc09f17f637cb91b622707d1de30894cd2d8cc13ecc34278d70 586 kind=1 arity=65
-leaf fn 0 "\x02:vs-type"
-leaf fn 1 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 2 "\x02:message"
-leaf fn 3 "\x02:cause"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "throw-error"
+module fn fn.wasm sha256:9bc96f9acb55ea6a7af637e757b6246828d50b7bf9489089224d5342180f67f6 495 kind=1 arity=65
+leaf fn 0 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 1 "vs.interop/throw!"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "java.lang.StringBuilder/sioobe!" ["msg"] [1 :call "vs.interop/throw!" [2 :const :other] [3 :var "msg"]]]
 cost none :callee 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

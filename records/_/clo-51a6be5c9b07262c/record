@@ -1,7 +1,7 @@
 vs-record 1
 name clo-51a6be5c9b07262c
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-51a6be5c9b07262c clo-51a6be5c9b07262c.wasm sha256:5ae51fc397ab98ec40185be465205a9ef2ceeb19881cc97f69ed2fd872e386c3 464 kind=1 cid=clo-51a6be5c9b07262c capc=0 argc=2 arity=66
 leaf clo-51a6be5c9b07262c 0 "format"
 layout value

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-f8b8c7ab64473d3e
+source src/java/lang/StringBuilder.vs
+span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
+module clo-f8b8c7ab64473d3e clo-f8b8c7ab64473d3e.wasm sha256:9e1f7b18ecd68e5caa4826b5fbef79bf2ec7179a615764eb82fe4e7b61259c0c 913 kind=1 cid=clo-f8b8c7ab64473d3e capc=0 argc=2 arity=66
+leaf clo-f8b8c7ab64473d3e 0 "\x02:buf"
+leaf clo-f8b8c7ab64473d3e 1 "get"
+leaf clo-f8b8c7ab64473d3e 2 "deref"
+leaf clo-f8b8c7ab64473d3e 3 "count"
+leaf clo-f8b8c7ab64473d3e 4 "less-than"
+leaf clo-f8b8c7ab64473d3e 5 "greater-or-equal"
+leaf clo-f8b8c7ab64473d3e 6 "Index "
+leaf clo-f8b8c7ab64473d3e 7 " out of bounds for length "
+leaf clo-f8b8c7ab64473d3e 8 "str"
+leaf clo-f8b8c7ab64473d3e 9 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-f8b8c7ab64473d3e 10 "vs.interop/throw!"
+leaf clo-f8b8c7ab64473d3e 11 "nth"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

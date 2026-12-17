@@ -1,10 +1,10 @@
 vs-record 1
 name java.lang.StringBuilder/__form9
 source src/java/lang/StringBuilder.vs
-span sha256:1c7aea728434e1f928c39fc0fed19e9651e936dacf50a2b0a564584979d0cfe9 162
+span sha256:b888925d6927bf8f5712c783b884a3ee66f54ef3216cf0ee2caea00dd2ec3f2f 152
 module meta meta.wasm sha256:2d0724235d8d7e8051df7bacaba324f8e72855de5aba630eaa365125c4d41cb5 495 kind=0
 leaf meta 0 "java.lang.StringBuilder/check-index!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

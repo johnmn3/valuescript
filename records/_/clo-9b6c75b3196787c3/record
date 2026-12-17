@@ -1,8 +1,35 @@
 vs-record 1
 name clo-9b6c75b3196787c3
 source src/java/lang/StringBuilder.vs
-span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
-module clo-9b6c75b3196787c3 clo-9b6c75b3196787c3.wasm sha256:b12b1fb3777a2a44d4455c0020fde60b348a998555676437ff818f5e4fb5bcd0 526 kind=1 cid=clo-9b6c75b3196787c3 capc=0 argc=3 arity=67
-leaf clo-9b6c75b3196787c3 0 "java.lang.StringBuilder/insert!"
+span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
+module clo-9b6c75b3196787c3 clo-9b6c75b3196787c3.wasm sha256:b2f6c24e67f45f5ee74994e1f643caad05ca29a8f4249302c35e2a7a26ea431b 2047 kind=1 cid=clo-9b6c75b3196787c3 capc=0 argc=3 arity=67
+leaf clo-9b6c75b3196787c3 0 "\x02:buf"
+leaf clo-9b6c75b3196787c3 1 "get"
+leaf clo-9b6c75b3196787c3 2 "deref"
+leaf clo-9b6c75b3196787c3 3 "count"
+leaf clo-9b6c75b3196787c3 4 "less-than"
+leaf clo-9b6c75b3196787c3 5 "greater-than"
+leaf clo-9b6c75b3196787c3 6 "offset "
+leaf clo-9b6c75b3196787c3 7 ", length "
+leaf clo-9b6c75b3196787c3 8 "str"
+leaf clo-9b6c75b3196787c3 9 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-9b6c75b3196787c3 10 "vs.interop/throw!"
+leaf clo-9b6c75b3196787c3 11 "subs"
+leaf clo-9b6c75b3196787c3 12 "vector?"
+leaf clo-9b6c75b3196787c3 13 "char?"
+leaf clo-9b6c75b3196787c3 14 "lookup-value"
+leaf clo-9b6c75b3196787c3 15 "every?"
+leaf clo-9b6c75b3196787c3 16 "vs.core/rt-arr-kind"
+leaf clo-9b6c75b3196787c3 17 "values-equal"
+leaf clo-9b6c75b3196787c3 18 "apply"
+leaf clo-9b6c75b3196787c3 19 "null"
+leaf clo-9b6c75b3196787c3 20 "string?"
+leaf clo-9b6c75b3196787c3 21 "number?"
+leaf clo-9b6c75b3196787c3 22 "map?"
+leaf clo-9b6c75b3196787c3 23 "\x02:vs-type"
+leaf clo-9b6c75b3196787c3 24 "some?"
+leaf clo-9b6c75b3196787c3 25 "toString"
+leaf clo-9b6c75b3196787c3 26 "vs.interop/invoke"
+leaf clo-9b6c75b3196787c3 27 "reset!"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

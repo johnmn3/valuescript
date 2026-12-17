@@ -1,35 +1,33 @@
 vs-record 1
 name java.lang.String/ends-with?*
 source src/java/lang/String.vs
-span sha256:97256845a33420dd35d17fbd1cbd1a71ee2b9550ea5c85c5a865951fea475af4 172
-module fn fn.wasm sha256:6b17ece94dd91bb8ad2421f8731045d0d60f20a25f3c0396577de1faafab1477 2167 kind=1 arity=66
-leaf fn 0 "java.lang.String/units"
-leaf fn 1 "string?"
-leaf fn 2 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
-leaf fn 3 "suffix"
-leaf fn 4 "\" is null"
-leaf fn 5 "str"
-leaf fn 6 "java.lang.NullPointerException"
-leaf fn 7 "vs.interop/throw!"
-leaf fn 8 "map?"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "get"
-leaf fn 11 "some?"
-leaf fn 12 "java.lang.CharSequence"
-leaf fn 13 "vs.interop/instance-of?"
-leaf fn 14 "toString"
-leaf fn 15 "vs.interop/invoke"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "class "
-leaf fn 18 "vs.interop/class-name-of"
-leaf fn 19 " cannot be cast to class java.lang.String"
-leaf fn 20 "count"
-leaf fn 21 "less-or-equal"
+span sha256:4b5df38b9ae4ccfef71059b32cda043c9a8ce475ac28616c06266ad20044e4c5 137
+module fn fn.wasm sha256:123ff8ad27675db8bae33e4462bfe1061ec8706b1db87c0257514dc7b2c3c383 1764 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf fn 2 "suffix"
+leaf fn 3 "\" is null"
+leaf fn 4 "str"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "vs.interop/throw!"
+leaf fn 7 "map?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "get"
+leaf fn 10 "some?"
+leaf fn 11 "java.lang.CharSequence"
+leaf fn 12 "vs.interop/instance-of?"
+leaf fn 13 "toString"
+leaf fn 14 "vs.interop/invoke"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "class "
+leaf fn 17 "vs.interop/class-name-of"
+leaf fn 18 " cannot be cast to class java.lang.String"
+leaf fn 19 "count"
+leaf fn 20 "less-or-equal"
+leaf fn 21 "subs"
 leaf fn 22 "values-equal"
-leaf fn 23 "nth"
-leaf fn 24 "values-not-equal"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "ps" [5 :call "java.lang.String/units" [6 :call "java.lang.String/cs-arg!" [7 :var "suffix"] [8 :const :other]]] [9 :let "and__0" [10 :any "no-axiom <="] [11 :if [12 :var "and__0"] [13 :call "java.lang.String/match-at?" [14 :var "us"] [15 :var "ps"] [16 :any "no-axiom -"]] [17 :var "and__0"]]]]]]
+cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "p" [2 :call "java.lang.String/cs-arg!" [3 :var "suffix"] [4 :const :other]] [5 :let "m" [6 :any "no-axiom count"] [7 :let "n" [8 :any "no-axiom count"] [9 :let "and__0" [10 :any "no-axiom <="] [11 :if [12 :var "and__0"] [13 :any "no-axiom ="] [14 :var "and__0"]]]]]]]
 cost none :callee 2
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

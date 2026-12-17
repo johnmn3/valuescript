@@ -1,7 +1,7 @@
 vs-record 1
 name clo-4acc96101e9769f0
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-4acc96101e9769f0 clo-4acc96101e9769f0.wasm sha256:17b9cffbde3a73a510e8176d3b01fdcce8d886b322455f19925f3661d811b966 501 kind=1 cid=clo-4acc96101e9769f0 capc=0 argc=3 arity=67
 leaf clo-4acc96101e9769f0 0 "format"
 layout value collection

@@ -1,10 +1,10 @@
 vs-record 1
 name java.lang.StringBuilder/__form7
 source src/java/lang/StringBuilder.vs
-span sha256:b0a910cc3ee67c04003e7f342612713c6448b4089ddeee55628d3b04b7ebd30a 830
+span sha256:eb161ce052447bdc11ddf2ab3b45be75ce2634eaf32ad19beab4d2192afdd203 785
 module meta meta.wasm sha256:b07181feb34aa896aa4c58552636b75701a1c7e7e494f5359a8a214a14835950 490 kind=0
 leaf meta 0 "java.lang.StringBuilder/append!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

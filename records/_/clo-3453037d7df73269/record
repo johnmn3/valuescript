@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3453037d7df73269
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-3453037d7df73269 clo-3453037d7df73269.wasm sha256:1c3badee3b1bc795a750429647c8fd9610c5ca3c9a8464c96cba8c1216a34e75 1780 kind=1 cid=clo-3453037d7df73269 capc=0 argc=3 arity=67
 leaf clo-3453037d7df73269 0 "java.lang.String/units"
 leaf clo-3453037d7df73269 1 "subvec"

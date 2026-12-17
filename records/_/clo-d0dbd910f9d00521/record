@@ -1,8 +1,31 @@
 vs-record 1
 name clo-d0dbd910f9d00521
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
-module clo-d0dbd910f9d00521 clo-d0dbd910f9d00521.wasm sha256:5e3362647a6adbaa4c2278b1b6116b36044e560a74049fd00e600b8569279b9f 520 kind=1 cid=clo-d0dbd910f9d00521 capc=0 argc=3 arity=67
-leaf clo-d0dbd910f9d00521 0 "java.lang.String/indexOf*"
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
+module clo-d0dbd910f9d00521 clo-d0dbd910f9d00521.wasm sha256:059ae32b5417095b458c6208afa1d8f639f84bf40d8f8eb95fee70726bc8311c 2162 kind=1 cid=clo-d0dbd910f9d00521 capc=0 argc=3 arity=67
+leaf clo-d0dbd910f9d00521 0 "number?"
+leaf clo-d0dbd910f9d00521 1 "char"
+leaf clo-d0dbd910f9d00521 2 "str"
+leaf clo-d0dbd910f9d00521 3 "char?"
+leaf clo-d0dbd910f9d00521 4 "string?"
+leaf clo-d0dbd910f9d00521 5 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-d0dbd910f9d00521 6 "\" is null"
+leaf clo-d0dbd910f9d00521 7 "java.lang.NullPointerException"
+leaf clo-d0dbd910f9d00521 8 "vs.interop/throw!"
+leaf clo-d0dbd910f9d00521 9 "map?"
+leaf clo-d0dbd910f9d00521 10 "\x02:vs-type"
+leaf clo-d0dbd910f9d00521 11 "get"
+leaf clo-d0dbd910f9d00521 12 "some?"
+leaf clo-d0dbd910f9d00521 13 "java.lang.CharSequence"
+leaf clo-d0dbd910f9d00521 14 "vs.interop/instance-of?"
+leaf clo-d0dbd910f9d00521 15 "toString"
+leaf clo-d0dbd910f9d00521 16 "vs.interop/invoke"
+leaf clo-d0dbd910f9d00521 17 "java.lang.ClassCastException"
+leaf clo-d0dbd910f9d00521 18 "class "
+leaf clo-d0dbd910f9d00521 19 "vs.interop/class-name-of"
+leaf clo-d0dbd910f9d00521 20 " cannot be cast to class java.lang.String"
+leaf clo-d0dbd910f9d00521 21 "count"
+leaf clo-d0dbd910f9d00521 22 "values-equal"
+leaf clo-d0dbd910f9d00521 23 "clojure.string/index-of"
 layout value collection
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

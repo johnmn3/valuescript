@@ -1,8 +1,8 @@
 vs-record 1
 name clo-bc9840c300cfe4d6
 source src/java/lang/StringBuilder.vs
-span sha256:63744f26bcde10afbbcf19f8a669981bfe9770bc8a8f543ad879adaf71b2320f 2390
-module clo-bc9840c300cfe4d6 clo-bc9840c300cfe4d6.wasm sha256:f33c43b77ef75c3142eac6257ff6d20b1d3fd93ed1f37ebc3a5032a077055a98 2461 kind=1 cid=clo-bc9840c300cfe4d6 capc=0 argc=3 arity=67
+span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
+module clo-bc9840c300cfe4d6 clo-bc9840c300cfe4d6.wasm sha256:7132b4dc4adf0ad2adee547ede6796f617ae6dbcfccce2068c4c70795d2d930e 1565 kind=1 cid=clo-bc9840c300cfe4d6 capc=0 argc=3 arity=67
 leaf clo-bc9840c300cfe4d6 0 "\x02:buf"
 leaf clo-bc9840c300cfe4d6 1 "get"
 leaf clo-bc9840c300cfe4d6 2 "deref"
@@ -10,28 +10,19 @@ leaf clo-bc9840c300cfe4d6 3 "string?"
 leaf clo-bc9840c300cfe4d6 4 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
 leaf clo-bc9840c300cfe4d6 5 "str"
 leaf clo-bc9840c300cfe4d6 6 "\" is null"
-leaf clo-bc9840c300cfe4d6 7 "\x02:vs-type"
-leaf clo-bc9840c300cfe4d6 8 "java.lang.NullPointerException"
-leaf clo-bc9840c300cfe4d6 9 "\x02:message"
-leaf clo-bc9840c300cfe4d6 10 "\x02:cause"
-leaf clo-bc9840c300cfe4d6 11 "vs.core/rt-kvmap-own"
-leaf clo-bc9840c300cfe4d6 12 "throw-error"
-leaf clo-bc9840c300cfe4d6 13 "map?"
-leaf clo-bc9840c300cfe4d6 14 "some?"
-leaf clo-bc9840c300cfe4d6 15 "java.lang.CharSequence"
-leaf clo-bc9840c300cfe4d6 16 "java.lang.Class"
-leaf clo-bc9840c300cfe4d6 17 "values-equal"
-leaf clo-bc9840c300cfe4d6 18 "\x02:name"
-leaf clo-bc9840c300cfe4d6 19 "vs.interop/class-name-of"
-leaf clo-bc9840c300cfe4d6 20 "vs.interop/linearize"
-leaf clo-bc9840c300cfe4d6 21 "empty?"
-leaf clo-bc9840c300cfe4d6 22 "first"
-leaf clo-bc9840c300cfe4d6 23 "rest"
-leaf clo-bc9840c300cfe4d6 24 "toString"
-leaf clo-bc9840c300cfe4d6 25 "vs.interop/invoke"
-leaf clo-bc9840c300cfe4d6 26 "class "
-leaf clo-bc9840c300cfe4d6 27 " cannot be cast to class java.lang.String"
-leaf clo-bc9840c300cfe4d6 28 "java.lang.ClassCastException"
-leaf clo-bc9840c300cfe4d6 29 "java.lang.String/lastIndexOf*"
+leaf clo-bc9840c300cfe4d6 7 "java.lang.NullPointerException"
+leaf clo-bc9840c300cfe4d6 8 "vs.interop/throw!"
+leaf clo-bc9840c300cfe4d6 9 "map?"
+leaf clo-bc9840c300cfe4d6 10 "\x02:vs-type"
+leaf clo-bc9840c300cfe4d6 11 "some?"
+leaf clo-bc9840c300cfe4d6 12 "java.lang.CharSequence"
+leaf clo-bc9840c300cfe4d6 13 "vs.interop/instance-of?"
+leaf clo-bc9840c300cfe4d6 14 "toString"
+leaf clo-bc9840c300cfe4d6 15 "vs.interop/invoke"
+leaf clo-bc9840c300cfe4d6 16 "java.lang.ClassCastException"
+leaf clo-bc9840c300cfe4d6 17 "class "
+leaf clo-bc9840c300cfe4d6 18 "vs.interop/class-name-of"
+leaf clo-bc9840c300cfe4d6 19 " cannot be cast to class java.lang.String"
+leaf clo-bc9840c300cfe4d6 20 "java.lang.String/lastIndexOf*"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

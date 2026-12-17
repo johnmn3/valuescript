@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.String/__form43
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
-module meta meta.wasm sha256:5aceab53a9e8e1b6341219db86a48e6479682a3532b74e302145ec7e154072d8 4558 kind=0
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
+module meta meta.wasm sha256:81de691e48b6b22b16b3440c7f9e15a320c8fd3cad6545dd3e96640a17aad5b5 4558 kind=0
 leaf meta 0 "java.lang.String"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -40,7 +40,7 @@ leaf meta 33 "lastIndexOf"
 leaf meta 34 "clo-ac5e40ae94dd598d"
 leaf meta 35 "clo-0f35968440546aa5"
 leaf meta 36 "contains"
-leaf meta 37 "clo-b7e688ee1be13f05"
+leaf meta 37 "clo-b0eafb0e21d33228"
 leaf meta 38 "startsWith"
 leaf meta 39 "clo-6e92545baddcc864"
 leaf meta 40 "clo-613ae1f187841348"
@@ -120,7 +120,6 @@ inline java.lang.String/cs-arg!
 inline java.lang.String/ends-with?*
 inline java.lang.String/equalsIgnoreCase*
 inline java.lang.String/get-bytes
-inline java.lang.String/index-of-units
 inline java.lang.String/indexOf*
 inline java.lang.String/lastIndexOf*
 inline java.lang.String/npe!

@@ -1,37 +1,24 @@
 vs-record 1
 name java.lang.StringBuilder/set-length!
 source src/java/lang/StringBuilder.vs
-span sha256:cf93ae5e0ceb5c64d75089b0be49df37b93e6129e5786657b0c47e650bde61d5 328
-module fn fn.wasm sha256:5c5337bdbf8746f4f462b0bca5f01bef2ec1001240e32c20d338fcaac5b25b96 2402 kind=1 arity=66
+span sha256:42e11c73ec5fe9085a9048ef54d10ce1d2de56290436a635e4ea7a92deef95b0 298
+module fn fn.wasm sha256:b241f06a0ec97bbb140da5e1c88a3cd51e249caf46bf8f60fce4a6f0276cb8e7 1039 kind=1 arity=66
 leaf fn 0 "\x02:buf"
 leaf fn 1 "get"
 leaf fn 2 "deref"
-leaf fn 3 "java.lang.String/units"
-leaf fn 4 "count"
-leaf fn 5 "String index out of range: "
-leaf fn 6 "str"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "subvec"
-leaf fn 14 "lookup-value"
-leaf fn 15 "char"
-leaf fn 16 "transient"
-leaf fn 17 "persistent!"
-leaf fn 18 "nth"
-leaf fn 19 "greater-or-equal"
-leaf fn 20 "less-or-equal"
-leaf fn 21 "less-than"
-leaf fn 22 "conj!"
-leaf fn 23 "map"
-leaf fn 24 "apply"
-leaf fn 25 "reset!"
-leaf fn 26 "repeat"
+leaf fn 3 "count"
+leaf fn 4 "String index out of range: "
+leaf fn 5 "str"
+leaf fn 6 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 7 "vs.interop/throw!"
+leaf fn 8 "subs"
+leaf fn 9 "reset!"
+leaf fn 10 "lookup-value"
+leaf fn 11 "char"
+leaf fn 12 "repeat"
+leaf fn 13 "apply"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.lang.StringBuilder/set-length!" ["sb" "len"] [1 :let "us" [2 :call "java.lang.String/units" [3 :call "java.lang.StringBuilder/content" [4 :var "sb"]]] [5 :let "n" [6 :any "no-axiom count"] [7 :any "op do"]]]]
-cost none :callee 3
+cost cir [0 :defn "java.lang.StringBuilder/set-length!" ["sb" "len"] [1 :let "c" [2 :call "java.lang.StringBuilder/content" [3 :var "sb"]] [4 :let "n" [5 :any "no-axiom count"] [6 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

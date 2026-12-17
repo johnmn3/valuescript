@@ -1,34 +1,8 @@
 vs-record 1
 name clo-80ff960628186b91
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
-module clo-80ff960628186b91 clo-80ff960628186b91.wasm sha256:59c6a2e161e68af3196fcadf53b5856ccea728afa86108f4821ffb546d76430b 2687 kind=1 cid=clo-80ff960628186b91 capc=0 argc=2 arity=66
-leaf clo-80ff960628186b91 0 "java.lang.String/units"
-leaf clo-80ff960628186b91 1 "number?"
-leaf clo-80ff960628186b91 2 "char"
-leaf clo-80ff960628186b91 3 "str"
-leaf clo-80ff960628186b91 4 "vs.core/rt-vec-lit"
-leaf clo-80ff960628186b91 5 "char?"
-leaf clo-80ff960628186b91 6 "string?"
-leaf clo-80ff960628186b91 7 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
-leaf clo-80ff960628186b91 8 "\" is null"
-leaf clo-80ff960628186b91 9 "java.lang.NullPointerException"
-leaf clo-80ff960628186b91 10 "vs.interop/throw!"
-leaf clo-80ff960628186b91 11 "map?"
-leaf clo-80ff960628186b91 12 "\x02:vs-type"
-leaf clo-80ff960628186b91 13 "get"
-leaf clo-80ff960628186b91 14 "some?"
-leaf clo-80ff960628186b91 15 "java.lang.CharSequence"
-leaf clo-80ff960628186b91 16 "vs.interop/instance-of?"
-leaf clo-80ff960628186b91 17 "toString"
-leaf clo-80ff960628186b91 18 "vs.interop/invoke"
-leaf clo-80ff960628186b91 19 "java.lang.ClassCastException"
-leaf clo-80ff960628186b91 20 "class "
-leaf clo-80ff960628186b91 21 "vs.interop/class-name-of"
-leaf clo-80ff960628186b91 22 " cannot be cast to class java.lang.String"
-leaf clo-80ff960628186b91 23 "count"
-leaf clo-80ff960628186b91 24 "values-equal"
-leaf clo-80ff960628186b91 25 "nth"
-leaf clo-80ff960628186b91 26 "values-not-equal"
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
+module clo-80ff960628186b91 clo-80ff960628186b91.wasm sha256:f53c9cbab311e74d8da62b16898ae33920475db89eb16fe093b2426ce5ee3a83 483 kind=1 cid=clo-80ff960628186b91 capc=0 argc=2 arity=66
+leaf clo-80ff960628186b91 0 "java.lang.String/indexOf*"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a566088cc594f189
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-a566088cc594f189 clo-a566088cc594f189.wasm sha256:f7ce9f343a646cf51ce35917a7d75cac8f0ede4f5704b140ca41bcbe11228d58 484 kind=1 cid=clo-a566088cc594f189 capc=0 argc=2 arity=66
 leaf clo-a566088cc594f189 0 "java.lang.String/upper-case*"
 layout value

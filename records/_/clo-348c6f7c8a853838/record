@@ -1,7 +1,7 @@
 vs-record 1
 name clo-348c6f7c8a853838
 source src/java/lang/String.vs
-span sha256:057be2bcd88289ba0fa2b6fd2964d6e8ef39d8b6999c0d12b016af2bd9f84195 5459
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
 module clo-348c6f7c8a853838 clo-348c6f7c8a853838.wasm sha256:5a3e7775badc1d1802ebb0bb672ef32285ca21e07a73bd7ce31ccaaca6ff4ac8 519 kind=1 cid=clo-348c6f7c8a853838 capc=0 argc=1 arity=65
 leaf clo-348c6f7c8a853838 0 "char"
 leaf clo-348c6f7c8a853838 1 "lookup-value"
