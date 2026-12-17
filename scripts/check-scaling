@@ -23,12 +23,14 @@ ROWS=100000 WORKERS=4 MIN_RATIO=1.6 RUNS=3 MAX_LOAD=2.0
 while [ $# -gt 0 ]; do case "$1" in
   --rows) ROWS=$2; shift 2;; --workers) WORKERS=$2; shift 2;; --min-ratio) MIN_RATIO=$2; shift 2;;
   --runs) RUNS=$2; shift 2;; --max-load) MAX_LOAD=$2; shift 2;; *) echo "check-scaling: unknown option $1" >&2; exit 2;; esac; done
-for t in wasmtime python3 vs; do command -v $t >/dev/null || { echo "check-scaling: $t not on PATH" >&2; exit 2; }; done
+for t in wasmtime python3; do command -v $t >/dev/null || { echo "check-scaling: $t not on PATH" >&2; exit 2; }; done
+# the tree's own vs, never one on PATH: a PATH vs is another checkout's compiler (2026-12-17, landing #20)
+[ -x "$VS/bin/vs" ] || { echo "check-scaling: $VS/bin/vs missing" >&2; exit 2; }
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 LOAD=$(cut -d' ' -f1 /proc/loadavg)
 if python3 -c "import sys; sys.exit(0 if float('$LOAD') > float('$MAX_LOAD') else 1)"; then
   echo "SCALING: INVALID (load $LOAD > $MAX_LOAD): not judged"; exit 0; fi
-vs compile "$VS/test/perf/scaling_fold.vs" -o "$W/sf.wasm" > "$W/compile.log" 2>&1 || { echo "SCALING: FAIL compile ($(grep -m1 -E '^X ' "$W/compile.log" | cut -c1-120))"; exit 1; }
+"$VS/bin/vs" compile "$VS/test/perf/scaling_fold.vs" -o "$W/sf.wasm" > "$W/compile.log" 2>&1 || { echo "SCALING: FAIL compile ($(grep -m1 -E '^X ' "$W/compile.log" | cut -c1-120))"; exit 1; }
 python3 "$VS/toolchain/wasm-threads/transform.py" "$W/sf.wasm" "$W/sf.names" "$W/sf.threads.wasm" > "$W/transform.log" 2>&1 || { echo "SCALING: FAIL transform"; exit 1; }
 ms() { python3 -c "import time; print(int(time.time()*1000))"; }
 best() { python3 -c "import sys; print(min(int(x) for x in sys.argv[1:]))" "$@"; }
