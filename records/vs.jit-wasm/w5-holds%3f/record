@@ -14,7 +14,7 @@ module clo-12f2269ee588039b clo-12f2269ee588039b.wasm sha256:6446815009d71b6187e
 module clo-0a53dd77299fcc3a clo-0a53dd77299fcc3a.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-0a53dd77299fcc3a capc=1 argc=1
 module clo-afb152e8fff2a67b clo-afb152e8fff2a67b.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-afb152e8fff2a67b capc=1 argc=1
 module clo-d8e4dd46b6005094 clo-d8e4dd46b6005094.wasm sha256:a22e867896c50fef7e4c01c035ff85181316667c21f162716c8782fc6c32a86a 356 kind=1 cid=clo-d8e4dd46b6005094 capc=1 argc=1
-module clo-4ec59ad103b5b39e clo-4ec59ad103b5b39e.wasm sha256:747d0b4aa8865609a64500425bf3392945b53028bd54453e3abd90c9d4e1beb5 395 kind=1 cid=clo-4ec59ad103b5b39e capc=1 argc=1
+module clo-4ec59ad103b5b39e clo-4ec59ad103b5b39e.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-4ec59ad103b5b39e capc=1 argc=1
 leaf fn 0 "values-equal"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"

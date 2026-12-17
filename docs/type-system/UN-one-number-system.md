@@ -2082,3 +2082,32 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   cheap suggests the loop's body was folded away; the answers agree. Not measured.
 - The out-of-slab on coreless pair #4 (above) was the program's size: on the landed pair, which links over the core,
   the board ran.
+
+### The merge of main f7957e9f391 (landing #20), 2026-12-17 (10:57 – 11:08 AM ET)
+
+- C, 10:54 AM ET: #20 landed (pair `84d843e7bb4b9a9b`); merge main, run tier 1, push, and post the tip if it is ready
+  for #21.
+- **Sources merge clean.** #20's `boot.vs` change (the `leg!stext` import, and `ses_install`'s tag 11 through it)
+  touches neither `$start`'s `ovfw` nor the compile arm. Main changed none of this branch's other six files. The
+  merge differs from main by this branch's seven files: 363 insertions, 8 deletions.
+- **Records take main's tree whole.** `HEAD:records` is `ad6a37b56d9c5703`, main's.
+  - 237 conflicts, all under `records/`, take main's side. 1,231 paths that only the two probe harvests added are
+    removed.
+  - Those harvests (04a492b7e7, 326566ca90) were minted by #19's pair `a0388bd686e1352b` over #19's tree. #20
+    re-stamped the universe by `84d843e7bb4b9a9b` (2b6e003fb2) and re-minted eve's closure (41f42cafa2), so they are
+    superseded. They stay in history as their probe pairs' receipts.
+  - So the merge's stale set is this branch's edited forms and the callers built against them, and the #21 landing
+    harvests them. On the probe pairs those harvests were 1,563 files (the bound-edge fix: `vs.jit-wasm` 1,380,
+    `vs.wasm.backend` 146, `vs.jit.runtime-abi` 35, `vs.wasm.encode` 2) and 514 files (the overflow fix:
+    `vs.kernel.wasm.boot`).
+- **The landing defect, re-derived on #20.** `valuescript-dev.key` reads `84d843e7bb4b9a9b-c7e1086dcc8bcd5c`.
+  - `c7e1086dcc8bcd5c` is the records tree of 74e06aa56b, the landing's own harvest. The key was last written in
+    2b6e003fb2, the universe re-stamp, which moved the tree to `8073a24ab9c98330`; eve's closure (41f42cafa2) moved
+    it to `ad6a37b56d9c5703`, main's.
+  - #19 had the same shape: key `a0388bd686e1352b-8c36e5f450f36dee`, against main's `580513a4179a3970`.
+  - So the landed dev image is refused on main, and mode_keys's records-trees row stays red until the landing writes
+    the key after its last records commit.
+- **Tier 1 on the merge:** `scripts/check-tier1` → `TIER1: GREEN`, rc 0, ended 11:07:55 AM ET. Its
+  `release-check-caps` ran in full, about 6 min, since the re-stamped records missed its cache.
+- **What is next.** This branch's tip is ready for #21: the bound-edge fix and the overflow fix, one build, over
+  #20. L2 (`ts/unit-n-n4`) follows once #21 is on main.
