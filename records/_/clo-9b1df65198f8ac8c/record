@@ -2,7 +2,7 @@ vs-record 1
 name clo-9b1df65198f8ac8c
 source src/java/util/LinkedList.vs
 span sha256:448ca886f14429e489e1538a39eda7f20cc7cd40f92a58c0e57453e119b69cd5 1965
-module clo-9b1df65198f8ac8c clo-9b1df65198f8ac8c.wasm sha256:9784f4d652003aa22c7b24d84891bdda29ac06b976a2da8267e44cf0dfb15534 2682 kind=1 arity=65
+module clo-9b1df65198f8ac8c clo-9b1df65198f8ac8c.wasm sha256:9784f4d652003aa22c7b24d84891bdda29ac06b976a2da8267e44cf0dfb15534 2682 kind=1 cid=clo-9b1df65198f8ac8c capc=0 argc=1 arity=65
 leaf clo-9b1df65198f8ac8c 0 "\x02:vs-type"
 leaf clo-9b1df65198f8ac8c 1 "java.lang.NullPointerException"
 leaf clo-9b1df65198f8ac8c 2 "\x02:message"

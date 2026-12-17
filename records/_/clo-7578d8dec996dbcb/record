@@ -2,7 +2,7 @@ vs-record 1
 name clo-7578d8dec996dbcb
 source src/java/util/regex/Pattern.vs
 span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
-module clo-7578d8dec996dbcb clo-7578d8dec996dbcb.wasm sha256:c09232395e59ce3b3cc591cfbcb4912336c5651d13387f6f5d99ee6d5e5bf9ce 2938 kind=1 arity=66
+module clo-7578d8dec996dbcb clo-7578d8dec996dbcb.wasm sha256:c09232395e59ce3b3cc591cfbcb4912336c5651d13387f6f5d99ee6d5e5bf9ce 2938 kind=1 cid=clo-7578d8dec996dbcb capc=1 argc=1 arity=66
 leaf clo-7578d8dec996dbcb 0 "transient"
 leaf clo-7578d8dec996dbcb 1 "vs.core/rt-indexed?"
 leaf clo-7578d8dec996dbcb 2 "count"

@@ -4,10 +4,10 @@ source src/java/nio/file/Files.vs
 span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
 module fn fn.wasm sha256:53857fdebe41736effbe28347a0f56cb7c0d18ab008ce3892cef6f3fd5cde68c 479 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:da111082708ff8d8dfb19f5de93fc559cf2e7b0799227709bda45789656d88ff 490 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:65bbe01404490cbf676cc95734321d29ed4ca5bd39e88dd0648ec1bcb7555257 1752 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:8fe6c452ac5d96836994b9472bd29052c9eafdd37ce5716d9b4a0088d43906a1 1752 kind=1 arity=67
 leaf fn 0 "java.nio.file.Files/walk"
 leaf fn.1 0 "java.nio.file.Files/walk"
-leaf fn.2 0 "clo-73c3c52ab04fe701"
+leaf fn.2 0 "clo-ae9fd2152cfa9451"
 leaf fn.2 1 "map?"
 leaf fn.2 2 "sun.nio.fs.UnixPath"
 leaf fn.2 3 "\x02:vs-type"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-586a5b0abb446f00
 source src/java/util/Hashtable.vs
 span sha256:2eda46eb19046362774a3fa6d2824950d26816a985d3997fbfe2fe26051e17a7 479
-module clo-586a5b0abb446f00 clo-586a5b0abb446f00.wasm sha256:c98f920520fe2fc0adcd7077ee1b4b66073bea3ce111f86b1e1aae5b93c123a0 3613 kind=1 arity=66
+module clo-586a5b0abb446f00 clo-586a5b0abb446f00.wasm sha256:c98f920520fe2fc0adcd7077ee1b4b66073bea3ce111f86b1e1aae5b93c123a0 3613 kind=1 cid=clo-586a5b0abb446f00 capc=1 argc=1 arity=66
 leaf clo-586a5b0abb446f00 0 "number?"
 leaf clo-586a5b0abb446f00 1 "Illegal Capacity: "
 leaf clo-586a5b0abb446f00 2 "str"

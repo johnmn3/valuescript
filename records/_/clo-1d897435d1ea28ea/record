@@ -2,7 +2,7 @@ vs-record 1
 name clo-1d897435d1ea28ea
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-1d897435d1ea28ea clo-1d897435d1ea28ea.wasm sha256:cb95235b5f0023cec0b822176fbde6045f74959aa6c878c64310c8ea61e1b4c7 689 kind=1 arity=66
+module clo-1d897435d1ea28ea clo-1d897435d1ea28ea.wasm sha256:cb95235b5f0023cec0b822176fbde6045f74959aa6c878c64310c8ea61e1b4c7 689 kind=1 cid=clo-1d897435d1ea28ea capc=1 argc=1 arity=66
 leaf clo-1d897435d1ea28ea 0 "deref"
 leaf clo-1d897435d1ea28ea 1 "mod"
 layout value

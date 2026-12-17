@@ -2,7 +2,7 @@ vs-record 1
 name clo-4d4fa658f828f9e5
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-4d4fa658f828f9e5 clo-4d4fa658f828f9e5.wasm sha256:91a8fb1932733de193342736d0e5ce2aa4854fd433f88add35a1ac669cc5dfd7 614 kind=1 arity=66
+module clo-4d4fa658f828f9e5 clo-4d4fa658f828f9e5.wasm sha256:91a8fb1932733de193342736d0e5ce2aa4854fd433f88add35a1ac669cc5dfd7 614 kind=1 cid=clo-4d4fa658f828f9e5 capc=0 argc=2 arity=66
 leaf clo-4d4fa658f828f9e5 0 "clo-4dc4b4bfce37904d"
 leaf clo-4d4fa658f828f9e5 1 "java.util.concurrent.CompletableFuture/-async!"
 layout value

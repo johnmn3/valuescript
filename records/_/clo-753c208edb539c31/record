@@ -2,7 +2,7 @@ vs-record 1
 name clo-753c208edb539c31
 source src/java/util/Comparator.vs
 span sha256:f25f4ff05325a41214113d2f72f96bb53882066ce670fd131ed81fed7fce4f2a 619
-module clo-753c208edb539c31 clo-753c208edb539c31.wasm sha256:1d3807a2fd739db95e5499f94745dd46aaf9860fc565c77fb1949223af63c535 560 kind=1 arity=67
+module clo-753c208edb539c31 clo-753c208edb539c31.wasm sha256:1d3807a2fd739db95e5499f94745dd46aaf9860fc565c77fb1949223af63c535 560 kind=1 cid=clo-753c208edb539c31 capc=0 argc=3 arity=67
 leaf clo-753c208edb539c31 0 "java.util.Comparator/-key-cmp"
 leaf clo-753c208edb539c31 1 "java.util.Comparator/-then"
 layout value collection

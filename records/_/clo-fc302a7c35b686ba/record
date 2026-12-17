@@ -2,6 +2,6 @@ vs-record 1
 name clo-fc302a7c35b686ba
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-fc302a7c35b686ba clo-fc302a7c35b686ba.wasm sha256:539128584755b8559a0ee6a3b95d938f722c148b8455fb7c535f05417c854f2b 499 kind=1 arity=65
+module clo-fc302a7c35b686ba clo-fc302a7c35b686ba.wasm sha256:539128584755b8559a0ee6a3b95d938f722c148b8455fb7c535f05417c854f2b 499 kind=1 cid=clo-fc302a7c35b686ba capc=0 argc=1 arity=65
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

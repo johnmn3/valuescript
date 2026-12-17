@@ -2,7 +2,7 @@ vs-record 1
 name clo-e540a9efca584d60
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-e540a9efca584d60 clo-e540a9efca584d60.wasm sha256:72fd282003d87398c6d1816c3f87ca9b96377b8686d83c6748ee3695b58eecfa 1139 kind=1 arity=66
+module clo-e540a9efca584d60 clo-e540a9efca584d60.wasm sha256:72fd282003d87398c6d1816c3f87ca9b96377b8686d83c6748ee3695b58eecfa 1139 kind=1 cid=clo-e540a9efca584d60 capc=0 argc=2 arity=66
 leaf clo-e540a9efca584d60 0 "getTime"
 leaf clo-e540a9efca584d60 1 "vs.interop/invoke"
 leaf clo-e540a9efca584d60 2 "identity"

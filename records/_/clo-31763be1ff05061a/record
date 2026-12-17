@@ -2,7 +2,7 @@ vs-record 1
 name clo-31763be1ff05061a
 source src/java/util/regex/Pattern.vs
 span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
-module clo-31763be1ff05061a clo-31763be1ff05061a.wasm sha256:1f2a10155881ea7ad2ba341dc04976f408682042a3ac21deaa260f0f34423e60 541 kind=1 arity=67
+module clo-31763be1ff05061a clo-31763be1ff05061a.wasm sha256:1f2a10155881ea7ad2ba341dc04976f408682042a3ac21deaa260f0f34423e60 541 kind=1 cid=clo-31763be1ff05061a capc=0 argc=3 arity=67
 leaf clo-31763be1ff05061a 0 "str"
 leaf clo-31763be1ff05061a 1 "clojure.string/split"
 leaf clo-31763be1ff05061a 2 "vec"

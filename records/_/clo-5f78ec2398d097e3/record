@@ -2,7 +2,7 @@ vs-record 1
 name clo-5f78ec2398d097e3
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-5f78ec2398d097e3 clo-5f78ec2398d097e3.wasm sha256:10a9049c045f0e012793c668cc81ce9852def9e71b8b33ce38da7bb43a3e9e25 533 kind=1 arity=67
+module clo-5f78ec2398d097e3 clo-5f78ec2398d097e3.wasm sha256:10a9049c045f0e012793c668cc81ce9852def9e71b8b33ce38da7bb43a3e9e25 533 kind=1 cid=clo-5f78ec2398d097e3 capc=2 argc=1 arity=67
 leaf clo-5f78ec2398d097e3 0 "\x02:pattern"
 leaf clo-5f78ec2398d097e3 1 "\x02:tokens"
 leaf clo-5f78ec2398d097e3 2 "assoc"

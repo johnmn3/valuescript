@@ -2,7 +2,7 @@ vs-record 1
 name clo-c92d23f7b1e81e67
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module clo-c92d23f7b1e81e67 clo-c92d23f7b1e81e67.wasm sha256:4c179cd60f9929d603eb3073463c05ec9f9fb240e3e8184c496d948dd84dd00c 1026 kind=1 arity=66
+module clo-c92d23f7b1e81e67 clo-c92d23f7b1e81e67.wasm sha256:4c179cd60f9929d603eb3073463c05ec9f9fb240e3e8184c496d948dd84dd00c 1026 kind=1 cid=clo-c92d23f7b1e81e67 capc=0 argc=2 arity=66
 leaf clo-c92d23f7b1e81e67 0 "\x02:vs-type"
 leaf clo-c92d23f7b1e81e67 1 "java.lang.IllegalArgumentException"
 leaf clo-c92d23f7b1e81e67 2 "\x02:message"

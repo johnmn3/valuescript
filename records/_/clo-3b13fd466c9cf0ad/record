@@ -2,7 +2,7 @@ vs-record 1
 name clo-3b13fd466c9cf0ad
 source src/java/util/regex/Pattern.vs
 span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
-module clo-3b13fd466c9cf0ad clo-3b13fd466c9cf0ad.wasm sha256:bf6a29fceb8b9868f98ea7f30a4459164ac2903aa4583512a6fa7f089232e5e5 869 kind=1 arity=67
+module clo-3b13fd466c9cf0ad clo-3b13fd466c9cf0ad.wasm sha256:bf6a29fceb8b9868f98ea7f30a4459164ac2903aa4583512a6fa7f089232e5e5 869 kind=1 cid=clo-3b13fd466c9cf0ad capc=1 argc=2 arity=67
 leaf clo-3b13fd466c9cf0ad 0 "count"
 leaf clo-3b13fd466c9cf0ad 1 "nth"
 leaf clo-3b13fd466c9cf0ad 2 "reduced?"

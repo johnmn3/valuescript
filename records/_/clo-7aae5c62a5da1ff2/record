@@ -2,7 +2,7 @@ vs-record 1
 name clo-7aae5c62a5da1ff2
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-7aae5c62a5da1ff2 clo-7aae5c62a5da1ff2.wasm sha256:1b48e4849f0afe1abfbb052af42b153031c92b8bfa15c4bfecd711fa6925f039 1313 kind=1 arity=66
+module clo-7aae5c62a5da1ff2 clo-7aae5c62a5da1ff2.wasm sha256:1b48e4849f0afe1abfbb052af42b153031c92b8bfa15c4bfecd711fa6925f039 1313 kind=1 cid=clo-7aae5c62a5da1ff2 capc=0 argc=2 arity=66
 leaf clo-7aae5c62a5da1ff2 0 "\x02:vs-type"
 leaf clo-7aae5c62a5da1ff2 1 "java.lang.NullPointerException"
 leaf clo-7aae5c62a5da1ff2 2 "\x02:message"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-87a6a4ad3f3f5cc9
 source src/java/nio/file/Files.vs
 span sha256:0be9b5a4c7e5bb8ad1e4b394d8565d5c07a22aafd770183c3d9a0ebf07a0d50f 206
-module clo-87a6a4ad3f3f5cc9 clo-87a6a4ad3f3f5cc9.wasm sha256:7e927b2eb24060ac716529d80e61d0a20d5a3fc7b9f49679d8b56b89176a99f8 1116 kind=1 arity=66
+module clo-87a6a4ad3f3f5cc9 clo-87a6a4ad3f3f5cc9.wasm sha256:7e927b2eb24060ac716529d80e61d0a20d5a3fc7b9f49679d8b56b89176a99f8 1116 kind=1 cid=clo-87a6a4ad3f3f5cc9 capc=1 argc=1 arity=66
 leaf clo-87a6a4ad3f3f5cc9 0 ""
 leaf clo-87a6a4ad3f3f5cc9 1 "values-equal"
 leaf clo-87a6a4ad3f3f5cc9 2 "."

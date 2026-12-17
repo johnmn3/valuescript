@@ -2,7 +2,7 @@ vs-record 1
 name clo-d872640781fe2069
 source src/java/util/LinkedHashSet.vs
 span sha256:6466026de1d425032f1182a844d0be3ace7c408fab483665dc8debf4faed9298 578
-module clo-d872640781fe2069 clo-d872640781fe2069.wasm sha256:1af9c2ff1a20001921cb68e0e87e39395d42b04dbdf39f611fc749d686e202b4 922 kind=1 arity=65
+module clo-d872640781fe2069 clo-d872640781fe2069.wasm sha256:1af9c2ff1a20001921cb68e0e87e39395d42b04dbdf39f611fc749d686e202b4 922 kind=1 cid=clo-d872640781fe2069 capc=0 argc=1 arity=65
 leaf clo-d872640781fe2069 0 "peek"
 leaf clo-d872640781fe2069 1 "lookup-value"
 leaf clo-d872640781fe2069 2 "first"

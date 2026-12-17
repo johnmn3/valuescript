@@ -2,6 +2,6 @@ vs-record 1
 name clo-cd47fccdbd372414
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b48047a5863b5a39e3e97d5ddc622298936ff0573b399da6a54baf85009e703f 357
-module clo-cd47fccdbd372414 clo-cd47fccdbd372414.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 arity=66
+module clo-cd47fccdbd372414 clo-cd47fccdbd372414.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 cid=clo-cd47fccdbd372414 capc=1 argc=1 arity=66
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

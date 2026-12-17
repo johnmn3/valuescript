@@ -2,7 +2,7 @@ vs-record 1
 name clo-20493cabe18e0ad9
 source src/java/util/Hashtable.vs
 span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
-module clo-20493cabe18e0ad9 clo-20493cabe18e0ad9.wasm sha256:5734bc8c5723f453d761fbbbbe85d05bb934d22b1fb7af49f917e3665007a6de 723 kind=1 arity=65
+module clo-20493cabe18e0ad9 clo-20493cabe18e0ad9.wasm sha256:5734bc8c5723f453d761fbbbbe85d05bb934d22b1fb7af49f917e3665007a6de 723 kind=1 cid=clo-20493cabe18e0ad9 capc=0 argc=1 arity=65
 leaf clo-20493cabe18e0ad9 0 "second"
 leaf clo-20493cabe18e0ad9 1 "lookup-value"
 leaf clo-20493cabe18e0ad9 2 "\x02:state"

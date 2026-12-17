@@ -2,7 +2,7 @@ vs-record 1
 name clo-59419d2f9bf4d397
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-59419d2f9bf4d397 clo-59419d2f9bf4d397.wasm sha256:c946dbfe6e826495afd58d7d3143dcbfe47aa532db6742fe3d2e4aa7cdefc494 644 kind=1 arity=69
+module clo-59419d2f9bf4d397 clo-59419d2f9bf4d397.wasm sha256:c946dbfe6e826495afd58d7d3143dcbfe47aa532db6742fe3d2e4aa7cdefc494 644 kind=1 cid=clo-59419d2f9bf4d397 capc=2 argc=3 arity=69
 leaf clo-59419d2f9bf4d397 0 "deref"
 layout value collection
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

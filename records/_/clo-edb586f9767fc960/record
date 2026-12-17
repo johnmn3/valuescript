@@ -2,7 +2,7 @@ vs-record 1
 name clo-edb586f9767fc960
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-edb586f9767fc960 clo-edb586f9767fc960.wasm sha256:1918075b808ad30011e193df04fe9e42801e55bad5737d55d872ee65c94636d6 759 kind=1 arity=66
+module clo-edb586f9767fc960 clo-edb586f9767fc960.wasm sha256:1918075b808ad30011e193df04fe9e42801e55bad5737d55d872ee65c94636d6 759 kind=1 cid=clo-edb586f9767fc960 capc=0 argc=2 arity=66
 leaf clo-edb586f9767fc960 0 "java.util.GregorianCalendar/-complete"
 leaf clo-edb586f9767fc960 1 "vs.core/rt-win-open"
 leaf clo-edb586f9767fc960 2 "vs.core/rt-win-q1"

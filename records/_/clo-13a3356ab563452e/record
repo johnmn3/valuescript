@@ -2,7 +2,7 @@ vs-record 1
 name clo-13a3356ab563452e
 source src/java/util/regex/Pattern.vs
 span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
-module clo-13a3356ab563452e clo-13a3356ab563452e.wasm sha256:7edfe41bbc803064401411b80b6a2a81e65529c7ce82e116072ac56dc3a9470e 1129 kind=1 arity=66
+module clo-13a3356ab563452e clo-13a3356ab563452e.wasm sha256:7edfe41bbc803064401411b80b6a2a81e65529c7ce82e116072ac56dc3a9470e 1129 kind=1 cid=clo-13a3356ab563452e capc=0 argc=2 arity=66
 leaf clo-13a3356ab563452e 0 "\x02:vs-type"
 leaf clo-13a3356ab563452e 1 "java.lang.NullPointerException"
 leaf clo-13a3356ab563452e 2 "\x02:message"

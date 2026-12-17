@@ -2,7 +2,7 @@ vs-record 1
 name clo-137ded1615788d51
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-137ded1615788d51 clo-137ded1615788d51.wasm sha256:01db5d67a7001391709dd00b59c8a70f5eca65f069d91fff1b3a27b430115ea2 583 kind=1 arity=66
+module clo-137ded1615788d51 clo-137ded1615788d51.wasm sha256:01db5d67a7001391709dd00b59c8a70f5eca65f069d91fff1b3a27b430115ea2 583 kind=1 cid=clo-137ded1615788d51 capc=1 argc=1 arity=66
 leaf clo-137ded1615788d51 0 "clo-fc302a7c35b686ba"
 leaf clo-137ded1615788d51 1 "second"
 layout value

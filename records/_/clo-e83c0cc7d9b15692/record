@@ -2,7 +2,7 @@ vs-record 1
 name clo-e83c0cc7d9b15692
 source src/java/util/PriorityQueue.vs
 span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
-module clo-e83c0cc7d9b15692 clo-e83c0cc7d9b15692.wasm sha256:f77df5c2dbebe5adcebad03f0a9d47fdacf4de5b10eb38b1f5ea600bbba4f31c 489 kind=1 arity=66
+module clo-e83c0cc7d9b15692 clo-e83c0cc7d9b15692.wasm sha256:f77df5c2dbebe5adcebad03f0a9d47fdacf4de5b10eb38b1f5ea600bbba4f31c 489 kind=1 cid=clo-e83c0cc7d9b15692 capc=0 argc=2 arity=66
 leaf clo-e83c0cc7d9b15692 0 "java.util.PriorityQueue/-offer!"
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

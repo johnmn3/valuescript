@@ -2,7 +2,7 @@ vs-record 1
 name clo-6683d236262c8ce5
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-6683d236262c8ce5 clo-6683d236262c8ce5.wasm sha256:f3405a9f2969b9c4fdcb2027d983d723e21e7ca84e844720271f7c2382d66899 978 kind=1 arity=66
+module clo-6683d236262c8ce5 clo-6683d236262c8ce5.wasm sha256:f3405a9f2969b9c4fdcb2027d983d723e21e7ca84e844720271f7c2382d66899 978 kind=1 cid=clo-6683d236262c8ce5 capc=0 argc=2 arity=66
 leaf clo-6683d236262c8ce5 0 "\x02:path"
 leaf clo-6683d236262c8ce5 1 "get"
 leaf clo-6683d236262c8ce5 2 "java.nio.file.Path/-names"

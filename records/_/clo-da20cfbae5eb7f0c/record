@@ -2,7 +2,7 @@ vs-record 1
 name clo-da20cfbae5eb7f0c
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8e0cd8641e4c7a4da93129196ed7f497e8b4d28701b3d143b2be83715f04b879 359
-module clo-da20cfbae5eb7f0c clo-da20cfbae5eb7f0c.wasm sha256:632680dd1d01db42c6a783bf18fed90c554380a04befeacea4048d2187e80fb0 1050 kind=1 arity=67
+module clo-da20cfbae5eb7f0c clo-da20cfbae5eb7f0c.wasm sha256:632680dd1d01db42c6a783bf18fed90c554380a04befeacea4048d2187e80fb0 1050 kind=1 cid=clo-da20cfbae5eb7f0c capc=2 argc=1 arity=67
 leaf clo-da20cfbae5eb7f0c 0 "java.lang.UnsupportedOperationException"
 leaf clo-da20cfbae5eb7f0c 1 "vs.core/prog-h-catch?"
 leaf clo-da20cfbae5eb7f0c 2 "eve.core/ISeqable--vs-t--seq"

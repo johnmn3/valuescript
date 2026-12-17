@@ -2,7 +2,7 @@ vs-record 1
 name clo-8feb6bfa5bb293eb
 source src/java/util/TreeMap.vs
 span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
-module clo-8feb6bfa5bb293eb clo-8feb6bfa5bb293eb.wasm sha256:7be7cb6219eb48e06325d6110ed50bfce6a94f2e6fac8dda0e78ff0bf046af70 492 kind=1 arity=65
+module clo-8feb6bfa5bb293eb clo-8feb6bfa5bb293eb.wasm sha256:7be7cb6219eb48e06325d6110ed50bfce6a94f2e6fac8dda0e78ff0bf046af70 492 kind=1 cid=clo-8feb6bfa5bb293eb capc=0 argc=1 arity=65
 leaf clo-8feb6bfa5bb293eb 0 "\x02:state"
 leaf clo-8feb6bfa5bb293eb 1 "get"
 leaf clo-8feb6bfa5bb293eb 2 "deref"

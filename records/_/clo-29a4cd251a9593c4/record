@@ -2,7 +2,7 @@ vs-record 1
 name clo-29a4cd251a9593c4
 source src/java/util/Properties.vs
 span sha256:727a551c47844ee8b321c4686a4eefbc28ea9cf7847ac7b67a8aa299af18b552 118
-module clo-29a4cd251a9593c4 clo-29a4cd251a9593c4.wasm sha256:1f7475568b5425517e96845c967a8344de644b09d091a2fe14e85cb3ad5da71a 2233 kind=1 arity=65
+module clo-29a4cd251a9593c4 clo-29a4cd251a9593c4.wasm sha256:1f7475568b5425517e96845c967a8344de644b09d091a2fe14e85cb3ad5da71a 2233 kind=1 cid=clo-29a4cd251a9593c4 capc=0 argc=1 arity=65
 leaf clo-29a4cd251a9593c4 0 "transient"
 leaf clo-29a4cd251a9593c4 1 "vs.core/rt-indexed?"
 leaf clo-29a4cd251a9593c4 2 "count"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-f7653e848de75639
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-f7653e848de75639 clo-f7653e848de75639.wasm sha256:c2923679c0e8fb063f7db8fbe3a7e9e8129ae7ac0d564ca10543ba2a275669bc 696 kind=1 arity=68
+module clo-f7653e848de75639 clo-f7653e848de75639.wasm sha256:c2923679c0e8fb063f7db8fbe3a7e9e8129ae7ac0d564ca10543ba2a275669bc 696 kind=1 cid=clo-f7653e848de75639 capc=2 argc=2 arity=68
 leaf clo-f7653e848de75639 0 "clo-d247ad86ebc09abd"
 leaf clo-f7653e848de75639 1 "second"
 layout value collection

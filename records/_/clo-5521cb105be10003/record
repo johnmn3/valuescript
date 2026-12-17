@@ -2,7 +2,7 @@ vs-record 1
 name clo-5521cb105be10003
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-5521cb105be10003 clo-5521cb105be10003.wasm sha256:e8d407edbd0d3acf0dc588eadd760811d92d88bab0da8efeda6552f570bdda2c 757 kind=1 arity=66
+module clo-5521cb105be10003 clo-5521cb105be10003.wasm sha256:e8d407edbd0d3acf0dc588eadd760811d92d88bab0da8efeda6552f570bdda2c 757 kind=1 cid=clo-5521cb105be10003 capc=0 argc=2 arity=66
 leaf clo-5521cb105be10003 0 "map?"
 leaf clo-5521cb105be10003 1 "sun.nio.fs.UnixPath"
 leaf clo-5521cb105be10003 2 "\x02:vs-type"

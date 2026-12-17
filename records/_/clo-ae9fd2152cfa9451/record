@@ -1,0 +1,34 @@
+vs-record 1
+name clo-ae9fd2152cfa9451
+source src/java/nio/file/Files.vs
+span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
+module clo-ae9fd2152cfa9451 clo-ae9fd2152cfa9451.wasm sha256:50ef94d6c9b585d93268bd0b9b6514b1c0aea6b7d260fdae2a481ac7c079aaab 2168 kind=1 cid=clo-ae9fd2152cfa9451 capc=1 argc=2 arity=67
+leaf clo-ae9fd2152cfa9451 0 "less-than"
+leaf clo-ae9fd2152cfa9451 1 "map?"
+leaf clo-ae9fd2152cfa9451 2 "sun.nio.fs.UnixPath"
+leaf clo-ae9fd2152cfa9451 3 "\x02:vs-type"
+leaf clo-ae9fd2152cfa9451 4 "get"
+leaf clo-ae9fd2152cfa9451 5 "values-equal"
+leaf clo-ae9fd2152cfa9451 6 "string?"
+leaf clo-ae9fd2152cfa9451 7 "java.nio.file.Path/-normalize"
+leaf clo-ae9fd2152cfa9451 8 "\x02:path"
+leaf clo-ae9fd2152cfa9451 9 "vs.core/rt-kvmap-own"
+leaf clo-ae9fd2152cfa9451 10 "java.io.File"
+leaf clo-ae9fd2152cfa9451 11 "java.lang.NullPointerException"
+leaf clo-ae9fd2152cfa9451 12 "\x02:message"
+leaf clo-ae9fd2152cfa9451 13 "path is null"
+leaf clo-ae9fd2152cfa9451 14 "\x02:cause"
+leaf clo-ae9fd2152cfa9451 15 "throw-error"
+leaf clo-ae9fd2152cfa9451 16 "vs.interop/class-name-of"
+leaf clo-ae9fd2152cfa9451 17 " cannot be cast to class java.nio.file.Path"
+leaf clo-ae9fd2152cfa9451 18 "str"
+leaf clo-ae9fd2152cfa9451 19 "java.lang.ClassCastException"
+leaf clo-ae9fd2152cfa9451 20 "java.io.File/-hstat"
+leaf clo-ae9fd2152cfa9451 21 "\x02:type"
+leaf clo-ae9fd2152cfa9451 22 "clo-0afa758d85293feb"
+leaf clo-ae9fd2152cfa9451 23 "java.nio.file.Files/children"
+leaf clo-ae9fd2152cfa9451 24 "mapcat"
+leaf clo-ae9fd2152cfa9451 25 "list"
+leaf clo-ae9fd2152cfa9451 26 "cons"
+layout value collection
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

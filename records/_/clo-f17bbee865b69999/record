@@ -2,7 +2,7 @@ vs-record 1
 name clo-f17bbee865b69999
 source src/java/util/PriorityQueue.vs
 span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
-module clo-f17bbee865b69999 clo-f17bbee865b69999.wasm sha256:0df426b240e274850e3bc6c19aa582a4c42cbcb44d3744d6ec1ab1c1f0f2da15 1875 kind=1 arity=64
+module clo-f17bbee865b69999 clo-f17bbee865b69999.wasm sha256:0df426b240e274850e3bc6c19aa582a4c42cbcb44d3744d6ec1ab1c1f0f2da15 1875 kind=1 cid=clo-f17bbee865b69999 capc=0 argc=0 arity=64
 leaf clo-f17bbee865b69999 0 "vs.core/rt-kvec?"
 leaf clo-f17bbee865b69999 1 "count"
 leaf clo-f17bbee865b69999 2 "seq"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-7930f4fb9f3f0302
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-7930f4fb9f3f0302 clo-7930f4fb9f3f0302.wasm sha256:5e32955065eaea0ad0865d88eaa03d2f76314bf41415e44c7cf7932afdfb1891 447 kind=1 arity=65
+module clo-7930f4fb9f3f0302 clo-7930f4fb9f3f0302.wasm sha256:5e32955065eaea0ad0865d88eaa03d2f76314bf41415e44c7cf7932afdfb1891 447 kind=1 cid=clo-7930f4fb9f3f0302 capc=0 argc=1 arity=65
 leaf clo-7930f4fb9f3f0302 0 "\x02:value"
 leaf clo-7930f4fb9f3f0302 1 "get"
 layout value

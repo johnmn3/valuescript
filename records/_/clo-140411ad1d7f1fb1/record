@@ -2,7 +2,7 @@ vs-record 1
 name clo-140411ad1d7f1fb1
 source src/java/util/concurrent/atomic/AtomicReference.vs
 span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
-module clo-140411ad1d7f1fb1 clo-140411ad1d7f1fb1.wasm sha256:ba76e634a521358b11b76114f9d4170675e6f06441fdadc5e23d8f50a7462379 660 kind=1 arity=67
+module clo-140411ad1d7f1fb1 clo-140411ad1d7f1fb1.wasm sha256:ba76e634a521358b11b76114f9d4170675e6f06441fdadc5e23d8f50a7462379 660 kind=1 cid=clo-140411ad1d7f1fb1 capc=2 argc=1 arity=67
 leaf clo-140411ad1d7f1fb1 0 "fn?"
 leaf clo-140411ad1d7f1fb1 1 "apply"
 leaf clo-140411ad1d7f1fb1 2 "vs.interop/invoke"

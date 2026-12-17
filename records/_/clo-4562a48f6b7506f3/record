@@ -2,7 +2,7 @@ vs-record 1
 name clo-4562a48f6b7506f3
 source src/java/util/regex/Pattern.vs
 span sha256:f91d246231a14a80c881035fd4f5a0df275b5d57ba04627001bc470f26baa512 251
-module clo-4562a48f6b7506f3 clo-4562a48f6b7506f3.wasm sha256:9f73336dad226614fe832d5c161f66bf1b5899e4223cad52c50090dcc30b04ad 822 kind=1 arity=66
+module clo-4562a48f6b7506f3 clo-4562a48f6b7506f3.wasm sha256:9f73336dad226614fe832d5c161f66bf1b5899e4223cad52c50090dcc30b04ad 822 kind=1 cid=clo-4562a48f6b7506f3 capc=1 argc=1 arity=66
 leaf clo-4562a48f6b7506f3 0 "subs"
 leaf clo-4562a48f6b7506f3 1 "java.util.regex.Pattern/-meta"
 leaf clo-4562a48f6b7506f3 2 "lookup-value"

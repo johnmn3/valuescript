@@ -2,7 +2,7 @@ vs-record 1
 name clo-d7b7edb7385320ff
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
-module clo-d7b7edb7385320ff clo-d7b7edb7385320ff.wasm sha256:d253b6fc38c1f5dba944b8eb9002669c0f2f097c40a15d2aabf4a1a49821984b 550 kind=1 arity=65
+module clo-d7b7edb7385320ff clo-d7b7edb7385320ff.wasm sha256:d253b6fc38c1f5dba944b8eb9002669c0f2f097c40a15d2aabf4a1a49821984b 550 kind=1 cid=clo-d7b7edb7385320ff capc=0 argc=1 arity=65
 leaf clo-d7b7edb7385320ff 0 "seq"
 leaf clo-d7b7edb7385320ff 1 "pop"
 layout value

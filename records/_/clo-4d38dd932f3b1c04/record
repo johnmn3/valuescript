@@ -2,7 +2,7 @@ vs-record 1
 name clo-4d38dd932f3b1c04
 source src/java/util/LinkedList.vs
 span sha256:448ca886f14429e489e1538a39eda7f20cc7cd40f92a58c0e57453e119b69cd5 1965
-module clo-4d38dd932f3b1c04 clo-4d38dd932f3b1c04.wasm sha256:57c7b4766826a4e5c6afd6c16d1ec56b2e7fe4aeb899c42fb06d111b4d184a2e 957 kind=1 arity=65
+module clo-4d38dd932f3b1c04 clo-4d38dd932f3b1c04.wasm sha256:57c7b4766826a4e5c6afd6c16d1ec56b2e7fe4aeb899c42fb06d111b4d184a2e 957 kind=1 cid=clo-4d38dd932f3b1c04 capc=0 argc=1 arity=65
 leaf clo-4d38dd932f3b1c04 0 "\x02:state"
 leaf clo-4d38dd932f3b1c04 1 "get"
 leaf clo-4d38dd932f3b1c04 2 "deref"

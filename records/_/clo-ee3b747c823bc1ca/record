@@ -2,7 +2,7 @@ vs-record 1
 name clo-ee3b747c823bc1ca
 source src/java/util/Stack.vs
 span sha256:3bc75ae68dda5ebf91d8b7733428b4a503b626e166593c7c7de60c61b8ab1c73 767
-module clo-ee3b747c823bc1ca clo-ee3b747c823bc1ca.wasm sha256:e780a2dc92500fe81cbe43ff57ee608da314a967b799634c7cd66cfc91ed3e1c 566 kind=1 arity=66
+module clo-ee3b747c823bc1ca clo-ee3b747c823bc1ca.wasm sha256:e780a2dc92500fe81cbe43ff57ee608da314a967b799634c7cd66cfc91ed3e1c 566 kind=1 cid=clo-ee3b747c823bc1ca capc=0 argc=2 arity=66
 leaf clo-ee3b747c823bc1ca 0 "\x02:state"
 leaf clo-ee3b747c823bc1ca 1 "get"
 leaf clo-ee3b747c823bc1ca 2 "deref"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-2591079b75a44d63
 source src/java/util/Comparator.vs
 span sha256:626fa3c77b7dec06a2eb0dd53320f949ca2144d6e6815683afd05228fe9f8245 47
-module clo-2591079b75a44d63 clo-2591079b75a44d63.wasm sha256:d0915e16fe14e97d6b6dcd5fde51df0931d774cec27db768f7554ab707ebf625 465 kind=1 arity=66
+module clo-2591079b75a44d63 clo-2591079b75a44d63.wasm sha256:d0915e16fe14e97d6b6dcd5fde51df0931d774cec27db768f7554ab707ebf625 465 kind=1 cid=clo-2591079b75a44d63 capc=0 argc=2 arity=66
 leaf clo-2591079b75a44d63 0 "compare"
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

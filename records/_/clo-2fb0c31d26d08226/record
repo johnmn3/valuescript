@@ -2,7 +2,7 @@ vs-record 1
 name clo-2fb0c31d26d08226
 source src/java/util/Optional.vs
 span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
-module clo-2fb0c31d26d08226 clo-2fb0c31d26d08226.wasm sha256:04c3d980edb69661628e20a8fe4825e9681c32cbeaf91fa681d050e26eccdefe 781 kind=1 arity=66
+module clo-2fb0c31d26d08226 clo-2fb0c31d26d08226.wasm sha256:04c3d980edb69661628e20a8fe4825e9681c32cbeaf91fa681d050e26eccdefe 781 kind=1 cid=clo-2fb0c31d26d08226 capc=0 argc=2 arity=66
 leaf clo-2fb0c31d26d08226 0 "\x02:present"
 leaf clo-2fb0c31d26d08226 1 "get"
 leaf clo-2fb0c31d26d08226 2 "true?"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-0272b7a993f71a56
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
-module clo-0272b7a993f71a56 clo-0272b7a993f71a56.wasm sha256:ac34751709f7b3ee8c261680ce53b206c3b686dfa984e0ca9b42a4df6d05fc4e 694 kind=1 arity=65
+module clo-0272b7a993f71a56 clo-0272b7a993f71a56.wasm sha256:ac34751709f7b3ee8c261680ce53b206c3b686dfa984e0ca9b42a4df6d05fc4e 694 kind=1 cid=clo-0272b7a993f71a56 capc=0 argc=1 arity=65
 leaf clo-0272b7a993f71a56 0 "\x02:running"
 leaf clo-0272b7a993f71a56 1 "\x02:state"
 leaf clo-0272b7a993f71a56 2 "vs.core/rt-get-door"

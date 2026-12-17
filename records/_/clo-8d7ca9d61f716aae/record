@@ -2,7 +2,7 @@ vs-record 1
 name clo-8d7ca9d61f716aae
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-8d7ca9d61f716aae clo-8d7ca9d61f716aae.wasm sha256:0679d2c70894e9b397761e54a6a49f20f17efd03ae1f44563d7ff57368eca4b9 1423 kind=1 arity=67
+module clo-8d7ca9d61f716aae clo-8d7ca9d61f716aae.wasm sha256:0679d2c70894e9b397761e54a6a49f20f17efd03ae1f44563d7ff57368eca4b9 1423 kind=1 cid=clo-8d7ca9d61f716aae capc=2 argc=1 arity=67
 leaf clo-8d7ca9d61f716aae 0 "\x02:century"
 leaf clo-8d7ca9d61f716aae 1 "\x02:century-year"
 leaf clo-8d7ca9d61f716aae 2 "vs.core/num-integer?"

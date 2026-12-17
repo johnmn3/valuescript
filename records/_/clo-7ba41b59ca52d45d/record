@@ -2,7 +2,7 @@ vs-record 1
 name clo-7ba41b59ca52d45d
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-7ba41b59ca52d45d clo-7ba41b59ca52d45d.wasm sha256:e947dc0c3ce2ad3045b8f3c5edade2f7d29bd70b84cb2ddeb3efd9f936a01ca7 619 kind=1 arity=67
+module clo-7ba41b59ca52d45d clo-7ba41b59ca52d45d.wasm sha256:e947dc0c3ce2ad3045b8f3c5edade2f7d29bd70b84cb2ddeb3efd9f936a01ca7 619 kind=1 cid=clo-7ba41b59ca52d45d capc=1 argc=2 arity=67
 leaf clo-7ba41b59ca52d45d 0 "clo-338c5f8cbb9050d5"
 leaf clo-7ba41b59ca52d45d 1 "first"
 layout value collection

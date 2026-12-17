@@ -2,6 +2,6 @@ vs-record 1
 name clo-58b2262fe03cc172
 source src/java/util/regex/Pattern.vs
 span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
-module clo-58b2262fe03cc172 clo-58b2262fe03cc172.wasm sha256:43c33d745daecc2f8e61690056d92d46f9fec17405f475f07e6186a764daacd4 532 kind=1 arity=66
+module clo-58b2262fe03cc172 clo-58b2262fe03cc172.wasm sha256:43c33d745daecc2f8e61690056d92d46f9fec17405f475f07e6186a764daacd4 532 kind=1 cid=clo-58b2262fe03cc172 capc=0 argc=2 arity=66
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

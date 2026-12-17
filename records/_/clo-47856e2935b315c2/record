@@ -2,7 +2,7 @@ vs-record 1
 name clo-47856e2935b315c2
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-47856e2935b315c2 clo-47856e2935b315c2.wasm sha256:b6f86176ea0af345252e22fbfc613ea794dad25e58e8eed6d8d44eb162bf87fc 823 kind=1 arity=68
+module clo-47856e2935b315c2 clo-47856e2935b315c2.wasm sha256:b6f86176ea0af345252e22fbfc613ea794dad25e58e8eed6d8d44eb162bf87fc 823 kind=1 cid=clo-47856e2935b315c2 capc=0 argc=4 arity=68
 leaf clo-47856e2935b315c2 0 "toMillis"
 leaf clo-47856e2935b315c2 1 "vs.interop/invoke"
 leaf clo-47856e2935b315c2 2 "java.util.concurrent.ThreadPoolExecutor/-invoke-all"

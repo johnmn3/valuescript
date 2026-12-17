@@ -2,7 +2,7 @@ vs-record 1
 name clo-0c36b375a32c27c0
 source src/java/util/TreeSet.vs
 span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
-module clo-0c36b375a32c27c0 clo-0c36b375a32c27c0.wasm sha256:2a8a1c44e0d11172084424e9b3a4322bc4e4faa702c9e33094f81d0091025492 2839 kind=1 arity=65
+module clo-0c36b375a32c27c0 clo-0c36b375a32c27c0.wasm sha256:2a8a1c44e0d11172084424e9b3a4322bc4e4faa702c9e33094f81d0091025492 2839 kind=1 cid=clo-0c36b375a32c27c0 capc=0 argc=1 arity=65
 leaf clo-0c36b375a32c27c0 0 "\x02:vs-type"
 leaf clo-0c36b375a32c27c0 1 "java.lang.NullPointerException"
 leaf clo-0c36b375a32c27c0 2 "\x02:message"

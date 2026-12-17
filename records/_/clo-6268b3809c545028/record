@@ -2,7 +2,7 @@ vs-record 1
 name clo-6268b3809c545028
 source src/java/util/IllegalFormatArgumentIndexException.vs
 span sha256:e23648296f600dad40841b7dae74365a3b9b7c4fb1710926d7517edfe1792995 221
-module clo-6268b3809c545028 clo-6268b3809c545028.wasm sha256:fd328428b20760e9f4fe17446075d3d167c22d961858cb4385e7e72159506e10 839 kind=1 arity=65
+module clo-6268b3809c545028 clo-6268b3809c545028.wasm sha256:fd328428b20760e9f4fe17446075d3d167c22d961858cb4385e7e72159506e10 839 kind=1 cid=clo-6268b3809c545028 capc=0 argc=1 arity=65
 leaf clo-6268b3809c545028 0 "values-equal"
 leaf clo-6268b3809c545028 1 "Format argument index: (not representable as int)"
 leaf clo-6268b3809c545028 2 "Illegal format argument index = "

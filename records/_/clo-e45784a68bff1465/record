@@ -2,7 +2,7 @@ vs-record 1
 name clo-e45784a68bff1465
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-e45784a68bff1465 clo-e45784a68bff1465.wasm sha256:9cf80e180ecd4520ea237d3a286ba502ab5ac59731ae5c28605a24efb810f9c0 539 kind=1 arity=67
+module clo-e45784a68bff1465 clo-e45784a68bff1465.wasm sha256:9cf80e180ecd4520ea237d3a286ba502ab5ac59731ae5c28605a24efb810f9c0 539 kind=1 cid=clo-e45784a68bff1465 capc=0 argc=3 arity=67
 leaf clo-e45784a68bff1465 0 "java.util.concurrent.CompletableFuture/-handle"
 layout value collection
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

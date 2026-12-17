@@ -2,7 +2,7 @@ vs-record 1
 name clo-ccaa9559ab865f1a
 source src/java/util/regex/Pattern.vs
 span sha256:614a6c2c56e15d231e3d957b129a3db6b63863e3a015391edd91f38c6980ff1e 722
-module clo-ccaa9559ab865f1a clo-ccaa9559ab865f1a.wasm sha256:c11de2c0c87ad9dca4b0b85b854ddd61c09ab3d222015bf1e713064b7cf000e6 1662 kind=1 arity=67
+module clo-ccaa9559ab865f1a clo-ccaa9559ab865f1a.wasm sha256:c11de2c0c87ad9dca4b0b85b854ddd61c09ab3d222015bf1e713064b7cf000e6 1662 kind=1 cid=clo-ccaa9559ab865f1a capc=2 argc=1 arity=67
 leaf clo-ccaa9559ab865f1a 0 "ex-message"
 leaf clo-ccaa9559ab865f1a 1 "string?"
 leaf clo-ccaa9559ab865f1a 2 "re-pattern: "

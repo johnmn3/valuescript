@@ -2,7 +2,7 @@ vs-record 1
 name clo-e05defe8498ea847
 source src/java/util/concurrent/TimeUnit.vs
 span sha256:a1cb53b1b4ac36572c2887d0aeb3ce9a4a304b1115ab61fa65f682ea8d03a8c4 298
-module clo-e05defe8498ea847 clo-e05defe8498ea847.wasm sha256:105d8e9d55122ee001f4acaf1f7edefb7befd8c0c1b9014ffa116058d243f619 463 kind=1 arity=66
+module clo-e05defe8498ea847 clo-e05defe8498ea847.wasm sha256:105d8e9d55122ee001f4acaf1f7edefb7befd8c0c1b9014ffa116058d243f619 463 kind=1 cid=clo-e05defe8498ea847 capc=0 argc=2 arity=66
 leaf clo-e05defe8498ea847 0 "reduced"
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

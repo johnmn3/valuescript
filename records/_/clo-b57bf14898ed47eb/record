@@ -2,7 +2,7 @@ vs-record 1
 name clo-b57bf14898ed47eb
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-b57bf14898ed47eb clo-b57bf14898ed47eb.wasm sha256:1b759027c84955b4ba87038ba6c993de552b993d2606b2c537c4b8c7726edeac 1204 kind=1 arity=66
+module clo-b57bf14898ed47eb clo-b57bf14898ed47eb.wasm sha256:1b759027c84955b4ba87038ba6c993de552b993d2606b2c537c4b8c7726edeac 1204 kind=1 cid=clo-b57bf14898ed47eb capc=0 argc=2 arity=66
 leaf clo-b57bf14898ed47eb 0 "vs.core/num-integer?"
 leaf clo-b57bf14898ed47eb 1 "less-than"
 leaf clo-b57bf14898ed47eb 2 "greater-than"

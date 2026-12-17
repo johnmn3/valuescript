@@ -2,7 +2,7 @@ vs-record 1
 name clo-d247ad86ebc09abd
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-d247ad86ebc09abd clo-d247ad86ebc09abd.wasm sha256:70da185c46453aabb32ac123584f9f9d113554866b695adf50b1738ea6ec5a91 645 kind=1 arity=67
+module clo-d247ad86ebc09abd clo-d247ad86ebc09abd.wasm sha256:70da185c46453aabb32ac123584f9f9d113554866b695adf50b1738ea6ec5a91 645 kind=1 cid=clo-d247ad86ebc09abd capc=2 argc=1 arity=67
 leaf clo-d247ad86ebc09abd 0 "fn?"
 leaf clo-d247ad86ebc09abd 1 "vs.interop/invoke"
 layout value collection

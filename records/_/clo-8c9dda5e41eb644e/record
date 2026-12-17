@@ -2,7 +2,7 @@ vs-record 1
 name clo-8c9dda5e41eb644e
 source src/java/util/function/Predicate.vs
 span sha256:aeafbdd3eecd9682b63646b22946be30027295947c1bc21de752466c1b18631d 397
-module clo-8c9dda5e41eb644e clo-8c9dda5e41eb644e.wasm sha256:f4bf13d8b8c698ef326996dfce140e896407ecdac917060fa6f3d2f880a32105 642 kind=1 arity=65
+module clo-8c9dda5e41eb644e clo-8c9dda5e41eb644e.wasm sha256:f4bf13d8b8c698ef326996dfce140e896407ecdac917060fa6f3d2f880a32105 642 kind=1 cid=clo-8c9dda5e41eb644e capc=0 argc=1 arity=65
 leaf clo-8c9dda5e41eb644e 0 "clo-af610e22cc996450"
 leaf clo-8c9dda5e41eb644e 1 "\x02:fn"
 leaf clo-8c9dda5e41eb644e 2 "vs.core/rt-kvmap-own"

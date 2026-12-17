@@ -2,7 +2,7 @@ vs-record 1
 name clo-c14207496be21a8b
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-c14207496be21a8b clo-c14207496be21a8b.wasm sha256:3b8d10dc5538c902d9a48c7f31f31f263376046ae0cc6d8a9d7b887faee153f4 481 kind=1 arity=65
+module clo-c14207496be21a8b clo-c14207496be21a8b.wasm sha256:3b8d10dc5538c902d9a48c7f31f31f263376046ae0cc6d8a9d7b887faee153f4 481 kind=1 cid=clo-c14207496be21a8b capc=0 argc=1 arity=65
 leaf clo-c14207496be21a8b 0 "\x02:state"
 leaf clo-c14207496be21a8b 1 "get"
 leaf clo-c14207496be21a8b 2 "deref"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-1e763872c3e18514
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-1e763872c3e18514 clo-1e763872c3e18514.wasm sha256:7d9fdc1c2c7b01f6e2911ab0d462e752f54cf76f86dd87549d77d748ee78c1d4 728 kind=1 arity=65
+module clo-1e763872c3e18514 clo-1e763872c3e18514.wasm sha256:7d9fdc1c2c7b01f6e2911ab0d462e752f54cf76f86dd87549d77d748ee78c1d4 728 kind=1 cid=clo-1e763872c3e18514 capc=0 argc=1 arity=65
 leaf clo-1e763872c3e18514 0 "\x02:state"
 leaf clo-1e763872c3e18514 1 "get"
 leaf clo-1e763872c3e18514 2 "deref"

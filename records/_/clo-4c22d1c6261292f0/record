@@ -2,7 +2,7 @@ vs-record 1
 name clo-4c22d1c6261292f0
 source src/java/util/concurrent/CountDownLatch.vs
 span sha256:7ad08c3462f4904b9df2e32feca6a58750aabdd8ef2d5f8fc5e3c76614cc076c 791
-module clo-4c22d1c6261292f0 clo-4c22d1c6261292f0.wasm sha256:80f0b0f5807f98943f7f162cea3d977cf82f78a3b4b632b71a0fb16a9a9d9b90 679 kind=1 arity=65
+module clo-4c22d1c6261292f0 clo-4c22d1c6261292f0.wasm sha256:80f0b0f5807f98943f7f162cea3d977cf82f78a3b4b632b71a0fb16a9a9d9b90 679 kind=1 cid=clo-4c22d1c6261292f0 capc=0 argc=1 arity=65
 leaf clo-4c22d1c6261292f0 0 "vs.core/rt-win-open"
 leaf clo-4c22d1c6261292f0 1 "vs.core/rt-win-q1"
 leaf clo-4c22d1c6261292f0 2 "vs.core/rt-win-q2"

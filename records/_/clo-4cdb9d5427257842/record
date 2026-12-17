@@ -2,7 +2,7 @@ vs-record 1
 name clo-4cdb9d5427257842
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-4cdb9d5427257842 clo-4cdb9d5427257842.wasm sha256:35b268101fd7a531e9a61b22c03f70a916202b9606392213bfc2e22ab0b38f1c 528 kind=1 arity=67
+module clo-4cdb9d5427257842 clo-4cdb9d5427257842.wasm sha256:35b268101fd7a531e9a61b22c03f70a916202b9606392213bfc2e22ab0b38f1c 528 kind=1 cid=clo-4cdb9d5427257842 capc=0 argc=3 arity=67
 leaf clo-4cdb9d5427257842 0 "java.util.GregorianCalendar/-add!"
 layout value collection
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

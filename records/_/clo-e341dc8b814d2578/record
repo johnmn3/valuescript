@@ -2,7 +2,7 @@ vs-record 1
 name clo-e341dc8b814d2578
 source src/java/util/FormatFlagsConversionMismatchException.vs
 span sha256:0eb2c5122c1d43b600b15012813db969b73647f9469e916143379e11a73cc3bb 284
-module clo-e341dc8b814d2578 clo-e341dc8b814d2578.wasm sha256:154b3cd07dceff665d3686808f6b1e1977d57af395fd8b4cfac2f39232c3d88c 452 kind=1 arity=65
+module clo-e341dc8b814d2578 clo-e341dc8b814d2578.wasm sha256:154b3cd07dceff665d3686808f6b1e1977d57af395fd8b4cfac2f39232c3d88c 452 kind=1 cid=clo-e341dc8b814d2578 capc=0 argc=1 arity=65
 leaf clo-e341dc8b814d2578 0 "\x02:conversion"
 leaf clo-e341dc8b814d2578 1 "get"
 layout value

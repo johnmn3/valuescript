@@ -2,7 +2,7 @@ vs-record 1
 name clo-ab0e5b05b6fb3892
 source src/java/util/concurrent/CountDownLatch.vs
 span sha256:7ad08c3462f4904b9df2e32feca6a58750aabdd8ef2d5f8fc5e3c76614cc076c 791
-module clo-ab0e5b05b6fb3892 clo-ab0e5b05b6fb3892.wasm sha256:9903dd94622da42dc3101b9889bc602ca00af02c4700669c9916b403833b794d 536 kind=1 arity=65
+module clo-ab0e5b05b6fb3892 clo-ab0e5b05b6fb3892.wasm sha256:9903dd94622da42dc3101b9889bc602ca00af02c4700669c9916b403833b794d 536 kind=1 cid=clo-ab0e5b05b6fb3892 capc=0 argc=1 arity=65
 leaf clo-ab0e5b05b6fb3892 0 "java.util.concurrent.CountDownLatch[Count = "
 leaf clo-ab0e5b05b6fb3892 1 "\x02:count"
 leaf clo-ab0e5b05b6fb3892 2 "get"

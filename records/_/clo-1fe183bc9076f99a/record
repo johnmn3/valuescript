@@ -2,7 +2,7 @@ vs-record 1
 name clo-1fe183bc9076f99a
 source src/java/util/concurrent/atomic/AtomicInteger.vs
 span sha256:4e3aa7039fbde7ffb5b33b402cd89464897775314e96e0faac799008b5a3589b 395
-module clo-1fe183bc9076f99a clo-1fe183bc9076f99a.wasm sha256:c32ad9448ac30d05f35228290c5054ab40567489b2d44b144dccb0d8e042c185 553 kind=1 arity=64
+module clo-1fe183bc9076f99a clo-1fe183bc9076f99a.wasm sha256:c32ad9448ac30d05f35228290c5054ab40567489b2d44b144dccb0d8e042c185 553 kind=1 cid=clo-1fe183bc9076f99a capc=0 argc=0 arity=64
 leaf clo-1fe183bc9076f99a 0 "\x02:value"
 leaf clo-1fe183bc9076f99a 1 "atom"
 leaf clo-1fe183bc9076f99a 2 "vs.core/rt-kvmap-own"

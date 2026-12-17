@@ -2,7 +2,7 @@ vs-record 1
 name clo-9606efbf21d090a1
 source src/java/util/TreeSet.vs
 span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
-module clo-9606efbf21d090a1 clo-9606efbf21d090a1.wasm sha256:a9211486d1f4083a8893a8c1b328db1620769410e4eb799ea71a151bb129c13a 823 kind=1 arity=65
+module clo-9606efbf21d090a1 clo-9606efbf21d090a1.wasm sha256:a9211486d1f4083a8893a8c1b328db1620769410e4eb799ea71a151bb129c13a 823 kind=1 cid=clo-9606efbf21d090a1 capc=0 argc=1 arity=65
 leaf clo-9606efbf21d090a1 0 "first"
 leaf clo-9606efbf21d090a1 1 "lookup-value"
 leaf clo-9606efbf21d090a1 2 "\x02:state"

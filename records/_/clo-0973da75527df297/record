@@ -2,7 +2,7 @@ vs-record 1
 name clo-0973da75527df297
 source src/java/util/StringJoiner.vs
 span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
-module clo-0973da75527df297 clo-0973da75527df297.wasm sha256:1c9a71f65c187f3a30d3744cafe09364bb1a0c6392a78fb0f3372dc06c68682c 1593 kind=1 arity=66
+module clo-0973da75527df297 clo-0973da75527df297.wasm sha256:1c9a71f65c187f3a30d3744cafe09364bb1a0c6392a78fb0f3372dc06c68682c 1593 kind=1 cid=clo-0973da75527df297 capc=1 argc=1 arity=66
 leaf clo-0973da75527df297 0 "\x02:parts"
 leaf clo-0973da75527df297 1 "get"
 leaf clo-0973da75527df297 2 "null"

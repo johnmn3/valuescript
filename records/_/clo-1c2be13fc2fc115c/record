@@ -2,7 +2,7 @@ vs-record 1
 name clo-1c2be13fc2fc115c
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-1c2be13fc2fc115c clo-1c2be13fc2fc115c.wasm sha256:06f9c083866d72d21199b9bc227a2f589d355115720ef15b90dbf49741abadcc 479 kind=1 arity=65
+module clo-1c2be13fc2fc115c clo-1c2be13fc2fc115c.wasm sha256:06f9c083866d72d21199b9bc227a2f589d355115720ef15b90dbf49741abadcc 479 kind=1 cid=clo-1c2be13fc2fc115c capc=0 argc=1 arity=65
 leaf clo-1c2be13fc2fc115c 0 "java.util.concurrent.ThreadPoolExecutor/-shutdown!"
 layout value
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
