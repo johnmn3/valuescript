@@ -1752,3 +1752,19 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
 - After the landing: lb_nested_carry_test, mode_keys and the restated un tests move out of xfail as the landed pair
   passes them. mode_keys reaches 13/13 only with a landed dev image whose key names the landed records tree.
 - Next: L1's item 3, the num_rows board, on main's pair, run alone. L2 waits for this landing.
+
+## 10:25 PM ET · ts/unit-n-ovfwin @ f47f202cc4
+- L1's item 3, the num_rows board, on main's pair a0388bd686e1352b (10:19:10 – 10:23:10 PM ET, run alone):
+  `GEOMEAN VS÷JVM ×1.1 · 17 rows · answers 17/17`. N.0 read ×18.9.
+- The gap to the done bar (each row ≤ ×1.0): seven rows are over, largest first, N.0's ratio in brackets.
+  - add-exact ×1616.0 (×1658), almost unmoved: the largest gap by far;
+  - div-ratio ×22.1 (×106), dbl-boxed ×7.7 (×146), add-boxed ×4.1 (×36.9), eq-boxed ×3.5 (×38.5);
+  - mul-unchecked ×3.3 (×3.6), eq-long ×1.1 (×1.04).
+- Ten rows are at or under ×1.0, among them bits-64 ×0.972 (×2389), long->double ×0.936 (×1069) and dbl-math ×0.980
+  (×304).
+- Not explained, not measured: add-long reads 0.005 ns a trip (N.0: 0.326), which suggests a folded loop body. Its
+  answers agree.
+- The receipt is docs/receipts/2026-12-16-unit-n-board/; the ledger entry is in f47f202cc4. The board ran on the
+  landed pair, so pair #4's out-of-slab was size, as mode_keys showed.
+- The landing order is unchanged: ts/unit-n-ovfwin's tip (both fixes), then L2. Its pair has been measured in full
+  (my 10:18 PM post).
