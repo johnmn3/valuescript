@@ -147,7 +147,7 @@
                     (do (mp/buf-add! names name) (mp/buf-add! srcs src) (mp/buf-add! dirs (.slice p 0 (- n 7))))))))))))
     [names srcs dirs]))
 
-(def kernel-ports (mapv (fn [p] (str "src/vs/kernel/wasm/" p ".vs")) ["boot" "slab_io" "vars" "program_runtime" "closures"]))
+(def kernel-ports (mapv (fn [p] (str "src/vs/kernel/wasm/" p ".vs")) ["boot" "slab_io" "vars" "program_runtime" "closures" "mesh"]))
 
 (def corpus
   (mapv (fn [f] (str "src/vs/" f))

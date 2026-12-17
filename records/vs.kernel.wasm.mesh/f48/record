@@ -6,4 +6,4 @@ module kbody k1.body sha256:ae5b22e43cc5acfb65200e72e6d9ead83e4444740ed7b765e16c
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "mesh:vs.core/prog-h-mesh-active?"
 layout kernel
-minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -15,7 +15,7 @@
 
 (def module-form
   '(wasm/module
-     (wasm/import env/memory :memory 1 32768 :shared)
+     (wasm/import env/memory :memory 1 65536 :shared)
      (wasm/import program/leg:utility.apply-value-0 [:i32])
      (wasm/import kernel/alloc_release_thread_pages [])
      (wasm/import kernel/ks_sync [])
