@@ -56,8 +56,8 @@ leaf clo-07141718180c2dd8 1 "vs.core/prog--contains?--2"
 leaf clo-07141718180c2dd8 2 "vs.core/rt-passoc"
 inline vs.core/prog-h-core-map
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-ns-load!" ["nm" "aliases" "excl" "refers" "onlys"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-ns-load!" ["nm" "aliases" "excl" "refers" "onlys"] [1 :let "_" [2 :any "no-axiom vs.core/rt-var-set!"] [3 :let "_'1" [4 :let "v" [5 :any "no-axiom vs.core/rt-cs-split"] [6 :let "n" [7 :any "no-axiom vs.core/rt-vcount"] [8 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]] [9 :let "_'2" [10 :let "v'1" [11 :any "no-axiom vs.core/rt-cs-split"] [12 :let "n'1" [13 :any "no-axiom vs.core/rt-vcount"] [14 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]] [15 :let "_'3" [16 :let "v'2" [17 :any "no-axiom vs.core/rt-cs-split"] [18 :let "n'2" [19 :any "no-axiom vs.core/rt-vcount"] [20 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]] [21 :let "_'4" [22 :let "v'3" [23 :any "no-axiom vs.core/rt-cs-split"] [24 :let "n'3" [25 :any "no-axiom vs.core/rt-vcount"] [26 :let "_'5" [27 :if [28 :let "and__0" [29 :any "no-axiom >"] [30 :if [31 :var "and__0"] [32 :any "no-axiom not"] [33 :var "and__0"]]] [34 :let "oset" [35 :loop [["i" [36 :const 0]] ["m" [37 :any "no-axiom vs.core/rt-map0"]]] [38 :if [39 :any "no-axiom <"] [40 :recur [41 :any "no-axiom +"] [42 :any "no-axiom vs.core/rt-passoc"]] [43 :var "m"]]] [44 :let "cm" [45 :any "no-axiom vs.core/prog-h-core-map"] [46 :let "it" [47 :any "no-axiom vs.core/rt-items"] [48 :let "cn" [49 :any "no-axiom vs.core/rt-state-fcount"] [50 :any "no-axiom vs.core/prog-h-ns-assoc-in!"]]]]] [51 :const nil]] [52 :any "no-axiom vs.core/rt-nil"]]]] [53 :any "no-axiom vs.core/rt-nil"]]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

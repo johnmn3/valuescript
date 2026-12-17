@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-lb-loop
 source src/vs/jit_wasm.vs
 span sha256:52fa560dc17004d1f6402c8a14b5c0c569c4ed433d5cbe11eaaaf3dc332ff8eb 760
-module fn fn.wasm sha256:6a5456230ebd7046b102c2e716487efe622c08c1292430a2b7e594eb668ca626 1543 kind=1
+module fn fn.wasm sha256:5b54eeb85853162f11384831c63af8f1580c71626f64bc191ddd1da22c62974a 1515 kind=1
 leaf fn 0 "vs.jit-wasm/w5-lb-rmt"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
@@ -16,13 +16,12 @@ leaf fn 9 "vs.jit-wasm/w5-emit-lng-of"
 leaf fn 10 "vs.jit.wasm-builder/local-set"
 leaf fn 11 "vs.jit-wasm/w5-t1-remap-on"
 leaf fn 12 "vs.jit-wasm/w5-env-set"
-leaf fn 13 "vs.jit-wasm/w5-env-put"
-leaf fn 14 "vs.jit-wasm/w5-emit-loop-at2"
-leaf fn 15 "vs.jit-wasm/w5-t1-remap-off"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-br"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-double"
+leaf fn 13 "vs.jit-wasm/w5-emit-loop-at2"
+leaf fn 14 "vs.jit-wasm/w5-t1-remap-off"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-br"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-double"
 inline vs.jit-wasm/w5-emit-loop-at1
 inline vs.jit-wasm/w5-lb-env
 inline vs.jit-wasm/w5-op
@@ -30,8 +29,8 @@ inline vs.jit-wasm/w5-t1-off
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string [:or :long :string]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-lb-loop" ["mb" "node" "env" "rt" "b"] [1 :let "rmt" [2 :call "vs.jit-wasm/w5-lb-rmt" [3 :var "node"] [4 :var "env"] [5 :var "rt"]] [6 :let "carry" [7 :any "no-axiom +"] [8 :let "lb" [9 :call "vs.jit-wasm/windex" [10 :var "mb"] [11 :var "b"]] [12 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-lb-loop" ["mb" "node" "env" "rt" "b"] [1 :let "rmt" [2 :call "vs.jit-wasm/w5-lb-rmt" [3 :var "node"] [4 :var "env"] [5 :var "rt"]] [6 :let "carry" [7 :any "no-axiom +"] [8 :let "lb" [9 :call "vs.jit-wasm/windex" [10 :var "mb"] [11 :var "b"]] [12 :let "_" [13 :call "vs.jit.wasm-builder/wasm-buffer-block" [14 :var "mb"] [15 :call "vs.jit-wasm/w6-valtype" [16 :var "rmt"]]] [17 :let "_'1" [18 :call "vs.jit.wasm-builder/wasm-buffer-block" [19 :var "mb"] [20 :const 64]] [21 :let "_'2" [22 :call "vs.jit-wasm/w5-emit-long-test" [23 :var "mb"] [24 :var "lb"]] [25 :let "_'3" [26 :call "vs.jit-wasm/w5-op" [27 :var "mb"] [28 :const 69]] [29 :let "_'4" [30 :call "vs.jit.wasm-builder/wasm-buffer-br-if" [31 :var "mb"] [32 :const 0]] [33 :let "_'5" [34 :call "vs.jit-wasm/w5-emit-lng-of" [35 :var "mb"] [36 :var "lb"]] [37 :let "_'6" [38 :call "vs.jit.wasm-builder/local-set" [39 :var "mb"] [40 :var "carry"]] [41 :let "_'7" [42 :let "tok" [43 :call "vs.jit-wasm/w5-t1-remap-on" [44 :var "mb"] [45 :var "b"] [46 :var "carry"]] [47 :let "_'8" [48 :call "vs.jit-wasm/w5-emit-loop-at1" [49 :var "mb"] [50 :var "node"] [51 :call "vs.jit-wasm/w5-lb-env" [52 :var "env"] [53 :var "b"]] [54 :var "rmt"]] [55 :call "vs.jit-wasm/w5-t1-remap-off" [56 :var "mb"] [57 :var "b"] [58 :var "tok"]]]] [59 :let "_'9" [60 :call "vs.jit.wasm-builder/wasm-buffer-br" [61 :var "mb"] [62 :const 1]] [63 :let "_'10" [64 :call "vs.jit.wasm-builder/wasm-buffer-end" [65 :var "mb"]] [66 :let "_'11" [67 :call "vs.jit-wasm/w5-emit-loop-at1" [68 :var "mb"] [69 :var "node"] [70 :var "env"] [71 :var "rmt"]] [72 :let "_'12" [73 :call "vs.jit.wasm-builder/wasm-buffer-end" [74 :var "mb"]] [75 :var "rmt"]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

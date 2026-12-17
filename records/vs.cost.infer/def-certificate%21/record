@@ -1,13 +1,13 @@
 vs-record 1
 name vs.cost.infer/def-certificate!
 source src/vs/cost/infer.vs
-span sha256:a43a34d3163120f4a206d0a8c4e24ec761b45b5e387381750f8f36798f9e9326 542
-module fn fn.wasm sha256:a3595d839e488afc57b332206d67a0c1d4e18428472a764ab882f51ed01cb7f8 376 kind=1
+span sha256:cfce56c0dedc189da4d8385a53e364d117c8e8763a769c5dfbe07c3cbb834bd2 545
+module fn fn.wasm sha256:203d243407cb2c5081719d3cd7c66cbeb2485b65d3ae6f889282d0fa38e7c068 378 kind=1
 leaf fn 0 "vs.cost.infer/def-cert"
 leaf fn 1 "nth"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t0] t3] [:Seqable t1 t4]] [:fn [[:string [:or :nil t0] t1 t2] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/def-certificate!" ["qualified" "cir" "claims" "callee-sigs"] [1 :any "no-axiom nth"]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/def-certificate!" ["qualified" "cir" "claims" "callee-sigs"] [1 :any "dom nth"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

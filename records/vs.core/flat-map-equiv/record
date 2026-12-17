@@ -29,8 +29,8 @@ inline vs.core/flat-map-key
 inline vs.core/flat-map?
 inline vs.core/prog-h-kv-map?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/flat-map-equiv" ["fm" "x" "strict"] [1 :if [2 :if [3 :any "no-axiom vs.core/flat-map?"] [4 :const :other] [5 :any "no-axiom vs.core/prog-h-kv-map?"]] [6 :let "g" [7 :any "no-axiom vs.core/flat-map-geom"] [8 :let "n" [9 :any "no-axiom vs.core/rt-seqat"] [10 :if [11 :any "no-axiom ="] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :let "v" [17 :any "no-axiom vs.core/-c2-get3"] [18 :if [19 :any "no-axiom vs.core/rt-ident?"] [20 :const :other] [21 :if [22 :any "no-axiom vs.core/rt-truthy?"] [23 :recur [24 :any "no-axiom +"]] [25 :const :other]]]] [26 :const :other]]] [27 :const :other]]]] [28 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/flat-map-equiv" ["fm" "x" "strict"] [1 :if [2 :if [3 :any "no-axiom vs.core/flat-map?"] [4 :const :true] [5 :any "no-axiom vs.core/prog-h-kv-map?"]] [6 :let "g" [7 :any "no-axiom vs.core/flat-map-geom"] [8 :let "n" [9 :any "no-axiom vs.core/rt-seqat"] [10 :if [11 :any "no-axiom ="] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :let "v" [17 :any "no-axiom vs.core/-c2-get3"] [18 :if [19 :any "no-axiom vs.core/rt-ident?"] [20 :const :false] [21 :if [22 :any "no-axiom vs.core/rt-truthy?"] [23 :recur [24 :any "no-axiom +"]] [25 :const :false]]]] [26 :const :true]]] [27 :const :false]]]] [28 :const :false]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

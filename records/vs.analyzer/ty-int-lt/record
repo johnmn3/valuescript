@@ -5,8 +5,8 @@ span sha256:5e78e17a6944e63e51bda4b7b8d632a1a6ff23b8fef9f433e7cb01799a85ae28 30
 module fn fn.wasm sha256:31d2174b22fffa4b4fe9baf1a518000508018f84e5d34cb30278b5886f6b6836 342 kind=1
 leaf fn 0 "less-than"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/ty-int-lt" ["a" "b"] [1 :any "no-axiom <"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

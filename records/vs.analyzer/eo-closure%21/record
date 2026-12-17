@@ -25,8 +25,8 @@ inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-closure!" ["x" "env"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-closure!" ["x" "env"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :let "t" [6 :call "vs.analyzer/eo-site-root!" [7 :const 1]] [8 :let "_'2" [9 :call "vs.analyzer/eo-escape!" [10 :call "vs.analyzer/eo-inline-fn" [11 :var "x"] [12 :const nil] [13 :const nil] [14 :var "env"]]] [15 :call "vs.analyzer/eo-of" [16 :var "t"]]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

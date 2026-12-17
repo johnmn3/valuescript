@@ -20,8 +20,8 @@ leaf fn 13 "vs.compiler-utils/dsl-list3"
 leaf fn 14 "vs.compiler-utils/pair"
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-emit-call" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :if [5 :call "vs.jit-wasm/w5-lazy-arg-scope?" [6 :var "mb"] [7 :var "node"] [8 :var "env"]] [9 :let "d" [10 :call "vs.jit-wasm/w5-sc-depth" [11 :var "env"]] [12 :let "r" [13 :call "vs.wasm.backend/d-emit-call-cmp" [14 :var "cx"] [15 :var "node"] [16 :call "vs.jit-wasm/w5-sc-open-env" [17 :var "env"]] [18 :call "vs.jit-wasm/call-core-name" [19 :var "node"]] [20 :call "vs.jit-wasm/-wcnm" [21 :var "node"]]] [22 :call "vs.compiler-utils/pair" [23 :call "vs.compiler-utils/dsl-list3" [24 :any "op quote"] [25 :call "vs.wasm.backend/d-sc-open" [26 :var "cx"] [27 :var "env"] [28 :any "no-axiom +"] [29 :const nil]] [30 :call "vs.wasm.backend/d-sc-close-all" [31 :var "cx"] [32 :var "env"] [33 :any "no-axiom +"] [34 :var "d"] [35 :call "vs.compiler-utils/pair-form" [36 :var "r"]] [37 :call "vs.compiler-utils/pair-mt" [38 :var "r"]]]] [39 :call "vs.compiler-utils/pair-mt" [40 :var "r"]]]]] [41 :call "vs.wasm.backend/d-emit-call-cmp" [42 :var "cx"] [43 :var "node"] [44 :var "env"] [45 :call "vs.jit-wasm/call-core-name" [46 :var "node"]] [47 :call "vs.jit-wasm/-wcnm" [48 :var "node"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

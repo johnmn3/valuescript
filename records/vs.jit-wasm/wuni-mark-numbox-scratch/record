@@ -20,8 +20,8 @@ leaf fn 13 "vs.jit-wasm/mark-numbox-scratch"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/wuni-mark-numbox-scratch" ["mb" "fn"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :let "pairs" [5 :call "vs.jit-wasm/-w39-body-pairs" [6 :var "mb"] [7 :var "fn"] [8 :call "vs.jit-wasm/wuni-param-env" [9 :var "mb"] [10 :var "fn"]]] [11 :let "raw" [12 :call "vs.jit-wasm/w4-body-local-bytes" [13 :var "pairs"] [14 :var "n"]] [15 :let "scr" [16 :call "vs.jit-wasm/scanread-scratch-count" [17 :var "fn"]] [18 :any "op do"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/wuni-mark-numbox-scratch" ["mb" "fn"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :let "pairs" [5 :call "vs.jit-wasm/-w39-body-pairs" [6 :var "mb"] [7 :var "fn"] [8 :call "vs.jit-wasm/wuni-param-env" [9 :var "mb"] [10 :var "fn"]]] [11 :let "raw" [12 :call "vs.jit-wasm/w4-body-local-bytes" [13 :var "pairs"] [14 :var "n"]] [15 :let "scr" [16 :call "vs.jit-wasm/scanread-scratch-count" [17 :var "fn"]] [18 :let "_" [19 :any "no-axiom vs.core/rt-drop-own"] [20 :call "vs.jit-wasm/mark-numbox-scratch" [21 :var "mb"] [22 :any "no-axiom +"]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -11,8 +11,8 @@ leaf fn 4 "form-count"
 leaf fn 5 "js-nth"
 leaf fn 6 "vs.reader/vs-has-bare-percent?"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-has-bare-percent?" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom ="] [4 :if [5 :call "vs.reader/vs-anon-fn-form?" [6 :var "form"]] [7 :const :other] [8 :if [9 :any "no-axiom reader-array?"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :call "vs.reader/vs-has-bare-percent?" [18 :any "no-axiom form-nth"]] [19 :const :other] [20 :recur [21 :any "no-axiom inc"]]] [22 :const :other]]]] [23 :const :other]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-has-bare-percent?" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom ="] [4 :if [5 :call "vs.reader/vs-anon-fn-form?" [6 :var "form"]] [7 :const :false] [8 :if [9 :any "no-axiom reader-array?"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :call "vs.reader/vs-has-bare-percent?" [18 :any "no-axiom form-nth"]] [19 :const :true] [20 :recur [21 :any "no-axiom inc"]]] [22 :const :false]]]] [23 :const :false]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

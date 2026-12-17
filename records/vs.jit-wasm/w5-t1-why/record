@@ -18,8 +18,8 @@ inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-line
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :string] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-t1-why" ["env" "what"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-t1-why" ["env" "what"] [1 :let "_" [2 :if [3 :let "and__0" [4 :call "vs.jit-wasm/w5-rung-why?"] [5 :if [6 :var "and__0"] [7 :call "vs.jit-wasm/w5-rung-frame?" [8 :var "env"]] [9 :var "and__0"]]] [10 :call "vs.jit-wasm/w5-why-line" [11 :const :other] [12 :any "dom deref"] [13 :var "what"]] [14 :const nil]] [15 :const -1]]]
+cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

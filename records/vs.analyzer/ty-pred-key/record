@@ -18,8 +18,8 @@ leaf fn 11 " "
 leaf fn 12 "]"
 leaf fn 13 "identity"
 type 1 [:fn [[:string :nil [:or :boolean :nil]] [:tuple :string [:or :nil [:vec :string]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-pred-key" ["p" "ren" "qmark"] [1 :let "h" [2 :any "no-axiom nth"] [3 :if [4 :call "vs.analyzer/ty-pred-head?" [5 :var "h"]] [6 :let "arith" [7 :any "no-axiom ="] [8 :let "pieces" [9 :loop [["i" [10 :const 1]] ["acc" [11 :any "vector-items"]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :any "conj-receiver"]] [17 :var "acc"]]] [18 :any "vector-items"]]] [19 :any "vector-items"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-pred-key" ["p" "ren" "qmark"] [1 :let "h" [2 :any "dom nth"] [3 :if [4 :call "vs.analyzer/ty-pred-head?" [5 :var "h"]] [6 :let "arith" [7 :any "no-axiom ="] [8 :let "pieces" [9 :loop [["i" [10 :const 1]] ["acc" [11 :op "vector" ["any"] [12 :var "h"]]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :any "conj-receiver"]] [18 :var "acc"]]] [19 :any "vector-items"]]] [20 :any "vector-items"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

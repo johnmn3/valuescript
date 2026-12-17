@@ -7,8 +7,8 @@ leaf fn 0 "vs.jit.wasm-builder/i32-eqz"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-call"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-eq-emit-finish" ["mb" "negate" "raw?"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-eq-emit-finish" ["mb" "negate" "raw?"] [1 :let "_" [2 :if [3 :var "negate"] [4 :call "vs.jit.wasm-builder/i32-eqz" [5 :var "mb"]] [6 :const nil]] [7 :if [8 :any "no-axiom not"] [9 :call "vs.jit.wasm-builder/wasm-buffer-call" [10 :var "mb"] [11 :call "vs.jit-wasm/boxbool-fi" [12 :var "mb"]]] [13 :const nil]]]]
+cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

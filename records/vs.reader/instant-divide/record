@@ -9,8 +9,8 @@ inline vs.reader/instant-unsigned-divide
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul :long t1 t2] [:Arith :sub :long t0 t3] [:Arith :sub :long t1 t4] [:Arith :sub t0 t2 t5] [:Join :long t4 t6] [:Join t3 t0 :long] [:Join t6 :long :long]] [:fn [[t0 t1] :long]]]
 typed 0 long,long>long fn$t0
 typed 1 double,double>long fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.reader/instant-divide" ["a" "b"] [1 :let "t" [2 :call "vs.reader/instant-unsigned-divide" [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom -"] [6 :var "a"]] [7 :var "b"]] [8 :let "q" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom -"] [12 :var "t"]] [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "q"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

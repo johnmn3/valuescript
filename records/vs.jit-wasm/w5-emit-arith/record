@@ -13,8 +13,8 @@ leaf fn 6 "vs.jit.wasm-builder/f64-add"
 leaf fn 7 "vs.jit.wasm-builder/f64-sub"
 leaf fn 8 "vs.jit.wasm-builder/f64-mul"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-add"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-emit-arith" ["mb" "mt" "name"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :call "vs.jit.wasm-builder/i32-add" [6 :var "mb"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit.wasm-builder/i32-sub" [10 :var "mb"]] [11 :call "vs.jit.wasm-builder/i32-mul" [12 :var "mb"]]]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.wasm-builder/f64-add" [16 :var "mb"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/f64-sub" [20 :var "mb"]] [21 :call "vs.jit.wasm-builder/f64-mul" [22 :var "mb"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

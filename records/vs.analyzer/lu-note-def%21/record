@@ -25,8 +25,8 @@ inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-add-fresh!
 inline vs.analyzer/lu-fresh-name?
 type 1 [:all [t0 t1] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/lu-note-def!" ["qualified" "init" "ns" "scope"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/lu-note-def!" ["qualified" "init" "ns" "scope"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom form-list?"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :call "vs.analyzer/fn-form?" [9 :var "init"]] [10 :if [11 :var "and__1"] [12 :let "and__2" [13 :call "vs.analyzer/lu-fn-fresh?" [14 :var "init"] [15 :var "qualified"] [16 :var "ns"] [17 :var "scope"]] [18 :if [19 :var "and__2"] [20 :call "vs.analyzer/lu-tails-unshadowed?" [21 :var "init"] [22 :var "init"]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :call "vs.analyzer/lu-add-fresh!" [27 :var "qualified"]] [28 :if [29 :call "vs.analyzer/lu-fresh-name?" [30 :var "qualified"]] [31 :call "vs.analyzer/lu-add-fresh!" [32 :any "str of other than a text and a raw number"]] [33 :const nil]]] [34 :call "vs.analyzer/lu-note-noret!" [35 :var "qualified"] [36 :var "init"] [37 :var "ns"] [38 :var "scope"]]]]
+cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

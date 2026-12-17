@@ -16,8 +16,8 @@ leaf fn 9 "reset!"
 leaf fn 10 "vs.analyzer/f6-fwd-forms"
 leaf fn 11 "vs.analyzer/f6-fwd-chains"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f6-fwd-unprove!" ["q"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f6-fwd-unprove!" ["q"] [1 :let "_" [2 :let "cur" [3 :any "dom deref"] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "_'1" [10 :any "dom reset!"] [11 :const nil]]]]] [12 :let "_'2" [13 :let "forms" [14 :any "dom deref"] [15 :if [16 :any "no-axiom nil?"] [17 :const nil] [18 :let "n'1" [19 :any "no-axiom form-count"] [20 :let "_'3" [21 :any "dom reset!"] [22 :const nil]]]]] [23 :let "chains" [24 :any "dom deref"] [25 :if [26 :any "no-axiom nil?"] [27 :const nil] [28 :let "n'2" [29 :any "no-axiom form-count"] [30 :let "_'4" [31 :any "dom reset!"] [32 :const nil]]]]]]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

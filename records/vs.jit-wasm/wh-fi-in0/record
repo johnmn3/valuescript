@@ -5,7 +5,7 @@ span sha256:7c0342c9813fd6ca0ff18fed61e45ab9e155c4549d9176fe1e0a7f9335b2f649 21
 module fn fn.wasm sha256:79b13af18f5b90acef0913d2eaaffe94b54d3874d31f390f99b1380525f4b62e 337 kind=1
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/wh-fi-in0" [] [1 :const 6]]
 cost lp c.1 0
 cost lp b.1 0
@@ -15,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

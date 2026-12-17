@@ -6,8 +6,8 @@ module fn fn.wasm sha256:dec144a70f640788b87085f997fd46749cca3488d82dd8104f6d171
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-struct?" ["x"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :any "no-axiom not"] [4 :const :other]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-struct?" ["x"] [1 :if [2 :op "=" ["raw" "raw"] [3 :op "long" ["raw"] [4 :any "no-axiom type-byte"]] [5 :const 26]] [6 :any "no-axiom not"] [7 :const :false]]]
+cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

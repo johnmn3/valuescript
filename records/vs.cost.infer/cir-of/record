@@ -1,47 +1,13 @@
 vs-record 1
 name vs.cost.infer/cir-of
 source src/vs/cost/infer.vs
-span sha256:2b2319d4601e08338bcda0ee66cba514cd5c13cf4eea1dca97c15297be8c38dd 590
-module fn fn.wasm sha256:1187560000292a0870c62ebb873ec0cd645368020334b09a113d630f85369e57 1316 kind=1
-module clo-aebffa279ca657a0 clo-aebffa279ca657a0.wasm sha256:7380e3da3fc1e8a8b616a26fa510c4f903752a5f84fc1275fffc9ea08f82bc25 743 kind=1 cid=clo-aebffa279ca657a0 capc=1 argc=1
-module clo-387424096b3082db clo-387424096b3082db.wasm sha256:168eab71fbe676085bffa5b6365c164aa4017b06a470d668d5250b09c3cec502 663 kind=1 cid=clo-387424096b3082db capc=0 argc=2
-leaf fn 0 "nth"
-leaf fn 1 "\x02:vs.cost.infer/self-name"
-leaf fn 2 "\x02:vs.cost.infer/self-vec"
-leaf fn 3 "vs.cost.infer/vec-exit?"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "atom"
-leaf fn 6 "identity"
-leaf fn 7 "clo-aebffa279ca657a0"
-leaf fn 8 "vs.cost.infer/v-map"
-leaf fn 9 "clo-387424096b3082db"
-leaf fn 10 "count"
-leaf fn 11 "conj"
-leaf fn 12 "vs.core/rt-supersede"
-leaf fn 13 "vs.cost.infer/m-of"
-leaf fn 14 "vs.cost.infer/cir-walk"
-leaf fn 15 "\x02:defn"
-leaf fn 16 "vs.core/rt-vec-lit"
-leaf clo-aebffa279ca657a0 0 "nth"
-leaf clo-aebffa279ca657a0 1 "deref"
-leaf clo-aebffa279ca657a0 2 "\x02:vs.cost.infer/seen"
-leaf clo-aebffa279ca657a0 3 "vs.core/rt-kvmap-own"
-leaf clo-aebffa279ca657a0 4 "get"
-leaf clo-aebffa279ca657a0 5 "assoc"
-leaf clo-aebffa279ca657a0 6 "reset!"
-leaf clo-aebffa279ca657a0 7 "values-equal"
-leaf clo-aebffa279ca657a0 8 "'"
-leaf clo-aebffa279ca657a0 9 "str"
-leaf clo-387424096b3082db 0 "nth"
-leaf clo-387424096b3082db 1 "\x02:name"
-leaf clo-387424096b3082db 2 "\x02:type"
-leaf clo-387424096b3082db 3 "\x02:raw"
-leaf clo-387424096b3082db 4 "vs.core/rt-kvmap-own"
-inline vs.cost.infer/bind-name!
-inline vs.cost.infer/v-map2
+span sha256:a4206a12de316d4cbdf45964dc3610fde4acfcaf7a5078e287a0a5cc12ead4d3 190
+module fn fn.wasm sha256:10c766965a77263784a16e4bff189cb1ada1efd2621f17344afff39e31be2003 404 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "vs.cost.infer/cir-of-in"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple :long :keyword :nil [:tuple] :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/cir-of" ["core"] [1 :let "vec__0" [2 :var "core"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "q" [6 :any "no-axiom clojure.core/nth"] [7 :let "params" [8 :any "no-axiom clojure.core/nth"] [9 :let "body" [10 :any "no-axiom clojure.core/nth"] [11 :let "st" [12 :any "no-axiom atom"] [13 :let "pnames" [14 :call "vs.cost.infer/v-map" [15 :fn []] [16 :var "params"]] [17 :let "env" [18 :call "vs.cost.infer/m-of" [19 :call "vs.cost.infer/v-map2" [20 :fn []] [21 :var "params"] [22 :var "pnames"]]] [23 :let "vec__0'1" [24 :call "vs.cost.infer/cir-walk" [25 :var "st"] [26 :var "env"] [27 :var "body"] [28 :const 1] [29 :const :other]] [30 :let "cb" [31 :any "no-axiom clojure.core/nth"] [32 :let "_'1" [33 :any "no-axiom clojure.core/nth"] [34 :any "vector-items"]]]]]]]]]]]]]
-cost none :any 4
-layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/cir-of" ["core"] [1 :call "vs.cost.infer/cir-of-in" [2 :var "core"] [3 :op "vector" []] [4 :op "map" []]]]
+cost none :callee 1
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

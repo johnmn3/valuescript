@@ -17,8 +17,8 @@ leaf fn 10 "vs.analyzer/accumulator-2"
 leaf fn 11 "vs.analyzer/make-list"
 leaf fn 12 "vs.analyzer/reader-map"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/meta-tag-quoted" ["m"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom form-nth"] [10 :let "v" [11 :any "no-axiom form-nth"] [12 :recur [13 :any "no-axiom +"] [14 :call "vs.analyzer/reader-accum-push" [15 :call "vs.analyzer/reader-accum-push" [16 :var "acc"] [17 :var "k"]] [18 :if [19 :let "and__0" [20 :any "no-axiom reader-keyword?"] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :any "no-axiom ="] [25 :if [26 :var "and__1"] [27 :any "no-axiom reader-symbol?"] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :call "vs.analyzer/make-list" [31 :call "vs.analyzer/accumulator-2" [32 :call "vs.analyzer/reader-symbol" [33 :const :other]] [34 :var "v"]]] [35 :var "v"]]]]]] [36 :call "vs.analyzer/reader-map" [37 :var "acc"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

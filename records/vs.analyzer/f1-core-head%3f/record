@@ -24,8 +24,8 @@ inline vs.analyzer/f1-core-ns?
 inline vs.analyzer/f1-core-qnorm
 inline vs.analyzer/f1-local?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f1-core-head?" ["h" "nm" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom nil?"] [7 :let "and__0" [8 :any "no-axiom not"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :let "r" [17 :call "vs.analyzer-scope/nsc-resolve-refer" [18 :var "ns"] [19 :var "nm"]] [20 :if [21 :any "no-axiom nil?"] [22 :call "vs.analyzer-scope/nsc-core-referred?" [23 :var "ns"] [24 :var "nm"]] [25 :any "no-axiom ="]]] [26 :if [27 :var "and__2"] [28 :any "no-axiom nil?"] [29 :var "and__2"]]] [30 :var "and__1"]]] [31 :var "and__0"]]] [32 :call "vs.analyzer/f1-core-ns?" [33 :any "no-axiom reader-symbol-ns"] [34 :var "ns"]]] [35 :const :other]] [36 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f1-core-head?" ["h" "nm" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom nil?"] [7 :let "and__0" [8 :any "no-axiom not"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :let "r" [17 :call "vs.analyzer-scope/nsc-resolve-refer" [18 :var "ns"] [19 :var "nm"]] [20 :if [21 :any "no-axiom nil?"] [22 :call "vs.analyzer-scope/nsc-core-referred?" [23 :var "ns"] [24 :var "nm"]] [25 :any "no-axiom ="]]] [26 :if [27 :var "and__2"] [28 :any "no-axiom nil?"] [29 :var "and__2"]]] [30 :var "and__1"]]] [31 :var "and__0"]]] [32 :call "vs.analyzer/f1-core-ns?" [33 :any "no-axiom reader-symbol-ns"] [34 :var "ns"]]] [35 :const :false]] [36 :const :false]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

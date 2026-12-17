@@ -32,8 +32,8 @@ leaf fn 25 "vs.core/rt-drop-own"
 inline vs.analyzer/ty-exact?
 inline vs.analyzer/ty-in?
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-cycles!" [] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-cycles!" [] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.analyzer/ty-solve-plain!"] [5 :const nil]] [6 :let "ps" [7 :any "dom deref"] [8 :let "n" [9 :any "no-axiom -"] [10 :if [11 :any "no-axiom ="] [12 :const :false] [13 :if [14 :call "vs.analyzer/ty-cyc-fed?" [15 :var "ps"]] [16 :let "cl" [17 :call "vs.analyzer/ty-cyc-closed-set" [18 :var "ps"]] [19 :let "closed" [20 :any "dom nth"] [21 :let "lu__retf79171081_0" [22 :if [23 :any "no-axiom ="] [24 :const :false] [25 :let "ins" [26 :any "dom nth"] [27 :let "mk" [28 :any "dom nth"] [29 :let "in-cl" [30 :loop [["i" [31 :const 0]] ["m" [32 :op "map" []]]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"] [37 :any "no-axiom assoc"]] [38 :var "m"]]] [39 :let "edges" [40 :loop [["i'1" [41 :const 0]] ["e" [42 :op "map" []]]] [43 :if [44 :any "no-axiom <"] [45 :let "k" [46 :any "dom nth"] [47 :let "ms" [48 :call "vs.analyzer/ty-cyc-makers" [49 :any "dom get"] [50 :var "mk"]] [51 :recur [52 :any "no-axiom +"] [53 :any "no-axiom assoc"]]]] [54 :var "e"]]] [55 :let "groups0" [56 :call "vs.analyzer/ty-sccs" [57 :var "closed"] [58 :var "edges"]] [59 :let "groups" [60 :if [61 :call "vs.analyzer/ty-exact?"] [62 :var "groups0"] [63 :call "vs.analyzer/ty-cyc-ordered" [64 :var "closed"] [65 :var "groups0"]]] [66 :loop [["gi" [67 :const 0]] ["any" [68 :const :false]]] [69 :if [70 :any "no-axiom <"] [71 :let "grp" [72 :any "dom nth"] [73 :if [74 :if [75 :any "no-axiom ="] [76 :any "no-axiom not"] [77 :const :false]] [78 :recur [79 :any "no-axiom +"] [80 :var "any"]] [81 :if [82 :call "vs.analyzer/ty-cyc-try!" [83 :var "ps"] [84 :var "grp"] [85 :var "mk"]] [86 :let "_'1" [87 :call "vs.analyzer/ty-solve-plain!"] [88 :recur [89 :any "no-axiom +"] [90 :const :true]]] [91 :recur [92 :any "no-axiom +"] [93 :var "any"]]]]] [94 :var "any"]]]]]]]]]] [95 :let "_'2" [96 :any "no-axiom vs.core/rt-drop-own"] [97 :var "lu__retf79171081_0"]]]]] [98 :const :false]]]]]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

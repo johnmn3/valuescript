@@ -23,8 +23,8 @@ inline vs.cost.infer/none!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :quot t0 t0 t2] [:Arith :quot t1 t0 t3] [:Arith :rem t0 t1 t4]] [:fn [[t0 t1] [:tuple t2 t3]]]]
 typed 0 long,long>any fn$t0
 typed 1 double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/rat" ["n" "d"] [1 :let "g" [2 :call "vs.cost.infer/gcd" [3 :var "n"] [4 :var "d"]] [5 :let "n'1" [6 :op "quot" ["raw" "raw"] [7 :var "n"] [8 :var "g"]] [9 :let "d'1" [10 :op "quot" ["raw" "raw"] [11 :var "d"] [12 :var "g"]] [13 :if [14 :let "or__0" [15 :op ">" ["raw" "raw"] [16 :var "n'1"] [17 :any "op var"]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :op ">" ["raw" "raw"] [22 :var "d'1"] [23 :any "op var"]]]] [24 :call "vs.cost.infer/none!" [25 :const :other] [26 :const 1]] [27 :any "vector-items"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/rat" ["n" "d"] [1 :let "g" [2 :call "vs.cost.infer/gcd" [3 :var "n"] [4 :var "d"]] [5 :let "n'1" [6 :op "quot" ["raw" "raw"] [7 :var "n"] [8 :var "g"]] [9 :let "d'1" [10 :op "quot" ["raw" "raw"] [11 :var "d"] [12 :var "g"]] [13 :if [14 :let "or__0" [15 :op ">" ["raw" "raw"] [16 :var "n'1"] [17 :any "op var"]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :op ">" ["raw" "raw"] [22 :var "d'1"] [23 :any "op var"]]]] [24 :call "vs.cost.infer/none!" [25 :const :kw] [26 :const 1]] [27 :op "vector" ["raw" "raw"] [28 :var "n'1"] [29 :var "d'1"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

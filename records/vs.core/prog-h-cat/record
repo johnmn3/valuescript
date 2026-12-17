@@ -1,19 +1,12 @@
 vs-record 1
 name vs.core/prog-h-cat
 source src/vs/core.vs
-span sha256:0b4e68b738d0ce29522da5d2d6d84f4c1bd3a337f756b7512480ceb0b3eb18b5 293
-module fn fn.wasm sha256:4db34673631b6aff4dfa965928690957b0242a9eebddda792a00b4a75ec11fe8 865 kind=1
-leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "vs.core/rt-items"
-leaf fn 2 "vs.core/rt-lix"
-leaf fn 3 "vs.core/rt-seqkind"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-seqn"
-leaf fn 6 "vs.core/rt-seqat"
-leaf fn 7 "vs.core/rt-accpush"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-cat" ["out" "c"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :var "out"] [4 :let "it" [5 :any "no-axiom vs.core/rt-lix"] [6 :let "k" [7 :any "no-axiom vs.core/rt-seqkind"] [8 :let "m" [9 :if [10 :any "no-axiom ="] [11 :const 0] [12 :any "no-axiom vs.core/rt-seqn"]] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :any "op do"] [18 :var "out"]]]]]]]]
-cost none :any 2
-layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+span sha256:378f32c9e4588b4948916bac8f550bf32b372eb7738770ed4aab98abea4404a7 964
+module fn fn.wasm sha256:ca1b227e8573b22b0d2b59d7a92b25be867960c74ffb2cbde9feae7afafe4de4 351 kind=1
+leaf fn 0 "vs.core/rt-acc-cat"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-acc-cat"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-cat" ["out" "c"] [1 :any "no-axiom vs.core/rt-acc-cat"]]
+cost none :any 1
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

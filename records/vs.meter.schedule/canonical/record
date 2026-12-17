@@ -66,8 +66,8 @@ leaf clo-80e886f75eff4e62 0 "vs.meter.schedule/canonical"
 leaf clo-80e886f75eff4e62 1 "conj"
 inline vs.meter.schedule/join-sp
 type 1 [:fn [[[:or :nil :string]] :string]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.meter.schedule/canonical" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom true?"] [6 :const :other] [7 :if [8 :any "no-axiom false?"] [9 :const :other] [10 :if [11 :any "no-axiom keyword?"] [12 :call "vs.meter.schedule/canon-word" [13 :any "no-axiom str"]] [14 :if [15 :any "no-axiom string?"] [16 :any "no-axiom str"] [17 :if [18 :any "no-axiom vs.core/num-integer?"] [19 :any "no-axiom str"] [20 :if [21 :any "no-axiom number?"] [22 :any "op throw"] [23 :if [24 :any "no-axiom map?"] [25 :any "no-axiom str"] [26 :if [27 :any "no-axiom set?"] [28 :any "no-axiom str"] [29 :if [30 :any "no-axiom vector?"] [31 :any "no-axiom str"] [32 :any "op throw"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.cost.infer/dom-kinds
+source src/vs/cost/infer.vs
+span sha256:1bf43145707510bf5e6075a0468ee1bd7d2a340f1b32c4bcfaed4db18f3a4121 112
+module value value.wasm sha256:48cafb913478edb2bf130774ea994b944b4571a74a4fbb357f21e4031d4aebd7 469 kind=2
+leaf value 0 "map"
+leaf value 1 "vector"
+leaf value 2 "record"
+leaf value 3 "text"
+leaf value 4 "list"
+leaf value 5 "longs"
+leaf value 6 "atom/map"
+leaf value 7 "atom/vector"
+leaf value 8 "atom/record"
+type 1 [:tuple :string :string :string :string :string :string :string :string :string]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/dom-kinds" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

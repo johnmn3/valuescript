@@ -36,8 +36,8 @@ leaf clo-efd45f3565a4448b 2 "values-equal"
 leaf clo-efd45f3565a4448b 3 "conj"
 inline vs.analyzer/ty-set-preds!
 type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-resolve-calls-all!" ["mono"] [1 :loop [["guard" [2 :const 0]]] [3 :let "ps" [4 :call "vs.analyzer/ty-pend"] [5 :let "calls" [6 :any "no-axiom reduce"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom <"] [11 :const :other]] [12 :any "op do"] [13 :const nil]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-resolve-calls-all!" ["mono"] [1 :loop [["guard" [2 :const 0]]] [3 :let "ps" [4 :call "vs.analyzer/ty-pend"] [5 :let "calls" [6 :any "no-axiom reduce"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom <"] [11 :const :false]] [12 :let "_" [13 :call "vs.analyzer/ty-set-preds!" [14 :any "no-axiom reduce"]] [15 :let "_'1" [16 :let "_'2" [17 :loop [["doseq__0" [18 :let "doseq-c__0" [19 :var "calls"] [20 :if [21 :any "no-axiom vs.core/rt-kvec?"] [22 :if [23 :any "no-axiom clojure.core/<"] [24 :var "doseq-c__0"] [25 :const nil]] [26 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [27 :if [28 :any "no-axiom vs.core/rt-kvec?"] [29 :const 0] [30 :const -1]]] ["doseq-n__0" [31 :if [32 :any "no-axiom clojure.core/<"] [33 :const 0] [34 :any "no-axiom clojure.core/count"]]]] [35 :if [36 :var "doseq__0"] [37 :let "c" [38 :if [39 :any "no-axiom clojure.core/<"] [40 :any "no-axiom clojure.core/first"] [41 :any "no-axiom clojure.core/nth"]] [42 :let "_'3" [43 :call "vs.analyzer/ty-resolve-call!" [44 :var "mono"] [45 :var "c"]] [46 :recur [47 :if [48 :any "no-axiom clojure.core/<"] [49 :any "no-axiom clojure.core/next"] [50 :if [51 :any "no-axiom clojure.core/<"] [52 :var "doseq__0"] [53 :const nil]]] [54 :if [55 :any "no-axiom clojure.core/<"] [56 :const -1] [57 :any "no-axiom clojure.core/+"]] [58 :var "doseq-n__0"]]]] [59 :const nil]]] [60 :const nil]] [61 :recur [62 :any "no-axiom +"]]]] [63 :const nil]]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

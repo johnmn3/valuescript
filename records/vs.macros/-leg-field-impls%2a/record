@@ -5,8 +5,8 @@ span sha256:2844a079140eb351647a98c8cef504fcc71d57ea83f7802b27bd3826bf3f9264 84
 module fn fn.wasm sha256:b2b4e241c4a53034b6df85e3980e7d16d92bfc4118db6309359ce5b57be2f3a2 381 kind=1
 leaf fn 0 "vs.macros/-leg-field-impls-l"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-leg-field-impls*" ["names" "mut" "impls"] [1 :call "vs.macros/-leg-field-impls-l" [2 :var "names"] [3 :var "mut"] [4 :var "impls"] [5 :const nil]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

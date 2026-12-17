@@ -10,8 +10,8 @@ leaf fn 3 "form-count"
 leaf fn 4 "js-nth"
 leaf fn 5 "values-equal"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-struct-impls-get" ["qn"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom form-nth"] [16 :recur [17 :any "no-axiom -"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-struct-impls-get" ["qn"] [1 :let "cur" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom form-nth"] [16 :recur [17 :any "no-axiom -"]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

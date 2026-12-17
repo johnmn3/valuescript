@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.infer/s-find
+source src/vs/cost/infer.vs
+span sha256:3902c422d8281b51d27e503204247ea5d71a64c93daef8b098e805f0aa757894 176
+module fn fn.wasm sha256:10ee9794c96ba1607c2cf8c668bbb7d01a7c5e11473543668d69909be1aeb394 781 kind=1
+leaf fn 0 "count"
+leaf fn 1 "subs"
+leaf fn 2 "values-equal"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[:string t0] [:or :long :nil]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/s-find" ["s" "p"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "m" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom >"] [9 :const nil] [10 :if [11 :any "no-axiom ="] [12 :var "i"] [13 :recur [14 :any "no-axiom inc"]]]]]]]]
+cost none :any 2
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

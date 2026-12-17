@@ -10,8 +10,8 @@ leaf fn 3 "values-equal"
 leaf fn 4 "slot"
 inline vs.jit-wasm/ir-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w9-sole-param-slot" ["f"] [1 :let "ps" [2 :call "vs.jit-wasm/ir-get" [3 :var "f"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit-wasm/ir-get" [8 :call "vs.jit-wasm/ir-nth" [9 :var "ps"] [10 :const 0]] [11 :const :other]] [12 :const -1]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

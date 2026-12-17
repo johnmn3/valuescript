@@ -12,8 +12,8 @@ leaf fn 5 "vs.ir/reader-accum-push"
 leaf fn 6 "vs.reader/form-list-of"
 inline vs.ir/ir-refs-vec
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.reader/form-list-of"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.ir/emit-catches-raw" ["catches" "emittedBodies"] [1 :if [2 :var "catches"] [3 :if [4 :any "no-axiom >"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :call "vs.ir/reader-accum-new"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.ir/reader-accum-push" [13 :var "acc"] [14 :call "vs.ir/ir-catch-create" [15 :any "op interop-prop"] [16 :any "no-axiom form-nth"]]]] [17 :call "vs.ir/ir-refs-vec" [18 :var "acc"]]]] [19 :const nil]] [20 :const nil]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

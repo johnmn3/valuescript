@@ -26,8 +26,8 @@ leaf fn 19 "js/kr.runtime_deref"
 inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-call0"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-future-deref" ["vf"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "st" [8 :any "no-axiom vs.core/prog-h-vfuture-status"] [9 :if [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom ="] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :any "no-axiom ="]]]]] [21 :any "no-axiom vs.core/prog-h-vfuture-read"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :any "op do"]]]] [26 :any "no-axiom vs.core/prog-h-vfuture-deref-slot"]]] [27 :if [28 :any "no-axiom vs.core/prog-h-future-failed?"] [29 :any "no-axiom vs.core/prog-h-delay-force"] [30 :any "op call"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-future-deref" ["vf"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "st" [8 :any "no-axiom vs.core/prog-h-vfuture-status"] [9 :if [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom ="] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :any "no-axiom ="]]]]] [21 :any "no-axiom vs.core/prog-h-vfuture-read"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :let "_" [26 :any "no-axiom vs.core/prog-h-vfuture-force"] [27 :any "no-axiom vs.core/prog-h-vfuture-read"]]]]] [28 :any "no-axiom vs.core/prog-h-vfuture-deref-slot"]]] [29 :if [30 :any "no-axiom vs.core/prog-h-future-failed?"] [31 :any "no-axiom vs.core/prog-h-delay-force"] [32 :any "op call"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

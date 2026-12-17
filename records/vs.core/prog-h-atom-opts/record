@@ -47,8 +47,8 @@ inline vs.core/prog-h-sr-kvmap
 inline vs.core/prog-h-sr-nokv
 inline vs.core/prog-h-state-validate
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-atom-opts" ["x" "v"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-atom-opts" ["x" "v"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "_" [4 :if [5 :any "no-axiom vs.core/prog--even?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :any "no-axiom vs.core/prog-h-sr-nokv"]] [8 :let "opts" [9 :any "no-axiom vs.core/prog-h-sr-kvmap"] [10 :let "m" [11 :any "no-axiom vs.core/-c2-get3"] [12 :let "vf" [13 :any "no-axiom vs.core/-c2-get3"] [14 :let "_'1" [15 :if [16 :if [17 :any "no-axiom vs.core/rt-truthy?"] [18 :if [19 :op "rt-map?" ["any"] [20 :var "m"]] [21 :any "no-axiom vs.core/rt-set?"] [22 :const :true]] [23 :const :false]] [24 :any "op throw"] [25 :any "no-axiom vs.core/rt-nil"]] [26 :let "a" [27 :any "no-axiom vs.core/rt-atom-new"] [28 :let "_'2" [29 :if [30 :if [31 :any "no-axiom vs.core/rt-truthy?"] [32 :const :true] [33 :any "no-axiom vs.core/rt-truthy?"]] [34 :let "_'3" [35 :any "no-axiom vs.core/rt-atom-meta-set!"] [36 :any "no-axiom vs.core/prog-h-state-validate"]] [37 :var "a"]] [38 :var "a"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

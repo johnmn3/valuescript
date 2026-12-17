@@ -25,8 +25,8 @@ leaf fn 18 "vs.macros/f6-cap-defn"
 leaf fn 19 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f6-pa-cap!" ["rf" "ns"] [1 :let "capname" [2 :any "no-axiom str"] [3 :let "seen" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/reader-accum-new"]] [8 :any "no-axiom deref"]] [9 :let "has" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :recur [18 :any "no-axiom +"]]] [19 :const :other]]] [20 :if [21 :var "has"] [22 :const nil] [23 :any "op do"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f6-pa-cap!" ["rf" "ns"] [1 :let "capname" [2 :any "no-axiom str"] [3 :let "seen" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/reader-accum-new"]] [8 :any "dom deref"]] [9 :let "has" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "no-axiom ="] [16 :const :true] [17 :recur [18 :any "no-axiom +"]]] [19 :const :false]]] [20 :if [21 :var "has"] [22 :const nil] [23 :let "_" [24 :any "dom reset!"] [25 :let "_'1" [26 :let "cur" [27 :any "dom deref"] [28 :let "a" [29 :if [30 :any "no-axiom nil?"] [31 :call "vs.analyzer/reader-accum-push" [32 :call "vs.analyzer/reader-accum-new"] [33 :call "vs.analyzer/reader-symbol" [34 :const :other]]] [35 :call "vs.analyzer/f1-acc-from" [36 :var "cur"] [37 :const 0] [38 :any "no-axiom form-count"]]] [39 :any "dom reset!"]]] [40 :const nil]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

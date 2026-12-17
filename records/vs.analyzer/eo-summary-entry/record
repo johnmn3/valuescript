@@ -44,8 +44,8 @@ inline vs.analyzer/eo-label-bit
 inline vs.analyzer/eo-label-name
 inline vs.analyzer/eo-set-items
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t2] [:Get t0 [:key :arity] t1] [:Get t0 [:key :effect] t3] [:Get t0 [:key :own] t7] [:Get t0 [:key :rest] t9] [:Get t3 [:key :cells] t4] [:Get t3 [:key :labels] t5] [:Get t3 [:key :latent] t6] [:Get t7 [:key :params] t2] [:Get t7 [:key :result] t8] [:Seqable t2 t10] [:Seqable t8 :string]] [:fn [[t0] [:tuple :nil t1 :boolean :long [:any :loop-widen] :long [:vec :long] :string]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-summary-entry" ["s"] [1 :let "eff" [2 :any "no-axiom get"] [3 :let "own" [4 :any "no-axiom get"] [5 :let "ls" [6 :any "no-axiom get"] [7 :let "cv" [8 :call "vs.analyzer/eo-set-items" [9 :any "no-axiom get"]] [10 :let "lv" [11 :any "no-axiom get"] [12 :let "ps" [13 :any "no-axiom get"] [14 :any "vector-items"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-summary-entry" ["s"] [1 :let "eff" [2 :any "dom get"] [3 :let "own" [4 :any "dom get"] [5 :let "ls" [6 :any "dom get"] [7 :let "cv" [8 :call "vs.analyzer/eo-set-items" [9 :any "dom get"]] [10 :let "lv" [11 :any "dom get"] [12 :let "ps" [13 :any "dom get"] [14 :any "vector-items"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

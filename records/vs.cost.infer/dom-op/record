@@ -1,0 +1,46 @@
+vs-record 1
+name vs.cost.infer/dom-op
+source src/vs/cost/infer.vs
+span sha256:13a94881b2aa1195a812e8c2a9c2d3375fd05ccdeb1bdd8b9e02bce1c448a68d 1253
+module fn fn.wasm sha256:fb65bf5fb4bfbe52ea792ac1bf50b154017ebdb47c21fde40f1343c50b9ae4f4 3366 kind=1
+leaf fn 0 "count"
+leaf fn 1 "vs.cost.infer/dom-fns"
+leaf fn 2 "lookup-value"
+leaf fn 3 "get"
+leaf fn 4 "values-not-equal"
+leaf fn 5 "values-equal"
+leaf fn 6 "nth"
+leaf fn 7 "\x02:lit"
+leaf fn 8 "first"
+leaf fn 9 "kw"
+leaf fn 10 "second"
+leaf fn 11 "vs.core/num-integer?"
+leaf fn 12 "less-or-equal"
+leaf fn 13 "map"
+leaf fn 14 "get-map"
+leaf fn 15 "record"
+leaf fn 16 "get-record"
+leaf fn 17 "vs.cost.infer/int-key?"
+leaf fn 18 "vector"
+leaf fn 19 "nth-vector"
+leaf fn 20 "text"
+leaf fn 21 "nth-text"
+leaf fn 22 "deref"
+leaf fn 23 "atom/"
+leaf fn 24 "subs"
+leaf fn 25 "deref-atom"
+leaf fn 26 "reset!"
+leaf fn 27 "reset-atom"
+leaf fn 28 "aget"
+leaf fn 29 "longs"
+leaf fn 30 "aget-longs"
+leaf fn 31 "aset"
+leaf fn 32 "aset-longs"
+inline vs.cost.infer/kw-lit?
+inline vs.cost.infer/s-starts?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t3 t5] [:Seqable t4 t3] [:Seqable t5 t6]] [:fn [[t0 :string t1 t2] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/dom-op" ["f" "kd" "kv" "xs"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom not="]]] [8 :const nil] [9 :if [10 :any "no-axiom ="] [11 :if [12 :call "vs.cost.infer/kw-lit?" [13 :any "dom nth"]] [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :if [18 :any "no-axiom ="] [19 :const :other] [20 :const nil]]] [21 :if [22 :let "and__0" [23 :any "no-axiom ="] [24 :if [25 :var "and__0"] [26 :call "vs.cost.infer/int-key?" [27 :any "dom nth"]] [28 :var "and__0"]]] [29 :const :other] [30 :const nil]]] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom ="] [35 :const :other] [36 :if [37 :any "no-axiom ="] [38 :const :other] [39 :const nil]]] [40 :if [41 :any "no-axiom ="] [42 :if [43 :call "vs.cost.infer/s-starts?" [44 :var "kd"] [45 :const :other]] [46 :const :other] [47 :const nil]] [48 :if [49 :any "no-axiom ="] [50 :if [51 :let "and__0'1" [52 :call "vs.cost.infer/s-starts?" [53 :var "kd"] [54 :const :other]] [55 :if [56 :var "and__0'1"] [57 :any "no-axiom ="] [58 :var "and__0'1"]]] [59 :const :other] [60 :const nil]] [61 :if [62 :any "no-axiom ="] [63 :if [64 :any "no-axiom ="] [65 :const :other] [66 :const nil]] [67 :if [68 :any "no-axiom ="] [69 :if [70 :any "no-axiom ="] [71 :const :other] [72 :const nil]] [73 :const nil]]]]]]]]]
+cost none :any 3
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

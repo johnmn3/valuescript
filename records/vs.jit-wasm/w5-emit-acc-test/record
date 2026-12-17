@@ -15,8 +15,8 @@ leaf fn 8 "vs.jit.wasm-builder/i32-load"
 leaf fn 9 "vs.jit.wasm-builder/i32-eq"
 leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-acc-test" ["mb" "lw"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-emit-acc-test" ["mb" "lw"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "lw"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-const-int" [7 :var "mb"] [8 :const 65536]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/i32-lt-u" [11 :var "mb"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/if-result-i32" [14 :var "mb"]] [15 :let "_'4" [16 :call "vs.jit.wasm-builder/i32-const" [17 :var "mb"] [18 :const 0]] [19 :let "_'5" [20 :call "vs.jit.wasm-builder/wasm-buffer-else" [21 :var "mb"]] [22 :let "_'6" [23 :call "vs.jit.wasm-builder/local-get" [24 :var "mb"] [25 :var "lw"]] [26 :let "_'7" [27 :call "vs.jit.wasm-builder/memory-size" [28 :var "mb"]] [29 :let "_'8" [30 :call "vs.jit.wasm-builder/i32-const-int" [31 :var "mb"] [32 :const 65536]] [33 :let "_'9" [34 :call "vs.jit.wasm-builder/i32-mul" [35 :var "mb"]] [36 :let "_'10" [37 :call "vs.jit.wasm-builder/i32-lt-u" [38 :var "mb"]] [39 :let "_'11" [40 :call "vs.jit.wasm-builder/if-result-i32" [41 :var "mb"]] [42 :let "_'12" [43 :call "vs.jit.wasm-builder/local-get" [44 :var "mb"] [45 :var "lw"]] [46 :let "_'13" [47 :call "vs.jit.wasm-builder/i32-load" [48 :var "mb"] [49 :const 2] [50 :const 0]] [51 :let "_'14" [52 :call "vs.jit.wasm-builder/i32-const-int" [53 :var "mb"] [54 :const 1111704385]] [55 :let "_'15" [56 :call "vs.jit.wasm-builder/i32-eq" [57 :var "mb"]] [58 :let "_'16" [59 :call "vs.jit.wasm-builder/wasm-buffer-else" [60 :var "mb"]] [61 :let "_'17" [62 :call "vs.jit.wasm-builder/i32-const" [63 :var "mb"] [64 :const 0]] [65 :let "_'18" [66 :call "vs.jit.wasm-builder/wasm-buffer-end" [67 :var "mb"]] [68 :call "vs.jit.wasm-builder/wasm-buffer-end" [69 :var "mb"]]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

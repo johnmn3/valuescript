@@ -13,6 +13,7 @@ str
 vs.core/prog-h-throwable
 vs.core/rt-kvmap-own
 vs.cost.infer/add
+vs.cost.infer/arms
 vs.cost.infer/axiom
 vs.cost.infer/callee
 vs.cost.infer/conj-at

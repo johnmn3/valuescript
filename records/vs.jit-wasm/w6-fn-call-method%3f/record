@@ -21,8 +21,8 @@ inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w6-call-pure?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w6-fn-call-method?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :let "argc" [4 :call "vs.jit-wasm/interop-argc" [5 :var "node"]] [6 :let "nm" [7 :call "vs.jit-wasm/-u5-strget" [8 :call "vs.jit-wasm/ir-get" [9 :var "node"] [10 :const :other]]] [11 :if [12 :any "no-axiom nil?"] [13 :const :other] [14 :if [15 :any "no-axiom ="] [16 :if [17 :any "no-axiom >="] [18 :if [19 :any "no-axiom <="] [20 :if [21 :call "vs.jit-wasm/w6-call-pure?" [22 :call "vs.jit-wasm/interop-arg" [23 :var "node"] [24 :const 0]]] [25 :const :other] [26 :call "vs.jit-wasm/w6-call-pure?" [27 :call "vs.jit-wasm/ir-interop-target" [28 :var "node"]]]] [29 :const :other]] [30 :const :other]] [31 :const :other]]]]] [32 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w6-fn-call-method?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :let "argc" [4 :call "vs.jit-wasm/interop-argc" [5 :var "node"]] [6 :let "nm" [7 :call "vs.jit-wasm/-u5-strget" [8 :call "vs.jit-wasm/ir-get" [9 :var "node"] [10 :const :other]]] [11 :if [12 :any "no-axiom nil?"] [13 :const :false] [14 :if [15 :any "no-axiom ="] [16 :if [17 :any "no-axiom >="] [18 :if [19 :any "no-axiom <="] [20 :if [21 :call "vs.jit-wasm/w6-call-pure?" [22 :call "vs.jit-wasm/interop-arg" [23 :var "node"] [24 :const 0]]] [25 :const :true] [26 :call "vs.jit-wasm/w6-call-pure?" [27 :call "vs.jit-wasm/ir-interop-target" [28 :var "node"]]]] [29 :const :false]] [30 :const :false]] [31 :const :false]]]]] [32 :const :false]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

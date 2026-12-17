@@ -1,0 +1,24 @@
+scoreboard: perfc.num-rows (test/perf/scoreboard/num_rows.clj) · 2026-12-16 10:19 PM ET
+  machine: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 cores · 16473152 kB · load 0.44 1.61 2.12 → 1.13 1.42 1.93
+  tree: eaf7aa5b30f6 · builder a0388bd686e1352b (the tree's shipped pair) · openjdk version "21.0.13.1" 2026-11-17
+  VS:  out/vs 5dd936568a15ede0 · pin.unpacked c7a9a3672c78 · /home/user/un-main/bin/vs run test/perf/scoreboard/num_rows.clj 100000 × 3 · load 1.67 1.68 2.10 → 1.06 1.41 1.93 · after one untimed run at n 1000 · the environment sets none of VS's switches
+  JVM: (cd /tmp/tmp.zJuX7IEHgW, deps.edn {}) clojure -M -i /home/user/un-main/test/perf/scoreboard/num_rows.clj -e (perfc.num-rows/-main "1000000") × 3 · load 1.06 1.41 1.93 → 1.13 1.42 1.93 · after one untimed run at n 1000
+row               VS ns [lo–hi]                     ÷JVM      JVM ns [lo–hi]              answers
+add-exact         539.0 [535.1–547.2]               ×1616.0   0.334 [0.329–0.334]         agree
+div-ratio         431.0 [430.2–436.3]               ×22.1     19.5 [15.2–19.9]            agree
+dbl-boxed         34.4 [33.5–34.7]                  ×7.7      4.5 [4.2–4.6]               agree
+add-boxed         37.3 [37.2–38.5]                  ×4.1      9.1 [8.9–9.7]               agree
+eq-boxed          36.9 [36.8–36.9]                  ×3.5      10.4 [10.3–11.1]            agree
+mul-unchecked     0.101 [0.101–0.102]               ×3.3      0.031 [0.031–0.031]         agree
+eq-long           0.288 [0.286–0.296]               ×1.1      0.252 [0.232–0.292]         agree
+quot-long         2.6 [2.6–2.6]                     ×0.981    2.6 [2.6–2.6]               agree
+dbl-math          4.4 [4.4–4.4]                     ×0.980    4.5 [4.4–4.5]               agree
+bits-64           0.537 [0.537–0.538]               ×0.972    0.553 [0.549–0.589]         agree
+long->double      0.518 [0.518–0.518]               ×0.936    0.553 [0.537–0.557]         agree
+double->long      1.1 [1.1–1.1]                     ×0.525    2.1 [2.1–2.1]               agree
+eqeq-mixed        0.289 [0.287–0.296]               ×0.273    1.1 [1.1–1.1]               agree
+mul-long          0.198 [0.196–0.198]               ×0.194    1.0 [1.0–1.0]               agree
+rem-mod           1.1 [1.1–1.1]                     ×0.126    8.5 [8.3–9.4]               agree
+add-unchecked     0.004 [0.004–0.004]               ×0.015    0.277 [0.277–0.281]         agree
+add-long          0.005 [0.005–0.005]               ×0.009    0.537 [0.513–0.543]         agree
+scoreboard: GEOMEAN VS÷JVM ×1.1 · 17 rows · 3 processes a side · answers 17/17

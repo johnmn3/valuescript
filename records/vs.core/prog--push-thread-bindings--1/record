@@ -5,8 +5,8 @@ span sha256:af75d72a44575fb8e3f645e80f7b1d0d64fb123a4b064076f1cdd934f5f10b0f 57
 module fn fn.wasm sha256:bb3c60ea3992147935a935fb6640df9f98f588f947926407eac56c1468bfcb6b 351 kind=1
 leaf fn 0 "vs.core/rt-bind-push"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-bind-push"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--push-thread-bindings--1" ["m"] [1 :any "no-axiom vs.core/rt-bind-push"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

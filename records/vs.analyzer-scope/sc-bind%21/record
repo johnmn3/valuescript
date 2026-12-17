@@ -14,8 +14,8 @@ leaf fn 7 "vs.analyzer-scope/-map-put"
 inline vs.analyzer-scope/-sbind-new
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/sc-bind!" ["s" "name" "type" "rest"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :let "slot" [5 :call "vs.analyzer-scope/frame-slot-int" [6 :var "a"] [7 :const 1]] [8 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer-scope/sc-bind!" ["s" "name" "type" "rest"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :let "slot" [5 :call "vs.analyzer-scope/frame-slot-int" [6 :var "a"] [7 :const 1]] [8 :let "_" [9 :call "vs.analyzer-scope/frame-set-slot-offset" [10 :var "a"] [11 :const 4] [12 :call "vs.analyzer-scope/-map-put" [13 :call "vs.analyzer-scope/frame-slot-offset" [14 :var "a"] [15 :const 4]] [16 :var "name"] [17 :call "vs.analyzer-scope/-sbind-new" [18 :var "slot"] [19 :var "type"] [20 :var "rest"] [21 :const nil]] [22 :const 0]]] [23 :let "_'1" [24 :call "vs.analyzer-scope/frame-set-slot-int" [25 :var "a"] [26 :const 1] [27 :any "no-axiom +"]] [28 :var "slot"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

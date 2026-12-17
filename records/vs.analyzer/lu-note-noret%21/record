@@ -22,8 +22,8 @@ leaf fn 15 "vs.analyzer/lu-arity-notes!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-noret-push!
 type 1 [:all [t0 t1] [] [:fn [[:string :nil [:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/lu-note-noret!" ["q" "init" "ns" "scope"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/lu-note-noret!" ["q" "init" "ns" "scope"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/lu-noret-push!" [6 :any "str of other than a text and a raw number"]]] [7 :if [8 :let "and__0" [9 :any "no-axiom form-list?"] [10 :if [11 :var "and__0"] [12 :call "vs.analyzer/fn-form?" [13 :var "init"]] [14 :var "and__0"]]] [15 :let "n" [16 :any "no-axiom form-count"] [17 :let "i0" [18 :if [19 :let "and__0'1" [20 :any "no-axiom >"] [21 :if [22 :var "and__0'1"] [23 :any "no-axiom reader-symbol?"] [24 :var "and__0'1"]]] [25 :const 2] [26 :const 1]] [27 :let "_'1" [28 :any "dom reset!"] [29 :let "_'2" [30 :if [31 :any "no-axiom >="] [32 :const nil] [33 :if [34 :any "no-axiom form-vector?"] [35 :call "vs.analyzer/lu-arity-notes!" [36 :var "q"] [37 :any "no-axiom form-nth"] [38 :var "init"] [39 :any "no-axiom +"] [40 :var "ns"] [41 :var "scope"]] [42 :loop [["i" [43 :var "i0"]]] [44 :if [45 :any "no-axiom <"] [46 :let "a" [47 :any "no-axiom form-nth"] [48 :let "_'3" [49 :if [50 :let "and__0'2" [51 :any "no-axiom form-list?"] [52 :if [53 :var "and__0'2"] [54 :let "and__1" [55 :any "no-axiom >"] [56 :if [57 :var "and__1"] [58 :any "no-axiom form-vector?"] [59 :var "and__1"]]] [60 :var "and__0'2"]]] [61 :call "vs.analyzer/lu-arity-notes!" [62 :var "q"] [63 :any "no-axiom form-nth"] [64 :var "a"] [65 :const 1] [66 :var "ns"] [67 :var "scope"]] [68 :const nil]] [69 :recur [70 :any "no-axiom +"]]]] [71 :const nil]]]]] [72 :let "_'4" [73 :any "dom reset!"] [74 :const nil]]]]]] [75 :const nil]]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

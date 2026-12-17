@@ -1,0 +1,15 @@
+=
+count
+first
+get
+nil?
+nth
+second
+vs.cost.axioms/rows
+vs.cost.infer/in?
+vs.cost.infer/kind-of
+vs.cost.infer/preds
+vs.macros/case-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

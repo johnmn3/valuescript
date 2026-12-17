@@ -12,8 +12,8 @@ leaf fn 5 "vs.reader/meta-kw-true"
 leaf fn 6 "vs.reader/meta-tag"
 leaf fn 7 "vs.reader/__vs-attachMeta"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/__vs-attachMeta"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.reader/vs-read-meta" ["reader"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.reader/vs-read-meta" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :let "_'1" [5 :call "vs.reader/vs-skip-whitespace" [6 :var "reader"]] [7 :let "b" [8 :call "vs.reader/cursor-peek-byte" [9 :var "reader"]] [10 :let "meta" [11 :if [12 :any "no-axiom ="] [13 :call "vs.reader/vs-read-form" [14 :var "reader"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.reader/meta-kw-true" [18 :call "vs.reader/vs-read-form" [19 :var "reader"]]] [20 :call "vs.reader/meta-tag" [21 :call "vs.reader/vs-read-form" [22 :var "reader"]]]]] [23 :let "form" [24 :call "vs.reader/vs-read-form" [25 :var "reader"]] [26 :call "vs.reader/__vs-attachMeta" [27 :var "form"] [28 :var "meta"]]]]]]]]
+cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

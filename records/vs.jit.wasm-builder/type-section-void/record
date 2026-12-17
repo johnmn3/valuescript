@@ -10,8 +10,8 @@ leaf fn 3 "vs.core/rt-lng-bits"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/type-section-void" ["mb" "result-type"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/type-section-void" ["mb" "result-type"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 1]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :const 5]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/wasm-buffer-byte" [11 :var "mb"] [12 :const 1]] [13 :let "_'3" [14 :call "vs.jit.wasm-builder/wasm-buffer-byte" [15 :var "mb"] [16 :const 96]] [17 :let "_'4" [18 :call "vs.jit.wasm-builder/wasm-buffer-byte" [19 :var "mb"] [20 :const 0]] [21 :let "_'5" [22 :call "vs.jit.wasm-builder/wasm-buffer-byte" [23 :var "mb"] [24 :const 1]] [25 :let "_'6" [26 :call "vs.jit.wasm-builder/wasm-buffer-byte" [27 :var "mb"] [28 :var "result-type"]] [29 :const :kw]]]]]]]]]
+cost none :callee 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

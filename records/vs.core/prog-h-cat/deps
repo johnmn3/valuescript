@@ -1,11 +1,2 @@
-+
-<
-=
-vs.core/rt-accpush
-vs.core/rt-items
-vs.core/rt-lix
-vs.core/rt-nil?
-vs.core/rt-seqat
-vs.core/rt-seqkind
-vs.core/rt-seqn
+vs.core/rt-acc-cat
 vs.macros/defn-core

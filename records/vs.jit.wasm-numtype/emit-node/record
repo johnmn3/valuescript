@@ -14,8 +14,8 @@ leaf fn 7 "vs.jit.wasm-numtype/emit-if-typed"
 leaf fn 8 "\x02:unknown"
 inline vs.jit.wasm-numtype/node-tag
 type 1 [:all [t0] [] [:fn [[t0 :none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-numtype/emit-node" ["mb" "node" "env"] [1 :let "tag" [2 :call "vs.jit.wasm-numtype/node-tag" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit.wasm-numtype/emit-literal" [7 :var "mb"] [8 :var "node"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-numtype/emit-call-typed" [12 :var "mb"] [13 :var "node"] [14 :var "env"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit.wasm-numtype/emit-if-typed" [18 :var "mb"] [19 :var "node"] [20 :var "env"]] [21 :const :other]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-numtype/emit-node" ["mb" "node" "env"] [1 :let "tag" [2 :call "vs.jit.wasm-numtype/node-tag" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit.wasm-numtype/emit-literal" [7 :var "mb"] [8 :var "node"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-numtype/emit-call-typed" [12 :var "mb"] [13 :var "node"] [14 :var "env"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit.wasm-numtype/emit-if-typed" [18 :var "mb"] [19 :var "node"] [20 :var "env"]] [21 :const :kw]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

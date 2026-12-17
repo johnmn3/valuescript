@@ -5,8 +5,8 @@ span sha256:6b874d870713fbe080d490dc606ccc0d9705ca98e74c23f798bf00665adc9ef7 152
 module fn fn.wasm sha256:2f33d031714dae37c3a26907f10809a505ce7a23afefe1044323e0c7c90b8e83 737 kind=1
 leaf fn 0 "values-equal"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] t3 t2] [:Join t0 :nil t4] [:Join t0 t4 t3]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.encode/widen" ["a" "b"] [1 :if [2 :any "no-axiom nil?"] [3 :var "b"] [4 :if [5 :any "no-axiom nil?"] [6 :var "a"] [7 :if [8 :any "no-axiom ="] [9 :var "a"] [10 :const nil]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

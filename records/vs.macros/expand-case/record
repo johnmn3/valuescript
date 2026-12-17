@@ -5,8 +5,8 @@ span sha256:e82fa2b76c72cd202ef0d331b3c2d7d056ca042c5af0e452d972b1f42141695d 54
 module fn fn.wasm sha256:e14e5ded5a315862da03e9e810024ec4863d234bcd30f63db221938cbf358313 352 kind=1
 leaf fn 0 "vs.macros/case-core"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/expand-case" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -10,8 +10,8 @@ leaf fn 3 "vs.analyzer/set-property"
 leaf fn 4 "_defName"
 leaf fn 5 "defName"
 type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-attach-struct-path" ["node" "opts"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-attach-struct-path" ["node" "opts"] [1 :let "_" [2 :if [3 :let "and__0" [4 :var "node"] [5 :if [6 :var "and__0"] [7 :var "opts"] [8 :var "and__0"]]] [9 :let "_'1" [10 :if [11 :any "op interop-prop"] [12 :call "vs.analyzer/set-property" [13 :var "node"] [14 :const :other] [15 :any "op interop-prop"]] [16 :const nil]] [17 :if [18 :any "op interop-prop"] [19 :call "vs.analyzer/set-property" [20 :var "node"] [21 :const :other] [22 :any "op interop-prop"]] [23 :const nil]]] [24 :const nil]] [25 :var "node"]]]
+cost none :any 11
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

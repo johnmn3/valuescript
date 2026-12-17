@@ -29,8 +29,8 @@ inline vs.core/prog--vector?--1
 inline vs.core/prog-h-l3
 inline vs.core/prog-h-sq-c
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-sq" ["x" "env"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-sq0"] [3 :let "m" [4 :if [5 :if [6 :any "no-axiom vs.core/rt-sym?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/prog--vector?--1"] [13 :const :other] [14 :any "no-axiom vs.core/rt-klist?"]]]] [15 :any "no-axiom vs.core/prog--meta--1"] [16 :any "no-axiom vs.core/rt-nil"]] [17 :let "m2" [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :var "m"] [21 :any "no-axiom vs.core/prog--dissoc--2"]] [22 :if [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :const :other] [26 :any "no-axiom ="]] [27 :var "r"] [28 :any "no-axiom vs.core/prog-h-l3"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-sq" ["x" "env"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-sq0"] [3 :let "m" [4 :if [5 :if [6 :any "no-axiom vs.core/rt-sym?"] [7 :const :true] [8 :if [9 :op "rt-map?" ["any"] [10 :var "x"]] [11 :const :true] [12 :if [13 :any "no-axiom vs.core/prog--vector?--1"] [14 :const :true] [15 :any "no-axiom vs.core/rt-klist?"]]]] [16 :any "no-axiom vs.core/prog--meta--1"] [17 :any "no-axiom vs.core/rt-nil"]] [18 :let "m2" [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :var "m"] [22 :any "no-axiom vs.core/prog--dissoc--2"]] [23 :if [24 :if [25 :any "no-axiom vs.core/rt-nil?"] [26 :const :true] [27 :any "no-axiom ="]] [28 :var "r"] [29 :any "no-axiom vs.core/prog-h-l3"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

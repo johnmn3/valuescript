@@ -17,8 +17,8 @@ leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "let*"
 leaf fn 12 "vs.analyzer/accumulator-3"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/effective-body" ["destruct-bindings" "body-forms"] [1 :if [2 :any "no-axiom ="] [3 :var "body-forms"] [4 :let "flat" [5 :call "vs.analyzer/reader-accum-new"] [6 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/effective-body" ["destruct-bindings" "body-forms"] [1 :if [2 :any "no-axiom ="] [3 :var "body-forms"] [4 :let "flat" [5 :call "vs.analyzer/reader-accum-new"] [6 :let "_" [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "_'1" [12 :let "pair" [13 :any "no-axiom js-nth"] [14 :let "_'2" [15 :call "vs.analyzer/accumulator-push" [16 :var "flat"] [17 :any "no-axiom js-nth"]] [18 :call "vs.analyzer/accumulator-push" [19 :var "flat"] [20 :any "no-axiom js-nth"]]]] [21 :recur [22 :any "no-axiom +"]]] [23 :const nil]]] [24 :let "bind-vec" [25 :call "vs.analyzer/make-vector" [26 :var "flat"]] [27 :let "let-body" [28 :if [29 :any "no-axiom ="] [30 :any "no-axiom js-nth"] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/__vs-jsConcat" [33 :call "vs.analyzer/accumulator-1" [34 :call "vs.analyzer/reader-symbol" [35 :const :other]]] [36 :var "body-forms"]]]] [37 :call "vs.analyzer/accumulator-1" [38 :call "vs.analyzer/make-list" [39 :call "vs.analyzer/accumulator-3" [40 :call "vs.analyzer/reader-symbol" [41 :const :other]] [42 :var "bind-vec"] [43 :var "let-body"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

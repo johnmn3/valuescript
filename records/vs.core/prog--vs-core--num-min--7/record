@@ -9,8 +9,8 @@ leaf fn 2 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :min t0 t1 t8] [:Arith :min t10 t4 t11] [:Arith :min t11 t5 t12] [:Arith :min t12 t6 t7] [:Arith :min t8 t2 t9] [:Arith :min t9 t3 t10]] [:fn [[t0 t1 t2 t3 t4 t5 t6] t7]]]
 typed 0 long,long,long,long,long,long,long>long fn$t0
 typed 1 double,double,double,double,double,double,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--vs-core--num-min--7" ["a" "b" "c" "d" "e" "f" "g"] [1 :any "no-axiom vs.core/num-min"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

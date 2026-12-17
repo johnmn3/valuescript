@@ -5,8 +5,8 @@ span sha256:2b0ae8098a90ca24dad6e8818e56af1c62bd2d697fb61e70cce40583e86d34ea 57
 module fn fn.wasm sha256:c52a5e7391abe4d592d42feeaf4b036d22719fe558c84aae202246df88b1bd49 356 kind=1
 leaf fn 0 "clojure.string/upper-case"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "clojure.string/upper-case"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog-h-fmt-upper" ["s"] [1 :call "clojure.string/upper-case" [2 :var "s"]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -18,8 +18,8 @@ leaf fn 11 "shared"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-top-entry
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj t3 t4 t5] [:Counted t1] [:Join [:tuple t0 :long :boolean :long [:tuple] :long [:vec :long] :string] [:tuple t0 :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] t4] [:Join [:tuple] t5 t3] [:Seqable t1 t6] [:Seqable t6 t7]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-ars-entries" ["q" "ars" "bottom?"] [1 :loop [["k" [2 :const 0]] ["out" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :let "ps" [7 :any "no-axiom nth"] [8 :let "amp" [9 :call "vs.analyzer/eo-amp" [10 :var "ps"]] [11 :let "nfix" [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom form-count"] [15 :var "amp"]] [16 :recur [17 :any "no-axiom +"] [18 :any "conj-receiver"]]]]] [19 :var "out"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-ars-entries" ["q" "ars" "bottom?"] [1 :loop [["k" [2 :const 0]] ["out" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :let "ps" [7 :any "dom nth"] [8 :let "amp" [9 :call "vs.analyzer/eo-amp" [10 :var "ps"]] [11 :let "nfix" [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom form-count"] [15 :var "amp"]] [16 :recur [17 :any "no-axiom +"] [18 :any "conj-receiver"]]]]] [19 :var "out"]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

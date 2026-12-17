@@ -43,8 +43,8 @@ leaf clo-e6843057c6436d34 2 "vs.core/rt-vec-lit"
 inline vs.cost.infer/none!
 inline vs.cost.infer/v-range
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t1 [:key :coef] t3] [:Get t1 [:key :const] t4] [:Get t3 [:any [:no-instance :Seqable "[:tuple]"]] [:tuple :long :long]] [:Seqable t2 t7] [:Seqable t3 t5] [:Seqable t5 t6]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/callee" ["node" "f" "sizes"] [1 :let "names" [2 :call "vs.cost.infer/v-map" [3 :fn []] [4 :call "vs.cost.infer/v-range" [5 :any "no-axiom count"]]] [6 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/callee" ["node" "f" "sizes"] [1 :let "names" [2 :call "vs.cost.infer/v-map" [3 :fn []] [4 :call "vs.cost.infer/v-range" [5 :any "no-axiom count"]]] [6 :let "_" [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom not"]]] [14 :call "vs.cost.infer/none!" [15 :const :kw] [16 :var "node"]] [17 :const nil]] [18 :call "vs.cost.infer/lf+" [19 :call "vs.cost.infer/lf" [20 :any "dom get"] [21 :op "map" []]] [22 :call "vs.cost.infer/weigh" [23 :var "node"] [24 :call "vs.cost.infer/v-map" [25 :fn []] [26 :var "names"]] [27 :var "sizes"]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

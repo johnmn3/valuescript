@@ -5,8 +5,8 @@ span sha256:d87e6735f0891c638cd1f08e24c03be38715490d154932d2b06fc0010f535357 65
 module fn fn.wasm sha256:f7bfc85af36e6a06195d97d2555091252021eb5ac18976ee2d44ea6ca1f1adb5 483 kind=1
 leaf fn 0 "vs.core/rt-num"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--abs--1" ["x"] [1 :let "n" [2 :any "no-axiom vs.core/rt-num"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom -"] [6 :var "n"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

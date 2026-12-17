@@ -2120,7 +2120,8 @@
         (if (= (-vnth env i) slot) (-vnth env (+ i 1)) (recur (+ i 2)))
         0x7f))))                         ;; default i32 (a slot not in scope)
 ;; env with slot's machine type REPLACED (appended only when the slot is absent): w5-env-put appends and w5-env-get
-;; answers the FIRST match, so a put over a slot already in the env is never read (THE BOUND EDGE's b, w5-lb-env)
+;; answers the FIRST match, so a put over a slot already in the env is never read (THE BOUND EDGE's b and its T1 carry key,
+;; w5-lb-env)
 (defn w5-env-set [env slot byte]
   (let [n (-vcount env)]
     (loop [i 0 out (-vempty) hit false]
@@ -13947,7 +13948,14 @@
                               (loop [j 0] (if (>= j k) true (if (w5-lb-reads-ok? (ir-nth c j) b) (recur (inc j)) false)))))]
                     (if h (recur (inc i)) false)))))
             false))))))
-(defn w5-lb-env [env b] (w5-env-put (w5-env-set env b 0xF2) (w5-t1-frame-key) 0x7f))   ;; b a rung long (set: b is in env as host); the T1 carry taken
+;; b a rung long, and the T1 carry taken: both SET, never put. The frame key is in env already (w5-lb-plan admits a loop
+;; only when w5-t1-off reads it), and w5-env-get answers the first match, so a put of the key was never read: a loop
+;; nested in the bound copy found the carry free, took its own bound edge into the same local, and the outer loop's
+;; bound read the inner one's after the inner loop ran. MEASURED before (main 7a1a33a5e97's pair, type-system unit N,
+;; 2026-12-16): records.vs each-body — `(= k cnt)` outside `(< j nl)`, both bounds from vs.toolchain.wasm/uleb — compiled
+;; both bounds into local 43, the outer test compared k with nl, never matched, and the walk conj'd until the slab was full
+;; ("out of memory … building a vector"); test/xfail/type-system/un/lb_nested_carry_test.vs is that loop
+(defn w5-lb-env [env b] (w5-env-set (w5-env-set env b 0xF2) (w5-t1-frame-key) 0x7f))
 (defn w5-lb-plan [mb node env rt]             ;; the bound's slot when the edge takes the loop, else -1
   (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0) (.-_wbSlab mb) (>= (numbox-scratch mb) 0))
     (let [e2 (w5-rng-loop-env node env)

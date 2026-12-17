@@ -27,8 +27,8 @@ leaf fn 20 "vs.core/prog--assoc--3"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-assoc!" ["t" "k" "v"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-assoc!" ["t" "k" "v"] [1 :let "_" [2 :if [3 :if [4 :any "no-axiom vs.core/rt-acc?"] [5 :any "no-axiom vs.core/prog-h-tr-spent?"] [6 :const :false]] [7 :any "no-axiom vs.core/prog-h-tr-done"] [8 :const nil]] [9 :if [10 :any "no-axiom vs.core/rt-acc?"] [11 :let "i" [12 :any "no-axiom vs.core/rt-int"] [13 :let "n" [14 :any "no-axiom vs.core/rt-seqn"] [15 :let "_'1" [16 :any "no-axiom vs.core/rt-store!"] [17 :if [18 :any "no-axiom <"] [19 :let "_'2" [20 :any "no-axiom vs.core/rt-acc-set"] [21 :var "t"]] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom vs.core/rt-accpush"] [25 :any "op throw"]]]]]] [26 :if [27 :any "no-axiom vs.core/rt-transient?"] [28 :any "no-axiom vs.core/rt-transient-assoc"] [29 :if [30 :any "no-axiom vs.core/rt-persisted?"] [31 :any "no-axiom vs.core/prog-h-tr-done"] [32 :any "no-axiom vs.core/prog--assoc--3"]]]]]]
+cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

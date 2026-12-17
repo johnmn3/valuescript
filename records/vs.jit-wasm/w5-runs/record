@@ -18,8 +18,8 @@ inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:tuple :long [:any [:no-summary "vs.jit-wasm/emit-gap"]]] t2] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-runs" ["bytes"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "bytes"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom <"] [9 :let "b" [10 :call "vs.jit-wasm/-vnth" [11 :var "bytes"] [12 :var "i"]] [13 :let "end" [14 :loop [["j" [15 :any "no-axiom +"]]] [16 :if [17 :let "and__0" [18 :any "no-axiom <"] [19 :if [20 :var "and__0"] [21 :any "no-axiom ="] [22 :var "and__0"]]] [23 :recur [24 :any "no-axiom +"]] [25 :var "j"]]] [26 :recur [27 :var "end"] [28 :call "vs.jit-wasm/-vconj" [29 :var "acc"] [30 :any "vector-items"]]]]] [31 :var "acc"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

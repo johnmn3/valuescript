@@ -14,8 +14,8 @@ leaf fn 7 "vs.core/rt-accpush"
 leaf fn 8 "vs.core/rt-setof-own"
 leaf fn 9 "vs.core/conj-slab-arm"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/vector-nth-arm"]]] [:any [:no-summary "vs.core/conj-slab-arm"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/set-disj-deep-one" ["st" "v"] [1 :let "members" [2 :any "no-axiom vs.core/__vs-setSeqArm"] [3 :let "n" [4 :any "no-axiom alength"] [5 :let "kept" [6 :any "no-axiom vs.core/rt-acc-sized"] [7 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/set-disj-deep-one" ["st" "v"] [1 :let "members" [2 :any "no-axiom vs.core/__vs-setSeqArm"] [3 :let "n" [4 :any "no-axiom alength"] [5 :let "kept" [6 :any "no-axiom vs.core/rt-acc-sized"] [7 :let "_" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "m" [13 :any "dom aget"] [14 :let "_'1" [15 :if [16 :any "no-axiom not"] [17 :any "no-axiom vs.core/rt-accpush"] [18 :const nil]] [19 :recur [20 :any "no-axiom +"]]]] [21 :const nil]]] [22 :any "no-axiom vs.core/conj-slab-arm"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

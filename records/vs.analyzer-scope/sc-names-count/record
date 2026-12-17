@@ -5,8 +5,8 @@ span sha256:5155b60c419f6b388eb00040c2eec2e7f0c841f6ebc442667edcbf947296e6d1 70
 module fn fn.wasm sha256:eb6a7491eb3b3c97892bafef4c28233023b2efcfad0b584605e44fa1d635ae1b 669 kind=1
 leaf fn 0 "values-equal"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer-scope/sc-names-count" ["l"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :const 0] [9 :call "vs.analyzer-scope/frame-count" [10 :var "l"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

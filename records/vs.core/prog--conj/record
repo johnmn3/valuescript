@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--conj
 source src/vs/core.vs
 span sha256:2d03b1f723abc92e58ff687c9724dc31cc8a7b2458790d447311077473efc97e 695
-module fn fn.wasm sha256:b62e899fac3a0e8d5c2f042fc71ee9630ac86339c33001a5af07168fc63c5bb6 2662 kind=1
+module fn fn.wasm sha256:e58441ccb0365a1910772c95cfc198ff42a0da7bce86c591b8cfc08ee1a3f620 2229 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "cons"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -21,19 +21,15 @@ leaf fn 14 "vs.core/rt-seqview?"
 leaf fn 15 "vs.core/rt-klist?"
 leaf fn 16 "vs.core/rt-accnew"
 leaf fn 17 "vs.core/rt-accpush"
-leaf fn 18 "vs.core/rt-items"
-leaf fn 19 "vs.core/rt-lix"
-leaf fn 20 "vs.core/rt-seqkind"
-leaf fn 21 "vs.core/rt-seqn"
-leaf fn 22 "vs.core/rt-seqat"
-leaf fn 23 "vs.core/rt-acclist"
-leaf fn 24 "vs.core/prog-h-conj-seqv"
-leaf fn 25 "vs.core/rt-call2"
+leaf fn 18 "vs.core/rt-acc-cat"
+leaf fn 19 "vs.core/rt-acclist"
+leaf fn 20 "vs.core/prog-h-conj-seqv"
+leaf fn 21 "vs.core/rt-call2"
 inline vs.core/prog-h-cat
 inline vs.core/vs-cons
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog--conj" ["c0" "x"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/prog-h-tuple?"] [7 :call "vs.core/prog--conj" [8 :any "no-axiom vs.core/prog--vec--1"] [9 :var "x"]] [10 :if [11 :any "no-axiom vs.core/line-view?"] [12 :call "vs.core/prog--conj" [13 :any "no-axiom vs.core/line-view-vec"] [14 :var "x"]] [15 :if [16 :any "no-axiom vs.core/rt-lazy?"] [17 :any "no-axiom vs.core/vs-cons"] [18 :if [19 :if [20 :any "no-axiom vs.core/rt-seqview?"] [21 :any "no-axiom vs.core/rt-klist?"] [22 :const :other]] [23 :any "no-axiom vs.core/rt-acclist"] [24 :any "no-axiom vs.core/prog-h-conj-seqv"]]]]] [25 :any "no-axiom vs.core/rt-call2"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog--conj" ["c0" "x"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/prog-h-tuple?"] [7 :call "vs.core/prog--conj" [8 :any "no-axiom vs.core/prog--vec--1"] [9 :var "x"]] [10 :if [11 :any "no-axiom vs.core/line-view?"] [12 :call "vs.core/prog--conj" [13 :any "no-axiom vs.core/line-view-vec"] [14 :var "x"]] [15 :if [16 :any "no-axiom vs.core/rt-lazy?"] [17 :any "no-axiom vs.core/vs-cons"] [18 :if [19 :if [20 :any "no-axiom vs.core/rt-seqview?"] [21 :any "no-axiom vs.core/rt-klist?"] [22 :const :false]] [23 :any "no-axiom vs.core/rt-acclist"] [24 :any "no-axiom vs.core/prog-h-conj-seqv"]]]]] [25 :any "no-axiom vs.core/rt-call2"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

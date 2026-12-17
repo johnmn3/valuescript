@@ -21,8 +21,8 @@ leaf fn 14 "vs.analyzer/eo-rch"
 inline vs.analyzer/eo-cell-unt!
 inline vs.analyzer/eo-flag?
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-settle!" [] [1 :let "n" [2 :any "no-axiom count"] [3 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-settle!" [] [1 :let "n" [2 :any "no-axiom count"] [3 :let "_" [4 :loop [["round" [5 :const 0]]] [6 :if [7 :if [8 :call "vs.analyzer/eo-settle-round!" [9 :var "n"]] [10 :any "no-axiom <"] [11 :const :false]] [12 :recur [13 :any "no-axiom +"]] [14 :const nil]]] [15 :loop [["a" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "_'1" [20 :if [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom ="] [24 :const :false]] [25 :let "_'2" [26 :if [27 :call "vs.analyzer/eo-flag?" [28 :var "a"] [29 :const 32]] [30 :call "vs.analyzer/eo-cell-unt!" [31 :const :other]] [32 :const nil]] [33 :if [34 :call "vs.analyzer/eo-flag?" [35 :var "a"] [36 :const 64]] [37 :call "vs.analyzer/eo-cell-unt!" [38 :const :other]] [39 :const nil]]] [40 :const nil]] [41 :let "_'3" [42 :if [43 :call "vs.analyzer/eo-flag?" [44 :var "a"] [45 :const 4]] [46 :let "ch" [47 :any "dom nth"] [48 :loop [["i" [49 :const 1]]] [50 :if [51 :any "no-axiom <"] [52 :let "c" [53 :any "dom nth"] [54 :let "_'4" [55 :if [56 :call "vs.analyzer/eo-flag?" [57 :var "c"] [58 :const 32]] [59 :call "vs.analyzer/eo-cell-unt!" [60 :const :other]] [61 :const nil]] [62 :let "_'5" [63 :if [64 :call "vs.analyzer/eo-flag?" [65 :var "c"] [66 :const 64]] [67 :call "vs.analyzer/eo-cell-unt!" [68 :const :other]] [69 :const nil]] [70 :recur [71 :any "no-axiom +"]]]]] [72 :const nil]]]] [73 :const nil]] [74 :recur [75 :any "no-axiom +"]]]] [76 :const nil]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

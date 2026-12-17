@@ -15,8 +15,8 @@ inline vs.jit.runtime-abi/ra-sc
 inline vs.jit.runtime-abi/ra-so
 inline vs.jit.runtime-abi/ra-ss
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/import-func"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.runtime-abi/import-hold-legs" ["mb" "sc"] [1 :if [2 :var "sc"] [3 :any "op do"] [4 :any "op do"]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.runtime-abi/import-hold-legs" ["mb" "sc"] [1 :if [2 :var "sc"] [3 :let "_" [4 :call "vs.jit.wasm-builder/import-func" [5 :var "mb"] [6 :call "vs.jit.runtime-abi/ra-r"] [7 :call "vs.jit.runtime-abi/ra-hs"] [8 :const 1]] [9 :let "_'1" [10 :call "vs.jit.wasm-builder/import-func" [11 :var "mb"] [12 :call "vs.jit.runtime-abi/ra-r"] [13 :call "vs.jit.runtime-abi/ra-ls"] [14 :const 3]] [15 :let "_'2" [16 :call "vs.jit.wasm-builder/import-func" [17 :var "mb"] [18 :call "vs.jit.runtime-abi/ra-r"] [19 :call "vs.jit.runtime-abi/ra-so"] [20 :const 0]] [21 :let "_'3" [22 :call "vs.jit.wasm-builder/import-func" [23 :var "mb"] [24 :call "vs.jit.runtime-abi/ra-r"] [25 :call "vs.jit.runtime-abi/ra-sc"] [26 :const 3]] [27 :let "_'4" [28 :call "vs.jit.wasm-builder/import-func" [29 :var "mb"] [30 :call "vs.jit.runtime-abi/ra-r"] [31 :call "vs.jit.runtime-abi/ra-ss"] [32 :const 4]] [33 :call "vs.jit.wasm-builder/import-func" [34 :var "mb"] [35 :call "vs.jit.runtime-abi/ra-r"] [36 :call "vs.jit.runtime-abi/ra-cy"] [37 :const 4]]]]]]] [38 :let "_'5" [39 :call "vs.jit.wasm-builder/import-func" [40 :var "mb"] [41 :call "vs.jit.runtime-abi/ra-r"] [42 :call "vs.jit.runtime-abi/ra-hold"] [43 :const 1]] [44 :call "vs.jit.wasm-builder/import-func" [45 :var "mb"] [46 :call "vs.jit.runtime-abi/ra-r"] [47 :call "vs.jit.runtime-abi/ra-rel"] [48 :const 3]]]]]
+cost none :callee 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

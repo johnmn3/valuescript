@@ -5,8 +5,8 @@ span sha256:803e93d53bd13f9057e558473759f026e45b8581c1d12971b46c78bacb2d8d37 56
 module fn fn.wasm sha256:3a8951723e9f26761f55ec439281fe9c7fa41e7fa2b1d2d1f7e59edacbb1a9b3 352 kind=1
 leaf fn 0 "vs.core/rt-memory-pages"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-memory-pages"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--js--kr-memory_pages--0" [] [1 :any "no-axiom vs.core/rt-memory-pages"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -5,8 +5,8 @@ span sha256:ac506d5805616021847f2ad2f294521c18a121ca21fde752a80c734456c0fa02 53
 module fn fn.wasm sha256:2b2d7148905e0dd6ebc38e1bfcfe32a3c9dca573a73537153a6f044e25694aec 352 kind=1
 leaf fn 0 "vs.core/num-foldx"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/num-negx"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--vs-core--num-mulx--&" ["v"] [1 :any "no-axiom vs.core/num-foldx"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

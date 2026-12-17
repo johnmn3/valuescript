@@ -25,8 +25,8 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/memfn-core" ["name" "args"] [1 :let "t" [2 :call "vs.macros/tmp-sym" [3 :const :other] [4 :const 0]] [5 :call "vs.macros/-list3" [6 :call "vs.macros/-sym" [7 :const :other]] [8 :call "vs.macros/-make-vector" [9 :call "vs.macros/-acc-into" [10 :call "vs.macros/-acc1" [11 :var "t"]] [12 :var "args"]]] [13 :call "vs.macros/-make-list" [14 :call "vs.macros/-acc-into" [15 :call "vs.macros/-acc2" [16 :call "vs.macros/-sym" [17 :any "str of other than a text and a raw number"]] [18 :var "t"]] [19 :var "args"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

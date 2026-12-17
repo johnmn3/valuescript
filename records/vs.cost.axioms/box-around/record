@@ -5,8 +5,8 @@ span sha256:d9b550a46dab5a7271e4beeed2db17bde19e8a541cdfee8243ae4bc96370e41a 599
 module value value.wasm sha256:e25add1bcfca5cb5c5d5510b08259556d623fa1cd2ca875081f2b0141760d616 888 kind=2
 leaf value 0 "In a rung frame an operand the emitter holds raw (a rung local, a nested rung op) is boxed for the row's call as src/vs/jit_wasm.vs:5260 w5-emit-box-local-raw boxes it, the scope/box row's box: a long r.bi, or past i32 vs.core/rt-lng-bits (program_runtime.vs:3531, mk_lng) over r.bi of its two words, 3 blocks at most; a double r.bf and vs.core/num-double (:4379), 2 at most. Where every operand is a rung value and the class is long or Double the op is taken raw instead and its answer boxed once (jit_wasm.vs:7612 K8, :7643 w5-emit-box-rung, the same box: 3 at most)"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.cost.axioms/box-around" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

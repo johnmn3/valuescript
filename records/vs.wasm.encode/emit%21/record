@@ -17,8 +17,8 @@ leaf fn 10 "vs.core/rt-drop-own"
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple [:any [:no-summary \"vs.wasm.encode/__vs-rt-strleaf\"]] [:vec [:any [:no-instance :Seqable \"[:tuple [:any [:no-summary \\\"vs.wasm.encode/__vs-rt-strleaf\\\"]] :string]\"]]]]"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.encode/emit!" ["spec"] [1 :let "d" [2 :call "vs.reader/read-string" [3 :any "no-axiom nth"] [4 :const nil]] [5 :let "r" [6 :call "vs.wasm.encode/onedefn" [7 :any "vector-items"]] [8 :let "k" [9 :any "no-axiom nth"] [10 :let "lu__retf1632268890_0" [11 :any "op do"] [12 :any "op do"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.wasm.encode/emit!" ["spec"] [1 :let "d" [2 :call "vs.reader/read-string" [3 :any "dom nth"] [4 :const nil]] [5 :let "r" [6 :call "vs.wasm.encode/onedefn" [7 :any "vector-items"]] [8 :let "k" [9 :any "dom nth"] [10 :let "lu__retf1632268890_0" [11 :let "_" [12 :any "no-axiom spit"] [13 :let "_'1" [14 :if [15 :any "no-axiom not"] [16 :call "vs.wasm.encode/__vs-kernel-rowname" [17 :var "k"] [18 :call "vs.wasm.encode/qual" [19 :any "dom nth"] [20 :call "vs.wasm.encode/fnth" [21 :var "d"] [22 :const 1]]]] [23 :const nil]] [24 :any "dom nth"]]] [25 :let "_'2" [26 :any "no-axiom vs.core/rt-drop-own"] [27 :var "lu__retf1632268890_0"]]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

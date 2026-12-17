@@ -5,8 +5,8 @@ span sha256:80f604a150dda9b5ad1f50e02c049923608fc5b14173af1baa92863b56273054 107
 module fn fn.wasm sha256:defde1a4dd75522a3054d5f1b556df429487061a9ffe19f07bcb4d47bb6ca579 357 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:tuple t0 t1 t2 t3 t4]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w9e-wu-map-obj" ["kind" "gname" "field-off" "self-slot" "cap-node"] [1 :any "vector-items"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w9e-wu-map-obj" ["kind" "gname" "field-off" "self-slot" "cap-node"] [1 :op "vector" ["any" "any" "any" "any" "any"] [2 :var "kind"] [3 :var "gname"] [4 :var "field-off"] [5 :var "self-slot"] [6 :var "cap-node"]]]
+cost none :no-axiom 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

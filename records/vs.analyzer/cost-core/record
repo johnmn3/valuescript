@@ -1,10 +1,11 @@
 vs-record 1
 name vs.analyzer/cost-core
 source src/vs/analyzer.vs
-span sha256:fe250e414a607b4f006d2b0fbae7d2663787cf78245b2dc32640f47def1b071e 1182
-module fn fn.wasm sha256:9a5a6703c190c67aa8b48b4366ad23b427bd685026b64365f472d41e4db0424f 5705 kind=1
+span sha256:093732194a19c99adfad196de8cd10f58bcd4b9e896d0e98a246c0b640267c2c 1906
+module fn fn.wasm sha256:43e1d14e109845056d5e499739a3a560c9e1671c13505235e0ad052922f925b9 6973 kind=1
 module clo-3eeb37ffdf3450d8 clo-3eeb37ffdf3450d8.wasm sha256:3e34fca4c539db780710e85261d337ee4b4eba3d0328c02a9a6410372f7cce10 512 kind=1 cid=clo-3eeb37ffdf3450d8 capc=1 argc=1
 module clo-74987ef2920fcd21 clo-74987ef2920fcd21.wasm sha256:4452b635d806b5d121d6831c64f854d672c4d274f47b2f55f2a4107796f87baa 354 kind=1 cid=clo-74987ef2920fcd21 capc=1 argc=1
+module clo-6e5b7ac5408da2ff clo-6e5b7ac5408da2ff.wasm sha256:b0b92e2d0ac48f423a7c87dc2f94ce07dbde20c9da753afb88b213450a283667 431 kind=1 cid=clo-6e5b7ac5408da2ff capc=0 argc=1
 module clo-b844362a579eaf77 clo-b844362a579eaf77.wasm sha256:4452b635d806b5d121d6831c64f854d672c4d274f47b2f55f2a4107796f87baa 354 kind=1 cid=clo-b844362a579eaf77 capc=1 argc=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "\x02:lit"
@@ -26,54 +27,66 @@ leaf fn 16 "literal"
 leaf fn 17 "value"
 leaf fn 18 "vs.ir/__vs-litKind"
 leaf fn 19 "int"
-leaf fn 20 "let"
-leaf fn 21 "bindings"
-leaf fn 22 "vs.analyzer/cost-binds"
-leaf fn 23 "body"
-leaf fn 24 "vs.analyzer/cost-anode"
-leaf fn 25 "vs.analyzer/cost-core"
-leaf fn 26 "\x02:let"
-leaf fn 27 "loop"
-leaf fn 28 "\x02:loop"
-leaf fn 29 "if"
-leaf fn 30 "test"
-leaf fn 31 "then"
-leaf fn 32 "else"
-leaf fn 33 "\x02:if"
-leaf fn 34 "recur"
-leaf fn 35 "args"
-leaf fn 36 "clo-74987ef2920fcd21"
-leaf fn 37 "form-count"
-leaf fn 38 "js-nth"
-leaf fn 39 "vs.analyzer/js-number?"
-leaf fn 40 "vs.analyzer/__vs-anodeViewOf"
-leaf fn 41 "conj"
-leaf fn 42 "vs.core/rt-supersede"
-leaf fn 43 "\x02:recur"
-leaf fn 44 "vector"
-leaf fn 45 "items"
-leaf fn 46 "\x02:vector"
-leaf fn 47 "fn"
-leaf fn 48 "\x02:fn"
-leaf fn 49 "do"
-leaf fn 50 "forms"
-leaf fn 51 "\x02:other"
-leaf fn 52 "call"
-leaf fn 53 "clo-b844362a579eaf77"
-leaf fn 54 "var"
-leaf fn 55 "\x02:call"
-leaf fn 56 "\x02:self"
+leaf fn 20 "kw"
+leaf fn 21 "vs.analyzer/ty-kw-text"
+leaf fn 22 "let"
+leaf fn 23 "bindings"
+leaf fn 24 "vs.analyzer/cost-binds"
+leaf fn 25 "body"
+leaf fn 26 "vs.analyzer/cost-anode"
+leaf fn 27 "vs.analyzer/cost-core"
+leaf fn 28 "\x02:let"
+leaf fn 29 "loop"
+leaf fn 30 "\x02:loop"
+leaf fn 31 "if"
+leaf fn 32 "test"
+leaf fn 33 "then"
+leaf fn 34 "else"
+leaf fn 35 "\x02:if"
+leaf fn 36 "recur"
+leaf fn 37 "args"
+leaf fn 38 "clo-74987ef2920fcd21"
+leaf fn 39 "form-count"
+leaf fn 40 "js-nth"
+leaf fn 41 "vs.analyzer/js-number?"
+leaf fn 42 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 43 "conj"
+leaf fn 44 "vs.core/rt-supersede"
+leaf fn 45 "\x02:recur"
+leaf fn 46 "vector"
+leaf fn 47 "items"
+leaf fn 48 "\x02:vector"
+leaf fn 49 "fn"
+leaf fn 50 "multi"
+leaf fn 51 "variadic"
+leaf fn 52 "params"
+leaf fn 53 "clo-6e5b7ac5408da2ff"
+leaf fn 54 "\x02:fn"
+leaf fn 55 "do"
+leaf fn 56 "forms"
+leaf fn 57 "\x02:do"
+leaf fn 58 "call"
+leaf fn 59 "clo-b844362a579eaf77"
+leaf fn 60 "var"
+leaf fn 61 "\x02:call"
+leaf fn 62 "\x02:self"
+leaf fn 63 "\x02:lcall"
+leaf fn 64 "\x02:other"
 leaf clo-3eeb37ffdf3450d8 0 "vs.analyzer/js-number?"
 leaf clo-3eeb37ffdf3450d8 1 "vs.analyzer/__vs-anodeViewOf"
 leaf clo-3eeb37ffdf3450d8 2 "vs.analyzer/cost-core"
 leaf clo-74987ef2920fcd21 0 "vs.analyzer/cost-core"
+leaf clo-6e5b7ac5408da2ff 0 "vs.core/rt-scope-open-mark"
+leaf clo-6e5b7ac5408da2ff 1 "slot"
+leaf clo-6e5b7ac5408da2ff 2 "name"
+leaf clo-6e5b7ac5408da2ff 3 "vs.core/rt-vec-lit"
 leaf clo-b844362a579eaf77 0 "vs.analyzer/cost-core"
 inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33] [[:Conj t10 t2 t11] [:Conj t12 t2 t13] [:Conj t3 [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] t4 t2] t5] [:Conj t6 t2 t7] [:Conj t8 t2 t9] [:Counted t0] [:Counted t14] [:Join [:tuple :keyword :string :nil] t21 t2] [:Join [:tuple :keyword [:any [:interop "name"]] t31] t32 t20] [:Join [:tuple :keyword [:any [:interop "slot"]] [:any [:interop "name"]] t4] t33 t21] [:Join [:tuple :keyword [:any [:no-summary "vs.ir/__vs-litKind"]] [:any [:interop "value"]]] t25 t33] [:Join [:tuple :keyword [:tuple]] t18 t30] [:Join [:tuple :keyword t2 t2 t2] t28 t23] [:Join [:tuple :keyword t22 t2] t23 t24] [:Join [:tuple :keyword t22 t2] t24 t25] [:Join [:tuple :keyword t26] t27 t28] [:Join [:tuple :keyword t29] t30 t27] [:Join [:tuple :keyword t31] [:tuple :keyword :string] t32] [:Join [:tuple] t10 t14] [:Join [:tuple] t11 t10] [:Join [:tuple] t12 t31] [:Join [:tuple] t13 t12] [:Join [:tuple] t3 t22] [:Join [:tuple] t5 t3] [:Join [:tuple] t6 t26] [:Join [:tuple] t7 t6] [:Join [:tuple] t8 t29] [:Join [:tuple] t9 t8] [:Join t15 :nil t4] [:Join t16 t17 t18] [:Join t19 [:tuple :keyword :string] t16] [:Join t20 [:tuple :keyword [:any [:interop "op"]]] t17] [:Seqable [:or :nil t0] t15] [:Seqable t14 t19]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/cost-core" ["ts" "n"] [1 :if [2 :any "no-axiom nil?"] [3 :any "vector-items"] [4 :let "op" [5 :any "op interop-prop"] [6 :let "c" [7 :fn []] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :if [12 :any "no-axiom ="] [13 :let "k" [14 :call "vs.ir/__vs-litKind" [15 :any "op interop-prop"]] [16 :any "vector-items"]] [17 :if [18 :any "no-axiom ="] [19 :any "vector-items"] [20 :if [21 :any "no-axiom ="] [22 :any "vector-items"] [23 :if [24 :any "no-axiom ="] [25 :any "vector-items"] [26 :if [27 :any "no-axiom ="] [28 :any "vector-items"] [29 :if [30 :any "no-axiom ="] [31 :any "vector-items"] [32 :if [33 :any "no-axiom ="] [34 :any "vector-items"] [35 :if [36 :any "no-axiom ="] [37 :let "fs" [38 :call "vs.analyzer/cost-list" [39 :any "op interop-prop"] [40 :fn []]] [41 :if [42 :any "no-axiom ="] [43 :any "no-axiom nth"] [44 :any "vector-items"]]] [45 :if [46 :any "no-axiom ="] [47 :let "f" [48 :call "vs.analyzer/cost-anode" [49 :any "op interop-prop"]] [50 :let "as" [51 :call "vs.analyzer/cost-list" [52 :any "op interop-prop"] [53 :fn []]] [54 :if [55 :any "no-axiom ="] [56 :any "vector-items"] [57 :if [58 :if [59 :any "no-axiom ="] [60 :any "no-axiom <"] [61 :const :other]] [62 :any "vector-items"] [63 :any "vector-items"]]]]] [64 :any "vector-items"]]]]]]]]]]]]]]]
+type 1 [:all [t0] [] [:fn [[:nil [:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/cost-core" ["ts" "n"] [1 :if [2 :any "no-axiom nil?"] [3 :op "vector" ["any" "any" "any"] [4 :const :kw] [5 :const :other] [6 :const nil]] [7 :let "op" [8 :any "op interop-prop"] [9 :let "c" [10 :fn []] [11 :if [12 :any "no-axiom ="] [13 :any "vector-items"] [14 :if [15 :any "no-axiom ="] [16 :let "k" [17 :call "vs.ir/__vs-litKind" [18 :any "op interop-prop"]] [19 :any "vector-items"]] [20 :if [21 :any "no-axiom ="] [22 :any "vector-items"] [23 :if [24 :any "no-axiom ="] [25 :any "vector-items"] [26 :if [27 :any "no-axiom ="] [28 :any "vector-items"] [29 :if [30 :any "no-axiom ="] [31 :any "vector-items"] [32 :if [33 :any "no-axiom ="] [34 :any "vector-items"] [35 :if [36 :any "no-axiom ="] [37 :if [38 :if [39 :any "op interop-prop"] [40 :const :false] [41 :any "no-axiom not"]] [42 :any "vector-items"] [43 :any "vector-items"]] [44 :if [45 :any "no-axiom ="] [46 :let "fs" [47 :call "vs.analyzer/cost-list" [48 :any "op interop-prop"] [49 :fn []]] [50 :if [51 :any "no-axiom ="] [52 :any "dom nth"] [53 :op "vector" ["any" "any"] [54 :const :kw] [55 :var "fs"]]]] [56 :if [57 :any "no-axiom ="] [58 :let "f" [59 :call "vs.analyzer/cost-anode" [60 :any "op interop-prop"]] [61 :let "as" [62 :call "vs.analyzer/cost-list" [63 :any "op interop-prop"] [64 :fn []]] [65 :if [66 :any "no-axiom ="] [67 :any "vector-items"] [68 :if [69 :if [70 :any "no-axiom ="] [71 :any "no-axiom <"] [72 :const :false]] [73 :op "vector" ["any" "any"] [74 :const :kw] [75 :var "as"]] [76 :if [77 :any "no-axiom ="] [78 :any "vector-items"] [79 :op "vector" ["any" "any"] [80 :const :kw] [81 :const :other]]]]]]] [82 :op "vector" ["any" "any"] [83 :const :kw] [84 :var "op"]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

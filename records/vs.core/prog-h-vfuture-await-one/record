@@ -29,8 +29,8 @@ inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture-thunk
 inline vs.core/prog-h-vfuture?
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-vfuture-await-one" ["vf" "quantum-ms"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "st" [8 :any "no-axiom vs.core/prog-h-vfuture-status"] [9 :if [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom ="] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :any "no-axiom ="]]]]] [21 :const :other] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :const :other] [25 :any "op do"]]]] [26 :any "no-axiom vs.core/prog-h-slot-settled?"]]] [27 :any "no-axiom vs.core/prog-h-future-done?"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-vfuture-await-one" ["vf" "quantum-ms"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "st" [8 :any "no-axiom vs.core/prog-h-vfuture-status"] [9 :if [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom ="] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :any "no-axiom ="]]]]] [21 :const :true] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :const :false] [25 :let "_" [26 :any "no-axiom vs.core/prog-h-vfuture-force"] [27 :const :true]]]]] [28 :any "no-axiom vs.core/prog-h-slot-settled?"]]] [29 :any "no-axiom vs.core/prog-h-future-done?"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

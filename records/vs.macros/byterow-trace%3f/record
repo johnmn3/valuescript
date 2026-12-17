@@ -12,8 +12,8 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "trace"
 leaf fn 7 "reset!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.macros/byterow-trace?" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "no-axiom ="] [7 :any "op do"]] [8 :any "no-axiom ="]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.macros/byterow-trace?" [] [1 :let "m" [2 :any "dom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "no-axiom ="] [7 :let "_" [8 :any "dom reset!"] [9 :var "b"]]] [10 :any "no-axiom ="]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

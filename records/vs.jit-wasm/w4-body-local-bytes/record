@@ -13,8 +13,8 @@ leaf fn 6 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t1 :long t2] [:Counted [:or :nil t0]] [:Join t1 t3 t3] [:Num t3] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w4-body-local-bytes" ["pairs" "n"] [1 :let "np" [2 :call "vs.jit-wasm/-vcount" [3 :var "pairs"]] [4 :if [5 :any "no-axiom ="] [6 :op "vector" []] [7 :let "maxslot" [8 :loop [["i" [9 :const 0]] ["m" [10 :any "no-axiom -"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom inc"] [15 :let "s" [16 :call "vs.jit-wasm/-vnth" [17 :call "vs.jit-wasm/-vnth" [18 :var "pairs"] [19 :var "i"]] [20 :const 0]] [21 :if [22 :any "no-axiom >"] [23 :var "s"] [24 :var "m"]]]] [25 :var "m"]]] [26 :loop [["s'1" [27 :var "n"]] ["v" [28 :op "vector" []]]] [29 :if [30 :any "no-axiom <="] [31 :recur [32 :any "no-axiom inc"] [33 :call "vs.jit-wasm/-vconj" [34 :var "v"] [35 :call "vs.jit-wasm/w5-pairs-get" [36 :var "pairs"] [37 :var "s'1"]]]] [38 :var "v"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

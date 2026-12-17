@@ -26,8 +26,8 @@ inline vs.analyzer/ty-quiet?
 inline vs.analyzer/ty-settled?
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-settle!" [] [1 :if [2 :any "no-axiom not"] [3 :any "op do"] [4 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-settle!" [] [1 :if [2 :any "no-axiom not"] [3 :let "_" [4 :call "vs.analyzer/ty-solve!"] [5 :let "_'1" [6 :if [7 :any "no-axiom not"] [8 :call "vs.analyzer/ty-improve!"] [9 :const nil]] [10 :if [11 :call "vs.analyzer/ty-quiet?"] [12 :any "dom reset!"] [13 :const nil]]]] [14 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

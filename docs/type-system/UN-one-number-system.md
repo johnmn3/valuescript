@@ -1857,3 +1857,257 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   PASS, un_cut_names PASS, each in both modes; pscr_agg PASS. un_doors ran with the source map off. un_mode and
   un_cut_names ran with the hook installs qualified, which the carry reads from source. mode_keys and the board wait for
   the landing's core.
+
+### L2's pair build out of slab, 2026-12-16 (6:48 PM – 8:30 PM ET): the producer is THE BOUND EDGE's carry
+
+- **What failed.** `bin/vs build --jobs 4 --link /home/user/un-work/l2` on ts/unit-n-n4 `da077842d9`, 6:48:43 – 6:49:52 PM
+  ET, rc 134: `vs: compiling the build (toolchain/vs-build.vs) …`, then `out of memory: no memory left in the slab,
+  building a vector` and `vs-load: trap: unreachable`.
+- **Re-derived at main 7a1a33a5e97's installed pair, each compile fresh (`VS_COMPILE_CACHE=0`):**
+  - The front's Java-stream mint (`served-ctx` → `records/evestream`) runs out of slab in `session-form-of` →
+    `each-body`, on `records/java.lang.%53ystem/__form0/meta.wasm` (39 B).
+  - Main's `records.vs` (marked) streams the same source in 5 s (`33 definitions · 36 modules`). L2's `records.vs`
+    (unmarked), put in main's tree and nothing else changed, runs out of slab the same way.
+  - Not the library stream: with `VS_LIB_STREAM=0` the module is byte-identical and runs out the same way.
+  - Not the inference: with `VS_TYPES=0` the module is byte-identical too.
+  - A print inside `each-body`'s loop test hides the fault: every copy that answered right carried prints.
+  - A 12-line program reproduces it: `each-body` over the 39-byte module.
+- **The cause, read from that program's module (`wasm2wat`).**
+  - Both of `each-body`'s loops take THE BOUND EDGE (U2-unboxing.md §5.1): the outer test `(= k cnt)` and the inner
+    `(< j nl)`. Both bounds are unclassed results of `vs.toolchain.wasm/uleb`.
+  - Both long copies of the bound are written to local 43, the frame's T1 carry.
+  - After the inner loop runs, the outer test compares `k` with the inner `nl`, 0 here. It never matches, and the walk
+    conj's until the slab is full.
+  - `w5-lb-env` was to mark the carry taken, so that no second edge nests inside the copy (`w5-lb-plan`'s comment). It
+    wrote the mark with `w5-env-put` of a key already in the env, and `w5-env-get` answers the first match, so the
+    mark was never read. `0d0df8a486` fixed the same hazard for `b` with `w5-env-set` and left the key.
+- **Why L2 shows it and main did not.** On main `records.vs` was a language namespace, and the rung and its edge are
+  the user-namespace path. L2 deletes the marker, so main's pair compiles the toolchain onto the edge.
+- **Main's user programs answer wrong, silently**, on main's pair (scratch programs, 8:24 – 8:31 PM ET):
+  - a loop of `(= k cnt)` over `(parse-long "3")`, around one of `(< j m)` over `(parse-long "1")`, collects `[10]` for
+    `[10 10 10]`;
+  - the same shape summing with `<` answers 4 for 10;
+  - over `(first v)` it collects `[2 2]` for `[2 2 2 2]`.
+- **The fix.** `w5-lb-env` sets the key (`w5-env-set`). It is one form. `backend.vs`'s `d-emit-lb-loop` calls
+  `jw/w5-lb-env`, so the DSL twin takes the same fix.
+- **The test.** `test/xfail/type-system/un/lb_nested_carry_test.vs` has five rows; each outer loop stops itself past 20
+  trips, by a test of `k` alone.
+  - On main's pair it is red: `lb_nested_carry_test.vs (2 passed, 3 failed)`, 8:27 PM ET.
+  - Printed by `bin/vs run`, the rows answer `[10]`, `[]` (right), `4`, `[2 2]`, and the records walk stops at its
+    guard.
+  - Not explained: the run shows four wrong rows where the test counts three failures.
+- **L2 is blocked on it.** L2's pair cannot be built while main's pair compiles the toolchain and harvests L2's unmarked
+  corpus: every user-namespace form of this shape would carry the fault.
+  - The fix goes first, on its own branch `ts/unit-n-lbfix` off main. L2 merges it and builds on the pair that
+    carries it.
+  - L2's second build is charged to this producer defect (rule 22).
+- **To re-derive on a fixed pair (unverified, not claimed).** `mode_keys` and the `num_rows` board ran out of slab
+  "building a vector" on L1's pair #4 (above), recorded then as program size on a coreless pair.
+
+### The fix's probe pair: the change list, frozen before the build
+
+- It carries:
+  1. main `7a1a33a5e97`;
+  2. `src/vs/jit_wasm.vs`: `w5-lb-env` sets the carry key, with its comment and `w5-env-set`'s;
+  3. `test/xfail/type-system/un/lb_nested_carry_test.vs`;
+  4. this ledger;
+  5. nothing else.
+- The command: `bin/vs build --jobs 4 --link /home/user/un-work/lbfix` on `ts/unit-n-lbfix`. It runs alone, in the
+  background, with a 2-hour limit and a log, and is judged by its own lines.
+- What the pair must show:
+  - the records check `stale 0 · doubled 0` after the harvest, and its RECORDS-CHANGED set;
+  - `lb_nested_carry_test` 5 passed, 0 failed;
+  - the same five rows printed right by `bin/vs run`;
+  - `test/vs/u2_bound_edge_fn_frame_test.vs` and the rung tests (`test/vs/rung_*`, `jit_long_rung*`) as on main's pair.
+
+### The fix's probe pair, 2026-12-16 (8:39:59 – 9:06:25 PM ET): green on its list
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/lbfix` on `be2c41fb04`, alone, in the background, with
+  a log; rc 0.
+  - `VS-BUILD stale set: 1 records in 1 files` (8:41:17 PM ET): `jit_wasm.vs`, the one changed form.
+  - `HARVEST: src/vs/jit_wasm.vs · minter a0388bd686e1352b · stale 0`.
+  - `RECORDS-CHECK: definitions 23619 · stale 0 · doubled 0 · layout value 17495 c` (8:52:08 PM ET).
+  - DROPDEL-VERIFY OK; UNRESOLVED-CALLEES `sites=1142 names=42` CLEAN; ARM-CHECK CLEAN.
+  - `VS-BUILD linked /home/user/un-work/lbfix/link/byform.wasm c7eae9f00b11b8cc` (9:06:25 PM ET). The pair is a probe
+    and stays out of the tree.
+- **The records it wrote** are commit `04a492b7e7` (tier 1 green). It changes 1,563 files in four namespaces:
+  `vs.jit-wasm` 1,380, `vs.wasm.backend` 146, `vs.jit.runtime-abi` 35, `vs.wasm.encode` 2.
+  - 331 files are modified: 248 records and 78 `fn.wasm`.
+  - 1,231 built stamps are renamed to new hashes, and 1 stamp is deleted.
+  - The fix's own outputs are `w5-lb-env` and its two callers in `jit_wasm.vs`, `w5-lb-plan` and `w5-emit-lb-loop`.
+- **Not explained, for the coordinator: the harvest rewrites forms the fix does not touch.**
+  - Of the 248 records, 74 gain `typed` lines (91 lines in all) and 5 lose some (6 lines). 67 `leaf` lines are
+    added and 22 removed.
+  - Main's committed records do not have those lines under the same minter, `a0388bd686e1352b`. For example,
+    `vs.jit-wasm/call-arg` gains `typed 0 any,long>any fn$t0` and `typed 1 any,double>any fn$t1`.
+  - So a harvest by main's dev image does not reproduce main's own records for these forms. The cause is not
+    measured.
+- **On the pair** (`VALUESCRIPT_PATH=/home/user/un-work/lbfix/link/byform.wasm`):
+  - `lb_nested_carry_test`: `VS-TEST: files=1 pass=1 fail=0 walled=0` (9:07 PM ET). On main's pair it was 2 passed,
+    3 failed.
+  - The five rows printed by `bin/vs run` (9:10 PM ET): `[10 10 10]`, `[]`, `10`, `[2 2 2 2]`, `[[35 36 39]]`.
+  - `eb0`, the 12-line copy of `records.vs`'s each-body with no guard, ran out of slab on main's pair. On this pair it
+    answers `[[35 36 39]]`.
+  - In eb0's module text, `local.set 43` falls from 6 to 4, loop bodies from 12 to 10, and each-body from 2,455 to
+    2,047 lines. The inner loop no longer copies its bound into the outer loop's local.
+- **The rung tests answer as on main's pair.** The command is `bin/vs test 'rung_|jit_long_rung|u2_bound_edge'`:
+  - main's pair (8:30:18 – 8:39:38 PM ET): `VS-TEST: files=17 pass=16 fail=1 walled=0`;
+  - the fix pair (9:11:46 – 9:21:17 PM ET): `VS-TEST: files=17 pass=16 fail=1 walled=0`;
+  - the one red on both is `vs/rung_param_arm_test.vs (8 passed, 3 failed)`, so it predates the fix.
+- **What is next.**
+  - `ts/unit-n-lbfix` is ready to land: the fix, its test, its records and this ledger.
+  - Once it lands, `lb_nested_carry_test.vs` moves to `test/vs/`.
+  - Then L2 merges main and rebuilds its pair on a compiler that carries the fix.
+
+### mode_keys on main's pair, 2026-12-16 (9:31 – 9:50 PM ET): the overflow mode is lost in the windowed compile
+
+- **The first run on a landed pair** (ledger item 2): `bin/vs compile test/xfail/type-system/un/mode_keys.vs`, then
+  `vs-aot --host --inherit-env --dir /::/ mode_keys.wasm /home/user/un-main <scratch>`, on main's pair
+  `a0388bd686e1352b`, from `ts/unit-n-lbfix` `ef2506e778`.
+  - The compile: rc 0, 5,590,743 B, 9:31:04 – 9:32:54 PM ET. It links over the core (`LINK-TEMPLATE
+    valuescript-core+rx+lib.wasm`). It does not run out of slab, so the out-of-slab on coreless pair #4 (above) was
+    the program's size over the whole builder.
+  - The run (9:32:54 – 9:34:06 PM ET): `MODE-KEYS: FAIL 9/13`.
+    - Every wrap row is right, and so are the four refusals of `(--vs-long-overflow …)` (exit 75).
+    - The four throw rows (`run` twice and `-e`) print `-9223372036854775808` with exit 0.
+    - `records trees of the file`: want 2, got none.
+- **Re-derived by hand** on the same pair:
+  - `bin/vs -e '(+ 9223372036854775807 (count [1]))' --long-overflow throw` prints `-9223372036854775808`, rc 0. It
+    does the same with `VS_RUN_CACHE=0 VS_COMPILE_CACHE=0`, so it is not a cache. (aot/vs.c's -e entry refuses a
+    line with any word but `-q` after the form, so the front serves this line.)
+  - `bin/vs compile --long-overflow throw` of a three-line file writes the same bytes as the wrap compile.
+  - By route, a body never compiled before (`(defn g7q [x y] (+ (* x 3) y 40961))`, throw mode):
+    - in-process (`VS_LINK_CORE=0`): the run throws `long overflow`;
+    - windowed (`VS_COMPILE_WINDOW_BYTES=1`), with the core and without it: the run wraps.
+  - `VS_TEST_DIR=test/xfail/type-system/un bin/vs test --long-overflow throw un_table_mode`: `files=1 pass=1 fail=0
+    long-overflow=throw`. The test route compiles in-process (`compile ovfthrow …`).
+  - The builder itself (`vs-aot … valuescript.wasm compile <words> ovf2.vs`, the records' arithmetic names):
+    - `pair ovfthrow`, `ovfthrow pair` and `pair ovfthrow w0:1000000` record `vs.core/num-addx` and `num-mulx`;
+    - `pair w0:1000000 ovfthrow`, `pair w0:5 ovfthrow`, `pair w1:1000000 ovfthrow` and `pair w0:1000000 x ovfthrow`
+      record `vs.core/num-add` and `num-mul`.
+- **The cause.** `boot.vs`'s compile arm asked `ovf_word_p` after the source read. The read's iovec is stg+32/+36,
+  which is argv[4] and argv[5] of the staging block's pointer array. The windowed compile's
+  `compile pair w<S>:<C> ovfthrow …` holds the word at argv[4].
+- **What users saw.** Under `--long-overflow throw`, every `vs run` and `vs -e` (mesh-run compiles windowed) and a
+  `vs compile` beside a core compiled in wrap, silently. `vs test` was right.
+- **The records-trees row is another producer, the landing's.** The landed dev image's key,
+  `src/vs/kernel/wasm/valuescript-dev.key`, reads `a0388bd686e1352b-8c36e5f450f36dee`. `8c36e5f450f36dee` is the
+  records tree of `9ca3977d6b`. Main's records tree has been `580513a4179a3970` since `6747330612`, the re-stamp
+  commits. The front uses a landed image only when its key names this records tree (build.vs `landed-image`), so no
+  `vs run` on main takes THE INCREMENTAL RUN, and the row finds no trees. It is reported to the coordinator and not
+  fixed here.
+- **The fix.** `$start` reads the word into a local, `ovfw`, right after its verb scan and before anything writes the
+  staging block. The compile arm marks from `ovfw`. THE SESSION already asks before its first read.
+
+### The overflow fix's probe pair: the change list, frozen before the build
+
+- It carries:
+  1. `ts/unit-n-lbfix` `ef2506e778`: the bound-edge fix, its records and its ledger;
+  2. `src/vs/kernel/wasm/boot.vs`: `ovfw`, its comment, and `ovf_word_p`'s comment;
+  3. this ledger;
+  4. nothing else.
+- Gated first, on the fast path: `scripts/dsl-port-gate boot` must read EMITTED. It did, 9:49:03 PM ET:
+  `DSL-PORT boot EMITTED 183225 B … windows=19 defns=513/513`, `DSL-PORT: 1/1 emitted`.
+- The command: `bin/vs build --jobs 4 --link /home/user/un-work/ovfwin` on `ts/unit-n-ovfwin`. It runs alone, in the
+  background, with a log, and is judged by its own lines. The last build of this kind, the bound-edge fix's, took
+  26 min 26 s.
+- What the pair must show:
+  - the records check `stale 0 · doubled 0`, and its RECORDS-CHANGED set;
+  - by hand, `compile pair w0:1000000 ovfthrow` records `vs.core/num-addx`;
+  - `mode_keys` with `VALUESCRIPT_PATH` at the pair: the four throw rows right. The records-trees row stays red, since
+    a probe pair has no landed dev image beside it; so the expected count is 12 of 13;
+  - `lb_nested_carry_test` 1 passed, as on the bound-edge pair;
+  - `un_table_mode_test` and `un_mode_test` under `--long-overflow throw`, as on main's pair.
+
+### The overflow fix's probe pair, 2026-12-16 (9:50:57 – 10:05:09 PM ET): green on its list but one row, which was mine
+
+- **The build.** `bin/vs build --jobs 4 --link /home/user/un-work/ovfwin` on `93bd994ac0`, alone, in the background,
+  with a log; rc 0, 14 min 12 s.
+  - `VS-BUILD stale set: 2 records in 1 files` (9:52:02 PM ET): `boot.vs`'s `ovf_word_p` and `start`.
+  - `kernel boot: defns 512 · written 512 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY: 512/512 equal · 0 refused ·
+    0 differ`.
+  - `RECORDS-CHECK: definitions 23619 · stale 0 · doubled 0 · layout value 17495 c` (9:59:05 PM ET).
+  - UNRESOLVED-CALLEES `sites=1142 names=42` CLEAN; ARM-CHECK CLEAN; DROPDEL-VERIFY OK.
+  - `VS-BUILD linked /home/user/un-work/ovfwin/link/byform.wasm fa00bfea79d076c7` (10:05:09 PM ET). The pair is a
+    probe and stays out of the tree.
+- **Its records** are commit `326566ca90` (tier 1 green): 514 files, all of `vs.kernel.wasm.boot`.
+- **On the pair**, each check judged by its own lines (10:05 – 10:12 PM ET):
+  - by hand, `compile pair w0:1000000 ovfthrow` records `vs.core/num-addx` and `num-mulx`; without the word, `num-add`
+    and `num-mul`. On main's pair the first line recorded `num-add`.
+  - `mode_keys` (main's compile of it; its children run `bin/vs` on this pair): `MODE-KEYS: FAIL 12/13`. The four
+    throw rows are right: `run throw` twice answers `long overflow`, and `-e throw` exits 1 naming it. The one red is
+    `records trees of the file` (want 2, got none), which is the landing's dev image key, above. On main's pair:
+    9 of 13.
+  - `lb_nested_carry_test`: `VS-TEST: files=1 pass=1 fail=0`.
+  - `bin/vs test --long-overflow throw 'un_table_mode|un_mode_test'`: un_table_mode passes; `un_mode_test.vs (34
+    passed, 1 failed)`.
+- **The un_mode row was a pin of the defect.** `the-mode-is-a-launch-word-of-the-compile` counted the text
+  `(wasm/when (ovf_word_p stg) (ovf_mark))` in `boot.vs` and wanted 2: one for `session`, one for `compile`. The
+  fixed tree has 1, main's has 2.
+  - The row reads the source, not the pair: main's pair read the same 34 passed, 1 failed over the fixed tree (10:12
+    PM ET).
+  - Restated: the session's line once; and in `$start`, `(wasm/set! ovfw (ovf_word_p stg))` before the first
+    `fd_read`, with the compile arm's `(wasm/when ovfw (ovf_mark))`. It now checks where the word is read, which the
+    old row could not see.
+  - On the fix pair it passes in both modes: `--long-overflow throw` `VS-TEST: files=1 pass=1 fail=0` (10:14:38 PM
+    ET), wrap `files=1 pass=1 fail=0` (10:15:33 PM ET). On main's tree it is red: main's `boot.vs` has no `ovfw` and
+    two of the session's line.
+- **What is next.**
+  - `ts/unit-n-ovfwin` is ready to land. It carries the bound-edge fix (`ts/unit-n-lbfix`), so landing its tip
+    lands both with one build.
+  - Once it lands, mode_keys reads 13 of 13 only when the landed dev image's key names the landed records tree.
+
+### L1's item 3, the num_rows board, on main's pair, 2026-12-16 (10:19:10 – 10:23:10 PM ET)
+
+- The command: `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows`. It ran alone, in the
+  background, with a log; rc 0, 4 min 0 s.
+  - Builder `a0388bd686e1352b`, main's; engine `out/vs 5dd936568a15ede0`.
+  - Tree `eaf7aa5b30`: main with the two fixes above, which the installed pair does not carry.
+  - The receipt is `docs/receipts/2026-12-16-unit-n-board/`.
+- `scoreboard: GEOMEAN VS÷JVM ×1.1 · 17 rows · 3 processes a side · answers 17/17`. N.0's board read ×18.9.
+- **The gap to the done bar** (each row ≤ ×1.0, answers agree): seven rows are over, largest first, N.0's ratio
+  after each.
+  - `add-exact` ×1616.0 (×1658): the largest gap, almost unmoved;
+  - `div-ratio` ×22.1 (×106);
+  - `dbl-boxed` ×7.7 (×146);
+  - `add-boxed` ×4.1 (×36.9);
+  - `eq-boxed` ×3.5 (×38.5);
+  - `mul-unchecked` ×3.3 (×3.6);
+  - `eq-long` ×1.1 (×1.04).
+- At or under ×1.0, ten rows:
+  - `quot-long` ×0.981 (×3.1), `dbl-math` ×0.980 (×304), `bits-64` ×0.972 (×2389), `long->double` ×0.936 (×1069);
+  - `double->long` ×0.525 (×110), `eqeq-mixed` ×0.273 (×287), `mul-long` ×0.194 (×0.195);
+  - `rem-mod` ×0.126 (×0.27), `add-unchecked` ×0.015 (×0.015), `add-long` ×0.009 (×0.63).
+- Not explained: `add-long` reads 0.005 ns a trip, against 0.326 ns at N.0, and `add-unchecked` 0.004. A trip that
+  cheap suggests the loop's body was folded away; the answers agree. Not measured.
+- The out-of-slab on coreless pair #4 (above) was the program's size: on the landed pair, which links over the core,
+  the board ran.
+
+### The merge of main f7957e9f391 (landing #20), 2026-12-17 (10:57 – 11:08 AM ET)
+
+- C, 10:54 AM ET: #20 landed (pair `84d843e7bb4b9a9b`); merge main, run tier 1, push, and post the tip if it is ready
+  for #21.
+- **Sources merge clean.** #20's `boot.vs` change (the `leg!stext` import, and `ses_install`'s tag 11 through it)
+  touches neither `$start`'s `ovfw` nor the compile arm. Main changed none of this branch's other six files. The
+  merge differs from main by this branch's seven files: 363 insertions, 8 deletions.
+- **Records take main's tree whole.** `HEAD:records` is `ad6a37b56d9c5703`, main's.
+  - 237 conflicts, all under `records/`, take main's side. 1,231 paths that only the two probe harvests added are
+    removed.
+  - Those harvests (04a492b7e7, 326566ca90) were minted by #19's pair `a0388bd686e1352b` over #19's tree. #20
+    re-stamped the universe by `84d843e7bb4b9a9b` (2b6e003fb2) and re-minted eve's closure (41f42cafa2), so they are
+    superseded. They stay in history as their probe pairs' receipts.
+  - So the merge's stale set is this branch's edited forms and the callers built against them, and the #21 landing
+    harvests them. On the probe pairs those harvests were 1,563 files (the bound-edge fix: `vs.jit-wasm` 1,380,
+    `vs.wasm.backend` 146, `vs.jit.runtime-abi` 35, `vs.wasm.encode` 2) and 514 files (the overflow fix:
+    `vs.kernel.wasm.boot`).
+- **The landing defect, re-derived on #20.** `valuescript-dev.key` reads `84d843e7bb4b9a9b-c7e1086dcc8bcd5c`.
+  - `c7e1086dcc8bcd5c` is the records tree of 74e06aa56b, the landing's own harvest. The key was last written in
+    2b6e003fb2, the universe re-stamp, which moved the tree to `8073a24ab9c98330`; eve's closure (41f42cafa2) moved
+    it to `ad6a37b56d9c5703`, main's.
+  - #19 had the same shape: key `a0388bd686e1352b-8c36e5f450f36dee`, against main's `580513a4179a3970`.
+  - So the landed dev image is refused on main, and mode_keys's records-trees row stays red until the landing writes
+    the key after its last records commit.
+- **Tier 1 on the merge:** `scripts/check-tier1` → `TIER1: GREEN`, rc 0, ended 11:07:55 AM ET. Its
+  `release-check-caps` ran in full, about 6 min, since the re-stamped records missed its cache.
+- **What is next.** This branch's tip is ready for #21: the bound-edge fix and the overflow fix, one build, over
+  #20. L2 (`ts/unit-n-n4`) follows once #21 is on main.

@@ -14,8 +14,8 @@ leaf fn 7 "vs.core/rt-rethrow"
 leaf fn 8 "vs.core/rt-atom-peek"
 leaf fn 9 "vs.core/rt-atom-mark!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-epoch-pin"]] [:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-atom-peek"]] [:any [:no-summary "vs.core/rt-rethrow"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-state-tail" ["e" "a" "old" "nv" "own"] [1 :let "w" [2 :any "no-axiom vs.core/rt-atom-meta-get"] [3 :if [4 :any "no-axiom vs.core/rt-map?"] [5 :let "r" [6 :any "no-axiom vs.core/rt-try3"] [7 :if [8 :any "no-axiom vs.core/rt-thrown?"] [9 :any "op do"] [10 :any "op do"]]] [11 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-state-tail" ["e" "a" "old" "nv" "own"] [1 :let "w" [2 :any "no-axiom vs.core/rt-atom-meta-get"] [3 :if [4 :op "rt-map?" ["any"] [5 :var "w"]] [6 :let "r" [7 :any "no-axiom vs.core/rt-try3"] [8 :if [9 :any "no-axiom vs.core/rt-thrown?"] [10 :let "_" [11 :if [12 :any "no-axiom >="] [13 :any "no-axiom vs.core/rt-epoch-unpin"] [14 :const nil]] [15 :any "no-axiom vs.core/rt-rethrow"]] [16 :let "_'1" [17 :if [18 :any "no-axiom not"] [19 :any "no-axiom vs.core/rt-atom-mark!"] [20 :const nil]] [21 :let "_'2" [22 :if [23 :any "no-axiom >="] [24 :any "no-axiom vs.core/rt-epoch-unpin"] [25 :const nil]] [26 :var "nv"]]]]] [27 :let "_'3" [28 :if [29 :any "no-axiom >="] [30 :any "no-axiom vs.core/rt-epoch-unpin"] [31 :const nil]] [32 :var "nv"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

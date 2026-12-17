@@ -23,8 +23,8 @@ leaf fn 16 "vs.core/prog-h-throwable"
 leaf fn 17 "throw-error"
 inline vs.core/prog-h-coll-subvec
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long] [:any [:no-summary "vs.core/rt-vec0"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--subvec--2" ["v" "a"] [1 :let "i" [2 :any "no-axiom vs.core/prog-h-int-cast"] [3 :let "n" [4 :if [5 :any "no-axiom vs.core/line-view?"] [6 :any "no-axiom vs.core/line-view-count"] [7 :any "no-axiom vs.core/rt-vcount"]] [8 :any "no-axiom vs.core/prog-h-coll-subvec"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

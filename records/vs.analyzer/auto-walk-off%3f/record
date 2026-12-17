@@ -10,8 +10,8 @@ leaf fn 3 "vs.analyzer/vs-kw-text"
 leaf fn 4 "vs/auto-walk"
 leaf fn 5 "values-equal"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/auto-walk-off?" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/nsc-meta" [3 :var "ns"]] [4 :if [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :any "no-axiom form-map?"]] [9 :let "n" [10 :any "no-axiom form-count"] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "k" [16 :any "no-axiom form-nth"] [17 :if [18 :if [19 :any "no-axiom reader-keyword?"] [20 :any "no-axiom ="] [21 :const :other]] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :recur [26 :any "no-axiom +"]]] [27 :recur [28 :any "no-axiom +"]]]] [29 :const :other]]]] [30 :const :other]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/auto-walk-off?" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/nsc-meta" [3 :var "ns"]] [4 :if [5 :if [6 :any "no-axiom nil?"] [7 :const :false] [8 :any "no-axiom form-map?"]] [9 :let "n" [10 :any "no-axiom form-count"] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "k" [16 :any "no-axiom form-nth"] [17 :if [18 :if [19 :any "no-axiom reader-keyword?"] [20 :any "no-axiom ="] [21 :const :false]] [22 :if [23 :any "no-axiom ="] [24 :const :true] [25 :recur [26 :any "no-axiom +"]]] [27 :recur [28 :any "no-axiom +"]]]] [29 :const :false]]]] [30 :const :false]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

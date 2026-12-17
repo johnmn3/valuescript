@@ -16,8 +16,8 @@ leaf fn 9 "cljs.core/"
 inline vs.macros/-core-head-name
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-step-head-name" ["form"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :call "vs.macros/-val-eq" [7 :any "no-axiom reader-symbol-name"] [8 :const :other]] [9 :var "and__0"]]] [10 :const :other] [11 :if [12 :let "and__0'1" [13 :call "vs.form-runtime/isList" [14 :var "form"]] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom reader-symbol?"] [18 :var "and__0'1"]]] [19 :let "h" [20 :call "vs.macros/-fnth" [21 :var "form"] [22 :const 0]] [23 :let "hns" [24 :any "no-axiom reader-symbol-ns"] [25 :call "vs.macros/-core-head-name" [26 :if [27 :any "no-axiom nil?"] [28 :any "no-axiom reader-symbol-name"] [29 :any "no-axiom str"]]]]] [30 :const nil]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

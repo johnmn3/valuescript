@@ -5,7 +5,7 @@ span sha256:2133b778ab6e363ec2c37a09ddc59b59d9168d98917285692b049d0ecc7c0831 209
 module fn fn.wasm sha256:2bd3564b92ee767fec906ba1b9df57027b187ff1f3ad3cc3575d1f674bf32c25 319 kind=1
 leaf fn 0 ""
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.ir/ir-hashbuf-new" ["cap"] [1 :const :other]]
 cost lp c.1 0
 cost lp b.1 0
@@ -15,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

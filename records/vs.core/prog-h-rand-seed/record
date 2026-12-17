@@ -17,8 +17,8 @@ leaf fn 10 "vs.core/prog-h-rand-next"
 leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "vs.core/rt-var-find"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-find"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-rand-seed" [] [1 :let "n" [2 :call "System/nanoTime"] [3 :let "m" [4 :call "System/currentTimeMillis"] [5 :let "x" [6 :any "no-axiom vs.core/prog-h-fmt-i32"] [7 :let "y" [8 :any "no-axiom vs.core/prog-h-fmt-i32"] [9 :let "z" [10 :any "no-axiom vs.core/prog-h-fmt-i32"] [11 :let "w" [12 :any "no-axiom vs.core/prog--bit-xor--2"] [13 :let "s0" [14 :any "no-axiom vs.core/rt-vconj"] [15 :any "op do"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-rand-seed" [] [1 :let "n" [2 :call "System/nanoTime"] [3 :let "m" [4 :call "System/currentTimeMillis"] [5 :let "x" [6 :any "no-axiom vs.core/prog-h-fmt-i32"] [7 :let "y" [8 :any "no-axiom vs.core/prog-h-fmt-i32"] [9 :let "z" [10 :any "no-axiom vs.core/prog-h-fmt-i32"] [11 :let "w" [12 :any "no-axiom vs.core/prog--bit-xor--2"] [13 :let "s0" [14 :any "no-axiom vs.core/rt-vconj"] [15 :let "_" [16 :any "no-axiom vs.core/rt-var-set!"] [17 :let "_'1" [18 :loop [["i" [19 :const 0]]] [20 :if [21 :any "no-axiom <"] [22 :let "_'2" [23 :any "no-axiom vs.core/prog-h-rand-next"] [24 :recur [25 :any "no-axiom +"]]] [26 :any "no-axiom vs.core/rt-nil"]]] [27 :any "no-axiom vs.core/rt-var-find"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

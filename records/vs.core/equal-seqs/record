@@ -16,8 +16,8 @@ leaf fn 9 "vs.core/vs-equal"
 inline vs.core/seq-count
 inline vs.core/seq-nth
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/equal-seqs" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/seq-count"] [3 :if [4 :any "no-axiom not="] [5 :const :other] [6 :let "la" [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :any "no-axiom vs.core/__vs-listSeqArm"]] [11 :let "lb" [12 :if [13 :any "no-axiom ="] [14 :const nil] [15 :any "no-axiom vs.core/__vs-listSeqArm"]] [16 :loop [["i" [17 :const 0]] ["ok" [18 :const :other]]] [19 :if [20 :any "no-axiom >="] [21 :var "ok"] [22 :if [23 :any "no-axiom vs.core/vs-equal"] [24 :recur [25 :any "no-axiom +"] [26 :var "ok"]] [27 :recur [28 :var "ca"] [29 :const :other]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/equal-seqs" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/seq-count"] [3 :if [4 :any "no-axiom not="] [5 :const :false] [6 :let "la" [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :any "no-axiom vs.core/__vs-listSeqArm"]] [11 :let "lb" [12 :if [13 :any "no-axiom ="] [14 :const nil] [15 :any "no-axiom vs.core/__vs-listSeqArm"]] [16 :loop [["i" [17 :const 0]] ["ok" [18 :const :true]]] [19 :if [20 :any "no-axiom >="] [21 :var "ok"] [22 :if [23 :any "no-axiom vs.core/vs-equal"] [24 :recur [25 :any "no-axiom +"] [26 :var "ok"]] [27 :recur [28 :var "ca"] [29 :const :false]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

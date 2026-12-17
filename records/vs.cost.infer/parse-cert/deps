@@ -2,6 +2,7 @@
 <
 =
 assoc
+conj
 count
 get
 inc
@@ -21,6 +22,7 @@ vs.cost.infer/s-index
 vs.cost.infer/s-long
 vs.cost.infer/s-split
 vs.cost.infer/s-starts?
+vs.cost.infer/v-of
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/defn-core

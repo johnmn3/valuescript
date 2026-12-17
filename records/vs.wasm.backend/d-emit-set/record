@@ -22,8 +22,8 @@ leaf clo-cac1d3445723e04a 0 "vs.jit-wasm/set-item"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-emit-set" ["cx" "node" "env"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/call-fi" [3 :var "cx"] [4 :call "vs.jit-wasm/wu-fi-d1"] [5 :call "vs.compiler-utils/dsl-list2" [6 :call "vs.wasm.backend/conj-all" [7 :var "cx"] [8 :var "env"] [9 :call "vs.jit-wasm/ir-set-count" [10 :var "node"]] [11 :fn []]] [12 :call "vs.jit-wasm/uni-set-off"]]] [13 :any "op var"]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

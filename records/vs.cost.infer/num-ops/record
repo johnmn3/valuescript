@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/num-ops
 source src/vs/cost/infer.vs
-span sha256:12c8cddb013b38201e4e6ab4439563c42e2473d165bcbe51db2cdf6759430d46 401
-module value value.wasm sha256:8309af9e5277604a5e1961d7eeecd8eb8464b2ac14b971e69ab909c86c782910 916 kind=2
+span sha256:320fddb68390591d2e1bbb1653997261ff926e30ed918a9defb92952bd3ddd24 593
+module value value.wasm sha256:288649dd219b0f348c05ff00f5b3c262cb46dbbdbfbf8b0c89f06edd5f1ca550 1025 kind=2
 leaf value 0 "vs.core/num-add"
 leaf value 1 "vs.core/num-sub"
 leaf value 2 "vs.core/num-mul"
@@ -18,25 +18,31 @@ leaf value 11 "vs.core/num-band"
 leaf value 12 "vs.core/num-bor"
 leaf value 13 "vs.core/num-bxor"
 leaf value 14 "vs.core/num-even?"
-leaf value 15 "+"
-leaf value 16 "-"
-leaf value 17 "*"
-leaf value 18 "inc"
-leaf value 19 "dec"
-leaf value 20 "quot"
-leaf value 21 "rem"
-leaf value 22 "<"
-leaf value 23 "<="
-leaf value 24 ">"
-leaf value 25 ">="
-leaf value 26 "bit-and"
-leaf value 27 "bit-or"
-leaf value 28 "bit-xor"
-leaf value 29 "even?"
-leaf value 30 "zipmap"
+leaf value 15 "vs.core/num-long"
+leaf value 16 "vs.core/num-int?"
+leaf value 17 "mmap/u8"
+leaf value 18 "+"
+leaf value 19 "-"
+leaf value 20 "*"
+leaf value 21 "inc"
+leaf value 22 "dec"
+leaf value 23 "quot"
+leaf value 24 "rem"
+leaf value 25 "<"
+leaf value 26 "<="
+leaf value 27 ">"
+leaf value 28 ">="
+leaf value 29 "bit-and"
+leaf value 30 "bit-or"
+leaf value 31 "bit-xor"
+leaf value 32 "even?"
+leaf value 33 "long"
+leaf value 34 "int?"
+leaf value 35 "u8"
+leaf value 36 "zipmap"
 type 1 [:map :string :string]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.cost.infer/num-ops" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

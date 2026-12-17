@@ -8,8 +8,8 @@ leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-str-byte?"
 leaf fn 3 "vs.core/rt-kw?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-pred-qual?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-sym?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :loop [["i" [6 :const 1]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom vs.core/rt-str-byte?"] [11 :const :other] [12 :recur [13 :any "no-axiom +"]]] [14 :const :other]]]] [15 :if [16 :any "no-axiom vs.core/rt-kw?"] [17 :let "n'1" [18 :any "no-axiom vs.core/rt-strlen"] [19 :loop [["i'1" [20 :const 2]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :any "no-axiom vs.core/rt-str-byte?"] [25 :if [26 :any "no-axiom <"] [27 :const :other] [28 :const :other]] [29 :recur [30 :any "no-axiom +"]]] [31 :const :other]]]] [32 :const :other]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-pred-qual?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-sym?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :loop [["i" [6 :const 1]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom vs.core/rt-str-byte?"] [11 :const :true] [12 :recur [13 :any "no-axiom +"]]] [14 :const :false]]]] [15 :if [16 :any "no-axiom vs.core/rt-kw?"] [17 :let "n'1" [18 :any "no-axiom vs.core/rt-strlen"] [19 :loop [["i'1" [20 :const 2]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :any "no-axiom vs.core/rt-str-byte?"] [25 :if [26 :any "no-axiom <"] [27 :const :true] [28 :const :false]] [29 :recur [30 :any "no-axiom +"]]] [31 :const :false]]]] [32 :const :false]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

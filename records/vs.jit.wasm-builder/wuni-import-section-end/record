@@ -8,8 +8,8 @@ leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-patch5"
 leaf fn 2 "\x02:ok"
 inline vs.jit.wasm-builder/wasm-buffer-length
 type 1 [:all [t0 t1] [[:Seqable t1 :long]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit.wasm-builder/wuni-import-section-end" ["mb" "positions"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/wuni-import-section-end" ["mb" "positions"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-patch5" [3 :var "mb"] [4 :any "dom nth"] [5 :any "no-axiom -"]] [6 :const :kw]]]
+cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

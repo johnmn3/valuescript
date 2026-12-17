@@ -18,8 +18,8 @@ leaf clo-d4e0d61b385b7090 3 "values-equal"
 leaf clo-d4e0d61b385b7090 4 "fn*"
 leaf clo-d13b1ac9db74177a 0 "vs.analyzer/f1-mentions-local?"
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/f1-fns-capture?" ["f" "fns" "locals"] [1 :let "lit?" [2 :fn []] [3 :let "cap?" [4 :fn []] [5 :let "n" [6 :any "no-axiom form-count"] [7 :if [8 :any "op call"] [9 :const :other] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "op call"] [16 :const :other] [17 :recur [18 :any "no-axiom +"]]] [19 :const :other]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f1-fns-capture?" ["f" "fns" "locals"] [1 :let "lit?" [2 :fn []] [3 :let "cap?" [4 :fn []] [5 :let "n" [6 :any "no-axiom form-count"] [7 :if [8 :let "g" [9 :var "f"] [10 :if [11 :any "lcall"] [12 :call "vs.analyzer/f1-mentions-local?" [13 :var "g"] [14 :var "locals"]] [15 :const :false]]] [16 :const :true] [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :let "g'1" [23 :any "no-axiom form-nth"] [24 :if [25 :any "lcall"] [26 :call "vs.analyzer/f1-mentions-local?" [27 :var "g'1"] [28 :var "locals"]] [29 :const :false]]] [30 :const :true] [31 :recur [32 :any "no-axiom +"]]] [33 :const :false]]]]]]]]
 cost none :any 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

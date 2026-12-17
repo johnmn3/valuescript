@@ -1,0 +1,19 @@
+vs-record 1
+name vs.cost.infer/kw-lit?
+source src/vs/cost/infer.vs
+span sha256:56cf7c48feacc3490bd72d39f66dd3bb3077f92be9d65940a4b679eef9d8c00d 398
+module fn fn.wasm sha256:89db153f5254a73e711063e43b222b3541b8950adacf3db6b4c41b5d3fd9e25c 763 kind=1
+leaf fn 0 "\x02:lit"
+leaf fn 1 "first"
+leaf fn 2 "values-equal"
+leaf fn 3 "kw"
+leaf fn 4 "second"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-integer?"
+leaf fn 7 "less-or-equal"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/kw-lit?" ["x"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom vs.core/num-integer?"] [11 :if [12 :var "and__2"] [13 :any "no-axiom <="] [14 :var "and__2"]]] [15 :var "and__1"]]] [16 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

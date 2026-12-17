@@ -29,8 +29,8 @@ inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] :string [:any [:no-summary "form-nth"]] [:or :boolean :nil] t0 [:or :nil t1] :none] :nil]]]
 typed 0 any,any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-oc-helper" ["x" "at" "P" "stmt" "K" "ns" "depth"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :let "q" [4 :any "no-axiom str"] [5 :let "argc" [6 :any "no-axiom -"] [7 :if [8 :any "no-axiom <"] [9 :call "vs.analyzer/eo-oc-bad!" [10 :const :other]] [11 :if [12 :call "vs.analyzer/eo-vhas?" [13 :any "no-axiom deref"] [14 :var "q"]] [15 :const nil] [16 :let "pp" [17 :call "vs.analyzer/eo-oc-parts" [18 :var "h"] [19 :var "at"] [20 :var "argc"] [21 :var "ns"]] [22 :any "op do"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-oc-helper" ["x" "at" "P" "stmt" "K" "ns" "depth"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :let "q" [4 :any "no-axiom str"] [5 :let "argc" [6 :any "no-axiom -"] [7 :if [8 :any "no-axiom <"] [9 :call "vs.analyzer/eo-oc-bad!" [10 :const :other]] [11 :if [12 :call "vs.analyzer/eo-vhas?" [13 :any "dom deref"] [14 :var "q"]] [15 :const nil] [16 :let "pp" [17 :call "vs.analyzer/eo-oc-parts" [18 :var "h"] [19 :var "at"] [20 :var "argc"] [21 :var "ns"]] [22 :let "_" [23 :any "dom reset!"] [24 :if [25 :any "no-axiom nil?"] [26 :call "vs.analyzer/eo-oc-bad!" [27 :const :other]] [28 :call "vs.analyzer/eo-oc-check" [29 :any "dom nth"] [30 :any "dom nth"] [31 :var "stmt"] [32 :var "K"] [33 :var "ns"] [34 :any "no-axiom +"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

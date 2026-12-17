@@ -1,0 +1,29 @@
+vs-record 1
+name vs.cost.infer/door-sub
+source src/vs/cost/infer.vs
+span sha256:850449a7fd6e23fb369022615cffdd6f1007895fc7aebfcecac22aea14c0ad12 524
+module fn fn.wasm sha256:ef2114871add171fdec082eac0a47c2f174037115fdfe17217f7aee27215551e 1056 kind=1
+module clo-11b65dc81e40ae50 clo-11b65dc81e40ae50.wasm sha256:1d922e9a8cecbbd5b4e78feb6e493491e91af3f66ef8d4d4c58a0e0b36109507 482 kind=1 cid=clo-11b65dc81e40ae50 capc=1 argc=1
+module clo-9c4427325ed8ab45 clo-9c4427325ed8ab45.wasm sha256:b362dcfbab0b5469b844b5f6d0b00618f946b0d3dc6a421e0726b2f854a686fc 355 kind=1 cid=clo-9c4427325ed8ab45 capc=1 argc=1
+leaf fn 0 "first"
+leaf fn 1 "\x02:local"
+leaf fn 2 "values-equal"
+leaf fn 3 "clo-11b65dc81e40ae50"
+leaf fn 4 "vs.cost.infer/v-some"
+leaf fn 5 "nth"
+leaf fn 6 "vs.cost.infer/door-sub"
+leaf fn 7 "\x02:call"
+leaf fn 8 "second"
+leaf fn 9 "clo-9c4427325ed8ab45"
+leaf fn 10 "vs.cost.infer/v-map"
+leaf fn 11 "\x02:vector"
+leaf clo-11b65dc81e40ae50 0 "nth"
+leaf clo-11b65dc81e40ae50 1 "second"
+leaf clo-11b65dc81e40ae50 2 "values-equal"
+leaf clo-9c4427325ed8ab45 0 "vs.cost.infer/door-sub"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 :nil t2] [:Join t3 t2 [:or :nil t3]] [:Seqable t0 t1] [:Seqable t1 t4] [:Seqable t3 [:any [:no-summary "second"]]]] [:fn [[t0 [:any [:no-summary "second"]]] [:any [:no-summary "second"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/door-sub" ["bs" "x"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :call "vs.cost.infer/v-some" [7 :fn []] [8 :var "bs"]] [9 :if [10 :var "b"] [11 :call "vs.cost.infer/door-sub" [12 :var "bs"] [13 :any "dom nth"]] [14 :var "x"]]] [15 :if [16 :any "no-axiom ="] [17 :any "vector-items"] [18 :if [19 :any "no-axiom ="] [20 :any "vector-items"] [21 :var "x"]]]]]]
+cost none :any 2
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

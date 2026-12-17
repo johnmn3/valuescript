@@ -1,0 +1,15 @@
+=
+count
+get
+nil?
+not=
+nth
+subs
+vs.cost.infer/dom-fns
+vs.cost.infer/int-key?
+vs.cost.infer/kw-lit?
+vs.cost.infer/s-starts?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

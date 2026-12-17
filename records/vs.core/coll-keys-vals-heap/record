@@ -33,8 +33,8 @@ inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] :long t1] :nil]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/coll-keys-vals-heap" ["coll" "col" "who"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :if [7 :any "no-axiom ="] [8 :const nil] [9 :if [10 :any "no-axiom vs.core/coll-jsmap-tagged?"] [11 :any "no-axiom vs.core/-hostless-wall"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom >="] [16 :const nil] [17 :let "e" [18 :any "no-axiom aget"] [19 :if [20 :if [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :const :other]] [26 :const :other]] [27 :any "no-axiom vs.core/-hostless-wall"] [28 :recur [29 :any "no-axiom +"]]]]]]]] [30 :if [31 :any "no-axiom ="] [32 :any "no-axiom vs.core/-hostless-wall"] [33 :any "op throw"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/coll-keys-vals-heap" ["coll" "col" "who"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :if [7 :any "no-axiom ="] [8 :const nil] [9 :if [10 :any "no-axiom vs.core/coll-jsmap-tagged?"] [11 :any "no-axiom vs.core/-hostless-wall"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom >="] [16 :const nil] [17 :let "e" [18 :any "dom aget"] [19 :if [20 :if [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :const :false] [25 :const :true]] [26 :const :false]] [27 :any "no-axiom vs.core/-hostless-wall"] [28 :recur [29 :any "no-axiom +"]]]]]]]] [30 :if [31 :any "no-axiom ="] [32 :any "no-axiom vs.core/-hostless-wall"] [33 :any "op throw"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

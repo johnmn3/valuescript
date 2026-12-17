@@ -5,8 +5,8 @@ span sha256:b98ac14491e2f67cccb33e65068d7410580e87fd036bded5aea01941e2f266a8 48
 module fn fn.wasm sha256:72da0d9ec7f7279d092b29f3fe883b59aaf6367a0e7e74654f9c90489cf887dd 352 kind=1
 leaf fn 0 "vs.macros/future-core"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/expand-future" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

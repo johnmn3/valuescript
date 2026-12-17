@@ -9,8 +9,8 @@ leaf fn 2 "less-than"
 inline vs.analyzer/eo-byte
 inline vs.analyzer/eo-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-str<?" ["a" "b"] [1 :let "ra" [2 :call "vs.analyzer/eo-bytes" [3 :var "a"]] [4 :let "rb" [5 :call "vs.analyzer/eo-bytes" [6 :var "b"]] [7 :loop [["i" [8 :const 0]]] [9 :let "x" [10 :call "vs.analyzer/eo-byte" [11 :var "ra"] [12 :var "i"]] [13 :let "y" [14 :call "vs.analyzer/eo-byte" [15 :var "rb"] [16 :var "i"]] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom not"] [20 :if [21 :any "no-axiom <"] [22 :const :other] [23 :if [24 :any "no-axiom <"] [25 :const :other] [26 :if [27 :any "no-axiom <"] [28 :const :other] [29 :recur [30 :any "no-axiom +"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-str<?" ["a" "b"] [1 :let "ra" [2 :call "vs.analyzer/eo-bytes" [3 :var "a"]] [4 :let "rb" [5 :call "vs.analyzer/eo-bytes" [6 :var "b"]] [7 :loop [["i" [8 :const 0]]] [9 :let "x" [10 :call "vs.analyzer/eo-byte" [11 :var "ra"] [12 :var "i"]] [13 :let "y" [14 :call "vs.analyzer/eo-byte" [15 :var "rb"] [16 :var "i"]] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom not"] [20 :if [21 :any "no-axiom <"] [22 :const :false] [23 :if [24 :any "no-axiom <"] [25 :const :true] [26 :if [27 :any "no-axiom <"] [28 :const :false] [29 :recur [30 :any "no-axiom +"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -15,8 +15,8 @@ leaf value 8 "\x02:v128"
 leaf value 9 "\x02:ref"
 leaf value 10 "zipmap"
 type 1 [:named {:entry-fee :long :frame [:named {:activation-bytes :long :value-bytes [:named {:f32 :long :f64 :long :i32 :long :i64 :long :ref :long :v128 :long}]}]}]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.meter.schedule/s2-v1" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -6,8 +6,8 @@ module fn fn.wasm sha256:55760e6b51e749e5818adc86cf1133d6ebfbe38a7d8064e57f8529a
 leaf fn 0 "less-or-equal"
 leaf fn 1 "values-equal"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-cs-ws-cp?" ["p"] [1 :if [2 :any "no-axiom <"] [3 :if [4 :if [5 :any "no-axiom >="] [6 :any "no-axiom <="] [7 :const :other]] [8 :const :other] [9 :if [10 :any "no-axiom >="] [11 :any "no-axiom <="] [12 :const :other]]] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :if [18 :any "no-axiom >="] [19 :any "no-axiom <="] [20 :const :other]] [21 :const :other] [22 :if [23 :if [24 :any "no-axiom >="] [25 :any "no-axiom <="] [26 :const :other]] [27 :const :other] [28 :if [29 :if [30 :any "no-axiom >="] [31 :any "no-axiom <="] [32 :const :other]] [33 :const :other] [34 :if [35 :any "no-axiom ="] [36 :const :other] [37 :any "no-axiom ="]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-cs-ws-cp?" ["p"] [1 :if [2 :any "no-axiom <"] [3 :if [4 :if [5 :any "no-axiom >="] [6 :any "no-axiom <="] [7 :const :false]] [8 :const :true] [9 :if [10 :any "no-axiom >="] [11 :any "no-axiom <="] [12 :const :false]]] [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :if [17 :if [18 :any "no-axiom >="] [19 :any "no-axiom <="] [20 :const :false]] [21 :const :true] [22 :if [23 :if [24 :any "no-axiom >="] [25 :any "no-axiom <="] [26 :const :false]] [27 :const :true] [28 :if [29 :if [30 :any "no-axiom >="] [31 :any "no-axiom <="] [32 :const :false]] [33 :const :true] [34 :if [35 :any "no-axiom ="] [36 :const :true] [37 :any "no-axiom ="]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

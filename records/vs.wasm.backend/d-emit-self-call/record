@@ -40,8 +40,8 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-emit-self-call" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ss" [5 :call "vs.jit-wasm/call-self-slot" [6 :var "node"]] [7 :let "rb" [8 :call "vs.jit-wasm/w5-env-get" [9 :var "env"] [10 :var "ss"]] [11 :let "argc" [12 :call "vs.jit-wasm/ir-call-argc" [13 :var "node"]] [14 :let "mm" [15 :call "vs.jit-wasm/multi-maxarity" [16 :var "mb"]] [17 :if [18 :any "no-axiom >="] [19 :call "vs.compiler-utils/pair" [20 :call "vs.wasm.backend/call-fi" [21 :var "cx"] [22 :call "vs.jit-wasm/self-funcidx" [23 :var "mb"]] [24 :call "vs.compiler-utils/form-concat" [25 :call "vs.compiler-utils/form-concat" [26 :call "vs.compiler-utils/dsl-list1" [27 :var "argc"]] [28 :call "vs.compiler-utils/form-range" [29 :var "argc"] [30 :fn []]]] [31 :call "vs.compiler-utils/form-range-from" [32 :var "argc"] [33 :var "mm"] [34 :fn []]]]] [35 :any "op var"]] [36 :call "vs.compiler-utils/pair" [37 :call "vs.wasm.backend/call-fi" [38 :var "cx"] [39 :call "vs.jit-wasm/self-funcidx" [40 :var "mb"]] [41 :call "vs.compiler-utils/form-range" [42 :var "argc"] [43 :fn []]]] [44 :var "rb"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

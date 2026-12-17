@@ -6,8 +6,8 @@ module fn fn.wasm sha256:3f3057b0c8af5395ec14e51601f5fae198d763dcac4f7cb5d276ca3
 leaf fn 0 "_type"
 leaf fn 1 "set-property"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/coll-tag" ["a" "t"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/coll-tag" ["a" "t"] [1 :let "_" [2 :any "op set!"] [3 :var "a"]]]
+cost none :any 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
