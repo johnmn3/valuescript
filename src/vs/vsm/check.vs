@@ -19,10 +19,12 @@
      :model-bug  anything else
    The model runs first: when it gives no claim (timeout, noclaim), the compiled fn is not called, so a row's runs end
    when the model's do (a generated input can drive a corpus loop to 2^63).
-   Then, for :agree and :throws, the cost verdict: :cost-bug when a measured class count (classes 0-14) is above the
-   model's count plus the scope allowance for the scopes the model opened, plus — when the model's answer is a raw
-   long — the call shape's box of it (shape-boxes; ruling (ii), Q10: no bound counts it). The model's cost is an upper
-   bound.
+   Then, for :agree, the cost verdict: :cost-bug when a measured class count (classes 0-14) is above the model's
+   count plus the scope allowance for the scopes the model opened, plus — when the model's answer is a raw long — the
+   call shape's box of it (shape-boxes; ruling (ii), Q10: no bound counts it). The model's cost is an upper bound for
+   a run that answers a value, as VsM.cost_sound states it (its hypothesis is R.ok); a thrown run's cost is not
+   claimed (MEASURED 2026-12-17: vs.reader/inst-field's throws on [[] -7 "a"] allocate the exception: classes 3, 4, 5 and 7
+   over, class 4 at 31-34, which the model, stopping at the throw, never counts).
 
    (check-rows rows) → {:rows :agree :throws :no-claim :model-bug :cost-bug :resource :calls
                         :model-bugs [detail …] :cost-bugs [detail …] :over-no-claim [row index …]
@@ -314,6 +316,28 @@
       (str "refused " (:reason refused) " " h)
       (str "refused " (:reason refused)))))
 
+(def ^:private timeout-cutoff
+  "the model's timeouts after which a row's remaining calls are not run. MEASURED 2026-12-17 on #20's pair (main
+   f7957e9f391): vs.ir/-ir-wrap32, whose loop runs 2^21 times on 2^53 and 2^31 on -2^63, did not finish its 20 calls
+   alone in 60 s, while vs.ir's other first 12 rows took 0.6-19 s each, and vs.ir's part of rows 0-63 ran 22 minutes
+   without answering"
+  2)
+
+(def ^:private timeout-skipped
+  (str "timeout: not run, the model timed out on " timeout-cutoff " calls of this row"))
+
+(defn- call-verdict
+  "one call of a translated row: the model's run, the compiled fn's (unless the model gives no claim), the verdicts"
+  [t f fuel args]
+  (let [mo (model-run (:term t) args fuel)
+        skip? (and (nil? (:runner-threw mo)) (or (= :timeout (:ans mo)) (= :noclaim (:ans mo))))
+        ob (if skip? {:result {:ok nil} :allocs (vec (repeat 16 0))} (obs/observe f args))
+        [v detail] (value-verdict mo ob)
+        cost (when (and (= v :agree) (some? (:cost mo))) (cost-verdict mo ob))]
+    {:verdict v :args args :detail detail :cost-bug cost
+     :vs (:result ob) :model (select-keys mo [:ans :value :thrown :class :why :opaque])
+     :tally (:tally ob) :model-cost (select-keys (:cost mo) [:holds :drops :frees])}))
+
 (defn- check-row [row row-index]
   (let [t (translated row)
         ins (inputs row row-index)
@@ -323,17 +347,16 @@
       {:calls (mapv (fn [args] {:verdict :no-claim :args args :detail (refusal-detail (:refused t))}) ins)}
       {:calls
        ;; the model first: an input it cannot finish in its fuel (a loop to 2^63) is a no-claim, and the compiled fn is
-       ;; not called on it, so a row's runs end when the model's do (a corpus row's inputs are generated)
-       (mapv (fn [args]
-               (let [mo (model-run (:term t) args fuel)
-                     skip? (and (nil? (:runner-threw mo)) (or (= :timeout (:ans mo)) (= :noclaim (:ans mo))))
-                     ob (if skip? {:result {:ok nil} :allocs (vec (repeat 16 0))} (obs/observe f args))
-                     [v detail] (value-verdict mo ob)
-                     cost (when (and (or (= v :agree) (= v :throws)) (some? (:cost mo))) (cost-verdict mo ob))]
-                 {:verdict v :args args :detail detail :cost-bug cost
-                  :vs (:result ob) :model (select-keys mo [:ans :value :thrown :class :why :opaque])
-                  :tally (:tally ob) :model-cost (select-keys (:cost mo) [:holds :drops :frees])}))
-             ins)})))
+       ;; not called on it, so a row's runs end when the model's do (a corpus row's inputs are generated). Once the
+       ;; model has timed out on timeout-cutoff calls of a row, the row's remaining calls are no-claims it does not run
+       (loop [cs [] timeouts 0 more (seq ins)]
+         (cond
+           (nil? more) cs
+           (>= timeouts timeout-cutoff)
+           (recur (conj cs {:verdict :no-claim :args (first more) :detail timeout-skipped}) timeouts (next more))
+           :else
+           (let [c (call-verdict t f fuel (first more))]
+             (recur (conj cs c) (if (= :timeout (get-in c [:model :ans])) (inc timeouts) timeouts) (next more)))))})))
 
 (defn- add-tally [a b] (merge-with + a (select-keys b (keys a))))
 

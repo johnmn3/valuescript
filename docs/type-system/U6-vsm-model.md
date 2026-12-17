@@ -630,15 +630,21 @@ claim about `eval` at fuel n uses the claim at n − 1.
 - **The verdicts.** `(vs.vsm.check/check-rows rows)` classifies each call as ansatz does (`clj_check.clj:629-639`):
   - `:agree`: `done ok`, and `VsM.observe` equals the observed value;
   - `:throws`: the model says `thrown`, and VS throws the same class;
-  - `:no-claim`: `timeout` or `noclaim`;
+  - `:no-claim`: `timeout` or `noclaim`. The model runs first, and on a no-claim the compiled fn is not called. Once
+    the model has timed out on two calls of a row, the row's remaining calls are no-claims it does not run
+    (`timeout-cutoff`). MEASURED 2026-12-17 on #20's pair: `vs.ir/-ir-wrap32`, whose loop runs 2^21 times on 2^53,
+    did not finish its 20 calls in 60 s, and vs.ir's part of rows 0–63 ran 22 minutes without answering;
   - `:model-bug`: anything else, including `stuck` where VS answered;
   - `:resource`.
 
-  Then the cost verdict: `:cost-bug` when a measured class count (classes 0–14 of `lap!`) exceeds the model's
-  `Cost.allocs` plus the measured per-scope allowance, plus the call shape's box of a raw long answer (`shape-boxes`,
-  class 3, unit 7's `vs.cost.pin/call-shape` row). The cost claim is an upper bound, one-directional as the values
-  are. Holds and drops are reported, not gated, until step 5's first measurement shows how the kernel's counters line
-  up with the model's.
+  Then, for an `:agree` call, the cost verdict: `:cost-bug` when a measured class count (classes 0–14 of `lap!`)
+  exceeds the model's `Cost.allocs` plus the measured per-scope allowance, plus the call shape's box of a raw long
+  answer (`shape-boxes`, class 3, unit 7's `vs.cost.pin/call-shape` row). The cost claim is an upper bound,
+  one-directional as the values are, and only for a run that answers a value: `VsM.cost_sound`'s hypothesis is
+  `R.ok`. A thrown run's cost is not claimed. MEASURED 2026-12-17 on the corpus: `vs.reader/inst-field` throws on
+  `[[] -7 "a"]` and allocates the exception, over the model in classes 3, 4, 5 and 7 (class 4 at 31–34); the model
+  stops at the throw. Holds and drops are reported, not gated, until step 5's first measurement shows how the
+  kernel's counters line up with the model's.
 - **The output.** `verdict-line` renders
   `VSM-DIFF: rows <n> agree <a> throws <t> no-claim <c> model-bug <m> cost-bug <k> resource <r>`. The check passes iff
   `model-bug` and `cost-bug` are 0, `agree` > 0, and every row is within its `:max-no-claim`. `vs prove --diff

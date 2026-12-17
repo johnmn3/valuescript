@@ -307,6 +307,7 @@
         (cases hvb (intro [j hj]
           (simp VsM.num2 VsM.args2)
           (rw hi) (rw hj)
+          (simp VsM.Num.isNum)
           (have hc (exists [b Bool] (Eq (VsM.op.cmp want why (VsM.Num.long i) (VsM.Num.long j) s)
                                         (VsM.Res.ok (VsM.V.vbool b) s)))
             (exact (VsM.cmp_long want why i j s)))
@@ -1949,6 +1950,7 @@
         (cases hvb (intro [j hj]
           (simp VsM.num2 VsM.args2)
           (rw hi) (rw hj)
+          (simp VsM.Num.isNum)
           (have hc (exists [b Bool] (Eq (VsM.op.cmp want why (VsM.Num.long i) (VsM.Num.long j) s)
                                         (VsM.Res.ok (VsM.V.vbool b) s)))
             (exact (VsM.cmp_long want why i j s)))
@@ -2696,6 +2698,7 @@
         (cases hvb (intro [j hj]
           (simp VsM.num2 VsM.args2)
           (rw hi) (rw hj)
+          (simp VsM.Num.isNum)
           (have hc (exists [b Bool] (Eq (VsM.op.cmp want why (VsM.Num.long i) (VsM.Num.long j) s)
                                         (VsM.Res.ok (VsM.V.vbool b) s)))
             (exact (VsM.cmp_long want why i j s)))
@@ -2906,6 +2909,7 @@
         (cases hvb (intro [j hj]
           (simp VsM.num2 VsM.args2)
           (rw hi) (rw hj)
+          (simp VsM.Num.isNum)
           (have hc (exists [b Bool] (Eq (VsM.op.cmp want why (VsM.Num.long i) (VsM.Num.long j) s)
                                         (VsM.Res.ok (VsM.V.vbool b) s)))
             (exact (VsM.cmp_long want why i j s)))
