@@ -2,24 +2,25 @@ vs-record 1
 name vs.analyzer/vs-let*
 source src/vs/analyzer.vs
 span sha256:9a6a6edba0b122dbf32589cd89b868fa9b07ee34c3cc2205bfdf3da88a46ad14 356
-module fn fn.wasm sha256:d818e1aec38c07b8fdac7f8d90beb8e3ea4f9da9bb3f19e39b2586624b2f2ac0 1606 kind=1
+module fn fn.wasm sha256:a80c8f7bb6f9a9d28052ce456c77f7a8e175c77f05e80c64d94be8e61aae06b4 1734 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "identity"
 leaf fn 3 "vs.analyzer/cljs-lowering?"
-leaf fn 4 "vs.analyzer/cljs-let-defs?"
-leaf fn 5 "vs.analyzer/cljs-let-defs-form"
-leaf fn 6 "vs.analyzer/vs-analyze"
-leaf fn 7 "vs.analyzer/vs-let-core"
-leaf fn 8 "java.lang.IllegalArgumentException"
-leaf fn 9 "Bad binding form, expected symbol, got: "
-leaf fn 10 "vs.analyzer/vs-form-to-string"
-leaf fn 11 "str"
-leaf fn 12 "vs.analyzer/ns-op-throw"
+leaf fn 4 "vs.analyzer/user-def-meta?"
+leaf fn 5 "vs.analyzer/cljs-let-defs?"
+leaf fn 6 "vs.analyzer/cljs-let-defs-form"
+leaf fn 7 "vs.analyzer/vs-analyze"
+leaf fn 8 "vs.analyzer/vs-let-core"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "Bad binding form, expected symbol, got: "
+leaf fn 11 "vs.analyzer/vs-form-to-string"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/ns-op-throw"
 inline vs.analyzer/let*-bad-binding
 inline vs.analyzer/vs-let
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/vs-let*" ["form" "scope" "nsc" "opts"] [1 :let "bad" [2 :call "vs.analyzer/let*-bad-binding" [3 :any "no-axiom polymorphic-nth"]] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/vs-let" [7 :var "form"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"]] [11 :call "vs.analyzer/vs-analyze" [12 :call "vs.analyzer/ns-op-throw" [13 :const :other] [14 :any "no-axiom str"]] [15 :var "scope"] [16 :var "nsc"] [17 :var "opts"]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

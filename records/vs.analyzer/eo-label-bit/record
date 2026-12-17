@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/eo-label-bit
 source src/vs/analyzer.vs
 span sha256:7d056e55a3115141c4a0eb8a5f87796a114f3e76f1a4f20ca58be8cb96a745fb 101
-module fn fn.wasm sha256:dc3dab86c906c2ee42b50b013883c2d0cf58e9a4521e188446fe25be0d77c370 945 kind=1
+module fn fn.wasm sha256:93da47441a212a7f8d9cd1238101a8fe510ea67fc55407e321226eeafed230bc 920 kind=1
 leaf fn 0 "values-equal"
-typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-label-bit" ["i"] [1 :if [2 :any "no-axiom ="] [3 :const 1] [4 :if [5 :any "no-axiom ="] [6 :const 2] [7 :if [8 :any "no-axiom ="] [9 :const 4] [10 :if [11 :any "no-axiom ="] [12 :const 8] [13 :if [14 :any "no-axiom ="] [15 :const 16] [16 :if [17 :any "no-axiom ="] [18 :const 32] [19 :const 64]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

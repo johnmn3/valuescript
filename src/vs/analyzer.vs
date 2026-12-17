@@ -1317,8 +1317,8 @@
 ;; (bit-and len 1) == 0 is the even test; bit-and is a native arm — see
 ;; ir.vs.
 (defn vs-let [form scope nsc opts]
-  (if (and (cljs-lowering? nsc) (cljs-let-defs? form nsc))
-    (vs-analyze (cljs-let-defs-form form nsc) scope nsc opts)        ;; CLJS INTEROP: a def inside the let
+  (if (and (or (cljs-lowering? nsc) (user-def-meta? nsc)) (cljs-let-defs? form nsc))
+    (vs-analyze (cljs-let-defs-form form nsc) scope nsc opts)        ;; a def inside the let (CLJS, and a program's Clojure)
     (vs-let-core form scope nsc opts)))
 (defn vs-let-core [form scope nsc opts]
   (let [bindings (polymorphic-nth form 1)
@@ -25369,6 +25369,11 @@
 ;; declared first and set where it stood, so its value closes over the let's locals and the var is the one name:
 ;;   (let [x e …] (defn f …) …) → (do (def f nil) … (let [x e …] (vs.cljs/set-var! "<ns>/f" (fn f …)) …))
 ;; def defn defn- defonce, bare or through a cljs.core alias; a defn's docstring and attribute map are dropped.
+;; K6: a PROGRAM's Clojure namespace too (user-def-meta?: not a language namespace), as `(let [x e …] (vs.core/rt-var-set!
+;; "<ns>/f" (fn f …)) …)`. MEASURED before (dev image 49864fb6c9476cf4-6eada64d7d548cec): instaparse.cfg's
+;; `(let [string-reader (wrap-reader …)] (defn safe-read-string [s] …))` left the var holding a fn value BY NAME with no
+;; def of that name linked, so `(insta/parser "S = 'a'")` stopped `E … instaparse.cfg/safe-read-string` (a trip: no catch
+;; sees it), and `(@#'instaparse.cfg/safe-read-string "ab\"")` the same.
 (defn cljs-def-kind [ns x]
   (if (and (form-list? x) (> (form-count x) 1) (reader-symbol? (form-nth x 0)) (reader-symbol? (form-nth x 1))
            (or (nil? (reader-symbol-ns (form-nth x 0))) (cljs-core-alias? ns (reader-symbol-ns (form-nth x 0)))))
@@ -25400,7 +25405,9 @@
                              acc
                              (reader-accum-push acc (make-list (accumulator-3 (reader-symbol "def") (form-nth x 1) nil))))))
                   acc))
-        body (loop [i 2 acc (reader-accum-push (reader-accum-push (reader-accum-new) (vs.reader-host/sym "let" "cljs.core")) (form-nth form 1))]
+        cl (cljs-lowering? ns)
+        body (loop [i 2 acc (reader-accum-push (reader-accum-push (reader-accum-new) (if cl (vs.reader-host/sym "let" "cljs.core") (vs.reader-host/sym "let" nil)))
+                                               (form-nth form 1))]
                (if (< i n)
                  (let [x (form-nth form i)
                        kind (cljs-def-kind ns x)]
@@ -25408,7 +25415,7 @@
                           (reader-accum-push acc
                             (if (nil? kind)
                               x
-                              (make-list (accumulator-3 (cljs-sym "set-var!")
+                              (make-list (accumulator-3 (if cl (cljs-sym "set-var!") (vs.reader-host/sym "rt-var-set!" "vs.core"))
                                                         (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1)))
                                                         (cljs-def-value kind x)))))))
                  acc))]

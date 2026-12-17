@@ -2,14 +2,13 @@ vs-record 1
 name vs.analyzer/eo-oc-p-at
 source src/vs/analyzer.vs
 span sha256:80b1a24a457a5b5617b2e90a7edab72c9b7f4d26e830749aea1207d1d4129bde 301
-module fn fn.wasm sha256:60f1cfef4f0c2b23ef3b2a567a7225de2abab898ee08b80edf4449a479ce6ae6 1190 kind=1
+module fn fn.wasm sha256:0f3bdfab391b5fe9c07821265145549c90a37cd2c4380245d6a93063efa24f22 1162 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 inline vs.analyzer/eo-bare-sym-name
-typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-oc-p-at" ["x" "P"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["k" [4 :const 1]] ["at" [5 :const -1]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :any "no-axiom ="] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :any "no-axiom -"]] [15 :const -2]] [16 :recur [17 :any "no-axiom +"] [18 :var "at"]]] [19 :var "at"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

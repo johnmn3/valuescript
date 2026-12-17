@@ -2,15 +2,13 @@ vs-record 1
 name vs.analyzer/sc-rw-onto
 source src/vs/analyzer.vs
 span sha256:63ca1893f47cb8aa6cfb3047b45196d805d8a2ec446bef761f1c7b2ef7dc2906 191
-module fn fn.wasm sha256:5dc995b37cc0a59dd57d826d3542d481f9e47c00a5fe50b77b4f840d3d960c15 853 kind=1
+module fn fn.wasm sha256:5159f6518c6aeb5a4ce042ecf15803f64c25b3ceabda1957df4a43540cc86de3 758 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/sc-rw"
 leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.core/rt-lng-bits"
-typed 0 any,any,long,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/sc-rw-onto" ["acc" "x" "from" "cx" "locals" "ns"] [1 :let "c" [2 :any "no-axiom form-count"] [3 :loop [["q" [4 :var "from"]] ["acc'1" [5 :var "acc"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc'1"] [12 :call "vs.analyzer/sc-rw" [13 :any "no-axiom form-nth"] [14 :var "cx"] [15 :var "locals"] [16 :var "ns"]]]] [17 :var "acc'1"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/def-reads-local?" ["form" "scope"] [1 :let "i" [2 :call "vs.analyzer/def-local-init-idx" [3 :var "form"]] [4 :let "and__0" [5 :any "no-axiom not"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom reader-symbol?"] [10 :if [11 :var "and__1"] [12 :call "vs.analyzer/form-reads-local?" [13 :any "no-axiom form-nth"] [14 :var "scope"]] [15 :var "and__1"]]] [16 :var "and__0"]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

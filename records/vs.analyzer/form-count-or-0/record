@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/form-count-or-0
 source src/vs/analyzer.vs
 span sha256:986cb301bc5256215d086f7c3907f083874639a6db42bc4a18882228203e9cdc 63
-module fn fn.wasm sha256:8922ad76708e47706bdff9aa882b8b1bb9306bf8283d4198b1f696359300ab7b 611 kind=1
+module fn fn.wasm sha256:86e6cc0cbd095a0ef7cca59858f7498a797498972c11c285aad08b77ad9be969 586 kind=1
 leaf fn 0 "form-count"
-typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/form-count-or-0" ["arr"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :any "no-axiom form-count"]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

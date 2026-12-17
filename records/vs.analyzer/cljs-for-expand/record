@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-for-expand
 source src/vs/analyzer.vs
 span sha256:82aa458825c92438f1a6990679c3f862f42f20711643f68fd4868990b159351b 558
-module fn fn.wasm sha256:a2f22f0d69339aa261c0e670177aaaacb2ba6a17aac8a3cdfa1243ea9a491c2d 1971 kind=1
+module fn fn.wasm sha256:4b9020b3b47bfbc62c74df8fda586c62988f05a9cdb22dd62e59e9ea45f3d190 1885 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
@@ -20,14 +20,12 @@ leaf fn 13 "while"
 leaf fn 14 "values-equal"
 leaf fn 15 "take-while*"
 leaf fn 16 "vs.analyzer/cljs-for-pred"
-leaf fn 17 "vs.core/rt-lng-bits"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-for-coll
 inline vs.analyzer/cljs-seq-sym
-typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/cljs-for-expand" ["groups" "gi" "body"] [1 :if [2 :any "no-axiom >="] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/accumulator-1" [5 :var "body"]]] [6 :let "g" [7 :any "no-axiom js-nth"] [8 :let "b" [9 :any "no-axiom js-nth"] [10 :let "mods" [11 :any "no-axiom js-nth"] [12 :call "vs.analyzer/make-list" [13 :call "vs.analyzer/accumulator-3" [14 :call "vs.analyzer/cljs-seq-sym" [15 :const :other]] [16 :call "vs.analyzer/make-list" [17 :call "vs.analyzer/accumulator-3" [18 :call "vs.analyzer/reader-symbol" [19 :const :other]] [20 :call "vs.analyzer/make-vector" [21 :call "vs.analyzer/accumulator-1" [22 :var "b"]]] [23 :call "vs.analyzer/cljs-for-wrap" [24 :var "mods"] [25 :const 0] [26 :call "vs.analyzer/cljs-for-expand" [27 :var "groups"] [28 :any "no-axiom +"] [29 :var "body"]]]]] [30 :call "vs.analyzer/cljs-for-coll" [31 :var "b"] [32 :var "mods"] [33 :any "no-axiom js-nth"]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

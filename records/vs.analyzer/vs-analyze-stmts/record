@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-stmts
 source src/vs/analyzer.vs
 span sha256:9d40c13850b07603deac6af5979c1123308b3000593bc69c802568633f2806e5 653
-module fn fn.wasm sha256:ed5c41e3bd04bb798209daf7dbb40b0ed4cca1d08272a67a34e21b6cc4adf95c 1400 kind=1
+module fn fn.wasm sha256:420a6d00d17ecb944665fa5598a7ade14b8168cfa14f56419f974ebf279ae7d9 1305 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/rtail"
@@ -16,11 +16,9 @@ leaf fn 9 "vs.analyzer/lu-stmt-form"
 leaf fn 10 "vs.analyzer/vs-analyze"
 leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "vs.analyzer/form-vec"
-leaf fn 13 "vs.core/rt-lng-bits"
 inline vs.analyzer/vs-stmt
-typed 0 any,any,any,any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/vs-analyze-stmts" ["coll" "scope" "ns" "opts" "startidx" "usechildopts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "t" [6 :any "no-axiom deref"] [7 :loop [["i" [8 :var "startidx"]]] [9 :if [10 :any "no-axiom <"] [11 :let "co" [12 :if [13 :var "usechildopts"] [14 :call "vs.analyzer/vs-child-opts" [15 :var "opts"] [16 :var "i"]] [17 :var "opts"]] [18 :let "f" [19 :any "no-axiom polymorphic-nth"] [20 :let "_" [21 :any "no-axiom reset!"] [22 :let "child" [23 :call "vs.analyzer/vs-analyze" [24 :if [25 :any "no-axiom <"] [26 :call "vs.analyzer/lu-stmt-form" [27 :call "vs.analyzer/vs-stmt" [28 :var "f"] [29 :var "scope"] [30 :var "ns"]] [31 :var "ns"] [32 :var "scope"]] [33 :var "f"]] [34 :var "scope"] [35 :var "ns"] [36 :var "co"]] [37 :any "op do"]]]]] [38 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

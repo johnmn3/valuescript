@@ -2,13 +2,12 @@ vs-record 1
 name vs.analyzer/ksr-count-under
 source src/vs/analyzer.vs
 span sha256:3dafe462cbebe2c8976a8b726adb4e55cec38342ecd26a414598a6042ff6f9af 558
-module fn fn.wasm sha256:bfc8bb496f6debc1fba5b77581df728fbfb6ee6bb098b18ac8ff78eb6b9fb9d3 1519 kind=1
+module fn fn.wasm sha256:58b1e6b5e2b55fb79f7c8fa6138e46db1c43a0cecc04105f7a04e9f5b51a2e59 1491 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx="
-typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ksr-count-under" ["slots" "path"] [1 :loop [["i" [2 :const 0]] ["c" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "p" [7 :any "no-axiom form-nth"] [8 :recur [9 :any "no-axiom +"] [10 :if [11 :if [12 :any "no-axiom <"] [13 :loop [["j" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.analyzer/mx=" [19 :any "no-axiom form-nth"] [20 :any "no-axiom form-nth"]] [21 :recur [22 :any "no-axiom +"]] [23 :const :other]] [24 :const :other]]] [25 :const :other]] [26 :any "no-axiom +"] [27 :var "c"]]]] [28 :var "c"]]]]
 cost none :any 5
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

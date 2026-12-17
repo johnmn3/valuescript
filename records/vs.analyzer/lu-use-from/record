@@ -2,15 +2,13 @@ vs-record 1
 name vs.analyzer/lu-use-from
 source src/vs/analyzer.vs
 span sha256:59fc6602284592999ffbc3e3beded0d2b3fe6f2aaaa9c9b97834a5bee4ddf62f 168
-module fn fn.wasm sha256:8ca4a9519dc5ae2ebec7b254044910755e04700f50cff873c2d0e95f1a1a2ab6 893 kind=1
+module fn fn.wasm sha256:721ea6f0a4fd1a49963940915da3936e4f7f22097c84105e501c39305af96a85 797 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/lu-use"
-leaf fn 3 "vs.core/rt-lng-bits"
 inline vs.analyzer/lu-max
-typed 0 any,long,any,any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/lu-use-from" ["f" "i" "x" "ns" "scope" "lp"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["j" [4 :var "i"]] ["u" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/lu-max" [11 :var "u"] [12 :call "vs.analyzer/lu-use" [13 :any "no-axiom form-nth"] [14 :var "x"] [15 :var "ns"] [16 :var "scope"] [17 :const :other] [18 :var "lp"]]]] [19 :var "u"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-kids-purity
 source src/vs/analyzer.vs
 span sha256:9ce713a66f20e58228e7663885e5ecc574ae6810d3ebc6994a5aa331823e61db 313
-module fn fn.wasm sha256:de0aa99d412257535bb878b35ca1f9e4d06e013fbf930330ec36b140c251f86f 1125 kind=1
+module fn fn.wasm sha256:ff90d7ff7c0e4f0158dabdd3fe6f8c38f2f1aba427325b552663288b82a386b6 1033 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "pure"
 leaf fn 2 "js-nth"
@@ -11,11 +11,9 @@ leaf fn 4 "vs.analyzer/f1-purity"
 leaf fn 5 "vs.macros/purity-join"
 leaf fn 6 "impure"
 leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/rt-lng-bits"
 inline vs.analyzer/f1-join
-typed 0 any,long,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/f1-kids-purity" ["f" "from" "locals" "ns" "hof?"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]] ["v" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "x" [9 :any "no-axiom form-nth"] [10 :let "v2" [11 :call "vs.analyzer/f1-join" [12 :var "v"] [13 :if [14 :var "hof?"] [15 :call "vs.analyzer/f1-arg-purity" [16 :var "x"] [17 :var "locals"] [18 :var "ns"]] [19 :call "vs.analyzer/f1-purity" [20 :var "x"] [21 :var "locals"] [22 :var "ns"]]]] [23 :if [24 :any "no-axiom ="] [25 :const :other] [26 :recur [27 :any "no-axiom +"] [28 :var "v2"]]]]] [29 :var "v"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

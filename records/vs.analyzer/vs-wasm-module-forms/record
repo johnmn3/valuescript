@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/vs-wasm-module-forms" ["wm"] [1 :let "path" [2 :call "vs.analyzer-scope/nsmod-from" [3 :var "wm"]] [4 :let "mns" [5 :call "vs.analyzer-scope/nsmod-ns" [6 :var "wm"]] [7 :let "s" [8 :call "vs.analyzer/vs-foreign-bytes" [9 :const :other] [10 :var "wm"] [11 :var "path"]] [12 :let "why" [13 :call "vs.analyzer/wm-refusal" [14 :var "s"]] [15 :any "op do"]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

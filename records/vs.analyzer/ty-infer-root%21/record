@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/ty-infer-root!
 source src/vs/analyzer.vs
 span sha256:1c8e787fc402c1dff70d4fbc39a3e865c5e228406134a3d378731bd7ebf913ac 359
-module fn fn.wasm sha256:458db9843315688524144b3f6fa56353a8036c106a648656d199ff9e951f7fc5 1191 kind=1
-module clo-2a2b8466354ac2e1 clo-2a2b8466354ac2e1.wasm sha256:202574ac34f48fb8a0161b866ff543623e82d47c0e152ebd3fb0cd879389a993 487 kind=1 cid=clo-2a2b8466354ac2e1 capc=2 argc=0
+module fn fn.wasm sha256:1dee7f36109583b55ddb954fc20f79d15e1a5e4245bc49b87e8faf19b0419b46 1163 kind=1
+module clo-2a2b8466354ac2e1 clo-2a2b8466354ac2e1.wasm sha256:2055ed7392d33282b58132ac466d4d3c5e11f9a70c7c39febdee5bb2c63abc6c 363 kind=1 cid=clo-2a2b8466354ac2e1 capc=2 argc=0
 module clo-020332f5887270d9 clo-020332f5887270d9.wasm sha256:7d335a163cab10ce5aee901be7e6f8caa2047af3610a20f80dc150ac92245d44 496 kind=1 cid=clo-020332f5887270d9 capc=0 argc=1
 leaf fn 0 "vs.analyzer/ty-armed"
 leaf fn 1 "lookup-value"
@@ -19,14 +19,12 @@ leaf fn 10 "clo-020332f5887270d9"
 leaf fn 11 "try-runtime"
 leaf fn 12 "vs.analyzer/cost-pending-flush!"
 leaf clo-2a2b8466354ac2e1 0 "vs.analyzer/ty-infer-root-now!"
-leaf clo-2a2b8466354ac2e1 1 "vs.core/rt-lng-bits"
 leaf clo-020332f5887270d9 0 "java.lang.Throwable"
 leaf clo-020332f5887270d9 1 "vs.core/prog-h-catch?"
 leaf clo-020332f5887270d9 2 "throw-error"
 inline vs.analyzer/ty-on?
-typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ty-infer-root!" ["node" "nsc"] [1 :if [2 :call "vs.analyzer/ty-on?"] [3 :let "c" [4 :any "op try"] [5 :any "op do"]] [6 :const 0]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

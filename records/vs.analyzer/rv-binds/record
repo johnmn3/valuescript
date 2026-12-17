@@ -2,16 +2,12 @@ vs-record 1
 name vs.analyzer/rv-binds
 source src/vs/analyzer.vs
 span sha256:80bca0d10938163eb8f1d56d006019f490925a6eaae11c1c5ede9305f8d078ab 212
-module fn fn.wasm sha256:69f52b0095a28d7a22df757c6562f5659a5ed1e195a1a5d5779ddfdf72ab5ded 977 kind=1
+module fn fn.wasm sha256:1f69b222ac6227e21b17dfd08aa188d212fadd41532f89bcb932dfadb99dfc91 825 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/reader-accum-push"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-double"
-typed 0 any,any,any,long>any fn$t0
-typed 1 any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/rv-binds" ["acc" "temps" "cf" "from"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :var "acc"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :call "vs.analyzer/reader-accum-push" [12 :var "a"] [13 :any "no-axiom form-nth"]] [14 :any "no-axiom form-nth"]]] [15 :var "a"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

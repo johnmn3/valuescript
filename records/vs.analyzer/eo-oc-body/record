@@ -2,16 +2,14 @@ vs-record 1
 name vs.analyzer/eo-oc-body
 source src/vs/analyzer.vs
 span sha256:e929ce51b07ec88d54837e989a2d1901aa1a95d9b3980d299802cc35115b95c8 266
-module fn fn.wasm sha256:37504ae671d805e8ed368b5e8e70246eb2ad2e1fcfb8b98335b3f5da7dbd6741 979 kind=1
+module fn fn.wasm sha256:58c35cfae13a9432c22b1e9d03a3beb9b8df511768f0f6d281e3459be1171f49 881 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-oc-check"
 leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-oc-kids
-typed 0 any,long,any,any,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-oc-body" ["x" "from" "P" "stmt" "K" "ns" "depth"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

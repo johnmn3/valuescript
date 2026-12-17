@@ -2,18 +2,14 @@ vs-record 1
 name vs.analyzer/wm-count
 source src/vs/analyzer.vs
 span sha256:54374a3d0f6a3bb3f1f1c587e22f61bd509a1efffce1166a76bd31a711a16200 122
-module fn fn.wasm sha256:c56268137568b8fd12a904d8e8d1237cbca85126d3555b0f689828eb42fc9602 2124 kind=1
+module fn fn.wasm sha256:6116989494efa7ebbdd4052eed10287f1df4e7c1407bbe313d531e6594e4d295 1984 kind=1
 leaf fn 0 "vs.analyzer/wm-section"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.reader/cursor-peek-byte"
 leaf fn 3 "vs.analyzer/accumulator-2"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
 inline vs.analyzer/wm-leb
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/wm-count" ["rd" "sid"] [1 :let "sec" [2 :call "vs.analyzer/wm-section" [3 :var "rd"] [4 :var "sid"]] [5 :if [6 :any "no-axiom nil?"] [7 :const 0] [8 :any "no-axiom form-nth"]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

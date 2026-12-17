@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-rph-add!
 source src/vs/analyzer.vs
 span sha256:8fa177c0bf66fda011f42dabe3cf0b719a1347cd69513ce422faf8131a345df4 208
-module fn fn.wasm sha256:de5481443dc8877b7694295f05c14cd0fc6c64b3f5cb5c0bc68d381c26c932b2 1394 kind=1
+module fn fn.wasm sha256:d97e2029a0400d7181521d93fd265ef399b07c27ea4d04b9a3fc483958a95ab0 1311 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer/eo-rph"
 leaf fn 2 "lookup-value"
@@ -12,12 +12,10 @@ leaf fn 5 "count"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "reset!"
-leaf fn 9 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-vhas?
 inline vs.analyzer/eo-vset
-typed 0 long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/eo-rph-add!" ["r" "b"] [1 :if [2 :any "no-axiom ="] [3 :const nil] [4 :if [5 :call "vs.analyzer/eo-vhas?" [6 :any "no-axiom nth"] [7 :var "b"]] [8 :const nil] [9 :any "no-axiom reset!"]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

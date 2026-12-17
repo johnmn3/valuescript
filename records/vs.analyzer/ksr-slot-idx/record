@@ -2,13 +2,12 @@ vs-record 1
 name vs.analyzer/ksr-slot-idx
 source src/vs/analyzer.vs
 span sha256:b4ef0657e049d396420693e9e3bdb414545a47f60ca92053cebb4a0bc94709ac 178
-module fn fn.wasm sha256:9b2eb100298fb6dc5433715edc1aa7495f1a56e33a0ece6d733b87e6bba643a5 963 kind=1
+module fn fn.wasm sha256:86f76c177d515189dae0cc7a30cb735f7b8e695654db0d30bdcda69331870f15 935 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx="
-typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/ksr-slot-idx" ["slots" "path"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/mx=" [7 :any "no-axiom form-nth"] [8 :var "path"]] [9 :var "i"] [10 :recur [11 :any "no-axiom +"]]] [12 :const -1]]]]
 cost none :any 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

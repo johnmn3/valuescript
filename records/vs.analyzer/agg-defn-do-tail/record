@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-defn-do-tail
 source src/vs/analyzer.vs
 span sha256:6b82e2ef90c4d5e7026ff095f74359b18b3cd63ee059e93c1a2e8851a03c33d5 493
-module fn fn.wasm sha256:ce42cb8903bf97d9b002b347ba5f0fec8c3321edd511875eaae00bea998a6c51 1636 kind=1
+module fn fn.wasm sha256:5159bf7086a75b13f9abb8601f8de8ec60d745d0769278810e2259c8c8af299e 1496 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -13,12 +13,8 @@ leaf fn 6 "do"
 leaf fn 7 "vs.reader-host/sym"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-double"
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.analyzer/agg-defn-do-tail" ["oldf" "from"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom form-vector?"] [7 :const :other]] [8 :if [9 :any "no-axiom ="] [10 :const nil] [11 :any "no-axiom str"]] [12 :const nil]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

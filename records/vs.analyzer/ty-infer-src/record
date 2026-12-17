@@ -9,9 +9,9 @@ module clo-7c55f89950efbce5 clo-7c55f89950efbce5.wasm sha256:10a75e95d3c7cff9cc9
 module clo-6f40ff9f952c2a63 clo-6f40ff9f952c2a63.wasm sha256:86b80274583c5aa1ecd05194832bcb7c0e2465e7f88339a3f84b3526f43bebfa 494 kind=1 cid=clo-6f40ff9f952c2a63 capc=1 argc=1
 module clo-821b05114f52562c clo-821b05114f52562c.wasm sha256:6d090c95f4ab00cade6681cb1b9ab3b378efe86f7e2f612a621c977aef58f5dc 1238 kind=1 cid=clo-821b05114f52562c capc=2 argc=0
 module clo-d913396d0048b39b clo-d913396d0048b39b.wasm sha256:d1ed914b3e538f5ff7f2a47679c7ff78ede5701373e19a57b6fff111d6e1826c 1524 kind=1 cid=clo-d913396d0048b39b capc=3 argc=1
-module clo-fbe23e0e6bc7e7da clo-fbe23e0e6bc7e7da.wasm sha256:202574ac34f48fb8a0161b866ff543623e82d47c0e152ebd3fb0cd879389a993 487 kind=1 cid=clo-fbe23e0e6bc7e7da capc=2 argc=0
+module clo-fbe23e0e6bc7e7da clo-fbe23e0e6bc7e7da.wasm sha256:2055ed7392d33282b58132ac466d4d3c5e11f9a70c7c39febdee5bb2c63abc6c 363 kind=1 cid=clo-fbe23e0e6bc7e7da capc=2 argc=0
 module clo-d3e796fd69cab7e5 clo-d3e796fd69cab7e5.wasm sha256:47dfe9e71a26ae9a60fb789a7f773583f4425ad0666ae5bab85dc88810f231e5 510 kind=1 cid=clo-d3e796fd69cab7e5 capc=0 argc=1
-module clo-6c804835c7a91023 clo-6c804835c7a91023.wasm sha256:e30832dddb9dc921f252f9bf3dbcf1123ba0835d76688c4a3444cb19c23bb394 470 kind=1 cid=clo-6c804835c7a91023 capc=0 argc=0
+module clo-6c804835c7a91023 clo-6c804835c7a91023.wasm sha256:c782d0c6c1dfca2c7f40eb1eb78015bfd0d88bd07eb5c0bb8d8498ab9fe940dc 350 kind=1 cid=clo-6c804835c7a91023 capc=0 argc=0
 module clo-1208777c4c5b6f62 clo-1208777c4c5b6f62.wasm sha256:d9641aae128a4c60114a403e5cfea74dc21ff690ccaef9938d6d1fb46de97eea 510 kind=1 cid=clo-1208777c4c5b6f62 capc=0 argc=1
 module clo-1ae15d73fd2c265e clo-1ae15d73fd2c265e.wasm sha256:4dbe1f5824e07313857eac0a97d7c79a4326445ac03a108bbd26b571ec6202ba 378 kind=1 cid=clo-1ae15d73fd2c265e capc=1 argc=2
 leaf fn 0 "vs.analyzer/ty-env"
@@ -88,12 +88,10 @@ leaf clo-d913396d0048b39b 20 "vs.core/rt-kvmap-own"
 leaf clo-d913396d0048b39b 21 "vs.analyzer/ty-put!"
 leaf clo-d913396d0048b39b 22 "throw-error"
 leaf clo-fbe23e0e6bc7e7da 0 "vs.analyzer/ty-infer-root-now!"
-leaf clo-fbe23e0e6bc7e7da 1 "vs.core/rt-lng-bits"
 leaf clo-d3e796fd69cab7e5 0 "java.lang.Throwable"
 leaf clo-d3e796fd69cab7e5 1 "vs.core/prog-h-catch?"
 leaf clo-d3e796fd69cab7e5 2 "throw-error"
 leaf clo-6c804835c7a91023 0 "vs.analyzer/ty-close!"
-leaf clo-6c804835c7a91023 1 "vs.core/rt-lng-bits"
 leaf clo-1208777c4c5b6f62 0 "java.lang.Throwable"
 leaf clo-1208777c4c5b6f62 1 "vs.core/prog-h-catch?"
 leaf clo-1208777c4c5b6f62 2 "throw-error"
@@ -109,4 +107,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.analyzer/ty-infer-src" ["src"] [1 :let "env0" [2 :any "no-axiom deref"] [3 :let "ord0" [4 :any "no-axiom deref"] [5 :let "fr0" [6 :any "no-axiom deref"] [7 :let "in0" [8 :any "no-axiom deref"] [9 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
