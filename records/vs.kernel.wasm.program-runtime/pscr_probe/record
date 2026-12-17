@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_probe
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:89f226258d24217d87a30f53d255cd8ae4323c893ee1a94c2867baa18648bb9d 2995
-module kbody k1.body sha256:1cd5bb75eb849bc9cc3673be678e081dcf7857a8fe2915ece081e848a668a559 549 mode=k1
+module kbody k1.body sha256:27e2b25792a9aa77fc4c8f0235a7fc510be2e6a6bacf820e04866403c7174117 549 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

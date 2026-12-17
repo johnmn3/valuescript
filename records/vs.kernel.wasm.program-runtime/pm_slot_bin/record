@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_slot_bin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:008d0afba8550893fe34e61a681a05f4e95ebd67d7db977bf1b352c8577e5278 108
-module kbody k1.body sha256:4e896d991098b3dab7f1dd6ecbea7a060e9301a1c0a4d51f428247e142199a72 13 mode=k1
+module kbody k1.body sha256:7c7102adc1f70e8e875572ab25a44456eac03ce5e7faac9ff3fb00a93b7243a9 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-slot-bin"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fobj_call
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1d8fcf493081ba1fca435d8445525f5d430cb4e9a26ffe7c8bff0c01c91988a3 3703
-module kbody k1.body sha256:bca0e44cab2cf4ff53eeadee8f8135eb4f2cd2086093537e4f1b19a5c3a23f14 644 mode=k1
+module kbody k1.body sha256:4b06002409cd321e57eeb7f58b9cf20753eb92794aee8c816068d01000f545cf 644 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

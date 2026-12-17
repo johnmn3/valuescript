@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_claim
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:eb273f788db11994c8589eafa2dab9e41108ca70b660c638d6d8a035ea47b93a 268
-module kbody k1.body sha256:bec1723e5af0e68668a62ba7f556499f2c099a98fc99999a445959e2e032e027 30 mode=k1
+module kbody k1.body sha256:2a452375bae0bf58538d3d883636c0ad0d9a97f248ad3a9c2b3bc2db3040317f 30 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/claim"
 layout kernel

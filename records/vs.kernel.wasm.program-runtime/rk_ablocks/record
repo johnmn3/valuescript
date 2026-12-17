@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ablocks
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:06a2c4c0bf72dfdc64fa2c9c1d6a4dcddc12e5879e0136dccff670e55a6f6423 721
-module kbody k1.body sha256:45a277192abc434a16f235c25711c8101786aa13f12e5d043bfa45b6a4e31444 108 mode=k1
+module kbody k1.body sha256:051a724008a6a809fd8b538ac9d83217ba308039687389003afb8e919955bd82 108 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-blocks"
 layout kernel

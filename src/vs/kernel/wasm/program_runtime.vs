@@ -28261,6 +28261,20 @@
        (wasm/when (wasm/= (k7tb0 x) 26) (wasm/return 1))
        (wasm/when (k7_kncrootp x) (wasm/return (wasm/>= (typed_kind x) 2)))
        0)
+     ;; a defrecord instance whose class implements clojure.lang.IFn (vs.interop " vs-implements?") — called as a fn, its
+     ;; invoke, as Clojure's; a record without IFn keeps the map lookup it had. MEASURED before (2026-12-17, dev image
+     ;; 49864fb6): (defrecord R [] clojure.lang.IFn (invoke [_ x] [:inv x])) then ((->R) 5) answered nil, a lookup of 5
+     (wasm/defn- jrec_ifn_p [x]
+       (wasm/let [r 0]
+       (wasm/when (wasm/<u x 65536) (wasm/return 0))
+       (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+       (wasm/when (k7_handlep x) (wasm/return 0))
+       (wasm/when (wasm/zero? (k7_kncrootp x)) (wasm/return 0))
+       (wasm/when (wasm/not= (typed_kind x) 1) (wasm/return 0))
+       (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x6c706d692d737620") (wasm/i64-const "0x3f73746e656d65") 15)   ;; " vs-implements?"
+                      x (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x6e46492e676e616c") 16)))   ;; "clojure.lang.IFn"
+       (wasm/when (wasm/zero? r) (wasm/return 0))   ;; the hook unset (vs.interop not loaded)
+       (ctruthy r)))
      ;; the hook named nm (a var no program spells) applied to (a), (a b), (a b c); 0 when the hook is unset
      (wasm/defn- jhook1 [nm a]
        (wasm/let [h 0]
@@ -29006,7 +29020,7 @@
      (wasm/defn leg_W2 {:export "leg:utility.apply-value-2"} [f a b]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke2 f a b)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 2 a b 0)))
-       (wasm/when (jdt_p f) (wasm/return (jhook3 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x32656b6f") 12) f a b)))   ;; " vs-jinvoke2"
+       (wasm/when (wasm/bit-or (jdt_p f) (jrec_ifn_p f)) (wasm/return (jhook3 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x32656b6f") 12) f a b)))   ;; " vs-jinvoke2"
        (wasm/when (leg_kwp f) (wasm/return (vs1_get3 a f b)))
        (wasm/when (leg_collp f) (wasm/return (vs1_get3 f a b)))
        (leg_notfn f))
@@ -29014,7 +29028,7 @@
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
        ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
-       (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
+       (wasm/when (wasm/bit-or (jdt_p f) (jrec_ifn_p f)) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
        ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
        ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
        ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil

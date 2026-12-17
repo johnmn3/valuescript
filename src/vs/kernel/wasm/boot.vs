@@ -4711,10 +4711,13 @@
          (wasm/i32-store (wasm/- (wasm/i32-load L :offset 800) 8) 262144)
          (wasm/i32-store L (lk_alloc L 32768) :offset 808)   ;; a flag per K-list entry
          (wasm/memory-fill (wasm/i32-load L :offset 808) 0 32768)
-         (wasm/i32-store L (lk_alloc L 262144) :offset 812)   ;; 8,192 rows x 32
-         (wasm/i32-store L 16383 :offset 836)
-         (wasm/i32-store L (lk_alloc L 65536) :offset 832)   ;; 16,384 key slots
-         (wasm/memory-fill (wasm/i32-load L :offset 832) 0 65536)
+         ;; 32,768 rows x 32 and 65,536 key slots (K6: MEASURED before, 2026-12-17 4:12 PM ET, usermanager-example's
+         ;; program link on dev image 7ab0f428 — 23,329 records, 4,249 closure cids plus its fn values by name — filled the
+         ;; 8,192 rows of 16,384 slots and stopped `die 83` in $lk_rowadd: the compile wrote no program)
+         (wasm/i32-store L (lk_alloc L 1048576) :offset 812)   ;; 32,768 rows x 32
+         (wasm/i32-store L 65535 :offset 836)
+         (wasm/i32-store L (lk_alloc L 262144) :offset 832)   ;; 65,536 key slots
+         (wasm/memory-fill (wasm/i32-load L :offset 832) 0 262144)
          (wasm/i32-store L (lk_alloc L 164) :offset 840)
          (wasm/memory-fill (wasm/i32-load L :offset 840) 0 164)
          (wasm/i32-store L (lk_alloc L 49152) :offset 844)   ;; 4,096 shaping adapters x 12
@@ -4776,7 +4779,9 @@
          (wasm/set! a (lk_rowfind L k))
          (wasm/when a (wasm/return (lk_rowno L a)))
          (wasm/set! r (wasm/i32-load L :offset 816))
-         (wasm/when (wasm/bit-or (wasm/>=u r 8192) (wasm/>=u (wasm/+ (wasm/i32-load L :offset 820) r) 16384))
+         ;; a row number stays below 32,768 (a CLO's cid below 65,536 is a row; four entries a row keep the table, the
+         ;; dense region after it, under the 262,144 entries of its limit), the slots at most half full
+         (wasm/when (wasm/bit-or (wasm/>=u r 32768) (wasm/>=u (wasm/+ (wasm/i32-load L :offset 820) r) 32768))
            (die 83))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 812) (wasm/shl r 5)))
          (wasm/memory-fill a 0 32)

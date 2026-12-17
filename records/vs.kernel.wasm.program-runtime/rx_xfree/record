@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_xfree
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:618ab591d4e5f1045c7f1705c81efc1d7c209795a4898a2002d08e82bb87ac2c 792
-module kbody k1.body sha256:178946214083282eb98b2295271474daf3481226edd11b8d8b4a533c00b0ef0b 542 mode=k1
+module kbody k1.body sha256:ec8722ce5698a0c4d52063ad209edd89d7d6b10edb05e7392a6c0913b638a508 542 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:xfree"
 layout kernel

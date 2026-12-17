@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_vlit6
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7f52ffbca6447428948e06a087b7b09b65e26ebb45cee5bc89d08a7c0d2460b1 105
-module kbody k1.body sha256:bbc1a14bddab0c73b4fc09d886f50fdf042fce1e80e3ad7ab75d2afd051c68b7 19 mode=k1
+module kbody k1.body sha256:cd889dfe2e06b0b6ae7f97ae89c1f55e31e5bd64d84baf2c00076a159b844231 19 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-vec-lit/6"
 layout kernel

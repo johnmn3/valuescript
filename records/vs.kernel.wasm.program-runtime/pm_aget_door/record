@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_aget_door
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fbe6589e83b5913e1d00ee0f394187993683b1064cc2aaf1631bcb5c8b888f06 636
-module kbody k1.body sha256:0238839c2001a808bc8fa6585150a211b9136b8753d7c93759b9d635c6732aed 164 mode=k1
+module kbody k1.body sha256:70421f4b94c323f04661ca136e14670b5b07837ab42a6d9147bb94b50b1cee5d 164 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-aget-door"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_crypto_aead_seal
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f88f86ed2dd4006915e0283b5e4b241dcb577cbe8225afe49f779000db8e744b 1607
-module kbody k1.body sha256:6bd51306ac45a48ca5aaa22a34ff2b041d71e89b9dfed02dec473b20ce5d71bc 258 mode=k1
+module kbody k1.body sha256:b44d5dbf5219afd2ba47e783c2595ce943c96e1cb27e7e3ffde00122ecddc607 258 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-crypto-aead-seal"
 layout kernel
