@@ -5,7 +5,7 @@
    result fresh, a reuse or an alias of a parameter, a scalar or shared — inferred per definition and solved to a fixed
    point over a recursive group; each let / loop binding is classed :local, :read-sink or :shared from those summaries
    (ESC's three classes, analyzer.vs:6378-6398, made interprocedural). The negatives are the plan's: captured by a
-   closure, stored in an atom, passed to an unseen callee — each :shared. Red today: the shipped pair was linked
+   closure, stored in an atom, passed to an unseen callee — each :shared. Red until landing #19 (pair a0388bd686e1352b; moved here from test/xfail 2026-12-16): the shipped pair was linked
    before the U3 section of analyzer.vs existed, so `vs test` resolves none of eo-infer-source, eo-summary,
    eo-binding-classes, own-of and param-use; every deftest here passes with the section loaded into the dev-image
    session (docs/receipts/2026-12-11-type-system-u3 §10). ESC still classes a let only by walking its own form and

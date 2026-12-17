@@ -5,7 +5,7 @@
    alloc / read-cell / write-cell / throw / io / spawn / any, the cells it reaches through a parameter or a var, the
    parameters it calls — inferred from the source, masked for a cell its own frame owns, projected onto the purity
    gate's three answers (F1's f1-purity), and written as two record lines that read back to the same summary. Red
-   today: the shipped pair was linked before the U3 section of analyzer.vs existed (eo-infer-source, eo-summary,
+   until landing #19 (pair a0388bd686e1352b; moved here from test/xfail 2026-12-16): the shipped pair was linked before the U3 section of analyzer.vs existed (eo-infer-source, eo-summary,
    eo-purity, eo-purity-of-form, eo-lines, eo-parse-lines), so `vs test` resolves none of them; every deftest here
    passes with the section loaded into the dev-image session (docs/receipts/2026-12-11-type-system-u3 §10) and the
    file goes green on the first pair linked from records that carry the section. The purity gate still reads F1's
