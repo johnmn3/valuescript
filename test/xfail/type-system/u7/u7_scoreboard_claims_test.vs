@@ -8,11 +8,13 @@
    its claim, and each row is pinned at two sizes. At the done bar every row carries at least ^:balanced; a row is
    strengthened to ^:no-alloc or ^{:alloc '(<= …)} with the form its certificate proves, in the board and here in one
    commit. Until then a row carries a claim only once it proves (U7 §2.8, amended 2026-12-16): all 34 carried
-   ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. MEASURED on unit 7's
-   probe pair pmt8 (ts/unit-7 96db8c89b67, main 775cfae3270's row bodies), 2026-12-16 9:52 PM ET: 149 passed, 54
-   failed. The 54 are the 18 rows that carry no claim yet, three assertions each. The 16 claimed rows pass every
-   assertion, their pins included; f1 and fd carry ^:balanced so that defn-call-long and defn-call-double have their
-   callees' bounds (pmt6, twelve claimed rows: 129 passed, 66 failed; pmt5, eight: 109 passed, 78 failed)."
+   ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. A row whose bound
+   holds only for a kind of argument states it in a domain line, ^{:balanced true :vs.cost/dom '{m :map}}, and its
+   claim reads "balanced for m a map" (U7 §2.8 (B)). MEASURED on unit 7's probe pair pmt9 (ts/unit-7 be96ea254bd),
+   2026-12-17 1:27 AM ET: 189 passed, 30 failed. The 30 are the 10 rows that carry no claim yet, three assertions
+   each. The 24 claimed rows pass every assertion, their pins included; f1 and fd carry ^:balanced so that
+   defn-call-long and defn-call-double have their callees' bounds (pmt8, sixteen claimed rows: 149 passed, 54 failed;
+   pmt6, twelve: 129 passed, 66 failed; pmt5, eight: 109 passed, 78 failed)."
   (:require [vs.cost.check :as check]
             [vs.cost.infer :as infer]
             [vs.cost.pin :as pin]

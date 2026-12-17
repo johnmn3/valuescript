@@ -1319,7 +1319,8 @@
           (when u
             (let [w (nth u 0) nd (nth u 1)]
               (throw (ex-info (str "vs.cost: " qualified " does not prove its claim " (name (first cl)) (dom-text dm) ": " (name w))
-                              {:vs.cost/refused {:def qualified :claim (if (= 1 (count cl)) (first cl) cl) :why w :node nd :dom dm}}))))
+                              {:vs.cost/refused (let [r {:def qualified :claim (if (= 1 (count cl)) (first cl) cl) :why w :node nd}]
+                                                  (if (= 0 (count dm)) r (assoc r :dom dm)))}))))
           (recur (inc i)))))
     [text c]))
 

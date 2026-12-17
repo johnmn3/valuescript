@@ -103,6 +103,7 @@ In `vs-def-core` (`analyzer.vs:1877`), beside `_pv` (:1901), and in `vs-def` (:1
 - No claim: never refused. No bound → the certificate is a `cost none` certificate.
 - A declared claim the certificate does not prove (no bound, or `holds?` false) is a compile error:
   `(ex-info "vs.cost: <qualified> does not prove its claim <claim>: <why>" {:vs.cost/refused {:def q :claim c :why w :node n}})`,
+  with `:dom d` added when the definition states a domain (§2.8 (B)),
   `w` ∈ `:no-bound :exceeds :recursion :any`, `n` the CIR node where the bound was lost. The tests
   compile a claimed definition through `eval` and read this ex-data from what it throws; that a compile error under
   `eval` reaches the caller as the thrown ex-info is NOT VERIFIED (the tests also `slurp` repository paths, which
@@ -736,6 +737,23 @@ above. A refusal names the domain: "does not prove its claim balanced for m a ma
   falls back to the old reading. The rows stay as they were. The reading is pinned by the deftest `agreed-reading`
   on window sets written out (C, 11:43 PM ET): a set with one short window reads the agreed count, and a set where 2n
   allocates one trip more, in every window or in two of three, still counts that trip.
+
+*Read on pmt9* (`b557bbcbbca3e1eb`, ts/unit-7 `be96ea254bd`), 2026-12-17. The build ran 11:43 PM to 12:21 AM ET
+(38:19; its stale set 31 records in analyzer.vs, axioms.vs and infer.vs).
+- **u7_axiom_pins_test** passed 818 and failed 0 (12:25 AM ET), `agreed-reading` included.
+- **Gate 22 over pmt9's universe mint reads GREEN** (12:52 AM ET): 8,840 records, 8,840 certified, 0 absent, 0
+  refused, board rows 37/37, check.vs 400 lines. All 8,840 certificates name `axioms=sha256:47c31faa07df…`.
+- **The board compiles** with all 24 claims. `bin/vs run test/perf/scoreboard/prim_rows.clj 1` exits 0, with 31 `ROW`
+  lines and 3 `SROW` lines.
+- **u7_scoreboard_claims_test** passed 189 and failed 30. The 30 are the 10 unclaimed rows, three assertions each.
+- **Fourteen of the sixteen u7 tests pass.**
+  - u7_record_cert_test passed 2 and failed 3, as on pmt8: it reads the tree's `records/`, stamped under an older
+    table.
+  - u7_check_rules_test passed 183 and failed 1. A refusal carried `:dom []` for a definition that states no
+    domain, which §2.2's refusal shape does not have. Fixed at its producer: `def-cert` adds `:dom` only when a domain
+    is stated. The fix rides the next pair. The fast check on pmt9, infer read from source (1:37 AM ET), reads the
+    undomained refusal `{:def "t/v", :claim :no-alloc, :why :exceeds, :node 1}`, and the five domained refusals with
+    their `:dom`.
 
 *(B), what does not prove on this pair.*
 - **list-walk, vec-seq-walk and vec-reduce: the bound is a product.**
