@@ -275,11 +275,13 @@
 (def ^:private re-groups-of (atom {}))
 
 (defn- re-group-count
-  "the capturing groups of re, as the engine counts them: (?:re)| matches \"\" with every group unmatched"
+  "the capturing groups of re, as the engine counts them: (?:re)| matches \"\" with every group unmatched. A newline
+   closes re before the group does: under (?x) a `#` comment runs to the line's end. MEASURED before (K6, scratchpad
+   rec34): instaparse.cfg's regexes, each `<re>(?x) #<comment>`, threw \"Unclosed group\" at their first re-find"
   [re]
   (let [src (str re)]
     (or (get @re-groups-of src)
-        (let [m (re-matches (re-pattern (str "(?:" src ")|")) "")
+        (let [m (re-matches (re-pattern (str "(?:" src "\n)|")) "")
               k (if (string? m) 0 (dec (count m)))]
           (swap! re-groups-of assoc src k)
           k))))

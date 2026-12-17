@@ -4828,9 +4828,19 @@
                                       (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
                                                                (make-literal-node k)))))
                     (if (not (host-get-served? k))
-                      (make-call-node (make-var-node (__vs-internId "get") "get")
-                                      (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
-                                                               (make-literal-node (reader-keyword k)))))
+                      ;; a field of a deftype of this ns: the FIELD, never `get` (the prog-h-dot-get arm below): a
+                      ;; deftype implementing ILookup answers get through its valAt. K6: MEASURED before (scratchpad
+                      ;; rec36): instaparse's AutoFlattenSeq read (.premix-hashcode v1) as (get v1 :premix-hashcode), its
+                      ;; vector's nil, and every grammar with a hiccup reduction of a sequence threw NullPointerException
+                      (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" k))
+                        (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
+                                      (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
+                                      (make-call-node (make-var-node (__vs-internId "get") "get")
+                                                      (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
+                                                                               (make-literal-node (reader-keyword k))))))
+                        (make-call-node (make-var-node (__vs-internId "get") "get")
+                                        (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
+                                                                 (make-literal-node (reader-keyword k))))))
                       (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" k))
                         (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
                                       (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
