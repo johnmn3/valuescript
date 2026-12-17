@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # check-pins — the toolchain is the pinned one, and the tree says so in one voice. A tier-1 check (docs/maintenance.md):
-# python3 and git, plus one `--version` call per tool present (each bounded at 5 s); compiles nothing. The phantom-defect
-# rule's TOOLS step (re-derive a defect only after printing the versions the run used) made into a check: a run on an
-# unpinned engine is reported here, before it becomes a defect report. Two fixed rules over toolchain/pins.tsv:
+# python3 and git, plus one `--version` call per tool present (each bounded at 5 s, a timed-out one run once more);
+# compiles nothing. The phantom-defect rule's TOOLS step (re-derive a defect only after printing the versions the run
+# used) made into a check: a run on an unpinned engine is reported here, before it becomes a defect report. Two fixed
+# rules over toolchain/pins.tsv:
 #
 #   PROBE    a pinned tool that is on PATH reports a version its row allows (`=` exact, `>=` a floor). wabt is looked
 #            for as wat2wasm on PATH, then in node_modules/.bin (docs/build.md, "What you need"). A tool that is absent
 #            is printed as ABSENT and does not fail: a box without wasmtime can still commit a doc edit; what runs the
-#            build on it is what the pin governs.
+#            build on it is what the pin governs. A probe that times out is run once more before it fails: the first
+#            exec of a tool on a fresh box can exceed the bound (MEASURED 2026-12-16: on a box booted a minute before,
+#            `wasmtime --version` timed out at 5 s; a minute later it answered in 0.007 s). A second timeout fails, and
+#            a version the row does not allow fails at once, with no retry: the retry is for the bound, not the rule.
 #   LITERAL  every version literal of a row with a literal-pattern — in the tooling (scripts/, bin/, toolchain/,
 #            src/term/, src/hosts/, test/hosts/, .github/; a .md there only when it is a README.md; toolchain/fixtures/ is
 #            fixture data) and in the entry docs (CLAUDE.md, AGENTS.md, README.md, docs/build.md, docs/procedure.md) —
@@ -52,11 +56,16 @@ def probe(row):
         exe = local if os.access(local, os.X_OK) else None
     if exe is None:
         return None, None
-    try:
-        r = subprocess.run([exe] + argv[1:], capture_output=True, text=True, timeout=5)
-        out = (r.stdout + r.stderr).strip()
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return exe, 'ERROR %s' % e
+    for attempt in (1, 2):
+        try:
+            r = subprocess.run([exe] + argv[1:], capture_output=True, text=True, timeout=5)
+            out = (r.stdout + r.stderr).strip()
+            break
+        except subprocess.TimeoutExpired as e:
+            if attempt == 2:
+                return exe, 'ERROR %s, and again on its one retry' % e
+        except OSError as e:
+            return exe, 'ERROR %s' % e
     m = re.search(row['probe_re'], out, re.M)
     return exe, (m.group(1) if m else 'UNREADABLE %r' % out[:80])
 

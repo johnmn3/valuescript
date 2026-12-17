@@ -10,8 +10,8 @@ leaf fn 3 "vs.analyzer/scope-local"
 leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/core-dyn-applies?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/core-protocol-sym?" ["p" "scope" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "sNs" [4 :any "no-axiom reader-symbol-ns"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "and__0" [9 :let "or__0" [10 :any "no-axiom nil?"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom ="]]] [15 :if [16 :var "and__0"] [17 :let "and__1" [18 :any "no-axiom ="] [19 :if [20 :var "and__1"] [21 :any "no-axiom nil?"] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :call "vs.analyzer/core-dyn-applies?" [25 :var "sNs"] [26 :var "nm"] [27 :var "ns"]] [28 :const :other]]]] [29 :const :other]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

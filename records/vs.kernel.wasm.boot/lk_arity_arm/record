@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_arity_arm
 source src/vs/kernel/wasm/boot.vs
 span sha256:095398c5b8491200b51019fc06c20e322de859a78626d9ab67aebc66b617635e 398
-module kbody k1.body sha256:903503be07907bc36fbd417419aadc5d58f0bdf635cf7d473a3ce816c58b2f0b 83 mode=k1
+module kbody k1.body sha256:751331902307ab2824300c74b42414f93cc0707f676190114e2956ce06bf9a91 83 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

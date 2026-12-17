@@ -19,8 +19,8 @@ leaf fn 12 "count"
 leaf fn 13 "keyword"
 inline vs.analyzer/eo-split
 type 1 [:fn [[:string] [:vec :keyword]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-target-data" ["t"] [1 :if [2 :any "no-axiom string-starts-with?"] [3 :any "no-axiom vector"] [4 :if [5 :any "no-axiom string-starts-with?"] [6 :any "no-axiom vector"] [7 :let "s" [8 :call "vs.analyzer/eo-split" [9 :any "no-axiom substring-from"] [10 :const :other]] [11 :loop [["i" [12 :const 1]] ["out" [13 :any "no-axiom vector"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :op "conj" ["any" "any"] [19 :var "out"] [20 :any "no-axiom keyword"]]] [21 :var "out"]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

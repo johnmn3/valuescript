@@ -2,16 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-eq-emit-word-eq
 source src/vs/jit_wasm.vs
 span sha256:e0f6ddac4c417248975046d7729ef4e8a4511eff75c8753fa8ccd3beb6810de2 224
-module fn fn.wasm sha256:7c9542caf5d8a8a636df5aee09280bba8245a7190bcd9287dfe51be788fca93c 592 kind=1
+module fn fn.wasm sha256:74134a4ec872441bd406d84a93e05031ec3caabdce48ef7ef62976ab61f99b12 503 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
 leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 3 "vs.jit.wasm-builder/i32-eq"
-leaf fn 4 "vs.core/rt-lng-bits"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] :keyword]]]
-typed 0 any,any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.jit.wasm-builder/i32-eq"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-eq-emit-word-eq" ["mb" "x" "env" "w"] [1 :any "op do"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

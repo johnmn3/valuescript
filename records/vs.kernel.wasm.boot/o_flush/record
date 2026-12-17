@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/o_flush
 source src/vs/kernel/wasm/boot.vs
 span sha256:04abba1716173205f5939f658df83f6761af30a9f00fc48139d4090f83aaf999 173
-module kbody k1.body sha256:8df9d0ca93d9ff85f239909c904c8f15e742f114548e680dc3efeb47fe2feea0 24 mode=k1
+module kbody k1.body sha256:a31a7ee80bbe5a5c401fb8cd971ede358717119979b9b92aee0543a40aca54d3 24 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.cost.axioms/compare-box-why
+source src/vs/cost/axioms.vs
+span sha256:33c2f0c720f2467a38e64bcd4d946ccb090340b37088432ea4512d1772b97a87 578
+module value value.wasm sha256:171251009d2d109badef7295efe8cbeaa0123c27c5617ba59ea5089f210e7b35 876 kind=2
+leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4693-4696, the num-lt num-gt num-le num-ge rows -> :24725 pcmpf: the operands compared in place (the INT32 fast path, else ncmp), the answer :21834 box_bool, one of the two cached BOOL boxes: nothing allocated. "
+leaf value 1 "In a rung frame two rung operands are a fused test, a raw 0/1 (src/vs/jit_wasm.vs:4012 w5-rung-test?), and an operand held raw beside one that is not is boxed for the row's call as jit_wasm.vs:5260 w5-emit-box-local-raw boxes it, 3 blocks at most (2 for a double). So 3 + 3 = 6"
+leaf value 2 "str"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.axioms/compare-box-why" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

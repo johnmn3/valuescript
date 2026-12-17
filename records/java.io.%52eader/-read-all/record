@@ -13,8 +13,8 @@ leaf fn 6 "apply"
 leaf fn 7 "java.nio.charset.Charset/-from-code-points"
 leaf fn 8 "conj!"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.io.Reader/-read-all" ["r"] [1 :loop [["acc" [2 :any "no-axiom clojure.core/transient"]]] [3 :let "v" [4 :call "java.io.Reader/-read-chars" [5 :var "r"] [6 :const 8192]] [7 :if [8 :any "no-axiom nil?"] [9 :let "acc'1" [10 :any "no-axiom clojure.core/persistent!"] [11 :any "no-axiom apply"]] [12 :recur [13 :any "no-axiom clojure.core/conj!"]]]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.Reader/-read-all" ["r"] [1 :loop [["acc" [2 :op "vector" []]]] [3 :let "v" [4 :call "java.io.Reader/-read-chars" [5 :var "r"] [6 :const 8192]] [7 :if [8 :any "no-axiom nil?"] [9 :any "no-axiom apply"] [10 :recur [11 :op "conj" ["any" "any"] [12 :var "acc"] [13 :call "java.nio.charset.Charset/-from-code-points" [14 :var "v"]]]]]]]]
+cost none :callee 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

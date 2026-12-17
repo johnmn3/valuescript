@@ -10,8 +10,8 @@ leaf fn 3 "js-nth"
 leaf fn 4 "->"
 leaf fn 5 "values-equal"
 type 1 [:all [t0 t1] [[:Join t0 :long t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-bind-sig-arity" ["sig"] [1 :if [2 :call "vs.analyzer/js-number?" [3 :var "sig"]] [4 :var "sig"] [5 :if [6 :let "or__0" [7 :any "no-axiom not"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom not"]]] [12 :const 0] [13 :let "n" [14 :any "no-axiom form-count"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "item" [20 :any "no-axiom form-nth"] [21 :if [22 :let "and__0" [23 :any "no-axiom reader-symbol?"] [24 :if [25 :var "and__0"] [26 :any "no-axiom ="] [27 :var "and__0"]]] [28 :var "i"] [29 :recur [30 :any "no-axiom +"]]]] [31 :var "n"]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -11,8 +11,8 @@ leaf fn 4 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 t1 t3] [:Arith :add t4 t1 t5] [:Join :long t3 t2] [:Join t1 t5 t4]] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/literal-dup-key" ["form" "step"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "step"]]] [5 :if [6 :any "no-axiom <"] [7 :let "k" [8 :any "no-axiom form-nth"] [9 :let "hit" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx=" [16 :any "no-axiom form-nth"] [17 :var "k"]] [18 :const :other] [19 :recur [20 :any "no-axiom +"]]] [21 :const :other]]] [22 :if [23 :var "hit"] [24 :var "k"] [25 :recur [26 :any "no-axiom +"]]]]] [27 :const nil]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

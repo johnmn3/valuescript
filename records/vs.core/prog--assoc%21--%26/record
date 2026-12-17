@@ -8,8 +8,8 @@ leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/prog-h-assoc!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--assoc!--&" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :loop [["i" [4 :const 1]] ["t" [5 :any "no-axiom vs.core/rt-seqat"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom vs.core/prog-h-assoc!"]] [11 :var "t"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

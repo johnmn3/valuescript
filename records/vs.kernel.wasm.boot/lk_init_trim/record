@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_init_trim
 source src/vs/kernel/wasm/boot.vs
 span sha256:af3616782a7f8d0909113bce4594a323031055db1846eda209a7a4ed622f9d50 4876
-module kbody k1.body sha256:6ad0fae2133a599b6a0c1ddf385071ccc60168349817aab806167ca4b2802395 729 mode=k1
+module kbody k1.body sha256:83f5bd9d3affa31b7cf6ed9073b0639895f436970df65253b9670b8ab9471a45 729 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

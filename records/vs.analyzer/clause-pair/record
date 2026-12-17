@@ -5,8 +5,8 @@ span sha256:f3af0d0f299987b3400f8d28b2bb554cb1367e65c77ad558f92dbcb910961e33 58
 module fn fn.wasm sha256:0e848ff57026b2943e31a996df48c868c4d4c097c2e861814027de02135bb58c 358 kind=1
 leaf fn 0 "vs.analyzer/accumulator-2"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/clause-pair" ["test" "then"] [1 :call "vs.analyzer/accumulator-2" [2 :var "test"] [3 :var "then"]]]
 cost none :callee 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
