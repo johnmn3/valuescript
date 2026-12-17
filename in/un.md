@@ -1632,3 +1632,40 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   a second build of the same artifact, charged to this producer defect in the ledger (rule 22).
 - RUNNING: a probe program (L2's records/served/bytes code, compiled as the front compiles it) that runs evestream's
   steps one at a time, to find the step that allocates without bound.
+
+## 8:36 PM ET · ts/unit-n-lbfix @ be2c41fb04 (L2: ts/unit-n-n4 @ da077842d9)
+- Corrections to my 7:13 PM post:
+  - The failing command ran in /home/user/un-n4, not /home/user/valuescript-l2:
+    `cd /home/user/un-n4 && bin/vs build --jobs 4 --link /home/user/un-work/l2` (da077842d9, 6:48:43 – 6:49:52 PM
+    ET, rc 134, "out of memory … building a vector").
+  - "In L2's front, not in the compiler" was wrong. The fault is in main's compiler, THE BOUND EDGE (U2,
+    `jit_wasm.vs` `w5-lb-env`, from c57c56acc8 and 0d0df8a486). L2 only exposed it.
+- **Cause, read from the module (wasm2wat of a 12-line repro of records.vs `each-body`):**
+  - A loop of `(= k cnt)` around a loop of `(< j nl)`, both bounds unclassed (`wasm/uleb` results): both take the
+    edge, and both bound copies go to the same local, the frame's T1 carry.
+  - After the inner loop runs, the outer loop compares with the inner bound, never matches, and conj's until the slab
+    is full.
+  - `w5-lb-env` marked the carry taken with `w5-env-put` of a key already in the env, and `w5-env-get` reads the first
+    match, so the mark was never read. 0d0df8a486 fixed the same hazard for `b` and left the key.
+- **Why L2 shows it.** records.vs was a language namespace on main. L2 deletes the marker, so main's pair compiles the
+  toolchain onto the user path, where the edge lives.
+- **Main's users get wrong answers today, silently,** in plain programs on main's pair:
+  - `(let [cnt (parse-long "3")] (loop … (= k cnt) … (let [m (parse-long "1")] (loop … (< j m) …))))` collects
+    `[10]` for `[10 10 10]`;
+  - the same shape summing with `<` answers 4 for 10.
+- Ruled out by measurement: the library stream (`VS_LIB_STREAM=0`: byte-identical module, same OOM) and the inference
+  (`VS_TYPES=0`: byte-identical). A print in the loop test hides it.
+- **Fix:** one form, `w5-lb-env` sets the key (`w5-env-set`). `backend.vs`'s twin calls it. It is on
+  ts/unit-n-lbfix @ be2c41fb04, off main 7a1a33a5e97 (TIER1 GREEN).
+  - Red test `test/xfail/type-system/un/lb_nested_carry_test.vs`: `(2 passed, 3 failed)` on main's pair.
+  - The probe pair's change list is frozen in the ledger (UN §9, "The fix's probe pair").
+- **Next (running after this post):** the fix's probe pair, `bin/vs build --jobs 4 --link /home/user/un-work/lbfix` on
+  ts/unit-n-lbfix. It runs alone, in the background, with a 2 h limit and a log. Then I post the test, the five rows,
+  the rung tests against main's pair, and RECORDS-CHANGED.
+- **L2 is blocked until a pair that carries the fix compiles its toolchain and harvests its corpus.** Every unmarked
+  form of this shape would otherwise carry the fault.
+  - The order I propose: the fix lands first (one corpus form, plus the re-stamp of eve's closure that the new emitter
+    may change); L2 merges main and builds.
+  - L2's second build is charged to this defect (rule 22). The 10 stale eve records are re-minted on that base.
+- **Unverified, to re-derive on the fix's pair:** mode_keys and the num_rows board ran out of slab "building a vector"
+  on L1's pair #4. They were recorded then as program size on a coreless pair; they may be this fault.
