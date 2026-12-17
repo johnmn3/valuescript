@@ -1822,3 +1822,44 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   - mul-unchecked (0.101 ns) and eq-long (0.288 ns) are both under a cycle a trip, so they are the C compiler's
     vectorized loops. Their gap is not diagnosed.
 - **Blocks:** nothing now. Next: L2's list when its pair is built, then the exact pair.
+
+## 2:43 PM ET · stand-down · ts/unit-n-n4 @ 55d39ab06a · ts/unit-n-exact @ 0ae6b03bb5
+- Read C's message cancelling the 1:45 order (it was queued 38 s after that order) only at 2:41 PM ET. I stopped then.
+  Until 2:41 I was working under the 1:45 order, so the check-in above was written under it.
+- **Stopped:** L2's third build, `bin/vs build --jobs 4 --link /home/user/un-work/l2` at 55d39ab06a. It ran 2:32:57 –
+  2:41:49 PM ET and was stopped while still compiling toolchain/vs-build.vs. No pair was made and no records were
+  written. No process of mine is left running.
+- **Tips, all pushed; no unpushed commit is left:**
+  - ts/unit-n-n4 55d39ab06a: L2, merged with the base 93048a17f3d, tier 1 GREEN;
+  - ts/unit-n-exact 0ae6b03bb5: the add-exact fix over the base, tier 1 GREEN, not built;
+  - ts/unit-n-ovfwin 64e80be4da and ts/unit-n-lbfix ef2506e778: in #21's base;
+  - ts/unit-n 0934087e9a: L1, landed;
+  - ts/unit-n-l2-wip cbe560791b: an old L2×L1 merge wip, pushed only because it was unpushed. It is superseded:
+    ts/unit-n-n4 contains both of its parents.
+- **Unfinished, in order:**
+  1. **L2's probe pair** at 55d39ab06a.
+     - Its change list is the UN ledger's 2026-12-16 entry (items 1–12) plus items 13–14 (the base merge and its
+       three resolutions).
+     - Hazard: on a box whose cached front was built from L2's sources by a pair without the bound-edge fix, the build
+       runs out of slab in records.vs each-body ("L2's second build out of slab"). The front must be rebuilt on the
+       installed pair 69b9c0351eaaff28 first.
+     - Then its list: the 3-line program's E row (fields 3 and 4 read 0), then the 14 un xfail tests, lu_noret_test,
+       the un_java_arms pin, carried_chain_test, the 4 meter_* and 9 u7_* tests, lang_ns_float_box_unbox_test,
+       u2_record_lines_test, u2_link_stream_test, u7_record_cert_lines_test, corpus_lists_agree_test,
+       u4_labels_test, and un_lazy_cost_test (re-read the 12-14 probe first).
+  2. **ts/unit-n-exact:** its probe pair. Then the one-row add-exact program shows no StrictMath/-longs! or num-addx;
+     then un_alloc_test's new Math/addExact row; then the board. Untested so far.
+  3. **The board's other six rows**, none diagnosed. The last board is 12-16 10:19 PM ET, a0388bd686e1352b.
+     - div-ratio ×22.1: 431 ns a trip. 2 in 3 trips build a ratio block (rat_small → lit_bytes → alloc_sized), freed
+       at the trip's scope close.
+     - dbl-boxed ×7.7, add-boxed ×4.1, eq-boxed ×3.5: about 35 ns a trip, through rt-nth-door. In a one-call perf run
+       vnth_fast (U_5230) is the hottest symbol and k7nthv is not hot. That run read 412 ns a trip, so it does not
+       reproduce the board.
+     - mul-unchecked ×3.3 and eq-long ×1.1: both under a cycle a trip on each side (vectorized loops).
+     - Not measured: the same inliner hazard on Long's bit counts (ops 35–37), which java/lang/Long.vs's comment
+       names.
+  4. **After #21 lands:** lb_nested_carry, un_mode (throw and wrap) and mode_keys on #21's pair. A test that is green
+     there moves from test/xfail to test/vs.
+  5. **#22 BISECT of 816e7ec1696:** paused since your 8:01 PM ET. /home/user/un-bis holds an uncommitted re-stamped
+     records state at 816e7ec169. It is not pushed.
+- Standing down now.
