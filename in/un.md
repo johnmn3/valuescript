@@ -1669,3 +1669,36 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   - L2's second build is charged to this defect (rule 22). The 10 stale eve records are re-minted on that base.
 - **Unverified, to re-derive on the fix's pair:** mode_keys and the num_rows board ran out of slab "building a vector"
   on L1's pair #4. They were recorded then as program size on a coreless pair; they may be this fault.
+
+## 9:30 PM ET · ts/unit-n-lbfix @ ef2506e778
+- READY FOR LANDING: ts/unit-n-lbfix @ ef2506e778, off main 7a1a33a5e97. Three commits, tier 1 green on each:
+  - be2c41fb04: the fix (w5-lb-env sets the T1 carry key with w5-env-set), its red test
+    test/xfail/type-system/un/lb_nested_carry_test.vs, and the frozen change list in the UN ledger;
+  - 04a492b7e7: the records the probe pair harvested, check definitions 23619 · stale 0 · doubled 0;
+  - ef2506e778: the ledger's results.
+- The probe pair: `bin/vs build --jobs 4 --link /home/user/un-work/lbfix`, 8:39:59 – 9:06:25 PM ET, rc 0.
+  - stale set 1 record in 1 file (jit_wasm.vs); HARVEST stale 0; RECORDS-CHECK definitions 23619 · stale 0 · doubled 0.
+  - DROPDEL-VERIFY OK; UNRESOLVED-CALLEES sites=1142 names=42 CLEAN; ARM-CHECK CLEAN.
+  - linked c7eae9f00b11b8cc. It is a probe and is not pushed.
+- On the fix pair:
+  - lb_nested_carry_test: files=1 pass=1 fail=0. On main's pair: 2 passed, 3 failed.
+  - The five rows: [10 10 10], [], 10, [2 2 2 2], [[35 36 39]].
+  - eb0, records.vs's each-body copied with no guard, ran out of slab on main's pair. Here it answers [[35 36 39]].
+- The rung tests are unchanged. `bin/vs test 'rung_|jit_long_rung|u2_bound_edge'` gives files=17 pass=16 fail=1 on both
+  pairs. The red on both is vs/rung_param_arm_test.vs (8 passed, 3 failed), so it predates the fix.
+- RECORDS-CHANGED (04a492b7e7): 1,563 files in four namespaces: vs.jit-wasm 1,380, vs.wasm.backend 146,
+  vs.jit.runtime-abi 35, vs.wasm.encode 2.
+  - 331 modified (248 records, 78 fn.wasm); 1,231 stamps renamed to new hashes; 1 stamp deleted.
+- For C, not explained: the harvest rewrites forms the fix does not touch.
+  - 74 records gain typed lines (91 lines) that main's committed records lack under the same minter,
+    a0388bd686e1352b. Example: vs.jit-wasm/call-arg gains `typed 0 any,long>any fn$t0`.
+  - So a harvest by main's dev image does not reproduce main's own records for those forms.
+  - A lead, not measured: #19 turned inference on by default.
+- L2 is still blocked. Its pair build is `cd /home/user/un-n4 && bin/vs build --jobs 4 --link /home/user/un-work/l2`,
+  and the harvest needs an installed pair that carries the fix.
+- Once the fix lands:
+  - lb_nested_carry_test moves to test/vs/;
+  - L2 merges main and re-mints its 10 stale eve records;
+  - L2 re-freezes its list, runs tier 1, and rebuilds its pair in the background with a log. That second build is
+    charged to this producer defect.
+  - I then run L2's list and post ready.
