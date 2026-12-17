@@ -17,6 +17,7 @@
    none (vs.cost.pin/resolution)."
   (:require [vs.cost.axioms :as axioms]
             [vs.cost.pin :as pin]
+            [vs.memstat :as memstat]
             [clojure.string :as str]
             [clojure.test :refer [deftest is]]))
 
@@ -96,6 +97,12 @@
 (defn bit-and-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-and i 255)) (< a 0))))
 (defn bit-or-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-or a i)) (< a 0))))
 (defn bit-xor-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-xor a i)) (< a 0))))
+;; identical? and even? (the scoreboard's kw-eq and protocol-bi): a keyword made at run time, compared in place as a
+;; local (the uni frame's inline test) and as a var's value (the row's call), and a long's parity
+(def kw-var (keyword (str "a")))
+(defn ident-loop [n] (let [k (keyword (str "a"))] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (identical? k :a) (inc a) a)) (< a 0)))))
+(defn ident-var-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (identical? kw-var :a) (inc a) a)) (< a 0))))
+(defn even-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (even? i) (inc a) a)) (< a 0))))
 
 (defn- more
   "what n more trips of the loop allocate: the measurement at 2n trips less the one at n, {:blocks :c15}. Both trip
@@ -131,6 +138,7 @@
 (deftest bit-and-raw (raw-pin (axioms/row "bit-and" ["raw" "raw"]) bit-and-loop))
 (deftest bit-or-raw (raw-pin (axioms/row "bit-or" ["raw" "raw"]) bit-or-loop))
 (deftest bit-xor-raw (raw-pin (axioms/row "bit-xor" ["raw" "raw"]) bit-xor-loop))
+(deftest even-raw (raw-pin (axioms/row "even?" ["raw"]) even-loop))
 
 ;; ── an op in value position (U7 §2.3): the generic num-* row, its answer in a handle ────────────────────────────
 ;; Each op is a call's argument, its operands the definition's parameters (boxes already made, in their handles before
@@ -159,6 +167,8 @@
 (defn v-gt [a b] (sink (> a b)))
 (defn v-le [a b] (sink (<= a b)))
 (defn v-ge [a b] (sink (>= a b)))
+(defn v-ident [a b] (sink (identical? a b)))
+(defn v-even [a] (sink (even? a)))
 
 ;; 281479271743489 is 65537 · 2^32 + 65537: both of its words outside the box table
 (def longs1 [5 70000 -70000 8589934592 281479271743489])
@@ -237,6 +247,107 @@
 (deftest gt-box (box-pin2 (axioms/row ">" ["box" "box"]) v-gt nums2 false))
 (deftest le-box (box-pin2 (axioms/row "<=" ["box" "box"]) v-le nums2 false))
 (deftest ge-box (box-pin2 (axioms/row ">=" ["box" "box"]) v-ge nums2 false))
+(deftest even-box (box-pin1 (axioms/row "even?" ["box"]) v-even longs1 false))
+(deftest identical-any
+  (raw-pin (axioms/row "identical?" ["any" "any"]) ident-loop)
+  (raw-pin (axioms/row "identical?" ["any" "any"]) ident-var-loop)
+  (box-pin2 (axioms/row "identical?" ["any" "any"]) v-ident
+            [[:a :a] ["x" "x"] [[1] [1]] [nil nil] [5 5] [70000 70000] [8589934592 8589934592] [1.25 1.25]] false))
+
+;; a text and a number (the str door read back) and a text's count, the scoreboard's str-concat: a loop that counts
+;; (str t i) with the counter in flight — the door's leaf for a text that is not empty (past 65,535 and past i32,
+;; negative), and for the empty text the site's miss, prog--str--2 over the counter boxed (from 10 trips to 20: past
+;; that its frees settle on no two windows alike, while its allocations do) — and each in value position, one more
+;; call over the texts and the Longs as handles. A str row bounds no class-15 bytes (a long text's copy is class 15),
+;; so only its blocks are held. MEASURED 2026-12-16 between 6:58 and 7:01 PM ET (pmt6, u7 sp and sp2): a loop trip 1
+;; block, the empty text's 2; in value position 1 a call, 2 for the empty text, 5 for a Long past i32 (4 for a text
+;; past class 14); a count 0, 1 past 65,535 chars
+(defn str-loop [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
+(defn str-neg-loop [n]
+  (loop [i (- 0 8589934592) acc 0] (if (< i (+ (- 0 8589934592) n)) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
+(defn str-empty-loop [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "" i)))) acc)))
+(defn v-str [s i] (sink (str s i)))
+(defn v-count [s] (sink (count s)))
+(def texts ["" "k" "hello" (apply str (repeat 20000 "y")) (apply str (repeat 70000 "x"))])
+
+(defn- str-pin [f ns]
+  (let [row (axioms/row "str" ["any" "raw"]) cr (axioms/row "count-text" ["any"])]
+    (doseq [n ns]
+      (let [d (more f n)]
+        (is (<= (:blocks d) (* n (+ (:blocks row) (:blocks cr)))) (str n " more trips: " (pr-str d)))))))
+
+(deftest str-text-raw
+  (str-pin str-loop [1000 70000])
+  (str-pin str-neg-loop [1000 70000])
+  (str-pin str-empty-loop [10])
+  (let [row (axioms/row "str" ["any" "raw"])]
+    (doseq [s texts i [5 70000 -70000 8589934592]]
+      (let [m (pin/marginal (fn [] (v-str s i)))]
+        (is (<= (:blocks m) (:blocks row)) (str (count s) " chars, " i ": " (pr-str m)))))))
+(deftest count-text
+  (let [row (axioms/row "count-text" ["any"])]
+    (doseq [s texts]
+      (let [m (pin/marginal (fn [] (v-count s)))]
+        (is (<= (:blocks m) (:blocks row)) (str (count s) " chars: " (pr-str m)))
+        (is (<= (:c15-grown m) (:c15 row)) (str (count s) " chars: " (pr-str m)))))))
+
+;; a map built in its loop, the scoreboard's map-assoc: the accumulator seeded by {} is a transient (ZH) and each trip
+;; is the transient write door, its count the exit. The door frees as it goes (hm_assoc_mut_off's call-local block,
+;; k7tokey's staging), and those frees land on no two windows alike (MEASURED 2026-12-16 between 7:05 and 7:08 PM ET,
+;; pmt6, u7 mp: pin/measure throws :vs.cost/unsteady on every map loop, its windows apart in freed). So the loop pins
+;; read allocations alone (alloc-more, below). In value position: {} 1 (class 7), (persistent! (transient {})) 2, a
+;; count 0 to 40,000 entries
+(defn ma-loop [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))
+(defn mg-loop [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m i i)) (count m))))
+(defn mg-big-loop [n] (let [e (+ 70000 n)] (loop [i 70000 m {}] (if (< i e) (recur (inc i) (assoc m i i)) (count m)))))
+(defn mg-long-loop [n]
+  (let [e (+ 8589934592 n)] (loop [i 8589934592 m {}] (if (< i e) (recur (inc i) (assoc m i i)) (count m)))))
+(defn mg-neg-loop [n] (let [e (+ -100000 n)] (loop [i -100000 m {}] (if (< i e) (recur (inc i) (assoc m i i)) (count m)))))
+(defn v-map-empty [] (sink {}))
+(defn v-map-tp [] (sink (persistent! (transient {}))))
+(defn mk-map [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m i i)) m)))
+(def maps (mapv mk-map [0 1 33 1000 40000 70000]))
+
+(defn- settle! []
+  (loop [k 0 last nil]
+    (let [l (memstat/lap!)]
+      (cond (and (>= k 3) (= l last) (= 0 (nth l 32)) (= 0 (nth l 33))) nil
+            (>= k 32) (throw (ex-info "the laps do not settle" {:lap l}))
+            :else (recur (inc k) l)))))
+;; Nor do the allocations agree: the retire sinks the frees run on are allocated as they run (src/vs/kernel/wasm/
+;; retire.vs:791, class 4, :212 RT_SINK_CLASS), so they land unlike too (MEASURED 2026-12-16 7:14 PM ET, pmt6: at
+;; 40,000 trips 20 class-4 blocks in one window, 18 in the next, every other class equal). So a loop pin reads an upper
+;; bound: the most blocks of three windows at 2n trips less the fewest of three at n, each window less an empty one's
+;; (pin/measure's pairing). A window's noise can only raise that difference, never hide a trip's blocks.
+(defn- alloc-window [thunk] (settle!) (thunk) (memstat/lap!))
+(defn- alloc-blocks [thunk]
+  (let [e (alloc-window (fn [] nil)) r (alloc-window (fn [] (thunk) nil))]
+    (reduce + 0 (subvec (mapv - r e) 0 15))))
+(defn- alloc-reads [thunk] (thunk) [(alloc-blocks thunk) (alloc-blocks thunk) (alloc-blocks thunk)])
+(defn- alloc-more [f n]
+  (let [n2 (nth [(* 2 n)] 0)
+        a (alloc-reads (fn [] (f n)))
+        b (alloc-reads (fn [] (f n2)))]
+    {:blocks (- (apply max b) (apply min a)) :at-n a :at-2n b}))
+
+(deftest map-empty
+  (let [row (axioms/row "map" []) m (pin/marginal (fn [] (v-map-empty)))]
+    (is (under? row m) (pr-str m))))
+(deftest assoc-map-raw
+  (let [row (axioms/row "assoc!" ["any" "raw" "raw"])]
+    (doseq [f [ma-loop mg-loop mg-big-loop mg-long-loop mg-neg-loop] n [1000 20000]]
+      (let [d (alloc-more f n)]
+        (is (<= (:blocks d) (* n (:blocks row))) (str n " more trips: " (pr-str d)))))))
+(deftest count-map
+  (let [row (axioms/row "count-map" ["any"])]
+    (doseq [m maps]
+      (let [x (pin/marginal (fn [] (v-count m)))]
+        (is (under? row x) (str (count m) " entries: " (pr-str x)))))))
+(deftest scope-map-builder
+  (let [row (axioms/row "scope/map-builder" [])
+        e (:blocks (pin/marginal (fn [] (v-map-empty))))
+        m (pin/marginal (fn [] (v-map-tp)))]
+    (is (<= (- (:blocks m) e) (:blocks row)) (str (pr-str m) " less {}'s " e))))
 
 ;; ── what the runtime allocates FOR a call (S1-S6, U7 §2.4b) ─────────────────────────────────────────────────────
 ;; A scope row is measured as the construct compiled: a call's whole window (pin/measure, the value dropped) less
@@ -412,7 +523,8 @@
    "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
    "bit-and-raw" "bit-or-raw" "bit-xor-raw"
    "add-box" "sub-box" "mul-box" "inc-box" "dec-box" "quot-box" "rem-box" "bit-and-box" "bit-or-box" "bit-xor-box"
-   "lt-box" "gt-box" "le-box" "ge-box"
+   "lt-box" "gt-box" "le-box" "ge-box" "identical-any" "even-raw" "even-box" "str-text-raw" "count-text"
+   "map-empty" "assoc-map-raw" "count-map" "scope-map-builder"
    "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"
    "sigma-node" "sigma-entry"])
 

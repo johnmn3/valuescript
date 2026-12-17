@@ -599,6 +599,37 @@ the first place its bound is lost, so a fix can expose the next:
 | `no-axiom clojure.core/transient` | map-assoc |
 | `no-axiom clojure.core/vector?` (then `map?`, `record?`, `nil?`) | vec-assoc |
 
+*Ruled 2026-12-16 (C, 6:47 and 6:57 PM ET):* the 22 rows fall in three groups.
+- **(A)**: kw-eq, protocol-bi, str-concat, map-assoc. Each node is an op with one path, which gets a row.
+- **(B)**: the other 14 rows except closure-call. Each node is a receiver whose kind the body does not show. A
+  definition states that kind in a domain line. These are the conditions:
+  - a caller takes the bound only where unit 1's type, or the caller's own domain line, proves the argument's kind,
+    and otherwise reads `:any "dom"`;
+  - the checker re-derives every `:of` op on a domain parameter, and gate 22 refuses a domain line the body
+    contradicts;
+  - check.vs stays within its 400 lines;
+  - the board's claim names the domain.
+  closure-call's body is in the same unit.
+- **(C)**: hof-call, multimethod-call and lazy-map-reduce. Each goes in this ledger with its blocking node and the
+  command that shows it.
+
+*(A), written 2026-12-16:*
+- **Rows**, each pinned in u7_axiom_pins_test:
+  - `["identical?" ["any" "any"]]`;
+  - `["even?" ["raw"]]` and `["even?" ["box"]]`;
+  - `["str" ["any" "raw"]]` and `["count-text" ["any"]]`;
+  - `["map" []]`, `["assoc!" ["any" "raw" "raw"]]`, `["count-map" ["any"]]` and `["scope/map-builder" []]`.
+- **CIR in vs.cost.infer:**
+  - identical? and num-even? as ops;
+  - THE STR DOOR read back as the str it was written as (`sd-door`), and a text operand (`text-node?`);
+  - the empty map literal (`empty-map?`);
+  - ZH's map seed, its write door read as `assoc!` (`zh-door`), and the map local's count (`zh-map?`).
+- **vs.cost.check:** S3 writes `scope/map-builder` for a loop accumulator seeded by `{}`.
+- **MEASURED on pmt6, 7:15 PM ET:** u7_axiom_pins_test passed 662 and failed 0.
+- **The map loops' windows differ** in frees and in the retire sinks' class-4 blocks. So their pin reads an upper bound:
+  the most of three windows at 2n trips, less the fewest at n.
+- **The board** takes a row's claim once it proves on a probe pair that carries this code.
+
 ### 2.9 Where it runs
 
 - **Every compile:** claims are read and certificates inferred where compiling already runs (§2.2). Nothing reaches the

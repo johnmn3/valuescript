@@ -512,6 +512,7 @@
                            (when (held? nm)
                              (cond (= :var (second x)) (ax "scope/builder" ["any"] [(sized (:params ctx) sh x)])
                                    (and (= :op (second x)) (= "vector" (nth x 2)) (= [] (nth x 3))) (ax "scope/builder" [] [])
+                                   (and (= :op (second x)) (= "map" (nth x 2)) (= [] (nth x 3))) (ax "scope/map-builder" [] [])
                                    :else nil)))
                          a))
                (if (v-some (fn [m] (heap-value? ctx m)) (results b)) [(ax "scope/keep" [] [])] []))
@@ -805,7 +806,8 @@
 (def ^:private num-ops
   {"vs.core/num-add" "+" "vs.core/num-sub" "-" "vs.core/num-mul" "*" "vs.core/num-inc" "inc" "vs.core/num-dec" "dec"
    "vs.core/num-quot" "quot" "vs.core/num-rem" "rem" "vs.core/num-lt" "<" "vs.core/num-lte" "<=" "vs.core/num-gt" ">"
-   "vs.core/num-gte" ">=" "vs.core/num-band" "bit-and" "vs.core/num-bor" "bit-or" "vs.core/num-bxor" "bit-xor"})
+   "vs.core/num-gte" ">=" "vs.core/num-band" "bit-and" "vs.core/num-bor" "bit-or" "vs.core/num-bxor" "bit-xor"
+   "vs.core/num-even?" "even?"})
 
 (defn- vec-type? [t] (and (string? t) (or (s-starts? t "[:vec ") (s-starts? t "[:tuple"))))
 (defn- num-type? [t] (or (= ":long" t) (= ":double" t)))
@@ -832,33 +834,69 @@
 ;; namespace, read `cost none :any 3` ([3 :any "no-axiom clojure.core/transient"], the door's three no-axiom calls,
 ;; [18 :any "no-axiom clojure.core/persistent!"], [19 :any "count-receiver"]); the core's shapes: zh-walk-top then
 ;; vs-analyze of the same defn.
+(defn- empty-map? "is core node x the empty map literal, (vs.core/rt-kvmap-own nil) (analyzer.vs lu-literal-form)" [x]
+  (and (= :call (first x)) (= "vs.core/rt-kvmap-own" (second x)) (= 1 (count (nth x 2)))
+       (= :lit (first (first (nth x 2)))) (= "null" (second (first (nth x 2))))))
 (defn- zh-seed
-  "x when the loop init is (clojure.core/transient x) of an empty vector literal or a local, else nil"
+  "x when the loop init is (clojure.core/transient x) of an empty vector or map literal or a local, else nil"
   [init]
   (if (and (= :call (first init)) (= "clojure.core/transient" (second init)) (= 1 (count (nth init 2))))
     (let [x (first (nth init 2))]
-      (if (or (= :local (first x)) (and (= :vector (first x)) (= 0 (count (second x))))) x nil))
+      (if (or (= :local (first x)) (and (= :vector (first x)) (= 0 (count (second x)))) (empty-map? x)) x nil))
     nil))
 (defn- zh-local? "is core node x a loop local ZH bound to its transient (its env entry has :zh)" [env x]
   (if (= :local (first x)) (some? (:zh (get env (second x)))) false))
 (defn- zh-door
-  "the as-written (conj t x) of a write door over a ZH local, a [:let [[slot name type (rt-conj-door t x)]]
-   (if (rt-same? …) …)], else nil"
+  "the as-written (conj t x) or (assoc! t k x) of a write door over a ZH local, a [:let [[slot name type
+   (rt-conj-door t x)]] (if (rt-same? …) …)] (rt-assoc-door t k x), else nil. A transient map's door is read as the
+   write it runs, assoc! in place, which its row bounds (the transient vector's is read as the conj it was written,
+   which the conj rows and S3's builder row bound)"
   [env n]
   (let [bs (second n)]
     (if (= 1 (count bs))
-      (let [init (nth (first bs) 3) body (nth n 2)]
-        (if (and (= :call (first init)) (= "vs.core/rt-conj-door" (second init)) (= 2 (count (nth init 2)))
-                 (zh-local? env (first (nth init 2)))
+      (let [init (nth (first bs) 3) body (nth n 2) as (if (= :call (first init)) (nth init 2) [])]
+        (if (and (= :call (first init)) (< 0 (count as)) (zh-local? env (first as))
                  (= :if (first body)) (= :call (first (second body))) (= "vs.core/rt-same?" (second (second body))))
-          [:call "conj" (nth init 2)]
+          (cond (and (= "vs.core/rt-conj-door" (second init)) (= 2 (count as))) [:call "conj" as]
+                (and (= "vs.core/rt-assoc-door" (second init)) (= 3 (count as))) [:call "assoc!" as]
+                :else nil)
           nil))
       nil)))
+(defn- zh-map? "is core node x a loop local ZH bound to a transient of {} (or a let bound to one)" [env x]
+  (if (= :local (first x)) (= :map (:zh (get env (second x)))) false))
 (defn- zh-persistent "the ZH local of a (clojure.core/persistent! v), else nil" [env init]
   (if (and (= :call (first init)) (= "clojure.core/persistent!" (second init)) (= 1 (count (nth init 2)))
            (zh-local? env (first (nth init 2))))
     (first (nth init 2))
     nil))
+
+;; ── THE STR DOOR read back (§2.3) ────────────────────────────────────────────────────────────────────────────────
+;; A program namespace's (str a b) is THE STR DOOR AT THE CALL (analyzer.vs sd-str-form): (let [r__sdN
+;; (vs.core/rt-str2-door a b)] (if (vs.core/rt-same? r__sdN a) (vs.core/prog--str--2 a b) r__sdN)), its operands bound
+;; first (a__sdN, b__sdN) unless both are symbols. The CIR is the str as written, as the ZH door's is the conj.
+;; MEASURED before (pmt6, 2026-12-16): the scoreboard's str-concat, (count (str "k" i)), read [13 :any "count-receiver"]
+(defn- sd-door
+  "the as-written (str a b) of a str door, a [:let [[slot name type (rt-str2-door a b)]] (if (rt-same? …) …)], else nil"
+  [n]
+  (let [bs (second n)]
+    (if (= 1 (count bs))
+      (let [init (nth (first bs) 3) body (nth n 2)]
+        (if (and (= :call (first init)) (= "vs.core/rt-str2-door" (second init)) (= 2 (count (nth init 2)))
+                 (= :if (first body)) (= :call (first (second body))) (= "vs.core/rt-same?" (second (second body))))
+          [:call "str" (nth init 2)]
+          nil))
+      nil)))
+(defn- text-node?
+  "is core node x a text as the walk reads it: a string literal, a local bound to one (:text in its env entry), a str
+   door or str as written (the door answers a text, its miss prog--str--2 one), or a let whose body is one. A local
+   unit 1 types :string is not one: a deferred text takes prog--str--2's materialising arm, which no row bounds"
+  [env x]
+  (case (first x)
+    :lit (= "string" (second x))
+    :local (true? (:text (get env (second x))))
+    :let (or (some? (sd-door x)) (text-node? env (nth x 2)))
+    :call (= "str" (second x))
+    false))
 
 (defn- vec-exit?
   "true when every value the typed core node n can answer is a vector, a call of the definition q itself counted as
@@ -912,9 +950,11 @@
              (if (= 0 (count bs))
                (cir-walk st env (nth n 2) i raw?)
                (let [door (zh-door env n)
+                     sd (sd-door n)
                      pv (zh-persistent env (nth (first bs) 3))]
                  (cond
                    (some? door) (cir-walk st env door i raw?)                 ;; ZH's write door: the conj as written
+                   (some? sd) (cir-walk st env sd i raw?)                     ;; the str door: the str as written
                    ;; ZH's exit (let [v (persistent! v)] …): the name is the ZH local's, and no let node
                    (some? pv) (cir-walk st (assoc env (first (first bs)) (get env (second pv)))
                                         [:let (v-from (v-of bs) 1) (nth n 2)] i raw?)
@@ -924,19 +964,23 @@
                          [ci j] (cir-walk st env init (inc i) true)
                          raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2)))
                                  (and (= :var (second ci)) (:raw (v-some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
-                         env2 (assoc env slot {:name bn :type ty :raw (and raw (not (non-num-type? ty)))})
+                         en {:name bn :type ty :raw (and raw (not (non-num-type? ty))) :text (text-node? env init)}
+                         ;; a door's operand bound first (td-form's t__tdN) is the ZH local it names
+                         env2 (assoc env slot (if (zh-local? env init) (assoc en :zh (:zh (get env (second init)))) en))
                          [cb j2] (cir-walk st env2 [:let (v-from (v-of bs) 1) (nth n 2)] j raw?)]
                      [[i :let bn ci cb] j2])))))
       :loop (let [bs (v-of (second n))
                   bs2 (v-map2 (fn [b bn] (conj (v-of b) bn)) bs (v-map (fn [b] (bind-name! st (nth b 1))) bs))   ;; all named first: the CIR's pre-order
-                  ;; a local ZH bound to (transient x) is walked as its seed x and marked :zh — :vec where x is [] (§2.3)
+                  ;; a local ZH bound to (transient x) is walked as its seed x and marked :zh — :vec where x is [], :map where {} (§2.3)
                   [pairs env2 j] (reduce (fn [[ps e j] [slot nm ty init bn]]
                                            (let [zs (zh-seed init)
                                                  [ci j2] (cir-walk st e (if (nil? zs) init zs) j true)
                                                  raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2))))
                                                  en {:name bn :type ty :raw (and raw (nil? zs) (not (non-num-type? ty)))}]
                                              [(conj ps [bn ci])
-                                              (assoc e slot (if (nil? zs) en (assoc en :zh (if (= :vector (first zs)) :vec :seeded))))
+                                              (assoc e slot (if (nil? zs) en (assoc en :zh (cond (= :vector (first zs)) :vec
+                                                                                                    (empty-map? zs) :map
+                                                                                                    :else :seeded))))
                                               j2]))
                                          [[] env (inc i)] bs2)
                   [cb j2] (cir-walk st env2 (nth n 2) j true)]
@@ -976,10 +1020,33 @@
                 (if (vecish? (first xs))
                   (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "conj" ["any" (rep-of (second xs))]] cs) j])
                   (leaf [i :any "conj-receiver"]))
+                ;; (identical? a b): one word compared, no receiver to dispatch on, so every operand but a number in
+                ;; flight (the call would box it) takes the row. MEASURED before (pmt6, 2026-12-16): the scoreboard's
+                ;; kw-eq, (= k :a) as the analyzer writes it, read [12 :any "no-axiom clojure.core/identical?"]
+                (and (= f "clojure.core/identical?") (= 2 (count xs)))
+                (if (or (= "raw" (rep-of (first xs))) (= "raw" (rep-of (second xs))))
+                  (leaf [i :any "identical? of a raw number"])
+                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "identical?" ["any" "any"]] cs) j]))
+                ;; the str door as written (sd-door): a text and a number in flight, the case the board's str-concat
+                ;; runs; any other pair takes prog--str--2's other arms (a value's rendering), which no row bounds
+                (and (= f "str") (= 2 (count xs)))
+                (if (and (text-node? env (first xs)) (= "raw" (rep-of (second xs))))
+                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "str" ["any" "raw"]] cs) j])
+                  (leaf [i :any "str of other than a text and a raw number"]))
+                ;; the empty map literal, and the write ZH's map door runs (zh-door). MEASURED before (pmt6, 2026-12-16,
+                ;; u7 mp): the scoreboard's map-assoc read [3 :any "no-axiom clojure.core/transient"], its door's three
+                ;; no-axiom calls, persistent! and [27 :any "count-receiver"]; (defn e0 [] {}) read [1 :any "no-axiom
+                ;; vs.core/rt-kvmap-own"]
+                (empty-map? n) (leaf [i :op "map" []])
+                (and (= f "assoc!") (= 3 (count xs)))
+                (if (zh-map? env (first xs))
+                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "assoc!" ["any" (rep-of (second xs)) (rep-of (nth xs 2))]] cs) j])
+                  (leaf [i :any "assoc!-receiver"]))
                 (and (= f "vs.core/char-count") (= 1 (count xs)))
-                (if (vecish? (first xs))
-                  (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count" ["any"]] cs) j])
-                  (leaf [i :any "count-receiver"]))
+                (cond (vecish? (first xs)) (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count" ["any"]] cs) j])
+                      (text-node? env (first xs)) (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count-text" ["any"]] cs) j])
+                      (zh-map? env (first xs)) (let [[cs j] (args xs (inc i) false)] [(v-cat [i :op "count-map" ["any"]] cs) j])
+                      :else (leaf [i :any "count-receiver"]))
                 (and (some? (s-index f "/" 0)) (not (s-starts? f "vs.core/")) (not (s-starts? f "clojure.core/")))
                 (let [[cs j] (args xs (inc i) false)] [(v-cat [i :call f] cs) j])
                 :else (leaf [i :any (str "no-axiom " f)])))

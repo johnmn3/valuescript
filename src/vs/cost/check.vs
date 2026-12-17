@@ -219,8 +219,8 @@
         :let (when (or (= :call (second b)) (:fresh (row-of b))) [(ax "scope/drop" [])])
         :recur (for [x (drop 2 n) :when (:holds (row-of x))] (ax "scope/supersede" []))
         :loop (concat (when (some held a) [(ax "scope/carry" [])])
-                      (for [[_ [_ xk xa xr :as x] :as p] a :when (and (held p) (or (= :var xk) (= ["vector" []] [xa xr])))]
-                        (if (= :var xk) (ax "scope/builder" ["any"] (size (:params ctx) sh x)) (ax "scope/builder" [])))
+                      (for [[_ [_ xk xa xr :as x] :as p] a :when (and (held p) (or (= :var xk) (#{["vector" []] ["map" []]} [xa xr])))]
+                        (cond (= :var xk) (ax "scope/builder" ["any"] (size (:params ctx) sh x)) (= "map" xa) (ax "scope/map-builder" []) :else (ax "scope/builder" [])))
                       (when (some (fn [m] (heap? ctx m)) (leaves n)) [(ax "scope/keep" [])]))
         nil))))
 
