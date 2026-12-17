@@ -1,11 +1,14 @@
 ;; vs-test-timeout: 300
-;; gaps: TS-U7.2 TS-U7.3 TS-U7.4
 (ns u7-conj-loop-bound-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §2.4): a counted loop that conj's once an iteration gets a LINEAR
    bound inferred — its only size term is n, with a positive coefficient carried by the loop's potential p.N (rule R7)
    — the checker accepts its certificate, a declared bound above it holds and one below it does not, and the pin
    harness measures at most the bound at three sizes. No constant is written here: the bound is the inference's
-   (rule 19). Red today: vs.cost.infer, vs.cost.check, vs.cost.pin and the analyzer hook do not exist (steps 3–5)."
+   (rule 19).
+
+   Green 2026-12-16 on the probe pair pmt5 (ts/unit-7 8b9dca7a614), 17 passed. On pmt4 (cc6e40182ee) the loop read
+   no bound, (:none lp) :any: the analyzer's ZH had made it a transient loop, which cir-of now reads back as written
+   (U7 §2.3, amended 2026-12-16)."
   {:vs.cost/certs true}
   (:require [vs.cost.check :as check]
             [vs.cost.infer :as infer]
@@ -53,3 +56,11 @@
     (doseq [p ps] (is (:ok p) (pr-str p)))
     (is (< (:measured (nth ps 1)) (:measured (nth ps 2))) "it allocates, and more for a larger n")
     (is (= 100000 (conj-loop 100000)))))
+
+;; the bound is read from the loop as written; what runs is ZH's (the transient write door: transient, the door, its
+;; rt-same? test, persistent!), so its σ is measured against the as-written σ bound too
+(deftest the-sigma-pin-agrees-with-the-bound
+  (let [cert (check/cert-of #'conj-loop)]
+    (doseq [n [1000 100000]]
+      (let [p (pin/pin-sigma! cert conj-loop [n])]
+        (is (:ok p) (pr-str p))))))

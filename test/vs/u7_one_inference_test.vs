@@ -1,5 +1,4 @@
 ;; vs-test-timeout: 120
-;; gaps: TS-U7.7
 (ns u7-one-inference-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §3 step 6, fix 2): with inference on, a minting session infers a
    definition once. Its record certificate's core is typed by the frames its root's own inference leaves
@@ -10,7 +9,10 @@
    pending definition the root defines, and drops a pending name it does not.
    MEASURED 2026-12-15 on #16's pair: the two cores differ only in their type variables' numbers (t100020 against
    t100046: each inference draws fresh ones). cir-of reads a type only through vec-type?, num-type? and non-num-type?,
-   and all three read every t<n> alike, so the number never reaches a certificate."
+   and all three read every t<n> alike, so the number never reaches a certificate.
+
+   Green on the probe pair pmt5 (ts/unit-7 8b9dca7a614), 10 passed (2026-12-16). On pmt4 it passed 10/0 alone, twice
+   (24 s, 21 s), and walled once at its 120 s bound in a cold run beside the other u7 files."
   (:require [clojure.test :refer [deftest is]]
             [vs.analyzer :as an]
             [vs.cost.infer :as infer]

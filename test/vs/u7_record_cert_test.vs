@@ -1,11 +1,13 @@
 ;; vs-test-timeout: 120
-;; gaps: TS-U7.7
 (ns u7-record-cert-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §2.6, step 6): after the landing every record carries its
    certificate inside its digest — `vs.core/prog--identity` (core.vs `(defn prog--identity [x] x)`) has a `cost v1`
    head naming the axiom table, a CIR, an LP and the zero bound, and the checker accepts it from the record's bytes. A
-   record keeps its `cost` lines after `inline` and before `layout`. Red today: no record carries a `cost` line
-   (records/vs.core/prog--identity/record, read 2026-12-11) and vs.cost.check does not exist."
+   record keeps its `cost` lines after `inline` and before `layout`.
+
+   Green on the probe pairs pmt4 (ts/unit-7 cc6e40182ee) and pmt5 (8b9dca7a614), 5 passed each (2026-12-16). It reads
+   the record from the tree: on landing #19's records (8a26d0e5f3d), records/vs.core/prog--identity/record carries 9
+   `cost` lines, `cost v1` at line 7 and `layout` at line 16."
   (:require [vs.cost.axioms :as axioms]
             [vs.cost.check :as check]
             [clojure.string :as str]

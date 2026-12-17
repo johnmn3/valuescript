@@ -364,8 +364,13 @@ counter: the counter's value differs from one inference of a root to the next, a
 4. **`ses_install`, tag 11** (beside tags 9 and 10, 16679–16695):
    - the format is `tag 11 · namelen · name · textlen · text`;
    - the name is read as tag 9 reads its name (`kernel/string_intern`);
-   - the text is also made with `kernel/string_intern`, or whatever non-interning string constructor the kernel has.
-     NOT VERIFIED which constructor is right for a long text;
+   - the text is made by program-runtime's `leg!stext`: `kernel/string_intern` up to 10,216 B, and past that one leaf
+     (`$leaf_of_buf`), held for the run as an interned leaf is (`tally_permanent`). *Resolved 2026-12-16 (u7):*
+     `kernel/string_intern` answers -1 past 10,216 B, because `string_create` has no class past 10,240 B
+     (string.vs:19–22). The install handed that -1 to `ty-install!` as the text, and the first read threw "block 000… is
+     a block by content this slab does not hold". MEASURED on pair a0388bd6 (#19): every harvest threw at `inst`. 32 of
+     the bundle's 13,337 summaries are past 10,216 B (max 65,498), `eve.atom/jlog-checkpoint!` the first; a synthetic
+     summary installed at 10,216 B and threw at 10,217 B;
    - then `(compiler/vs.analyzer/ty-install! name text)`.
 5. **`dump`** (16958), right after the `A` rows and before `ses_pub` / `pair_dump`, under the same rule as the A rows
    (everything that allocates runs before the arena):
@@ -430,6 +435,12 @@ No new stamp kind is needed. This answers unit 2's assumed "stamp over the calle
   `ty-install!` import. NOT VERIFIED: how the sidecar spells a corpus function's name.
 - `bundle-path` gets a `-y` suffix. A builder whose boot does not read tag 11 gets no tag 11, because `ses_install`
   would refuse the unknown tag (boot.vs:16696).
+- *Added 2026-12-16 (u7):* `builder-long-texts?` reads the `.names` sidecar for `program/leg!stext`, and
+  `type-limit` answers nil for such a builder, else 10,216. The bundle carries only texts within the limit (`bundle`'s
+  `:type-limit`). `bundle-key` names the limit (`type-limit <n>\n`) and still hashes every text, so the key and the
+  writer read the same texts. A builder without `leg!stext` (every pair through #19) gets no summary past 10,216 B, and
+  callers of those definitions infer `[:any [:no-summary <name>]]`. Once a builder of record carries `leg!stext`, the
+  limit turns itself off.
 
 `toolchain/records.py` is not updated. It is no step of the procedure (`docs/procedure.md` §1 step 1: "no Python or
 bash records tool is a step of this procedure"), and CLAUDE.md is removing the Python.

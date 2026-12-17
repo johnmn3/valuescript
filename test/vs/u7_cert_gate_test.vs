@@ -1,5 +1,4 @@
 ;; vs-test-timeout: 120
-;; gaps: TS-U7.7
 (ns u7-cert-gate-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §3 step 6, amended 2026-12-15 after C's 2:25 PM ET ruling): which
    definitions a minting session infers a record certificate for. A lang namespace's definition: in every minting
@@ -7,7 +6,9 @@
    with 2; only vs build eve-mint passes the word), never in vs run's compile or its harvest. A claimed definition: the
    certificate its claim was proved by, everywhere, with no inference of its own. Red on a pair without the gate:
    vs.analyzer/cost-record-wanted? does not exist there. The matrix: ty-arm! 1 or 2 × claimed or unclaimed × a user or a
-   lang namespace — eight cases, of which only (1, unclaimed, user) is false."
+   lang namespace — eight cases, of which only (1, unclaimed, user) is false.
+
+   Green on the probe pairs pmt4 (ts/unit-7 cc6e40182ee) and pmt5 (8b9dca7a614), 9 passed each (2026-12-16)."
   (:require [vs.analyzer :as an]
             [clojure.test :refer [deftest is]]))
 

@@ -1,11 +1,15 @@
 ;; vs-test-timeout: 300
-;; gaps: TS-U7.1 TS-U7.2 TS-U7.4
-(ns u7-no-alloc-test
+(ns ^{:vs/repl true} u7-no-alloc-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md): a ^:no-alloc definition is CHECKED — its certificate's bound is
    the zero form and the checker accepts it — and MEASURED at zero blocks by the pin harness (vs.memstat laps, class 15
    included), at a size past 65,535 where a boxed number would be a block. A ^:no-alloc claim on a definition that
-   allocates is refused at compile time by name. Red today: vs.cost.check, vs.cost.pin and the analyzer's claim hook do
-   not exist (spec §3 steps 2, 4, 5)."
+   allocates is refused at compile time by name, its data the compile failure's cause's. The namespace carries
+   :vs/repl because the refusal is an eval. MEASURED 2026-12-16 on the probe pair pmt4 (ts/unit-7 cc6e40182ee): with
+   no REPL the eval refused for want of it; with it, the refusal's data was in the message alone, (ex-data (ex-cause
+   e)) nil (vs.repl.session/compiler-exception).
+
+   Green 2026-12-16 on the probe pair pmt5 (ts/unit-7 8b9dca7a614), 18 passed: the compile failure's cause is the
+   thrown value when it carries the analyzer's ex-data."
   {:vs.cost/certs true}
   (:require [vs.cost.check :as check]
             [vs.cost.pin :as pin]
@@ -41,7 +45,7 @@
   (let [e (try (eval '(defn ^:no-alloc grows [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v)))))
                nil
                (catch Exception e e))
-        r (:vs.cost/refused (ex-data e))]
+        r (:vs.cost/refused (ex-data (ex-cause e)))]
     (is (some? e) "the claim the body breaks must be refused, not compiled")
     (is (= :no-alloc (:claim r)))
     (is (= :exceeds (:why r)))
