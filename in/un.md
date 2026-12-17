@@ -1608,3 +1608,27 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
   meter 4, u7 9, the five records tests). un_lazy_cost's claim is re-read first: main's 6fe18cd79 may have moved
   the 12-14 wall.
 - Blocked: nothing.
+
+## 7:13 PM ET · ts/unit-n-n4 @ da077842d9
+- BLOCKED: L2's pair build FAILED. `cd /home/user/valuescript-l2 && bin/vs build --jobs 4 --link /home/user/un-work/l2`
+  (worktree /home/user/un-n4, da077842d9), 6:48:43–6:49:52 PM ET, rc 134: "vs: compiling the build
+  (toolchain/vs-build.vs) …" then "out of memory: no memory left in the slab, building a vector" and
+  "vs-load: trap: unreachable". Nothing was built; no record changed.
+- Re-derived (rule: TREE, TOOLS, FRESHNESS, RECONCILE), each alone in the background with a log:
+  - `bin/vs compile toolchain/vs-build.vs` on L2: same OOM, rc 134. On clean main 7a1a33a5e97 (same engine binaries):
+    rc 0. On L2's tree with VS_FRONT=src/vs/main/front.wasm (the committed seed, byte-equal to main's): rc 0.
+    So the defect is in L2's FRONT (the per-tree front cache, rebuilt by tier 1 at 6:42 PM from L2's unmarked
+    front sources), not in the compiler.
+  - Smallest repro: a 2-line program requiring System (`(ns sysp (:require [System :as System]))
+    (println (System/currentTimeMillis))`): `bin/vs compile sysp.vs` on L2's front, rc 134 OOM in 35 s. A program
+    with no Java prelude compiles (rc 0).
+  - Where: the Java prelude's stream mint (build.vs java-stream-mint!). served/java-closure finishes (the mint's
+    stream/ directory exists, empty); served/records → records/evestream runs out of memory before its first module
+    write. On main's seed front the same mint refuses cleanly: "evestream: 10 stale records — re-mint their files
+    (toolchain/eve-mint)" (vs.interop's -java-hash, __form0, __form44, one closure, and the __form0 of six java.*
+    shims — N.4 moved their spans) and the compile goes on without the stream.
+- Two units, both mine, in this order: (1) the OOM in L2's front's records path, fixed at its producer; (2) the
+  10 stale eve records re-minted (`bin/vs build eve-mint …`, as vs-build names it). Then the pair is built again:
+  a second build of the same artifact, charged to this producer defect in the ledger (rule 22).
+- RUNNING: a probe program (L2's records/served/bytes code, compiled as the front compiles it) that runs evestream's
+  steps one at a time, to find the step that allocates without bound.
