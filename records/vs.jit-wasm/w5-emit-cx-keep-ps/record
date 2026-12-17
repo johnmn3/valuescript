@@ -19,7 +19,7 @@ leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-drop"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-emit-cx-keep
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t4]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t3] t6] [:Seqable [:or :nil t4] t7]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3] [:or :nil t4]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t4]] [:Join t2 :long :long] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t3] t6] [:Seqable [:or :nil t4] t7]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3] [:or :nil t4]] :nil]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-emit-cx-keep-ps" ["mb" "env" "cl" "slots" "ps"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "ps"]] [4 :loop [["j" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :any "op do"] [9 :const nil]]]]]
 cost none :callee 2

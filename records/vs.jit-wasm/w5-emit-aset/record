@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-aset
 source src/vs/jit_wasm.vs
 span sha256:df80e6f9de066bae5b33707cf343d95922c656199be1d708da621134dfafbd76 2399
-module fn fn.wasm sha256:c82ea10e444c07f643ba22c04a3b6087c38c93448c9a791066a436185fba661f 2536 kind=1
+module fn fn.wasm sha256:3d7f2e48586bc3f9a02b4c05674b783a8376f8f79277037ef7cc086dfbd7d0b6 2567 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -38,6 +38,7 @@ inline vs.jit-wasm/w5-emit-aidx-ok
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-emit-aset" ["mb" "node" "env"] [1 :let "ix" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 1]] [5 :let "t" [6 :call "vs.jit-wasm/w5-mmap-scratch" [7 :var "mb"]] [8 :let "lw" [9 :call "vs.jit-wasm/local-windex" [10 :var "mb"] [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]]] [14 :let "rung-ix" [15 :call "vs.jit-wasm/w5-aset-ix-pure?" [16 :var "ix"] [17 :var "env"]] [18 :let "li" [19 :if [20 :var "rung-ix"] [21 :const -1] [22 :call "vs.jit-wasm/local-windex" [23 :var "mb"] [24 :var "ix"]]] [25 :any "op do"]]]]]]]
 cost none :callee 2

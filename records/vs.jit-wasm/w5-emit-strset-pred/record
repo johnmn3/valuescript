@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-strset-pred
 source src/vs/jit_wasm.vs
 span sha256:eab0932f9ea0423b8fad35e99a2b7e8dc1943dc285272a8d1e38052428cad145 2568
-module fn fn.wasm sha256:92459300cdc98830134e0f7c14dde83af3bef75337184589febcacec9060aece 8957 kind=1
+module fn fn.wasm sha256:f9802bc6a328209daca8bd0a327e38a01799ebace399fec87438b315469355d9 8991 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"
 leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
@@ -30,6 +30,7 @@ leaf fn 23 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:or :nil [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]]] :long]]]
+typed 0 any,any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-emit-strset-pred" ["mb" "operand" "env" "consts"] [1 :any "op do"]]
 cost none :any 1

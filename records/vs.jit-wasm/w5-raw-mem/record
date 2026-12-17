@@ -2,10 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-raw-mem
 source src/vs/jit_wasm.vs
 span sha256:59cf598fa228d165073b8d142c50ccb30795210d85eed58717bb24ae08411c7c 76
-module fn fn.wasm sha256:1fa87ef0e5f92f5932c8e5da0442d4855b57cc94b843691d7fb9abe77055dba8 389 kind=1
+module fn fn.wasm sha256:5951a10b0b6684b89add0a43def43225b6c37fdd43c62a28782d42e849ba013b 506 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
+typed 0 any,long,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-raw-mem" ["mb" "opc" "off"] [1 :any "op do"]]
 cost none :any 1

@@ -2,10 +2,14 @@ vs-record 1
 name vs.jit-wasm/map-val
 source src/vs/jit_wasm.vs
 span sha256:a5843003e7a899172f5c5c845c360de7dd9e2de7b9e856985f20fb9890e0df4d 55
-module fn fn.wasm sha256:9f286105a183b6d8b37b0747ec007b66bb3ff90840ad6214c49bedc345b1b005 462 kind=1
+module fn fn.wasm sha256:15df09887d8e79effd3094e8388508e0e03fb4366cd28b2962eb6672cdb27457 603 kind=1
 leaf fn 0 "vals"
 leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
 type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/map-val" ["node" "i"] [1 :call "vs.jit-wasm/ir-nth" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :var "i"]]]
 cost none :callee 2

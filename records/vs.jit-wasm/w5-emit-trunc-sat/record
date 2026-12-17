@@ -5,7 +5,7 @@ span sha256:4008a88036539c770de736190c30dd95c0ae519d21c8f2fa8b2595231ef5c6a6 61
 module fn fn.wasm sha256:0340703bc50d49a1256c64d71d959dc3db7205f85c665c2d1e656d35eec6365e 383 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-emit-trunc-sat" ["mb"] [1 :any "op do"]]
 cost none :any 1

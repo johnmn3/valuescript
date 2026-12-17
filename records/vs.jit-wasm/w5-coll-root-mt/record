@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-coll-root-mt
 source src/vs/jit_wasm.vs
 span sha256:e756cedb9a524719dc04639f8ceb4b13cc0c475c93d9d3de4cb446f25e2f34ec 71
-module fn fn.wasm sha256:371d4b254765f57dbdb75eb2994b84adf4e8b7d24e8945311d8d323307f17ad9 441 kind=1
+module fn fn.wasm sha256:b59eee90c8e2070f2c68cb37f7b9a60e2ea1dd12bb3b28971c1683a67f8eb793 466 kind=1
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "vs.jit-wasm/w6-mt-host"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-coll-root-mt" ["mb"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.jit-wasm/w6-mt-host"] [4 :const 127]]]
 cost none :any 2

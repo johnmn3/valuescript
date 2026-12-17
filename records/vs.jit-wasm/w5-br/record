@@ -6,7 +6,7 @@ module fn fn.wasm sha256:972fdf357c4d929e7924967875f7f94bb7c7e70aef395b6d011f601
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
 leaf fn 2 "\x02:ok"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.jit-wasm/w5-br" ["mb" "depth"] [1 :any "op do"]]
 cost none :any 1
