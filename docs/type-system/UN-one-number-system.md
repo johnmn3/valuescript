@@ -1857,3 +1857,65 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   PASS, un_cut_names PASS, each in both modes; pscr_agg PASS. un_doors ran with the source map off. un_mode and
   un_cut_names ran with the hook installs qualified, which the carry reads from source. mode_keys and the board wait for
   the landing's core.
+
+### L2's pair build out of slab, 2026-12-16 (6:48 PM – 8:30 PM ET): the producer is THE BOUND EDGE's carry
+
+- **What failed.** `bin/vs build --jobs 4 --link /home/user/un-work/l2` on ts/unit-n-n4 `da077842d9`, 6:48:43 – 6:49:52 PM
+  ET, rc 134: `vs: compiling the build (toolchain/vs-build.vs) …`, then `out of memory: no memory left in the slab,
+  building a vector` and `vs-load: trap: unreachable`.
+- **Re-derived at main 7a1a33a5e97's installed pair, each compile fresh (`VS_COMPILE_CACHE=0`):**
+  - The front's Java-stream mint (`served-ctx` → `records/evestream`) runs out of slab in `session-form-of` →
+    `each-body`, on `records/java.lang.%53ystem/__form0/meta.wasm` (39 B).
+  - Main's `records.vs` (marked) streams the same source in 5 s (`33 definitions · 36 modules`). L2's `records.vs`
+    (unmarked), put in main's tree and nothing else changed, runs out of slab the same way.
+  - Not the library stream: with `VS_LIB_STREAM=0` the module is byte-identical and runs out the same way.
+  - Not the inference: with `VS_TYPES=0` the module is byte-identical too.
+  - A print inside `each-body`'s loop test hides the fault: every copy that answered right carried prints.
+  - A 12-line program reproduces it: `each-body` over the 39-byte module.
+- **The cause, read from that program's module (`wasm2wat`).**
+  - Both of `each-body`'s loops take THE BOUND EDGE (U2-unboxing.md §5.1): the outer test `(= k cnt)` and the inner
+    `(< j nl)`. Both bounds are unclassed results of `vs.toolchain.wasm/uleb`.
+  - Both long copies of the bound are written to local 43, the frame's T1 carry.
+  - After the inner loop runs, the outer test compares `k` with the inner `nl`, 0 here. It never matches, and the walk
+    conj's until the slab is full.
+  - `w5-lb-env` was to mark the carry taken, so that no second edge nests inside the copy (`w5-lb-plan`'s comment). It
+    wrote the mark with `w5-env-put` of a key already in the env, and `w5-env-get` answers the first match, so the
+    mark was never read. `0d0df8a486` fixed the same hazard for `b` with `w5-env-set` and left the key.
+- **Why L2 shows it and main did not.** On main `records.vs` was a language namespace, and the rung and its edge are
+  the user-namespace path. L2 deletes the marker, so main's pair compiles the toolchain onto the edge.
+- **Main's user programs answer wrong, silently**, on main's pair (scratch programs, 8:24 – 8:31 PM ET):
+  - a loop of `(= k cnt)` over `(parse-long "3")`, around one of `(< j m)` over `(parse-long "1")`, collects `[10]` for
+    `[10 10 10]`;
+  - the same shape summing with `<` answers 4 for 10;
+  - over `(first v)` it collects `[2 2]` for `[2 2 2 2]`.
+- **The fix.** `w5-lb-env` sets the key (`w5-env-set`). It is one form. `backend.vs`'s `d-emit-lb-loop` calls
+  `jw/w5-lb-env`, so the DSL twin takes the same fix.
+- **The test.** `test/xfail/type-system/un/lb_nested_carry_test.vs` has five rows; each outer loop stops itself past 20
+  trips, by a test of `k` alone.
+  - On main's pair it is red: `lb_nested_carry_test.vs (2 passed, 3 failed)`, 8:27 PM ET.
+  - Printed by `bin/vs run`, the rows answer `[10]`, `[]` (right), `4`, `[2 2]`, and the records walk stops at its
+    guard.
+  - Not explained: the run shows four wrong rows where the test counts three failures.
+- **L2 is blocked on it.** L2's pair cannot be built while main's pair compiles the toolchain and harvests L2's unmarked
+  corpus: every user-namespace form of this shape would carry the fault.
+  - The fix goes first, on its own branch `ts/unit-n-lbfix` off main. L2 merges it and builds on the pair that
+    carries it.
+  - L2's second build is charged to this producer defect (rule 22).
+- **To re-derive on a fixed pair (unverified, not claimed).** `mode_keys` and the `num_rows` board ran out of slab
+  "building a vector" on L1's pair #4 (above), recorded then as program size on a coreless pair.
+
+### The fix's probe pair: the change list, frozen before the build
+
+- It carries:
+  1. main `7a1a33a5e97`;
+  2. `src/vs/jit_wasm.vs`: `w5-lb-env` sets the carry key, with its comment and `w5-env-set`'s;
+  3. `test/xfail/type-system/un/lb_nested_carry_test.vs`;
+  4. this ledger;
+  5. nothing else.
+- The command: `bin/vs build --jobs 4 --link /home/user/un-work/lbfix` on `ts/unit-n-lbfix`. It runs alone, in the
+  background, with a 2-hour limit and a log, and is judged by its own lines.
+- What the pair must show:
+  - the records check `stale 0 · doubled 0` after the harvest, and its RECORDS-CHANGED set;
+  - `lb_nested_carry_test` 5 passed, 0 failed;
+  - the same five rows printed right by `bin/vs run`;
+  - `test/vs/u2_bound_edge_fn_frame_test.vs` and the rung tests (`test/vs/rung_*`, `jit_long_rung*`) as on main's pair.
