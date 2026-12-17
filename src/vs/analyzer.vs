@@ -26333,6 +26333,14 @@
           ;; `ClassCastException "#object[fn]"` at L's load — IG was the lazy install's stand-in fn (fn? true, map? false)
           ;; while L's class registered; the eve mint stopped so at eve.guard's LazyMap and LazyColl (E 1557, E 1558)
           (= hn "defprotocol") true
+          ;; … and a top-level let that defines a var — `(let [x e] (defn f …))`, vs-let's rewrite to `(def f nil)` and
+          ;; `(vs.core/rt-var-set! "<ns>/f" (fn f …))` — loads: Clojure's compiler has run it before the next form, so a
+          ;; value def or a macro after it calls f. MEASURED before (dev image 49864fb6c9476cf4-ac62f330b274dc19, scratchpad
+          ;; rec37): a library's `(let [k 3] (defn ladd …))` left no var (`(resolve 'k37.lib/ladd)` nil) and a call of it
+          ;; at compile time stopped `E … k37.lib/ladd`; instaparse.cfg's safe-read-string so, under insta/parser
+          (or (= hn "let") (= hn "let*"))
+            (let [ns (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))]
+              (if (nil? ns) false (cljs-let-defs? form ns)))
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
