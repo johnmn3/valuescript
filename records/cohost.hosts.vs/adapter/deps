@@ -5,6 +5,7 @@ apply
 atom?
 char?
 clojure.core/name
+cohost.adapter/host-class
 cohost.adapter/try-all
 cohost.hosts.vs/alias!
 cohost.hosts.vs/alter-var-root!
@@ -85,5 +86,7 @@ vs.interop/-spit
 vs.interop/instance-of?
 vs.interop/invoke*
 vs.macros/and-core
+vs.macros/or-core
 vs.macros/when-core
+vs.macros/when-let-core
 vs.macros/when-not-core

@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.hosts.vs/adapter
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
-module value value.wasm sha256:7cdde540079e9a1ef2ed2bb29da8f3505eab769785de6675744b5ae1aa5c9d44 5476 kind=2
+span sha256:22a8f1a89e0b129b80e3705c8a613024692f9016fd83825f0ec58caef355c639 7170
+module value value.wasm sha256:7c947fe2dadbc6d5850866a3547baeaa78bf261bcd0444ad3a2f871c268ef3df 5476 kind=2
 module meta meta.wasm sha256:cc74db9e434e0535c258043cef21ce80f174561b592f759648bc82edb7dc5d20 488 kind=0
 leaf value 0 "cohost.hosts.vs/adapter"
 leaf value 1 "\x02:name"
@@ -47,7 +47,7 @@ leaf value 39 "clo-edd82ef6024e0518"
 leaf value 40 "\x02:shim-members!"
 leaf value 41 "clo-5c64b7686f298464"
 leaf value 42 "\x02:host-instance?"
-leaf value 43 "clo-072e0fda3ed8ed56"
+leaf value 43 "clo-9cc66be567681070"
 leaf value 44 "\x02:host-class"
 leaf value 45 "clo-83fedd07d3fc404a"
 leaf value 46 "\x02:current-ns"
@@ -156,8 +156,9 @@ leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.hosts.vs/user-inst?
 inline cohost.hosts.vs/user-member?
+type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.hosts.vs/adapter" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

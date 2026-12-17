@@ -1,10 +1,10 @@
 vs-record 1
 name clo-edf569235699e1ee
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
+span sha256:22a8f1a89e0b129b80e3705c8a613024692f9016fd83825f0ec58caef355c639 7170
 module clo-edf569235699e1ee clo-edf569235699e1ee.wasm sha256:1951f0df807ea7af0ae321d8ac7903719ecf1fb2a8168acfd33c5de24e47d60e 515 kind=1 cid=clo-edf569235699e1ee capc=0 argc=1 arity=65
 leaf clo-edf569235699e1ee 0 "java.lang/Throwable"
 leaf clo-edf569235699e1ee 1 "vs.core/prog-h-type-object"
 leaf clo-edf569235699e1ee 2 "vs.interop/instance-of?"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

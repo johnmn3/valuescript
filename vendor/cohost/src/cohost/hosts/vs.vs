@@ -386,7 +386,13 @@
    :invoke-member (fn [x nm args absent]
                     (if (user-member? x nm) (interop/invoke* x nm (vec args)) absent))
    :shim-members! (fn [m] (reset! shim-members m))
-   :host-instance? (fn [token x] (and (user-inst? x) (interop/instance-of? (str token) x)))
+   ;; K6 (ds): a VS class value ({:vs-type "java.lang.Class" :name "java.lang.Byte"}) is the host's java.lang.Class,
+   ;; not a user type: user-inst? is false for it, so the adapter's :host-class answer must be asked too
+   ;; (clojure.java.data/defnumbers: (assert (class? (resolve 'Byte))) — form 2931, usermanager 2026-12-17)
+   :host-instance? (fn [token x]
+                     (or (and (user-inst? x) (interop/instance-of? (str token) x))
+                         (when-let [k (adapter/host-class token)]
+                           (interop/instance-of? k x))))
    ;; a VS class value — `(resolve 'Byte)`, `Long` — is the host's java.lang.Class: the shim's class? (class-token?) knows
    ;; only the tokens, so its instance? asks the host here (adapter host-instance?). MEASURED before (usermanager's
    ;; `vs run` on the cohost default core, form 2605): clojure.java.data's defnumbers stopped `Assert failed: (class?

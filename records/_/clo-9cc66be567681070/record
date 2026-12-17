@@ -1,0 +1,19 @@
+vs-record 1
+name clo-9cc66be567681070
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:22a8f1a89e0b129b80e3705c8a613024692f9016fd83825f0ec58caef355c639 7170
+module clo-9cc66be567681070 clo-9cc66be567681070.wasm sha256:9da94a5c566882696df15516f1227a1d7390efbd564ef6f05f4062bba2d7e699 1625 kind=1 cid=clo-9cc66be567681070 capc=0 argc=2 arity=66
+leaf clo-9cc66be567681070 0 "\x02:vs-type"
+leaf clo-9cc66be567681070 1 "vs.core/rt-get-door"
+leaf clo-9cc66be567681070 2 "vs.core/prog--get--2"
+leaf clo-9cc66be567681070 3 "string?"
+leaf clo-9cc66be567681070 4 "/"
+leaf clo-9cc66be567681070 5 "vs.core/char-includes?"
+leaf clo-9cc66be567681070 6 "vs.core/rt-typed-kind"
+leaf clo-9cc66be567681070 7 "vs.core/rt-lng-bits"
+leaf clo-9cc66be567681070 8 "vs.core/num-not-equals"
+leaf clo-9cc66be567681070 9 "str"
+leaf clo-9cc66be567681070 10 "vs.interop/instance-of?"
+leaf clo-9cc66be567681070 11 "cohost.adapter/host-class"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
