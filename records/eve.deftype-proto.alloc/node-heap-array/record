@@ -48,8 +48,8 @@ leaf fn 19 "vs.core/num-long"
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.deftype-proto.alloc/node-heap-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IHeapBytes"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/node-heap-array" ["sio" "slab-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "ctx" [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :var "sio'1"] [8 :call "eve.deftype-proto.alloc/node-ctx*" [9 :var "sio'1"]]] [10 :if [11 :var "ctx"] [12 :call "eve.deftype-proto.alloc/node-heap-bytes" [13 :var "ctx"] [14 :var "slab-off'1"]] [15 :const nil]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

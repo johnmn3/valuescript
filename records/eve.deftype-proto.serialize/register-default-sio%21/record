@@ -27,8 +27,8 @@ leaf fn 2 "vs.core/rt-reset-door"
 leaf fn 3 "vs.core/rt-same?"
 leaf fn 4 "vs.core/prog--reset!--2"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/register-default-sio!" ["f"] [1 :let "r__rdf930510128_0" [2 :any "no-axiom vs.core/rt-reset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--reset!--2"] [6 :var "r__rdf930510128_0"]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

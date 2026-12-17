@@ -1713,7 +1713,51 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
 11. **Landing.** The by-form build over the merged tree (CLAUDE.md, "The corpus is pinned to the landing"). Each u3
     test moves to `test/vs/` in the commit that turns it green (`test/xfail/type-system/README.md`).
 
-## 4. The tests (`test/xfail/type-system/u3/`)
+## 4. The tests (`test/vs/`; in `test/xfail/type-system/u3/` until 2026-12-16)
+
+**Moved, 2026-12-16 (C's order; ts/unit-3, rides #20).** All four files pass on landing #19's pair a0388bd686e1352b
+(base 8a26d0e5f3d), so each moved to `test/vs/` under the same file name, in one commit, per step 11 and
+`test/xfail/type-system/README.md`. Their `;; gaps:` and `;; vs-test-timeout:` lines are kept, as the moved u4 and u7
+files keep theirs. Measured on that pair, passed/failed:
+- `u3_effect_rows_test` 244/0;
+- `u3_ownership_test` 47/0;
+- `u3_in_place_test` 14/0;
+- `u3_cell_map_test` 56/0.
+
+`u3_effect_rows_test`'s first run on the pair read `FAIL(timeout 120s)`, 188 s start to end, and its rerun passed in
+63 s. The cold-against-warm split is measured separately. Each docstring's "Red today" now reads "Red until landing #19".
+The text below is the plan as written while the files were red.
+
+**The suite's run bound times the native build on a cold box (C's order, 2026-12-16, for #20).**
+
+Measured on pair a0388bd686e1352b (4 CPUs, load 0.6–1.9, nothing else running), with
+`VS_TEST_TIMEOUT=600 bin/vs test -v u3_effect_rows_test`. "Compile" runs from the start to the module's mtime, which
+vs-aot's `.sha` entry records; "run" runs from there to the end.
+
+| run | compile | run |
+| --- | --- | --- |
+| warm | 52.9 s | 3.1 s |
+| cold (only this file's cache entries moved aside) | 60.4 s | 139.5 s |
+| warm again | 58.0 s | 3.7 s |
+
+In the cold run the module's native build fell inside the run: 513 C texts, 418 objects and a 27.8 MB `module.so`,
+about 136 of the 139.5 s.
+
+The producer is `src/vs/main/test.vs`:
+- It chose the run's argv before any build. On the interpreter tier (the default) the argv is
+  `vs-interp --promote`, whose background build is timed by the run's bound (`ftmo`).
+- The vs-aot branch's pre-build under the compile bound (`ctmo`) ran only when that argv was already vs-aot.
+- vs-interp does not wait for its build (`src/engine/aot/vs-interp.c` engine_build: "it outlives a program that ends
+  first"). So the 136 s was the interpreted run, starved by the build beside it.
+
+The fix: test.vs builds the module's native object under the compile bound BEFORE the argv is chosen. It does so on
+every tier except a file whose marker asks for `interp` (none does today). program-argv's WARM IS NATIVE then runs it
+natively from its start, as on a warm box. A build that fails leaves the module unbuilt, and the interpreter tier runs
+it as before.
+
+The pin is this table taken again on the fixed front: the cold run's run part under 120 s, the compile unchanged. The
+native build becomes a third phase, under the compile bound. `test.vs` is a row of `src/vs/main/front.sources`, so the
+fix changes the packs; it is in #20's frozen list.
 
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |

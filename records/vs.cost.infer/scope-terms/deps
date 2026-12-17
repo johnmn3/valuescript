@@ -5,6 +5,7 @@ not
 not=
 nth
 second
+vs.cost.infer/arg-raw?
 vs.cost.infer/axiom
 vs.cost.infer/heap-value?
 vs.cost.infer/in?

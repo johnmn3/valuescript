@@ -1,0 +1,11 @@
+=
+first
+get
+nth
+second
+some?
+true?
+vs.cost.infer/sd-door
+vs.macros/case-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -49,8 +49,8 @@ leaf fn 24 "vs.core/rt-vec-lit"
 inline eve.net.u64/from-int
 inline eve.net.u64/not*
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Arith :mod t1 :long t6] [:Arith :quot t1 :long :long] [:Arith :quot t2 :long :long] [:Arith :sub t1 :long t2] [:Num t1] [:Num t3] [:Num t4]] [:fn [[t0 t1] [:tuple [:tuple :long :long] [:tuple :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.xxh3/hash-long" ["bs" "n"] [1 :let "blocks" [2 :op "quot" ["raw" "raw"] [3 :op "dec" ["raw"] [4 :var "n"]] [5 :const 1024]] [6 :let "acc" [7 :any "no-axiom reduce"] [8 :let "stripes" [9 :op "quot" ["raw" "raw"] [10 :op "-" ["raw" "raw"] [11 :op "dec" ["raw"] [12 :var "n"]] [13 :op "*" ["raw" "raw"] [14 :var "blocks"] [15 :const 1024]]] [16 :const 64]] [17 :let "acc'1" [18 :any "no-axiom reduce"] [19 :let "acc'2" [20 :call "eve.net.xxh3/accumulate-512" [21 :var "acc'1"] [22 :var "bs"] [23 :op "-" ["box" "box"] [24 :var "n"] [25 :const 64]] [26 :const 121]] [27 :let "lo" [28 :call "eve.net.xxh3/merge-accs" [29 :var "acc'2"] [30 :const 11] [31 :call "eve.net.u64/mul" [32 :call "eve.net.u64/from-int" [33 :var "n"]] [34 :any "op var"]]] [35 :let "hi" [36 :call "eve.net.xxh3/merge-accs" [37 :var "acc'2"] [38 :const 117] [39 :call "eve.net.u64/not*" [40 :call "eve.net.u64/mul" [41 :call "eve.net.u64/from-int" [42 :var "n"]] [43 :any "op var"]]]] [44 :any "vector-items"]]]]]]]]]
 cost none :any 7
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

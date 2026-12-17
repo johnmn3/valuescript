@@ -28,8 +28,8 @@ inline vs.core/prog-h-aioobe
 inline vs.core/prog-h-ea-at
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Join t1 :long [:any [:no-summary "vs.core/rt-struct-shape"]]] [:Join t2 t1 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-ea-aget" ["h" "k"] [1 :let "i" [2 :any "no-axiom vs.core/prog-h-int-cast"] [3 :let "e" [4 :any "no-axiom vs.core/rt-epoch-pin"] [5 :let "root" [6 :any "no-axiom vs.core/rt-atom-peek"] [7 :let "n" [8 :any "no-axiom vs.core/prog-h-ea-n"] [9 :if [10 :if [11 :any "no-axiom <"] [12 :const :other] [13 :any "no-axiom >="]] [14 :any "op do"] [15 :let "v" [16 :any "no-axiom vs.core/prog-h-ea-at"] [17 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

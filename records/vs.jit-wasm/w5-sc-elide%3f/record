@@ -22,8 +22,8 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-init-mt
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-sc-elide?" ["node" "env"] [1 :let "nb" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :loop [["i" [7 :const 0]] ["e" [8 :var "env"]]] [9 :if [10 :any "no-axiom <"] [11 :let "slot" [12 :call "vs.jit-wasm/ir-bind-slot" [13 :var "node"] [14 :var "i"]] [15 :let "init" [16 :call "vs.jit-wasm/bind-init" [17 :var "node"] [18 :var "i"]] [19 :if [20 :call "vs.jit-wasm/w5-sc-pure?" [21 :var "init"] [22 :var "e"]] [23 :recur [24 :any "no-axiom inc"] [25 :call "vs.jit-wasm/w5-env-put" [26 :var "e"] [27 :var "slot"] [28 :call "vs.jit-wasm/w5-demote-type" [29 :var "e"] [30 :var "slot"] [31 :call "vs.jit-wasm/w5-init-mt" [32 :var "init"] [33 :var "e"]]]]] [34 :const :other]]]] [35 :call "vs.jit-wasm/w5-sc-pure?" [36 :call "vs.jit-wasm/ir-body" [37 :var "node"]] [38 :var "e"]]]] [39 :let "and__0" [40 :loop [["i'1" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :if [45 :call "vs.jit-wasm/w5-sc-pure?" [46 :call "vs.jit-wasm/bind-init" [47 :var "node"] [48 :var "i'1"]] [49 :var "env"]] [50 :recur [51 :any "no-axiom inc"]] [52 :const :other]] [53 :const :other]]] [54 :if [55 :var "and__0"] [56 :call "vs.jit-wasm/w5-sc-pure?" [57 :call "vs.jit-wasm/ir-body" [58 :var "node"]] [59 :call "vs.jit-wasm/w5-loop-env" [60 :var "node"] [61 :var "env"] [62 :call "vs.jit-wasm/w5-loop-mts" [63 :var "node"] [64 :var "env"]]]] [65 :var "and__0"]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

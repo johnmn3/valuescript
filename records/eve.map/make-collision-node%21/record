@@ -60,8 +60,8 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Counted t2] [:Seqable t2 t5] [:Seqable t5 t6]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/make-collision-node!" ["sio" "kh" "entries"] [1 :loop [["sio'1" [2 :var "sio"]] ["kh'1" [3 :any "no-axiom vs.core/num-long"]] ["entries'1" [4 :var "entries"]]] [5 :let "cnt" [6 :any "count-receiver"] [7 :let "kv-size" [8 :any "no-axiom reduce"] [9 :let "node-off" [10 :call "eve.slab-io/alloc!" [11 :var "sio'1"] [12 :op "+" ["box" "box"] [13 :any "op var"] [14 :var "kv-size"]]] [15 :any "op do"]]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
