@@ -8,8 +8,8 @@ leaf fn 1 "pure"
 leaf fn 2 "vs.analyzer/map-set"
 leaf fn 3 "impure"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/purity-meta-verdict" ["cache" "name-sym"] [1 :let "meta" [2 :call "vs.analyzer/reader-symbol-meta" [3 :var "name-sym"]] [4 :if [5 :let "and__0" [6 :var "meta"] [7 :if [8 :var "and__0"] [9 :any "op interop-prop"] [10 :var "and__0"]]] [11 :any "op do"] [12 :if [13 :let "and__0'1" [14 :var "meta"] [15 :if [16 :var "and__0'1"] [17 :any "op interop-prop"] [18 :var "and__0'1"]]] [19 :any "op do"] [20 :const :other]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/purity-meta-verdict" ["cache" "name-sym"] [1 :let "meta" [2 :call "vs.analyzer/reader-symbol-meta" [3 :var "name-sym"]] [4 :if [5 :let "and__0" [6 :var "meta"] [7 :if [8 :var "and__0"] [9 :any "op interop-prop"] [10 :var "and__0"]]] [11 :let "_" [12 :call "vs.analyzer/map-set" [13 :var "cache"] [14 :any "no-axiom reader-symbol-name"] [15 :const :other]] [16 :const :true]] [17 :if [18 :let "and__0'1" [19 :var "meta"] [20 :if [21 :var "and__0'1"] [22 :any "op interop-prop"] [23 :var "and__0'1"]]] [24 :let "_'1" [25 :call "vs.analyzer/map-set" [26 :var "cache"] [27 :any "no-axiom reader-symbol-name"] [28 :const :other]] [29 :const :true]] [30 :const :false]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

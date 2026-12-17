@@ -75,8 +75,8 @@ leaf fn.1 32 "count"
 leaf fn.1 33 "nth"
 leaf fn.1 34 "values-not-equal"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t6 :long :long] [:Arith :sub t6 :long t7] [:Counted t0] [:Counted t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t8] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t9] [:Join :long t4 t10] [:Join :long t6 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t12]] [:or :nil t13]] [:Join [:or :nil [:seq t14]] [:or :nil [:seq t15]] [:or :nil t16]] [:Join t10 t7 t6] [:Seqable t0 t11] [:Seqable t13 t12] [:Seqable t16 t15] [:Seqable t2 t14]] [:fn [[t0 [:or :nil t1]] :long] [[t2 [:or :nil t3] t4] t5]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/lastIndexOf*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

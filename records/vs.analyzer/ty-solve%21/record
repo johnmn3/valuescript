@@ -30,8 +30,8 @@ inline vs.analyzer/ty-solve-all!
 inline vs.analyzer/ty-stat-add!
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :if [2 :any "no-axiom not"] [3 :any "op do"] [4 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :if [2 :any "no-axiom not"] [3 :let "_" [4 :call "vs.analyzer/ty-stat-add!" [5 :const 6] [6 :const 1]] [7 :if [8 :if [9 :call "vs.analyzer/ty-exact?"] [10 :call "vs.analyzer/ty-solve-all!"] [11 :loop [["n" [12 :const 0]]] [13 :let "_'1" [14 :call "vs.analyzer/ty-solve-plain!"] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.analyzer/ty-cycles!"] [19 :recur [20 :any "no-axiom +"]] [21 :const :true]] [22 :const :false]]]]] [23 :any "dom reset!"] [24 :const nil]]] [25 :const nil]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

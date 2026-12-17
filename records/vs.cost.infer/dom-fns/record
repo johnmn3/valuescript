@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/dom-fns
+source src/vs/cost/infer.vs
+span sha256:6b1775449e2c6ababa7fa914747700b907a8c402eede78ab5f7b6642894b2c04 80
+module value value.wasm sha256:97dcadee240064f177d51914f6f190988601690b180eb646b4a1972e4aa58590 460 kind=2
+leaf value 0 "get"
+leaf value 1 "nth"
+leaf value 2 "deref"
+leaf value 3 "reset!"
+leaf value 4 "aget"
+leaf value 5 "aset"
+leaf value 6 "zipmap"
+type 1 [:map :string :long]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/dom-fns" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

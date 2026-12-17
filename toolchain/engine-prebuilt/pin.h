@@ -8,21 +8,22 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of 05fa59f5c0e (landing #19: units 3, 4, 7 and u1-fast's inference, pair a0388bd686e1352b,
- * the bundle-limit fix 218faa6c26d; source key 37d18a9da6249170, engine key f4e752b2bd2e7b56), cross-built on Linux by
- * Agent C 2026-12-16 (clang.wasm AArch64; the cross vs-aot built from 05fa59f5c0e), published to
- * r8-artifacts/engine-native ca9bb1ea260; gz and zst re-read from GitHub after the push. Its gate is the first `vs upgrade` on a Mac. */
-#define ENGINE_PREBUILT_PIN_COMMIT "ca9bb1ea2608e240a544fb7b46fe0ccc3c39fe77"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ca9bb1ea2608e240a544fb7b46fe0ccc3c39fe77"
+/* darwin-aarch64: the pack of 41f42cafa21 (landing #20: units 3, 4 and 7 over main 775cfae3270, pair 84d843e7bb4b9a9b;
+ * source key 7e6cd14eb228ed6f, engine key f4e752b2bd2e7b56), cross-built on Linux by Agent C 2026-12-17 (clang.wasm
+ * AArch64; the cross vs-aot built from 41f42cafa21; VS_AOT_STALL_S=2400, as two module.c files took 900 and 937 s),
+ * published to r8-artifacts/engine-native 43f0777d882; gz and zst re-read from GitHub after the push. Its gate is the
+ * first `vs upgrade` on a Mac. */
+#define ENGINE_PREBUILT_PIN_COMMIT "43f0777d882fb2c16256346d82c679bb1f1239da"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/43f0777d882fb2c16256346d82c679bb1f1239da"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "0877c67390ae0ba302e57e8495abc5bf7dcce12f9a933c4b423bd3a851ac1250"
+#define ENGINE_PREBUILT_ZST_SHA256 "57c6625a749dd9cd6d935bb3a50df577a8d5e007cc0fcd1fb5b827363844f3a5"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "2737591b7d563811bf538588488b5bb8c7bc9fc5144ea13cabe8693a4c72382b"
+#define ENGINE_PREBUILT_GZ_SHA256 "7b55a2b67c876becfe454b7e8b807f7ffba73f038050e651f8d1ccd82bf3d02b"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "2d9db3f96317aa96822f4d120a46291440399becf2cd0913fad261d489f322ac" /* raw tar 1,083,422,720 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "37d18a9da6249170"
+#define ENGINE_PREBUILT_SHA256 "add7d0bc8b86f1d24c0d1d25b86f23a015ff1c3d6f527ee239560329a81c9524" /* raw tar 1,188,147,200 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "7e6cd14eb228ed6f"
 #define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
@@ -58,21 +59,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of 05fa59f5c0e (landing #19: units 3, 4, 7 and u1-fast's inference, pair a0388bd686e1352b,
- * the bundle-limit fix 218faa6c26d; source key 37d18a9da6249170, engine key f4e752b2bd2e7b56), built by Agent C
- * 2026-12-16 on a warm vs-aot cache, published to r8-artifacts/engine-native a3af3b4dc37; gz and zst re-read from
- * GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "a3af3b4dc37ee6fe75395856a168edfff75bc9ae"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/a3af3b4dc37ee6fe75395856a168edfff75bc9ae"
+/* linux-x86_64: the pack of 41f42cafa21 (landing #20: units 3, 4 and 7 over main 775cfae3270, pair 84d843e7bb4b9a9b;
+ * source key 7e6cd14eb228ed6f, engine key f4e752b2bd2e7b56), built by Agent C 2026-12-17, published to
+ * r8-artifacts/engine-native be37d8b3067; gz and zst re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "be37d8b3067f46ba363acbe69eb8f851ad4f70ec"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/be37d8b3067f46ba363acbe69eb8f851ad4f70ec"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "eab00980563e28244c32de45d71d2d4d25576415d49ba50218b62bc5b5a39b38"
+#define ENGINE_PREBUILT_ZST_SHA256 "2f2a54e6284fdfb38f02a5c1be39a4b837b47bf300a86b5dd02f2af2c3e01af7"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "a0b19618cb789561d895b5911a342fe041b18d87e332c11dad3d616ce914344b"
+#define ENGINE_PREBUILT_GZ_SHA256 "6df903cb8c3b6c03b9835cb26ec8d1da62b7261793fcdb460841b648ee143747"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "c7a9a3672c7864d74e8ffd8bdc94ceed6c69392915f8b3fda591880d0a9e3ec3" /* raw tar 1,148,385,280 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "37d18a9da6249170"
+#define ENGINE_PREBUILT_SHA256 "2b24b74cd7f020dd21344d7b70c7829ddbc88327009c9cf933cf84034027526c" /* raw tar 1,252,075,520 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "7e6cd14eb228ed6f"
 #define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""

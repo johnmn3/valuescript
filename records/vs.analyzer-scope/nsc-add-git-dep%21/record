@@ -11,8 +11,8 @@ inline vs.analyzer-scope/-git-pin
 inline vs.analyzer-scope/-nsmod-mid!
 inline vs.analyzer-scope/-nsmod-new
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join [:or :nil t1] :nil [:or :nil t7]]] [:fn [[t0 :string [:or :nil t1] t2 t3 [:or :nil t4] [:or :nil t5] [:or :nil t6]] :nil]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer-scope/nsc-add-git-dep!" ["ns" "nsname" "alias" "refers" "repo" "sha" "tag" "branch"] [1 :call "vs.analyzer-scope/nsc-git-dep-add!" [2 :var "ns"] [3 :var "nsname"] [4 :var "alias"] [5 :var "refers"] [6 :call "vs.analyzer-scope/-nsmod-mid!" [7 :call "vs.analyzer-scope/-nsmod-new"] [8 :var "repo"] [9 :var "sha"] [10 :var "tag"] [11 :var "branch"]] [12 :call "vs.analyzer-scope/-git-pin" [13 :var "sha"] [14 :var "tag"] [15 :var "branch"]]]]
 cost none :callee 7
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

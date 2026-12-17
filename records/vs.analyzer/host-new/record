@@ -19,8 +19,8 @@ leaf fn 12 "vs.analyzer/vs-analyze"
 leaf fn 13 "vs.analyzer/reader-accum-push"
 leaf fn 14 "vs.analyzer/form-vec"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-new-node"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/host-new" ["form" "scope" "ns" "opts"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/host-new" ["form" "scope" "ns" "opts"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom reader-symbol?"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom ="] [9 :if [10 :var "and__1"] [11 :call "vs.analyzer/java-lowering?" [12 :var "ns"]] [13 :var "and__1"]]] [14 :var "and__0"]]] [15 :call "vs.analyzer/vs-compile-error!" [16 :any "no-axiom str"]] [17 :const nil]] [18 :let "classSym" [19 :any "no-axiom form-nth"] [20 :let "className" [21 :if [22 :any "no-axiom reader-symbol?"] [23 :if [24 :any "no-axiom reader-symbol-ns"] [25 :any "no-axiom str"] [26 :any "no-axiom reader-symbol-name"]] [27 :call "vs.analyzer/to-string" [28 :var "classSym"]]] [29 :let "n" [30 :any "no-axiom form-count"] [31 :let "args" [32 :call "vs.analyzer/reader-accum-new"] [33 :loop [["i" [34 :const 2]]] [35 :if [36 :any "no-axiom <"] [37 :let "_'1" [38 :call "vs.analyzer/reader-accum-push" [39 :var "args"] [40 :call "vs.analyzer/vs-analyze" [41 :any "no-axiom form-nth"] [42 :var "scope"] [43 :var "ns"] [44 :var "opts"]]] [45 :recur [46 :any "no-axiom +"]]] [47 :call "vs.analyzer/make-new-node" [48 :var "className"] [49 :call "vs.analyzer/form-vec" [50 :var "args"]]]]]]]]]]]
+cost none :any 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

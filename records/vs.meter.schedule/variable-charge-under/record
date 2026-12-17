@@ -15,8 +15,8 @@ inline vs.meter.schedule/cost-under
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t4 t5 t3] [:Arith :mul t6 t2 t7] [:Get t0 [:key :s0] t9] [:Get t0 [:key :s1] t10] [:Get t10 t1 [:or :nil t8]] [:Get t8 [:key :per-unit] t6] [:Get t9 t1 t4] [:Join t7 :long t5]] [:fn [[t0 t1 t2] t3]]]
 typed 0 any,any,long>long fn$t0
 typed 1 any,any,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.meter.schedule/variable-charge-under" ["sigma" "k" "n"] [1 :let "row" [2 :any "no-axiom get"] [3 :op "+" ["raw" "raw"] [4 :call "vs.meter.schedule/cost-under" [5 :var "sigma"] [6 :var "k"]] [7 :if [8 :var "row"] [9 :op "*" ["raw" "raw"] [10 :any "no-axiom get"] [11 :var "n"]] [12 :const 0]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.meter.schedule/variable-charge-under" ["sigma" "k" "n"] [1 :let "row" [2 :any "dom get"] [3 :op "+" ["raw" "raw"] [4 :call "vs.meter.schedule/cost-under" [5 :var "sigma"] [6 :var "k"]] [7 :if [8 :var "row"] [9 :op "*" ["raw" "raw"] [10 :any "dom get"] [11 :var "n"]] [12 :const 0]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -6,6 +6,7 @@ count
 get
 nil?
 not=
+nth
 pr-str
 str
 vec
@@ -22,6 +23,8 @@ vs.cost.infer/kept
 vs.cost.infer/lf
 vs.cost.infer/lf+
 vs.cost.infer/lf-text
+vs.cost.infer/live-into
+vs.cost.infer/m-of
 vs.cost.infer/pure?
 vs.cost.infer/solve
 vs.cost.infer/v-cat
@@ -30,6 +33,8 @@ vs.cost.infer/v-join
 vs.cost.infer/v-keep
 vs.cost.infer/v-map
 vs.cost.infer/v-mapcat
+vs.cost.infer/v-of
+vs.cost.infer/v-some
 vs.cost.infer/v-sort
 vs.cost.infer/with-facts
 vs.cost.infer/zero

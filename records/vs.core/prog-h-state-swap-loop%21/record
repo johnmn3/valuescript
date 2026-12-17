@@ -32,8 +32,8 @@ inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-pinned-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/prog-h-state-swap-loop!" ["a" "f" "x" "y" "n" "vals?"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :any "op do"] [12 :if [13 :any "no-axiom ="] [14 :any "op do"] [15 :any "op do"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-state-swap-loop!" ["a" "f" "x" "y" "n" "vals?"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :let "_" [12 :any "no-axiom vs.core/rt-atom-mark!"] [13 :any "no-axiom vs.core/prog-h-state-pinned-apply"]] [14 :if [15 :any "no-axiom ="] [16 :let "_'1" [17 :any "no-axiom vs.core/rt-atom-mark!"] [18 :let "_'2" [19 :any "no-axiom vs.core/rt-atom-retire!"] [20 :let "_'3" [21 :any "no-axiom vs.core/prog-h-state-tail"] [22 :if [23 :var "vals?"] [24 :op "vector" ["any" "any"] [25 :var "old"] [26 :var "nv"]] [27 :var "nv"]]]]] [28 :let "_'4" [29 :if [30 :any "no-axiom >="] [31 :any "no-axiom vs.core/rt-epoch-unpin"] [32 :const nil]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"]] [37 :any "no-axiom vs.core/prog-h-state-cap-exhausted"]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

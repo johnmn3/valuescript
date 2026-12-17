@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/num-ops
 source src/vs/cost/infer.vs
-span sha256:fd1e0b00bf08560ec3e23ddc20f63b6467fc19a56b1f75aac8e7683e82d82893 370
-module value value.wasm sha256:7e812002f6da103ec3df55a1f4058404177607561fdf937844fca4bf17554f44 874 kind=2
+span sha256:320fddb68390591d2e1bbb1653997261ff926e30ed918a9defb92952bd3ddd24 593
+module value value.wasm sha256:288649dd219b0f348c05ff00f5b3c262cb46dbbdbfbf8b0c89f06edd5f1ca550 1025 kind=2
 leaf value 0 "vs.core/num-add"
 leaf value 1 "vs.core/num-sub"
 leaf value 2 "vs.core/num-mul"
@@ -17,24 +17,32 @@ leaf value 10 "vs.core/num-gte"
 leaf value 11 "vs.core/num-band"
 leaf value 12 "vs.core/num-bor"
 leaf value 13 "vs.core/num-bxor"
-leaf value 14 "+"
-leaf value 15 "-"
-leaf value 16 "*"
-leaf value 17 "inc"
-leaf value 18 "dec"
-leaf value 19 "quot"
-leaf value 20 "rem"
-leaf value 21 "<"
-leaf value 22 "<="
-leaf value 23 ">"
-leaf value 24 ">="
-leaf value 25 "bit-and"
-leaf value 26 "bit-or"
-leaf value 27 "bit-xor"
-leaf value 28 "zipmap"
+leaf value 14 "vs.core/num-even?"
+leaf value 15 "vs.core/num-long"
+leaf value 16 "vs.core/num-int?"
+leaf value 17 "mmap/u8"
+leaf value 18 "+"
+leaf value 19 "-"
+leaf value 20 "*"
+leaf value 21 "inc"
+leaf value 22 "dec"
+leaf value 23 "quot"
+leaf value 24 "rem"
+leaf value 25 "<"
+leaf value 26 "<="
+leaf value 27 ">"
+leaf value 28 ">="
+leaf value 29 "bit-and"
+leaf value 30 "bit-or"
+leaf value 31 "bit-xor"
+leaf value 32 "even?"
+leaf value 33 "long"
+leaf value 34 "int?"
+leaf value 35 "u8"
+leaf value 36 "zipmap"
 type 1 [:map :string :string]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.cost.infer/num-ops" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

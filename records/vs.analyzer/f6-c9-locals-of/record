@@ -10,8 +10,8 @@ leaf fn 3 "vs.analyzer/reader-accum-push"
 leaf fn 4 "vs.analyzer/f6-c9-locals-of"
 inline vs.analyzer/f1-local?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/f6-c9-locals-of" ["g" "locals" "acc"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/f1-local?" [7 :var "locals"] [8 :any "no-axiom reader-symbol-name"]] [9 :const :other]] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc"] [12 :any "no-axiom reader-symbol-name"]] [13 :var "acc"]] [14 :if [15 :let "or__0" [16 :any "no-axiom form-list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom form-vector?"]]] [21 :let "n" [22 :any "no-axiom form-count"] [23 :loop [["i" [24 :const 0]] ["a" [25 :var "acc"]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/f6-c9-locals-of" [31 :any "no-axiom form-nth"] [32 :var "locals"] [33 :var "a"]]] [34 :var "a"]]]] [35 :var "acc"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f6-c9-locals-of" ["g" "locals" "acc"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/f1-local?" [7 :var "locals"] [8 :any "no-axiom reader-symbol-name"]] [9 :const :false]] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc"] [12 :any "no-axiom reader-symbol-name"]] [13 :var "acc"]] [14 :if [15 :let "or__0" [16 :any "no-axiom form-list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom form-vector?"]]] [21 :let "n" [22 :any "no-axiom form-count"] [23 :loop [["i" [24 :const 0]] ["a" [25 :var "acc"]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/f6-c9-locals-of" [31 :any "no-axiom form-nth"] [32 :var "locals"] [33 :var "a"]]] [34 :var "a"]]]] [35 :var "acc"]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

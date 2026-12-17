@@ -1,0 +1,19 @@
+vs-record 1
+name vs.cost.infer/self-ref?
+source src/vs/cost/infer.vs
+span sha256:f3a5c7b36a963f7a30ed43248100afdf04f06fa39b837637b97bc154ec911371 319
+module fn fn.wasm sha256:fd6a1c94221ed405e42952b638a4373c66ca0d1a60708c4a2c4be94c0bd9323c 992 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "\x02:recur"
+leaf fn 2 "first"
+leaf fn 3 "values-equal"
+leaf fn 4 "\x02:self"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.cost.infer/self-ref?"
+type 1 [:fn [[:none] :boolean]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/self-ref?" ["x"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom ="]]] [10 :const :true] [11 :let "n" [12 :any "no-axiom count"] [13 :loop [["k" [14 :const 0]]] [15 :if [16 :any "no-axiom >="] [17 :const :false] [18 :if [19 :call "vs.cost.infer/self-ref?" [20 :any "dom nth"]] [21 :const :true] [22 :recur [23 :any "no-axiom inc"]]]]]]] [24 :const :false]]]
+cost none :any 2
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

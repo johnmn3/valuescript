@@ -32,8 +32,8 @@ inline vs.core/prog--double--1
 inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-misc-read1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog-h-clf-plain" ["x"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-str1"] [3 :let "e" [4 :any "no-axiom vs.core/rt-str-find"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :var "s"] [8 :let "m" [9 :any "no-axiom vs.core/rt-ssub"] [10 :let "ex" [11 :any "no-axiom vs.core/rt-int"] [12 :let "neg" [13 :any "no-axiom vs.core/rt-str-byte?"] [14 :let "m2" [15 :if [16 :var "neg"] [17 :any "no-axiom vs.core/rt-ssub"] [18 :var "m"]] [19 :let "dot" [20 :any "no-axiom vs.core/rt-str-find"] [21 :let "digits" [22 :any "no-axiom vs.core/rt-scat"] [23 :let "pt" [24 :any "no-axiom +"] [25 :let "nd" [26 :any "no-axiom vs.core/rt-strlen"] [27 :let "body" [28 :if [29 :any "no-axiom >="] [30 :any "no-axiom vs.core/rt-scat"] [31 :if [32 :any "no-axiom <="] [33 :any "no-axiom vs.core/rt-scat"] [34 :any "no-axiom vs.core/rt-scat"]]] [35 :if [36 :var "neg"] [37 :any "no-axiom vs.core/rt-scat"] [38 :var "body"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

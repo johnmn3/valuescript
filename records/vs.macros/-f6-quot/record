@@ -8,8 +8,8 @@ leaf fn 1 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 t2 t3] [:Arith :mul :long t1 t4] [:Arith :sub t5 t2 t6] [:Arith :sub t5 t4 t7] [:Join t0 t7 t5] [:Join t1 t3 t2]] [:fn [[t0 t1] :long]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>long fn$t1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-f6-quot" ["a" "b"] [1 :loop [["q" [2 :const 0]] ["r" [3 :var "a"]]] [4 :if [5 :any "no-axiom <"] [6 :var "q"] [7 :let "k" [8 :loop [["d" [9 :var "b"]] ["k'1" [10 :const 1]]] [11 :if [12 :any "no-axiom <="] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom +"]] [16 :var "k'1"]]] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom -"]]]]]]
 cost none :any 5
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

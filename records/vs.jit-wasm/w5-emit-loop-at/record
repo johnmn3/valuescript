@@ -18,8 +18,8 @@ leaf fn 11 "vs.jit-wasm/w5-emit-lb-loop"
 leaf fn 12 "vs.jit-wasm/w5-emit-loop-at1"
 inline vs.jit-wasm/-vcount
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-emit-loop-at" ["mb" "node" "env" "rt"] [1 :let "cs" [2 :call "vs.jit-wasm/w5-idoor-cands" [3 :var "mb"] [4 :var "node"] [5 :var "env"]] [6 :if [7 :let "and__0" [8 :any "no-axiom >"] [9 :if [10 :var "and__0"] [11 :any "no-axiom ="] [12 :var "and__0"]]] [13 :call "vs.jit-wasm/w5-emit-idoor" [14 :var "mb"] [15 :var "node"] [16 :var "env"] [17 :var "rt"] [18 :var "cs"]] [19 :let "a" [20 :call "vs.jit-wasm/w5-t1-plan" [21 :var "mb"] [22 :var "node"] [23 :var "env"] [24 :var "rt"]] [25 :if [26 :any "no-axiom >="] [27 :call "vs.jit-wasm/w5-emit-t1-loop" [28 :var "mb"] [29 :var "node"] [30 :var "env"] [31 :var "a"]] [32 :let "b" [33 :call "vs.jit-wasm/w5-lb-plan" [34 :var "mb"] [35 :var "node"] [36 :var "env"] [37 :var "rt"]] [38 :if [39 :any "no-axiom >="] [40 :call "vs.jit-wasm/w5-emit-lb-loop" [41 :var "mb"] [42 :var "node"] [43 :var "env"] [44 :var "rt"] [45 :var "b"]] [46 :call "vs.jit-wasm/w5-emit-loop-at1" [47 :var "mb"] [48 :var "node"] [49 :var "env"] [50 :var "rt"]]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

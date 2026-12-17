@@ -60,8 +60,8 @@ inline eve.flat-io/chunk-bytes
 inline eve.flat-io/u8
 inline eve.flat-io/varint
 type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:arity "vs.core/num-bor" 4]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/scalar-at" ["b" "i"] [1 :let "t" [2 :call "eve.flat-io/u8" [3 :var "b"] [4 :var "i"]] [5 :if [6 :any "no-axiom =="] [7 :const nil] [8 :if [9 :any "no-axiom =="] [10 :let "vec__0" [11 :call "eve.flat-io/varint" [12 :var "b"] [13 :op "inc" ["box"] [14 :var "i"]]] [15 :let "n" [16 :any "no-axiom clojure.core/nth"] [17 :let "p" [18 :any "no-axiom clojure.core/nth"] [19 :call "eve.deftype-proto.serialize/bin-view" [20 :call "eve.flat-io/chunk-bytes" [21 :var "b"]] [22 :var "p"] [23 :var "n"]]]]] [24 :let "n'1" [25 :call "eve.flat.chunk/scalar-len" [26 :var "b"] [27 :var "i"]] [28 :let "bs" [29 :call "eve.encoding/make-bytes" [30 :op "+" ["box" "box"] [31 :const 2] [32 :var "n'1"]]] [33 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

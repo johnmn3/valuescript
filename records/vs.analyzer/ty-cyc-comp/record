@@ -28,8 +28,8 @@ inline vs.analyzer/ty-ground?
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Assoc t3 t4 [:any [:no-instance :Seqable "[:tuple]"]] t5] [:Counted t0] [:Get t3 t4 t6] [:Join :nil t3 t2] [:Join t1 t3 t7] [:Join t7 t5 t3] [:Seqable t0 t8] [:Seqable t4 :none] [:Seqable t8 t4]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-cyc-comp" ["renamed" "g"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :var "g"]]] [4 :if [5 :any "no-axiom <"] [6 :let "x" [7 :any "no-axiom nth"] [8 :if [9 :any "no-axiom nil?"] [10 :recur [11 :any "no-axiom +"] [12 :var "acc"]] [13 :let "o" [14 :call "vs.analyzer/ty-zonk" [15 :any "no-axiom nth"]] [16 :if [17 :call "vs.analyzer/ty-ground?" [18 :var "o"]] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom assoc"]] [22 :const nil]]]]] [23 :var "acc"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-cyc-comp" ["renamed" "g"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :var "g"]]] [4 :if [5 :any "no-axiom <"] [6 :let "x" [7 :any "dom nth"] [8 :if [9 :any "no-axiom nil?"] [10 :recur [11 :any "no-axiom +"] [12 :var "acc"]] [13 :let "o" [14 :call "vs.analyzer/ty-zonk" [15 :any "dom nth"]] [16 :if [17 :call "vs.analyzer/ty-ground?" [18 :var "o"]] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom assoc"]] [22 :const nil]]]]] [23 :var "acc"]]]]
 cost none :any 5
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

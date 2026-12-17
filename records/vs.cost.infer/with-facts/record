@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/with-facts
 source src/vs/cost/infer.vs
-span sha256:326377df5f92d4168a9cac29b5fadf670416d1dc247dfdd6020a405e7335130b 1031
-module fn fn.wasm sha256:6844b8a8913e7ab7fae77218921ed44ce02b538fbec597ee89fda702f561963e 1258 kind=1
+span sha256:6996798974f5b60b8c3a0b6cf5c04a48d1a39197c2a3271778e0aa0e9a9e83b9 1062
+module fn fn.wasm sha256:6afccee5ea9aebf6adf3782908c88d94046b2c5a668fe496e2bb3375e1fa789e 1311 kind=1
 module clo-ff93b2ec7f22ddb7 clo-ff93b2ec7f22ddb7.wasm sha256:4a23bd2c4ee17e24a52338e31794e146949d92b73f5fbaad99f0f6e0765cb5f7 371 kind=1 cid=clo-ff93b2ec7f22ddb7 capc=0 argc=1
 module clo-df5cc8a9c1c1b874 clo-df5cc8a9c1c1b874.wasm sha256:ff30a4c23146e45c4877e21ffd9d94f69de84afc547c6bc2fa7b7379b0090818 434 kind=1 cid=clo-df5cc8a9c1c1b874 capc=1 argc=1
 module clo-25acc4ada92052b5 clo-25acc4ada92052b5.wasm sha256:48b690afdc5943f23e82ae408fb7625329b9e710fc78132b780786b0c18f6c0d 1160 kind=1 cid=clo-25acc4ada92052b5 capc=1 argc=1
@@ -29,15 +29,17 @@ leaf fn 13 "clo-7397cee4f19fb8f9"
 leaf fn 14 "raw"
 leaf fn 15 "vs.cost.infer/v-remove"
 leaf fn 16 "assoc"
-leaf fn 17 "vs.cost.infer/results"
-leaf fn 18 "\x02:boxed"
-leaf fn 19 "vs.cost.infer/raw-result?"
-leaf fn 20 "clo-a71547bb6a3a0910"
-leaf fn 21 "clo-695505882357cf4d"
-leaf fn 22 "vs.cost.infer/v-map"
-leaf fn 23 "\x02:heap"
-leaf fn 24 "clo-cd08a386b3adc6e3"
-leaf fn 25 "vs.cost.infer/v-some"
+leaf fn 17 "\x02:src"
+leaf fn 18 "vs.cost.infer/local-srcs"
+leaf fn 19 "vs.cost.infer/results"
+leaf fn 20 "\x02:boxed"
+leaf fn 21 "vs.cost.infer/raw-result?"
+leaf fn 22 "clo-a71547bb6a3a0910"
+leaf fn 23 "clo-695505882357cf4d"
+leaf fn 24 "vs.cost.infer/v-map"
+leaf fn 25 "\x02:heap"
+leaf fn 26 "clo-cd08a386b3adc6e3"
+leaf fn 27 "vs.cost.infer/v-some"
 leaf clo-ff93b2ec7f22ddb7 0 "\x02:op"
 leaf clo-ff93b2ec7f22ddb7 1 "second"
 leaf clo-ff93b2ec7f22ddb7 2 "values-equal"
@@ -65,8 +67,8 @@ inline vs.cost.infer/all-nodes
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :params] t1] [:Seqable t1 t2]] [:fn [[t0 [:any :loop-widen]] [:any [:arity "assoc" 5]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.cost.infer/with-facts" ["ctx" "body"] [1 :let "ops" [2 :call "vs.cost.infer/v-filter" [3 :fn []] [4 :call "vs.cost.infer/all-nodes" [5 :var "body"]]] [6 :let "named" [7 :fn []] [8 :let "held" [9 :call "vs.cost.infer/v-cat" [10 :any "op call"] [11 :any "no-axiom get"]] [12 :let "c" [13 :any "no-axiom assoc"] [14 :let "rs" [15 :call "vs.cost.infer/results" [16 :var "body"]] [17 :any "no-axiom assoc"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/with-facts" ["ctx" "body"] [1 :let "ops" [2 :call "vs.cost.infer/v-filter" [3 :fn []] [4 :call "vs.cost.infer/all-nodes" [5 :var "body"]]] [6 :let "named" [7 :fn []] [8 :let "held" [9 :call "vs.cost.infer/v-cat" [10 :any "lcall"] [11 :any "dom get"]] [12 :let "c" [13 :any "no-axiom assoc"] [14 :let "rs" [15 :call "vs.cost.infer/results" [16 :var "body"]] [17 :any "no-axiom assoc"]]]]]]]
 cost none :callee 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

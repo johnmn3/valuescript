@@ -5,8 +5,8 @@ span sha256:7ae9b47952305c1c8708b20969d08fbd8c04feebf69163274ac86a6fdf0aaf48 72
 module fn fn.wasm sha256:9ceca1a6a0ace31eb92cfd353520f438daefd32c98bdd49980f5c3035d55e3c5 356 kind=1
 leaf fn 0 "vs.macros/when-let-core"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/expand-when-let" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

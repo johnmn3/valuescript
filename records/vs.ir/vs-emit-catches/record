@@ -18,8 +18,8 @@ leaf clo-f17aabac1e9274bf 0 "vs.ir/emit-catch-body"
 inline vs.ir/anode-view-or-self
 inline vs.ir/map-form
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.reader/form-list-of"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.ir/vs-emit-catches" ["catches"] [1 :if [2 :var "catches"] [3 :let "catches'1" [4 :call "vs.ir/map-form" [5 :var "catches"] [6 :fn []]] [7 :call "vs.ir/emit-catches-raw" [8 :var "catches'1"] [9 :call "vs.ir/map-form" [10 :var "catches'1"] [11 :fn []]]]] [12 :const nil]]]
 cost none :callee 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.cost.infer/zh-persistent
+source src/vs/cost/infer.vs
+span sha256:346f407d879d62b05a8dc5509a3731597f2394e207c847f7c0e3791d4daee9c3 280
+module fn fn.wasm sha256:01ca052e3d10e11a9d81175be896479e7f5325b130bab68b63dce3536e083d37 1039 kind=1
+leaf fn 0 "\x02:call"
+leaf fn 1 "first"
+leaf fn 2 "values-equal"
+leaf fn 3 "clojure.core/persistent!"
+leaf fn 4 "second"
+leaf fn 5 "nth"
+leaf fn 6 "count"
+leaf fn 7 "\x02:local"
+leaf fn 8 "get"
+leaf fn 9 "\x02:zh"
+leaf fn 10 "some?"
+inline vs.cost.infer/zh-local?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t3] [:Get t0 [:any [:no-summary "second"]] t4] [:Get t4 [:key :zh] t5] [:Join [:or :nil t6] :nil t2] [:Seqable [:or :nil t6] t7] [:Seqable t1 t3] [:Seqable t3 t6]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/zh-persistent" ["env" "init"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom ="] [12 :if [13 :var "and__2"] [14 :call "vs.cost.infer/zh-local?" [15 :var "env"] [16 :any "no-axiom first"]] [17 :var "and__2"]]] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :any "no-axiom first"] [21 :const nil]]]
+cost none :any 3
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

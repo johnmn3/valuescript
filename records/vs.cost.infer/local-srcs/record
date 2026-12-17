@@ -1,0 +1,47 @@
+vs-record 1
+name vs.cost.infer/local-srcs
+source src/vs/cost/infer.vs
+span sha256:db5ac289491e2972bac001da8d0065c6ca695185d8b92a2a2c53310f03eabdd6 532
+module fn fn.wasm sha256:b1ef4b63e59e3468eecf64a68dc8b3ba28008afadd5e471762700a6056961f51 568 kind=1
+module clo-fe5c1112cd894d7d clo-fe5c1112cd894d7d.wasm sha256:f5b37c61516f80728f8cfbe6af323e58efcbb20b3bfec6ca35062f5174e3dc7b 434 kind=1 cid=clo-fe5c1112cd894d7d capc=0 argc=2
+module clo-206790136f2b0ac2 clo-206790136f2b0ac2.wasm sha256:3020277f3baddf9473ceb7c2cdb7d5bfea80505de487a6721e805883b80a6a9f 899 kind=1 cid=clo-206790136f2b0ac2 capc=1 argc=2
+module clo-1f17510cc22f031d clo-1f17510cc22f031d.wasm sha256:a08480cb2eca0ce588b8bfe1ad8278e979b0b7f576b29f4ea038779704f0189d 1058 kind=1 cid=clo-1f17510cc22f031d capc=1 argc=1
+module clo-cc7e51b9ff06f121 clo-cc7e51b9ff06f121.wasm sha256:7dd9b7a1adf84a75a9133d382e315df67c333b9cfddd2a6357e7aa436967b687 396 kind=1 cid=clo-cc7e51b9ff06f121 capc=0 argc=2
+leaf fn 0 "clo-fe5c1112cd894d7d"
+leaf fn 1 "identity"
+leaf fn 2 "clo-206790136f2b0ac2"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "vs.cost.infer/nodes-into"
+leaf fn 5 "reduce"
+leaf clo-fe5c1112cd894d7d 0 "nth"
+leaf clo-fe5c1112cd894d7d 1 "get"
+leaf clo-fe5c1112cd894d7d 2 "conj"
+leaf clo-fe5c1112cd894d7d 3 "assoc"
+leaf clo-206790136f2b0ac2 0 "nth"
+leaf clo-206790136f2b0ac2 1 "identity"
+leaf clo-206790136f2b0ac2 2 "\x02:let"
+leaf clo-206790136f2b0ac2 3 "values-equal"
+leaf clo-206790136f2b0ac2 4 "vs.core/rt-vec-lit"
+leaf clo-206790136f2b0ac2 5 "\x02:loop"
+leaf clo-206790136f2b0ac2 6 "reduce"
+leaf clo-206790136f2b0ac2 7 "clo-1f17510cc22f031d"
+leaf clo-206790136f2b0ac2 8 "vs.cost.infer/recurs-into"
+leaf clo-206790136f2b0ac2 9 "vs.cost.infer/v-mapcat"
+leaf clo-1f17510cc22f031d 0 "clo-cc7e51b9ff06f121"
+leaf clo-1f17510cc22f031d 1 "count"
+leaf clo-1f17510cc22f031d 2 "nth"
+leaf clo-1f17510cc22f031d 3 "conj"
+leaf clo-1f17510cc22f031d 4 "vs.core/rt-supersede"
+leaf clo-cc7e51b9ff06f121 0 "nth"
+leaf clo-cc7e51b9ff06f121 1 "vs.core/rt-vec-lit"
+inline vs.cost.infer/all-nodes
+inline vs.cost.infer/conj-at
+inline vs.cost.infer/recurs
+inline vs.cost.infer/v-from
+inline vs.cost.infer/v-map2
+type 1 [:fn [[[:any :loop-widen]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/local-srcs" ["body"] [1 :let "add" [2 :fn []] [3 :any "no-axiom reduce"]]]
+cost none :any 3
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

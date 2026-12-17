@@ -31,8 +31,8 @@ inline vs.analyzer/zh-sym
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t4]] [:fn [[t0 t1 :string t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 typed 0 long,any,any,any,any>any fn$t0
 typed 1 double,any,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/sc-fold-ask" ["fq" "bv" "a" "g" "inner"] [1 :if [2 :any "no-axiom <"] [3 :var "inner"] [4 :let "r" [5 :call "vs.analyzer/zh-sp-u" [6 :any "no-axiom str"]] [7 :call "vs.analyzer/zh-sp-l3" [8 :call "vs.analyzer/zh-sym" [9 :const :other]] [10 :call "vs.analyzer/make-vector" [11 :call "vs.analyzer/accumulator-2" [12 :var "r"] [13 :call "vs.analyzer/zh-sp-l3" [14 :call "vs.analyzer/zh-sp-vsq" [15 :const :other]] [16 :any "no-axiom form-nth"] [17 :var "g"]]]] [18 :call "vs.analyzer/zh-sp-l4" [19 :call "vs.analyzer/zh-sp-u" [20 :const :other]] [21 :call "vs.analyzer/zh-sp-l3" [22 :call "vs.analyzer/zh-sym" [23 :const :other]] [24 :var "r"] [25 :call "vs.reader-host/keyword" [26 :const :other] [27 :const :other]]] [28 :var "inner"] [29 :var "r"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/sc-fold-ask" ["fq" "bv" "a" "g" "inner"] [1 :if [2 :any "no-axiom <"] [3 :var "inner"] [4 :let "r" [5 :call "vs.analyzer/zh-sp-u" [6 :any "str of other than a text and a raw number"]] [7 :call "vs.analyzer/zh-sp-l3" [8 :call "vs.analyzer/zh-sym" [9 :const :other]] [10 :call "vs.analyzer/make-vector" [11 :call "vs.analyzer/accumulator-2" [12 :var "r"] [13 :call "vs.analyzer/zh-sp-l3" [14 :call "vs.analyzer/zh-sp-vsq" [15 :const :other]] [16 :any "no-axiom form-nth"] [17 :var "g"]]]] [18 :call "vs.analyzer/zh-sp-l4" [19 :call "vs.analyzer/zh-sp-u" [20 :const :other]] [21 :call "vs.analyzer/zh-sp-l3" [22 :call "vs.analyzer/zh-sym" [23 :const :other]] [24 :var "r"] [25 :call "vs.reader-host/keyword" [26 :const :other] [27 :const :other]]] [28 :var "inner"] [29 :var "r"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

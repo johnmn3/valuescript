@@ -47,8 +47,8 @@ inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-walk
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t1] [:Counted t2] [:Counted t3] [:Counted t4] [:Join [:tuple] t6 [:tuple]] [:Join [:vec t7] [:tuple] t6] [:Join t3 t4 t5] [:Join t5 t3 t4] [:Seqable t0 t7] [:Seqable t1 :long] [:Seqable t2 :long] [:Seqable t7 t3]] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-gz-amb-bind!" ["ps0" "kept" "amb"] [1 :let "ambs" [2 :loop [["k" [3 :const 0]] ["m" [4 :any "no-axiom vs.core/rt-kvmap-own"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :any "no-axiom assoc"]] [10 :var "m"]]] [11 :any "op do"]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-gz-amb-bind!" ["ps0" "kept" "amb"] [1 :let "ambs" [2 :loop [["k" [3 :const 0]] ["m" [4 :op "map" []]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :any "no-axiom assoc"]] [10 :var "m"]]] [11 :let "_" [12 :loop [["k'1" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :let "_'1" [17 :let "p" [18 :any "dom nth"] [19 :let "ix" [20 :call "vs.analyzer/ty-out-ix" [21 :any "dom nth"]] [22 :if [23 :any "no-axiom some?"] [24 :let "o" [25 :call "vs.analyzer/ty-walk" [26 :any "dom nth"]] [27 :if [28 :call "vs.analyzer/ty-var?" [29 :var "o"]] [30 :call "vs.analyzer/ty-bind!" [31 :var "o"] [32 :call "vs.analyzer/ty-any" [33 :const :other]]] [34 :const nil]]] [35 :const nil]]]] [36 :recur [37 :any "no-axiom +"]]] [38 :const nil]]] [39 :call "vs.analyzer/ty-set-preds!" [40 :loop [["k'2" [41 :const 0]] ["a" [42 :op "vector" []]]] [43 :if [44 :any "no-axiom <"] [45 :recur [46 :any "no-axiom +"] [47 :if [48 :any "no-axiom nil?"] [49 :op "conj" ["any" "any"] [50 :var "a"] [51 :any "dom nth"]] [52 :var "a"]]] [53 :var "a"]]]]]]]
+cost none :any 6
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

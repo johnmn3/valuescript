@@ -1,0 +1,10 @@
+=
+count
+first
+nth
+vs.cost.infer/vec-type?
+vs.macros/and-core
+vs.macros/case-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

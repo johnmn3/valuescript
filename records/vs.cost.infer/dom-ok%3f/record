@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.infer/dom-ok?
+source src/vs/cost/infer.vs
+span sha256:c1040df2fd8d4298a654c271789500448f1e4f27e79d19ea95408023fa3b97a6 325
+module fn fn.wasm sha256:54aa33f3425b31c9ce80a4f40898263892046d8723477a13c075ef9d63c12e21 581 kind=1
+module clo-584c802d64069b65 clo-584c802d64069b65.wasm sha256:8410cd996041702b17a9b35bc5e2aa767147cff897ac63ff958f57398578a5e3 593 kind=1 cid=clo-584c802d64069b65 capc=2 argc=1
+leaf fn 0 "clo-584c802d64069b65"
+leaf fn 1 "vs.cost.infer/v-every?"
+leaf clo-584c802d64069b65 0 "nth"
+leaf clo-584c802d64069b65 1 "subs"
+leaf clo-584c802d64069b65 2 "vs.cost.infer/s-long"
+leaf clo-584c802d64069b65 3 "count"
+leaf clo-584c802d64069b65 4 "less-than"
+leaf clo-584c802d64069b65 5 "vs.cost.infer/kind-of"
+leaf clo-584c802d64069b65 6 "values-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t2] [:Get t0 [:any [:no-summary "second"]] t3] [:Get t3 [:key :dom] t4] [:Join [:tuple] t1 t5] [:Join t4 [:or :nil :string] :string] [:Seqable t2 :nil] [:Seqable t5 t6] [:Seqable t6 :string]] [:fn [[t0 [:or :nil t1] t2] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/dom-ok?" ["env" "cd" "xs"] [1 :call "vs.cost.infer/v-every?" [2 :fn []] [3 :if [4 :any "no-axiom nil?"] [5 :op "vector" []] [6 :var "cd"]]]]
+cost none :any 4
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

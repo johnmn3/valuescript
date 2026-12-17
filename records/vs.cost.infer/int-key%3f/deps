@@ -1,0 +1,13 @@
+<=
+=
+count
+first
+not=
+nth
+second
+vs.core/num-integer?
+vs.cost.infer/i32-lit?
+vs.macros/and-core
+vs.macros/compare-core
+vs.macros/defn-core
+vs.macros/or-core

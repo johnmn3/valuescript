@@ -54,8 +54,8 @@ leaf clo-a79053f934713081 6 "\x02:i32"
 inline vs.wasm.encode/typed-param-kw
 inline vs.wasm.encode/vt-byte
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] :keyword]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.wasm.encode/typed-bodies!" ["st" "dt" "arity" "positions" "efi" "tp"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.wasm.encode/typed-bodies!" ["st" "dt" "arity" "positions" "efi" "tp"] [1 :let "_" [2 :if [3 :any "no-axiom >"] [4 :let "nown" [5 :call "vs.compiler-utils/form-nth" [6 :var "tp"] [7 :const 0]] [8 :let "ts" [9 :call "vs.compiler-utils/form-nth" [10 :var "tp"] [11 :const 1]] [12 :let "raws" [13 :call "vs.compiler-utils/form-nth" [14 :var "tp"] [15 :const 2]] [16 :let "mb" [17 :call "vs.compiler-utils/form-nth" [18 :var "st"] [19 :const 0]] [20 :let "lbytes" [21 :call "vs.compiler-utils/form-range" [22 :call "vs.compiler-utils/form-count" [23 :var "dt"]] [24 :fn []]] [25 :let "_'1" [26 :loop [["k" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :let "_'2" [31 :let "sig" [32 :any "dom nth"] [33 :let "raw" [34 :if [35 :any "no-axiom <"] [36 :any "dom nth"] [37 :const 0]] [38 :let "_'3" [39 :if [40 :any "no-axiom ="] [41 :call "vs.jit-wasm/w5-emit-typed-instance" [42 :var "mb"] [43 :var "sig"] [44 :var "efi"]] [45 :call "vs.wasm.encode/typed-raw-body!" [46 :call "vs.compiler-utils/dsl-list5" [47 :var "mb"] [48 :call "vs.compiler-utils/form-concat" [49 :call "vs.compiler-utils/form-range" [50 :var "arity"] [51 :fn []]] [52 :var "dt"]] [53 :call "vs.compiler-utils/form-nth" [54 :var "st"] [55 :const 2]] [56 :call "vs.compiler-utils/form-nth" [57 :var "st"] [58 :const 3]] [59 :call "vs.compiler-utils/form-nth" [60 :var "st"] [61 :const 4]]] [62 :var "lbytes"] [63 :var "raw"] [64 :var "sig"]]] [65 :call "vs.jit-wasm/w5-typed-note!" [66 :call "vs.jit-wasm/w5-typed-def-qn"] [67 :var "k"] [68 :var "sig"] [69 :op "str" ["any" "raw"] [70 :const :other] [71 :var "k"]]]]]] [72 :recur [73 :any "no-axiom inc"]]] [74 :const nil]]] [75 :call "vs.jit.runtime-abi/typed-bodies-close" [76 :var "mb"] [77 :var "positions"] [78 :var "nown"] [79 :any "no-axiom count"]]]]]]]] [80 :const nil]] [81 :const :kw]]]
+cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

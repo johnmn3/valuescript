@@ -5,8 +5,8 @@ span sha256:dfb6c79bd57bcf4a0024c94e6c3ed11e495b9e82bac22ca1df9d4fc334e42171 31
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
 leaf value 0 "atom"
 type 1 [:atom [:tuple]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/esc-guard-heads" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -14,8 +14,8 @@ leaf fn 7 "vs.analyzer/__vs-internId"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/form-vec"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-do-node"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/vs-declare-lang" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "nsn" [4 :call "vs.analyzer-scope/nsc-name" [5 :var "ns"]] [6 :loop [["i" [7 :const 1]]] [8 :if [9 :any "no-axiom <"] [10 :let "s" [11 :any "no-axiom form-nth"] [12 :any "op do"]] [13 :call "vs.analyzer/make-do-node" [14 :call "vs.analyzer/form-vec" [15 :call "vs.analyzer/reader-accum-new"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/vs-declare-lang" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "nsn" [4 :call "vs.analyzer-scope/nsc-name" [5 :var "ns"]] [6 :loop [["i" [7 :const 1]]] [8 :if [9 :any "no-axiom <"] [10 :let "s" [11 :any "no-axiom form-nth"] [12 :let "_" [13 :if [14 :any "no-axiom reader-symbol?"] [15 :let "name" [16 :call "vs.analyzer/cljs-spelled" [17 :var "ns"] [18 :any "no-axiom reader-symbol-name"]] [19 :let "_'1" [20 :call "vs.analyzer/ns-add-def" [21 :var "ns"] [22 :var "name"]] [23 :call "vs.analyzer/__vs-internId" [24 :any "no-axiom str"]]]] [25 :const nil]] [26 :recur [27 :any "no-axiom +"]]]] [28 :call "vs.analyzer/make-do-node" [29 :call "vs.analyzer/form-vec" [30 :call "vs.analyzer/reader-accum-new"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

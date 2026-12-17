@@ -29,8 +29,8 @@ inline vs.macros/-leg-size
 inline vs.macros/-make-vector
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2] [[:Join t0 :string :string]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.macros/-leg-layout" ["qname" "names" "hints"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "names"]] [4 :loop [["i" [5 :const 0]] ["off" [6 :const 8]] ["sig" [7 :var "qname"]] ["aks" [8 :call "vs.macros/-acc0"]]] [9 :if [10 :any "no-axiom <"] [11 :let "c" [12 :call "vs.macros/-leg-code" [13 :var "hints"] [14 :var "i"]] [15 :let "o" [16 :call "vs.macros/-leg-align" [17 :var "off"] [18 :var "c"]] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom +"] [22 :any "no-axiom str"] [23 :call "vs.macros/-acc-push" [24 :var "aks"] [25 :any "no-axiom +"]]]]] [26 :call "vs.macros/-vec2" [27 :call "vs.macros/-kw" [28 :any "no-axiom str"]] [29 :call "vs.macros/-make-vector" [30 :var "aks"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.macros/-leg-layout" ["qname" "names" "hints"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "names"]] [4 :loop [["i" [5 :const 0]] ["off" [6 :const 8]] ["sig" [7 :var "qname"]] ["aks" [8 :call "vs.macros/-acc0"]]] [9 :if [10 :any "no-axiom <"] [11 :let "c" [12 :call "vs.macros/-leg-code" [13 :var "hints"] [14 :var "i"]] [15 :let "o" [16 :call "vs.macros/-leg-align" [17 :var "off"] [18 :var "c"]] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom +"] [22 :any "no-axiom str"] [23 :call "vs.macros/-acc-push" [24 :var "aks"] [25 :any "no-axiom +"]]]]] [26 :call "vs.macros/-vec2" [27 :call "vs.macros/-kw" [28 :any "str of other than a text and a raw number"]] [29 :call "vs.macros/-make-vector" [30 :var "aks"]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

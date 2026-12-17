@@ -66,8 +66,8 @@ leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--get--2
 inline vs.core/prog-h-fold-slice-key
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] [:any [:no-summary "vs.core/rt-seq-from"]] t2 [:fn [[] t3]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/prog-h-fold-slices" ["combinef" "slice-fn" "slices" "seed" "rerun"] [1 :let "unit" [2 :fn []] [3 :let "runner" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "unit"] [7 :fn []]] [8 :let "units" [9 :any "no-axiom vs.core/prog--thread-pmap-chunks--2"] [10 :loop [["i" [11 :const 0]] ["acc" [12 :var "seed"]]] [13 :if [14 :any "no-axiom <"] [15 :let "u" [16 :any "no-axiom vs.core/prog--nth--2"] [17 :let "code" [18 :any "no-axiom vs.core/prog--nth--2"] [19 :if [20 :any "no-axiom ="] [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :let "p" [26 :any "no-axiom vs.core/prog--nth--2"] [27 :if [28 :any "no-axiom vs.core/prog-h-reduced?"] [29 :any "no-axiom vs.core/rt-call2"] [30 :recur [31 :any "no-axiom +"] [32 :any "no-axiom vs.core/rt-call2"]]]]]]]] [33 :var "acc"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-fold-slices" ["combinef" "slice-fn" "slices" "seed" "rerun"] [1 :let "unit" [2 :fn []] [3 :let "runner" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "unit"] [7 :fn []]] [8 :let "units" [9 :any "no-axiom vs.core/prog--thread-pmap-chunks--2"] [10 :loop [["i" [11 :const 0]] ["acc" [12 :var "seed"]]] [13 :if [14 :any "no-axiom <"] [15 :let "u" [16 :any "no-axiom vs.core/prog--nth--2"] [17 :let "code" [18 :any "no-axiom vs.core/prog--nth--2"] [19 :if [20 :any "no-axiom ="] [21 :any "lcall"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :let "p" [26 :any "no-axiom vs.core/prog--nth--2"] [27 :if [28 :any "no-axiom vs.core/prog-h-reduced?"] [29 :any "no-axiom vs.core/rt-call2"] [30 :recur [31 :any "no-axiom +"] [32 :any "no-axiom vs.core/rt-call2"]]]]]]]] [33 :var "acc"]]]]]]]
 cost none :any 5
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -411,8 +411,23 @@ def find_func(names_path, target):
     functions": the template's functions are indices < nT and every linked def is nT or above; the re-point sends every
     template call of the name to the linked def, so the lower copy is unreachable). Taking the lowest index read the
     stub: inlined_hooks() skipped a member-replaced caller and read a new callee as absent (L06 round 3 report 3.2)."""
-    idxs = find_all_funcs(names_path, target)
+    idxs = [i for i in find_all_funcs(names_path, target) if i not in _TYPED_ENTRIES]
     return idxs[-1] if idxs else None
+
+
+# THE TYPED CALLS' instances (docs/type-system/U2-unboxing.md): a record's `typed <k> … fn$t<k>` entry is linked under
+# its definition's own name, after the definition, and answers two values, (i32 tag, payload); a definition's generic
+# entry answers one. Read as the live definition (the highest index), the instance turned the mesh hooks' rewire and
+# inlined_hooks() to it (MEASURED 2026-12-17, landing #20's pair 84d843e7bb4b9a9b: `vs.core/prog-h-vfuture-slot-poll`
+# at 10573, its `typed 0 any>long` instance at 10574, a bare `unreachable`; gate 16 read FAIL transform). find_func skips
+# them; note_typed_entries() fills the set from the module's function headers before any lookup.
+_TYPED_ENTRIES = set()
+
+
+def note_typed_entries(wat):
+    _TYPED_ENTRIES.clear()
+    for m in re.finditer(r'^  \(func \(;(\d+);\)[^\n]*?\(result (\w+) \w+', wat, re.M):
+        _TYPED_ENTRIES.add(int(m.group(1)))
 
 
 def func_end(wat_text, start):
@@ -1260,6 +1275,7 @@ def main():
                     '--no-debug-names', wasm_path, '-o', wat_path], check=True)
     with open(wat_path) as f:
         wat = f.read()
+    note_typed_entries(wat)
     spans = func_spans(wat)
 
     img, start_idx, mixed, excluded = image_globals(wat, spans, global_names_from_wasm(wasm_path))

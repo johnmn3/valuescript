@@ -1,0 +1,11 @@
+=
+count
+first
+nth
+second
+vs.cost.infer/doors
+vs.cost.infer/v-some
+vs.cost.infer/v-take
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

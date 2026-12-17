@@ -1,0 +1,9 @@
+<=
+=
+first
+nth
+second
+vs.core/num-integer?
+vs.macros/and-core
+vs.macros/compare-core
+vs.macros/defn-core

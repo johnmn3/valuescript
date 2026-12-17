@@ -10,8 +10,8 @@ leaf fn 3 "vs.jit-wasm/w5-emit-rung"
 inline vs.jit-wasm/w5-arr-vheld?
 inline vs.jit-wasm/w5-arr-vs
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:or :boolean :nil] :long] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-emit-arr-v" ["mb" "v" "env" "six" "et"] [1 :if [2 :call "vs.jit-wasm/w5-arr-vheld?" [3 :var "six"] [4 :var "et"]] [5 :call "vs.jit.wasm-builder/local-get" [6 :var "mb"] [7 :call "vs.jit-wasm/w5-arr-vs" [8 :var "mb"] [9 :var "et"]]] [10 :call "vs.jit-wasm/w5-emit-rung" [11 :var "mb"] [12 :var "v"] [13 :var "env"] [14 :var "et"]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

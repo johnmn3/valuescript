@@ -10,8 +10,8 @@ leaf fn 3 "Thread/sleep"
 leaf fn 4 "vs.core/rt-call1"
 leaf fn 5 "vs.core/rt-nil"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/task-sleep!" ["ms"] [1 :let "f" [2 :any "no-axiom vs.core/rt-var-find"] [3 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/task-sleep!" ["ms"] [1 :let "f" [2 :any "no-axiom vs.core/rt-var-find"] [3 :let "_" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :call "Thread/sleep" [7 :var "ms"]] [8 :any "no-axiom vs.core/rt-call1"]] [9 :any "no-axiom vs.core/rt-nil"]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

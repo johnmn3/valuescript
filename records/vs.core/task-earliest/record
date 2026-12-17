@@ -17,8 +17,8 @@ leaf fn 10 "less-than"
 inline vs.core/task-timers
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/task-earliest" [] [1 :let "ts" [2 :any "no-axiom vs.core/deref"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]] ["best" [7 :const -1]] ["bd" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :any "no-axiom vs.core/rt-seqat"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :any "no-axiom <"]] [18 :recur [19 :any "no-axiom +"] [20 :var "i"] [21 :var "d"]] [22 :recur [23 :any "no-axiom +"] [24 :var "best"] [25 :var "bd"]]]] [26 :var "best"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/task-earliest" [] [1 :let "ts" [2 :any "no-axiom vs.core/deref"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]] ["best" [7 :const -1]] ["bd" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :any "no-axiom vs.core/rt-seqat"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :const :true] [17 :any "no-axiom <"]] [18 :recur [19 :any "no-axiom +"] [20 :var "i"] [21 :var "d"]] [22 :recur [23 :any "no-axiom +"] [24 :var "best"] [25 :var "bd"]]]] [26 :var "best"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

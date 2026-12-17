@@ -1,0 +1,8 @@
+=
+count
+nth
+str
+vs.cost.infer/s-starts?
+vs.cost.infer/v-join
+vs.cost.infer/v-map
+vs.macros/defn-core

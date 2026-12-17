@@ -1,0 +1,16 @@
+=
+count
+first
+nth
+second
+vs.cost.infer/ctv
+vs.cost.infer/in?
+vs.cost.infer/kind-of
+vs.cost.infer/m-has?
+vs.cost.infer/num-ops
+vs.cost.infer/num-type?
+vs.macros/and-core
+vs.macros/case-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

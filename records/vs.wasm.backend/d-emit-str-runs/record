@@ -37,8 +37,8 @@ inline vs.wasm.backend/gap!
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]] [:any [:no-summary "vs.jit-wasm/ir-call-argc"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 typed 0 any,any,any,any,long,any>any fn$t0
 typed 1 any,any,any,any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.wasm.backend/d-emit-str-runs" ["cx" "node" "env" "noff" "argc" "w"] [1 :let "cat" [2 :call "vs.jit-wasm/wasm-intern-str" [3 :const :other]] [4 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.wasm.backend/d-emit-str-runs" ["cx" "node" "env" "noff" "argc" "w"] [1 :let "cat" [2 :call "vs.jit-wasm/wasm-intern-str" [3 :const :other]] [4 :let "_" [5 :if [6 :any "no-axiom <"] [7 :call "vs.wasm.backend/gap!" [8 :const :other]] [9 :const nil]] [10 :call "vs.compiler-utils/pair" [11 :loop [["i" [12 :const 0]] ["acc" [13 :const nil]]] [14 :if [15 :any "no-axiom <"] [16 :let "m" [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom -"] [20 :var "w"]] [21 :let "run" [22 :call "vs.wasm.backend/dcall-form" [23 :var "cx"] [24 :call "vs.compiler-utils/form-range" [25 :var "m"] [26 :fn []]] [27 :var "noff"] [28 :call "vs.jit-wasm/w5-str-run-fi" [29 :var "w"] [30 :var "m"]]] [31 :recur [32 :any "no-axiom +"] [33 :if [34 :any "no-axiom nil?"] [35 :var "run"] [36 :call "vs.wasm.backend/dcall-form" [37 :var "cx"] [38 :call "vs.compiler-utils/dsl-list2" [39 :var "acc"] [40 :var "run"]] [41 :var "cat"] [42 :call "vs.jit-wasm/w5-str-run-fi" [43 :var "w"] [44 :const 2]]]]]]] [45 :var "acc"]]] [46 :any "op var"]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

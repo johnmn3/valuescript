@@ -31,8 +31,8 @@ leaf fn 24 "vs."
 leaf fn 25 "vs.analyzer/cljs-lowering?"
 inline vs.analyzer/java-lowering?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/java-core-name" ["ns" "nm"] [1 :let "t" [2 :if [3 :any "no-axiom ="] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :if [12 :any "no-axiom ="] [13 :const :other] [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :if [18 :any "no-axiom ="] [19 :const :other] [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :if [24 :any "no-axiom ="] [25 :const :other] [26 :if [27 :any "no-axiom ="] [28 :if [29 :call "vs.analyzer-scope/nsc-defs-has?" [30 :var "ns"] [31 :const :other]] [32 :const :other] [33 :const nil]] [34 :if [35 :any "no-axiom ="] [36 :if [37 :call "vs.analyzer-scope/nsc-defs-has?" [38 :var "ns"] [39 :const :other]] [40 :const :other] [41 :const nil]] [42 :const nil]]]]]]]]]]] [43 :if [44 :let "and__0" [45 :var "t"] [46 :if [47 :var "and__0"] [48 :let "and__1" [49 :call "vs.analyzer/java-lowering?" [50 :var "ns"]] [51 :if [52 :var "and__1"] [53 :any "no-axiom not"] [54 :var "and__1"]]] [55 :var "and__0"]]] [56 :var "t"] [57 :const nil]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

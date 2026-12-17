@@ -5,8 +5,8 @@ span sha256:01053a28a3571e89c09a265ba56acca7c6fb39a8b180f4186dd61fe04f98dc7e 209
 module fn fn.wasm sha256:ac311f422edba65d71be915c48a3537eb8aa20c9694360f6fe60be5491d01425 357 kind=1
 leaf fn 0 "vs.core/__vs-eveListRawArr"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/__vs-eveListRawArr"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/vs-list" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

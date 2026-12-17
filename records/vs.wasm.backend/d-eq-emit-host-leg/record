@@ -15,8 +15,8 @@ leaf fn 8 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-eq-test-name-off"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-eq-emit-host-leg" ["cx" "node" "env" "name-off" "raw?"] [1 :let "c" [2 :call "vs.wasm.backend/dcall-form" [3 :var "cx"] [4 :call "vs.compiler-utils/dsl-list2" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :const 0]] [10 :var "env"]] [11 :call "vs.wasm.backend/d-host-operand" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "node"] [15 :const 1]] [16 :var "env"]]] [17 :var "name-off"] [18 :call "vs.jit-wasm/wu-fi-d2"]] [19 :if [20 :var "raw?"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :var "c"]] [26 :const -2004318072]] [27 :var "c"]]]]
 cost none :callee 7
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

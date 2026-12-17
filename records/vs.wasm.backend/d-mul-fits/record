@@ -15,8 +15,8 @@ leaf fn 8 "values-equal"
 leaf fn 9 "vs.jit-wasm/w5-mul-window"
 inline vs.wasm.backend/d-pow2
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 t1 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-mul-fits" ["s0" "s1" "ks" "kv"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.compiler-utils/dsl-list2" [4 :any "op quote"] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.compiler-utils/dsl-list3" [10 :any "op quote"] [11 :var "s0"] [12 :call "vs.wasm.backend/d-pow2" [13 :const 31]]] [14 :call "vs.compiler-utils/dsl-list3" [15 :any "op quote"] [16 :var "s1"] [17 :call "vs.wasm.backend/d-pow2" [18 :const 31]]]] [19 :const 32]]] [20 :if [21 :any "no-axiom ="] [22 :const 1] [23 :let "k" [24 :call "vs.jit-wasm/w5-mul-window" [25 :var "kv"]] [26 :call "vs.compiler-utils/dsl-list2" [27 :any "op quote"] [28 :call "vs.compiler-utils/dsl-list3" [29 :any "op quote"] [30 :call "vs.compiler-utils/dsl-list3" [31 :any "op quote"] [32 :if [33 :any "no-axiom ="] [34 :var "s0"] [35 :var "s1"]] [36 :call "vs.wasm.backend/d-pow2" [37 :var "k"]]] [38 :any "no-axiom +"]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

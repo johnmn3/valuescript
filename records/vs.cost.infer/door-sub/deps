@@ -1,0 +1,9 @@
+=
+first
+nth
+second
+vs.cost.infer/v-map
+vs.cost.infer/v-some
+vs.macros/case-core
+vs.macros/defn-core
+vs.macros/when-core

@@ -14,8 +14,8 @@ inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1 :long] :keyword]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit.wasm-builder/type-section-one" ["mb" "param-types" "result-type"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/type-section-one" ["mb" "param-types" "result-type"] [1 :let "_" [2 :let "pc" [3 :any "no-axiom count"] [4 :let "size" [5 :any "no-axiom +"] [6 :let "_'1" [7 :call "vs.jit.wasm-builder/wasm-buffer-byte" [8 :var "mb"] [9 :const 1]] [10 :let "_'2" [11 :call "vs.jit.wasm-builder/wasm-buffer-byte" [12 :var "mb"] [13 :var "size"]] [14 :let "_'3" [15 :call "vs.jit.wasm-builder/wasm-buffer-byte" [16 :var "mb"] [17 :const 1]] [18 :let "_'4" [19 :call "vs.jit.wasm-builder/wasm-buffer-byte" [20 :var "mb"] [21 :const 96]] [22 :let "_'5" [23 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [24 :var "mb"] [25 :var "pc"]] [26 :let "_'6" [27 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [28 :var "mb"] [29 :var "param-types"]] [30 :let "_'7" [31 :call "vs.jit.wasm-builder/wasm-buffer-byte" [32 :var "mb"] [33 :const 1]] [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :var "result-type"]]]]]]]]]]] [37 :const :kw]]]
+cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

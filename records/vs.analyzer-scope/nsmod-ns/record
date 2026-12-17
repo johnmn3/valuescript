@@ -4,8 +4,8 @@ source src/vs/analyzer_scope.vs
 span sha256:0daf680abe6b5c778c9f392320a09e9bbefa31386065c60c9d8bb0e8ac5d76bf 43
 module fn fn.wasm sha256:a7d63c29ca3625ee8e8aeca79f68c290700686044e4ac9c791bbe339f76f6370 391 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer-scope/nsmod-ns" ["m"] [1 :call "vs.analyzer-scope/frame-slot-string" [2 :var "m"] [3 :const 1]]]
 cost none :callee 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

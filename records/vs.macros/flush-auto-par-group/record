@@ -20,8 +20,8 @@ inline vs.macros/-group-par-prefix
 inline vs.macros/-split-merge-head?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/flush-auto-par-group" ["result" "grp"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "grp"]] [4 :if [5 :call "vs.macros/-val-eq" [6 :var "n"] [7 :const 0]] [8 :var "result"] [9 :let "p" [10 :call "vs.macros/-group-par-prefix" [11 :var "grp"]] [12 :if [13 :call "vs.macros/-val-eq" [14 :var "p"] [15 :var "n"]] [16 :call "vs.macros/flush-par-xfs" [17 :var "result"] [18 :var "grp"]] [19 :if [20 :call "vs.macros/-split-merge-head?" [21 :call "vs.macros/-step-head-name" [22 :call "vs.macros/-fnth" [23 :var "grp"] [24 :var "p"]]]] [25 :call "vs.macros/flush-split-merge" [26 :var "result"] [27 :call "vs.macros/-prefix-of" [28 :var "grp"] [29 :var "p"]] [30 :call "vs.macros/-fnth" [31 :var "grp"] [32 :var "p"]] [33 :call "vs.macros/-tail-of" [34 :var "grp"] [35 :any "no-axiom +"]]] [36 :call "vs.macros/flush-xfs" [37 :var "result"] [38 :var "grp"]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

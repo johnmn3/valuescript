@@ -19,8 +19,8 @@ leaf fn 12 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-locals0
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/f1-walk-top" ["form" "ns"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/f1-walk-top" ["form" "ns"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :let "top" [6 :call "vs.analyzer/f1-top-name" [7 :var "form"]] [8 :let "w" [9 :call "vs.analyzer/f1-walk" [10 :var "form"] [11 :call "vs.analyzer/f1-locals0"] [12 :var "ns"] [13 :var "top"]] [14 :let "w2" [15 :if [16 :any "no-axiom nil?"] [17 :var "form"] [18 :var "w"]] [19 :let "hs" [20 :any "dom deref"] [21 :let "_'2" [22 :any "dom reset!"] [23 :if [24 :any "no-axiom nil?"] [25 :var "w2"] [26 :call "vs.analyzer/make-list" [27 :call "vs.analyzer/reader-accum-push" [28 :call "vs.analyzer/f1-acc-from" [29 :var "hs"] [30 :const 0] [31 :any "no-axiom form-count"]] [32 :var "w2"]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -24,8 +24,8 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.macros/with-out-str-core" ["body"] [1 :call "vs.macros/-list2" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :if [5 :call "vs.macros/-val-eq" [6 :call "vs.form-runtime/formCount" [7 :var "body"]] [8 :const 0]] [9 :call "vs.macros/-list2" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :call "vs.macros/-vec0"]] [13 :call "vs.macros/-list3" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-vec0"] [17 :call "vs.macros/-list3" [18 :call "vs.macros/-sym" [19 :const :other]] [20 :call "vs.macros/one-or-do" [21 :var "body"]] [22 :call "vs.macros/-list2" [23 :call "vs.macros/-sym" [24 :const :other]] [25 :const :other]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.macros/with-out-str-core" ["body"] [1 :call "vs.macros/-list2" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :if [5 :call "vs.macros/-val-eq" [6 :call "vs.form-runtime/formCount" [7 :var "body"]] [8 :const 0]] [9 :call "vs.macros/-list2" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :call "vs.macros/-vec0"]] [13 :call "vs.macros/-list3" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-vec0"] [17 :call "vs.macros/-list3" [18 :call "vs.macros/-sym" [19 :const :other]] [20 :call "vs.macros/one-or-do" [21 :var "body"]] [22 :call "vs.macros/-list2" [23 :call "vs.macros/-sym" [24 :const :other]] [25 :const :false]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

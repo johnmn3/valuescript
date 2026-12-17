@@ -32,8 +32,8 @@ inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8
 inline vs.wasm.encode/strv
 type 1 [:all [t0 t1] [[:Seqable t0 [:or :nil t1]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.wasm.encode/encode-body" ["spec"] [1 :let "mb" [2 :call "vs.jit.wasm-builder/wasm-buf-new"] [3 :let "_" [4 :call "vs.wasm.encode/od-ensure-bytes!"] [5 :let "r" [6 :call "vs.wasm.encode/write-kernel-fn-mx!" [7 :var "mb"] [8 :any "no-axiom nth"] [9 :any "no-axiom nth"] [10 :any "no-axiom nth"] [11 :any "no-axiom nth"] [12 :any "no-axiom nth"]] [13 :let "_'1" [14 :if [15 :any "no-axiom not"] [16 :any "op throw"] [17 :const nil]] [18 :let "n" [19 :call "vs.jit.wasm-builder/wasm-buffer-length" [20 :var "mb"]] [21 :let "buf" [22 :call "vs.wasm.encode/od-leaf" [23 :var "n"]] [24 :any "op do"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.wasm.encode/encode-body" ["spec"] [1 :let "mb" [2 :call "vs.jit.wasm-builder/wasm-buf-new"] [3 :let "_" [4 :call "vs.wasm.encode/od-ensure-bytes!"] [5 :let "r" [6 :call "vs.wasm.encode/write-kernel-fn-mx!" [7 :var "mb"] [8 :any "dom nth"] [9 :any "dom nth"] [10 :any "dom nth"] [11 :any "dom nth"] [12 :any "dom nth"]] [13 :let "_'1" [14 :if [15 :any "no-axiom not"] [16 :any "op throw"] [17 :const nil]] [18 :let "n" [19 :call "vs.jit.wasm-builder/wasm-buffer-length" [20 :var "mb"]] [21 :let "buf" [22 :call "vs.wasm.encode/od-leaf" [23 :var "n"]] [24 :let "_'2" [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom <"] [29 :let "_'3" [30 :call "vs.wasm.encode/od-put8" [31 :var "buf"] [32 :var "i"] [33 :call "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at" [34 :var "mb"] [35 :var "i"]]] [36 :recur [37 :any "no-axiom inc"]]] [38 :const nil]]] [39 :var "buf"]]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

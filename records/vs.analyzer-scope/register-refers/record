@@ -12,8 +12,8 @@ leaf fn 5 "vs.analyzer-scope/sc-throw!"
 leaf fn 6 "/"
 leaf fn 7 "vs.analyzer-scope/nsc-add-refer!"
 type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer-scope/register-refers" ["ctx" "ns" "refers"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "refers"]]] [7 :let "tgt" [8 :call "vs.analyzer-scope/nsc-registered" [9 :var "ns"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :any "op do"] [15 :const nil]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer-scope/register-refers" ["ctx" "ns" "refers"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "refers"]]] [7 :let "tgt" [8 :call "vs.analyzer-scope/nsc-registered" [9 :var "ns"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "_" [15 :let "r" [16 :call "vs.analyzer-scope/frame-slot-string" [17 :var "refers"] [18 :var "k"]] [19 :let "_'1" [20 :if [21 :let "and__0" [22 :any "no-axiom not"] [23 :if [24 :var "and__0"] [25 :call "vs.analyzer-scope/nsc-private?" [26 :var "tgt"] [27 :var "r"]] [28 :var "and__0"]]] [29 :call "vs.analyzer-scope/sc-throw!" [30 :any "str of other than a text and a raw number"]] [31 :const nil]] [32 :call "vs.analyzer-scope/nsc-add-refer!" [33 :var "ctx"] [34 :var "r"] [35 :any "no-axiom str"]]]] [36 :recur [37 :any "no-axiom +"]]] [38 :const nil]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

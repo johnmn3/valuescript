@@ -5,8 +5,8 @@ span sha256:85d8436d70777963e2c0be2f498e38306cfb7d73f6349228534bbe3f75641e1a 223
 module fn fn.wasm sha256:d67f856d19532b7e183ff2b9f31db162364aafa3c00a335aa351d6427fb8abdd 686 kind=1
 leaf fn 0 "vs.jit-wasm/w5-why-impure"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Join :nil t4 t5] [:Join :nil t6 t7] [:Join :nil t8 t9] [:Join :nil t9 [:or :nil t10]] [:Join :string t11 t6] [:Join [:or :nil t10] t10 t13] [:Join [:or :nil t10] t2 t4] [:Join [:or :nil t2] :string t11] [:Join [:or :nil t2] t16 t19] [:Join [:or :nil t2] t19 t18] [:Join t10 :nil [:or :nil t2]] [:Join t13 t10 t14] [:Join t13 t14 t17] [:Join t17 t18 t8] [:Join t5 :string t12] [:Join t5 t12 t15] [:Join t7 t15 t16] [:Seqable [:or :nil t1] t20]] [:fn [[[:fn [[:long] [:or :nil t0]]] [:any [:no-summary "vs.jit-wasm/frame-count"]] [:or :nil t1]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/w5-why-impure-n" ["nodes-of" "n" "env"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "r" [6 :call "vs.jit-wasm/w5-why-impure" [7 :any "op call"] [8 :var "env"]] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom inc"]] [13 :var "r"]]] [14 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-why-impure-n" ["nodes-of" "n" "env"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "r" [6 :call "vs.jit-wasm/w5-why-impure" [7 :any "lcall"] [8 :var "env"]] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom inc"]] [13 :var "r"]]] [14 :const nil]]]]
 cost none :any 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -55,8 +55,8 @@ inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-take
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] [:named {:lz [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] [:any :ambiguous] [:tuple :string [:tuple [:vec :string] [:or :nil :string] :string]]]}]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-fn-cs-one" ["name" "n" "proto" "ars"] [1 :let "a" [2 :any "no-axiom nth"] [3 :let "ps" [4 :call "vs.analyzer/ty-kids" [5 :any "op interop-prop"]] [6 :let "va" [7 :if [8 :any "op interop-prop"] [9 :const :other] [10 :const :other]] [11 :let "nfix" [12 :if [13 :var "va"] [14 :any "no-axiom -"] [15 :any "no-axiom count"]] [16 :let "mono" [17 :any "vector-items"] [18 :let "fty" [19 :any "vector-items"] [20 :let "cx" [21 :any "no-axiom vs.core/rt-kvmap-own"] [22 :let "ak" [23 :if [24 :var "va"] [25 :const -1] [26 :var "nfix"]] [27 :any "op do"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-fn-cs-one" ["name" "n" "proto" "ars"] [1 :let "a" [2 :any "dom nth"] [3 :let "ps" [4 :call "vs.analyzer/ty-kids" [5 :any "op interop-prop"]] [6 :let "va" [7 :if [8 :any "op interop-prop"] [9 :const :true] [10 :const :false]] [11 :let "nfix" [12 :if [13 :var "va"] [14 :any "no-axiom -"] [15 :any "no-axiom count"]] [16 :let "mono" [17 :any "vector-items"] [18 :let "fty" [19 :op "vector" ["any" "any"] [20 :const :other] [21 :var "mono"]] [22 :let "cx" [23 :any "map-items"] [24 :let "ak" [25 :if [26 :var "va"] [27 :const -1] [28 :var "nfix"]] [29 :let "_" [30 :call "vs.analyzer/ty-set-preds!" [31 :op "vector" []]] [32 :let "sl" [33 :call "vs.analyzer/ty-gen-arity-mono" [34 :var "cx"] [35 :var "a"] [36 :var "mono"]] [37 :let "_'1" [38 :call "vs.analyzer/ty-solve-plain!"] [39 :let "st" [40 :any "dom deref"] [41 :let "_'2" [42 :any "dom reset!"] [43 :any "op map"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

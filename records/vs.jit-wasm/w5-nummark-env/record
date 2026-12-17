@@ -12,8 +12,8 @@ inline vs.jit-wasm/w5-nummark
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t1 t5] [:Conj [:or :nil t0] t5 t6] [:Counted [:or :nil t4]] [:Seqable [:or :nil t4] t7]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.jit-wasm/w5-nummark-env" ["env" "slot" "mt" "init" "e"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom ="] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom ="]]] [9 :if [10 :var "and__0"] [11 :call "vs.jit-wasm/w5-num-node?" [12 :var "init"] [13 :var "e"]] [14 :var "and__0"]]] [15 :call "vs.jit-wasm/w5-env-put" [16 :var "env"] [17 :call "vs.jit-wasm/w5-nummark" [18 :var "slot"]] [19 :const 1]] [20 :var "env"]]]
 cost none :any 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

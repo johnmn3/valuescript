@@ -15,8 +15,8 @@ leaf fn 8 "vs.wasm.encode/ftype"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fall-through-type
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join :keyword t2 t3] [:Join :nil [:or :nil t2] t4] [:Join :nil t4 t1] [:Join [:or :nil :string] t1 t7] [:Join [:or :nil t2] t6 t8] [:Join t2 :nil t5] [:Join t2 [:or :nil t2] [:or :nil t2]] [:Join t2 t5 t6]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] :long [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-conj"]]] t1]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.wasm.encode/do!" ["st" "form" "start" "hint" "labels"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.wasm.encode/do!" ["st" "form" "start" "hint" "labels"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :let "_" [5 :loop [["i" [6 :var "start"]]] [7 :if [8 :any "no-axiom <"] [9 :let "f" [10 :call "vs.compiler-utils/form-nth" [11 :var "form"] [12 :var "i"]] [13 :let "_'1" [14 :call "vs.wasm.encode/enc!" [15 :var "st"] [16 :var "f"] [17 :var "hint"] [18 :var "labels"]] [19 :let "_'2" [20 :if [21 :let "and__0" [22 :any "no-axiom <"] [23 :if [24 :var "and__0"] [25 :any "no-axiom not"] [26 :var "and__0"]]] [27 :call "vs.wasm.encode/b!" [28 :var "st"] [29 :const 26]] [30 :const nil]] [31 :recur [32 :any "no-axiom inc"]]]]] [33 :const nil]]] [34 :call "vs.wasm.encode/fall-through-type" [35 :var "st"] [36 :var "form"] [37 :var "start"] [38 :var "hint"] [39 :const :kw]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

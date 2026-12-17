@@ -6,7 +6,9 @@ get
 nil?
 not=
 reduce
+some?
 vs.core/rt-kvmap-own
+vs.cost.infer/arms
 vs.cost.infer/callee
 vs.cost.infer/capped
 vs.cost.infer/in?
@@ -16,6 +18,7 @@ vs.cost.infer/lf-max
 vs.cost.infer/m-has?
 vs.cost.infer/q
 vs.cost.infer/sized
+vs.cost.infer/v-every?
 vs.cost.infer/v-from
 vs.cost.infer/v-map
 vs.cost.infer/zero

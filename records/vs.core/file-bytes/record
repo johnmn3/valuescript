@@ -34,8 +34,8 @@ inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:fn [[:nil] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/file-bytes" ["path"] [1 :let "p" [2 :any "no-axiom vs.core/prog--str--1"] [3 :let "r" [4 :call "wasi/path-read" [5 :var "p"]] [6 :if [7 :any "no-axiom vs.core/rt-num?"] [8 :any "op throw"] [9 :let "n" [10 :any "no-axiom vs.core/rt-strlen"] [11 :let "b" [12 :any "no-axiom vs.core/rt-blob-off"] [13 :let "o" [14 :any "no-axiom vs.core/rt-acc-sized"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :any "op do"] [20 :any "no-axiom vs.core/rt-arr-kind!"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/file-bytes" ["path"] [1 :let "p" [2 :any "no-axiom vs.core/prog--str--1"] [3 :let "r" [4 :call "wasi/path-read" [5 :var "p"]] [6 :if [7 :any "no-axiom vs.core/rt-num?"] [8 :any "op throw"] [9 :let "n" [10 :any "no-axiom vs.core/rt-strlen"] [11 :let "b" [12 :any "no-axiom vs.core/rt-blob-off"] [13 :let "o" [14 :any "no-axiom vs.core/rt-acc-sized"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "_" [20 :any "no-axiom vs.core/rt-accpush"] [21 :recur [22 :any "no-axiom +"]]] [23 :any "no-axiom vs.core/rt-arr-kind!"]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

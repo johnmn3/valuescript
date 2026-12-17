@@ -40,8 +40,8 @@ inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-top-entry
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any :ambiguous] :boolean] [:tuple :nil :long :boolean :long [:vec :none] :long [:vec :long] :string [:or :nil [:tuple]]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/eo-form-entry" ["form" "ns" "env" "free?"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/eo-form-entry" ["form" "ns" "env" "free?"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "dom reset!"] [5 :let "_'2" [6 :any "dom reset!"] [7 :let "_'3" [8 :any "dom reset!"] [9 :let "_'4" [10 :any "dom reset!"] [11 :let "res" [12 :if [13 :call "vs.analyzer/eo-fn-lit?" [14 :var "form"] [15 :var "env"]] [16 :let "_'5" [17 :any "no-axiom vs.core/rt-drop-own"] [18 :call "vs.analyzer/eo-inline-fn" [19 :var "form"] [20 :const nil] [21 :const nil] [22 :var "env"]]] [23 :call "vs.analyzer/eo-walk" [24 :var "form"] [25 :var "env"]]] [26 :let "_'6" [27 :call "vs.analyzer/eo-fate!" [28 :var "res"] [29 :const 1]] [30 :let "_'7" [31 :call "vs.analyzer/eo-settle!"] [32 :let "_'8" [33 :any "dom reset!"] [34 :if [35 :any "no-axiom <"] [36 :call "vs.analyzer/eo-top-entry" [37 :const nil] [38 :const 0] [39 :const :false]] [40 :let "lab" [41 :any "dom deref"] [42 :let "cs" [43 :any "dom deref"] [44 :let "cells" [45 :loop [["k" [46 :const 0]] ["out" [47 :op "vector" []]]] [48 :if [49 :any "no-axiom <"] [50 :let "c" [51 :any "dom nth"] [52 :recur [53 :any "no-axiom +"] [54 :if [55 :if [56 :any "no-axiom string-starts-with?"] [57 :call "vs.analyzer/eo-has?" [58 :var "lab"] [59 :const 128]] [60 :call "vs.analyzer/eo-has?" [61 :var "lab"] [62 :const 256]]] [63 :var "out"] [64 :op "conj" ["any" "any"] [65 :var "out"] [66 :var "c"]]]]] [67 :var "out"]]] [68 :any "vector-items"]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

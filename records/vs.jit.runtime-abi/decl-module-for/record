@@ -25,8 +25,8 @@ inline vs.jit.runtime-abi/def-functypes
 inline vs.jit.runtime-abi/def-name-bytes
 inline vs.jit.runtime-abi/def-store-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit.runtime-abi/decl-module-for" ["mb" "node"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.runtime-abi/decl-module-for" ["mb" "node"] [1 :let "_" [2 :call "vs.jit.wasm-builder/header" [3 :var "mb"]] [4 :let "_'1" [5 :call "vs.jit.wasm-builder/type-section-many" [6 :var "mb"] [7 :call "vs.jit.runtime-abi/def-functypes"]] [8 :let "_'2" [9 :let "ipos" [10 :call "vs.jit.wasm-builder/import-section-begin" [11 :var "mb"] [12 :const 1]] [13 :let "_'3" [14 :call "vs.jit.wasm-builder/import-func" [15 :var "mb"] [16 :call "vs.jit.runtime-abi/def-name-bytes"] [17 :call "vs.jit.runtime-abi/def-store-bytes"] [18 :const 1]] [19 :call "vs.jit.wasm-builder/import-section-end" [20 :var "mb"] [21 :var "ipos"]]]] [22 :let "_'4" [23 :call "vs.jit.wasm-builder/func-section-one" [24 :var "mb"]] [25 :let "_'5" [26 :call "vs.jit.wasm-builder/export-func-at" [27 :var "mb"] [28 :const 1]] [29 :let "_'6" [30 :call "vs.jit-wasm/set-def-store-funcidx" [31 :var "mb"] [32 :const 0]] [33 :let "_'7" [34 :let "positions" [35 :call "vs.jit.wasm-builder/code-begin" [36 :var "mb"] [37 :const 0]] [38 :let "n" [39 :call "vs.jit-wasm/forms-count" [40 :var "node"]] [41 :let "_'8" [42 :loop [["i" [43 :const 0]]] [44 :if [45 :any "no-axiom <"] [46 :let "_'9" [47 :call "vs.jit.wasm-builder/i32-const" [48 :var "mb"] [49 :call "vs.jit-wasm/def-name-id" [50 :call "vs.jit-wasm/forms-nth" [51 :var "node"] [52 :var "i"]]]] [53 :let "_'10" [54 :call "vs.jit.wasm-builder/i32-const" [55 :var "mb"] [56 :const 0]] [57 :let "_'11" [58 :call "vs.jit.wasm-builder/wasm-buffer-call" [59 :var "mb"] [60 :const 0]] [61 :let "_'12" [62 :if [63 :any "no-axiom <"] [64 :call "vs.jit.wasm-builder/wasm-buffer-drop" [65 :var "mb"]] [66 :const nil]] [67 :recur [68 :any "no-axiom inc"]]]]]] [69 :const nil]]] [70 :call "vs.jit.wasm-builder/code-end" [71 :var "mb"] [72 :var "positions"]]]]] [73 :const :kw]]]]]]]]]
+cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.cost.infer/zh-door
+source src/vs/cost/infer.vs
+span sha256:9bc2bff7e1f86e4c1feeaf116e5b6487417552595fd2c291e725ead03643f232 1020
+module fn fn.wasm sha256:2a9c05d6f222c38994f43f764853e266d77b50ab33e01a89faf3c205b07a397e 2009 kind=1
+leaf fn 0 "second"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "first"
+leaf fn 4 "nth"
+leaf fn 5 "\x02:call"
+leaf fn 6 "less-than"
+leaf fn 7 "\x02:local"
+leaf fn 8 "get"
+leaf fn 9 "\x02:zh"
+leaf fn 10 "some?"
+leaf fn 11 "\x02:if"
+leaf fn 12 "vs.core/rt-same?"
+leaf fn 13 "vs.core/rt-conj-door"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/rt-assoc-door"
+leaf fn 17 "assoc!"
+inline vs.cost.infer/zh-local?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:any [:no-summary "second"]] t2] [:Get t2 [:key :zh] t3] [:Seqable t1 t4] [:Seqable t4 t5]] [:fn [[t0 t1] [:or :nil [:tuple :keyword :string [:any [:no-summary "second"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/zh-door" ["env" "n"] [1 :let "bs" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom ="] [5 :let "init" [6 :any "dom nth"] [7 :let "body" [8 :any "dom nth"] [9 :let "as" [10 :if [11 :any "no-axiom ="] [12 :any "dom nth"] [13 :op "vector" []]] [14 :if [15 :let "and__0" [16 :any "no-axiom ="] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom <"] [21 :if [22 :var "and__1"] [23 :let "and__2" [24 :call "vs.cost.infer/zh-local?" [25 :var "env"] [26 :any "no-axiom first"]] [27 :if [28 :var "and__2"] [29 :let "and__3" [30 :any "no-axiom ="] [31 :if [32 :var "and__3"] [33 :let "and__4" [34 :any "no-axiom ="] [35 :if [36 :var "and__4"] [37 :any "no-axiom ="] [38 :var "and__4"]]] [39 :var "and__3"]]] [40 :var "and__2"]]] [41 :var "and__1"]]] [42 :var "and__0"]]] [43 :if [44 :let "and__0'1" [45 :any "no-axiom ="] [46 :if [47 :var "and__0'1"] [48 :any "no-axiom ="] [49 :var "and__0'1"]]] [50 :op "vector" ["any" "any" "any"] [51 :const :kw] [52 :const :other] [53 :var "as"]] [54 :if [55 :let "and__0'2" [56 :any "no-axiom ="] [57 :if [58 :var "and__0'2"] [59 :any "no-axiom ="] [60 :var "and__0'2"]]] [61 :op "vector" ["any" "any" "any"] [62 :const :kw] [63 :const :other] [64 :var "as"]] [65 :const nil]]] [66 :const nil]]]]] [67 :const nil]]]]
+cost none :any 2
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

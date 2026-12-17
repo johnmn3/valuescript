@@ -631,6 +631,13 @@
     (str "Syntax error compiling: malformed " what " form")
     (str "Syntax error compiling: Unable to resolve symbol: " what " in this context")))
 
+(defn- own-data?
+  "whether a failure's ex-data is its own, printed with it and kept as a compile failure's cause: not the analyzer's
+   compile error (its data {:type :reader-exception}, its message alone) nor the REPL's resolution, arity and output marks"
+  [stage data]
+  (and (map? data) (seq data) (not (:vs.repl/unresolved data)) (not (:vs.repl/arity data))
+       (not (:vs.repl/output-limit data)) (not (and (= stage :analyze) (= data {:type :reader-exception})))))
+
 (defn- err-text
   "the printed form of a caught failure: a trip (a name) or a thrown value"
   [stage r]
@@ -652,9 +659,7 @@
              ;; {:type :reader-exception} and no position) is Clojure's CompilerException cause, its message alone —
              ;; MEASURED before (Branch A's at-form refusal): (eval 'undefined-xyz)'s cause read "Unable to resolve
              ;; symbol: undefined-xyz in this context\n{:type :reader-exception}" (pkt_c2_eval_repl_test)
-             (if (and (map? data) (seq data) (not (:vs.repl/unresolved data)) (not (:vs.repl/arity data))
-                      (not (:vs.repl/output-limit data))
-                      (not (and (= stage :analyze) (= data {:type :reader-exception}))))
+             (if (own-data? stage data)
                (str "\n" (printed data))
                "")
              tr))))))
@@ -928,20 +933,25 @@
         (if (and m (not (empty? m))) (str "^" (form-text m) " " t) t)))))
 
 (defn- compiler-exception
-  "Clojure's CompilerException for an analysis failure: the REPL's text its message, the failure itself (that text
-   without the phase) its cause"
-  [msg]
+  "Clojure's CompilerException for an analysis failure r: the REPL's text its message; its cause the value thrown when
+   that carries data of its own (own-data?: a macro's or a claim's ex-info, as Clojure's Compiler keeps the exception it
+   wraps), else the failure's text without the phase. MEASURED before (2026-12-16, pair pmt4 8f583ced2c4e2f53): a
+   `^:no-alloc` defn refused in an eval read its {:vs.cost/refused …} in the message alone, (ex-data (ex-cause e)) nil"
+  [msg r]
   (let [p "Syntax error compiling: "
-        cause (if (str/starts-with? msg p) (subs msg (count p)) msg)]
+        v (if (vs.core/rt-thrown? r) (vs.core/rt-thrown-value r) nil)
+        cause (if (and (some? v) (own-data? :analyze (ex-data v)))
+                v
+                (vs.core/prog-h-throwable "java.lang.RuntimeException" (if (str/starts-with? msg p) (subs msg (count p)) msg)))]
     (-> (vs.core/prog-h-throwable "clojure.lang.Compiler$CompilerException" msg)
         (assoc :data {:clojure.error/phase :compile-syntax-check})
-        (assoc :cause (vs.core/prog-h-throwable "java.lang.RuntimeException" cause)))))
+        (assoc :cause cause))))
 
 (defn- raise!
   "a caught failure, raised again in the program that asked"
   [stage r]
   (cond
-    (= stage :analyze) (throw (compiler-exception (err-text :analyze r)))
+    (= stage :analyze) (throw (compiler-exception (err-text :analyze r) r))
     (vs.core/rt-thrown? r) (vs.core/rt-rethrow r)
     :else (vs.core/rt-rethrow (vs.core/rt-thrown-value r))))
 

@@ -1,5 +1,6 @@
 <
 =
+assoc
 count
 ex-info
 first
@@ -10,6 +11,7 @@ str
 vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.cost.infer/certificate
+vs.cost.infer/dom-text
 vs.cost.infer/parse-cert
 vs.cost.infer/unproved
 vs.cost.infer/v-of

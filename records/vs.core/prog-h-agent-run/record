@@ -53,8 +53,8 @@ inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-validate
 inline vs.core/prog-h-state-notify
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-seqn"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/prog-h-agent-run" ["a" "f" "args"] [1 :let "held" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "held0" [4 :any "no-axiom vs.core/rt-var-find"] [5 :let "b0" [6 :any "no-axiom vs.core/rt-thread-base"] [7 :let "d" [8 :any "no-axiom vs.core/prog-h-bind-depth"] [9 :any "op do"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/prog-h-agent-run" ["a" "f" "args"] [1 :let "held" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "held0" [4 :any "no-axiom vs.core/rt-var-find"] [5 :let "b0" [6 :any "no-axiom vs.core/rt-thread-base"] [7 :let "d" [8 :any "no-axiom vs.core/prog-h-bind-depth"] [9 :let "_" [10 :any "no-axiom vs.core/rt-var-set!"] [11 :let "_'1" [12 :any "no-axiom vs.core/rt-thread-base!"] [13 :let "_'2" [14 :any "no-axiom vs.core/rt-bind-push"] [15 :let "old" [16 :any "op call"] [17 :let "r" [18 :any "no-axiom vs.core/rt-try0"] [19 :let "_'3" [20 :any "no-axiom vs.core/rt-bind-pop"] [21 :let "_'4" [22 :any "no-axiom vs.core/rt-thread-base!"] [23 :let "_'5" [24 :any "no-axiom vs.core/rt-var-set!"] [25 :let "_'6" [26 :if [27 :any "no-axiom vs.core/rt-thrown?"] [28 :any "no-axiom vs.core/prog-h-agent-fail"] [29 :let "_'7" [30 :any "no-axiom vs.core/rt-atom-write!"] [31 :let "_'8" [32 :any "no-axiom vs.core/rt-atom-mark!"] [33 :any "no-axiom vs.core/prog-h-state-notify"]]]] [34 :any "no-axiom vs.core/prog-h-agent-dispatch"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -11,8 +11,8 @@ leaf fn.1 2 "values-equal"
 leaf fn.1 3 "vs.core/-c2-nth2"
 leaf fn.1 4 "vs.core/-c2-get3"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1]] [:any :call-any]] [[t2 [:or :nil t3] [:any [:no-summary "vs.core/rt-nil"]]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/vs-get-in" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

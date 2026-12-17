@@ -5030,16 +5030,16 @@
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
-  (if (vs.core/rt-nil? c)
-    out
-    (let [it (vs.core/rt-lix (vs.core/rt-items c))
-          k (vs.core/rt-seqkind it)
-          m (if (= k 0) 0 (vs.core/rt-seqn it k))]
-      (loop [i 0]
-        (if (< i m)
-          (do (vs.core/rt-accpush out (vs.core/rt-seqat it k i))
-              (recur (+ i 1)))
-          out)))))
+  ;; by the kernel's walk: $pcat (program_runtime.vs:24081) through its export rt-acc-cat (f1147), the index an i32.
+  ;; The loop that stood here walked its own index into rt-seqat, and an index past 65,535 crossed that call boxed:
+  ;; one class-3 block for each item past 65,535 in every transient of a vector, every cons onto a seqable and every
+  ;; builder seq made here (docs/type-system/U7-cost-certificates.md §2.8, the seeding's index box). $pcat is the
+  ;; same walk: nil adds nothing, an items kind of 0 adds no item, any other kind adds its $seqn items by $seqat, in
+  ;; order. f1147's own note reads the same box off concat's walk.
+  ;; MEASURED on pmt10 (2026-12-17): copying 100,000 items allocated 34,479 blocks by the loop and 14 through
+  ;; rt-acc-cat, the 34,465 fewer all class 3. The two builders were equal for vectors of 0 to 100,000 items, a list,
+  ;; a string, a map, a set, () and nil.
+  (vs.core/rt-acc-cat out c))
 ;; cons: onto a delayed seq core.vs's cell (the tail unforced); onto nil or a seqable a kernel LIST with x in
 ;; front (a list shares its tail) — onto a collection a Cons (UP1 A5, RT.cons: its conj carries no metadata), onto nil
 ;; a PersistentList; a value the list cannot hold inline makes x and c's items a builder SEQ; onto a string, a map or a
@@ -22604,9 +22604,9 @@
 (defn prog-h-ea? [x] (if (-atom? x) (= (vs.core/rt-atom-meta-get x "kind") "array") false))
 (defn prog-h-ea-limit [] 4096)
 ;; the array's length (fixed at its making: the aux map's "n"); a persistent version's elements are read with rt-coll-map-has?
-;; first -- it allocates nothing, where a map read (-c2-get3) leaves 224 B a call that nothing reclaims (MEASURED, 1,000
-;; entries: has? 0.1 B, get 224 B, rt-map-keys 9.5 MB a call, rt-map-vals 0.85 MB) -- so an untouched element costs one read of
-;; the block's address and a touched one one map read
+;; first, then a touched one by the map read (-c2-get3). Re-derived 2026-12-16 on unit 7's probe pair 84d843e7bb4b9a9b: that
+;; read allocates 0 blocks (10,000 reads of a 1,000-entry map, an integer key and a keyword key), and an aget of an array
+;; here allocates 14 and frees all 14; an earlier note's "224 B a call that nothing reclaims" does not reproduce
 (defn prog-h-ea-n [h] (vs.core/rt-atom-meta-get h "n"))
 ;; element i of the version root (i is in range): the map's entry, else the block's slot
 (defn prog-h-ea-at [root i]

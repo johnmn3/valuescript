@@ -8,6 +8,7 @@ second
 vs.cost.infer/all-nodes
 vs.cost.infer/heap-value?
 vs.cost.infer/in?
+vs.cost.infer/local-srcs
 vs.cost.infer/raw-number?
 vs.cost.infer/raw-result?
 vs.cost.infer/results

@@ -5,7 +5,7 @@ span sha256:1fd1d3f7f61a6f983e6355e433472637ed3c453619caff615bd31462cbce5600 43
 module fn fn.wasm sha256:97feb32017eacc5f5be1746b61884922acbf8b4df27efc4f7f5120246d80399f 325 kind=1
 leaf fn 0 "1.12.0"
 type 1 [:fn [[] :string]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.core/prog--clojure-version--0" [] [1 :const :other]]
 cost lp c.1 0
 cost lp b.1 0
@@ -15,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

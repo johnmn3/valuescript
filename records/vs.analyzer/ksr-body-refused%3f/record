@@ -10,8 +10,8 @@ leaf fn 3 "vs.analyzer/ksr-form-has-sym?"
 leaf fn 4 "recur"
 leaf fn 5 "ksr$"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ksr-body-refused?" ["body" "nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "f" [6 :any "no-axiom form-nth"] [7 :if [8 :let "or__0" [9 :call "vs.analyzer/ksr-form-has-sym?" [10 :var "f"] [11 :const :other]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :call "vs.analyzer/ksr-form-has-sym?" [17 :var "f"] [18 :const :other]] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :call "vs.analyzer/ksr-form-has-sym?" [24 :var "f"] [25 :any "no-axiom reader-symbol-name"]] [26 :if [27 :var "or__2"] [28 :var "or__2"] [29 :call "vs.analyzer/ksr-form-has-sym?" [30 :var "f"] [31 :const :other]]]]]]]] [32 :const :other] [33 :recur [34 :any "no-axiom +"]]]] [35 :const :other]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ksr-body-refused?" ["body" "nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "f" [6 :any "no-axiom form-nth"] [7 :if [8 :let "or__0" [9 :call "vs.analyzer/ksr-form-has-sym?" [10 :var "f"] [11 :const :other]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :call "vs.analyzer/ksr-form-has-sym?" [17 :var "f"] [18 :const :other]] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :call "vs.analyzer/ksr-form-has-sym?" [24 :var "f"] [25 :any "no-axiom reader-symbol-name"]] [26 :if [27 :var "or__2"] [28 :var "or__2"] [29 :call "vs.analyzer/ksr-form-has-sym?" [30 :var "f"] [31 :const :other]]]]]]]] [32 :const :true] [33 :recur [34 :any "no-axiom +"]]]] [35 :const :false]]]]
 cost none :any 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

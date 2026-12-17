@@ -30,8 +30,8 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/f6-combiner-form" ["c"] [1 :let "op" [2 :call "vs.macros/f6-combiner-op" [3 :var "c"]] [4 :if [5 :let "or__0" [6 :call "vs.macros/-val-eq" [7 :var "op"] [8 :const :other]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "vs.macros/-val-eq" [13 :var "op"] [14 :const :other]]]] [15 :var "c"] [16 :call "vs.macros/-list3" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-list2" [20 :call "vs.macros/-vec0"] [21 :call "vs.macros/f6-seed-form" [22 :var "op"]]] [23 :call "vs.macros/-list2" [24 :call "vs.macros/-vec2" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :call "vs.macros/-sym" [28 :const :other]]] [29 :if [30 :call "vs.macros/-val-eq" [31 :var "op"] [32 :const :other]] [33 :call "vs.macros/-list4" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :var "c"] [37 :call "vs.macros/-sym" [38 :const :other]] [39 :call "vs.macros/-sym" [40 :const :other]]] [41 :call "vs.macros/-list3" [42 :var "c"] [43 :call "vs.macros/-sym" [44 :const :other]] [45 :call "vs.macros/-sym" [46 :const :other]]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

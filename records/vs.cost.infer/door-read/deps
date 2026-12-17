@@ -1,0 +1,15 @@
+<
+count
+nth
+second
+some?
+vs.cost.infer/door
+vs.cost.infer/door-sub
+vs.cost.infer/s-find
+vs.cost.infer/unlet
+vs.cost.infer/v-every?
+vs.cost.infer/v-map
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

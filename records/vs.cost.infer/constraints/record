@@ -1,52 +1,54 @@
 vs-record 1
 name vs.cost.infer/constraints
 source src/vs/cost/infer.vs
-span sha256:37bdfd996b9a5dc30145ec53229e86b8a2d388e2dd5bccf300987cb7500ccdcb 1275
-module fn fn.wasm sha256:e6b2a62e22bda4fbd0696ecd85f758d160db2c9d5b1c6592d9935c07e79a2a2b 1619 kind=1
-module clo-336187b43db58966 clo-336187b43db58966.wasm sha256:609776e77a0adb0de9336550e4f66c1bbb4e6098f84432abe32b24ef6b2da468 612 kind=1 cid=clo-336187b43db58966 capc=3 argc=1
-module clo-c05a147e2cb4478b clo-c05a147e2cb4478b.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-c05a147e2cb4478b capc=0 argc=1
-module clo-b004186923d1890a clo-b004186923d1890a.wasm sha256:b22b30f3b7ca9a131a8ebe9a8051d7e2e59e3903bdb58dc977c08a22d071d712 348 kind=1 cid=clo-b004186923d1890a capc=0 argc=1
-module clo-4d392f929f91fa05 clo-4d392f929f91fa05.wasm sha256:efb31fc60f7258519e2fb804560392bfc9248479c17f930b190241a79cd19607 348 kind=1 cid=clo-4d392f929f91fa05 capc=0 argc=1
+span sha256:168d78fc7c950e085616ea0e3148bb579a1b163101e75e9cf94162acccb86cea 1383
+module fn fn.wasm sha256:3b91271486c5ec24c406937a0f09ddecf9805951abcb322d6aec03f9fb606dab 1773 kind=1
+module clo-3889f11496883aef clo-3889f11496883aef.wasm sha256:3d9ea64a17798c4cc29fdabda1e5777573f38d2f233b6c7ffdc841c8880ffaaa 612 kind=1 cid=clo-3889f11496883aef capc=3 argc=1
+module clo-f1945024e1fa776d clo-f1945024e1fa776d.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-f1945024e1fa776d capc=0 argc=1
+module clo-1c8be7ed9e826544 clo-1c8be7ed9e826544.wasm sha256:b22b30f3b7ca9a131a8ebe9a8051d7e2e59e3903bdb58dc977c08a22d071d712 348 kind=1 cid=clo-1c8be7ed9e826544 capc=0 argc=1
+module clo-b0270718b183105b clo-b0270718b183105b.wasm sha256:efb31fc60f7258519e2fb804560392bfc9248479c17f930b190241a79cd19607 348 kind=1 cid=clo-b0270718b183105b capc=0 argc=1
 leaf fn 0 "vs.cost.axioms/rows"
 leaf fn 1 "lookup-value"
 leaf fn 2 "identity"
 leaf fn 3 "vs.core/rt-kvmap-own"
-leaf fn 4 "vs.cost.infer/resources"
-leaf fn 5 "nth"
-leaf fn 6 "vs.cost.infer/pass"
-leaf fn 7 "\x02:none"
-leaf fn 8 "get"
-leaf fn 9 "clo-336187b43db58966"
-leaf fn 10 "count"
-leaf fn 11 "conj"
-leaf fn 12 "vs.core/rt-supersede"
-leaf fn 13 "vs.cost.infer/v-keep"
-leaf fn 14 "\x02:resources"
-leaf fn 15 "blocks"
-leaf fn 16 "vs.core/rt-vec-lit"
-leaf fn 17 "clo-c05a147e2cb4478b"
-leaf fn 18 "vs.cost.infer/v-map"
-leaf fn 19 "vs.cost.infer/v-cat"
-leaf fn 20 "\x02:vars"
-leaf fn 21 "clo-b004186923d1890a"
-leaf fn 22 "vs.cost.infer/v-mapcat"
-leaf fn 23 "\x02:rows"
-leaf fn 24 "clo-4d392f929f91fa05"
-leaf clo-336187b43db58966 0 "vs.cost.infer/pass"
-leaf clo-336187b43db58966 1 "\x02:none"
-leaf clo-336187b43db58966 2 "get"
-leaf clo-336187b43db58966 3 "\x02:name"
-leaf clo-336187b43db58966 4 "assoc"
-leaf clo-c05a147e2cb4478b 0 "\x02:name"
-leaf clo-c05a147e2cb4478b 1 "get"
-leaf clo-b004186923d1890a 0 "\x02:vars"
-leaf clo-b004186923d1890a 1 "get"
-leaf clo-4d392f929f91fa05 0 "\x02:rows"
-leaf clo-4d392f929f91fa05 1 "get"
+leaf fn 4 "\x02:callees"
+leaf fn 5 "\x02:dom"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.cost.infer/resources"
+leaf fn 8 "nth"
+leaf fn 9 "vs.cost.infer/pass"
+leaf fn 10 "\x02:none"
+leaf fn 11 "get"
+leaf fn 12 "clo-3889f11496883aef"
+leaf fn 13 "count"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.cost.infer/v-keep"
+leaf fn 17 "\x02:resources"
+leaf fn 18 "blocks"
+leaf fn 19 "clo-f1945024e1fa776d"
+leaf fn 20 "vs.cost.infer/v-map"
+leaf fn 21 "vs.cost.infer/v-cat"
+leaf fn 22 "\x02:vars"
+leaf fn 23 "clo-1c8be7ed9e826544"
+leaf fn 24 "vs.cost.infer/v-mapcat"
+leaf fn 25 "\x02:rows"
+leaf fn 26 "clo-b0270718b183105b"
+leaf clo-3889f11496883aef 0 "vs.cost.infer/pass"
+leaf clo-3889f11496883aef 1 "\x02:none"
+leaf clo-3889f11496883aef 2 "get"
+leaf clo-3889f11496883aef 3 "\x02:name"
+leaf clo-3889f11496883aef 4 "assoc"
+leaf clo-f1945024e1fa776d 0 "\x02:name"
+leaf clo-f1945024e1fa776d 1 "get"
+leaf clo-1c8be7ed9e826544 0 "\x02:vars"
+leaf clo-1c8be7ed9e826544 1 "get"
+leaf clo-b0270718b183105b 0 "\x02:rows"
+leaf clo-b0270718b183105b 1 "get"
 inline vs.cost.infer/v-from
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t3]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.cost.infer/constraints" ["cir" "table" "callees"] [1 :let "table'1" [2 :let "or__0" [3 :var "table"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op var"]]] [8 :let "callees'1" [9 :let "or__0'1" [10 :var "callees"] [11 :if [12 :var "or__0'1"] [13 :var "or__0'1"] [14 :any "no-axiom vs.core/rt-kvmap-own"]]] [15 :let "bl" [16 :call "vs.cost.infer/pass" [17 :any "no-axiom nth"] [18 :var "cir"] [19 :var "table'1"] [20 :var "callees'1"]] [21 :let "more" [22 :if [23 :any "no-axiom get"] [24 :op "vector" []] [25 :call "vs.cost.infer/v-keep" [26 :fn []] [27 :call "vs.cost.infer/v-from" [28 :any "op var"] [29 :const 1]]]] [30 :if [31 :any "no-axiom get"] [32 :var "bl"] [33 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t0 t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/constraints" ["cir" "table" "callees" "dom"] [1 :let "table'1" [2 :let "or__0" [3 :var "table"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op var"]]] [8 :let "cd" [9 :any "map-items"] [10 :let "bl" [11 :call "vs.cost.infer/pass" [12 :any "dom nth"] [13 :var "cir"] [14 :var "table'1"] [15 :var "cd"]] [16 :let "more" [17 :if [18 :any "dom get"] [19 :op "vector" []] [20 :call "vs.cost.infer/v-keep" [21 :fn []] [22 :call "vs.cost.infer/v-from" [23 :any "op var"] [24 :const 1]]]] [25 :if [26 :any "dom get"] [27 :var "bl"] [28 :any "map-items"]]]]]]]
 cost none :any 7
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

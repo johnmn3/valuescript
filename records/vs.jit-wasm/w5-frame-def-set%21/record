@@ -19,8 +19,8 @@ leaf fn 12 "vs.jit-wasm/w5-typed-def-set!"
 inline vs.jit-wasm/w5-ty-def-set!
 inline vs.jit-wasm/w5-unboxed-set!
 type 1 [:all [t0 t1 t2] [[:Join :long t2 :long] [:Join [:or :nil t0] :long [:or :nil t2]] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/w5-frame-def-set!" ["nid" "fn"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-frame-def-set!" ["nid" "fn"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :call "vs.jit-wasm/w5-unboxed-set!" [5 :var "nid"]] [6 :let "_'2" [7 :call "vs.jit-wasm/w5-typed-calls-set!" [8 :const nil] [9 :const 0] [10 :op "vector" []] [11 :const nil]] [12 :call "vs.jit-wasm/w5-typed-def-set!" [13 :var "nid"] [14 :var "fn"]]]]]]
+cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

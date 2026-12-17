@@ -18,8 +18,8 @@ leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 leaf fn 13 "atom-from-ext-cid: an ExtCID core is 64 bytes"
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.core/atom-from-ext-cid" ["extcid"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-str?"] [4 :if [5 :any "no-axiom vs.core/rt-strlen-gt?"] [6 :any "no-axiom not"] [7 :const :other]] [8 :const :other]] [9 :let "r" [10 :any "no-axiom vs.core/rt-strleaf"] [11 :any "op do"]] [12 :any "op throw"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.core/atom-from-ext-cid" ["extcid"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-str?"] [4 :if [5 :any "no-axiom vs.core/rt-strlen-gt?"] [6 :any "no-axiom not"] [7 :const :false]] [8 :const :false]] [9 :let "r" [10 :any "no-axiom vs.core/rt-strleaf"] [11 :let "_" [12 :any "no-axiom vs.core/rt-strput"] [13 :let "a" [14 :any "op call"] [15 :if [16 :if [17 :any "no-axiom vs.core/-atom?"] [18 :any "no-axiom ="] [19 :const :false]] [20 :var "a"] [21 :any "op throw"]]]]] [22 :any "op throw"]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

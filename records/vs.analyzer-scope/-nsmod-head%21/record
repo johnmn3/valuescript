@@ -4,8 +4,8 @@ source src/vs/analyzer_scope.vs
 span sha256:df2d414ba64249be5d8c949de3ecc5a44aeccf1ca9bca54fd970acbb83c04442 182
 module fn fn.wasm sha256:795367f7cd1a2e874253985839035b6f0cc8b297e9c87a1229886b7630feb33b 784 kind=1
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] t0]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer-scope/-nsmod-head!" ["m" "kind" "ns" "alias" "from"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer-scope/-nsmod-head!" ["m" "kind" "ns" "alias" "from"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-int" [3 :var "m"] [4 :const 0] [5 :var "kind"]] [6 :let "_'1" [7 :call "vs.analyzer-scope/frame-set-slot-string" [8 :var "m"] [9 :const 1] [10 :var "ns"]] [11 :let "_'2" [12 :call "vs.analyzer-scope/frame-set-slot-string" [13 :var "m"] [14 :const 2] [15 :var "alias"]] [16 :let "_'3" [17 :call "vs.analyzer-scope/frame-set-slot-string" [18 :var "m"] [19 :const 3] [20 :var "from"]] [21 :var "m"]]]]]]
+cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

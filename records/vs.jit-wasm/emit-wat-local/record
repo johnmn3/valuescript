@@ -13,8 +13,8 @@ leaf fn 6 "vs.jit.wasm-builder/local-get"
 leaf fn 7 "\x02:emitted"
 inline vs.jit-wasm/ir-local-slot
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] :keyword]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/emit-wat-local" ["mb" "node" "pos"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/emit-wat-local" ["mb" "node" "pos"] [1 :let "_" [2 :let "fx" [3 :call "vs.jit-wasm/local-fnidx" [4 :var "mb"] [5 :var "node"]] [6 :if [7 :any "no-axiom >="] [8 :call "vs.jit.wasm-builder/i32-const" [9 :var "mb"] [10 :var "fx"]] [11 :let "slot" [12 :call "vs.jit-wasm/ir-local-slot" [13 :var "node"]] [14 :if [15 :any "no-axiom <"] [16 :call "vs.jit-wasm/emit-gap"] [17 :call "vs.jit.wasm-builder/local-get" [18 :var "mb"] [19 :call "vs.jit-wasm/local-windex" [20 :var "mb"] [21 :var "node"]]]]]]] [22 :const :kw]]]
+cost none :callee 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

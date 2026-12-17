@@ -13,8 +13,8 @@ inline vs.macros/-agg-kind-is?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] :long]]]
 typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.macros/-agg-census-count" ["entries" "q" "kind"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "entries"]] [4 :loop [["i" [5 :const 0]] ["c" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "e" [10 :call "vs.macros/-fnth" [11 :var "entries"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :let "and__0" [17 :call "vs.macros/-val-eq" [18 :call "vs.macros/-fnth" [19 :var "e"] [20 :const 0]] [21 :var "q"]] [22 :if [23 :var "and__0"] [24 :call "vs.macros/-agg-kind-is?" [25 :call "vs.macros/-fnth" [26 :var "e"] [27 :const 4]] [28 :var "kind"]] [29 :var "and__0"]]] [30 :any "no-axiom +"] [31 :var "c"]]]] [32 :var "c"]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

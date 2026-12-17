@@ -17,8 +17,8 @@ leaf fn 10 "values-equal"
 leaf fn 11 "vs.wasm.backend/d-rung-cmp"
 leaf fn 12 "vs.wasm.backend/d-rung-pred"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.wasm.backend/d-rung-test" ["cx" "test" "env"] [1 :if [2 :call "vs.jit-wasm/w5-rung-nilfold?" [3 :var "test"] [4 :var "env"]] [5 :let "a" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 0]] [9 :call "vs.compiler-utils/dsl-list3" [10 :any "op quote"] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.wasm.backend/d-emit-rung" [14 :var "cx"] [15 :var "a"] [16 :var "env"] [17 :call "vs.jit-wasm/w5-rung-mt" [18 :var "a"] [19 :var "env"]]]] [20 :const 0]]] [21 :if [22 :call "vs.jit-wasm/w5-rung-intfold?" [23 :var "test"] [24 :var "env"]] [25 :let "a'1" [26 :call "vs.jit-wasm/call-arg" [27 :var "test"] [28 :const 0]] [29 :call "vs.compiler-utils/dsl-list3" [30 :any "op quote"] [31 :call "vs.compiler-utils/dsl-list2" [32 :any "op quote"] [33 :call "vs.wasm.backend/d-emit-rung" [34 :var "cx"] [35 :var "a'1"] [36 :var "env"] [37 :call "vs.jit-wasm/w5-rung-mt" [38 :var "a'1"] [39 :var "env"]]]] [40 :const 1]]] [41 :let "op" [42 :call "vs.jit-wasm/w5-rung-op" [43 :var "test"]] [44 :if [45 :let "or__0" [46 :any "no-axiom <="] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :any "no-axiom ="]]] [51 :call "vs.wasm.backend/d-rung-cmp" [52 :var "cx"] [53 :var "test"] [54 :var "env"] [55 :var "op"]] [56 :call "vs.wasm.backend/d-rung-pred" [57 :var "cx"] [58 :var "test"] [59 :var "env"] [60 :var "op"]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

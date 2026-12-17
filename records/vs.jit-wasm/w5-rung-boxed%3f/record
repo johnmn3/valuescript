@@ -16,8 +16,8 @@ inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/w5-rung-boxed?" ["node" "env"] [1 :if [2 :call "vs.jit-wasm/w5-rung-frame?" [3 :var "env"]] [4 :let "op" [5 :call "vs.jit-wasm/w5-rung-op" [6 :var "node"]] [7 :if [8 :call "vs.jit-wasm/w5-rung-boxed-op?" [9 :var "op"]] [10 :if [11 :call "vs.jit-wasm/w5-rung-type?" [12 :call "vs.jit-wasm/w5-rung-mt" [13 :var "node"] [14 :var "env"]]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit-wasm/w5-rung-type?" [18 :call "vs.jit-wasm/w5-rung-mt" [19 :call "vs.jit-wasm/call-arg" [20 :var "node"] [21 :const 0]] [22 :var "env"]]] [23 :const :other]] [24 :const :other]] [25 :const :other]]] [26 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/w5-rung-boxed?" ["node" "env"] [1 :if [2 :call "vs.jit-wasm/w5-rung-frame?" [3 :var "env"]] [4 :let "op" [5 :call "vs.jit-wasm/w5-rung-op" [6 :var "node"]] [7 :if [8 :call "vs.jit-wasm/w5-rung-boxed-op?" [9 :var "op"]] [10 :if [11 :call "vs.jit-wasm/w5-rung-type?" [12 :call "vs.jit-wasm/w5-rung-mt" [13 :var "node"] [14 :var "env"]]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit-wasm/w5-rung-type?" [18 :call "vs.jit-wasm/w5-rung-mt" [19 :call "vs.jit-wasm/call-arg" [20 :var "node"] [21 :const 0]] [22 :var "env"]]] [23 :const :true]] [24 :const :false]] [25 :const :false]]] [26 :const :false]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

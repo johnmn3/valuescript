@@ -1,0 +1,67 @@
+vs-record 1
+name vs.cost.infer/doms
+source src/vs/cost/infer.vs
+span sha256:8c279eb269d3a902fefa64b168ebe055d5db8c9e225a14a5ffcde46344f3bc91 1017
+module fn fn.wasm sha256:da53797379ac65e6a29149039d3f13e3c5be00dc78923c22e1fdc64c2a7d3a95 1417 kind=1
+module clo-2bf294227165f178 clo-2bf294227165f178.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-2bf294227165f178 capc=0 argc=1
+module clo-76c21e8a060ff2b8 clo-76c21e8a060ff2b8.wasm sha256:3fabdd3fa202a635351f1fe28ee65646545d9c51bef127d266d3e59b6aa7b703 1402 kind=1 cid=clo-76c21e8a060ff2b8 capc=2 argc=2
+module clo-061b30a2be77b087 clo-061b30a2be77b087.wasm sha256:2657c3892c2488b19ae4317e2883bde4b0d919b26d4599349406aca1dcd205f2 359 kind=1 cid=clo-061b30a2be77b087 capc=1 argc=1
+module clo-e7fd67eecf20509a clo-e7fd67eecf20509a.wasm sha256:7bc9e73def8045e3a7817b68314beb0397cdbe06550ba8ed0038c7bba2c5f239 345 kind=1 cid=clo-e7fd67eecf20509a capc=1 argc=1
+leaf fn 0 "\x02:vs.cost/dom"
+leaf fn 1 "get"
+leaf fn 2 "seq?"
+leaf fn 3 "vs.cost.infer/v-of"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01quote"
+leaf fn 7 "nth"
+leaf fn 8 "identity"
+leaf fn 9 "map?"
+leaf fn 10 "clo-2bf294227165f178"
+leaf fn 11 "clo-76c21e8a060ff2b8"
+leaf fn 12 "reduce"
+leaf fn 13 "vs.cost.infer/v-sort-by"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "vs.cost: a claim out of syntax: "
+leaf fn 16 "pr-str"
+leaf fn 17 "str"
+leaf fn 18 "\x02:vs.cost/claim-syntax"
+leaf fn 19 "\x02:form"
+leaf fn 20 "zipmap"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+leaf clo-2bf294227165f178 0 "nth"
+leaf clo-76c21e8a060ff2b8 0 "nth"
+leaf clo-76c21e8a060ff2b8 1 "identity"
+leaf clo-76c21e8a060ff2b8 2 "keyword?"
+leaf clo-76c21e8a060ff2b8 3 "str"
+leaf clo-76c21e8a060ff2b8 4 "subs"
+leaf clo-76c21e8a060ff2b8 5 "symbol?"
+leaf clo-76c21e8a060ff2b8 6 "some?"
+leaf clo-76c21e8a060ff2b8 7 "clo-061b30a2be77b087"
+leaf clo-76c21e8a060ff2b8 8 "vs.cost.infer/v-some"
+leaf clo-76c21e8a060ff2b8 9 "clo-e7fd67eecf20509a"
+leaf clo-76c21e8a060ff2b8 10 "vs.cost.infer/dom-kinds"
+leaf clo-76c21e8a060ff2b8 11 "lookup-value"
+leaf clo-76c21e8a060ff2b8 12 "name"
+leaf clo-76c21e8a060ff2b8 13 "conj"
+leaf clo-76c21e8a060ff2b8 14 "\x02:vs.cost/dom"
+leaf clo-76c21e8a060ff2b8 15 "vs.core/rt-kvmap-own"
+leaf clo-76c21e8a060ff2b8 16 "vs.cost: a claim out of syntax: "
+leaf clo-76c21e8a060ff2b8 17 "pr-str"
+leaf clo-76c21e8a060ff2b8 18 "\x02:vs.cost/claim-syntax"
+leaf clo-76c21e8a060ff2b8 19 "\x02:form"
+leaf clo-76c21e8a060ff2b8 20 "zipmap"
+leaf clo-76c21e8a060ff2b8 21 "ex-info"
+leaf clo-76c21e8a060ff2b8 22 "throw-error"
+leaf clo-061b30a2be77b087 0 "name"
+leaf clo-061b30a2be77b087 1 "values-equal"
+leaf clo-e7fd67eecf20509a 0 "values-equal"
+inline vs.cost.infer/bad-claim
+inline vs.cost.infer/claim-unq
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :vs.cost/dom] t2] [:Seqable t1 t4] [:Seqable t2 t3]] [:fn [[t0 t1] [:tuple]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/doms" ["m" "pnames"] [1 :let "f" [2 :call "vs.cost.infer/claim-unq" [3 :any "dom get"]] [4 :if [5 :any "no-axiom nil?"] [6 :op "vector" []] [7 :if [8 :any "no-axiom map?"] [9 :call "vs.cost.infer/v-sort-by" [10 :fn []] [11 :any "no-axiom reduce"]] [12 :call "vs.cost.infer/bad-claim" [13 :op "map" ["any" "any"] [14 :const :kw] [15 :var "f"]]]]]]]
+cost none :any 3
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

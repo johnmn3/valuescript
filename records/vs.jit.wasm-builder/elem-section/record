@@ -16,8 +16,8 @@ inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Join t2 :long :long] [:Seqable t1 t2]] [:fn [[t0 :long t1] :keyword]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit.wasm-builder/elem-section" ["mb" "base" "funcidxs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "sz" [4 :any "no-axiom +"] [5 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.wasm-builder/elem-section" ["mb" "base" "funcidxs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "sz" [4 :any "no-axiom +"] [5 :let "_" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :const 9]] [9 :if [10 :let "or__0" [11 :any "no-axiom >"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom >"]]] [16 :const :kw] [17 :let "_'1" [18 :call "vs.jit.wasm-builder/wasm-buffer-byte" [19 :var "mb"] [20 :var "sz"]] [21 :let "_'2" [22 :call "vs.jit.wasm-builder/wasm-buffer-byte" [23 :var "mb"] [24 :const 1]] [25 :let "_'3" [26 :call "vs.jit.wasm-builder/wasm-buffer-byte" [27 :var "mb"] [28 :const 0]] [29 :let "_'4" [30 :call "vs.jit.wasm-builder/wasm-buffer-byte" [31 :var "mb"] [32 :const 65]] [33 :let "_'5" [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :var "base"]] [37 :let "_'6" [38 :call "vs.jit.wasm-builder/wasm-buffer-byte" [39 :var "mb"] [40 :const 11]] [41 :let "_'7" [42 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [43 :var "mb"] [44 :var "n"]] [45 :let "_'8" [46 :loop [["i" [47 :const 0]]] [48 :if [49 :any "no-axiom <"] [50 :let "_'9" [51 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [52 :var "mb"] [53 :any "dom nth"]] [54 :recur [55 :any "no-axiom inc"]]] [56 :const nil]]] [57 :const :kw]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

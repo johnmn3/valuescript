@@ -16,8 +16,8 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/emit-wat-if" ["mb" "node" "pos"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/emit-wat-if" ["mb" "node" "pos"] [1 :let "_" [2 :call "vs.jit-wasm/emit-ir-node" [3 :var "mb"] [4 :call "vs.jit-wasm/ir-if-test" [5 :var "node"]]] [6 :let "_'1" [7 :call "vs.jit.wasm-builder/if-result-i32" [8 :var "mb"]] [9 :let "_'2" [10 :call "vs.jit-wasm/emit-ir-node" [11 :var "mb"] [12 :call "vs.jit-wasm/ir-if-then" [13 :var "node"]]] [14 :let "_'3" [15 :call "vs.jit.wasm-builder/wasm-buffer-else" [16 :var "mb"]] [17 :let "_'4" [18 :call "vs.jit-wasm/emit-ir-node" [19 :var "mb"] [20 :call "vs.jit-wasm/ir-if-else" [21 :var "node"]]] [22 :let "_'5" [23 :call "vs.jit.wasm-builder/wasm-buffer-end" [24 :var "mb"]] [25 :const :kw]]]]]]]]
+cost none :callee 4
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

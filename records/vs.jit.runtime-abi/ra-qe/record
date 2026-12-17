@@ -5,8 +5,20 @@ span sha256:84e3cba09fcedee37a9867abd277300e1f89ff4b1a73b9b8e1e4f1049926d01a 27
 module fn fn.wasm sha256:a4acf20d6506aa9e7573a64c2dd11c1a57fd5046a9c5e87d21d9a408d6222e8c 357 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:tuple :long :long]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit.runtime-abi/ra-qe" [] [1 :any "vector-items"]]
-cost none :any 1
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit.runtime-abi/ra-qe" [] [1 :op "vector" ["any" "any"] [2 :const 113] [3 :const 101]]]
+cost lp c.1 5/2
+cost lp c.2 0
+cost lp c.3 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp s.1 152
+cost lp s.2 8
+cost lp s.3 8
+cost bound blocks 5/2
+cost bound c15 0
+cost bound sigma 152
+cost kept blocks 2
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

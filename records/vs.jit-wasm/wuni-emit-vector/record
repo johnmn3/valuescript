@@ -27,8 +27,8 @@ inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.jit-wasm/wuni-emit-vector" ["mb" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"]] [4 :let "noff" [5 :if [6 :any "no-axiom >"] [7 :call "vs.jit-wasm/w5-vlit-off"] [8 :const -1]] [9 :if [10 :any "no-axiom >="] [11 :call "vs.jit-wasm/w5-emit-vlit" [12 :var "mb"] [13 :var "node"] [14 :var "env"] [15 :var "vn"] [16 :var "noff"] [17 :call "vs.jit-wasm/w5-vlit-ufi" [18 :var "vn"]]] [19 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.jit-wasm/wuni-emit-vector" ["mb" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"]] [4 :let "noff" [5 :if [6 :any "no-axiom >"] [7 :call "vs.jit-wasm/w5-vlit-off"] [8 :const -1]] [9 :if [10 :any "no-axiom >="] [11 :call "vs.jit-wasm/w5-emit-vlit" [12 :var "mb"] [13 :var "node"] [14 :var "env"] [15 :var "vn"] [16 :var "noff"] [17 :call "vs.jit-wasm/w5-vlit-ufi" [18 :var "vn"]]] [19 :let "_" [20 :call "vs.jit.wasm-builder/wasm-buffer-call" [21 :var "mb"] [22 :call "vs.jit-wasm/wu-fi-vc"]] [23 :let "_'1" [24 :let "n" [25 :call "vs.jit-wasm/ir-vec-count" [26 :var "node"]] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :let "_'2" [32 :call "vs.jit-wasm/w6-emit-host-operand" [33 :var "mb"] [34 :call "vs.jit-wasm/vec-item" [35 :var "node"] [36 :var "i"]] [37 :var "env"]] [38 :let "_'3" [39 :call "vs.jit.wasm-builder/wasm-buffer-call" [40 :var "mb"] [41 :call "vs.jit-wasm/wu-fi-vj"]] [42 :recur [43 :any "no-axiom inc"]]]] [44 :const nil]]]] [45 :call "vs.jit-wasm/w6-mt-host"]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

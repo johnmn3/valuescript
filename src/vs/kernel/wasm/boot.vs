@@ -195,6 +195,7 @@
      (wasm/import program/clolift [:i32 :i32])
      (wasm/import program/leg!sintern [:i32 :i32])   ;; pairlink: a record's name / leaf bytes -> this process's leaf (never the keyword mark: UP1 A1)
      (wasm/import program/leg!intern [:i32 :i32])   ;; THE INSTALL under THE MACROS POSTURE: a marked keyword / char leaf -> its canonical block (ses_install)
+     (wasm/import program/leg!stext [:i32 :i32])   ;; THE INSTALL: a type-table text at any length (ses_install tag 11)
      ;; f1's per-def pass over one form's IR roots just before that form emits (the IR
      ;; transforms: wide / rest-param reframing, the defmulti rename; its mark calls re-set
      ;; the def-index's marks to the same values). The whole-file $premark is uncalled
@@ -15191,7 +15192,8 @@
      ;; (ovf-throw?). So one process compiles under one mode, and THE SESSION's per-definition cache (ses_hit), which
      ;; lives and dies with its process, never holds a definition of the other mode. Unset is the default: wrap.
      ;; is `ovfthrow` ("ovft" "hrow" then NUL) a word of the command line, before its last element (the source, or the
-     ;; session's name)? stg+0 argc, stg+16 the argv pointers (`start`'s layout)
+     ;; session's name)? stg+0 argc, stg+16 the argv pointers (`start`'s layout). Ask it before anything else writes the
+     ;; staging block: the source read's iovec and filestat reuse the array's cells (start's ovfw)
      (wasm/defn- ovf_word_p [stg]
        (wasm/let [i 0 a 0 n 0]
          (wasm/set! n (wasm/- (wasm/i32-load stg) 1))
@@ -17756,7 +17758,9 @@
                (wasm/drop (vars/vr-set (ses_key stg ss 544502560 nm 0) (runtime/runtime_box_i32 1)))   ;; " st "
                (wasm/br L))
              ;; tag 11: THE TYPE TABLE (U1 §2.6) — 11 · namelen · name · textlen · text: a definition's summary into
-             ;; ty-env as written, not re-inferred (vs.analyzer/ty-install!)
+             ;; ty-env as written, not re-inferred (vs.analyzer/ty-install!). The text through program-runtime's
+             ;; leg!stext, a leaf at any length: kernel string_intern answers -1 past 10,216 B, and that -1 was the text
+             ;; (MEASURED 2026-12-16 on pair a0388bd6: every harvest over #19's records threw at `inst`)
              (wasm/when (wasm/= t 11)
                (wasm/set! nl (lk_rdu lv p))
                (wasm/set! p (wasm/i32-load lv :offset 88))
@@ -17764,7 +17768,7 @@
                (wasm/set! p (wasm/+ p nl))
                (wasm/set! ll (lk_rdu lv p))
                (wasm/set! p (wasm/i32-load lv :offset 88))
-               (wasm/drop (compiler/vs.analyzer/ty-install! nm (kernel/string_intern p ll)))
+               (wasm/drop (compiler/vs.analyzer/ty-install! nm (program/leg!stext p ll)))
                (wasm/set! p (wasm/+ p ll))
                (wasm/br L))
              (wasm/set! bad (wasm/+ bad 1000))   ;; a tag unknown here: the rest is not read
@@ -18157,7 +18161,7 @@
        ;; a kernel-minted empty leaf: the source of the CID stamp
        (wasm/let [stg 0 buf 0 argc 0 path 0 dirfd 0 fd 0 e4n 0 e4i 0 e4tot 0 e4mb 0 e4nd 0 e4len 0 e4gaps 0
                   e4why 0 e4from 0 e4to 0 wp 0 nread 0 src 0 acc 0 mode 0 a1 0 i 0 size 0 need 0 got 0 page 0
-                  e 0 pfd 0 psize 0
+                  e 0 pfd 0 psize 0 ovfw 0
                   psc 0 pns 0 pop 0 pct 0 pnode 0 pir 0 prn 0 prj 0 prc 0 pnf 0 pfi 0 pf 0 pstop 0]
          ;; the `test <prelude>` source, read in front of the file
          ;; staging: one 4 KB-class block. Fixed internal layout:
@@ -18249,6 +18253,16 @@
                (wasm/br md))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ml)))
+         ;; THE OVERFLOW MODE's word, read HERE, while the argv pointer array is whole (ovf_word_p, above; the compile
+         ;; arm marks it after boot-init). The array shares the staging block with the source read: the read's iovec
+         ;; is stg+32/+36 (argv[4] and argv[5]), its filestat stg+128.. (argv[28] on). MEASURED before (main
+         ;; 7a1a33a5e97's pair a0388bd686e1352b, type-system unit N, 2026-12-16 9:31-9:47 PM ET): the compile arm
+         ;; read the word after the read, and the windowed compile's `compile pair w<S>:<C> ovfthrow …` holds it
+         ;; at argv[4]. So every windowed compile ran in wrap whatever the flag said: `vs run` and `vs -e` (the mesh
+         ;; link) and a `vs compile` beside a core (mode_keys 9 of 13; by hand `compile pair w0:1000000 ovfthrow`
+         ;; recorded vs.core/num-add, `compile pair ovfthrow w0:1000000` num-addx). THE SESSION is called before
+         ;; the read.
+         (wasm/set! ovfw (ovf_word_p stg))
          ;; C7 rider: first preopen fd in 3..15
          ;; `w<start>:<count>` anywhere in argv (before the path) sets the emit window
          (wasm/set! e4from 0)
@@ -18553,8 +18567,8 @@
            ;; an EMPTY registry — measured: `vs.analyzer-scope/nsc-new` traps in
            ;; `vars/vr-get`. Same call, same place as the eval and run arms above.
            (wasm/drop (boot-init))
-           ;; THE OVERFLOW MODE: `compile ovfthrow …` (ovf_word_p, above), before the first form is analyzed
-           (wasm/when (ovf_word_p stg) (ovf_mark))
+           ;; THE OVERFLOW MODE: `compile ovfthrow …` (ovfw, read before the source), before the first form's analysis
+           (wasm/when ovfw (ovf_mark))
            ;; the read accumulator is a builder handle ('ACCB') — f1's $fc counts
            ;; every accumulator rep (handle · FORM · kernel T_VEC); its result is a box (uzp1).
            (print_dec stg (program/uzp1 (program/fc acc)))

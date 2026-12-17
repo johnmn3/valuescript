@@ -12,9 +12,10 @@ vs.core/rt-drop-own
 vs.core/rt-win-open
 vs.core/rt-win-q1
 vs.core/rt-win-q2
-vs.cost.infer/cir-of
+vs.cost.infer/cir-of-in
 vs.cost.infer/claims
 vs.cost.infer/def-cert
+vs.cost.infer/doms
 vs.cost.infer/m-merge
 vs.cost.infer/m-of
 vs.cost.infer/meta-map

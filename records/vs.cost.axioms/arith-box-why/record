@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.axioms/arith-box-why
+source src/vs/cost/axioms.vs
+span sha256:f2aca36bb142a662fada244964ac405e7174366eff07fc3a9b3f1fb09a9968a8 278
+module value value.wasm sha256:93842c9b37f1eea66fda272c7af8292c2b848e1d1ee5f11b6444aac81c5c566c 659 kind=2
+leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4336-4338 and :4346-4347, the num-add num-sub num-mul num-inc num-dec rows -> :3938 n_arith: "
+leaf value 1 "vs.cost.axioms/box-result"
+leaf value 2 "lookup-value"
+leaf value 3 ". "
+leaf value 4 "vs.cost.axioms/box-around"
+leaf value 5 ". So two operands boxed and the answer, 3 + 3 + 1 = 7; one operand, 3 + 1 = 4"
+leaf value 6 "str"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.axioms/arith-box-why" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

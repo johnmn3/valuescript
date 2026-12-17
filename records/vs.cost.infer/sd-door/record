@@ -1,0 +1,21 @@
+vs-record 1
+name vs.cost.infer/sd-door
+source src/vs/cost/infer.vs
+span sha256:23dd38c0b248568de4d70fc008094d225d5866374a105c4e5c479c002fe59957 536
+module fn fn.wasm sha256:eb2dfc1c9ee58292104d3c3cc6cdea180ce5dca024654793899ce33fb867c990 1265 kind=1
+leaf fn 0 "second"
+leaf fn 1 "count"
+leaf fn 2 "values-equal"
+leaf fn 3 "first"
+leaf fn 4 "nth"
+leaf fn 5 "\x02:call"
+leaf fn 6 "vs.core/rt-str2-door"
+leaf fn 7 "\x02:if"
+leaf fn 8 "vs.core/rt-same?"
+leaf fn 9 "str"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:or :nil [:tuple :keyword :string [:any [:no-summary "second"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.cost.infer/sd-door" ["n"] [1 :let "bs" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom ="] [5 :let "init" [6 :any "dom nth"] [7 :let "body" [8 :any "dom nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom ="] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :any "no-axiom ="] [16 :if [17 :var "and__1"] [18 :let "and__2" [19 :any "no-axiom ="] [20 :if [21 :var "and__2"] [22 :let "and__3" [23 :any "no-axiom ="] [24 :if [25 :var "and__3"] [26 :let "and__4" [27 :any "no-axiom ="] [28 :if [29 :var "and__4"] [30 :any "no-axiom ="] [31 :var "and__4"]]] [32 :var "and__3"]]] [33 :var "and__2"]]] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :any "vector-items"] [37 :const nil]]]] [38 :const nil]]]]
+cost none :any 2
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

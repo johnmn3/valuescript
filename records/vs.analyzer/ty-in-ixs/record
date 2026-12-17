@@ -17,8 +17,8 @@ leaf fn 10 ":Associative"
 leaf fn 11 ":Num"
 leaf fn 12 ":Counted"
 type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-in-ixs" ["h"] [1 :if [2 :any "no-axiom ="] [3 :any "vector-items"] [4 :if [5 :any "no-axiom ="] [6 :any "vector-items"] [7 :if [8 :any "no-axiom ="] [9 :any "vector-items"] [10 :if [11 :any "no-axiom ="] [12 :any "vector-items"] [13 :if [14 :any "no-axiom ="] [15 :any "vector-items"] [16 :if [17 :any "no-axiom ="] [18 :any "vector-items"] [19 :if [20 :any "no-axiom ="] [21 :any "vector-items"] [22 :if [23 :any "no-axiom ="] [24 :any "vector-items"] [25 :if [26 :any "no-axiom ="] [27 :any "vector-items"] [28 :if [29 :any "no-axiom ="] [30 :any "vector-items"] [31 :if [32 :any "no-axiom ="] [33 :any "vector-items"] [34 :op "vector" []]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.analyzer/ty-in-ixs" ["h"] [1 :if [2 :any "no-axiom ="] [3 :op "vector" ["any" "any"] [4 :const 2] [5 :const 3]] [6 :if [7 :any "no-axiom ="] [8 :op "vector" ["any" "any"] [9 :const 1] [10 :const 2]] [11 :if [12 :any "no-axiom ="] [13 :op "vector" ["any"] [14 :const 1]] [15 :if [16 :any "no-axiom ="] [17 :op "vector" ["any"] [18 :const 1]] [19 :if [20 :any "no-axiom ="] [21 :op "vector" ["any"] [22 :const 1]] [23 :if [24 :any "no-axiom ="] [25 :op "vector" ["any"] [26 :const 1]] [27 :if [28 :any "no-axiom ="] [29 :op "vector" ["any"] [30 :const 1]] [31 :if [32 :any "no-axiom ="] [33 :op "vector" ["any"] [34 :const 1]] [35 :if [36 :any "no-axiom ="] [37 :op "vector" ["any"] [38 :const 1]] [39 :if [40 :any "no-axiom ="] [41 :op "vector" ["any"] [42 :const 1]] [43 :if [44 :any "no-axiom ="] [45 :op "vector" ["any"] [46 :const 1]] [47 :op "vector" []]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

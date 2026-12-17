@@ -85,7 +85,7 @@
              "vector's root, the carry scope (1), the builder (4) and the loop's keep of its vector (a half)"))
     (is (= "cost lp p.1 23/2" (line cert "cost lp p.1 ")))
     (is (= (:bound r) (:kept r)) "the loop's vector is the result: it may hold all the call allocated")
-    (is (= (infer/solve (infer/constraints half nil {})) (:lp (infer/parse-certificate cert))))
+    (is (= (infer/solve (infer/constraints half nil {} nil)) (:lp (infer/parse-certificate cert))))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 9")) :constraint))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 10 n:1")) :constraint)
         "a potential is a constant")))
@@ -252,6 +252,33 @@
     ;; sig-of: a certificate as its callers read it
     (is (= {"blocks" (lf [5 2] {"$0" [3 1]}) "c15" (lf [0 1] {}) "kept" (lf [1 1] {})} (infer/sig-of cert)))))
 
+;; S7 (U7 §2.4b): a number in raw flight passed as a call's argument is boxed on its way into the callee's generic
+;; entry, at the box's row (3 blocks); a parameter is its own box and a constant in -1024..65535 a permanent one. MEASURED
+;; 2026-12-16 on the probe pair pmt4: (defn down3 [n] (if (< n 1) 0 (let [m (dec n)] (down3 m)))) was certified bound 0
+;; and read 68,899 blocks at n = 100,000. (defn hand-on [n] (let [m (inc n)] (t/id <arg>))), t/id allocating nothing
+(def id-sig {"t/id" {"blocks" (lf [0 1] {}) "c15" (lf [0 1] {}) "kept" (lf [0 1] {})}})
+(defn- hand-on [arg] [0 :defn "t/hand-on" ["n"] [1 :let "m" [2 :op "inc" ["raw"] [3 :var "n"]] [4 :call "t/id" arg]]])
+(def down3
+  [0 :defn "t/down3" ["n"]
+   [1 :if [2 :op "<" ["raw" "raw"] [3 :var "n"] [4 :const 1]]
+    [5 :const 0]
+    [6 :let "m" [7 :op "dec" ["raw"] [8 :var "n"]] [9 :call "t/down3" [10 :var "m"]]]]])
+
+(deftest s7-a-raw-argument-is-boxed-into-its-callee
+  (let [cert (fn [arg] (infer/certificate (hand-on arg) {:callees id-sig}))
+        b (fn [arg] (let [r (check/check (cert arg))] (is (:ok r) (pr-str (:refused r))) (:bound r)))
+        [n1 d1] (:const (b [5 :var "m"]))
+        [n0 d0] (:const (b [5 :const 1]))]
+    (is (= (* n1 d0) (* (+ n0 (* 3 d0)) d1)) "the box of m, 3 blocks over the same call with a permanent constant")
+    (is (= (b [5 :const 1]) (b [5 :var "n"])) "a parameter is its own box")
+    (is (= (b [5 :var "m"]) (b [5 :const 100000])) "a constant past 65,535 is boxed as m is")
+    (is (contains? (whys (swap-line (cert [5 :var "m"]) "cost lp c.4 " (line (cert [5 :const 1]) "cost lp c.4 ")))
+                   :constraint)
+        "a certificate that leaves the box out is refused"))
+  (let [cert (infer/certificate down3 {})]
+    (is (= "cost none :recursion 9" (line cert "cost none ")) "the box at the self call makes the recursion allocate")
+    (is (:ok (check/check cert)))))
+
 (deftest what-the-checker-will-not-compute-with
   (let [cert (infer/certificate branchy {})]
     (is (contains? (whys (swap-line cert "cost lp c.2 " "cost lp c.2 -1")) :negative))
@@ -356,6 +383,64 @@
   (is (not= (axioms/axioms-id) (axioms/id-of (assoc-in axioms/rows [["vector" []] :blocks] 2)))
       "a changed number is another table")
   (is (not= (axioms/axioms-id) (axioms/id-of (assoc-in axioms/rows [["vector" []] :why] "another reading")))))
+
+;; §2.8 (B): a domain line states a parameter's kind, and the checker re-derives every op whose row reads its receiver's
+;; kind (:of) against it. (defn g [m] (:b m)), m a map: get-map's keyword row
+(def kw-get [0 :defn "t/g" ["m"] [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const :kw]]])
+(deftest a-domain-line-is-re-derived
+  (let [cert (infer/certificate kw-get {:dom [["m" "map"]]})
+        r (check/check cert)]
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= "cost dom m map" (line cert "cost dom ")))
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom m vector")) :dom) "a domain the body contradicts")
+    (is (contains? (whys (edit cert (fn [l] (when-not (str/starts-with? l "cost dom ") l)))) :dom)
+        "a row for one kind takes no receiver of unknown kind")
+    (is (contains? (whys (str cert "\ncost dom q map")) :dom) "a domain line for no parameter")))
+
+;; a get's key is of its row's class: a keyword literal (:kw), or of a map an integer within 32 bits (:int: a literal, or
+;; a rem by a nonzero literal of at most 2^31): (defn gi [m i] (get m (rem i 1000)))
+(def int-get [0 :defn "t/gi" ["m" "i"] [1 :op "get-map" ["any" "box"] [2 :var "m"] [3 :op "rem" ["box" "box"] [4 :var "i"] [5 :const 1000]]]])
+(deftest a-key-is-of-its-rows-class
+  (let [cert (infer/certificate int-get {:dom [["m" "map"]]})]
+    (is (:ok (check/check cert)) (pr-str (:refused (check/check cert))))
+    (is (contains? (whys (str/replace cert "[5 :const 1000]" "[5 :const 0]")) :dom) "a rem by zero")
+    (is (:ok (check/check (str/replace cert "[5 :const 1000]" "[5 :const 2147483647]"))) "a rem by i32's largest"))
+  (let [var-key [0 :defn "t/gv" ["m" "i"] [1 :op "get-map" ["any" "box"] [2 :var "m"] [3 :var "i"]]]
+        int-kw [0 :defn "t/gk" ["m"] [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const 7]]]
+        lit-int [0 :defn "t/gl" ["m"] [1 :op "get-map" ["any" "box"] [2 :var "m"] [3 :const -7]]]]
+    (is (contains? (whys (infer/certificate var-key {:dom [["m" "map"]]})) :dom) "a local key: no class")
+    (is (contains? (whys (infer/certificate int-kw {:dom [["m" "map"]]})) :dom) "an integer on the keyword row")
+    (is (:ok (check/check (infer/certificate lit-int {:dom [["m" "map"]]}))) "an integer literal on the integer row")))
+
+;; a map literal's keys are its row's :at operands: (defn m [x] {:a x :b x})
+(def kv-map [0 :defn "t/m" ["x"] [1 :op "map" ["any" "any" "any" "any"] [2 :const :kw] [3 :var "x"] [4 :const :kw] [5 :var "x"]]])
+(deftest a-map-literals-keys-are-its-rows
+  (let [cert (infer/certificate kv-map {})]
+    (is (:ok (check/check cert)) (pr-str (:refused (check/check cert))))
+    (is (contains? (whys (str/replace cert "[4 :const :kw]" "[4 :const 7]")) :dom) "an integer key")
+    (is (contains? (whys (str/replace cert "[4 :const :kw]" "[4 :const :other]")) :dom) "a keyword past the key memo")))
+
+;; (defn s [a] (reset! a [])): a store takes a value of the atom's content kind, and what it stores outlives the call,
+;; so a body that stores keeps all it allocates (S8)
+(def store-vec [0 :defn "t/s" ["a"] [1 :op "reset-atom" ["any" "any"] [2 :var "a"] [3 :op "vector" []]]])
+(deftest a-store-keeps-what-it-stores
+  (let [cert (infer/certificate store-vec {:dom [["a" "atom/vector"]]})
+        r (check/check cert)]
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= (:bound r) (:kept r)) "S8: kept is the blocks bound")
+    (is (contains? (whys (swap-line cert "cost kept blocks " "cost kept blocks 0")) :bound))
+    (is (contains? (whys (swap-line cert "cost dom " "cost dom a atom/map")) :dom) "a vector stored in an atom of maps")))
+
+;; the analyzer's core writes a keyword literal's printed length, and cir-of reads one past 62 B (the kernel's key memo,
+;; program_runtime.vs kkl_slot) as no keyword class
+(deftest cir-of-reads-a-long-keyword-as-other
+  (let [lit (fn [len] (nth (infer/cir-of [:defn "t/k" [[0 "m" nil]] [:lit "kw" len]]) 4))
+        g (fn [len] (nth (infer/cir-of-in [:defn "t/k" [[0 "m" nil]] [:call "get" [[:local 0 "m" nil] [:lit "kw" len]]]]
+                                          [["m" "map"]] {}) 4))]
+    (is (= [1 :const :kw] (lit 62)))
+    (is (= [1 :const :other] (lit 63)))
+    (is (= [1 :op "get-map" ["any" "any"] [2 :var "m"] [3 :const :kw]] (g 62)))
+    (is (= [1 :any "dom get"] (g 63)) "a keyword past the key memo takes no row")))
 
 ;; §2.7: the checker is the part a reader has to trust, so its size is a rule: 400 lines, held here until step 7's
 ;; gate holds it over the tree. It solves nothing: it requires the axiom table and no other part of unit 7

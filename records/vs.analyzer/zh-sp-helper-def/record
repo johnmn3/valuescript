@@ -35,8 +35,8 @@ leaf fn 28 "vs.analyzer/zh-sp-def-count"
 leaf fn 29 "last"
 leaf fn 30 "vs.analyzer/zh-sp-def-last"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.analyzer/zh-sp-helper-def" ["kind"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.analyzer/zh-sp-def-rel"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.analyzer/zh-sp-def-take"] [7 :if [8 :any "no-axiom ="] [9 :call "vs.analyzer/zh-sp-def-take-while"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.analyzer/zh-sp-def-drop"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.analyzer/zh-sp-def-filter"] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/zh-sp-def-map"] [19 :if [20 :any "no-axiom ="] [21 :call "vs.analyzer/zh-sp-def-mc"] [22 :if [23 :any "no-axiom ="] [24 :call "vs.analyzer/zh-sp-def-part"] [25 :if [26 :any "no-axiom ="] [27 :call "vs.analyzer/zh-sp-def-interleave"] [28 :if [29 :any "no-axiom ="] [30 :call "vs.analyzer/zh-sp-def-concat"] [31 :if [32 :any "no-axiom ="] [33 :call "vs.analyzer/zh-sp-def-distinct"] [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/zh-sp-def-reduce"] [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/zh-sp-def-reduce1"] [40 :if [41 :any "no-axiom ="] [42 :call "vs.analyzer/zh-sp-def-count"] [43 :if [44 :any "no-axiom ="] [45 :call "vs.analyzer/zh-sp-def-last"] [46 :const nil]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
