@@ -42,7 +42,8 @@
                          prove/<its key>/ (its text, the vs.vsm sources, the pair's and the engine's stat signatures),
                          compiled there once by `<tree>/bin/vs compile` and built native once by
                          `vs-aot --build` (a program that does not build is split in two, down to one row, counted a
-                         :resource `no-program`). It is run by vs-aot in parts of 64 rows, a process a part (its words
+                         :resource `no-program`). It is run by vs-aot in parts of 64 rows, a process a part and three
+                         at once (VS_PROVE_JOBS), each namespace's bugs printed when it ends (its words
                          <tree> <from> <n>, its line `VSM-DIFF-PART: {…}`), split in two when a part gives no line, as
                          the census is. A line per model bug, cost bug and no-claim detail, then
                            VSM-ROWS: defs <n> rows <r> unmapped <u>
@@ -304,34 +305,59 @@
   [n detail]
   (merge diff-zero {:rows n :calls n :resource n :no-claims {detail n}}))
 
-(defn- diff-run-part
-  "the differential of rows [from, from + n), from a process of the namespace's program; a part whose process gives no
-   line is split in two, and one row that still gives none is counted a :resource no-answer (its exit and last line
-   of stderr here)"
-  [root d from n]
-  (let [r (h/proc-run [(str root "/src/engine/aot/out/vs-aot") "--names" (:names d) "--dir" "/::/" (:wasm d)
-                       root (str from) (str n)]
-                      {:in :null :out :capture :err :capture :env {"VS_SOURCEMAP" "0"}})
-        l (some (fn [l] (when (str/starts-with? l "VSM-DIFF-PART: ") l)) (str/split-lines (or (:out r) "")))]
-    (cond (and (= 0 (:exit r)) (some? l)) (read-string (subs l 15))
-          (> n 1) (let [h (quot n 2)]
-                    (diff-merge (diff-run-part root d from h) (diff-run-part root d (+ from h) (- n h))))
-          :else (do (errln "diff-corpus: row " from " of " (:wasm d) ": its process exited " (:exit r) ", "
-                           (last (str/split-lines (or (:err r) ""))))
-                    (unanswered 1 "no-answer")))))
+(def ^:private diff-jobs
+  "part processes run at once (VS_PROVE_JOBS, else 3): a part runs on one core, and serially the corpus did not fit a
+   two-hour job (MEASURED 2026-12-17, 1:05-1:13 PM ET: vs.reader's 113 rows took 500 s, 149 s of it the program's
+   compile and build, one part at a time on a box of 4 cores)"
+  (let [v (System/getenv "VS_PROVE_JOBS")
+        n (when (some? v) (parse-long v))]
+    (if (and (some? n) (pos? n)) n 3)))
+
+(defn- part-answer
+  "a part process's summary (its `VSM-DIFF-PART: ` line, read), or nil when it exited otherwise or gave none"
+  [r]
+  (let [l (some (fn [l] (when (str/starts-with? l "VSM-DIFF-PART: ") l)) (str/split-lines (or (:out r) "")))]
+    (when (and (= 0 (:exit r)) (some? l)) (read-string (subs l 15)))))
+
+(defn- diff-run-parts
+  "the differential of the program's rows [0, total), in parts of diff-part-size rows, diff-jobs processes at once (a
+   part's words <tree> <from> <n>). A part whose process gives no line is split in two and both halves queued; one row
+   that still gives none is counted a :resource no-answer (its exit and last line of stderr here)"
+  [root d total]
+  (let [argv0 [(str root "/src/engine/aot/out/vs-aot") "--names" (:names d) "--dir" "/::/" (:wasm d) root]
+        opts {:in :null :out :capture :err :capture :env {"VS_SOURCEMAP" "0"}}]
+    (loop [queue (vec (map (fn [from] [from (min diff-part-size (- total from))]) (range 0 total diff-part-size)))
+           running {}
+           acc diff-zero]
+      (cond
+        (and (seq queue) (< (count running) diff-jobs))
+        (let [[from n] (first queue)
+              id (h/proc-spawn (conj argv0 (str from) (str n)) opts)]
+          (recur (subvec queue 1) (assoc running id [from n]) acc))
+        (seq running)
+        (let [r (h/proc-wait nil)
+              part (get running (:id r))
+              running (dissoc running (:id r))
+              a (when (some? part) (part-answer r))]
+          (cond (nil? part) (recur queue running acc)
+                (some? a) (recur queue running (diff-merge acc a))
+                (> (nth part 1) 1) (let [[from n] part
+                                         h (quot n 2)]
+                                     (recur (conj queue [from h] [(+ from h) (- n h)]) running acc))
+                :else (do (errln "diff-corpus: row " (nth part 0) " of " (:wasm d) ": its process exited " (:exit r)
+                                 ", " (last (str/split-lines (or (:err r) ""))))
+                          (recur queue running (diff-merge acc (unanswered 1 "no-answer"))))))
+        :else acc))))
 
 (defn- diff-rows
-  "the differential of a namespace's rows: its program built (driver-for), then run a part of diff-part-size rows at a
-   time. A program that does not build is split in two and each half built, down to one row, which is counted a
-   :resource `no-program` (the failing step and its last lines here)"
+  "the differential of a namespace's rows: its program built (driver-for), then run (diff-run-parts). A program that
+   does not build is split in two and each half built, down to one row, which is counted a :resource `no-program` (the
+   failing step and its last lines here)"
   [root rows]
   (if (empty? rows)
     diff-zero
     (let [d (driver-for root rows)]
-      (cond (nil? (:failed d))
-            (reduce (fn [a from] (diff-merge a (diff-run-part root d from (min diff-part-size (- (count rows) from)))))
-                    diff-zero
-                    (range 0 (count rows) diff-part-size))
+      (cond (nil? (:failed d)) (diff-run-parts root d (count rows))
             (> (count rows) 1)
             (let [h (quot (count rows) 2)]
               (errln "diff-corpus: the program of " (count rows) " rows failed its " (:failed d) " (" (:tail d)
@@ -342,7 +368,8 @@
 
 (defn- diff-corpus
   "`--diff-corpus [<ns> …]`: the differential over the recorded definitions of the namespaces named (the thirteen
-   corpus namespaces when none is), a program a namespace (driver-for), run a part at a time"
+   corpus namespaces when none is), a program a namespace (driver-for). Each namespace's bugs are printed when it ends
+   (and its line and its ten most frequent no-claims on stderr), so a run stopped part-way keeps them; the totals last"
   [root nss]
   (let [rd (str root "/records")]
     (when-not (fs/directory? rd)
@@ -353,13 +380,15 @@
                       (let [t1 (System/currentTimeMillis)
                             nr (ns-rows root rd nd)
                             cn (merge (diff-rows root (:rows nr)) (select-keys nr [:defs :unmapped]))]
+                        (doseq [b (:model-bugs cn)] (println "model-bug" (pr-str b)))
+                        (doseq [b (:cost-bugs cn)] (println "cost-bug" (pr-str b)))
                         (errln "diff-corpus: " nd " defs " (:defs cn) " rows " (:rows cn) " " (chk/verdict-line cn)
-                               ", " (- (System/currentTimeMillis) t1) " ms")
+                               " " (chk/unit-n-line cn) ", " (- (System/currentTimeMillis) t1) " ms")
+                        (doseq [kv (take 10 (sort-by (fn [kv] (- (val kv))) (:no-claims cn)))]
+                          (errln "diff-corpus: " nd " no-claim " (val kv) " " (key kv)))
                         (merge (diff-merge acc cn) {:defs (+ (:defs acc) (:defs cn)) :unmapped (+ (:unmapped acc) (:unmapped cn))})))
                     (merge diff-zero {:defs 0 :unmapped 0})
                     dirs)]
-      (doseq [b (:model-bugs c)] (println "model-bug" (pr-str b)))
-      (doseq [b (:cost-bugs c)] (println "cost-bug" (pr-str b)))
       (doseq [kv (sort-by (fn [kv] (- (val kv))) (:no-claims c))] (println "no-claim" (val kv) (key kv)))
       (println (str "VSM-ROWS: defs " (:defs c) " rows " (:rows c) " unmapped " (:unmapped c)))
       (println (chk/verdict-line c))
