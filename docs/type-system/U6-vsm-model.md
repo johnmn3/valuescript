@@ -669,6 +669,19 @@ claim about `eval` at fuel n uses the claim at n − 1.
   bake) is refused `kernel-port` before its span is sought. Its form is indented in its module's one top-level form,
   so the span search, which steps back to a `(` that opens a line, read every one `stale-record`, and scanned the whole
   module once per occurrence of a common name: one part of 128 `boot.vs` records ran past 12 minutes at 1.2 GB.
+- **The corpus's rows: `vs prove --diff-corpus [<ns> …]`.** A recorded definition whose unit-1 type (its record's
+  `type 1` line) gives every parameter an input kind is a `:def` row (`vs.vsm.check/def-row`; `:marked` when its
+  source declares `{:vs/lang true}`, and `unit-n?` names that row's disagreements about numbers as waiting on unit N).
+  A compiled program does not intern a definition the core carries as a var. Measured 2026-12-17 on main
+  `f7957e9f391` with `bin/vs run` of a probe: `(resolve 'vs.compiler-utils/form-count)` and `(resolve 'vs.core/inc)`
+  answer nil, `requiring-resolve` too, while a direct call answers 3 and `(resolve 'clojure.string/join)` answers its
+  var. The first version filtered rows by `resolve` and read `VSM-ROWS: defs 32 rows 0 unmapped 6 unresolved 26` on
+  `vs.compiler-utils` (12:25-12:31 PM ET). So a `:def` row's program calls its definition from a lambda
+  (`call-text`, in `driver-source` too), and each namespace's rows are one program
+  (`vs.vsm.check/corpus-driver-source`), compiled once by `<tree>/bin/vs compile`, built native once by
+  `vs-aot --build`, and run by `vs-aot` in parts of 64 rows (`VSM-DIFF-PART: <part-summary>`), a process a part. A
+  second probe the same day showed what that needs: a corpus fn as a value, in a map, a private definition
+  (`vs.reader/ratio-integral`) and `*command-line-args*` under `vs-aot` all answer (compile 37 s, run 0 s).
 
 ### 2.7 The one foreign step: `vs recheck`
 

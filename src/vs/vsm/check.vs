@@ -35,7 +35,9 @@
    (def-row nm ty marked?) → a recorded definition's row from unit 1's type of it (param-kinds), or nil
    (unit-n? row call) → does a bug wait on unit N: a :marked row's disagreement about numbers
    (unit-n-line c)   → \"VSM-DIFF-UNIT-N: model-bug <m> of <M> cost-bug <k> of <K>\"
-   (driver-source rows) → the program `vs prove --diff` runs: the rows compiled, then the check"
+   (driver-source rows) → the program `vs prove --diff` runs: the rows compiled, then the check
+   (corpus-driver-source rows) → the program `vs prove --diff-corpus` runs over one namespace's rows, a part at a time
+   (part-summary c)  → a part's check as the data that program prints"
   (:require [clojure.string :as str]
             [vs.vsm.model :as m]
             [vs.vsm.observe :as obs]
@@ -404,25 +406,81 @@
   [rows]
   (vec (sort (distinct (keep (fn [r] (when (some? (:def r)) (namespace (symbol (:def r))))) rows)))))
 
+(defn- call-text
+  "a :def row's compiled fn, as the text of a lambda that calls the definition directly. A compiled program does not
+   intern as a var a definition the core carries: (resolve 'vs.compiler-utils/form-count) and (resolve 'vs.core/inc)
+   answer nil there while a direct call answers (MEASURED 2026-12-17, main f7957e9f391, bin/vs run of a probe; a
+   linked library's var, clojure.string/join, resolves), so the row's program holds the call, and passes no fn as a
+   value"
+  [r]
+  (let [ps (mapv (fn [p] (str (first p))) (:params r))]
+    (str "(fn [" (str/join " " ps) "] (" (:def r) (apply str (map (fn [p] (str " " p)) ps)) "))")))
+
+(defn- row-text
+  "a row as program text: a :form row's fn compiled beside its quoted form (§2.6: the row carries both, so no eval), a
+   :def row's definition called by a lambda (call-text)"
+  [r]
+  (let [rest-text (str "(quote " (pr-str (dissoc r :fn :form)) ")")]
+    (cond (some? (:form r)) (str "(assoc " rest-text " :fn " (pr-str (:form r)) " :form (quote " (pr-str (:form r)) "))")
+          (some? (:def r)) (str "(assoc " rest-text " :fn " (call-text r) ")")
+          :else rest-text)))
+
 (defn driver-source
   "the text of the program `vs prove --diff` runs over rows read as data: it links vs.vsm.check and every namespace a
-   :def row names, writes each :form row as its fn compiled beside its quoted form (§2.6: the row carries both, so no
-   eval), prints the verdict line and one line per model bug and cost bug, and exits 0 iff the check passes"
+   :def row names, writes each row as program text (row-text), prints the verdict line and one line per model bug and
+   cost bug, and exits 0 iff the check passes"
   [rows]
-  (let [row-text (fn [r]
-                   (let [rest-text (str "(quote " (pr-str (dissoc r :fn :form)) ")")]
-                     (if (some? (:form r))
-                       (str "(assoc " rest-text " :fn " (pr-str (:form r)) " :form (quote " (pr-str (:form r)) "))")
-                       rest-text)))]
-    (str "(ns vsm-diff-driver\n  (:require [vs.vsm.check :as chk]"
-         (apply str (map (fn [n] (str "\n            [" n "]")) (row-namespaces rows)))
-         "))\n\n(def rows\n  ["
-         (str/join "\n   " (map row-text rows))
-         "])\n\n(let [c (chk/check-rows rows)]\n"
-         "  (doseq [b (:model-bugs c)] (println \"model-bug\" (pr-str b)))\n"
-         "  (doseq [b (:cost-bugs c)] (println \"cost-bug\" (pr-str b)))\n"
-         "  (println (chk/verdict-line c))\n"
-         "  (System/exit (if (chk/passes? c) 0 1)))\n")))
+  (str "(ns vsm-diff-driver\n  (:require [vs.vsm.check :as chk]"
+       (apply str (map (fn [n] (str "\n            [" n "]")) (row-namespaces rows)))
+       "))\n\n(def rows\n  ["
+       (str/join "\n   " (map (fn [r] (row-text r)) rows))
+       "])\n\n(let [c (chk/check-rows rows)]\n"
+       "  (doseq [b (:model-bugs c)] (println \"model-bug\" (pr-str b)))\n"
+       "  (doseq [b (:cost-bugs c)] (println \"cost-bug\" (pr-str b)))\n"
+       "  (println (chk/verdict-line c))\n"
+       "  (System/exit (if (chk/passes? c) 0 1)))\n"))
+
+(def part-keys
+  "the counts a part's summary carries"
+  [:rows :calls :agree :throws :no-claim :model-bug :resource :cost-bug])
+
+(defn part-summary
+  "a part's check as the data its program prints: the counts, the bugs (each argument, answer and model clipped to 240
+   characters) and the no-claims by detail"
+  [c]
+  (let [clip (fn [x] (let [s (pr-str x)] (if (> (count s) 240) (str (subs s 0 240) "…") s)))
+        shown (fn [b] (cond-> (assoc b :args (clip (:args b)))
+                        (contains? b :vs) (assoc :vs (clip (:vs b)))
+                        (contains? b :model) (assoc :model (clip (:model b)))))]
+    (merge (select-keys c part-keys)
+           {:model-bugs (mapv (fn [b] (shown b)) (:model-bugs c))
+            :cost-bugs (mapv (fn [b] (shown b)) (:cost-bugs c))
+            :no-claims (:no-claims c)})))
+
+(def ^:private corpus-chunk
+  "rows a `(def rows-<k> …)` form of the corpus program holds: the program is many forms, never one large one"
+  64)
+
+(defn corpus-driver-source
+  "the text of the program `vs prove --diff-corpus` runs over one namespace's :def rows: it links vs.vsm.check,
+   vs.vsm.translate and the rows' namespaces (vs.core is always linked), holds each row as program text (row-text) in
+   forms of corpus-chunk rows, and, run with the words <tree> <from> <n>, checks rows [from, from + n) against the
+   tree's records/ and prints one line `VSM-DIFF-PART: <part-summary>`"
+  [rows]
+  (let [chunks (partition-all corpus-chunk rows)]
+    (str "(ns vsm-corpus-driver\n  (:require [vs.vsm.check :as chk]\n            [vs.vsm.translate :as tr]"
+         (apply str (map (fn [n] (str "\n            [" n "]")) (remove (fn [n] (= n "vs.core")) (row-namespaces rows))))
+         "))\n"
+         (apply str (map-indexed (fn [k ch] (str "\n(def rows-" k "\n  [" (str/join "\n   " (map (fn [r] (row-text r)) ch)) "])\n"))
+                                 chunks))
+         "\n(def rows (reduce (fn [a b] (into a b)) [] ["
+         (str/join " " (map (fn [k] (str "rows-" k)) (range (count chunks))))
+         "]))\n\n(let [[root from n] *command-line-args*\n"
+         "      from (min (parse-long from) (count rows))\n"
+         "      part (subvec rows from (min (count rows) (+ from (parse-long n))))]\n"
+         "  (tr/set-tree! root)\n"
+         "  (println (str \"VSM-DIFF-PART: \" (pr-str (chk/part-summary (chk/check-rows part)))))\n"
+         "  (System/exit 0))\n")))
 
 ;; ── the census: what the translator does with a set of definitions ───────────────────────────────────────────────────
 

@@ -121,3 +121,20 @@
       "an unmarked row answers PLAN §3a's numbers already")
   (is (= "VSM-DIFF-UNIT-N: model-bug 1 of 2 cost-bug 0 of 0"
          (chk/unit-n-line {:model-bug 2 :cost-bug 0 :model-bugs [{:unit-n true} {:unit-n false}] :cost-bugs []}))))
+
+;; a compiled program does not intern a definition the core carries as a var (resolve answers nil for it), so a :def
+;; row's program calls the definition directly, from a lambda
+(deftest a-def-rows-program-calls-the-definition
+  (let [rows [{:def "a.b/c" :params '[[p0 :long] [p1 :any]] :runs 20 :max-no-claim 1.0}
+              {:def "vs.core/d" :params [] :runs 1 :max-no-claim 1.0}]
+        src (chk/corpus-driver-source rows)]
+    (is (str/includes? src "(fn [p0 p1] (a.b/c p0 p1))"))
+    (is (str/includes? src "(fn [] (vs.core/d))"))
+    (is (str/includes? src "\n            [a.b]"))
+    (is (not (str/includes? src "[vs.core]")) "vs.core is always linked")
+    (is (str/includes? src "(def rows-0\n"))
+    (is (str/includes? (chk/driver-source rows) "(fn [p0 p1] (a.b/c p0 p1))") "vs prove --diff calls it the same way"))
+  (is (= {:rows 1 :calls 2 :agree 1 :throws 0 :no-claim 1 :model-bug 0 :resource 0 :cost-bug 0
+          :model-bugs [] :cost-bugs [] :no-claims {"refused x" 1}}
+         (chk/part-summary {:rows 1 :calls 2 :agree 1 :throws 0 :no-claim 1 :model-bug 0 :resource 0 :cost-bug 0
+                            :model-bugs [] :cost-bugs [] :no-claims {"refused x" 1} :tally {} :over-no-claim []}))))

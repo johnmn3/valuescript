@@ -35,11 +35,16 @@
      vs prove --diff-corpus [<ns> …]
                          the differential over the recorded definitions of the namespaces named (the thirteen corpus
                          namespaces, docs/build.md, when none is): each definition whose unit-1 type (its record's
-                         `type` line) gives every parameter an input kind is a :def row (vs.vsm.check/def-row), checked
-                         in this process, which links the corpus. In parts of 64 record directories, a process a part
-                         (`--diff-part <ns-dir> <from> <n>`, `VSM-DIFF-PART: {…}`), split in two when a part gives no
-                         line, as the census is. A line per model bug, cost bug and no-claim detail, then
-                           VSM-ROWS: defs <n> rows <r> unmapped <u> unresolved <x>
+                         `type` line) gives every parameter an input kind is a :def row (vs.vsm.check/def-row). A
+                         compiled program does not intern a definition the core carries as a var (resolve answers nil
+                         for it, MEASURED 2026-12-17), so each namespace's rows are a program of their own that calls
+                         each definition directly (vs.vsm.check/corpus-driver-source), written under <cache home>/vs/
+                         prove/<its sha256>/, compiled there once by `<tree>/bin/vs compile` and built native once by
+                         `vs-aot --build` (a program that does not build is split in two, down to one row, counted a
+                         :resource `no-program`). It is run by vs-aot in parts of 64 rows, a process a part (its words
+                         <tree> <from> <n>, its line `VSM-DIFF-PART: {…}`), split in two when a part gives no line, as
+                         the census is. A line per model bug, cost bug and no-claim detail, then
+                           VSM-ROWS: defs <n> rows <r> unmapped <u>
                            VSM-DIFF: rows <n> agree <a> throws <t> no-claim <c> model-bug <m> cost-bug <k> resource <r>
                            VSM-DIFF-UNIT-N: model-bug <m'> of <m> cost-bug <k'> of <k>
                          the last naming the bugs that wait on unit N (vs.vsm.check/unit-n?): a marked definition's
@@ -54,21 +59,7 @@
             [vs.vsm.check :as chk]
             [vs.vsm.theorems :as thms]
             [vs.vsm.translate :as tr]
-            [vs.vsm.typing :as typing]
-            ;; --diff-corpus observes the corpus's own compiled definitions in this process: a program resolves only
-            ;; what it links (vs.vsm.observe), so the thirteen corpus namespaces are linked here (vs.core always is)
-            [vs.reader]
-            [vs.ir]
-            [vs.analyzer-scope]
-            [vs.macros]
-            [vs.analyzer]
-            [vs.jit.wasm-numtype]
-            [vs.jit.wasm-builder]
-            [vs.jit-wasm]
-            [vs.jit.runtime-abi]
-            [vs.compiler-utils]
-            [vs.wasm.backend]
-            [vs.wasm.encode]))
+            [vs.vsm.typing :as typing]))
 
 (defn- usage! []
   (binding [*out* *err*] (println "usage: vs prove [--diff <rows.edn> | --census [<ns> …] | --diff-corpus [<ns> …]]"))
@@ -209,13 +200,13 @@
 ;; ── --diff-corpus: the differential over the corpus's recorded definitions ───────────────────────────────────────────
 
 (def ^:private corpus-namespaces
-  "the thirteen corpus files' namespaces (docs/build.md; toolchain/vs-build.vs's corpus list), each linked above"
+  "the thirteen corpus files' namespaces (docs/build.md; toolchain/vs-build.vs's corpus list)"
   ["vs.reader" "vs.ir" "vs.analyzer-scope" "vs.macros" "vs.analyzer" "vs.core" "vs.jit.wasm-numtype"
    "vs.jit.wasm-builder" "vs.jit-wasm" "vs.jit.runtime-abi" "vs.compiler-utils" "vs.wasm.backend" "vs.wasm.encode"])
 
 (def ^:private diff-part-size
-  "record directories a --diff-part process takes: each translated definition is translated with its callees and run
-   20 times on both sides, and a compiled program frees only what an atom's write replaces (census-part)"
+  "rows a part process checks: each row's definition is translated with its callees and run up to 20 times on both
+   sides, and a compiled program frees only what an atom's write replaces (census-part)"
   64)
 
 (defn- record-entry
@@ -241,66 +232,101 @@
       (let [q (or (str/index-of text "(:require" p) (min (count text) (+ p 65536)))]
         (str/includes? (subs text p q) ":vs/lang true")))))
 
-(def ^:private diff-keys [:rows :calls :agree :throws :no-claim :model-bug :resource :cost-bug])
-
-(defn- diff-part
-  "`--diff-part <ns-dir> <from> <n>`: the differential over record directories [from, from + n) of one namespace
-   directory — a row for each definition whose type gives its parameters a kind (vs.vsm.check/def-row) — as one line
-   `VSM-DIFF-PART: {…}`: the check's counts, its bugs, its no-claims by detail (a refusal reads `refused <reason>`),
-   :defs and :unmapped"
-  [root nd from n]
-  (let [rd (str root "/records")
-        dds (record-dirs rd nd)
-        from (min from (count dds))
-        es (vec (keep (fn [dd] (record-entry rd nd dd)) (subvec dds from (min (count dds) (+ from n)))))
+(defn- ns-rows
+  "the rows of a namespace directory's records: {:defs n :unmapped u :rows [row …]}, a row for each definition whose
+   unit-1 type gives every parameter an input kind (vs.vsm.check/def-row), :marked when its source declares
+   {:vs/lang true}"
+  [root rd nd]
+  (let [es (vec (keep (fn [dd] (record-entry rd nd dd)) (record-dirs rd nd)))
         marks (atom {})
         marked? (fn [src] (if (contains? @marks src)
                             (get @marks src)
                             (let [m (and (some? src) (marked-source? root src))] (swap! marks assoc src m) m)))
-        mapped (vec (keep (fn [e] (chk/def-row (:name e) (:type e) (marked? (:source e)))) es))
-        ;; a definition this process does not link (or cannot resolve) is no row: the observer throws on it
-        rows (filterv (fn [r] (some? (try (resolve (symbol (:def r))) (catch :default _ nil)))) mapped)
-        clip (fn [x] (let [s (pr-str x)] (if (> (count s) 240) (str (subs s 0 240) "…") s)))
-        shown (fn [b] (cond-> (assoc b :args (clip (:args b)))
-                        (contains? b :vs) (assoc :vs (clip (:vs b)))
-                        (contains? b :model) (assoc :model (clip (:model b)))))]
-    (tr/set-tree! root)
-    (let [c (chk/check-rows rows)]
-      (println (str "VSM-DIFF-PART: "
-                    (pr-str (merge (select-keys c diff-keys)
-                                   {:defs (count es) :unmapped (- (count es) (count mapped))
-                                    :unresolved (- (count mapped) (count rows))
-                                    :model-bugs (mapv (fn [b] (shown b)) (:model-bugs c))
-                                    :cost-bugs (mapv (fn [b] (shown b)) (:cost-bugs c))
-                                    :no-claims (:no-claims c)}))))
-      0)))
+        rows (vec (keep (fn [e] (chk/def-row (:name e) (:type e) (marked? (:source e)))) es))]
+    {:defs (count es) :unmapped (- (count es) (count rows)) :rows rows}))
+
+(defn- driver-for
+  "the namespace's part program (vs.vsm.check/corpus-driver-source), under <cache home>/vs/prove/<its sha256>/,
+   compiled there once (`<tree>/bin/vs compile`, VS_SOURCEMAP=0) and built native once (`vs-aot --build`), a file
+   `built` marking both done: {:wasm :names} or {:failed <the step> :tail <its last lines>}"
+  [root rows]
+  (let [src (chk/corpus-driver-source rows)
+        dir (str (cache-home) "/vs/prove/" (subs (crypto/sha256-hex src) 0 16))
+        drv (str dir "/vsm_corpus_driver.vs")
+        wasm (str dir "/vsm_corpus_driver.wasm")
+        names (str dir "/vsm_corpus_driver.names")
+        built (str dir "/built")
+        tail (fn [r] (str/join " | " (take-last 6 (str/split-lines (str (or (:out r) "") "\n" (or (:err r) ""))))))
+        opts {:in :null :out :capture :err :capture :env {"VS_SOURCEMAP" "0"}}]
+    (when-not (and (fs/mkdirs dir) (fs/write-file drv src))
+      (throw (ex-info (str "cannot write " drv) {})))
+    (if (fs/file? built)
+      {:wasm wasm :names names}
+      (let [t0 (System/currentTimeMillis)
+            c (h/proc-run [(str root "/bin/vs") "compile" drv "-o" wasm] opts)]
+        (if-not (and (= 0 (:exit c)) (fs/file? wasm))
+          {:failed "compile" :tail (tail c)}
+          (let [b (h/proc-run [(str root "/src/engine/aot/out/vs-aot") "--build" wasm] opts)]
+            (if-not (= 0 (:exit b))
+              {:failed "build" :tail (tail b)}
+              (do (fs/write-file built "")
+                  (errln "diff-corpus: " (count rows) " rows, the program " drv " compiled and built in "
+                         (- (System/currentTimeMillis) t0) " ms")
+                  {:wasm wasm :names names}))))))))
+
+(def ^:private diff-zero
+  (merge (zipmap chk/part-keys (repeat 0)) {:model-bugs [] :cost-bugs [] :no-claims {}}))
 
 (defn- diff-merge [a b]
-  (merge (merge-with + (select-keys a (conj diff-keys :defs :unmapped :unresolved)) (select-keys b (conj diff-keys :defs :unmapped :unresolved)))
+  (merge (merge-with + (select-keys a chk/part-keys) (select-keys b chk/part-keys))
          {:model-bugs (into (:model-bugs a) (:model-bugs b))
           :cost-bugs (into (:cost-bugs a) (:cost-bugs b))
           :no-claims (merge-with + (:no-claims a) (:no-claims b))}))
 
-(def ^:private diff-zero
-  (merge (zipmap (conj diff-keys :defs :unmapped :unresolved) (repeat 0)) {:model-bugs [] :cost-bugs [] :no-claims {}}))
+(defn- unanswered
+  "n rows no process answered: each a :resource call, its detail named"
+  [n detail]
+  (merge diff-zero {:rows n :calls n :resource n :no-claims {detail n}}))
 
 (defn- diff-run-part
-  "the differential of the part, from a process of its own; a part whose process gives no line is split in two, and
-   one definition that still gives none is counted a :resource no-answer (its exit and last line of stderr here)"
-  [root nd from n]
-  (let [r (h/proc-run [(str root "/bin/vs") "prove" "--diff-part" nd (str from) (str n)]
-                      {:in :null :out :capture :err :capture})
+  "the differential of rows [from, from + n), from a process of the namespace's program; a part whose process gives no
+   line is split in two, and one row that still gives none is counted a :resource no-answer (its exit and last line
+   of stderr here)"
+  [root d from n]
+  (let [r (h/proc-run [(str root "/src/engine/aot/out/vs-aot") "--names" (:names d) "--dir" "/::/" (:wasm d)
+                       root (str from) (str n)]
+                      {:in :null :out :capture :err :capture :env {"VS_SOURCEMAP" "0"}})
         l (some (fn [l] (when (str/starts-with? l "VSM-DIFF-PART: ") l)) (str/split-lines (or (:out r) "")))]
     (cond (and (= 0 (:exit r)) (some? l)) (read-string (subs l 15))
           (> n 1) (let [h (quot n 2)]
-                    (diff-merge (diff-run-part root nd from h) (diff-run-part root nd (+ from h) (- n h))))
-          :else (do (errln "diff-corpus: " nd " record " from ": its process exited " (:exit r) ", "
+                    (diff-merge (diff-run-part root d from h) (diff-run-part root d (+ from h) (- n h))))
+          :else (do (errln "diff-corpus: row " from " of " (:wasm d) ": its process exited " (:exit r) ", "
                            (last (str/split-lines (or (:err r) ""))))
-                    (merge diff-zero {:defs 1 :rows 1 :calls 1 :resource 1 :no-claims {"no-answer" 1}})))))
+                    (unanswered 1 "no-answer")))))
+
+(defn- diff-rows
+  "the differential of a namespace's rows: its program built (driver-for), then run a part of diff-part-size rows at a
+   time. A program that does not build is split in two and each half built, down to one row, which is counted a
+   :resource `no-program` (the failing step and its last lines here)"
+  [root rows]
+  (if (empty? rows)
+    diff-zero
+    (let [d (driver-for root rows)]
+      (cond (nil? (:failed d))
+            (reduce (fn [a from] (diff-merge a (diff-run-part root d from (min diff-part-size (- (count rows) from)))))
+                    diff-zero
+                    (range 0 (count rows) diff-part-size))
+            (> (count rows) 1)
+            (let [h (quot (count rows) 2)]
+              (errln "diff-corpus: the program of " (count rows) " rows failed its " (:failed d) " (" (:tail d)
+                     "), split in two")
+              (diff-merge (diff-rows root (subvec rows 0 h)) (diff-rows root (subvec rows h))))
+            :else (do (errln "diff-corpus: " (:def (first rows)) " has no program: its " (:failed d) " failed, " (:tail d))
+                      (unanswered 1 "no-program"))))))
 
 (defn- diff-corpus
   "`--diff-corpus [<ns> …]`: the differential over the recorded definitions of the namespaces named (the thirteen
-   corpus namespaces when none is), each namespace in parts of diff-part-size record directories, a process a part"
+   corpus namespaces when none is), a program a namespace (driver-for), run a part at a time"
   [root nss]
   (let [rd (str root "/records")]
     (when-not (fs/directory? rd)
@@ -308,20 +334,18 @@
     (let [t0 (System/currentTimeMillis)
           dirs (mapv dir-name (if (empty? nss) corpus-namespaces nss))
           c (reduce (fn [acc nd]
-                      (let [k (count (record-dirs rd nd))
-                            t1 (System/currentTimeMillis)
-                            cn (reduce (fn [a from] (diff-merge a (diff-run-part root nd from (min diff-part-size (- k from)))))
-                                       diff-zero
-                                       (range 0 k diff-part-size))]
+                      (let [t1 (System/currentTimeMillis)
+                            nr (ns-rows root rd nd)
+                            cn (merge (diff-rows root (:rows nr)) (select-keys nr [:defs :unmapped]))]
                         (errln "diff-corpus: " nd " defs " (:defs cn) " rows " (:rows cn) " " (chk/verdict-line cn)
                                ", " (- (System/currentTimeMillis) t1) " ms")
-                        (diff-merge acc cn)))
-                    diff-zero
+                        (merge (diff-merge acc cn) {:defs (+ (:defs acc) (:defs cn)) :unmapped (+ (:unmapped acc) (:unmapped cn))})))
+                    (merge diff-zero {:defs 0 :unmapped 0})
                     dirs)]
       (doseq [b (:model-bugs c)] (println "model-bug" (pr-str b)))
       (doseq [b (:cost-bugs c)] (println "cost-bug" (pr-str b)))
       (doseq [kv (sort-by (fn [kv] (- (val kv))) (:no-claims c))] (println "no-claim" (val kv) (key kv)))
-      (println (str "VSM-ROWS: defs " (:defs c) " rows " (:rows c) " unmapped " (:unmapped c) " unresolved " (:unresolved c)))
+      (println (str "VSM-ROWS: defs " (:defs c) " rows " (:rows c) " unmapped " (:unmapped c)))
       (println (chk/verdict-line c))
       (println (chk/unit-n-line c))
       (errln "diff-corpus: " (count dirs) " namespaces, " (- (System/currentTimeMillis) t0) " ms")
@@ -337,8 +361,6 @@
       (and (= "--census-part" (first words)) (= 4 (count words)))
       (go (fn [] (census-part root (nth words 1) (parse-long (nth words 2)) (parse-long (nth words 3)))))
       (= "--diff-corpus" (first words)) (go (fn [] (diff-corpus root (vec (rest words)))))
-      (and (= "--diff-part" (first words)) (= 4 (count words)))
-      (go (fn [] (diff-part root (nth words 1) (parse-long (nth words 2)) (parse-long (nth words 3)))))
       :else (usage!))))
 
 (System/exit (run (vec *command-line-args*)))
