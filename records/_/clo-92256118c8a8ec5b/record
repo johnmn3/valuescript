@@ -1,7 +1,7 @@
 vs-record 1
 name clo-92256118c8a8ec5b
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
+span sha256:22a8f1a89e0b129b80e3705c8a613024692f9016fd83825f0ec58caef355c639 7170
 module clo-92256118c8a8ec5b clo-92256118c8a8ec5b.wasm sha256:1b2d289693bd0dc725a439a2c221a4e7df8255427e6d26ecbf299d87dc92526f 527 kind=1 cid=clo-92256118c8a8ec5b capc=0 argc=2 arity=66
 leaf clo-92256118c8a8ec5b 0 "vs.core/rt-vec-lit"
 leaf clo-92256118c8a8ec5b 1 "vs.core/prog--clojure-edn--read-string--&"

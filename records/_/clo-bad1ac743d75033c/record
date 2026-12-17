@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bad1ac743d75033c
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c289f2d8ef4c28b4c88ba93d9e0d1f228bd4128fb3e0cadb14df034b355ec2cc 6691
+span sha256:22a8f1a89e0b129b80e3705c8a613024692f9016fd83825f0ec58caef355c639 7170
 module clo-bad1ac743d75033c clo-bad1ac743d75033c.wasm sha256:5ea8a6633d8835dbdfc1e104421afa4cf187ab48162e59381ecc18b656a9da4c 439 kind=1 cid=clo-bad1ac743d75033c capc=0 argc=1 arity=65
 leaf clo-bad1ac743d75033c 0 "transient?"
 layout value
