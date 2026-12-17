@@ -32,8 +32,8 @@ inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-iatom-reset
 inline vs.core/prog-h-state-aset
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--reset!--2" ["a" "v"] [1 :if [2 :if [3 :any "no-axiom vs.core/-atom-or-volatile?"] [4 :any "no-axiom vs.core/rt-nil?"] [5 :const :other]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :any "op do"]] [9 :if [10 :any "no-axiom vs.core/-atom-or-volatile?"] [11 :let "r" [12 :any "no-axiom vs.core/prog-h-state-aset"] [13 :any "op do"]] [14 :any "no-axiom vs.core/prog-h-iatom-reset"]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

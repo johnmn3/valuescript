@@ -9,8 +9,8 @@ leaf fn 2 "vs.analyzer/eo-own-line"
 leaf fn 3 "vector"
 leaf fn 4 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Get t0 [:key :arity] t8] [:Get t0 [:key :effect] t2] [:Get t0 [:key :own] t6] [:Get t0 [:key :rest] t9] [:Get t2 [:key :cells] t3] [:Get t2 [:key :labels] t4] [:Get t2 [:key :latent] t5] [:Get t6 [:key :params] t1] [:Get t6 [:key :result] t7] [:Seqable t1 t10] [:Seqable t7 :string]] [:fn [[t0] [:vec :string]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-lines" ["summary"] [1 :let "e" [2 :call "vs.analyzer/eo-summary-entry" [3 :var "summary"]] [4 :let "lu__retf192410041_0" [5 :any "no-axiom vector"] [6 :any "op do"]]]]
 cost none :callee 2
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

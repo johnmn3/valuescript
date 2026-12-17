@@ -16,8 +16,8 @@ leaf fn 9 "vs.macros/auto-walk-list"
 inline vs.macros/-js-obj?
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:interop "undefined"]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.macros/auto-walk-form" ["form" "parallel?"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.macros/-val-eq" [8 :call "vs.form-runtime/formCount" [9 :var "form"]] [10 :const 0]]]] [11 :var "form"] [12 :if [13 :call "vs.form-runtime/isVector" [14 :var "form"]] [15 :call "vs.macros/-re-tag" [16 :var "form"] [17 :call "vs.macros/-auto-walk-range" [18 :var "form"] [19 :const 0] [20 :call "vs.form-runtime/formCount" [21 :var "form"]] [22 :var "parallel?"]]] [23 :if [24 :call "vs.form-runtime/isList" [25 :var "form"]] [26 :call "vs.macros/auto-walk-list" [27 :var "form"] [28 :var "parallel?"]] [29 :var "form"]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
