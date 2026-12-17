@@ -9,10 +9,10 @@
    strengthened to ^:no-alloc or ^{:alloc '(<= …)} with the form its certificate proves, in the board and here in one
    commit. Until then a row carries a claim only once it proves (U7 §2.8, amended 2026-12-16): all 34 carried
    ^:balanced from ae06058d92d, and the board stopped compiling at the first that did not prove. MEASURED on unit 7's
-   probe pair pmt6 (ts/unit-7 fcad9e7ad27 with this file's claims), 2026-12-16 6:36 PM ET: 129 passed, 66 failed. The
-   66 are the 22 rows that carry no claim yet, three assertions each. The 12 claimed rows pass every assertion, their
-   pins included; f1 and fd carry ^:balanced so that defn-call-long and defn-call-double have their callees' bounds
-   (pmt5, eight claimed rows: 109 passed, 78 failed)."
+   probe pair pmt8 (ts/unit-7 96db8c89b67, main 775cfae3270's row bodies), 2026-12-16 9:52 PM ET: 149 passed, 54
+   failed. The 54 are the 18 rows that carry no claim yet, three assertions each. The 16 claimed rows pass every
+   assertion, their pins included; f1 and fd carry ^:balanced so that defn-call-long and defn-call-double have their
+   callees' bounds (pmt6, twelve claimed rows: 129 passed, 66 failed; pmt5, eight: 109 passed, 78 failed)."
   (:require [vs.cost.check :as check]
             [vs.cost.infer :as infer]
             [vs.cost.pin :as pin]

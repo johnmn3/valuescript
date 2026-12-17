@@ -630,6 +630,47 @@ the first place its bound is lost, so a fix can expose the next:
   the most of three windows at 2n trips, less the fewest at n.
 - **The board** takes a row's claim once it proves on a probe pair that carries this code.
 
+*Read on pmt8 (`84d843e7bb4b9a9b`, ts/unit-7 `1d20908b1fd`), 2026-12-16 8:38-8:58 PM ET, with main `775cfae3270`'s row
+bodies (its z, `(bit-and n (quot n (inc n)))`, XORed into i in six rows):*
+- **Sixteen rows prove.** They are pmt6's twelve, with defn-call-long and protocol-mono on their new bodies, and (A)'s
+  four: kw-eq, protocol-bi, str-concat and map-assoc.
+- **The board and the test carry those sixteen claims**, plus f1's and fd's.
+  `bin/vs run test/perf/scoreboard/prim_rows.clj 1` exits 0, with 31 `ROW` lines and 3 `SROW` lines.
+- **u7_axiom_pins_test** passed 663 and failed 0.
+- **(B)'s fourteen rows** stop at the nodes in the table above.
+- **Gate 22 over pmt8's universe mint of `96db8c89b67` reads GREEN** (9:22 PM ET): 8,820 records, 8,820 certified, 0
+  absent, 0 refused, board rows 37/37, check.vs 400 lines. All 8,820 certificates name `axioms=sha256:40ad3f356f1e…`,
+  the table measured from source.
+- **The test**, `u7_scoreboard_claims_test`, passed 149 and failed 54. The 54 are the 18 unclaimed rows, three
+  assertions each.
+- **Fifteen of the sixteen u7 tests pass.** u7_record_cert_test passed 2 and failed 3, as on pmt6. It reads the
+  tree's `records/`, whose certificates name landing #19's table, `2b98e4ec…`. It turns GREEN when #20's landing
+  re-stamps the records under the new table.
+
+*(C), the ledger.* Each row's node on pmt8, then the command that shows it. Each command prints the row's certificate:
+its `cost none :any <k>` line names node k of its `cost cir` line. No row bounds these nodes today.
+
+| row | node on pmt8 | what the node is |
+| --- | --- | --- |
+| hof-call | `[2 :any "op var"]` | `f1` passed to `apply-f` as a value. apply-f's bound would hold for whatever `g` it calls, and a fn value carries no bound |
+| multimethod-call | `[2 :any "op map"]` | the let-bound literal `{:kind :a}`, and `{:kind :b}` at node 4. Behind them, `mm` as a value at node 18 and its call at node 19: the dispatch through the multimethod's table |
+| lazy-map-reduce | `[4 :any "no-axiom clojure.core/deref"]` | the guard of the fold site that `(reduce + 0 (map f1 (range n)))` is compiled to: a var's value compared by `identical?`. Behind it, `range` at node 13, `prog-h-worker?`, `prog--available-processors--0`, `prog-h-fold-counted?`, `prog-h-fold-site` and two calls through values |
+
+Run each command with `VALUESCRIPT_PATH` set to a pair that carries this unit's code. All three were MEASURED on pmt8
+from 8:50 to 8:58 PM ET, each exiting 0 and printing the node above:
+
+```bash
+bin/vs -e "(ns c {:vs.cost/certs true} (:require [vs.cost.check :as check])) (defn f1 [x] (+ x 3)) (defn apply-f [g n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc)))) (defn hof-call [n] (apply-f f1 n)) (println (check/cert-of (var hof-call)))"
+```
+
+```bash
+bin/vs -e "(ns c {:vs.cost/certs true} (:require [vs.cost.check :as check])) (defmulti mm (fn [x] (:kind x))) (defmethod mm :a [_] 1) (defmethod mm :b [_] 2) (defn multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc)))) (println (check/cert-of (var multimethod-call)))"
+```
+
+```bash
+bin/vs -e "(ns c {:vs.cost/certs true} (:require [vs.cost.check :as check])) (defn f1 [x] (+ x 3)) (defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n)))) (println (check/cert-of (var lazy-map-reduce)))"
+```
+
 ### 2.9 Where it runs
 
 - **Every compile:** claims are read and certificates inferred where compiling already runs (§2.2). Nothing reaches the
