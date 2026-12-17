@@ -3,7 +3,7 @@ name eve.codec/bigdec->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7f93a89d1d0c01a7cdb62a7b31ebd22718f4cdc719d8d84b12836f08c600843d 344
 module meta meta.wasm sha256:8ead00493a0e7a737dc984a269a511b17c7754c9d47b2924f0aaa5ffc6d502fa 979 kind=0
-module fn fn.wasm sha256:f73f7e6776913df64a1498d1c1b92bc712ec7a8213234267b58eb60815437a2e 3589 kind=1 arity=65
+module fn fn.wasm sha256:b6cdc416e07b0b4387e92c1e901b0aeb2218867bd63a37a9094ede35c086b757 3425 kind=1 arity=65
 leaf meta 0 "eve.codec/bigdec->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,17 +39,19 @@ leaf fn 13 "eve.codec/TAG-BIGDEC"
 leaf fn 14 "lookup-value"
 leaf fn 15 "vs.core/rt-count-raw"
 leaf fn 16 "vs.core/char-count"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "byte-array"
-leaf fn 19 "eve.codec/MAGIC-0"
-leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "vs.core/rt-store!"
-leaf fn 22 "vs.core/rt-acc-set"
-leaf fn 23 "aset"
-leaf fn 24 "eve.codec/MAGIC-1"
-leaf fn 25 "eve.codec/put-twos!"
+leaf fn 17 "byte-array"
+leaf fn 18 "eve.codec/MAGIC-0"
+leaf fn 19 "vs.core/num-ubyte"
+leaf fn 20 "vs.core/rt-store!"
+leaf fn 21 "vs.core/rt-acc-set"
+leaf fn 22 "aset"
+leaf fn 23 "eve.codec/MAGIC-1"
+leaf fn 24 "eve.codec/put-twos!"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/bigdec->eve-bytes" ["x"] [1 :let "vec__0" [2 :call "eve.encoding/bigdec-parts" [3 :var "x"]] [4 :let "u" [5 :any "no-axiom clojure.core/nth"] [6 :let "sc" [7 :any "no-axiom clojure.core/nth"] [8 :let "ub" [9 :call "eve.encoding/integer->twos" [10 :var "u"]] [11 :let "b" [12 :call "eve.codec/tagged" [13 :any "op var"] [14 :op "+" ["box" "box"] [15 :const 11] [16 :any "count-receiver"]]] [17 :any "op do"]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-cs-calls
+source src/vs/analyzer.vs
+span sha256:37b57eecd0c3d46fe05859687a53e62f95160cb15863a2879bb01fccc5cf6cb0 500
+module fn fn.wasm sha256:13f3a198e5ec153e481196c474b9c93683b18e888a067b2ea6efad3cdfa89f80 1412 kind=1
+leaf fn 0 "\x02:lz"
+leaf fn 1 "get"
+leaf fn 2 "\x02:preds"
+leaf fn 3 "nth"
+leaf fn 4 "count"
+leaf fn 5 ":Call"
+leaf fn 6 "values-equal"
+leaf fn 7 "conj"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cs-calls" ["cs"] [1 :let "lz" [2 :any "no-axiom get"] [3 :let "ps" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom get"] [7 :any "no-axiom nth"]] [8 :let "dead" [9 :if [10 :any "no-axiom nil?"] [11 :const nil] [12 :any "no-axiom nth"]] [13 :loop [["i" [14 :const 0]] ["a" [15 :op "vector" []]]] [16 :if [17 :any "no-axiom <"] [18 :let "p" [19 :any "no-axiom nth"] [20 :recur [21 :any "no-axiom +"] [22 :if [23 :if [24 :any "no-axiom ="] [25 :if [26 :any "no-axiom nil?"] [27 :const :other] [28 :any "no-axiom nil?"]] [29 :const :other]] [30 :any "conj-receiver"] [31 :var "a"]]]] [32 :var "a"]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

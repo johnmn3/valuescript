@@ -2,7 +2,7 @@ vs-record 1
 name clo-cc1dcc1c541b3832
 source src/java/util/StringJoiner.vs
 span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
-module clo-cc1dcc1c541b3832 clo-cc1dcc1c541b3832.wasm sha256:354c70293272bb775426a8e7da77901b178eeef87d06c4d664c5aef754edc796 988 kind=1 cid=clo-cc1dcc1c541b3832 capc=0 argc=1 arity=65
+module clo-cc1dcc1c541b3832 clo-cc1dcc1c541b3832.wasm sha256:354c70293272bb775426a8e7da77901b178eeef87d06c4d664c5aef754edc796 988 kind=1 arity=65
 leaf clo-cc1dcc1c541b3832 0 "\x02:state"
 leaf clo-cc1dcc1c541b3832 1 "get"
 leaf clo-cc1dcc1c541b3832 2 "deref"
@@ -16,4 +16,4 @@ leaf clo-cc1dcc1c541b3832 9 "\x02:suffix"
 leaf clo-cc1dcc1c541b3832 10 "str"
 leaf clo-cc1dcc1c541b3832 11 "count"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

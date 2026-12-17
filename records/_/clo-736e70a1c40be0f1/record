@@ -10,4 +10,4 @@ leaf clo-736e70a1c40be0f1 3 "clo-c13912a58bea9191"
 leaf clo-736e70a1c40be0f1 4 "clo-b45c71ab953b3df3"
 leaf clo-736e70a1c40be0f1 5 "try-runtime"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

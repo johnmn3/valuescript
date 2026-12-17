@@ -2,7 +2,7 @@ vs-record 1
 name clojure.math/increment-exact
 source src/clojure/math.vs
 span sha256:48f0ff52128a54c95d04fcfd59b1bf791531d67bb311b3c7c840655532f0b289 47
-module fn fn.wasm sha256:39bffd7ed82c78f1cb79a9eb1cc0b7ec49fd7bcc7d22a8b82c664e6f98232731 838 kind=1 arity=65
+module fn fn.wasm sha256:7d9e37f515f129d5ce9284d07fb2606fab6f9976257cb18d538bc7cdab35098b 854 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 "incrementExact"
@@ -16,5 +16,8 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/num-addx"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "clojure.math/increment-exact" ["a"] [1 :call "java.lang.Math/incrementExact" [2 :var "a"]]]
+cost none :callee 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

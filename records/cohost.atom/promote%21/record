@@ -3,7 +3,7 @@ name cohost.atom/promote!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:eb146a7d5e9bb59b30cbdc1f1bed1c646289cb01aaf0eaf3fd3dd9a5f2745dca 1122
 module meta meta.wasm sha256:bfae2d45aa1c157d11e6ebdd98596bcfb702758b3b21a7ce56f690203ff65025 831 kind=0
-module fn fn.wasm sha256:ee638ea23653c17336d827e1bd0400f12d7a68ae511d5b3f113c4a45fefaac66 2698 kind=1 arity=68
+module fn fn.wasm sha256:83178af87ff50a5c8a537c22883436c8a6110ccf40cddb5d9c27f806fce621c8 2619 kind=1 arity=68
 leaf meta 0 "cohost.atom/promote!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,5 +49,8 @@ leaf fn 22 "clo-0ee333c235290a48"
 leaf fn 23 "clo-8382ccbabbe9f497"
 leaf fn 24 "try-runtime"
 inline cohost.atom/claim!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.atom/promote!" ["a" "k0" "k1" "m1"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

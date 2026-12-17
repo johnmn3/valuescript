@@ -8,7 +8,11 @@
 
 (defn f1 [x] (+ x 3))
 (defn fd [x y] (+ (* x y) 0.5))
-(defn apply-f [g n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g i))) acc)))
+;; z = (bit-and n (quot n (inc n))) is 0 for every n >= 0, but no compiler can prove it. The six rows that add a
+;; function of i XOR it into i, so their loop cannot be summed in closed form and skipped: after landing #19 VS did
+;; (long-add took the same time at every n and the board read 0 ns). Built from bit-and, quot and inc, ops the cost
+;; checker bounds, and on the JVM it is a primitive long computed once per call.
+(defn apply-f [g n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc))))
 (defprotocol P (pm [this x]))
 (deftype T1 [k] P (pm [_ x] (+ x k)))
 (deftype T2 [k] P (pm [_ x] (- x k)))
@@ -17,61 +21,61 @@
 (defmethod mm :a [_] 1)
 (defmethod mm :b [_] 2)
 
-(defn ^:balanced long-add [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))
-(defn ^:balanced double-add [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x 1.5)) x)))
-(defn ^:balanced double-mul-add [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (+ (* x 0.999) 0.5)) x)))
-(defn ^:balanced double-cmp [n] (loop [i 0 x 0.25 c 0] (if (< i n) (recur (inc i) (+ (* x 0.5) 0.75) (if (> x 1.0) (inc c) c)) c)))
-(defn ^:balanced defn-call-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 i))) acc)))
-(defn ^:balanced defn-call-double [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (fd x 0.999)) x)))
-(defn ^:balanced closure-call [n k] (let [g (fn [x] (+ x k))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g i))) acc))))
-(defn ^:balanced hof-call [n] (apply-f f1 n))
-(defn ^:balanced protocol-mono [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc))))
-(defn ^:balanced protocol-bi [n] (let [a (T1. 3) b (T2. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc))))
-(defn ^:balanced multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc))))
+(defn ^:balanced long-add [n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (bit-xor i z))) acc))))
+(defn double-add [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x 1.5)) x)))
+(defn double-mul-add [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (+ (* x 0.999) 0.5)) x)))
+(defn double-cmp [n] (loop [i 0 x 0.25 c 0] (if (< i n) (recur (inc i) (+ (* x 0.5) 0.75) (if (> x 1.0) (inc c) c)) c)))
+(defn defn-call-long [n] (let [z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (f1 (bit-xor i z)))) acc))))
+(defn defn-call-double [n] (loop [i 0 x 0.25] (if (< i n) (recur (inc i) (fd x 0.999)) x)))
+(defn closure-call [n k] (let [g (fn [x] (+ x k)) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (g (bit-xor i z)))) acc))))
+(defn hof-call [n] (apply-f f1 n))
+(defn protocol-mono [n] (let [t (T1. 3) z (bit-and n (quot n (inc n)))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t (bit-xor i z)))) acc))))
+(defn protocol-bi [n] (let [a (T1. 3) b (T2. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc))))
+(defn multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc))))
 ;; kw-lookup, alloc-vec2, alloc-map2 — REWRITTEN 2026-12-02 (bench seat, perf research Q3; docs/perf-research/
 ;; BENCH-VALIDITY.md §3.1). As first written they measured no work on either side: VS folded the literal map's
 ;; lookup and the literal's count to constants (0.92 ns on the leg = the bare loop; 0.006 ns on native, where the C
 ;; compiler then closed the loop), and JVM escape analysis erased the allocations (alloc-vec2 0.81 ns, 23.0 with
 ;; -XX:-DoEscapeAnalysis). Now: the map is an argument built at run time; the built value is carried to the next
 ;; iteration and read, so it must exist on both sides (JVM 16.1 / 12.2 ns with EA, 13.8 / 19.8 without).
-(defn ^:balanced kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
-(defn ^:balanced map-get-int [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) acc)))
-(defn ^:balanced map-assoc [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))
-(defn ^:balanced vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
-(defn ^:balanced vec-conj [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
-(defn ^:balanced vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
+(defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
+(defn map-get-int [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) acc)))
+(defn map-assoc [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))
+(defn vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
+(defn vec-conj [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+(defn vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
 ;; record-field, record-new — REWRITTEN 2026-12-02 after the views landed (main 87094f05d3; BENCH-VALIDITY.md §5; probe
 ;; valuescript@ebbdac9e7:bench/perfc/v2_rows.clj). As first written they stopped doing work on VS: the field of a let-constant record and the
 ;; constant field :b of a record that never leaves its expression fold away (0.007 / 0.006 ns on native, the empty-loop
 ;; signature). Where the record must exist nothing got cheaper (a field read of a record passed in: 909 ns; a record
 ;; carried to the next iteration: 11,729 ns). Now the read's record is an argument made at run time, and the built
 ;; record is carried to the next iteration and read there.
-(defn ^:balanced record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
-(defn ^:balanced record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
-(defn ^:balanced str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
-(defn ^:balanced char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
-(defn ^:balanced aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
-(defn ^:balanced aset-long [n ^longs a] (loop [i 0] (if (< i n) (do (aset a (rem i 1000) i) (recur (inc i))) (aget a 999))))
-(defn ^:balanced list-walk [n l] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
-(defn ^:balanced vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
-(defn ^:balanced vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
-(defn ^:balanced lazy-map-reduce [n] (reduce + 0 (map f1 (range n))))
-(defn ^:balanced atom-swap [n] (let [a (atom 0)] (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a))))
+(defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
+(defn record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
+(defn str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
+(defn char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
+(defn aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
+(defn aset-long [n ^longs a] (loop [i 0] (if (< i n) (do (aset a (rem i 1000) i) (recur (inc i))) (aget a 999))))
+(defn list-walk [n l] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
+(defn vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
+(defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n))))
+(defn ^:balanced atom-swap [n] (let [a (atom 0) z (bit-and n (quot n (inc n)))] (loop [i 0] (if (< i n) (do (swap! a + (bit-xor i z)) (recur (inc i))) @a))))
 (defn ^:balanced alloc-vec2 [n] (loop [i 0 v [0 0]] (if (< i n) (recur (inc i) [i (nth v 0)]) (+ (nth v 0) (nth v 1)))))
 (defn ^:balanced alloc-map2 [n] (loop [i 0 m {:a 0 :b 0}] (if (< i n) (recur (inc i) {:a i :b (:a m)}) (+ (:a m) (:b m)))))
 ;; kw-eq — REWRITTEN 2026-12-02 (BENCH-VALIDITY.md §3.2): with `k` a constant the JVM folded the compare (0.16 ns = its
 ;; bare loop; 3.4 ns with -XX:-DoEscapeAnalysis) while VS ran it, so the row compared a call to nothing. Now the keyword
 ;; is an argument made at run time, and both sides compare (JVM 1.14 ns).
-(defn ^:balanced kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
+(defn kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
 
 ;; THE STORED TABLE (coordinator's ruling, 2026-12-02 2:12 PM ET; BENCH-VALIDITY.md §7): a value BUILT AND STORED every
 ;; iteration — a record, a two-key map, a two-element vector — through an atom, the store whose write frees what it
 ;; replaces. They print as `SROW` lines: the scoreboard shows them as a second table with its own geomean, beside the 31
 ;; rows and outside the headline, so the cost of a value that must exist stays on the board whatever a compiler elides
 ;; in a frame. The atom is an ARGUMENT made in -main, so eliding a frame-local atom cannot empty these rows either.
-(defn ^:balanced stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
-(defn ^:balanced stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
-(defn ^:balanced stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
+(defn stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
+(defn stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
+(defn stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
 
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 

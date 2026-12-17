@@ -2,6 +2,17 @@ vs-record 1
 name vs.jit-wasm/w6-mt-long
 source src/vs/jit_wasm.vs
 span sha256:eae0863e72c079d5788eebf419b24f12cf0bb00657869064733b68680eda6e41 25
-module fn fn.wasm sha256:e7d15add035b1abb1609011fef3a6adcd9cf443105dfcc2b88a5946e6fdf7599 316 kind=1
+module fn fn.wasm sha256:6e0a9882d4f78846ab56f90d532e1db20fee821b29e7d1cd616eccb52b7e7c40 338 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w6-mt-long" [] [1 :const 242]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

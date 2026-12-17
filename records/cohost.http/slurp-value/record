@@ -79,5 +79,8 @@ inline cohost.http/open-stream
 inline cohost.http/stream->text
 inline cohost.http/stream-drain!
 inline cohost.http/uri->url
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.http/slurp-value" ["x"] [1 :let "case__0" [2 :call "cohost.http/kind-of" [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :call "cohost.http/stream->text" [7 :call "cohost.http/open-stream" [8 :var "x"]]] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :call "cohost.http/slurp-value" [12 :call "cohost.http/uri->url" [13 :var "x"]]] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :call "cohost.http/stream->text" [17 :call "cohost.http/conn-input-stream" [18 :var "x"]]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :call "cohost.http/stream-drain!" [22 :var "x"]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :call "cohost.http/stream-drain!" [26 :var "x"]] [27 :const nil]]]]]]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

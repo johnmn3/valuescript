@@ -5,7 +5,7 @@ span sha256:8276e603ceeb38c708ccd9358a76ef795b3fe309011408da2684ca1f8052bda4 522
 module meta meta.wasm sha256:3f4a768952c5932950d5881aa2a2a3cb65fe870d11d93419da7e6f375df607f5 1021 kind=0
 module fn fn.wasm sha256:38036a068ed941042876de50b9af08af8834faf3afe068c1830b53b14fc9b5ae 482 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:8f212e9e508a8161db2dd7d2393d9a6ebc8d03ccfeede23add337c07c133413f 507 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:7824cbe2921afda1dc50dd818074fca34ddf0a04340da7c7211cdb0134dd255a 514 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:4ad9e4f57df057932e47863cc6641e58542e631572ac7a965ccc0f3f3fb6a8a9 703 kind=1 arity=67
 leaf meta 0 "cohost.shim/core-PrintWriter-on"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +21,18 @@ leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/core-PrintWriter-on"
 leaf fn.1 0 "cohost.shim/core-PrintWriter-on"
-leaf fn.2 0 "cohost.io/sink-writer"
+leaf fn.2 0 "\x02:cohost.io/sink"
+leaf fn.2 1 "\x02:sink"
+leaf fn.2 2 "\x02:close"
+leaf fn.2 3 "\x02:buf"
+leaf fn.2 4 "cohost.io/new-text-buf"
+leaf fn.2 5 "\x02:closed?"
+leaf fn.2 6 "vs.core/rt-kvmap-own"
+leaf fn.2 7 "atom"
+leaf fn.2 8 "cohost.io/value"
+inline cohost.io/sink-writer
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/core-PrintWriter-on" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

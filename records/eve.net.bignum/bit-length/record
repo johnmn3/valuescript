@@ -3,7 +3,7 @@ name eve.net.bignum/bit-length
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:f636b6438fce527fe3602b3c647d51d8ad5524a46f612220de882f7687b5eceb 177
 module meta meta.wasm sha256:41c1d32cd5806692c9fe2e7015334d3debbdf29fd97d43da7b392fca7d581637 742 kind=0
-module fn fn.wasm sha256:0a6d93e2a4d2278621e81494baa1b009889b5b635e7d6f92ca8641708355a319 1506 kind=1 arity=65
+module fn fn.wasm sha256:f8b886f29a01b339a029342bdad54be329c2460d657558b41ed7b25c73e0cb2b 1050 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/bit-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,12 +22,11 @@ leaf fn 0 "empty?"
 leaf fn 1 "peek"
 leaf fn 2 "vs.core/rt-count-raw"
 leaf fn 3 "vs.core/char-count"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-dec"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-zero?"
-leaf fn 8 "vs.core/num-quot"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "vs.core/num-add"
+leaf fn 4 "vs.core/num-zero?"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/rt-lng-bits"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.bignum/bit-length" ["a"] [1 :if [2 :any "no-axiom empty?"] [3 :const 0] [4 :let "top" [5 :any "no-axiom peek"] [6 :op "+" ["raw" "raw"] [7 :op "*" ["raw" "raw"] [8 :const 16] [9 :op "dec" ["raw"] [10 :any "count-receiver"]]] [11 :loop [["t" [12 :var "top"]] ["n" [13 :const 0]]] [14 :if [15 :any "no-axiom vs.core/num-zero?"] [16 :var "n"] [17 :recur [18 :op "quot" ["raw" "raw"] [19 :var "t"] [20 :const 2]] [21 :op "inc" ["raw"] [22 :var "n"]]]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

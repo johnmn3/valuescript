@@ -2,7 +2,12 @@ vs-record 1
 name clo-acff069bd379678c
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ce2ef4da9120de9ae21935064bc7bf0d5cde64ae4e185d47aa7ca2a3041e821b 92
-module clo-acff069bd379678c clo-acff069bd379678c.wasm sha256:18a8a9d662af8b9b50b82416f53bca4a2ea2d6b36cf4c4c2dc601d65bc11f612 454 kind=1 cid=clo-acff069bd379678c capc=0 argc=1 arity=65
-leaf clo-acff069bd379678c 0 "cohost.adapter/mutable-list"
+module clo-acff069bd379678c clo-acff069bd379678c.wasm sha256:6b7e3c108e39004ddddd8a0742eff248f2ce1089369c893f4dc6ba5d5102548f 619 kind=1 cid=clo-acff069bd379678c capc=0 argc=1 arity=65
+leaf clo-acff069bd379678c 0 "atom"
+leaf clo-acff069bd379678c 1 "cohost.adapter/MList--vs-shape"
+leaf clo-acff069bd379678c 2 "lookup-value"
+leaf clo-acff069bd379678c 3 "\x02:vs-lay--307679806"
+leaf clo-acff069bd379678c 4 "vs.core/rt-struct-alloc-t"
+leaf clo-acff069bd379678c 5 "vs.core/rt-struct-set-mut"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

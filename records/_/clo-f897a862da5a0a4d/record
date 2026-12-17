@@ -2,12 +2,26 @@ vs-record 1
 name clo-f897a862da5a0a4d
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b341f99d0268b0030124cb2880502c15ea238335f1efbb95b86fcc2e779bd244 477
-module clo-f897a862da5a0a4d clo-f897a862da5a0a4d.wasm sha256:21fdd1b288d438b8f7d165d53c42cbafb1dee22916dd1ec0a618125e0fdf8ed1 815 kind=1 cid=clo-f897a862da5a0a4d capc=1 argc=2 arity=67
+module clo-f897a862da5a0a4d clo-f897a862da5a0a4d.wasm sha256:cbc34c7b6de209042082ff50efc6a469fb24004a05480cb99ed04efb914bbbb3 1894 kind=1 cid=clo-f897a862da5a0a4d capc=1 argc=2 arity=67
 leaf clo-f897a862da5a0a4d 0 "nth"
-leaf clo-f897a862da5a0a4d 1 "cohost.adapter/var-thread-bound?"
-leaf clo-f897a862da5a0a4d 2 "vs.core/num-inc"
-leaf clo-f897a862da5a0a4d 3 "cohost.shim/locals-ns"
-leaf clo-f897a862da5a0a4d 4 "lookup-value"
-leaf clo-f897a862da5a0a4d 5 "deref"
+leaf clo-f897a862da5a0a4d 1 "cohost.adapter/installed"
+leaf clo-f897a862da5a0a4d 2 "lookup-value"
+leaf clo-f897a862da5a0a4d 3 "deref"
+leaf clo-f897a862da5a0a4d 4 "\x02:var-thread-bound?"
+leaf clo-f897a862da5a0a4d 5 "\x02:cohost.adapter/absent"
+leaf clo-f897a862da5a0a4d 6 "vs.core/rt-get-door"
+leaf clo-f897a862da5a0a4d 7 "vs.core/prog--get--3"
+leaf clo-f897a862da5a0a4d 8 "identical?"
+leaf clo-f897a862da5a0a4d 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-f897a862da5a0a4d 10 "vs.core/rt-kvmap-own"
+leaf clo-f897a862da5a0a4d 11 "ex-info"
+leaf clo-f897a862da5a0a4d 12 "throw-error"
+leaf clo-f897a862da5a0a4d 13 "contains?"
+leaf clo-f897a862da5a0a4d 14 "cohost: adapter provides no "
+leaf clo-f897a862da5a0a4d 15 "vs.core/rt-str2-door"
+leaf clo-f897a862da5a0a4d 16 "vs.core/prog--str--2"
+leaf clo-f897a862da5a0a4d 17 "\x02:capability"
+leaf clo-f897a862da5a0a4d 18 "vs.core/num-inc"
+leaf clo-f897a862da5a0a4d 19 "cohost.shim/locals-ns"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

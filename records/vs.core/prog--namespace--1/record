@@ -23,5 +23,9 @@ leaf fn 16 "vs.core/rt-str1"
 leaf fn 17 "vs.core/rt-scat"
 leaf fn 18 "vs.core/rt-call1"
 inline vs.core/prog-h-misc-bidx
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--namespace--1" ["x"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-kw?"] [7 :let "s" [8 :any "no-axiom vs.core/rt-kw-str"] [9 :let "k" [10 :any "no-axiom vs.core/prog-h-misc-bidx"] [11 :if [12 :if [13 :any "no-axiom <"] [14 :const :other] [15 :any "no-axiom vs.core/rt-strlen-gt?"]] [16 :any "no-axiom vs.core/rt-ssub"] [17 :any "no-axiom vs.core/rt-nil"]]]] [18 :if [19 :any "no-axiom vs.core/rt-sym?"] [20 :let "k'1" [21 :any "no-axiom vs.core/prog-h-misc-bidx"] [22 :if [23 :any "no-axiom <"] [24 :any "no-axiom vs.core/rt-nil"] [25 :any "no-axiom vs.core/rt-ssub"]]] [26 :if [27 :any "no-axiom vs.core/rt-nil?"] [28 :any "op throw"] [29 :any "op throw"]]]] [30 :any "no-axiom vs.core/rt-call1"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

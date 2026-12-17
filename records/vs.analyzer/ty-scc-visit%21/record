@@ -1,27 +1,20 @@
 vs-record 1
 name vs.analyzer/ty-scc-visit!
 source src/vs/analyzer.vs
-span sha256:1277718e8ef9fd57f9da91e29621fcdd110559ae4c85f4f755e8fff92670b6d5 1217
-module fn fn.wasm sha256:386e0a3b0ce90755479174b9807f0bd065f0ab50c0137a40acf8ebfcba14e2b5 2293 kind=1
-leaf fn 0 "deref"
-leaf fn 1 "\x02:ctr"
-leaf fn 2 "get"
-leaf fn 3 "\x02:index"
-leaf fn 4 "assoc"
-leaf fn 5 "reset!"
-leaf fn 6 "\x02:low"
-leaf fn 7 "\x02:stack"
-leaf fn 8 "conj"
-leaf fn 9 "\x02:on"
-leaf fn 10 "count"
-leaf fn 11 "nth"
-leaf fn 12 "vs.analyzer/ty-scc-visit!"
-leaf fn 13 "min"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.core/rt-supersede"
-leaf fn 16 "\x02:out"
-inline vs.analyzer/ty-scc-get
-inline vs.analyzer/ty-scc-put!
-inline vs.analyzer/ty-take
+span sha256:b0e24afddc712cb2582e0a761baf0d676073e820b9861f985444922e589f9182 1434
+module fn fn.wasm sha256:2e679ba726bb1585684a02b4bd3695f359fcc8a36e189f430aa1259451ee3732 1717 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "deref"
+leaf fn 2 "assoc"
+leaf fn 3 "reset!"
+leaf fn 4 "get"
+leaf fn 5 "count"
+leaf fn 6 "vs.analyzer/ty-scc-visit!"
+leaf fn 7 "identity"
+leaf fn 8 "values-equal"
+leaf fn 9 "conj"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-scc-visit!" ["st" "edges" "v"] [1 :let "ia" [2 :any "no-axiom nth"] [3 :let "sa" [4 :any "no-axiom nth"] [5 :let "ca" [6 :any "no-axiom nth"] [7 :let "c" [8 :any "no-axiom deref"] [9 :any "op do"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

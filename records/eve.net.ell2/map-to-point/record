@@ -3,7 +3,7 @@ name eve.net.ell2/map-to-point
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:5f3a4db29c1ce9cab8ca498ccdcd0ff3584051d3071e0732c1b4676fd49aeae7 518
 module meta meta.wasm sha256:7b555f2de1959d1af5feda0e2692ca538f76367aeb3fbc7da64816c80a5860ab 1011 kind=0
-module fn fn.wasm sha256:5176a88e0771f52debd0e55e9a091a24dc7eb35f25e7f8d8a9ed429ce3cc2b0e 3464 kind=1 arity=67
+module fn fn.wasm sha256:948c7d9006fd24c7545784e8ad98f080a06f299664a5a9b56695076e5266a8a9 3472 kind=1 arity=67
 leaf meta 0 "eve.net.ell2/map-to-point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,5 +52,8 @@ inline eve.net.ed25519/padd
 inline eve.net.ed25519/parity
 inline eve.net.ell2/map-to-curve
 inline eve.net.ell2/point->affine
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/map-to-point" ["u0" "u1" "modpow"] [1 :let "q" [2 :call "eve.net.ell2/clear-cofactor" [3 :call "eve.net.ed25519/padd" [4 :call "eve.net.ell2/map-to-curve" [5 :var "modpow"] [6 :call "eve.net.ed25519/unpack25519" [7 :any "no-axiom vec"]]] [8 :call "eve.net.ell2/map-to-curve" [9 :var "modpow"] [10 :call "eve.net.ed25519/unpack25519" [11 :any "no-axiom vec"]]]]] [12 :let "vec__0" [13 :call "eve.net.ell2/point->affine" [14 :var "modpow"] [15 :var "q"]] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "r" [21 :call "eve.net.ed25519/pack25519" [22 :var "y"]] [23 :any "no-axiom assoc"]]]]]]]
+cost none :any 7
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

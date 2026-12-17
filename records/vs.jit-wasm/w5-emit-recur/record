@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-recur
 source src/vs/jit_wasm.vs
 span sha256:c1969ae7600322b442352f8405f0429818220ed9865422edcecd1a18e5967ea7 3036
-module fn fn.wasm sha256:dd7226a4eef35046d88d12f31fa0c8f4b3c11ffec1f6040b7842b3950e482386 10717 kind=1
+module fn fn.wasm sha256:50ec4b62f84734c0562dba94992ffc7b19b6a0479809a2129058ad84c742c68a 10875 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
@@ -40,6 +40,8 @@ leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-br-if"
 leaf fn 34 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 35 "vs.jit.wasm-builder/wasm-buffer-uleb"
 leaf fn 36 "\x02:recur"
+leaf fn 37 "vs.core/rt-lng-bits"
+leaf fn 38 "vs.core/num-double"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/recur-argc
@@ -57,5 +59,11 @@ inline vs.jit-wasm/w5-t1-bx-j
 inline vs.jit-wasm/w5-t1-k
 inline vs.jit-wasm/w5-t1-off
 inline vs.jit-wasm/w5-t1-slot
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t2] t8] [:Seqable [:or :nil t3] t9]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :nil t3]] :keyword]]]
+typed 0 any,any,any,long,any>any fn$t0
+typed 1 any,any,any,double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-recur" ["mb" "node" "env" "depth" "slots"] [1 :let "argc" [2 :call "vs.jit-wasm/recur-argc" [3 :var "node"]] [4 :let "hf" [5 :call "vs.jit-wasm/w5-hold-fi" [6 :var "env"]] [7 :let "lid" [8 :call "vs.jit-wasm/w5-hold-loop-id" [9 :var "env"]] [10 :let "ho" [11 :call "vs.jit-wasm/w5-recur-held-slots" [12 :var "env"] [13 :var "hf"] [14 :var "lid"] [15 :var "slots"] [16 :var "argc"]] [17 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

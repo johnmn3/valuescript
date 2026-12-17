@@ -2,7 +2,7 @@ vs-record 1
 name clo-de0174bcf2b324ca
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:23ab8e02f071a722ecd8e0e2492ff7c3dbf49b06ba794424145a298f936110ca 209
-module clo-de0174bcf2b324ca clo-de0174bcf2b324ca.wasm sha256:3a34004aa1091faea58b71383700a7e5634a67e36d987e46b3040cfcb627965e 1779 kind=1 cid=clo-de0174bcf2b324ca capc=0 argc=1 arity=65
+module clo-de0174bcf2b324ca clo-de0174bcf2b324ca.wasm sha256:2ea1208dd103668a48c565d0fd1798a9f3cc11c1b402da2c4e0f5f353f493bf1 1697 kind=1 cid=clo-de0174bcf2b324ca capc=0 argc=1 arity=65
 leaf clo-de0174bcf2b324ca 0 "eve.thread-host/*self*"
 leaf clo-de0174bcf2b324ca 1 "lookup-value"
 leaf clo-de0174bcf2b324ca 2 "vs.base.thread/worker-id*"
@@ -12,19 +12,18 @@ leaf clo-de0174bcf2b324ca 5 "vs.core/rt-get-door"
 leaf clo-de0174bcf2b324ca 6 "vs.core/prog--get--2"
 leaf clo-de0174bcf2b324ca 7 "eve.thread-host/window"
 leaf clo-de0174bcf2b324ca 8 "mmap/add-i32!"
-leaf clo-de0174bcf2b324ca 9 "vs.core/rt-lng-bits"
-leaf clo-de0174bcf2b324ca 10 "vs.core/num-inc"
-leaf clo-de0174bcf2b324ca 11 "vs.core/rt-win-open"
-leaf clo-de0174bcf2b324ca 12 "vs.core/rt-win-q1"
-leaf clo-de0174bcf2b324ca 13 "vs.core/rt-win-q2"
-leaf clo-de0174bcf2b324ca 14 "eve.thread-host/registry"
-leaf clo-de0174bcf2b324ca 15 "assoc"
-leaf clo-de0174bcf2b324ca 16 "\x02:queue"
-leaf clo-de0174bcf2b324ca 17 "atom"
-leaf clo-de0174bcf2b324ca 18 "\x02:starter"
-leaf clo-de0174bcf2b324ca 19 "vs.core/rt-kvmap-own"
-leaf clo-de0174bcf2b324ca 20 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-de0174bcf2b324ca 21 "System/currentTimeMillis"
-leaf clo-de0174bcf2b324ca 22 "eve.thread.descriptor/claim"
+leaf clo-de0174bcf2b324ca 9 "vs.core/rt-win-open"
+leaf clo-de0174bcf2b324ca 10 "vs.core/rt-win-q1"
+leaf clo-de0174bcf2b324ca 11 "vs.core/rt-win-q2"
+leaf clo-de0174bcf2b324ca 12 "eve.thread-host/registry"
+leaf clo-de0174bcf2b324ca 13 "assoc"
+leaf clo-de0174bcf2b324ca 14 "vs.core/rt-lng-bits"
+leaf clo-de0174bcf2b324ca 15 "\x02:queue"
+leaf clo-de0174bcf2b324ca 16 "atom"
+leaf clo-de0174bcf2b324ca 17 "\x02:starter"
+leaf clo-de0174bcf2b324ca 18 "vs.core/rt-kvmap-own"
+leaf clo-de0174bcf2b324ca 19 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-de0174bcf2b324ca 20 "System/currentTimeMillis"
+leaf clo-de0174bcf2b324ca 21 "eve.thread.descriptor/claim"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

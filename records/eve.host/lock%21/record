@@ -3,7 +3,7 @@ name eve.host/lock!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:002dce6d54df2b5de22229d6d09616e8b240d7c1cca50c30e760a3ec4cad5fcc 437
 module meta meta.wasm sha256:297d9606bde359e8659fcd048291a8406cf64eaf46b7d0ed5097c99a02e1106d 849 kind=0
-module fn fn.wasm sha256:2a6c039002e90aad087f9d6d6c3cad49f372d3065d280f437dd5b9d0fd30a5c9 3345 kind=1 arity=65
+module fn fn.wasm sha256:f251c8d29120da9545e6dcb9ac7913108e41bf8ae83318e33296bb87385ed8c6 3132 kind=1 arity=65
 leaf meta 0 "eve.host/lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,29 +23,31 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-addr"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "eve.host/LOCKS"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/num-ge"
-leaf fn 6 "eve.host/locking: no lock slot left"
-leaf fn 7 "\x02:slots"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
-leaf fn 11 "eve.host/lock-table"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "mmap/cas-i32!"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "vs.core/num-dec"
-leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "vs.base.thread/worker-id*"
-leaf fn 19 "vs.core/num-equals"
-leaf fn 20 "mmap/i32"
-leaf fn 21 "mmap/i32!"
-leaf fn 22 "vs.core/num-zero?"
-leaf fn 23 "mmap/wait-i32"
+leaf fn 2 "eve.host/LOCKS"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "eve.host/locking: no lock slot left"
+leaf fn 6 "\x02:slots"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+leaf fn 10 "eve.host/lock-table"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "mmap/cas-i32!"
+leaf fn 14 "vs.core/num-dec"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.base.thread/worker-id*"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "mmap/i32"
+leaf fn 20 "mmap/i32!"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "mmap/wait-i32"
 inline eve.host/lock-slot
 inline vs.base.thread/worker-id
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.host/lock!" ["x"] [1 :let "s" [2 :call "eve.host/lock-slot" [3 :var "x"]] [4 :let "o" [5 :op "+" ["raw" "raw"] [6 :var "s"] [7 :const 4]] [8 :let "d" [9 :op "+" ["raw" "raw"] [10 :var "s"] [11 :const 8]] [12 :let "me" [13 :op "inc" ["raw"] [14 :call "vs.base.thread/worker-id"]] [15 :any "op do"]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

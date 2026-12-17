@@ -3,7 +3,7 @@ name eve.atom/pin-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:aecbc5133e47b3761136d59475193758d5ba4b1d632372e1e2ca300da77ffe28 805
 module meta meta.wasm sha256:c200d1837e15925655bc604fa6e614e6742c9d6a375a37c16bc0975431fb54b2 807 kind=0
-module fn fn.wasm sha256:684038dd217ca660abc0f11d520d4c3c9c93432a5b069ce8c78362c552a4cf3c 4146 kind=1 arity=66
+module fn fn.wasm sha256:0c8461ea343ecdb8fd38d799413fe62c0a155124c5530132ddaab1161e5fc650 3933 kind=1 arity=66
 leaf meta 0 "eve.atom/pin-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,31 +32,33 @@ leaf fn 7 "\x02:pins"
 leaf fn 8 "\x02:pin-lock"
 leaf fn 9 "vs.core/rt-addr"
 leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "eve.host/LOCKS"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.core/num-ge"
-leaf fn 15 "eve.host/locking: no lock slot left"
-leaf fn 16 "\x02:slots"
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "ex-info"
-leaf fn 19 "throw-error"
-leaf fn 20 "eve.host/lock-table"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "mmap/load-i32"
-leaf fn 23 "mmap/cas-i32!"
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "vs.core/num-bnot"
-leaf fn 27 "vs.base.thread/worker-id*"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "mmap/i32"
-leaf fn 30 "mmap/i32!"
-leaf fn 31 "vs.core/num-zero?"
-leaf fn 32 "mmap/wait-i32"
-leaf fn 33 "clo-6a7642e137d0a258"
-leaf fn 34 "clo-7615c6d7b58ce65d"
-leaf fn 35 "try-runtime"
+leaf fn 11 "eve.host/LOCKS"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "eve.host/locking: no lock slot left"
+leaf fn 15 "\x02:slots"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+leaf fn 19 "eve.host/lock-table"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "mmap/load-i32"
+leaf fn 22 "mmap/cas-i32!"
+leaf fn 23 "vs.core/num-dec"
+leaf fn 24 "vs.core/num-bnot"
+leaf fn 25 "vs.base.thread/worker-id*"
+leaf fn 26 "vs.core/num-inc"
+leaf fn 27 "vs.core/num-equals"
+leaf fn 28 "mmap/i32"
+leaf fn 29 "mmap/i32!"
+leaf fn 30 "vs.core/num-zero?"
+leaf fn 31 "mmap/wait-i32"
+leaf fn 32 "clo-6a7642e137d0a258"
+leaf fn 33 "clo-7615c6d7b58ce65d"
+leaf fn 34 "try-runtime"
 inline eve.host/lock!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/pin-epoch!" ["ds" "epoch"] [1 :if [2 :any "no-axiom not"] [3 :let "map__0" [4 :var "ds"] [5 :let "map__0'1" [6 :if [7 :any "no-axiom clojure.core/seq?"] [8 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [9 :var "map__0"]] [10 :let "root-r" [11 :let "r__gdf2133088184_0" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf2133088184_0"]]] [17 :let "slot-idx" [18 :let "r__gdf2133088184_1" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf2133088184_1"]]] [24 :let "pins" [25 :let "r__gdf2133088184_2" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf2133088184_2"]]] [31 :let "pin-lock" [32 :let "r__gdf2133088184_3" [33 :any "no-axiom vs.core/rt-get-door"] [34 :if [35 :any "no-axiom vs.core/rt-same?"] [36 :any "no-axiom vs.core/prog--get--2"] [37 :var "r__gdf2133088184_3"]]] [38 :let "lockf2133088184_r0" [39 :call "eve.host/lock!" [40 :var "pin-lock"]] [41 :any "op try"]]]]]]]] [42 :const nil]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

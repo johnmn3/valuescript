@@ -14,5 +14,8 @@ leaf clo-03b6d3916ed0648b 4 "vs.core/rt-supersede"
 leaf clo-03b6d3916ed0648b 5 "vs.cost.infer/v-cat"
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-take
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/v-sort-by" ["kf" "c"] [1 :any "no-axiom reduce"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

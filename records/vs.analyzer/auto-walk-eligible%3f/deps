@@ -13,12 +13,14 @@ vs.analyzer/agg-shift-root!
 vs.analyzer/auto-walk-busy
 vs.analyzer/auto-walk-has?
 vs.analyzer/auto-walk-off?
+vs.analyzer/esc-cap-wants?
 vs.analyzer/f1-has?
 vs.analyzer/f1-note-def!
 vs.analyzer/f1-on?
 vs.analyzer/f5-on?
 vs.analyzer/f6-c9-has?
 vs.analyzer/f6-fwd-note-form!
+vs.analyzer/java-lowering?
 vs.analyzer/ksr-has?
 vs.analyzer/ksr-note-def!
 vs.analyzer/ksr-on?

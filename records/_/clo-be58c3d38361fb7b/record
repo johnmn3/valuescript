@@ -2,7 +2,7 @@ vs-record 1
 name clo-be58c3d38361fb7b
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-be58c3d38361fb7b clo-be58c3d38361fb7b.wasm sha256:3563faf96fd5131d2b3d909904973c0f40e7e4779fc71e438f4ac3e3c72049c8 832 kind=1 cid=clo-be58c3d38361fb7b capc=0 argc=1 arity=65
+module clo-be58c3d38361fb7b clo-be58c3d38361fb7b.wasm sha256:3563faf96fd5131d2b3d909904973c0f40e7e4779fc71e438f4ac3e3c72049c8 832 kind=1 arity=65
 leaf clo-be58c3d38361fb7b 0 "\x02:path"
 leaf clo-be58c3d38361fb7b 1 "get"
 leaf clo-be58c3d38361fb7b 2 "java.nio.file.Path/-names"
@@ -14,4 +14,4 @@ leaf clo-be58c3d38361fb7b 7 "\x02:vs-type"
 leaf clo-be58c3d38361fb7b 8 "sun.nio.fs.UnixPath"
 leaf clo-be58c3d38361fb7b 9 "vs.core/rt-kvmap-own"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

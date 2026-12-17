@@ -3,7 +3,7 @@ name cohost.atom/fire-watches!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:6a680016a6d3a8d515a2e401f95a64d53aad64bb5ab2e97e49f5d75e7de5b62c 94
 module meta meta.wasm sha256:ae561bf2d03c40d066483b8c5fa1233f26064ce19bd4afbda2f028df8cbc9d0d 842 kind=0
-module fn fn.wasm sha256:630d4189e201932cbe16f5077282f5bacfa96dcf6edd9d8c6ac53051737fc749 1824 kind=1 arity=68
+module fn fn.wasm sha256:3e9a345eb2cc844901852940d1f87cac84f08f76689976a2ec5ac8a4d571f17a 1745 kind=1 arity=68
 leaf meta 0 "cohost.atom/fire-watches!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,8 @@ leaf fn 11 "nth"
 leaf fn 12 "vs.core/rt-vec-lit"
 leaf fn 13 "apply"
 leaf fn 14 "next"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.atom/fire-watches!" ["a" "s" "old" "new"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

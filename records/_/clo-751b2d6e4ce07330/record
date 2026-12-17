@@ -2,7 +2,7 @@ vs-record 1
 name clo-751b2d6e4ce07330
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-751b2d6e4ce07330 clo-751b2d6e4ce07330.wasm sha256:2630178191dfa828e65feb05e9e28ac664c7d1ece5adc16c93cc3e8692578a0e 2205 kind=1 cid=clo-751b2d6e4ce07330 capc=0 argc=1 arity=65
+module clo-751b2d6e4ce07330 clo-751b2d6e4ce07330.wasm sha256:2630178191dfa828e65feb05e9e28ac664c7d1ece5adc16c93cc3e8692578a0e 2205 kind=1 arity=65
 leaf clo-751b2d6e4ce07330 0 "\x02:state"
 leaf clo-751b2d6e4ce07330 1 "get"
 leaf clo-751b2d6e4ce07330 2 "deref"
@@ -28,4 +28,4 @@ leaf clo-751b2d6e4ce07330 21 "Task has not completed exceptionally"
 leaf clo-751b2d6e4ce07330 22 "vs.core/rt-kvmap-own"
 leaf clo-751b2d6e4ce07330 23 "throw-error"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

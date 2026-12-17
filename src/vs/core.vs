@@ -13600,7 +13600,11 @@
     (if (prog-h-tuple? x)
       (vs-pr-str x)
       (if (prog-h-struct? x)   ;; a fixed-layout deftype instance (L11 C12)
-      (if (flat-map? x) (flat-map-pr x false) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (rt-str1 x) t)))   ;; RACE-NK FLAT U1
+      ;; its class's own toString first, as for a typed map (K6: MEASURED before, scratchpad rec26: instaparse's Segment,
+      ;; a deftype over CharSequence with toString, gave (str seg) its fields map)
+      (if (flat-map? x) (flat-map-pr x false)
+        (let [o (prog-h-str-object x)]
+          (if (rt-nil? o) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (rt-str1 x) t)) o)))   ;; RACE-NK FLAT U1
       ;; a Reduced is Object.toString's "clojure.lang.Reduced@<hash in hex>", as Clojure's str reads it — the printer's
       ;; #object[…] form is pr / print's (MEASURED before on 8ce22d33: (str (reduced 1)) answered the #object form; the
       ;; U2.1 review, misc)

@@ -6,4 +6,4 @@ module clo-6451c2d5aba5adc7 clo-6451c2d5aba5adc7.wasm sha256:45c177fe6c6e4f31b58
 leaf clo-6451c2d5aba5adc7 0 "\x02:err"
 leaf clo-6451c2d5aba5adc7 1 "vs.core/rt-vec-lit"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

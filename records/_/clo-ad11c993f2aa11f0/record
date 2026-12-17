@@ -29,4 +29,4 @@ leaf clo-ad11c993f2aa11f0 22 "lookup-value"
 leaf clo-ad11c993f2aa11f0 23 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-ad11c993f2aa11f0 24 "vs.core/rt-drop-own"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

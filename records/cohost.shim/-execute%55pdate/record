@@ -2,18 +2,22 @@ vs-record 1
 name cohost.shim/-executeUpdate
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4422c547481a71cb86def1eaeae814fbb7bde2b1841c77171eb8473ff9670db4 94
-module value value.wasm sha256:d75357a38d5e070bbefdbc3104e811ab63ab050e68ea643a5a8fc9aa3a0c8e9c 636 kind=2
+module value value.wasm sha256:d6247793adf0f6147cacac57af168ab4fa1fe53e624bdf795a2a772ac0e82421 667 kind=2
 module meta meta.wasm sha256:85cb64a1d6270edad72fd7b8cbc598da9c43e5094a455c31f127d71637c5fbc1 491 kind=0
 leaf value 0 "cohost.shim/-executeUpdate"
 leaf value 1 "executeUpdate"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/execute-update!"
-leaf value 4 "lookup-value"
-leaf value 5 "vs.core/rt-kvmap-own"
-leaf value 6 "cohost.shim/http-member"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 4 "make-fn-value"
+leaf value 5 "make-variadic-fn"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-executeUpdate"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-executeUpdate" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -4,23 +4,27 @@
 
    The vocabulary is the table's: VsM.Own, VsM.Row, VsM.Ty and VsM.Tys (one mutual block: P3 §5.2's names and PLAN
    §4's collections), VsM.Ctx, VsM.ValTy, VsM.EnvTy, VsM.HeapOk, VsM.OutTy, VsM.ProgOk and VsM.HasType, the
-   declarative typing judgment, an inductive family in Prop.
+   declarative typing judgment, an inductive family in Prop, in one mutual block with VsM.HasTypes (expressions in
+   order, at a list of types) and VsM.HasTypeB (a loop's body).
 
    HasType GROWS RULE BY RULE, and every theorem over it is exactly as strong as its rules (`coverage` counts them).
    Today it has a rule for a literal of a typed kind, a local, a var the program binds (at a type its value has in
    every heap), let, if and do, an if on a nilable local (the local narrowed in the then arm), a throw (at any type,
-   where the row throws), eval (any: the model makes no claim on it), and the long comparisons < <= > >= ==
-   (VsM.OpTy2). What a rule needs of the heap and the program grows with it, so today:
+   where the row throws), eval (any: the model makes no claim on it), the long comparisons < <= > >= ==
+   (VsM.OpTy2), and a loop whose bindings and value are scalar, whose body has no loop and whose row does not throw
+   (loop1; its body is typed by HasTypeB: a recur in a let, if or do tail at the bindings' types, or an expression
+   with no loop). What a rule needs of the heap and the program grows with it, so today:
      VsM.ValTy   the scalar kinds and `any` (VsM.ValTy0), and nilOr over them (nil, or the type's value); every other
                  type has no value yet (False)
-     VsM.HeapOk  no cell at or past `next` (the allocator's freshness), the part the rules so far use
+     VsM.HeapOk  no cell at or past `next` (VsM.Fresh, the allocator's freshness); a freed cell has no holders
+                 (VsM.FreedZero) and no queued block waits for the flush (VsM.Flushed): what a loop's scope close
+                 reads, so that its keeps and its flush leave the tally as it was
      VsM.ProgOk  True: no rule reads the program's code yet (lam and app have no rule); glob's premises name the var's
                  value itself, so no typing of the program's vars is assumed
    A stronger HeapOk or ProgOk is a stronger hypothesis, added in the commit that adds the rule needing it.
 
-   Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv; FreedZero and Flushed, what a
-   scope's close reads; NoFreeWhileHeld, Balanced and the reachability they read), the rewrites (Rule, RuleApplies,
-   applyRule, Equiv), cost (unit 7's Bound: Q, Lin,
+   Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv, NoFreeWhileHeld, Balanced and
+   the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (unit 7's Bound: Q, Lin,
    Lin.at; sizes, Within, HasCost) and capabilities (RowWithin, TraceWithin). RuleApplies and HasCost get a constructor per
    rule with that rule's proof, and hold of nothing else; `coverage` counts them. Today RuleApplies has two. Never-build
    (PLAN §5): (count (vector a …)) over arguments each typed in G is its arguments in order, then their count
@@ -31,7 +35,7 @@
 
    decls     the declarations, in order
    env       vs.vsm.model's environment with decls (built once)
-   coverage  {:rules n :forms [E constructors with a rule] :e n :ops [ops with a rule] :op n
+   coverage  {:rules n :body-rules n :forms [E constructors with a rule] :e n :ops [ops with a rule] :op n
               :rules-applying [VsM.Rule constructors with an instance] :rule n :cost-rules n
               :unit1 (unit1-counts)}
    unit1-rules   unit 1's inference rules (vs.analyzer/ty-rules), each classed against HasType: [id class [ctors] why]
@@ -56,9 +60,23 @@
 
     (def VsM.HeapLe [H VsM.Heap, H2 VsM.Heap] Prop
       (forall [l Nat, b VsM.B] (=> (Eq (VsM.blkAt H l) (Option.some b)) (Eq (VsM.blkAt H2 l) (Option.some b)))))
-    (def VsM.HeapOk [H VsM.Heap] Prop
+    ;; no cell at or past `next`: the allocator's freshness
+    (def VsM.Fresh [H VsM.Heap] Prop
       (forall [l Nat] (=> (Eq (Nat.ble (VsM.Heap.next H) l) true)
                           (Eq (VsM.blkAt H l) (the (Option VsM.B) Option.none)))))
+    ;; a freed cell has no holders
+    (def VsM.FreedZeroAt [c VsM.Cell] Prop
+      (the Prop (match (VsM.Cell.st c) (freed (Eq (VsM.Cell.holders c) 0)) (_ True))))
+    (def VsM.FreedZero [H VsM.Heap] Prop
+      (forall [l Nat, c VsM.Cell] (=> (Eq (VsM.Heap.cell H l) (Option.some c)) (VsM.FreedZeroAt c))))
+    ;; the flush frees nothing when no queued block has a count of zero
+    (def VsM.QZ [cell VsM.Cell] Bool
+      (VsM.and (VsM.St.isQueued (VsM.Cell.st cell))
+               (VsM.and (Nat.beq (VsM.Cell.holders cell) 0) (VsM.not (VsM.Cell.kept cell)))))
+    (def VsM.Flushed [H VsM.Heap] Prop (Eq (VsM.queuedZero (VsM.Heap.cells H)) (the (List Nat) List.nil)))
+    ;; a heap between two steps: fresh past `next`, no freed cell held, nothing queued for the flush (what a loop's
+    ;; scope close reads)
+    (def VsM.HeapOk [H VsM.Heap] Prop (And (VsM.Fresh H) (And (VsM.FreedZero H) (VsM.Flushed H))))
     (def VsM.IsLong [H VsM.Heap, v VsM.V] Prop (exists [i Int] (Eq (VsM.numOf H v) (VsM.Num.long i))))
     (def VsM.IsDouble [H VsM.Heap, v VsM.V] Prop (exists [x Nat] (Eq (VsM.numOf H v) (VsM.Num.dbl x))))
     ;; a scalar's value, or any value; no other type has one here
@@ -101,7 +119,43 @@
       (ge [r VsM.Row] :to (VsM.OpTy2 VsM.Op.ge VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r))
       (numEquals [r VsM.Row] :to (VsM.OpTy2 VsM.Op.numEquals VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r)))
 
-    (inductive VsM.HasType [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Ty VsM.Row Prop)
+    ;; a type of one word: a long, a double, a boolean, a char, a keyword
+    (def VsM.Ty.scalar [t VsM.Ty] Bool
+      (match t (tlong true) (tdouble true) (tboolean true) (tchar true) (tkeyword true) (_ false)))
+    (defrec VsM.allScalar [] (ts (List VsM.Ty)) [] Bool
+      (nil true)
+      ((cons t rest) (VsM.and (VsM.Ty.scalar t) (rec rest))))
+    ;; an expression with no loop in it
+    (defrec-mutual []
+      (VsM.noLoop (e VsM.E) [] Bool
+        ((lit v) true) ((loc i) true) ((glob name) true)
+        ((let1 e1 body) (VsM.and (rec e1) (rec body)))
+        ((if1 c a b) (VsM.and (rec c) (VsM.and (rec a) (rec b))))
+        ((seq2 a b) (VsM.and (rec a) (rec b)))
+        ((lam code arity caps) true)
+        ((app f args) (VsM.and (rec f) (rec args)))
+        ((prim op args) (rec args))
+        ((primRaw op args) (rec args))
+        ((loop1 inits body) false)
+        ((recur1 args) (rec args))
+        ((throw1 e1) (rec e1))
+        ((try1 body handler) (VsM.and (rec body) (rec handler)))
+        ((host cap op args) (rec args))
+        ((evalf form) true)
+        ((resolve name) (rec name))
+        ((cast t e1) (rec e1)))
+      (VsM.noLoops (es VsM.Es) [] Bool
+        (enil true)
+        ((econs e rest) (VsM.and (rec e) (rec rest)))))
+    ;; a loop's body sees its bindings as locals, the last one local 0 (VsM.evLoop's revAppend)
+    (defrec VsM.ctxOf [] (ts (List VsM.Ty)) [G VsM.Ctx] VsM.Ctx
+      (nil G)
+      ((cons t rest) (rec rest (List.cons (Prod.mk t VsM.Own.borrowed) G))))
+
+    ;; HasType, with HasTypes (expressions in order, at a list of types) and HasTypeB (a loop's body: a recur in a tail
+    ;; position, at the loop's binding types ts, or an expression with no loop)
+    (mutual
+     (inductive VsM.HasType [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Ty VsM.Row Prop)
       (lit [G VsM.Ctx] [v VsM.V] [t VsM.Ty] [r VsM.Row] [hv (VsM.LitTy v t)]
            :to (VsM.HasType p G (VsM.E.lit v) t r))
       (loc [G VsM.Ctx] [i Nat] [t VsM.Ty] [o VsM.Own] [r VsM.Row]
@@ -135,7 +189,38 @@
             :to (VsM.HasType p G (VsM.E.seq2 a b) t r))
       (prim2 [G VsM.Ctx] [op VsM.Op] [a VsM.E] [b VsM.E] [ta VsM.Ty] [tb VsM.Ty] [t VsM.Ty] [r VsM.Row]
              [ho (VsM.OpTy2 op ta tb t r)] [ha (VsM.HasType p G a ta r)] [hb (VsM.HasType p G b tb r)]
-             :to (VsM.HasType p G (VsM.E.prim op (VsM.Es.econs a (VsM.Es.econs b VsM.Es.enil))) t r)))
+             :to (VsM.HasType p G (VsM.E.prim op (VsM.Es.econs a (VsM.Es.econs b VsM.Es.enil))) t r))
+      ;; a loop over scalar bindings, at a scalar type, whose body has no loop and whose row does not throw (unit 1's
+      ;; loop, its scalar case: a thrown value leaves the loop's scope kept, and a kept value of any type can reach a
+      ;; cell the close frees)
+      (loop1 [G VsM.Ctx] [inits VsM.Es] [body VsM.E] [ts (List VsM.Ty)] [t VsM.Ty] [r VsM.Row]
+             [hi (VsM.HasTypes p G inits ts r)] [hb (VsM.HasTypeB p (VsM.ctxOf ts G) ts body t r)]
+             [hs (Eq (VsM.allScalar ts) true)] [ht (Eq (VsM.Ty.scalar t) true)] [hth (Eq (VsM.Row.throws r) false)]
+             :to (VsM.HasType p G (VsM.E.loop1 inits body) t r)))
+     (inductive VsM.HasTypes [p VsM.Prog] :type (=> VsM.Ctx VsM.Es (List VsM.Ty) VsM.Row Prop)
+      (enil [G VsM.Ctx] [r VsM.Row] :to (VsM.HasTypes p G VsM.Es.enil (the (List VsM.Ty) List.nil) r))
+      (econs [G VsM.Ctx] [e VsM.E] [rest VsM.Es] [t VsM.Ty] [ts (List VsM.Ty)] [r VsM.Row]
+             [h1 (VsM.HasType p G e t r)] [h2 (VsM.HasTypes p G rest ts r)]
+             :to (VsM.HasTypes p G (VsM.Es.econs e rest) (List.cons t ts) r)))
+     (inductive VsM.HasTypeB [p VsM.Prog] :type (=> VsM.Ctx (List VsM.Ty) VsM.E VsM.Ty VsM.Row Prop)
+      (embed [G VsM.Ctx] [ts (List VsM.Ty)] [e VsM.E] [t VsM.Ty] [r VsM.Row]
+             [h (VsM.HasType p G e t r)] [hn (Eq (VsM.noLoop e) true)]
+             :to (VsM.HasTypeB p G ts e t r))
+      ;; unit 1's recur: in a tail, its arguments at the loop's binding types
+      (recur [G VsM.Ctx] [ts (List VsM.Ty)] [args VsM.Es] [t VsM.Ty] [r VsM.Row]
+             [h (VsM.HasTypes p G args ts r)] [hn (Eq (VsM.noLoops args) true)]
+             :to (VsM.HasTypeB p G ts (VsM.E.recur1 args) t r))
+      (let1 [G VsM.Ctx] [ts (List VsM.Ty)] [e1 VsM.E] [body VsM.E] [t1 VsM.Ty] [o1 VsM.Own] [t VsM.Ty] [r VsM.Row]
+            [h1 (VsM.HasType p G e1 t1 r)] [hn (Eq (VsM.noLoop e1) true)]
+            [h2 (VsM.HasTypeB p (List.cons (Prod.mk t1 o1) G) ts body t r)]
+            :to (VsM.HasTypeB p G ts (VsM.E.let1 e1 body) t r))
+      (if1 [G VsM.Ctx] [ts (List VsM.Ty)] [c VsM.E] [a VsM.E] [b VsM.E] [tc VsM.Ty] [t VsM.Ty] [r VsM.Row]
+           [hc (VsM.HasType p G c tc r)] [hn (Eq (VsM.noLoop c) true)]
+           [ha (VsM.HasTypeB p G ts a t r)] [hb (VsM.HasTypeB p G ts b t r)]
+           :to (VsM.HasTypeB p G ts (VsM.E.if1 c a b) t r))
+      (seq2 [G VsM.Ctx] [ts (List VsM.Ty)] [a VsM.E] [b VsM.E] [ta VsM.Ty] [t VsM.Ty] [r VsM.Row]
+            [ha (VsM.HasType p G a ta r)] [hn (Eq (VsM.noLoop a) true)] [hb (VsM.HasTypeB p G ts b t r)]
+            :to (VsM.HasTypeB p G ts (VsM.E.seq2 a b) t r))))
 
     (def VsM.OutTy [o VsM.Out, t VsM.Ty, r VsM.Row] Prop
       (match (VsM.Out.r o)
@@ -175,16 +260,6 @@
                    (live (Eq (VsM.Cell.holders c) (VsM.counted H l)))
                    ((queued ep) (And (Eq (VsM.Cell.holders c) 0) (Eq (VsM.counted H l) 0)))
                    (freed (Eq (VsM.counted H l) 0)))))))
-    ;; a freed cell has no holders
-    (def VsM.FreedZeroAt [c VsM.Cell] Prop
-      (the Prop (match (VsM.Cell.st c) (freed (Eq (VsM.Cell.holders c) 0)) (_ True))))
-    (def VsM.FreedZero [H VsM.Heap] Prop
-      (forall [l Nat, c VsM.Cell] (=> (Eq (VsM.Heap.cell H l) (Option.some c)) (VsM.FreedZeroAt c))))
-    ;; the flush frees nothing when no queued block has a count of zero
-    (def VsM.QZ [cell VsM.Cell] Bool
-      (VsM.and (VsM.St.isQueued (VsM.Cell.st cell))
-               (VsM.and (Nat.beq (VsM.Cell.holders cell) 0) (VsM.not (VsM.Cell.kept cell)))))
-    (def VsM.Flushed [H VsM.Heap] Prop (Eq (VsM.queuedZero (VsM.Heap.cells H)) (the (List Nat) List.nil)))
     ;; a trace oldest first (as VsM.Res.toAns gives an answer's), with the locations freed and not allocated again: a
     ;; free finds no holder and names a location not already freed; no hold, drop, queue or won CAS names a freed
     ;; location before its new alloc
@@ -262,9 +337,8 @@
     ;; reuse (PLAN §4, ownership: an owned value used once is updated in place, a transient with no `transient` call):
     ;; a vector built only to have one item conj'd onto it is owned, so the conj is a push onto its builder —
     ;; (conj (vector a …) x) is (persistent! (conj! (transient (vector a …)) x)). The arguments are typed with a scalar
-    ;; type (a long, a double, a boolean, a char, a keyword), and x is a literal or a local, typed the same way
-    (def VsM.Ty.scalar [t VsM.Ty] Bool
-      (match t (tlong true) (tdouble true) (tboolean true) (tchar true) (tkeyword true) (_ false)))
+    ;; type (a long, a double, a boolean, a char, a keyword; VsM.Ty.scalar), and x is a literal or a local, typed the
+    ;; same way
     (defrec VsM.AllScalar [p VsM.Prog, G VsM.Ctx] (es VsM.Es) [] Prop
       (enil True)
       ((econs e rest) (And (exists [t VsM.Ty] (exists [r VsM.Row]
@@ -560,8 +634,8 @@
    ["if"            :partial     ["VsM.HasType.if1"]   "if1 types both arms at one type: no join of two arm types, and no narrowing of the test's locals"]
    ["do"            :mirrored    ["VsM.HasType.seq2"]  "a do of n forms is nested seq2s"]
    ["let"           :mirrored    ["VsM.HasType.let1"]  "a let of n bindings is n nested let1s"]
-   ["loop"          :gap         []                    "loop1 has no rule"]
-   ["recur-throw"   :partial     ["VsM.HasType.throw1"] "throw1 types a throw at any type where the row throws; recur1 has no rule until loop1 has one"]
+   ["loop"          :partial     ["VsM.HasType.loop1"] "loop1 types a loop whose bindings and value are scalar (long, double, boolean, char, keyword) and whose body has no loop in it, in a row that does not throw; a nested loop, a loop over any other type and a loop that throws have no rule"]
+   ["recur-throw"   :partial     ["VsM.HasType.throw1" "VsM.HasType.loop1"] "throw1 types a throw at any type where the row throws; recur1 is typed in a tail of a loop1 body (VsM.HasTypeB.recur: let, if and do tails), its arguments at the loop's binding types; a recur under an occurrence test (ifNil) has no rule"]
    ["fn"            :gap         []                    "lam has no rule"]
    ["call-arity"    :partial     ["VsM.HasType.prim2"] "a call of a fn value is app, which has no rule; prim2 types a core call of the long comparisons < <= > >= == (VsM.OpTy2) only"]
    ["call-var-head" :gap         []                    "app has no rule"]
@@ -580,6 +654,7 @@
    ["unify-nil-or"  :algorithmic []                    "unification"]
    ["pred-fire"     :algorithmic []                    "an instance lookup"]
    ["none-in"       :algorithmic []                    "an instance lookup"]
+   ["pred-improve"  :algorithmic []                    "two predicates equal but for their outputs have one output"]
    ["ground-call"   :algorithmic []                    "an obligation of this unit: a scheme variable no argument determined is typed :none"]
    ["gen-quantify"  :algorithmic []                    "generalization"]
    ["gen-ambiguous" :algorithmic []                    "an obligation of this unit: an ambiguous predicate's output is [:any :ambiguous]"]])
@@ -598,10 +673,12 @@
   ([] (coverage (env)))
   ([env]
    (let [rules (k/ctors env "VsM.HasType")
-         forms (vec (distinct (keep (fn [c] (e-form env c)) rules)))
+         body-rules (k/ctors env "VsM.HasTypeB")
+         forms (vec (distinct (concat (keep (fn [c] (e-form env c)) rules)
+                                      (keep (fn [c] (conclusion-arg env c 3)) body-rules))))
          ops (vec (k/ctors env "VsM.OpTy2"))
          applies (vec (distinct (keep (fn [c] (conclusion-arg env c 2)) (k/ctors env "VsM.RuleApplies"))))]
-     {:rules (count rules) :forms forms :e (count (k/ctors env "VsM.E"))
+     {:rules (count rules) :body-rules (count body-rules) :forms forms :e (count (k/ctors env "VsM.E"))
       :ops ops :op (count (k/ctors env "VsM.Op"))
       :rules-applying applies :rule (count (k/ctors env "VsM.Rule"))
       :cost-rules (count (k/ctors env "VsM.HasCost"))
@@ -609,7 +686,8 @@
 
 (defn coverage-line
   [c]
-  (str "VSM-COVERAGE: hastype-rules " (:rules c) " e-forms " (count (:forms c)) "/" (:e c)
+  (str "VSM-COVERAGE: hastype-rules " (:rules c) " hastypeb-rules " (:body-rules c)
+       " e-forms " (count (:forms c)) "/" (:e c)
        " ops " (count (:ops c)) "/" (:op c)
        " rules-applying " (count (:rules-applying c)) "/" (:rule c)
        " hascost-rules " (:cost-rules c)

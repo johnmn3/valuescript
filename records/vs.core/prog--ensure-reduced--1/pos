@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+17 2 1 39 1 58 vs.core/prog-h-reduced?
-b0+780 2 1 35 1 82
-b0+785 2 1 61 1 81 vs.core/prog--reduced--1
-b0+901 2 1 35 1 82
-b0+902 0 0 0 0 0
+b0+25 2 1 39 1 58 vs.core/prog-h-reduced?
+b0+788 2 1 35 1 82
+b0+793 2 1 61 1 81 vs.core/prog--reduced--1
+b0+909 2 1 35 1 82
+b0+910 0 0 0 0 0

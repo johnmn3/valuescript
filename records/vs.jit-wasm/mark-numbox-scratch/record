@@ -4,5 +4,9 @@ source src/vs/jit_wasm.vs
 span sha256:3fee31dfcbb368fd17be3806128330e4478266953d4cb59140275153d7db53c9 95
 module fn fn.wasm sha256:45ee5f9e3c049e8fe7e79140938c3a5cff8ffbbb53470ba66219066c830ed46f 546 kind=1
 leaf fn 0 "_wbSlab"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/mark-numbox-scratch" ["mb" "idx"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

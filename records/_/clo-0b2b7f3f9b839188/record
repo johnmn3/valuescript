@@ -2,8 +2,8 @@ vs-record 1
 name clo-0b2b7f3f9b839188
 source src/java/nio/file/Files.vs
 span sha256:841c6363002aa46a16f451d9e536c1f21c7ac7e2ee0897c13a1a58fbc12b2c37 453
-module clo-0b2b7f3f9b839188 clo-0b2b7f3f9b839188.wasm sha256:836f46af6ba636e04dfa7852627c886c1163a16cfc5bda890f5de198e5ef93f2 441 kind=1 cid=clo-0b2b7f3f9b839188 capc=0 argc=1 arity=65
+module clo-0b2b7f3f9b839188 clo-0b2b7f3f9b839188.wasm sha256:836f46af6ba636e04dfa7852627c886c1163a16cfc5bda890f5de198e5ef93f2 441 kind=1 arity=65
 leaf clo-0b2b7f3f9b839188 0 "\x0a"
 leaf clo-0b2b7f3f9b839188 1 "str"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

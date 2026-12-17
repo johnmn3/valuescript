@@ -2,13 +2,33 @@ vs-record 1
 name clo-6af11cf7635ff51f
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d7a90cc2367581c74ac8737ff045af8f7c62a13f4f64064e762a1bbb7f407e33 1169
-module clo-6af11cf7635ff51f clo-6af11cf7635ff51f.wasm sha256:e67544a93604ddcc7da396edeabd7a138498dd593ac303dba3533bf2448a56fe 769 kind=1 cid=clo-6af11cf7635ff51f capc=0 argc=1 arity=65
+module clo-6af11cf7635ff51f clo-6af11cf7635ff51f.wasm sha256:09f2478a2dda02bf0058888e14dabd828f8f565dab038e89b477653ca4006215 3588 kind=1 cid=clo-6af11cf7635ff51f capc=0 argc=1 arity=65
 leaf clo-6af11cf7635ff51f 0 "\x01java.util.concurrent.ExecutionException"
 leaf clo-6af11cf7635ff51f 1 "cohost.shim/instance-of?"
-leaf clo-6af11cf7635ff51f 2 "\x01java.util.concurrent.CompletionException"
-leaf clo-6af11cf7635ff51f 3 "cohost.adapter/error-message"
-leaf clo-6af11cf7635ff51f 4 "cohost.adapter/exception-cause"
-leaf clo-6af11cf7635ff51f 5 "cohost.adapter/ex*"
-leaf clo-6af11cf7635ff51f 6 "throw-error"
+leaf clo-6af11cf7635ff51f 2 "cohost.adapter/installed"
+leaf clo-6af11cf7635ff51f 3 "lookup-value"
+leaf clo-6af11cf7635ff51f 4 "deref"
+leaf clo-6af11cf7635ff51f 5 "\x02:error-message"
+leaf clo-6af11cf7635ff51f 6 "\x02:cohost.adapter/absent"
+leaf clo-6af11cf7635ff51f 7 "vs.core/rt-get-door"
+leaf clo-6af11cf7635ff51f 8 "vs.core/prog--get--3"
+leaf clo-6af11cf7635ff51f 9 "identical?"
+leaf clo-6af11cf7635ff51f 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-6af11cf7635ff51f 11 "vs.core/rt-kvmap-own"
+leaf clo-6af11cf7635ff51f 12 "ex-info"
+leaf clo-6af11cf7635ff51f 13 "throw-error"
+leaf clo-6af11cf7635ff51f 14 "contains?"
+leaf clo-6af11cf7635ff51f 15 "cohost: adapter provides no "
+leaf clo-6af11cf7635ff51f 16 "vs.core/rt-str2-door"
+leaf clo-6af11cf7635ff51f 17 "vs.core/prog--str--2"
+leaf clo-6af11cf7635ff51f 18 "\x02:capability"
+leaf clo-6af11cf7635ff51f 19 "\x02:exception-cause"
+leaf clo-6af11cf7635ff51f 20 "\x01java.util.concurrent.CompletionException"
+leaf clo-6af11cf7635ff51f 21 "cohost.adapter/full-class"
+leaf clo-6af11cf7635ff51f 22 "some?"
+leaf clo-6af11cf7635ff51f 23 "str"
+leaf clo-6af11cf7635ff51f 24 "\x02:new-exception"
+leaf clo-6af11cf7635ff51f 25 "\x02:cohost/class"
+leaf clo-6af11cf7635ff51f 26 "cohost.adapter/ex-info*"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

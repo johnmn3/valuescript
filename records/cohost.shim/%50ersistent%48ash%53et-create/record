@@ -3,12 +3,32 @@ name cohost.shim/PersistentHashSet-create
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7cfb71c6c607bff48636bf2f5f05fac2848dce56601b77da7c8783ecaa8e07cc 99
 module meta meta.wasm sha256:55376376e8cfe9b3cdc708890932ed17c4d99efbbedad274de7a4b6f5d70f1d2 504 kind=0
-module fn fn.wasm sha256:69f1a10b4f19d8cd1c25bda012a9dd8ae7b9c73971e08557cb4f71fa6ad04c3c 583 kind=1 arity=65
+module fn fn.wasm sha256:bbb6cfe6fe21aae7be7ec1e327f63249dd4c0b2de2e4074ade6def5361d3a269 1225 kind=1 arity=65
 leaf meta 0 "cohost.shim/PersistentHashSet-create"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.memory/fill-on?"
-leaf fn 1 "cohost.memory/make-set"
-leaf fn 2 "set"
+leaf fn 0 "\x02:on"
+leaf fn 1 "cohost.memory/fill-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "identical?"
+leaf fn 5 "cohost.memory/hosting"
+leaf fn 6 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 7 "\x02:type"
+leaf fn 8 "\x02:cohost.memory/no-hosting"
+leaf fn 9 "\x02:op"
+leaf fn 10 "\x02:constructors"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/rt-get-door"
+leaf fn 15 "vs.core/prog--get--2"
+leaf fn 16 "\x02:set"
+leaf fn 17 "set"
+inline cohost.memory/fill-on?
+inline cohost.memory/make-set
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/PersistentHashSet-create" ["coll"] [1 :if [2 :call "cohost.memory/fill-on?"] [3 :call "cohost.memory/make-set" [4 :var "coll"]] [5 :any "no-axiom set"]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

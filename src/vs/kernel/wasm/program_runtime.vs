@@ -27556,12 +27556,25 @@
      (wasm/defn nilq [x]
        (box_bool (nilp x)))
      ;; `vec` — a fresh vector in the rep a vector LITERAL builds (the kernel T_VEC leg:k.vc/k.vj mint),
-     ;; its elements read in order through $fc/$fnth (a builder handle · a FORM · a kernel T_VEC); nil ->
-     ;; []. Any other collection rep walls in $fc/$fnth (loud, never a wrong vector).
+     ;; its elements read in order through $fcr/$fnthr (a builder handle · a FORM or a call pack · a kernel
+     ;; T_VEC); nil -> []. Any other seqable is read through its items first, as $setof reads them: $items_vec
+     ;; over $pitems realizes a delayed seq whole and reads a kernel LIST, a string, a map's or a set's entries,
+     ;; a tuple or a line view item by item, and a rep $pitems cannot read walls there ($pthrow_iseq), loud.
+     ;; In the pair this row serves member code's bare `vec` (call-by-name: a ground row wins over a member of
+     ;; the same name), where a program binds core's prog--vec--1. MEASURED before (2026-12-16, probe pair
+     ;; e0f73ed7c85's dev image, at macro time): every other rep was counted as a kernel vector —
+     ;; vs.meter.schedule's `instructions`, (vec (concat …)), read [] (278 rows due), and the builder's
+     ;; (vs.meter.schedule/frame-bytes x 0) of a lazy map, a lazy concat, a `for` or a list of [:i32 :i64 :f64]
+     ;; threw "page … is not resident and no tier serves it" where the vector answers 84
+     ;; (test/vs/builder_vec_items_test.vs)
      (wasm/defn vecof [c]
-       (wasm/let [n 0 i 0 v 0]
+       (wasm/let [n 0 i 0 v 0 u 0]
          (wasm/set! v (vec_create))
          (wasm/when (nilp c) (wasm/return v))
+         (wasm/set! u (uzp c))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/bit-or (acc_is u) (is_form u))
+                                             (wasm/bit-or (pakp u) (wasm/= (seqkind c) 1))))
+           (wasm/set! c (items_vec c)))
          (wasm/set! n (fcr c))
          (wasm/block d
            (wasm/loop l
@@ -96731,10 +96744,15 @@
      ;; `(rt-meter-left)` -> meter_left, a Long
      (wasm/defn meter_left {:export "prog:vs.core/rt-meter-left"} []
        (mk_lng (wasm/- (wasm/i64-const "0x7fffffffffffffff") (kernel/thw_meter))))
-     ;; `(rt-meter-set! n)` -> nil: meter_left becomes n (an integer; below 0 reads as 0)
+     ;; `(rt-meter-set! n)` -> nil: meter_left becomes n (an integer; below 0 reads as 0). n is read EXACTLY, through
+     ;; the checked num-long door (sst_lng: a long, an integral Double in i64 range or a BigInt that fits; anything
+     ;; else Clojure's ClassCastException). MEASURED before (2026-12-16, #17's pair 55fcc91c9ae8edbf, gate 23): n read
+     ;; through pint64's f64, so i64 max — vs.cost.pin/spent's `unlimited`, the no-budget state it restores — rounded
+     ;; to 2^63 and i64.trunc_f64_s trapped (`run trap: <wasm function 3477>`, pint64), and a long past 2^53 was set
+     ;; rounded. test/vs/u7_meter_set_test.vs pins both.
      (wasm/defn meter_set {:export "prog:vs.core/rt-meter-set!"} [n]
        (wasm/let [v :- :i64 0]
-         (wasm/set! v (pint64 n))
+         (wasm/set! v (sst_lng n))
          (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
          (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
          0))

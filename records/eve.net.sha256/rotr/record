@@ -3,7 +3,7 @@ name eve.net.sha256/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:bd4dda8c4ca05a847f3a54b3d20735f533386322a823395eea1142b849fba67c 40
 module meta meta.wasm sha256:58892461a10051956b6b57e3045082859e5ed03406503224fd5510f6eefc9e5b 802 kind=0
-module fn fn.wasm sha256:a59b0400081ddedb0043dee803df1abeae967e316620c9b478132dacba408da1 1836 kind=1 arity=66
+module fn fn.wasm sha256:2e0a7eed7381529a46f8ac0fb824d725c03de2adf338b517ba289dfa08cd9059 1538 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,18 +21,21 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "eve.net.u64/POW2"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/rt-nth-door"
-leaf fn 5 "vs.core/prog--nth--2"
-leaf fn 6 "vs.core/num-mod"
-leaf fn 7 "vs.core/rt-same?"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-quot"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.net.u64/TWO32"
+leaf fn 0 "eve.net.u64/POW2"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-quot"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.net.u64/TWO32"
+leaf fn 11 "vs.core/num-sub"
 inline eve.net.u64/rotl32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.sha256/rotr" ["x" "n"] [1 :call "eve.net.u64/rotl32" [2 :var "x"] [3 :op "-" ["box" "box"] [4 :const 32] [5 :var "n"]]]]
+cost none :no-axiom 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

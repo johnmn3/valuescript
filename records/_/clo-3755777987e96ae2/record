@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3755777987e96ae2
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module clo-3755777987e96ae2 clo-3755777987e96ae2.wasm sha256:ebf8b47756c9ac963b0a65bb094cef6cf8d157263c9590613f316c56b3cdae5b 611 kind=1 cid=clo-3755777987e96ae2 capc=1 argc=0 arity=65
+leaf clo-3755777987e96ae2 0 "cohost.io/read-line!"
+leaf clo-3755777987e96ae2 1 "clo-ed49a1ebf31ab013"
+leaf clo-3755777987e96ae2 2 "cons"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

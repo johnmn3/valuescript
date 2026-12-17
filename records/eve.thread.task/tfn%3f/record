@@ -3,7 +3,7 @@ name eve.thread.task/tfn?
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:44076f22e7a41017a0ae148f96f6d5ebd0e5de031e15858f29e413afc898e60a 33
 module meta meta.wasm sha256:321adb62fecdadd990294a10bc6f29e01cc523c31dd8d52da2ca8b855d743e64 732 kind=0
-module fn fn.wasm sha256:9ddd51034ce1d8e44e0276d4af884686c586ad7bbf45be517abf1a4f169613f4 583 kind=1 arity=65
+module fn fn.wasm sha256:807860c2d1d6b709e884beefe2a2c3dd9a7a16bd75ed8ea1c77332de6a113843 591 kind=1 arity=65
 leaf meta 0 "eve.thread.task/tfn?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,8 @@ leaf fn 1 "eve.thread.task/Tfn"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.task/tfn?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

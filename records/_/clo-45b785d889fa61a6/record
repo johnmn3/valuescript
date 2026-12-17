@@ -2,9 +2,9 @@ vs-record 1
 name clo-45b785d889fa61a6
 source src/java/util/StringJoiner.vs
 span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
-module clo-45b785d889fa61a6 clo-45b785d889fa61a6.wasm sha256:c11a79677e59f4dfeec8ef39ddfdb333879661e45f66467d49dd9c271ea11112 491 kind=1 cid=clo-45b785d889fa61a6 capc=1 argc=1 arity=66
+module clo-45b785d889fa61a6 clo-45b785d889fa61a6.wasm sha256:c11a79677e59f4dfeec8ef39ddfdb333879661e45f66467d49dd9c271ea11112 491 kind=1 arity=66
 leaf clo-45b785d889fa61a6 0 "\x02:empty"
 leaf clo-45b785d889fa61a6 1 "str"
 leaf clo-45b785d889fa61a6 2 "assoc"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

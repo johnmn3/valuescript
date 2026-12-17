@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-p!
 source src/vs/analyzer.vs
 span sha256:f91964805e18485f76fb288dedde48763fb441200ddd18c1c20c2fecbc26da60 98
-module fn fn.wasm sha256:84a253cb6729a23465ab13fb48cdc7e1d45d9e9a6d43d21439f4dfd0d4a73124 930 kind=1
+module fn fn.wasm sha256:d399f109f81a238f98453c8dc3ddb8143b01fb9dee68355899efec4d685846a8 1013 kind=1
 leaf fn 0 "vs.analyzer/eo-rp"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,6 +12,11 @@ leaf fn 5 "values-equal"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "reset!"
+leaf fn 9 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-vset
+typed 0 long,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/eo-p!" ["r" "v"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom reset!"] [4 :const nil]]]
+cost none :any 2
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

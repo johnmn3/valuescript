@@ -3,7 +3,7 @@ name eve.flat.chunk/key-elem-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:60dd723328fc6ea1353fbb6b5fee5978ee1b1ab53f6f5cf58123507bb29fbda6 1334
 module meta meta.wasm sha256:a9e1b4503dc85ff1a609999dd239a39d79fd8248aa701bdb4308fb4222b6a196 1063 kind=0
-module fn fn.wasm sha256:8f634e208e1174d72473c51debeaf5d8463af338ecba063487cdf02a0d166839 45477 kind=1 arity=69
+module fn fn.wasm sha256:d4189f9261018a03031894223d403221416861a429d1d6b9a7cc39831239a91b 38588 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/key-elem-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,40 +36,39 @@ leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "binary-ubyte"
 leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "=="
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "nth"
-leaf fn 13 "\x02:wide?"
-leaf fn 14 "eve.flat.chunk/parse-column"
-leaf fn 15 "\x02:data"
-leaf fn 16 "vs.core/rt-get-door"
-leaf fn 17 "vs.core/prog--get--2"
-leaf fn 18 "vs.core/num-long"
-leaf fn 19 "\x02:kind"
-leaf fn 20 "vs.core/num-int"
-leaf fn 21 "vs.core/num-equals"
-leaf fn 22 "eve.flat.chunk/sym-cmp"
-leaf fn 23 "vs.core/num-mul"
-leaf fn 24 "\x02:n"
-leaf fn 25 "vs.core/num-sub"
-leaf fn 26 "string?"
-leaf fn 27 "eve.flat-io/key-cmp"
-leaf fn 28 "binary?"
-leaf fn 29 "binary"
-leaf fn 30 "vs.core/num-gt"
-leaf fn 31 "eve.codec/value->eve-bytes"
-leaf fn 32 "eve.flat.chunk/col-at"
-leaf fn 33 "alength"
-leaf fn 34 "vs.core/rt-scope-open-mark"
-leaf fn 35 "vs.core/num-double"
-leaf fn 36 "aget"
-leaf fn 37 "vs.core/num-neg?"
-leaf fn 38 "vs.core/num-pos?"
-leaf fn 39 "vs.core/rt-vec-lit"
-leaf fn 40 "eve.flat.chunk/scalar-len"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "nth"
+leaf fn 10 "\x02:wide?"
+leaf fn 11 "eve.flat.chunk/parse-column"
+leaf fn 12 "\x02:data"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "\x02:kind"
+leaf fn 17 "vs.core/num-int"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "eve.flat.chunk/sym-cmp"
+leaf fn 20 "\x02:n"
+leaf fn 21 "string?"
+leaf fn 22 "eve.flat-io/key-cmp"
+leaf fn 23 "binary?"
+leaf fn 24 "binary"
+leaf fn 25 "vs.core/num-gt"
+leaf fn 26 "eve.codec/value->eve-bytes"
+leaf fn 27 "eve.flat.chunk/col-at"
+leaf fn 28 "alength"
+leaf fn 29 "vs.core/rt-scope-open-mark"
+leaf fn 30 "vs.core/num-double"
+leaf fn 31 "aget"
+leaf fn 32 "vs.core/num-sub"
+leaf fn 33 "vs.core/num-neg?"
+leaf fn 34 "vs.core/num-pos?"
+leaf fn 35 "vs.core/rt-vec-lit"
+leaf fn 36 "vs.core/num-add"
+leaf fn 37 "=="
+leaf fn 38 "vs.core/num-inc"
+leaf fn 39 "eve.flat.chunk/scalar-len"
 inline eve.deftype-proto.data/compare-bytes
 inline eve.flat-io/chunk
 inline eve.flat-io/u16
@@ -83,5 +82,8 @@ inline eve.flat.chunk/off-at
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/key-elem-cmp" ["ctx" "ko" "i" "k" "kb"] [1 :let "ko'1" [2 :any "no-axiom vs.core/num-long"] [3 :let "i'1" [4 :any "no-axiom vs.core/num-long"] [5 :let "b" [6 :any "no-axiom vs.core/rt-field"] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "ko'1"]] [11 :if [12 :any "no-axiom =="] [13 :let "col" [14 :call "eve.flat.chunk/col-parts" [15 :var "ctx"] [16 :var "ko'1"]] [17 :let "data" [18 :any "no-axiom vs.core/num-long"] [19 :let "case__0" [20 :any "no-axiom vs.core/num-int"] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :call "eve.flat.chunk/sym-cmp" [24 :var "ctx"] [25 :call "eve.flat-io/u8" [26 :var "b"] [27 :op "+" ["box" "box"] [28 :var "data"] [29 :var "i'1"]]] [30 :var "k"] [31 :var "kb"]] [32 :if [33 :any "no-axiom vs.core/num-equals"] [34 :call "eve.flat.chunk/sym-cmp" [35 :var "ctx"] [36 :call "eve.flat-io/u16" [37 :var "b"] [38 :op "+" ["box" "box"] [39 :var "data"] [40 :op "*" ["box" "box"] [41 :const 2] [42 :var "i'1"]]]] [43 :var "k"] [44 :var "kb"]] [45 :if [46 :any "no-axiom vs.core/num-equals"] [47 :let "n" [48 :any "no-axiom vs.core/num-long"] [49 :let "o" [50 :call "eve.flat-io/u32" [51 :var "b"] [52 :op "+" ["box" "box"] [53 :var "data"] [54 :op "*" ["box" "box"] [55 :const 4] [56 :var "i'1"]]]] [57 :let "e" [58 :call "eve.flat-io/u32" [59 :var "b"] [60 :op "+" ["box" "box"] [61 :var "data"] [62 :op "*" ["box" "box"] [63 :const 4] [64 :op "inc" ["box"] [65 :var "i'1"]]]]] [66 :let "len" [67 :op "-" ["raw" "raw"] [68 :var "e"] [69 :var "o"]] [70 :if [71 :any "no-axiom string?"] [72 :call "eve.flat-io/key-cmp" [73 :var "b"] [74 :op "+" ["box" "box" "box"] [75 :var "data"] [76 :op "*" ["box" "box"] [77 :const 4] [78 :op "inc" ["box"] [79 :var "n"]]] [80 :var "o"]] [81 :var "len"] [82 :var "k"]] [83 :let "st" [84 :if [85 :op "<" ["raw" "raw"] [86 :var "len"] [87 :const 256]] [88 :const 5] [89 :const 6]] [90 :let "kt" [91 :call "eve.flat-io/u8" [92 :call "eve.flat-io/chunk" [93 :var "kb"]] [94 :const 2]] [95 :if [96 :op "<" ["raw" "raw"] [97 :var "st"] [98 :var "kt"]] [99 :const -1] [100 :if [101 :op ">" ["raw" "raw"] [102 :var "st"] [103 :var "kt"]] [104 :const 1] [105 :const 0]]]]]]]]]] [106 :let "kb'1" [107 :let "or__0" [108 :var "kb"] [109 :if [110 :var "or__0"] [111 :var "or__0"] [112 :call "eve.flat.chunk/key-bytes" [113 :var "k"]]]] [114 :let "r" [115 :call "eve.deftype-proto.data/compare-bytes" [116 :call "eve.flat.chunk/key-bytes" [117 :call "eve.flat.chunk/col-at" [118 :var "ctx"] [119 :var "col"] [120 :var "i'1"]]] [121 :var "kb'1"]] [122 :if [123 :any "no-axiom vs.core/num-neg?"] [124 :const -1] [125 :if [126 :any "no-axiom vs.core/num-pos?"] [127 :const 1] [128 :const 0]]]]]]]]]]] [129 :let "vec__0" [130 :call "eve.flat.chunk/seq-parts" [131 :var "ctx"] [132 :var "ko'1"]] [133 :let "_" [134 :any "no-axiom clojure.core/nth"] [135 :let "p" [136 :any "no-axiom clojure.core/nth"] [137 :let "o'1" [138 :call "eve.flat.chunk/off-at" [139 :var "b"] [140 :op "+" ["box" "box"] [141 :var "p"] [142 :op "*" ["box" "box"] [143 :call "eve.flat.chunk/width-of" [144 :var "ctx"]] [145 :var "i'1"]]] [146 :any "no-axiom vs.core/rt-field"]] [147 :if [148 :any "no-axiom =="] [149 :call "eve.flat.chunk/sym-cmp" [150 :var "ctx"] [151 :call "eve.flat-io/varint-v" [152 :var "b"] [153 :op "inc" ["box"] [154 :var "o'1"]]] [155 :var "k"] [156 :var "kb"]] [157 :call "eve.flat.chunk/body-cmp" [158 :var "b"] [159 :var "o'1"] [160 :call "eve.flat.chunk/scalar-len" [161 :var "b"] [162 :var "o'1"]] [163 :var "k"] [164 :let "or__0'1" [165 :var "kb"] [166 :if [167 :var "or__0'1"] [168 :var "or__0'1"] [169 :if [170 :any "no-axiom not"] [171 :call "eve.flat.chunk/key-bytes" [172 :var "k"]] [173 :const nil]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

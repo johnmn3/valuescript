@@ -2,20 +2,32 @@ vs-record 1
 name clo-e084173e60c6d1be
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b7fdc62bea7aec9a6f3ef501358560e3e9b373f1b634962ba0f0cfb4f9ddb4fe 438
-module clo-e084173e60c6d1be clo-e084173e60c6d1be.wasm sha256:1c93bb7677fbb8cb98459ec85f7c1ac97e1e3b640be65078bc76844ca5358f29 1445 kind=1 cid=clo-e084173e60c6d1be capc=3 argc=1 arity=68
-leaf clo-e084173e60c6d1be 0 "cohost.http/available?"
-leaf clo-e084173e60c6d1be 1 "apply"
-leaf clo-e084173e60c6d1be 2 "cohost.adapter/native-static"
-leaf clo-e084173e60c6d1be 3 "cohost.adapter/native-ctor"
-leaf clo-e084173e60c6d1be 4 "/"
-leaf clo-e084173e60c6d1be 5 "vs.core/rt-str2-door"
-leaf clo-e084173e60c6d1be 6 "vs.core/prog--str--2"
-leaf clo-e084173e60c6d1be 7 "cohost.shim: "
-leaf clo-e084173e60c6d1be 8 " is not available on this host"
-leaf clo-e084173e60c6d1be 9 "str"
-leaf clo-e084173e60c6d1be 10 "\x02:cohost/unsupported"
-leaf clo-e084173e60c6d1be 11 "vs.core/rt-kvmap-own"
-leaf clo-e084173e60c6d1be 12 "ex-info"
-leaf clo-e084173e60c6d1be 13 "throw-error"
+module clo-e084173e60c6d1be clo-e084173e60c6d1be.wasm sha256:14e73a63a6e17bb638e0d31793bb84016f41867ac1462d81c1845089fefc4fc3 3960 kind=1 cid=clo-e084173e60c6d1be capc=3 argc=1 arity=68
+leaf clo-e084173e60c6d1be 0 "cohost.adapter/installed"
+leaf clo-e084173e60c6d1be 1 "lookup-value"
+leaf clo-e084173e60c6d1be 2 "deref"
+leaf clo-e084173e60c6d1be 3 "\x02:http-request"
+leaf clo-e084173e60c6d1be 4 "\x02:cohost.adapter/absent"
+leaf clo-e084173e60c6d1be 5 "vs.core/rt-get-door"
+leaf clo-e084173e60c6d1be 6 "vs.core/prog--get--3"
+leaf clo-e084173e60c6d1be 7 "identical?"
+leaf clo-e084173e60c6d1be 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-e084173e60c6d1be 9 "vs.core/rt-kvmap-own"
+leaf clo-e084173e60c6d1be 10 "ex-info"
+leaf clo-e084173e60c6d1be 11 "throw-error"
+leaf clo-e084173e60c6d1be 12 "contains?"
+leaf clo-e084173e60c6d1be 13 "cohost: adapter provides no "
+leaf clo-e084173e60c6d1be 14 "vs.core/rt-str2-door"
+leaf clo-e084173e60c6d1be 15 "vs.core/prog--str--2"
+leaf clo-e084173e60c6d1be 16 "\x02:capability"
+leaf clo-e084173e60c6d1be 17 "boolean"
+leaf clo-e084173e60c6d1be 18 "apply"
+leaf clo-e084173e60c6d1be 19 "\x02:native-static"
+leaf clo-e084173e60c6d1be 20 "\x02:native-ctor"
+leaf clo-e084173e60c6d1be 21 "/"
+leaf clo-e084173e60c6d1be 22 "cohost.shim: "
+leaf clo-e084173e60c6d1be 23 " is not available on this host"
+leaf clo-e084173e60c6d1be 24 "str"
+leaf clo-e084173e60c6d1be 25 "\x02:cohost/unsupported"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

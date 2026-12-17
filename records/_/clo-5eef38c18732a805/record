@@ -2,10 +2,10 @@ vs-record 1
 name clo-5eef38c18732a805
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-5eef38c18732a805 clo-5eef38c18732a805.wasm sha256:cf46f9c4482ff6f8fc9bedc965aa08cc5e109205f0e2c73bed373e6b80f13f21 907 kind=1 cid=clo-5eef38c18732a805 capc=0 argc=4 arity=68
+module clo-5eef38c18732a805 clo-5eef38c18732a805.wasm sha256:cf46f9c4482ff6f8fc9bedc965aa08cc5e109205f0e2c73bed373e6b80f13f21 907 kind=1 arity=68
 leaf clo-5eef38c18732a805 0 "toMillis"
 leaf clo-5eef38c18732a805 1 "vs.interop/invoke"
 leaf clo-5eef38c18732a805 2 "clo-c2dafe49d4c99374"
 leaf clo-5eef38c18732a805 3 "java.util.concurrent.CompletableFuture/-timer!"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

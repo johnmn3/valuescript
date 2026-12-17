@@ -3,7 +3,7 @@ name eve.flat-io/key-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:a2863e8bdbe3d501f1ee65f4f4f36771928dd5dd1bb711710633d7c4fdcd075a 524
 module meta meta.wasm sha256:fe6418195813c3122a55aecb9ebd5f4db9ce5dc9dd0c5f0b6aa732de74be0a43 1041 kind=0
-module fn fn.wasm sha256:f77d3093e7ec00ccb3eff1d5f97299c75d6a3f7452f22eb90089e42609e1b7d4 8770 kind=1 arity=68
+module fn fn.wasm sha256:bfa1d8074ca8247713c47102a79b059ed9f81325602886ed6b31bd3bdafa4c89 11187 kind=1 arity=68
 leaf meta 0 "eve.flat-io/key-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,28 +34,28 @@ leaf fn 6 "vs.core/prog--reset!--2"
 leaf fn 7 "mmap/bytes!"
 leaf fn 8 "byte-array"
 leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-lt"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "mmap/u8"
-leaf fn 13 "vs.core/num-ubyte"
-leaf fn 14 "vs.core/rt-store!"
-leaf fn 15 "vs.core/rt-acc-set"
-leaf fn 16 "aset"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "alength"
-leaf fn 19 "vs.core/num-gt"
-leaf fn 20 "=="
-leaf fn 21 "vs.core/num-mul"
-leaf fn 22 "vs.core/num-bnot"
-leaf fn 23 "identity"
-leaf fn 24 "vs.core/num-zero?"
-leaf fn 25 "vs.core/rt-scope-open-mark"
-leaf fn 26 "binary-ubyte"
-leaf fn 27 "binary?"
-leaf fn 28 "vs.core/num-double"
-leaf fn 29 "aget"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "vs.core/rt-store!"
+leaf fn 14 "vs.core/rt-acc-set"
+leaf fn 15 "aset"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "alength"
+leaf fn 18 "vs.core/num-gt"
+leaf fn 19 "vs.core/num-bnot"
+leaf fn 20 "identity"
+leaf fn 21 "vs.core/num-zero?"
+leaf fn 22 "vs.core/rt-scope-open-mark"
+leaf fn 23 "binary-ubyte"
+leaf fn 24 "binary?"
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "aget"
 inline eve.encoding/utf8-bytes
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/len-cmp
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/key-cmp" ["c" "off" "n" "k"] [1 :let "kb" [2 :call "eve.encoding/utf8-bytes" [3 :var "k"]] [4 :let "kn" [5 :any "no-axiom alength"] [6 :let "sc" [7 :if [8 :op "<" ["raw" "raw"] [9 :var "n"] [10 :const 256]] [11 :const 5] [12 :const 6]] [13 :let "kc" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "kn"] [17 :const 256]] [18 :const 5] [19 :const 6]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "sc"] [23 :var "kc"]] [24 :const -1] [25 :if [26 :op ">" ["raw" "raw"] [27 :var "sc"] [28 :var "kc"]] [29 :const 1] [30 :let "lc" [31 :call "eve.flat-io/len-cmp" [32 :var "n"] [33 :var "kn"]] [34 :if [35 :any "no-axiom vs.core/num-zero?"] [36 :call "eve.flat-io/bytes-cmp" [37 :var "c"] [38 :var "off"] [39 :var "n"] [40 :var "kb"] [41 :const 0] [42 :var "kn"]] [43 :var "lc"]]]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

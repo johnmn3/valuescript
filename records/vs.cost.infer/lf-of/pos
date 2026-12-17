@@ -9,7 +9,8 @@ b0+47 2 7 103 7 116 vs.cost.infer/v-from
 b0+256 2 7 15 7 117
 b0+260 2 7 9 7 118
 b0+264 2 6 5 7 119
-b0+268 0 0 0 0 0
+b0+268 2 5 3 7 120
+b0+279 0 0 0 0 0
 == clo-2300bff30d843a8a
 vs-pos 1 relative
 b0+11 2 7 38 7 58 vs.cost.infer/s-last-index

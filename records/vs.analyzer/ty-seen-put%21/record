@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-seen-put!
+source src/vs/analyzer.vs
+span sha256:770737e92822c5a8e97eaddecd903afb0d8f91f46661ed0ac6a4657a06afcf73 113
+module fn fn.wasm sha256:bc1c3cce57ada792f764d523eb27b6f06ff8d3160459d22d10b55ad1870066f4 783 kind=1
+leaf fn 0 "vs.analyzer/ty-seen"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "conj"
+leaf fn 5 "assoc"
+leaf fn 6 "reset!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-seen-put!" ["sn" "k" "cur" "e"] [1 :any "no-axiom reset!"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

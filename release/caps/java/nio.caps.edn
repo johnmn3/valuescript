@@ -7,11 +7,15 @@
  :by "cohost-release (release/g4-caps-g1g3) for John Newman"
  :why "K6 (THE DEFAULT CORE, claude/dreamy-meitner-3h03ct, 2026-12-14): the Java prelude is served from records (toolchain/eve-closure.txt, minted by eve-mint with the cohost family), adding 15 namespaces (181 records) to this library; :caps unchanged (release census of this tree). G4/G5 review: java/nio regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
  :namespaces #{"java.nio.charset.CharacterCodingException" "java.nio.charset.Charset" "java.nio.charset.IllegalCharsetNameException" "java.nio.charset.MalformedInputException" "java.nio.charset.UnsupportedCharsetException" "java.nio.charset.cjk" "java.nio.file.AccessDeniedException" "java.nio.file.DirectoryNotEmptyException" "java.nio.file.FileAlreadyExistsException" "java.nio.file.FileSystemException" "java.nio.file.Files" "java.nio.file.InvalidPathException" "java.nio.file.LinkOption" "java.nio.file.NoSuchFileException" "java.nio.file.NotDirectoryException" "java.nio.file.Path" "java.nio.file.Paths" "java.nio.file.StandardCopyOption" "java.nio.file.StandardOpenOption"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (30 hops)"
            "wasi:clocks/wall-clock" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/task-loop! -> System/currentTimeMillis (17 hops)"
            "wasi:filesystem/preopens" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/fr-materialise-text -> wasi/path-read (17 hops)"
            "wasi:filesystem/types" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/fr-materialise-text -> wasi/path-read (17 hops)"
-           "wasi:io/streams" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (30 hops)"}
+           "wasi:io/streams" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (30 hops)"
+           "wasi:cli/stderr" "java.nio.charset.cjk/sjis-decode -> vs.interop/invoke -> … -> vs.core/task-run! -> vs.core/rt-write (10 hops)"
+           "wasi:cli/stdout" "java.nio.charset.cjk/sjis-decode -> vs.interop/invoke -> … -> vs.core/task-run! -> vs.core/rt-write (10 hops)"
+           "wasi:clocks/monotonic-clock" "java.nio.charset.cjk/sjis-decode -> vs.interop/invoke -> … -> vs.core/task-loop! -> Thread/sleep (8 hops)"
+           "wasi:io/poll" "java.nio.charset.cjk/sjis-decode -> vs.interop/invoke -> … -> vs.core/task-loop! -> Thread/sleep (8 hops)"}
  :dynamic false
  :static-reach {"java.nio.file.Path/__form17" {:names #{"resolve"} :targets #{} :why "\"resolve\" is a key of Path's method table (src/java/nio/file/Path.vs:136), a string, not a Var"}}}

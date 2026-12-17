@@ -2,7 +2,7 @@ vs-record 1
 name clo-99480c6c9a9ff1f4
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
-module clo-99480c6c9a9ff1f4 clo-99480c6c9a9ff1f4.wasm sha256:b496fa707c3c7158c8be393c9bf4f06f849db2f9012538a07da4a2ee3f151ced 3067 kind=1 cid=clo-99480c6c9a9ff1f4 capc=1 argc=0 arity=65
+module clo-99480c6c9a9ff1f4 clo-99480c6c9a9ff1f4.wasm sha256:53c7ccf0ec1c0a19f5e3f06234e4cd5d2032ab104f8cf7749f2ef9488d68df64 2810 kind=1 cid=clo-99480c6c9a9ff1f4 capc=1 argc=0 arity=65
 leaf clo-99480c6c9a9ff1f4 0 "vs.core/rt-lng-bits"
 leaf clo-99480c6c9a9ff1f4 1 "seq"
 leaf clo-99480c6c9a9ff1f4 2 "chunked-seq?"
@@ -18,13 +18,12 @@ leaf clo-99480c6c9a9ff1f4 11 "vs.core/prog--get--2"
 leaf clo-99480c6c9a9ff1f4 12 "identity"
 leaf clo-99480c6c9a9ff1f4 13 "\x02:args"
 leaf clo-99480c6c9a9ff1f4 14 "chunk-append"
-leaf clo-99480c6c9a9ff1f4 15 "vs.core/num-add"
-leaf clo-99480c6c9a9ff1f4 16 "chunk"
-leaf clo-99480c6c9a9ff1f4 17 "chunk-rest"
-leaf clo-99480c6c9a9ff1f4 18 "clo-c1eb96e9387289d8"
-leaf clo-99480c6c9a9ff1f4 19 "chunk-cons"
-leaf clo-99480c6c9a9ff1f4 20 "first"
-leaf clo-99480c6c9a9ff1f4 21 "rest"
-leaf clo-99480c6c9a9ff1f4 22 "cons"
+leaf clo-99480c6c9a9ff1f4 15 "chunk"
+leaf clo-99480c6c9a9ff1f4 16 "chunk-rest"
+leaf clo-99480c6c9a9ff1f4 17 "clo-c1eb96e9387289d8"
+leaf clo-99480c6c9a9ff1f4 18 "chunk-cons"
+leaf clo-99480c6c9a9ff1f4 19 "first"
+leaf clo-99480c6c9a9ff1f4 20 "rest"
+leaf clo-99480c6c9a9ff1f4 21 "cons"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

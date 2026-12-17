@@ -5,12 +5,16 @@
 ;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "cohost/memory"
  :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
- :why "K6 (THE DEFAULT CORE): cohost's cohost.memory, served from records with the family (vendor/cohost, minted by eve-mint); 123 records; :caps from release census of this tree, one :review path per capability"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.memory, served from records with the family (vendor/cohost, minted by eve-mint); 123 records; :caps from release census of this tree, one :review path per capability; widened by wasi:cli/stderr, wasi:cli/stdout, wasi:clocks/monotonic-clock, wasi:io/poll (K6 merge of main 775cfae3270, 2026-12-17: release census of the merged records; main's vs.core reaches them, e.g. task-loop!/Thread/sleep, rt-write)"
  :namespaces #{"cohost.memory"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
            "wasi:clocks/wall-clock" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/task-loop! -> System/currentTimeMillis (7 hops)"
            "wasi:filesystem/preopens" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
            "wasi:filesystem/types" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
-           "wasi:io/streams" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"}
+           "wasi:io/streams" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
+           "wasi:cli/stderr" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"
+           "wasi:cli/stdout" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"
+           "wasi:clocks/monotonic-clock" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/task-loop! -> Thread/sleep (7 hops)"
+           "wasi:io/poll" "cohost.memory/as-transient -> cohost.memory/eve-root -> … -> vs.core/task-loop! -> Thread/sleep (7 hops)"}
  :dynamic false}

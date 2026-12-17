@@ -1,5 +1,6 @@
+deref
 not
 true?
-vs.analyzer/ty-on?
+vs.analyzer/ty-armed
 vs.macros/defn-core
 vs.wasm.backend/__vs-session-exec?

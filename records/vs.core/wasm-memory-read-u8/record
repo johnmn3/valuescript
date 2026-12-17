@@ -2,8 +2,15 @@ vs-record 1
 name vs.core/wasm-memory-read-u8
 source src/vs/core.vs
 span sha256:d334664a072574a7e9ade27cedfd811ccff9e88bc426d8acfbfaf02c7d857238 76
-module fn fn.wasm sha256:46e00a9ecb3b0cdf7d07c9324917f082c2bba0b59293f1e0323e59ac29ac5214 563 kind=1
+module fn fn.wasm sha256:85bfbeef86835ead49735a88e81842cee20b79e90d9980de0550d5e4dab929e9 703 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/u8"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/wasm-memory-read-u8" ["mem" "off"] [1 :call "mmap/u8" [2 :any "no-axiom +"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

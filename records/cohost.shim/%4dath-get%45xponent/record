@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Math-getExponent
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b0055dcc11bc9a054213e1767bd945d784da02c21b85ba364e0be74b30ea16c3 78
-module value value.wasm sha256:12f6447a4b763c38b8e1e6a577ef9b5792f0cca34b864233d4d62fb279e649de 865 kind=2
+module value value.wasm sha256:135ddaf0ccad19d9990dab1c1e089d394795797becbebb89dea7b90f5fd0dd42 1010 kind=2
 module meta meta.wasm sha256:47b3b9e9c4173d3815f862b06e6b1aa04165b006608b4001e8c38da2ad34e10f 493 kind=0
 leaf value 0 "cohost.shim/Math-getExponent"
 leaf value 1 "Math/"
@@ -10,15 +10,23 @@ leaf value 2 "getExponent"
 leaf value 3 "vs.core/rt-str2-door"
 leaf value 4 "vs.core/prog--str--2"
 leaf value 5 "cohost.shim/unsupported"
-leaf value 6 "cohost.adapter/math-fns"
-leaf value 7 "\x01getExponent"
-leaf value 8 "vs.core/rt-get-door"
-leaf value 9 "vs.core/prog--get--2"
-leaf value 10 "vs.core/rt-def-set!"
+leaf value 6 "cohost.adapter/installed"
+leaf value 7 "lookup-value"
+leaf value 8 "deref"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "\x02:math"
+leaf value 11 "vs.core/rt-get-door"
+leaf value 12 "vs.core/prog--get--3"
+leaf value 13 "\x01getExponent"
+leaf value 14 "vs.core/prog--get--2"
+leaf value 15 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-getExponent"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/math-fn
 inline cohost.shim/unsupported-math
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/Math-getExponent" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

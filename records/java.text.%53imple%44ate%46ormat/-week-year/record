@@ -6,5 +6,8 @@ module fn fn.wasm sha256:3c924cc9f22e6506258ba1d2503ff8b7244006124af5cec17e4f7d8
 leaf fn 0 "nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "greater-or-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.text.SimpleDateFormat/-week-year" ["fs"] [1 :let "y" [2 :if [3 :any "no-axiom ="] [4 :any "no-axiom -"] [5 :any "no-axiom nth"]] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :any "no-axiom ="] [12 :var "and__0"]]] [13 :any "no-axiom +"] [14 :if [15 :let "and__0'1" [16 :any "no-axiom >="] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom ="] [20 :var "and__0'1"]]] [21 :any "no-axiom -"] [22 :var "y"]]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

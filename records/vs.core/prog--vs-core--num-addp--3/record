@@ -2,7 +2,15 @@ vs-record 1
 name vs.core/prog--vs-core--num-addp--3
 source src/vs/core.vs
 span sha256:3bdc06a7f0f2da892352fcff824073e9a0c314781831412c67d42378785df6d7 71
-module fn fn.wasm sha256:c45bec4de4d15c13cd242fb544d9e6a6f069360fbad52c60b6d745bd9c14f631 355 kind=1
+module fn fn.wasm sha256:6066c5d511847f03d0c06960e0fdeb07fc49b98854b90e9c9aa00a2ec179618a 579 kind=1
 leaf fn 0 "vs.core/num-addp"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 t1 t4] [:Arith :add t4 t2 t3]] [:fn [[t0 t1 t2] t3]]]
+typed 0 long,long,long>long fn$t0
+typed 1 double,double,double>double fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--vs-core--num-addp--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/num-addp"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

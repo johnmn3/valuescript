@@ -3,12 +3,32 @@ name cohost.shim/new-StringWriter
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:167768db8914746e885b7b648c8c3642e836295a3ef4e97e2d25ffa55cbb82ea 77
 module meta meta.wasm sha256:bfe70e173326c4cae95a0a58d1110e8840acbd1935e1fcf4de5a3a40f0585e3f 496 kind=0
-module fn fn.wasm sha256:4fdd042f67dad633adadf4b537b83313e568d94f7a5ec7c289c41b6d45266a7c 430 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:ed15138f3e953897cdeb270c439311efdc499a5c8ecccf6f9a02e6c39e204685 450 kind=1 arity=65
+module fn fn.wasm sha256:9d98f3a590a7899e710d82abb0651597c017700565f0fc8a5ae3f4923da7ad63 633 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:a9ad150d31ee5c9c8fb96494c61dd8b11e434b52e09a0900e40497ba40ba6874 653 kind=1 arity=65
 leaf meta 0 "cohost.shim/new-StringWriter"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.io/string-writer"
-leaf fn.1 0 "cohost.io/string-writer"
+leaf fn 0 "\x02:cohost.io/string-writer"
+leaf fn 1 "\x02:text"
+leaf fn 2 "cohost.io/new-text-buf"
+leaf fn 3 "\x02:closed?"
+leaf fn 4 "\x02:file"
+leaf fn 5 "\x02:out"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "atom"
+leaf fn 8 "cohost.io/value"
+leaf fn.1 0 "\x02:cohost.io/string-writer"
+leaf fn.1 1 "\x02:text"
+leaf fn.1 2 "cohost.io/new-text-buf"
+leaf fn.1 3 "\x02:closed?"
+leaf fn.1 4 "\x02:file"
+leaf fn.1 5 "\x02:out"
+leaf fn.1 6 "vs.core/rt-kvmap-own"
+leaf fn.1 7 "atom"
+leaf fn.1 8 "cohost.io/value"
+inline cohost.io/string-writer
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/new-StringWriter" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

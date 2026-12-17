@@ -3,8 +3,8 @@ name cohost.io/file
 source vendor/cohost/src/cohost/io.cljc
 span sha256:33ff662a7ad306751dfc91aa0235f40a9f00786dc26257b962fa283c5dbf86dc 252
 module meta meta.wasm sha256:bf39d06730bf7b4ef5b8ceb4cd6ba3751e6a992a569f53ef8734a11b40455f4b 849 kind=0
-module fn fn.wasm sha256:00c816222c1ff129d613bdc16acf009967e955ceb60d6f18bf9e894512fffed3 758 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:40c382feb0b6569611773e00b0bc3ecba275d163f42a14bc9aa31dd4e0c3e2e6 855 kind=1 arity=66
+module fn fn.wasm sha256:6a8b90897eecf6445a7b48507f1c49f5437a775422258e5f853171de6499e1c9 722 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:422741c3a19aa26f29253ebcb9dcaad90adf15e3fd95c0646e08c06f908fcc22 760 kind=1 arity=66
 leaf meta 0 "cohost.io/file"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,29 +24,28 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cons"
-leaf fn 1 "seq-rest"
-leaf fn 2 "vs.interop/java-str"
-leaf fn 3 "cohost.io/FileValue--vs-shape"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x02:vs-lay-1908471581"
-leaf fn 6 "vs.core/rt-struct-alloc-t"
-leaf fn 7 "vs.core/rt-struct-set-mut"
-leaf fn 8 "\x02:cohost/kind"
-leaf fn 9 "\x02:cohost.io/file"
-leaf fn 10 "assoc"
-leaf fn.1 0 "cons"
-leaf fn.1 1 "seq-rest"
-leaf fn.1 2 "vs.interop/java-str"
-leaf fn.1 3 "/"
-leaf fn.1 4 "cohost.io/FileValue--vs-shape"
-leaf fn.1 5 "lookup-value"
-leaf fn.1 6 "\x02:vs-lay-1908471581"
-leaf fn.1 7 "vs.core/rt-struct-alloc-t"
-leaf fn.1 8 "vs.core/rt-struct-set-mut"
-leaf fn.1 9 "\x02:cohost/kind"
-leaf fn.1 10 "\x02:cohost.io/file"
-leaf fn.1 11 "assoc"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "cohost.io/FileValue--vs-shape"
+leaf fn 2 "lookup-value"
+leaf fn 3 "\x02:vs-lay-1908471581"
+leaf fn 4 "vs.core/rt-struct-alloc-t"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 6 "\x02:cohost/kind"
+leaf fn 7 "\x02:cohost.io/file"
+leaf fn 8 "assoc"
+leaf fn.1 0 "vs.interop/java-str"
+leaf fn.1 1 "/"
+leaf fn.1 2 "cohost.io/FileValue--vs-shape"
+leaf fn.1 3 "lookup-value"
+leaf fn.1 4 "\x02:vs-lay-1908471581"
+leaf fn.1 5 "vs.core/rt-struct-alloc-t"
+leaf fn.1 6 "vs.core/rt-struct-set-mut"
+leaf fn.1 7 "\x02:cohost/kind"
+leaf fn.1 8 "\x02:cohost.io/file"
+leaf fn.1 9 "assoc"
 inline cohost.io/->FileValue
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/file" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

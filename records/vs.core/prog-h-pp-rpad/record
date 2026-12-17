@@ -2,12 +2,20 @@ vs-record 1
 name vs.core/prog-h-pp-rpad
 source src/vs/core.vs
 span sha256:9b6cf9b5c0d3ac11d12320937c8cedd143444684c810a770fc33df0c69abea69 80
-module fn fn.wasm sha256:5bbadb23193fa76f3f5f3175632a9402ab556855471792cef250d8643784c085 569 kind=1
+module fn fn.wasm sha256:c786a57e716ca2826a09372cc6bcde04c01a5fb699959a94d8cd47f378ddee24 709 kind=1
 leaf fn 0 "count"
 leaf fn 1 ""
 leaf fn 2 " "
 leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
 inline vs.core/prog-h-pp-spaces
 inline vs.core/prog-h-pp-w
+type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2] [:Counted t0]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-pp-rpad" ["s" "w"] [1 :any "no-axiom vs.core/rt-scat"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

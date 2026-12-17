@@ -2,6 +2,7 @@ vs-record 1
 name java.util.PriorityQueue/-new
 source src/java/util/PriorityQueue.vs
 span sha256:ef89af18a7283b3a8f805fd3cb96a41abd1126ebe0ec09dc57047341b442cfeb 223
+order 1
 module fn fn.wasm sha256:e8b705225aff5c516c0535fe47629e4349f860b1e107c88dde882afe64c062ff 1916 kind=1 arity=66
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "count"
@@ -24,5 +25,8 @@ leaf fn 17 "java.util.PriorityQueue/-sift-down"
 leaf fn 18 "assoc"
 leaf fn 19 "atom"
 leaf fn 20 "java.util.PriorityQueue"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.PriorityQueue/-new" ["cmp" "xs"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

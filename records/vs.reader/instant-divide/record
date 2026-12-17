@@ -2,7 +2,15 @@ vs-record 1
 name vs.reader/instant-divide
 source src/vs/reader.vs
 span sha256:c2876cc7770bbe54f04823df5bbc4aeaff85178f0deb97ab6ac9b1b30a4f2066 211
-module fn fn.wasm sha256:5ca46e66b774927108965381278a11e8e80f20b82a45939b25afd28d8666edde 910 kind=1
+module fn fn.wasm sha256:71d00e7c69671fafe4b38e32460c8777e6c14a29a59a02b727f33c242771dc5e 1089 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-double"
 inline vs.reader/instant-unsigned-divide
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul :long t1 t2] [:Arith :sub :long t0 t3] [:Arith :sub :long t1 t4] [:Arith :sub t0 t2 t5] [:Join :long t4 t6] [:Join t3 t0 :long] [:Join t6 :long :long]] [:fn [[t0 t1] :long]]]
+typed 0 long,long>long fn$t0
+typed 1 double,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.reader/instant-divide" ["a" "b"] [1 :let "t" [2 :call "vs.reader/instant-unsigned-divide" [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom -"] [6 :var "a"]] [7 :var "b"]] [8 :let "q" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom -"] [12 :var "t"]] [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "q"]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

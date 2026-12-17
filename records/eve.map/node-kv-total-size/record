@@ -3,7 +3,7 @@ name eve.map/node-kv-total-size
 source vendor/eve/src/eve/map.cljc
 span sha256:057838dbe2408ff7d6fe85f9932a4c57000e9b8722c4d96786a685e27a8bb63e 471
 module meta meta.wasm sha256:631b04c3c7eb5177e75982823fb42124197c1c1bfcda9d53c5c899926a8fba23 1137 kind=0
-module fn fn.wasm sha256:6aba603faf2cdefd21bace493f471a56bfc58a0e3031c6252509d55f3998e5ac 8711 kind=1 arity=68
+module fn fn.wasm sha256:837a1f04214856d5f8fb23c1ba69b88e1fcd4c2175303a40ed6eacc36106d9b9 5687 kind=1 arity=68
 leaf meta 0 "eve.map/node-kv-total-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,23 +30,23 @@ leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "number?"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/u16"
-leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u16"
-leaf fn 6 "vs.core/num-pos?"
-leaf fn 7 "vs.core/num-sub"
+leaf fn 2 "mmap/u16"
+leaf fn 3 "eve.deftype-proto.alloc/-sio-read-u16"
+leaf fn 4 "vs.core/num-pos?"
+leaf fn 5 "eve.map/NODE_HEADER_SIZE"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "eve.map/NODE_HEADER_SIZE"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/num-ge"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "vs.core/num-long"
-leaf fn 14 "eve.deftype-proto.alloc/node-i32"
-leaf fn 15 "mmap/i32"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-long"
+leaf fn 11 "eve.deftype-proto.alloc/node-i32"
+leaf fn 12 "mmap/i32"
 inline eve.hamt-util/popcount32
 inline eve.map/kv-data-start-off
 inline eve.map/skip-kv-at
 inline eve.slab-io/read-u16
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/node-kv-total-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]] ["data-bm'1" [4 :any "no-axiom vs.core/num-long"]] ["node-bm'1" [5 :any "no-axiom vs.core/num-long"]]] [6 :let "cached" [7 :call "eve.slab-io/read-u16" [8 :var "sio'1"] [9 :var "node-off'1"] [10 :const 2]] [11 :if [12 :any "no-axiom vs.core/num-pos?"] [13 :var "cached"] [14 :let "dc" [15 :call "eve.hamt-util/popcount32" [16 :var "data-bm'1"]] [17 :let "kv-off" [18 :call "eve.map/kv-data-start-off" [19 :var "data-bm'1"] [20 :var "node-bm'1"]] [21 :loop [["i" [22 :const 0]] ["pos" [23 :var "kv-off"]]] [24 :if [25 :any "no-axiom vs.core/num-ge"] [26 :op "-" ["raw" "raw"] [27 :var "pos"] [28 :var "kv-off"]] [29 :recur [30 :op "inc" ["raw"] [31 :var "i"]] [32 :call "eve.map/skip-kv-at" [33 :var "sio'1"] [34 :var "node-off'1"] [35 :var "pos"]]]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

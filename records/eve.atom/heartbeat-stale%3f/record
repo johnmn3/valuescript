@@ -3,7 +3,7 @@ name eve.atom/heartbeat-stale?
 source vendor/eve/src/eve/atom.cljc
 span sha256:fd4ac9866b651634cfc203e9b54c1b6ea903a62c127ce8027fde1581e977ce02 428
 module meta meta.wasm sha256:49901a8d7e3dd27ef155065ea167587bb0ac796d5b24012b7697d2a87e59bf9c 928 kind=0
-module fn fn.wasm sha256:6a4398365c1bd2aea5f3ad99e7472b47828f9cac866b0787c4cd239a2c310dc5 1550 kind=1 arity=66
+module fn fn.wasm sha256:97a2f722f5018dd6e3310eb82648f7dbd13d87b695b22130c4afbaa8218e1a07 1558 kind=1 arity=66
 leaf meta 0 "eve.atom/heartbeat-stale?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,8 @@ leaf fn 14 "vs.core/num-gt"
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 inline eve.process/now-ms
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/heartbeat-stale?" ["root-r" "slot-idx"] [1 :let "lo" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :call "eve.atom/worker-slot-offset" [5 :var "slot-idx"] [6 :any "op var"]]] [7 :let "hi" [8 :call "eve.mem/-load-i32" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "slot-idx"] [12 :any "op var"]]] [13 :let "lo'1" [14 :if [15 :any "no-axiom vs.core/num-neg?"] [16 :op "+" ["raw" "raw"] [17 :var "lo"] [18 :any "no-axiom vs.core/rt-lng-bits"]] [19 :var "lo"]] [20 :let "ts" [21 :op "+" ["raw" "raw"] [22 :op "*" ["raw" "raw"] [23 :var "hi"] [24 :any "no-axiom vs.core/rt-lng-bits"]] [25 :var "lo'1"]] [26 :op ">" ["raw" "raw"] [27 :op "-" ["raw" "raw"] [28 :call "eve.process/now-ms"] [29 :var "ts"]] [30 :any "op var"]]]]]]]
+cost none :any 6
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

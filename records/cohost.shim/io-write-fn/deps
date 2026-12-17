@@ -18,6 +18,7 @@ vs.core/num-add
 vs.core/num-band
 vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-nth-door

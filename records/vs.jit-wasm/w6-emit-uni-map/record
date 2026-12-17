@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-uni-map
 source src/vs/jit_wasm.vs
 span sha256:d08020ed245918f278a4ad1a92f150b94d3cbe8ffaf2279fa77f80801644486b 2379
-module fn fn.wasm sha256:92f80a1f1e78141c4c7261269ae8de29f448d3e6239cd484eec382a4439584a2 1590 kind=1
+module fn fn.wasm sha256:c604d84c669c41f6d7a46081a2f9e625462afede8e11d1d24c8d369a2ff64fbf 1621 kind=1
 leaf fn 0 "vs.jit-wasm/uni-map-kind"
 leaf fn 1 "target"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -25,5 +25,10 @@ inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-map1
 inline vs.jit-wasm/wu-fi-mapcap
 inline vs.jit-wasm/wu-fi-mapprop
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w6-emit-uni-map" ["mb" "node" "env"] [1 :let "k" [2 :call "vs.jit-wasm/uni-map-kind" [3 :var "node"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

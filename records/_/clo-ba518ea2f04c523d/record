@@ -2,7 +2,7 @@ vs-record 1
 name clo-ba518ea2f04c523d
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-ba518ea2f04c523d clo-ba518ea2f04c523d.wasm sha256:663e746cfced6fef8858c3eb4117293c3dbb359e4821724f71384c3005f3f128 584 kind=1 cid=clo-ba518ea2f04c523d capc=0 argc=1 arity=65
+module clo-ba518ea2f04c523d clo-ba518ea2f04c523d.wasm sha256:663e746cfced6fef8858c3eb4117293c3dbb359e4821724f71384c3005f3f128 584 kind=1 arity=65
 leaf clo-ba518ea2f04c523d 0 "java.util.concurrent.FutureTask/-settled?"
 leaf clo-ba518ea2f04c523d 1 "make-fn-value"
 leaf clo-ba518ea2f04c523d 2 "\x02:state"
@@ -12,4 +12,4 @@ leaf clo-ba518ea2f04c523d 5 "\x02:tasks"
 leaf clo-ba518ea2f04c523d 6 "remove"
 leaf clo-ba518ea2f04c523d 7 "count"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

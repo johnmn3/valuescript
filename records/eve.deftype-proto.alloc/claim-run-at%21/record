@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/claim-run-at!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3397cfa9c614678bd9305810a97c2b61449a3b8b97259e062b76415b01fc1c36 829
 module meta meta.wasm sha256:a6e6e225756b56ebae0c2287dd3fecfb5f41c0fa950d8663c52e46df9da6983c 1298 kind=0
-module fn fn.wasm sha256:c4c7881e958c5a31502c3e01187a74af89060ac2a098d58d175543cbc0035a4e 11698 kind=1 arity=68
+module fn fn.wasm sha256:d087fd2c27f55ad4a9319ee83b6934e5e876de8457935ba3e8d951c8678a5e6c 7943 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/claim-run-at!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,33 +28,33 @@ leaf meta 20 "\x02:private"
 leaf meta 21 "list"
 leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/num-dec"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "=="
-leaf fn 6 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 7 "vs.core/rt-ptc-call2"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 10 "vs.core/rt-ptc-fn"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "apply"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "conj"
-leaf fn 15 "vs.core/rt-kvec?"
-leaf fn 16 "vs.core/rt-count-raw"
-leaf fn 17 "vs.core/char-count"
-leaf fn 18 "seq"
-leaf fn 19 "first"
-leaf fn 20 "vs.core/rt-nth-door"
-leaf fn 21 "vs.core/prog--nth--2"
-leaf fn 22 "vs.core/num-long"
-leaf fn 23 "vs.core/rt-drop-own"
-leaf fn 24 "next"
+leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-ptc-call2"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 5 "vs.core/rt-ptc-fn"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "apply"
+leaf fn 8 "=="
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-kvec?"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "seq"
+leaf fn 14 "first"
+leaf fn 15 "vs.core/rt-nth-door"
+leaf fn 16 "vs.core/prog--nth--2"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "next"
 inline eve.deftype-proto.alloc/claim-mask!
 inline eve.deftype-proto.alloc/release-mask!
 inline eve.deftype-proto.alloc/run-mask
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/claim-run-at!" ["bm-rgn" "bm-off" "s" "n"] [1 :loop [["bm-rgn'1" [2 :var "bm-rgn"]] ["bm-off'1" [3 :any "no-axiom vs.core/num-long"]] ["s'1" [4 :any "no-axiom vs.core/num-long"]] ["n'1" [5 :any "no-axiom vs.core/num-long"]]] [6 :let "e" [7 :op "+" ["raw" "raw"] [8 :var "s'1"] [9 :var "n'1"]] [10 :let "w0" [11 :any "no-axiom vs.core/num-ushr"] [12 :let "w1" [13 :any "no-axiom vs.core/num-ushr"] [14 :loop [["wi" [15 :var "w0"]] ["claimed" [16 :op "vector" []]]] [17 :if [18 :op ">" ["raw" "raw"] [19 :var "wi"] [20 :var "w1"]] [21 :const :other] [22 :let "mask" [23 :call "eve.deftype-proto.alloc/run-mask" [24 :var "s'1"] [25 :var "e"] [26 :op "*" ["box" "box"] [27 :var "wi"] [28 :const 32]]] [29 :if [30 :call "eve.deftype-proto.alloc/claim-mask!" [31 :var "bm-rgn'1"] [32 :op "+" ["box" "box"] [33 :var "bm-off'1"] [34 :op "*" ["box" "box"] [35 :const 4] [36 :var "wi"]]] [37 :var "mask"]] [38 :recur [39 :op "inc" ["raw"] [40 :var "wi"]] [41 :any "conj-receiver"]] [42 :any "op do"]]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

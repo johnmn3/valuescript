@@ -2889,8 +2889,11 @@
       ;; under a cursor-block frame — gated IDENTICALLY to the emit arms
       ;; (w5-cursor-fi ≥ 0 AND an idempotent reader operand; a non-idem
       ;; operand falls BOTH sides to the generic named-call → w6-mt-host) so
-      ;; inference and emission agree.
-      (and (>= (w5-cursor-fi env) 0) (str-idem-arg? (call-arg node 0))
+      ;; inference and emission agree. argc >= 1 comes before call-arg: the builder folds call-arg to an
+      ;; unchecked load of args+24+i*4, so a zero-arg call read the word past its empty args list (MEASURED,
+      ;; landing pair f6a16424 2026-12-15: analyzer.vs vs-wit-tokenize's `(reader-accum-new)` loop init, a
+      ;; memory fault at 0x4e4c4f43, the IRLocal tag, in str-idem-arg?). Both arms below need argc 1 or 2.
+      (and (>= (w5-cursor-fi env) 0) (>= argc 1) (str-idem-arg? (call-arg node 0))
            (or (and (or (= argc 1) (= argc 2)) (= cn "cursor-peek-byte"))
                (and (= argc 1)
                     (or (= cn "cursor-advance-byte") (= cn "cursor-pos")
@@ -4425,20 +4428,24 @@
 ;; boot.vs $e4_emit calls def-meter! for a def root once its module is in mb whole, its position marks appended ($srcflush).
 ;; When the definition's certificate bounds σ (vs.analyzer/cost-metered?: the certificate carries a `cost bound sigma`
 ;; line), mb's module is replaced by its metered bytes (vs.toolchain.meter/inject: every metered block pre-charged through
-;; `k.mc`, `vs.pos` re-pointed) -> 1; else -> 0. A module the injector refuses stays as it is (0): its σ bound is then
-;; pinned against a run that charges nothing, which vs.cost.pin/pin-sigma! refuses (a measured σ of 0).
+;; `k.mc`, `vs.pos` re-pointed) -> 1; else -> 0. A module the injector refuses is the compile's failure, named: the def,
+;; then the injector's own refusal (its :why and where), as the ^:unboxed refusal is (w5-unboxed-refuse!). MEASURED
+;; before (2026-12-16, #18's probe pair e0f73ed7c8570cb0): the refusal was caught and answered 0, so a σ-certified def
+;; ran unmetered and its σ read 0 (u7_axiom_pins_test sigma-node, sigma-entry: `(pos? 0)`); `compile pair` emitted
+;; `(defn ^{:sigma '(<= 1000)} one-node [x] x)` byte-equal to its unclaimed twin, with no k.mc import.
 (defn def-meter! [mb nd]
   (let [nid (if (vs.analyzer/cost-metering?) (def-name-id nd) nil)   ;; no σ-certified definition yet: no name is read
         q (if (and (some? nid) (> nid 0)) (-u5-strget nid) nil)]
     (if (and (some? q) (vs.analyzer/cost-metered? q))
       (let [n (vs.jit.wasm-builder/wasm-buffer-length mb)
             bs (loop [i 0 out []] (if (< i n) (recur (+ i 1) (conj out (vs.jit.wasm-builder/-wasm-buffer-slab-byte-at mb i))) out))
-            m (try (vs.toolchain.meter/inject bs) (catch Throwable e nil))]
-        (if (nil? m)
-          0
-          (do (vs.jit.wasm-builder/wasm-buffer-rewind mb 0)
-              (loop [i 0] (when (< i (count m)) (vs.jit.wasm-builder/wasm-buffer-put-byte mb (nth m i)) (recur (+ i 1))))
-              1)))
+            m (try (vs.toolchain.meter/inject bs)
+                   (catch Throwable e
+                     (throw (ex-info (str "σ: " q " bounds σ and its module cannot be metered: " (ex-message e))
+                                     {:def q :vs.meter/refused (get (ex-data e) :vs.meter/refused)}))))]
+        (vs.jit.wasm-builder/wasm-buffer-rewind mb 0)
+        (loop [i 0] (when (< i (count m)) (vs.jit.wasm-builder/wasm-buffer-put-byte mb (nth m i)) (recur (+ i 1))))
+        1)
       0)))
 ;; ── THE TYPED ENTRY (type-system U2 step 4, §2.2 (c)) ─────────────────────────────────────────────────────────────────────────
 ;; w5-typed-sigs: a definition's typed-entry signatures, [[param-name …] result-name] with names "long" / "double" / "any",

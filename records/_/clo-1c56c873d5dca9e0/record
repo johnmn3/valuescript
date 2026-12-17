@@ -2,7 +2,7 @@ vs-record 1
 name clo-1c56c873d5dca9e0
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:297d3685f566fc604d17bf873d0e8f3c7b1a99386ba09159e9b322bdf2c102b2 1022
-module clo-1c56c873d5dca9e0 clo-1c56c873d5dca9e0.wasm sha256:2837438e1fe5311ef30ebaf5afc7fd744820a29191c674a9f8e8e68d0d002e45 2471 kind=1 cid=clo-1c56c873d5dca9e0 capc=4 argc=0 arity=68
+module clo-1c56c873d5dca9e0 clo-1c56c873d5dca9e0.wasm sha256:e044032502e5cb8308989365949dde2c96e90505e0880475b43a6f31a0bec38c 2392 kind=1 cid=clo-1c56c873d5dca9e0 capc=4 argc=0 arity=68
 leaf clo-1c56c873d5dca9e0 0 "cohost.adapter/installed"
 leaf clo-1c56c873d5dca9e0 1 "lookup-value"
 leaf clo-1c56c873d5dca9e0 2 "deref"
@@ -35,4 +35,4 @@ leaf clo-1c56c873d5dca9e0 28 "clo-e6b3e31c51ccbeae"
 leaf clo-1c56c873d5dca9e0 29 "clo-c14abbeb615a7bab"
 leaf clo-1c56c873d5dca9e0 30 "try-runtime"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

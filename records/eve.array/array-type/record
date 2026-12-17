@@ -3,7 +3,7 @@ name eve.array/array-type
 source vendor/eve/src/eve/array.cljc
 span sha256:cde9f945e541848700879c367e4fd6d9b7f58fc6d1053cc4ab652546b9ab04f0 127
 module meta meta.wasm sha256:052a8fed93277282c28d3e8a0ed5846c41ffa90bc309a5938bc72553c846ac0d 845 kind=0
-module fn fn.wasm sha256:f9d5aea7f0924d1a2d0b25be4d8c0daa4a25be01de7163c2974809c2f92c6693 3146 kind=1 arity=65
+module fn fn.wasm sha256:53640fe27eeca16055d7fbe0c6778827deae8549f911215126e09037bd55169e 4124 kind=1 arity=65
 leaf meta 0 "eve.array/array-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,23 +24,27 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "\x02:uint8"
-leaf fn 5 "\x02:int8"
-leaf fn 6 "\x02:uint8-clamped"
-leaf fn 7 "\x02:int16"
-leaf fn 8 "\x02:uint16"
-leaf fn 9 "\x02:int32"
-leaf fn 10 "\x02:uint32"
-leaf fn 11 "\x02:float32"
-leaf fn 12 "\x02:float64"
-leaf fn 13 "java.lang.IllegalArgumentException"
-leaf fn 14 "No matching clause: "
-leaf fn 15 "vs.core/rt-str2-door"
-leaf fn 16 "vs.core/prog--str--2"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:uint8"
+leaf fn 6 "\x02:int8"
+leaf fn 7 "\x02:uint8-clamped"
+leaf fn 8 "\x02:int16"
+leaf fn 9 "\x02:uint16"
+leaf fn 10 "\x02:int32"
+leaf fn 11 "\x02:uint32"
+leaf fn 12 "\x02:float32"
+leaf fn 13 "\x02:float64"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "No matching clause: "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
 inline eve.array/-subtype
 inline eve.array/subtype->type-kw
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/array-type" ["arr"] [1 :call "eve.array/subtype->type-kw" [2 :call "eve.array/-subtype" [3 :var "arr"]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

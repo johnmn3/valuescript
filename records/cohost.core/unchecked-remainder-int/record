@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-remainder-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:27fa5e4fced1281554febe87bb7dcd30654cd73aee66db018c01857e2be4c143 449
-module meta meta.wasm sha256:4bf9c1d2767ba0024e3a3ff1abc953ab8fab8223db6d9cf5ec43c6aff2282f76 1029 kind=0
+module meta meta.wasm sha256:235bd1e08d74d30523335b4a4966c60b82ffc11140418c2724e62257ebbff1cb 1029 kind=0
 module fn fn.wasm sha256:9e7846b53c3be00aeb0acae961eb44aca680ccb09571d771ce2fcbb4399c2a07 1521 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-remainder-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the remainder of division of x by y, both int.\x0a  Note - uses a primitive operator subject to truncation."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-f2db7f37426696a9"
+leaf meta 16 "clo-896d1100ae77fafa"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -29,5 +29,8 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-rem"
 leaf fn 2 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_remainder
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/unchecked-remainder-int" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

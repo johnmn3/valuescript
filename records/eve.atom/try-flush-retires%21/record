@@ -3,7 +3,7 @@ name eve.atom/try-flush-retires!
 source vendor/eve/src/eve/atom.cljc
 span sha256:980c1b195f70bac45229459707c243936f6a34dbcc4ef654579c411f5d801f66 758
 module meta meta.wasm sha256:db17832c9508eccf8607782bbf1dd709055f191b90624ab3339cce1fc1dda1bb 1101 kind=0
-module fn fn.wasm sha256:bfc83f6106665b0423a3a603b9425b3f30ac45b0ac0ac08b6cf27ac64d80a872 1772 kind=1 arity=65
+module fn fn.wasm sha256:90e18be9115e4307dd65bf1ac7d750c6d5053be429d8a40dc6e42ec818d99252 1780 kind=1 arity=65
 leaf meta 0 "eve.atom/try-flush-retires!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,8 @@ leaf fn 20 "vs.core/rt-reset-door"
 leaf fn 21 "vs.core/prog--reset!--2"
 leaf fn 22 "eve.atom/flush-zero-queue!"
 inline eve.process/now-ms
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/try-flush-retires!" ["ds"] [1 :let "retire-q" [2 :let "r__gdf706892718_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf706892718_0"]]] [8 :let "flush-ts" [9 :let "r__gdf706892718_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf706892718_1"]]] [15 :let "flush-n" [16 :let "r__gdf706892718_2" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf706892718_2"]]] [22 :let "now" [23 :call "eve.process/now-ms"] [24 :let "n" [25 :let "volf706892718_r0" [26 :var "flush-n"] [27 :any "no-axiom clojure.core/vreset!"]] [28 :if [29 :let "or__0" [30 :op ">" ["raw" "raw"] [31 :op "-" ["raw" "raw"] [32 :var "now"] [33 :any "no-axiom deref"]] [34 :any "op var"]] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :let "q" [39 :any "count-receiver"] [40 :let "or__0'1" [41 :let "and__0" [42 :any "no-axiom vs.core/num-ge"] [43 :if [44 :var "and__0"] [45 :op ">" ["raw" "raw"] [46 :var "q"] [47 :any "op var"]] [48 :var "and__0"]]] [49 :if [50 :var "or__0'1"] [51 :var "or__0'1"] [52 :op ">" ["raw" "raw"] [53 :var "q"] [54 :any "op var"]]]]]]] [55 :any "op do"] [56 :const nil]]]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

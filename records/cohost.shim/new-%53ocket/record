@@ -3,14 +3,86 @@ name cohost.shim/new-Socket
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9474c106570b28ead3fd9f047c1400ed9d9f27fe6a93971b34ff9ad078aac729 145
 module meta meta.wasm sha256:5d9bda659f3143ecb3ef3ddf48e6fcd879a06e69da8a3ffff5665d93cb47fcb0 490 kind=0
-module fn fn.wasm sha256:f77296d2906a16851690354ebc2a76f8ab6f5bc6523488e8850e609f76117d9e 435 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:f0de1032ac8a1c126160c19abc6fcb62322d1d280a00fbcf657d89d105a91603 627 kind=1 arity=66
+module fn fn.wasm sha256:a4b41b5f34a70c0cee422082ed78afce5b3b362a3b65a8135283f29210d69d38 1076 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:946da1cc9c98db133f787de8f60fb786f22ccd424e9eecbd4ec48b0010f8ca94 2552 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-Socket"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.io/unconnected-socket"
-leaf fn.1 0 "cohost.io/inet-address?"
-leaf fn.1 1 "cohost.io/inet-host"
-leaf fn.1 2 "cohost.io/connect!"
+leaf fn 0 "\x02:bytes"
+leaf fn 1 "\x02:closed?"
+leaf fn 2 "zipmap"
+leaf fn 3 "atom"
+leaf fn 4 "vs.core/rt-win-open"
+leaf fn 5 "vs.core/rt-win-q1"
+leaf fn 6 "vs.core/rt-win-q2"
+leaf fn 7 "assoc"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 10 "\x02:cohost.io/socket"
+leaf fn 11 "\x02:in-pipe"
+leaf fn 12 "\x02:out-pipe"
+leaf fn 13 "\x02:port"
+leaf fn 14 "\x02:local-port"
+leaf fn 15 "cohost.io/ephemeral-port"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "swap!"
+leaf fn 18 "\x02:in"
+leaf fn 19 "\x02:out"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "cohost.io/value"
+leaf fn.1 0 "map?"
+leaf fn.1 1 "\x02:cohost.io/inet-address"
+leaf fn.1 2 "\x02:cohost/kind"
+leaf fn.1 3 "vs.core/rt-get-door"
+leaf fn.1 4 "vs.core/prog--get--2"
+leaf fn.1 5 "identical?"
+leaf fn.1 6 "\x02:host"
+leaf fn.1 7 "localhost"
+leaf fn.1 8 "127.0.0.1"
+leaf fn.1 9 "::1"
+leaf fn.1 10 "0.0.0.0"
+leaf fn.1 11 "set"
+leaf fn.1 12 "contains?"
+leaf fn.1 13 "\x01java.net.ConnectException"
+leaf fn.1 14 "Connection refused: "
+leaf fn.1 15 "vs.core/rt-str2-door"
+leaf fn.1 16 "vs.core/prog--str--2"
+leaf fn.1 17 "cohost.adapter/ex*"
+leaf fn.1 18 "throw-error"
+leaf fn.1 19 "cohost.io/listeners"
+leaf fn.1 20 "lookup-value"
+leaf fn.1 21 "deref"
+leaf fn.1 22 "\x02:state"
+leaf fn.1 23 "\x02:closed?"
+leaf fn.1 24 "boolean"
+leaf fn.1 25 "Connection refused"
+leaf fn.1 26 "\x02:bytes"
+leaf fn.1 27 "zipmap"
+leaf fn.1 28 "atom"
+leaf fn.1 29 "\x02:cohost.io/socket"
+leaf fn.1 30 "\x02:in-pipe"
+leaf fn.1 31 "\x02:out-pipe"
+leaf fn.1 32 "\x02:port"
+leaf fn.1 33 "\x02:local-port"
+leaf fn.1 34 "cohost.io/ephemeral-port"
+leaf fn.1 35 "vs.core/num-inc"
+leaf fn.1 36 "swap!"
+leaf fn.1 37 "\x02:in"
+leaf fn.1 38 "\x02:out"
+leaf fn.1 39 "vs.core/rt-kvmap-own"
+leaf fn.1 40 "cohost.io/value"
+leaf fn.1 41 "vs.core/rt-win-open"
+leaf fn.1 42 "vs.core/rt-win-q1"
+leaf fn.1 43 "vs.core/rt-win-q2"
+leaf fn.1 44 "\x02:queue"
+leaf fn.1 45 "conj"
+leaf fn.1 46 "vs.core/prog-h-state-swap-stmt3"
+inline cohost.io/connect!
+inline cohost.io/inet-address?
+inline cohost.io/inet-host
+inline cohost.io/unconnected-socket
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/new-Socket" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

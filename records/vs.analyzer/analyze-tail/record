@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/analyze-tail
 source src/vs/analyzer.vs
 span sha256:1d64e9d0622a69d093c3826e87ca517828db2994093382175041e11df98ea77d 266
-module fn fn.wasm sha256:8f473b12788b05bcdf4a7703af254bba011c2ff070dcd8648c714053707c2dae 1765 kind=1
+module fn fn.wasm sha256:0ff5804f40d7dfa5244e2fb2f24179bb0b59caf6b4720719c8a96a0ca653bf62 1857 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -17,7 +17,12 @@ leaf fn 10 "/"
 leaf fn 11 "str"
 leaf fn 12 "reset!"
 leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.core/rt-lng-bits"
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/vs-analyze
+typed 0 any,long,any,any,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/analyze-tail" ["list-form" "start" "scope" "ns" "opts"] [1 :let "n" [2 :call "vs.analyzer/accumulator-count" [3 :var "list-form"]] [4 :loop [["i" [5 :var "start"]] ["acc" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.analyzer/reader-accum-push" [12 :var "acc"] [13 :call "vs.analyzer/vs-analyze" [14 :any "no-axiom form-nth"] [15 :var "scope"] [16 :var "ns"] [17 :var "opts"]]]] [18 :var "acc"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

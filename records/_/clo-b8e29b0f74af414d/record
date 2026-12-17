@@ -2,8 +2,11 @@ vs-record 1
 name clo-b8e29b0f74af414d
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d62e5651d06139a3db933f50d2304dd4bca199909e50af7a56aafeb40f53169f 108
-module clo-b8e29b0f74af414d clo-b8e29b0f74af414d.wasm sha256:6843b0f84800132418029c7638056572f5280ae3e757cf2154f28a1d588954fb 482 kind=1 cid=clo-b8e29b0f74af414d capc=0 argc=1 arity=65
-leaf clo-b8e29b0f74af414d 0 "DELETE"
-leaf clo-b8e29b0f74af414d 1 "cohost.http/rb-method"
+module clo-b8e29b0f74af414d clo-b8e29b0f74af414d.wasm sha256:8beeb7414e15f60279f3fd6950350a1e5bd6232e708da97c74eaf538ccb91704 514 kind=1 cid=clo-b8e29b0f74af414d capc=0 argc=1 arity=65
+leaf clo-b8e29b0f74af414d 0 "\x02:method"
+leaf clo-b8e29b0f74af414d 1 "DELETE"
+leaf clo-b8e29b0f74af414d 2 "str"
+leaf clo-b8e29b0f74af414d 3 "\x02:publisher"
+leaf clo-b8e29b0f74af414d 4 "assoc"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,15 @@
++
+<
+assoc
+count
+get
+nth
+vs.analyzer/ty-fire-out
+vs.analyzer/ty-gr?
+vs.analyzer/ty-join-terms
+vs.analyzer/ty-out-ix
+vs.analyzer/ty-ready-in?
+vs.analyzer/ty-subst
+vs.analyzer/ty-zonk-in
+vs.core/rt-kvmap-own
+vs.macros/defn-core

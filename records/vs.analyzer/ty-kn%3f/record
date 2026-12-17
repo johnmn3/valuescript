@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-kn?
+source src/vs/analyzer.vs
+span sha256:b7a4702b5d5a5dc1568587b93cd7cd1b71848195d7fd9f495dbd77eeefbfe71b 547
+module fn fn.wasm sha256:18c5fbce7546e01f3efb360713f05dfe224ef0ed5aa955729b25dbd3c2b5602f 1890 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "string?"
+leaf fn 2 "charCodeAt"
+leaf fn 3 "values-equal"
+leaf fn 4 "get"
+leaf fn 5 "vs.analyzer/ty-var?"
+leaf fn 6 "vs.analyzer/ty-kn?"
+leaf fn 7 "vector?"
+leaf fn 8 "nth"
+leaf fn 9 ":or"
+leaf fn 10 "vs.analyzer/ty-zk"
+leaf fn 11 "vs.analyzer/ty-tv?"
+leaf fn 12 "count"
+inline vs.analyzer/ty-zonk-in
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-kn?" ["sub" "t"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "no-axiom get"] [7 :if [8 :any "no-axiom nil?"] [9 :any "no-axiom not"] [10 :call "vs.analyzer/ty-kn?" [11 :var "sub"] [12 :var "b"]]]] [13 :const :other]] [14 :if [15 :if [16 :any "no-axiom vector?"] [17 :any "no-axiom ="] [18 :const :other]] [19 :let "w" [20 :call "vs.analyzer/ty-zonk-in" [21 :var "sub"] [22 :var "t"]] [23 :if [24 :call "vs.analyzer/ty-tv?" [25 :var "w"]] [26 :const :other] [27 :if [28 :if [29 :any "no-axiom vector?"] [30 :any "no-axiom ="] [31 :const :other]] [32 :loop [["i" [33 :const 1]]] [34 :if [35 :any "no-axiom <"] [36 :if [37 :call "vs.analyzer/ty-tv?" [38 :any "no-axiom nth"]] [39 :const :other] [40 :recur [41 :any "no-axiom +"]]] [42 :const :other]]] [43 :const :other]]]] [44 :const :other]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

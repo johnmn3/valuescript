@@ -2,9 +2,9 @@ vs-record 1
 name clo-a4cc365337481c61
 source src/java/util/concurrent/CountDownLatch.vs
 span sha256:7ad08c3462f4904b9df2e32feca6a58750aabdd8ef2d5f8fc5e3c76614cc076c 791
-module clo-a4cc365337481c61 clo-a4cc365337481c61.wasm sha256:61fcd9be6fec77b6646520154a9a905bcf4e3d9c1760a12b5367b958c4bb18b2 462 kind=1 cid=clo-a4cc365337481c61 capc=0 argc=1 arity=65
+module clo-a4cc365337481c61 clo-a4cc365337481c61.wasm sha256:61fcd9be6fec77b6646520154a9a905bcf4e3d9c1760a12b5367b958c4bb18b2 462 kind=1 arity=65
 leaf clo-a4cc365337481c61 0 "\x02:count"
 leaf clo-a4cc365337481c61 1 "get"
 leaf clo-a4cc365337481c61 2 "deref"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

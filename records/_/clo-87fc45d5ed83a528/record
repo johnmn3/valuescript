@@ -2,7 +2,7 @@ vs-record 1
 name clo-87fc45d5ed83a528
 source src/java/util/Properties.vs
 span sha256:e2df8a78e960867321985b1ab28c574d3c992fde7004f7565cae47a3420f41ab 498
-module clo-87fc45d5ed83a528 clo-87fc45d5ed83a528.wasm sha256:f67ab4f1ec86923a711388de749d04d55c54200176f04bc8768e460f90da7e1b 1529 kind=1 cid=clo-87fc45d5ed83a528 capc=1 argc=2 arity=67
+module clo-87fc45d5ed83a528 clo-87fc45d5ed83a528.wasm sha256:f67ab4f1ec86923a711388de749d04d55c54200176f04bc8768e460f90da7e1b 1529 kind=1 arity=67
 leaf clo-87fc45d5ed83a528 0 "\\"
 leaf clo-87fc45d5ed83a528 1 "values-equal"
 leaf clo-87fc45d5ed83a528 2 "\\\\"
@@ -24,4 +24,4 @@ leaf clo-87fc45d5ed83a528 17 "str"
 leaf clo-87fc45d5ed83a528 18 " "
 leaf clo-87fc45d5ed83a528 19 "\\ "
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

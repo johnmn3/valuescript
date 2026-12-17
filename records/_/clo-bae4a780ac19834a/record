@@ -1,0 +1,11 @@
+vs-record 1
+name clo-bae4a780ac19834a
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:533a7fb86524b007dba1fd8e8efd0ba54d2d0d77c52b097beee0f57b921b60b9 1700
+module clo-bae4a780ac19834a clo-bae4a780ac19834a.wasm sha256:bb0ae7379b854bb070bb91495c66db5f2e3cbf72ed5a853286f19408177a908a 934 kind=1 cid=clo-bae4a780ac19834a capc=2 argc=1 arity=67
+leaf clo-bae4a780ac19834a 0 "vs.core/rt-nth-door"
+leaf clo-bae4a780ac19834a 1 "vs.core/prog--nth--2"
+leaf clo-bae4a780ac19834a 2 "str"
+leaf clo-bae4a780ac19834a 3 "vs.core/num-lt"
+layout value collection
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

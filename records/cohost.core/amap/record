@@ -3,7 +3,7 @@ name cohost.core/amap
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9f895b0df27ffd4de1b8f06b5859565ad1b041b7683d99054bac5eb5904b23a3 727
 order 1000000
-module fn fn.wasm sha256:018bdaf95c0e593cf469fe24e47bb9860b7c9b760c681a98645dc0b2952f6a42 1466 kind=1 arity=70
+module fn fn.wasm sha256:fa2885c664a657a0640dfa644fa8948765de810a16ce6b4ff585d1eaa8853cf5 1359 kind=1 arity=70
 leaf fn 0 "\x01clojure.core\x00let"
 leaf fn 1 "list"
 leaf fn 2 "vector"
@@ -22,5 +22,8 @@ leaf fn 14 "\x01do"
 leaf fn 15 "\x01cohost.core\x00aset"
 leaf fn 16 "\x01recur"
 leaf fn 17 "\x01cohost.core\x00unchecked-inc"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/amap" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

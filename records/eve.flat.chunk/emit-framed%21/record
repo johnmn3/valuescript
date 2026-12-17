@@ -5,7 +5,7 @@ span sha256:f0d4c74fde0d65dd9c857ee7138f7cf35ba9715ec0b1b258af215394a7011724 393
 module meta meta.wasm sha256:abbb3ef19a17d32d19cba4bd337763fe8fed615295b66831e828c27c9ee6a534 1067 kind=0
 module value value.wasm sha256:6ac1a0728d44c9a872a77e94aa2656359a286523b4cd05ab263260e1abac1996 522 kind=2
 module meta.1 meta.1.wasm sha256:1ff452dc54ec02c62834bd1eb14380f45d01afa07882de2a09b33427e570c214 706 kind=0
-module fn fn.wasm sha256:fc2c3ae70f8c9a01e8db6b5334955adc2c130438d15e7043a13d3422d58ca243 1892 kind=1 arity=66
+module fn fn.wasm sha256:0ac57bfa7283d15f00a4f86a23d9113f49cbe71a2d67a3726132e0b58c06c4d3 1900 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-framed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,5 +60,8 @@ leaf fn 15 "vs.core/rt-lng-bits"
 inline eve.flat-io/buf-patch-u32
 inline eve.flat-io/buf-pos
 inline eve.flat.chunk/emit-flat-value!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/emit-framed!" ["out" "x"] [1 :let "start" [2 :call "eve.flat-io/buf-pos" [3 :var "out"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

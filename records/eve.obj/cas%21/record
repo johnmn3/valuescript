@@ -3,7 +3,7 @@ name eve.obj/cas!
 source vendor/eve/src/eve/obj.cljc
 span sha256:d2ec0583f12b679c17571be6f3cc1da21f58155808ad44e3ddc22bc3002188b5 278
 module meta meta.wasm sha256:085469241f24f9da8d2c4e4a7993e51cae0b9c1b2029daf79dac1394cba25cad 896 kind=0
-module fn fn.wasm sha256:3de14efa2ec81ceeaed1c503722dfe23e4ac729fd4e8a3eece5cd9d5a46e41d6 793 kind=1 arity=68
+module fn fn.wasm sha256:e20b76e3469c9f2a69a19c09139da1cea1cf735dbd76c1d5b13d7837db3daddd 807 kind=1 arity=68
 leaf meta 0 "eve.obj/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,8 @@ leaf fn 5 "cas!"
 leaf fn 6 "clo-dcc834974bef5cb4"
 leaf fn 7 "eve.obj/update-i32-field!"
 leaf fn 8 "=="
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.obj/cas!" ["o" "k" "expected" "new-val"] [1 :any "no-axiom =="]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

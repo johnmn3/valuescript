@@ -9,5 +9,8 @@ leaf fn 2 "js-nth"
 leaf fn 3 "def"
 leaf fn 4 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 5 "vs.analyzer/f1-meta-rebind?"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/rd-def-head?" ["form"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "t" [9 :any "no-axiom form-nth"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "no-axiom nil?"] [15 :any "no-axiom ="] [16 :const :other]] [17 :const :other]] [18 :if [19 :if [20 :any "no-axiom reader-symbol?"] [21 :any "no-axiom nil?"] [22 :const :other]] [23 :any "no-axiom not"] [24 :const :other]] [25 :const :other]]]] [26 :const :other]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aclone
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:19717e7a183f64b76f32fd09394c2e1f5a3c5aed3e4d028f9061e11f1c8ce4cf 306
-module meta meta.wasm sha256:435824f18c5524e7cb808eb0097740d11a16e6f89c3a1d21db69f165f8796f3b 942 kind=0
+module meta meta.wasm sha256:d4c2b10b1853018c6b51836276c9262db61c8b69fbd615ad4b491160547af8eb 942 kind=0
 module fn fn.wasm sha256:35de1e719c13bbc0ab62ee824834414442dedef315eab4334b0f151c4432c9a2 500 kind=1 arity=65
 leaf meta 0 "cohost.core/aclone"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,12 +19,15 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns a clone of the Java array. Works on arrays of known\x0a  types."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-1dfcbf73abcb7672"
+leaf meta 15 "clo-0eac798104d42bd1"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-aclone"
 leaf fn 1 "lookup-value"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/aclone" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

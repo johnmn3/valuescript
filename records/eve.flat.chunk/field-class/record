@@ -3,7 +3,7 @@ name eve.flat.chunk/field-class
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1
-module fn fn.wasm sha256:dbbb3ab8343a21cd0a1792142efec0973608a32b5036680146823a811a80bcb1 7246 kind=1 arity=66
+module fn fn.wasm sha256:e043c37ff9146a32941659d28e23437de70c3b91374e89071381dad52aa0e293 7254 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.flat.chunk/TypedVal"
 leaf fn 2 "lookup-value"
@@ -46,5 +46,8 @@ leaf fn 38 "java.lang/Float"
 leaf fn 39 "java.lang/Long"
 leaf fn 40 "java.lang/Integer"
 leaf fn 41 "java.lang/Boolean"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/field-class" ["rep" "types"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :any "vector-items"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :call "eve.flat.chunk/field-class" [10 :any "no-axiom vs.core/rt-field"] [11 :var "types"]] [12 :if [13 :any "no-axiom coll?"] [14 :any "vector-items"] [15 :any "vector-items"]]]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

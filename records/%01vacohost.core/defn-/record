@@ -3,7 +3,7 @@ name vacohost.core/defn-
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:176cc8c262c39365e66af28ec0e216240262f772a731a6cc502d51bad7795f67 1036 kind=1 arity=68
+module fn fn.wasm sha256:56eb128b22b5db3c3f8e32e3734db8a19c533910ddd75a82bbf41e26d21b1bb3 957 kind=1 arity=68
 leaf fn 0 "\x01cohost.core\x00defn"
 leaf fn 1 "\x01clojure.lang.IMeta"
 leaf fn 2 "cohost.shim/instance-of?"
@@ -13,5 +13,8 @@ leaf fn 5 "\x02:private"
 leaf fn 6 "cohost.core/assoc"
 leaf fn 7 "cohost.core/dot$withMeta"
 leaf fn 8 "cohost.core/list*"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/defn-" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-negate-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:920c72a87dc241924a2473b31b8dfadc641c72de2b94fcfe3326e16618579ad8 382
-module meta meta.wasm sha256:d2ba6fb4026546fe8399fe218b6ac79d233ad72cb606e3d449728d03b9ad02e4 991 kind=0
+module meta meta.wasm sha256:9280fefe162279e1e598fb92333e4f85f64a1c71db7dc342d4b40eefcea93dd6 991 kind=0
 module fn fn.wasm sha256:9d4d406a8a00777d032d18827341dacab0c09193e77976cddf7d4d3a671d29f1 1103 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-negate-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the negation of x, an int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-8e8717a08747a14c"
+leaf meta 15 "clo-840468dfc149f973"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -27,5 +27,8 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_negate
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/unchecked-negate-int" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

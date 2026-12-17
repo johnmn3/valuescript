@@ -13,5 +13,8 @@ leaf fn 6 "vs.analyzer/ses-saw-defmacro"
 leaf fn 7 "lookup-value"
 leaf fn 8 "reset!"
 inline vs.analyzer/mx-var-flag?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/mx-def-loads-now!" ["qualified" "name-sym" "dmeta"] [1 :if [2 :let "or__0" [3 :call "vs.analyzer/meta-form-macro?" [4 :call "vs.analyzer/reader-symbol-meta-form" [5 :var "name-sym"]]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :call "vs.analyzer/meta-form-macro?" [11 :var "dmeta"]] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "v" [16 :call "vs.analyzer/mx-var-of" [17 :var "qualified"]] [18 :if [19 :any "no-axiom nil?"] [20 :const :other] [21 :call "vs.analyzer/mx-var-flag?" [22 :var "v"] [23 :const :other]]]]]]]] [24 :any "no-axiom reset!"] [25 :const nil]]]
+cost none :callee 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

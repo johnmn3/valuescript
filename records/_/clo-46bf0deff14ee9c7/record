@@ -2,7 +2,7 @@ vs-record 1
 name clo-46bf0deff14ee9c7
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module clo-46bf0deff14ee9c7 clo-46bf0deff14ee9c7.wasm sha256:86cf4ee31b010eae355cb61338a176f09e81a5a2ef5bd120b8744e13c349b6b3 856 kind=1 cid=clo-46bf0deff14ee9c7 capc=0 argc=2 arity=66
+module clo-46bf0deff14ee9c7 clo-46bf0deff14ee9c7.wasm sha256:86cf4ee31b010eae355cb61338a176f09e81a5a2ef5bd120b8744e13c349b6b3 856 kind=1 arity=66
 leaf clo-46bf0deff14ee9c7 0 "\x02:state"
 leaf clo-46bf0deff14ee9c7 1 "get"
 leaf clo-46bf0deff14ee9c7 2 "deref"
@@ -22,4 +22,4 @@ leaf clo-46bf0deff14ee9c7 15 "\x02:anchoring"
 leaf clo-46bf0deff14ee9c7 16 "vs.core/rt-kvmap-own"
 leaf clo-46bf0deff14ee9c7 17 "reset!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,8 +3,8 @@ name eve.coll/compare-indexed
 source vendor/eve/src/eve/coll.cljc
 span sha256:72bbaf32ca04e9e81c21ccb356c1ee3b62ef7246ab570b0fcd196837e93fc208 411
 module meta meta.wasm sha256:69798021284ccb741ab9199a1d19e3ba738705fcb57c9c48c1c57783c801c441 912 kind=0
-module fn fn.wasm sha256:5933721776923915ec52e7691dd9e6d23e02cbb6ca1e558c6699ff4fce87cb4b 934 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:2786e13fbcd3f82f77771e338035e7d751f12ac6a09bcf7fb1c14e3fc299c8ac 1105 kind=1 arity=68
+module fn fn.wasm sha256:7e95fd882e21741a225b86eeede5b3483b4790526809060c4abd0bc6136e0efa 942 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:898ab338173a43581648ad9dfc1e161763daeed4eadbb400aef3e404022d6415 1113 kind=1 arity=68
 leaf meta 0 "eve.coll/compare-indexed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,8 @@ leaf fn.1 5 "vs.core/num-lt"
 leaf fn.1 6 "vs.core/num-inc"
 inline eve.core/count
 inline eve.core/nth
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.coll/compare-indexed" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

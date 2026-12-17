@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/num
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7f32628ee1cb8d8f3522fc2d97201f47234473df2889c29a700e2f3d98894046 239
-module meta meta.wasm sha256:fef131a965d7d7089c343c970ff652644cc3fc7a171ed821ef846513af9923f1 880 kind=0
+module meta meta.wasm sha256:045203f0be167f0adf25c332d1fa9b3e0710fa995b35d38564e21838e9628aa6 880 kind=0
 module fn fn.wasm sha256:0bd5a9beff076b4a227c2aeda16cf742919bf14d9be7723513d459199c8e1e99 2702 kind=1 arity=65
 leaf meta 0 "cohost.core/num"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to Number"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-2809419e8d25fb95"
+leaf meta 15 "clo-993ec3fb59a91e06"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -64,5 +64,8 @@ leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 37 "cohost.adapter/ex*"
 leaf fn 38 "throw-error"
 inline cohost.shim/Numbers-num
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/num" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

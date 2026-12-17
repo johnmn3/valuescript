@@ -1,22 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+19 2 2 11 2 25
-b0+25 2 2 3 9 16
-b0+27 2 3 9 3 27 vs.core/deferred-text?
-b0+757 2 3 5 9 15
-b0+759 2 4 27 4 48
-b0+765 2 4 7 4 49 vs.core/prog-h-var-root!
-b0+1228 2 3 5 9 15
-b0+1229 2 5 11 5 26 vs.core/file-range?
-b0+1959 2 5 7 9 14
-b0+1961 2 6 29 6 53
-b0+1967 2 6 9 6 54 vs.core/prog-h-var-root!
-b0+2430 2 5 7 9 14
-b0+2431 2 7 13 7 26 vs.core/flat-map?
-b0+3161 2 7 9 9 13
-b0+3163 2 8 31 8 48
-b0+3169 2 8 11 8 49 vs.core/prog-h-var-root!
-b0+3632 2 7 9 9 13
-b0+3636 2 5 7 9 14
-b0+3637 2 3 5 9 15
-b0+3638 0 0 0 0 0
+b0+27 2 2 11 2 25
+b0+33 2 2 3 9 16
+b0+35 2 3 9 3 27 vs.core/deferred-text?
+b0+765 2 3 5 9 15
+b0+767 2 4 27 4 48
+b0+773 2 4 7 4 49 vs.core/prog-h-var-root!
+b0+1236 2 3 5 9 15
+b0+1237 2 5 11 5 26 vs.core/file-range?
+b0+1967 2 5 7 9 14
+b0+1969 2 6 29 6 53
+b0+1975 2 6 9 6 54 vs.core/prog-h-var-root!
+b0+2438 2 5 7 9 14
+b0+2439 2 7 13 7 26 vs.core/flat-map?
+b0+3169 2 7 9 9 13
+b0+3171 2 8 31 8 48
+b0+3177 2 8 11 8 49 vs.core/prog-h-var-root!
+b0+3640 2 7 9 9 13
+b0+3644 2 5 7 9 14
+b0+3645 2 3 5 9 15
+b0+3646 0 0 0 0 0

@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-shapetab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:761112e05a46e10ac9cb5d5b2e96ebf2233ab78641d01e57ccef99e4e725ec68 557
 module meta meta.wasm sha256:9b735d2f9eb76bca6b3e362a3741b1783efcc274d3d80ac73bf402914af487e4 872 kind=0
-module fn fn.wasm sha256:6cd6e88546c9765912bf01e30ca541cf1d9d1b8d51fc960feaecc7297d76de8f 1755 kind=1 arity=69
+module fn fn.wasm sha256:848a3124eb7f88e498fa0107770f5e1bea42315bce697e9f92fa6638b2bd08e8 1443 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/parse-shapetab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,13 +25,16 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vector"
-leaf fn 5 "identity"
-leaf fn 6 "clo-a3fd226973f5732f"
-leaf fn 7 "range"
-leaf fn 8 "mapv"
+leaf fn 1 "vector"
+leaf fn 2 "identity"
+leaf fn 3 "clo-a3fd226973f5732f"
+leaf fn 4 "range"
+leaf fn 5 "mapv"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/parse-shapetab" ["b" "at" "nshape" "wide?" "syms"] [1 :let "w" [2 :if [3 :var "wide?"] [4 :const 4] [5 :const 2]] [6 :let "entries" [7 :op "+" ["raw" "raw"] [8 :var "at"] [9 :op "*" ["raw" "raw"] [10 :var "w"] [11 :op "inc" ["raw"] [12 :var "nshape"]]]] [13 :any "no-axiom mapv"]]]]
+cost none :any 13
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

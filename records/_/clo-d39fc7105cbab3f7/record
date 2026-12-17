@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d39fc7105cbab3f7
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9be473b9a83c8c5760900f5b2e26f21a578dabdc178e269f7d72be59e017391d 347
+module clo-d39fc7105cbab3f7 clo-d39fc7105cbab3f7.wasm sha256:f575da47a2da796c215eddf0edb57ff72e67d83d933d7f9a1695d1da1883ee90 538 kind=1 cid=clo-d39fc7105cbab3f7 capc=0 argc=1 arity=65
+leaf clo-d39fc7105cbab3f7 0 "\x01."
+leaf clo-d39fc7105cbab3f7 1 "list"
+leaf clo-d39fc7105cbab3f7 2 "\x01clojure.lang.Numbers"
+leaf clo-d39fc7105cbab3f7 3 "\x01booleans"
+leaf clo-d39fc7105cbab3f7 4 "concat"
+leaf clo-d39fc7105cbab3f7 5 "seq"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

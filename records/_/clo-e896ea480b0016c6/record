@@ -1,0 +1,10 @@
+vs-record 1
+name clo-e896ea480b0016c6
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:45aa3db81310cc257bda1fedadc04f02c7126c17b38045b2ae693eeefc317f74 103
+module clo-e896ea480b0016c6 clo-e896ea480b0016c6.wasm sha256:697143def87446d7a06f126631c88abb9d1e4e02f389ffbd45fd0ecf40cf3912 489 kind=1 cid=clo-e896ea480b0016c6 capc=1 argc=0 arity=65
+leaf clo-e896ea480b0016c6 0 "cohost.thread/new-thread"
+leaf clo-e896ea480b0016c6 1 "make-fn-value"
+leaf clo-e896ea480b0016c6 2 "apply"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

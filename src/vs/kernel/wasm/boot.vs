@@ -248,7 +248,7 @@
      (wasm/import compiler/vs.analyzer/ty-typed-rows-take [])
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
      ;; TYPES AS FACTS (docs/type-system/U1-types-as-facts.md §2.5): driver -> corpus edges, as ses-load-now? is
-     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off)
+     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off); 2 under `certs`
      (wasm/import compiler/vs.analyzer/ty-infer-root! [:i32 :i32])   ;; stage 2: one analyzed root into the session's ty-env
      (wasm/import compiler/vs.analyzer/ty-install! [:i32 :i32])   ;; the bundle's tag 11: a summary read, not re-inferred
      (wasm/import compiler/vs.analyzer/ty-close! [])   ;; `dump`: the SCC re-solve over the final callee summaries
@@ -3336,7 +3336,9 @@
      ;; printed :captured, and the same def in `user` captured another namespace's `get`; a REPL-mode program requiring
      ;; vs.fetch (whose `get` is VSv1's GET) tripped at load, `RUN-TRIP form 152 … ClassCastException "java.io.IOException"`
      ;; — vs.interop's `(get reg fqcn)` in register-class! ran vs.fetch/get, whose (assoc fqcn :method "GET") threw. A pair
-     ;; link (the chain's corpus link) is unchanged: the corpus's own vs.core defs serve its bare leaves by tail.
+     ;; link (the chain's corpus link) keeps the by-tail half here: the corpus's own vs.core defs serve its bare leaves by
+     ;; tail, except where the stream has the leaf's exact-arity core def — $lk_dres's step (1) takes that def instead
+     ;; (THE PAIR LINK'S YIELD, $lk_pyield).
      (wasm/defn- lk_core_serves {:raw-memory true} [L sp sl]
        (wasm/let [a 0 e 0 m 0]
          (wasm/when (wasm/>=u sl 1000) (wasm/return 0))
@@ -3633,6 +3635,51 @@
            (wasm/i32-store L 1 :offset 376)   ;; every arg in it
            (wasm/return r))
          -1))
+     ;; THE PAIR LINK'S YIELD (unit 7, 2026-12-15): a bare leaf S at n that $lk_dres's step (1) binds to a stream def —
+     ;; by tail ($lk_nameeq: `vs.core/swap!` for `swap!`) or as a prepass name — binds the stream's EXACT-ARITY core def
+     ;; `vs.core/prog--<S'>--<n>` (or `vs.core/prog--<S'>` of n params) when the stream has one: the body a program link
+     ;; binds that site to ($lk_core_serves yields the by-tail half; $st_resolve's step (0b) takes the exact row). A
+     ;; single-arity variadic defn's entry takes fixed + 1 params, its last the packed rest (`vs.core/swap!` [atm f & args]:
+     ;; 3), and its record is kind 1, with no rest mark, so a direct call with fixed + 1 arguments put its last argument
+     ;; in the rest slot unpacked. MEASURED before (#16's pair beae6c99, 2026-12-15 10:40 PM ET): vs.analyzer/ty-put!'s
+     ;; value-position `(swap! ty-order conj name)` -> u.d3 -> vs.core/swap! -> prog-h-state-swapn n=3 ->
+     ;; (prog-h-hof-apply conj old name true) conj'd the name's characters: ty-order [\t \/ \a …], and the VS_TYPES=1 dump
+     ;; wrote no type row. MEASURED after (the probe pair fbc3d26672df999c against 6d99523c3bd's committed pair, the
+     ;; same minter, direct calls by name; docs/receipts/2026-12-16-u7-pair-yield): the yield rebinds 196 call
+     ;; instructions in 173 functions from vs.core/atom to prog--atom--1 (atom's one arity is that call) and the six
+     ;; `swap!` 3 sites (ty-put!, ty-infer-def! ×3, their two closures) to prog--swap!--3, and no other callee: the
+     ;; `reset!` 2 sites are dispatcher-served ($lk_disp_name keeps step (1) from them); no corpus site of `vswap!` 3,
+     ;; `array` 1 or `thread-pcalls` 1 is a direct call. A def never yields
+     ;; to itself ($lk_self_def, L+956): core.vs's `(defn prog--undefined?--1 [x] (undefined? x))` keeps its by-tail
+     ;; callee. A program link never reaches here (its by-tail half already yielded). -> the def's entry index, or -1
+     (wasm/defn- lk_pyield {:raw-memory true} [L k n]
+       (wasm/let [i 0 a 0 d 0 sl 0 sp 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return -1))
+         (wasm/set! sl (wasm/i32-load k :offset 16))
+         (wasm/set! sp (wasm/+ k 24))
+         (wasm/when (wasm/bit-or (wasm/zero? sl) (wasm/>=u sl 1000)) (wasm/return -1))
+         (wasm/when (lk_has_slash sp sl) (wasm/return -1))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>=u i (wasm/i32-load L :offset 352)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
+             (wasm/when (wasm/= (wasm/i32-load a :offset 8) n)
+               (wasm/set! d (wasm/i32-load a))
+               (wasm/when (lk_pmangle_eq sp sl (wasm/+ d 24) (wasm/i32-load d :offset 16) n)
+                 (wasm/return (wasm/if (lk_self_def L a) -1 i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br fl)))
+         -1))
+     ;; the def a step-(1) match of leaf $k at def index $i binds, in the three places step (1) binds one ($lk_dres's direct
+     ;; site, $lk_trampfill's dispatcher arm, $lk_dspread's spread adapter): $lk_pyield's def when it has one that no
+     ;; override row keeps ($st_override_n, the test step (1) applies to its own match), else $i -> a def index
+     (wasm/defn- lk_pyield_ix {:raw-memory true} [L k n i]
+       (wasm/let [y 0 b 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return i))
+         (wasm/set! y (lk_pyield L k n))
+         (wasm/when (wasm/< y 0) (wasm/return i))
+         (wasm/set! b (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348) (wasm/* y 12))))
+         (wasm/if (wasm/< (st_override_n L (wasm/+ b 24) (wasm/i32-load b :offset 16) n) 0) y i)))
      ;; K6: a program-run site's VALUE READ in a `:redef` link — `lookup-value` [name], the call-by-name a minted program's
      ;; value-position symref becomes ($sv_walk) — binds the override row's LOADED TWIN `S/L` (program-runtime
      ;; `prog:lookup-value/L`, $ld_value): the name's fn value by THE LINK's order for a program, which THE CHAIN'S SERVICE
@@ -4509,7 +4556,10 @@
                              (wasm/i32-store L 0 :offset 372)   ;; a program fn: plain
                              (wasm/i32-store L n :offset 376)
                              (wasm/set! s d)
-                             (wasm/set! d (lk_arm L d k n (wasm/i32-load a :offset 4)))
+                             ;; THE PAIR LINK'S YIELD ($lk_pyield_ix): the arm calls the exact-arity core def
+                             (wasm/set! d (lk_arm L d k n
+                                            (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348)
+                                                             (wasm/* (lk_pyield_ix L k n i) 12)) :offset 4)))
                              (wasm/set! na (lk_bkrec at na s d k))))
                          (wasm/set! j (wasm/+ j 1))
                          (wasm/br kl))))
@@ -5296,6 +5346,10 @@
                (wasm/when (wasm/= (wasm/i32-load a :offset 8) n)
                  (wasm/when (wasm/cond (lk_nameeq L k (wasm/i32-load a)) 1 (lk_pdef_p L (wasm/i32-load a))
                               (lk_pdef_match L k (wasm/i32-load a) n) :else 0)
+                   ;; THE PAIR LINK'S YIELD ($lk_pyield_ix): a bare leaf takes the stream's exact-arity core def, through
+                   ;; the steps below (the `:redef` / var opt-out route included)
+                   (wasm/set! i (lk_pyield_ix L k n i))
+                   (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
                    (wasm/when (wasm/<
                                 (st_override_n L (wasm/+ (wasm/i32-load a) 24)
                                   (wasm/i32-load (wasm/i32-load a) :offset 16) n) 0)
@@ -7167,8 +7221,8 @@
                      (wasm/when (wasm/<
                                   (st_override_n L (wasm/+ (wasm/i32-load a) 24)
                                     (wasm/i32-load (wasm/i32-load a) :offset 16) N) 0)
-                       (wasm/set! F (wasm/i32-load a :offset 4))
-                       (wasm/set! di i)   ;; D9-16: the def, for its Var route
+                       (wasm/set! di (lk_pyield_ix L s N i))   ;; D9-16: the def, for its Var route (THE PAIR LINK'S YIELD)
+                       (wasm/set! F (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348) (wasm/* di 12)) :offset 4))
                        (wasm/br dd))))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br dl)))
@@ -17771,7 +17825,7 @@
      ;; (THE DEFERRED EMIT, $e4_emit) a fn definition is analyzed, IR'd and prepared, and framed only when a request first
      ;; reaches it (ses_inc); the `emit` op frames every pending one.
      (wasm/defn- session {:return :none} [stg path]
-       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 sk 0 sm 0]
+       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 certs 0 sk 0 sm 0]
          (wasm/drop (boot-init))
          ;; THE OVERFLOW MODE: `ovfthrow` among the session's words (ovf_word_p, above) — every form this session
          ;; compiles is compiled under it; no request changes it
@@ -17826,6 +17880,11 @@
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29281)
                             (wasm/bit-and (wasm/= (wasm/i32-load8-u a1 :offset 6) 121) (wasm/zero? (wasm/i32-load8-u a1 :offset 7)))))
                (wasm/set! library 1))
+             ;; "certs\0": THE CERTIFICATE MINT — the repository's records are written here (vs build eve-mint passes it), so a
+             ;; user namespace's unclaimed definition gets its record certificate (U7 §3 step 6; analyzer cost-record-note!)
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953654115)   ;; "cert" "s\0"
+                          (wasm/= (wasm/i32-load16-u a1 :offset 4) 115))
+               (wasm/set! certs 1))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1936614755)   ;; "census\0"
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29557) (wasm/zero? (wasm/i32-load8-u a1 :offset 6))))
                (wasm/i32-store ss 1 :offset 1488))
@@ -17847,6 +17906,11 @@
          ;; row and threw the cid (`E 6 0 5 … clo-adaa98e8663d0b59`). A program's compile (`macros` alone) is unchanged.
          ;; ss+1512, written either way (rule 12)
          (wasm/i32-store ss library :offset 1512)
+         ;; THE CERTIFICATE MINT (`certs`; toolchain/vs-build.vs eve-mint passes it): inference re-armed with 2, so the analyzer
+         ;; notes a user namespace's unclaimed definition's record certificate (vs.analyzer/cost-cert-mint) — only where the
+         ;; repository's records are written. Not `library`: vs run's harvest (src/vs/main/run.vs inc-harvest!) is a `macros
+         ;; library` session too, and no program's compile pays an inference per definition (C, 2026-12-15 2:25 PM ET)
+         (wasm/when certs (wasm/drop (compiler/vs.analyzer/ty-arm! (runtime/runtime_box_i32 2))))
          ;; `exec`: the lazy install's state, made once — the installed definitions (a bit a record), their slots and arities
          ;; (a word a record), one request's include and scan bits (ses_exec), stg for the leaf walk's mode 2 (ses_inc) — each
          ;; indexed by a record of the records table, so sized for its 32,766 (rec_add: die 123 past it); before 2026-12-08

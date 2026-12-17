@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/vspos
 source src/vs/toolchain/meter.vs
 span sha256:19889a8cef598950b33d9435cbc25e091ec69a67c22c1add44eedb24c3764c71 775
-module fn fn.wasm sha256:751d63dbb5786ec270661073c3fddcc0ee6a854c94de46a1858d5dd8cc93b0d5 5037 kind=1
+module fn fn.wasm sha256:8301246f402ac4110694db6f26ddfe078a5f2ceec14c50f2d4057c1d9b935425 5126 kind=1
 leaf fn 0 "vs.toolchain.meter/leb-end"
 leaf fn 1 "nth"
 leaf fn 2 "values-not-equal"
@@ -23,6 +23,7 @@ leaf fn 16 "count"
 leaf fn 17 "vs.toolchain.meter/lebs-end"
 leaf fn 18 "vs.toolchain.meter/remap"
 leaf fn 19 "a vs.pos section that does not read to its end"
+leaf fn 20 "vs.core/rt-lng-bits"
 inline vs.toolchain.meter/enc-u
 inline vs.toolchain.meter/name-end
 inline vs.toolchain.meter/put
@@ -30,5 +31,10 @@ inline vs.toolchain.meter/put-range
 inline vs.toolchain.meter/refuse
 inline vs.toolchain.meter/str-end
 inline vs.toolchain.meter/uleb
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58] [[:Arith :add :long t4 :long] [:Arith :add :long t5 t6] [:Arith :add :long t7 t8] [:Arith :add t11 :long t12] [:Arith :add t13 t14 t15] [:Arith :add t16 t17 t4] [:Arith :add t16 t28 t29] [:Arith :add t18 t17 t19] [:Arith :add t18 t28 t30] [:Arith :add t20 t17 t21] [:Arith :add t20 t28 t31] [:Arith :add t22 t17 t5] [:Arith :add t22 t28 t32] [:Arith :add t23 t17 t24] [:Arith :add t23 t28 t33] [:Arith :add t25 t17 t7] [:Arith :add t25 t28 t34] [:Arith :add t26 t17 t27] [:Arith :add t26 t28 t35] [:Arith :add t9 :long t10] [:Arith :mul t36 :long t17] [:Arith :mul t37 :long t28] [:Arith :quot t38 :long t39] [:Arith :quot t40 :long t41] [:Arith :rem t38 :long t9] [:Arith :rem t40 :long t11] [:Arith :sub t27 t13 t14] [:Arith :sub t36 :long t37] [:Conj t42 t36 t43] [:Conj t44 t45 t46] [:Conj t47 t48 t49] [:Conj t50 t36 t51] [:Conj t52 t10 t56] [:Conj t52 t9 t53] [:Conj t54 t11 t55] [:Conj t54 t12 t57] [:Counted t2] [:Counted t53] [:Counted t55] [:Join :long t29 t16] [:Join :long t30 t18] [:Join :long t31 t20] [:Join :long t32 t22] [:Join :long t33 t23] [:Join :long t34 t25] [:Join :long t35 t26] [:Join :long t6 :long] [:Join :long t8 :long] [:Join [:tuple] t43 t42] [:Join [:tuple] t56 t52] [:Join [:tuple] t57 t54] [:Join t24 t39 t38] [:Join t27 t15 t58] [:Join t3 t49 t47] [:Join t42 t46 t44] [:Join t44 t50 t3] [:Join t47 t51 t50] [:Join t58 t41 t40] [:Seqable t0 t36] [:Seqable t2 t13] [:Seqable t53 t45] [:Seqable t55 t48]] [:fn [[t0 :long t1 t2] t3]]]
+typed 0 any,long,any,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/vspos" ["bs" "a" "e" "bps"] [1 :let "p0" [2 :call "vs.toolchain.meter/name-end" [3 :var "bs"] [4 :var "a"]] [5 :let "_" [6 :if [7 :any "no-axiom not="] [8 :call "vs.toolchain.meter/refuse" [9 :const :other] [10 :any "no-axiom vs.core/rt-kvmap-own"]] [11 :const nil]] [12 :let "p1" [13 :call "vs.toolchain.meter/leb-end" [14 :var "bs"] [15 :var "p0"]] [16 :let "p2" [17 :loop [["i" [18 :const 0]] ["p" [19 :call "vs.toolchain.meter/leb-end" [20 :var "bs"] [21 :var "p1"]]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom +"] [26 :call "vs.toolchain.meter/str-end" [27 :var "bs"] [28 :var "p"]]] [29 :var "p"]]] [30 :let "n" [31 :call "vs.toolchain.meter/uleb" [32 :var "bs"] [33 :var "p2"]] [34 :loop [["i'1" [35 :const 0]] ["p'1" [36 :call "vs.toolchain.meter/leb-end" [37 :var "bs"] [38 :var "p2"]]] ["out" [39 :call "vs.toolchain.meter/put" [40 :call "vs.toolchain.meter/put-range" [41 :op "vector" []] [42 :var "bs"] [43 :var "a"] [44 :var "p2"]] [45 :call "vs.toolchain.meter/enc-u" [46 :var "n"]]]]] [47 :if [48 :any "no-axiom <"] [49 :let "q" [50 :call "vs.toolchain.meter/leb-end" [51 :var "bs"] [52 :var "p'1"]] [53 :let "q3" [54 :call "vs.toolchain.meter/str-end" [55 :var "bs"] [56 :call "vs.toolchain.meter/lebs-end" [57 :var "bs"] [58 :var "q"] [59 :const 5]]] [60 :recur [61 :any "no-axiom +"] [62 :var "q3"] [63 :call "vs.toolchain.meter/put-range" [64 :call "vs.toolchain.meter/put" [65 :var "out"] [66 :call "vs.toolchain.meter/enc-u" [67 :call "vs.toolchain.meter/remap" [68 :var "bps"] [69 :call "vs.toolchain.meter/uleb" [70 :var "bs"] [71 :var "p'1"]]]]] [72 :var "bs"] [73 :var "q"] [74 :var "q3"]]]]] [75 :any "op do"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

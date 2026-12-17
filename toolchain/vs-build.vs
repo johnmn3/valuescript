@@ -1664,6 +1664,30 @@
     (say "dev image (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/dev-image.log")) "")))
     (= rc 0)))
 
+(defn- land-step!
+  "THE LANDING'S LAND, in its own process (`vs build --land-step <work> <source-commit> [--jobs N] [--tests <names>]`):
+   byform-land! over <work>/link (the nine files, the core, the speed gate, the prime), then the install and after in a
+   process of their own (install-tail!) -> the process's exit. A compiled program frees only what an atom's write
+   replaces, and sha-file reads a whole file to hash it. MEASURED (2026-12-15 5:15 and 5:28 PM ET, C, landing #16 at
+   fff727410fc, pair beae6c991ce1ad03): linked, then both speed probes compiled, then `out of memory: no memory left in
+   the slab, building a runtime block`, rc 134, in the landing process, with the kernel leg run (5:15) and without it
+   (5:28): the records check's and the link's reads, then the land's copies and hashes of the 24 MB builder, left the
+   speed gate's two hashes no slab. Landing #15 (88322128e3d77bbe, 11:59 AM ET) passed the same steps in one process.
+   A fresh process holds only its own."
+  [tree link jobs tests src]
+  (let [w (str tree "/.work/vs-build") root (str tree "/.work/layout") link (normpath tree link)
+        host-cmd (let [h (System/getenv "VS_HOST_CMD")] (if (and h (not= h "")) (split-words h) ["vs-aot" "--host" "--inherit-env" "--dir" "/::/"]))]
+    (mkdirs! w)
+    (let [[lrc lt] (try (byform-land! tree root (first host-cmd) (str link "/link") (str link "/stream") src)
+                        (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
+      (file/write-file (str w "/land.log") lt)
+      (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1))
+      (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines lt))))))
+    ;; THE INSTALL AND AFTER, in their own process (install-tail!): this one holds the land's reads
+    (let [r (host/proc-run (into [(str tree "/bin/vs") "build" "--install" link "--jobs" jobs] (if tests ["--tests" tests] []))
+                           {:cwd tree :in :null :out :inherit :err :inherit})]
+      (System/exit (:exit r)))))
+
 (defn- install-tail!
   "THE LANDING'S INSTALL AND AFTER, in its own process (`vs build --install <work> [--jobs N] [--tests <names>]`): the
    nine landed files of <work>/link/land installed beside the kernel, the callees check, the landing's own records
@@ -1672,21 +1696,9 @@
    started. MEASURED (2026-12-15 1:41 AM ET, the collated landing of b4b20c67f23a1b66 at a42ceb841cf with --kernel):
    SPEED-GATE PASS and BYFORM-LAND DONE, then `out of memory: no memory left in the slab, building a runtime block`,
    rc 134, in the copies: the kernel leg's reads had taken what the copies needed. A fresh process holds only its own."
-  [tree link jobs tests src]
+  [tree link jobs tests]
   (let [w (str tree "/.work/vs-build") k (str tree "/src/vs/kernel/wasm") link (normpath tree link)]
     (mkdirs! w)
-    ;; THE LAND, here too when --src names the source commit: byform-land! reads the linked builder, the template and the
-    ;; stream whole, so after a link this process's parent had no slab for it. MEASURED before (K6, 2026-12-15 3:37 AM
-    ;; ET, the land of 7206ef99363, pair 4077b10ffd9a74af): `VS-BUILD linked …` and then `vs-load: trap: out of bounds
-    ;; memory access`, rc 134, before land.log was written (the family's and the Java prelude's records ride the stream)
-    (when src
-      (let [root (str tree "/.work/layout")
-            aot (first (let [h (System/getenv "VS_HOST_CMD")] (if (and h (not= h "")) (split-words h) ["vs-aot"])))
-            [lrc lt] (try (byform-land! tree root aot (str link "/link") (str link "/stream") src)
-                          (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
-        (file/write-file (str w "/land.log") lt)
-        (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1))
-        (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines lt)))))))
     (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
                "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
       (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
@@ -1870,10 +1882,10 @@
             (when (not= lrc 0) (say "byform-link FAILED (" w "/link.log): " (last-line lt)) (System/exit 1)))
           (say "linked " link "/link/byform.wasm " (subs (sha-file (str link "/link/byform.wasm")) 0 16))
           (when (not land) (System/exit 0))
-          ;; THE LAND, THE INSTALL AND AFTER, in their own process (install-tail! with --src): this process holds every
-          ;; file it read since it started — with the kernel leg's reads it had no slab left for the nine landed files'
-          ;; copies, and with the family's stream none for byform-land! itself (install-tail!'s MEASURED)
-          (let [r (host/proc-run (into [(str tree "/bin/vs") "build" "--install" link "--jobs" jobs "--src" src] (if tests ["--tests" tests] []))
+          ;; THE LAND, THE SPEED GATE AND THE INSTALL, in their own processes (land-step!, install-tail!): this process
+          ;; holds every file it read since it started — the records check, the link — and the land's own whole-file
+          ;; reads of the builder found no slab left (land-step!'s MEASURED)
+          (let [r (host/proc-run (into [(str tree "/bin/vs") "build" "--land-step" link src "--jobs" jobs] (if tests ["--tests" tests] []))
                                  {:cwd tree :in :null :out :inherit :err :inherit})]
             (System/exit (:exit r))))))))
 
@@ -1970,7 +1982,8 @@
 
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
-   (vs-embed-native --exec-load abi … session lazy macros library; VS_EMBED another embedder), one form a request, the family's records replaced in
+   (vs-embed-native --exec-load abi … session lazy macros library certs; VS_EMBED another embedder; `certs`: the records written
+   here carry every definition's certificate, U7 §3 step 6), one form a request, the family's records replaced in
    out-root, then write --forms, stamps, check (in process) -> exits with the check's code"
   [tree list out w]
   (let [srcs (vec (remove (fn [l] (= l "")) (text-lines (file/read-file list))))
@@ -2028,7 +2041,7 @@
         r (if resume?
             {:exit 0}
             (host/proc-run (-> [embed "--exec-load" "abi"] (into cwa)
-                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "certs" "e000.vs"]))
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
@@ -2354,7 +2367,7 @@
               (let [staged (into {} (map (fn [g] [g (par-reqs! root L (str work "/g" g) (nth groups g) slices g (get o "--prefix"))]) order))]
                 (run-sessions-with! jobs
                                     (mapv (fn [g] (let [gd (str work "/g" g)]
-                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "certs" "e000.vs"]))
                                                      :in (str gd "/reqs") :out (str gd "/rows") :err (str gd "/err")}))
                                           order)
                                     (fn [spec rc wall]
@@ -2698,7 +2711,10 @@
     (and (= verb "eve-mint-par") (>= n 3)) (eve-mint-par (nth args 1) (nth args 2) (vec (drop 3 args)))
     (and (= verb "build") (>= n 4) (= (nth args 2) "--install"))
     (let [a (vec (drop 4 args)) opt (fn [o d] (loop [i 0] (cond (>= (inc i) (count a)) d (= (nth a i) o) (nth a (inc i)) :else (recur (inc i)))))]
-      (install-tail! (nth args 1) (nth args 3) (opt "--jobs" "4") (opt "--tests" nil) (opt "--src" nil)))
+      (install-tail! (nth args 1) (nth args 3) (opt "--jobs" "4") (opt "--tests" nil)))
+    (and (= verb "build") (>= n 5) (= (nth args 2) "--land-step"))
+    (let [a (vec (drop 5 args)) opt (fn [o d] (loop [i 0] (cond (>= (inc i) (count a)) d (= (nth a i) o) (nth a (inc i)) :else (recur (inc i)))))]
+      (land-step! (nth args 1) (nth args 3) (opt "--jobs" "4") (opt "--tests" nil) (nth args 4)))
     (and (= verb "build") (>= n 2)) (build (nth args 1) (vec (drop 2 args)))
     (and (= verb "tasks") (= n 4))
     (doseq [[tag src owned cset sdir stem] (mp/run2-tasks (nth args 1) (nth args 2) (parse-long (nth args 3)))]

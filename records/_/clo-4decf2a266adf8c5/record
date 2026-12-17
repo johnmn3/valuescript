@@ -1,0 +1,18 @@
+vs-record 1
+name clo-4decf2a266adf8c5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2a200bbc0d54b16f80c09e7d60ff979a57dd2c53b59b7ac57f632ca917de2d26 378
+module clo-4decf2a266adf8c5 clo-4decf2a266adf8c5.wasm sha256:617e982d6f46becbfbefbadce66437521bb8a10536f77a067a4f86f88e2dcbf5 1173 kind=1 cid=clo-4decf2a266adf8c5 capc=2 argc=0 arity=66
+leaf clo-4decf2a266adf8c5 0 "cohost.core/seq"
+leaf clo-4decf2a266adf8c5 1 "lookup-value"
+leaf clo-4decf2a266adf8c5 2 "cohost.core/chunked-seq?"
+leaf clo-4decf2a266adf8c5 3 "cohost.core/chunk-cons"
+leaf clo-4decf2a266adf8c5 4 "cohost.core/chunk-first"
+leaf clo-4decf2a266adf8c5 5 "cohost.core/chunk-rest"
+leaf clo-4decf2a266adf8c5 6 "clo-1f817e40e6de61c2"
+leaf clo-4decf2a266adf8c5 7 "cohost.core/cons"
+leaf clo-4decf2a266adf8c5 8 "cohost.core/first"
+leaf clo-4decf2a266adf8c5 9 "cohost.core/rest"
+leaf clo-4decf2a266adf8c5 10 "cohost.core/next"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

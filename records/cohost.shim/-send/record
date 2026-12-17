@@ -2,18 +2,21 @@ vs-record 1
 name cohost.shim/-send
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c7cfb82d23256f6a1c6f0f2e5836f425c1025b2c96ac075e4196a3c6221b5d6a 72
-module value value.wasm sha256:710af6d6efdef77a92378f4e865bc1f3ddbe676024610fb554a5cbdb454af9c1 614 kind=2
+module value value.wasm sha256:3ac7e20b1ff40bf1e41c18238ce85361285528012005f094769843f14f0fc997 615 kind=2
 module meta meta.wasm sha256:4072e183599902fad6f12e92412264d12067459e9dfb8414a971a3e5f98b7735 482 kind=0
 leaf value 0 "cohost.shim/-send"
 leaf value 1 "send"
 leaf value 2 "\x02:cohost.http/client"
 leaf value 3 "cohost.http/send-request"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-send"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-send" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

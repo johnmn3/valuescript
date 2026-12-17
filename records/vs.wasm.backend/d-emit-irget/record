@@ -2,11 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-emit-irget
 source src/vs/wasm/backend.vs
 span sha256:e839731b2cc95fa5c18a0c335154160a926273fe1c941089f63944bd6a207912 363
-module fn fn.wasm sha256:2ba86e654c4fdd59adae003dbc45a58086a167f244fe837f07601be74359d179 676 kind=1
+module fn fn.wasm sha256:22d79d7200723a49fd9150d1ccfa199d28fd2764713e94ff0c3290099d68e4fa 765 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
 leaf fn 2 "vs.compiler-utils/pair"
 leaf fn 3 "vs.wasm.backend/host-type"
 leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-lng-bits"
+typed 0 any,any,any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-irget" ["cx" "node" "env" "off"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/pair" [4 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"] [10 :const 24]] [11 :const 127]] [12 :call "vs.compiler-utils/pair" [13 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 0]] [18 :var "env"] [19 :var "off"]] [20 :any "op var"]]]]
+cost none :any 2
 layout value
-minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

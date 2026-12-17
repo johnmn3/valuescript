@@ -1,8 +1,0 @@
-vs-record 1
-name clo-102c00f72dd132e0
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:27a5a2d6f9e52684af9e3c969ebb0cedcadab393a2434d647d41593663e500a7 579
-module clo-102c00f72dd132e0 clo-102c00f72dd132e0.wasm sha256:9da8bec9d32eb57ea84bfa57b322f4ac673bb9bb30aecf08c3153a052d02f3a5 646 kind=1 cid=clo-102c00f72dd132e0 capc=1 argc=1 arity=66
-leaf clo-102c00f72dd132e0 0 "vs.interop/instance-of?"
-layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

@@ -24,3 +24,12 @@
     (is (= [10 20] (lv-v x)))
     (is (nil? (lv-cached x)))))
 
+
+;; str of a deftype instance is its class's own toString (K6: MEASURED before, scratchpad rec26: instaparse's Segment,
+;; a deftype over CharSequence with toString, gave (str seg) its fields map)
+(deftype TS [s]
+  Object
+  (toString [this] (str "TS:" s)))
+
+(deftest str-of-a-deftype-is-its-tostring
+  (is (= "TS:a" (str (TS. "a")))))

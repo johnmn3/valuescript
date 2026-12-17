@@ -2,19 +2,26 @@ vs-record 1
 name cohost.shim/Character-isWhitespace
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9addfaf5718b73f147280cc1485772473e1b2aab634c2d00d8408649dc8e919f 509
-module value value.wasm sha256:24e4ae9dd592705e0f9e80411feaf7527d3020f5afed69387853c5dc9b78e890 735 kind=2
+module value value.wasm sha256:ad63231a0d57d6c27e8ab03efb6b5a77a742241e7ba539f8428b2a529710c2ce 860 kind=2
 module meta meta.wasm sha256:b73077e7164a96f56c3fdaca926f6c3163695293d9ea6b2f7a87ba11620c90b2 499 kind=0
 leaf value 0 "cohost.shim/Character-isWhitespace"
-leaf value 1 "clo-8b715f2a4ae9e996"
-leaf value 2 "cohost.adapter/java-statics"
-leaf value 3 "\x01Character\x00isWhitespace"
-leaf value 4 "vs.core/rt-get-door"
-leaf value 5 "vs.core/prog--get--3"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 1 "clo-adfd8d89ff80857a"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:java-statics"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01Character\x00isWhitespace"
+leaf value 10 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Character-isWhitespace"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/code-of
 inline cohost.shim/jstatic
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/Character-isWhitespace" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

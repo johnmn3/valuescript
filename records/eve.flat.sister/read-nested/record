@@ -3,7 +3,7 @@ name eve.flat.sister/read-nested
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:7d391d767e6c4a2bb0a2e2c245f232ee8810e53058f3d21e723814306244d16e 931
 module meta meta.wasm sha256:17daa044f5fc7b34a99ec02b6338637e2f0e75ec15daef61f5ef7a81156a243b 1080 kind=0
-module fn fn.wasm sha256:2ec6987c1179b900751c2e18bfcc94e4db2e02f4ba2338f6d155f78de971cb7a 15465 kind=1 arity=67
+module fn fn.wasm sha256:2752adda30b8cac424917bc30aa1e9c70457641cf6185a1561e9588bdee88e95 12237 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-nested"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,28 +29,29 @@ leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "number?"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-mul"
+leaf fn 5 "mmap/i32"
 leaf fn 6 "vs.core/num-add"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "mmap/load-i32"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 11 "vs.core/num-not-equals"
-leaf fn 12 "mmap/u8"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 14 "vs.core/num-bor"
-leaf fn 15 "eve.deftype-proto.serialize/deftype-constructors"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
-leaf fn 18 "vs.core/num-int"
-leaf fn 19 "get-in"
-leaf fn 20 "eve.flat.sister: no constructor registered for a referenced type"
-leaf fn 21 "\x02:type-id"
-leaf fn 22 "\x02:name-hash"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "ex-info"
-leaf fn 25 "throw-error"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-not-equals"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 13 "eve.deftype-proto.serialize/deftype-constructors"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "vs.core/num-int"
+leaf fn 17 "get-in"
+leaf fn 18 "eve.flat.sister: no constructor registered for a referenced type"
+leaf fn 19 "\x02:type-id"
+leaf fn 20 "\x02:name-hash"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.sister/read-nested" ["sio" "off" "f"] [1 :let "target" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :let "r__gdf1766022326_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1766022326_0"]]]] [11 :if [12 :any "no-axiom vs.core/num-not-equals"] [13 :let "type-id" [14 :call "eve.slab-io/read-u8" [15 :var "sio"] [16 :var "target"] [17 :const 0]] [18 :let "name-hash" [19 :op "bit-or" ["raw" "raw" "raw"] [20 :call "eve.slab-io/read-u8" [21 :var "sio"] [22 :var "target"] [23 :const 1]] [24 :any "no-axiom vs.core/num-shl"] [25 :any "no-axiom vs.core/num-shl"]] [26 :let "ctor" [27 :any "no-axiom get-in"] [28 :any "op do"]]]] [29 :const nil]]]]
+cost none :any 6
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

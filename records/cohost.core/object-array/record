@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/object-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3b04b68bf0e9dbc455bf13f687174ed2e5072fd3e88ae038641ccb9e051523b1 308
-module meta meta.wasm sha256:2865edc4811006bc47c30fe2d82c61cb24db830dce6ce72459a818e657a4b9bd 919 kind=0
+module meta meta.wasm sha256:94ad22439f1cbd7ec698f841bd62c86a780e21cdcd9ca3222b6c4d8a7677ae53 919 kind=0
 module fn fn.wasm sha256:f04f71c95a67f4c9ec33ce43e9164bd4585a11d8c899dac682a11ba2a26642c0 2721 kind=1 arity=65
 leaf meta 0 "cohost.core/object-array"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Creates an array of objects"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-3080b5945af7a1a5"
+leaf meta 15 "clo-8f4d354ce14cb896"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.2"
 leaf meta 18 "merge"
@@ -44,5 +44,8 @@ leaf fn 16 "vs.core/rt-str2-door"
 leaf fn 17 "vs.core/prog--str--2"
 leaf fn 18 "\x02:capability"
 inline cohost.shim/RT-object_array
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/object-array" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

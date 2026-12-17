@@ -32,5 +32,8 @@ leaf fn 4 "array-map"
 leaf fn 5 "clo-32df52cf4c341931"
 leaf fn 6 "map"
 leaf fn 7 "into"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.sister/typed-rep-of" ["type-key" "fingerprint" "values"] [1 :let "->TypedVal" [2 :call "eve.flat.sister/chunk-var" [3 :any "op quote"]] [4 :let "to-rep" [5 :call "eve.flat.sister/chunk-var" [6 :any "op quote"]] [7 :if [8 :let "and__0" [9 :var "->TypedVal"] [10 :if [11 :var "and__0"] [12 :var "to-rep"] [13 :var "and__0"]]] [14 :any "op call"] [15 :const nil]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

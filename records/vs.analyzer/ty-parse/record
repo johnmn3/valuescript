@@ -2,22 +2,25 @@ vs-record 1
 name vs.analyzer/ty-parse
 source src/vs/analyzer.vs
 span sha256:8940480365fd8d71e14b49388d37cf864b45087e52c1fdda341aafcfc5fc67f0 1306
-module fn fn.wasm sha256:bee883fbfecf22693878e313964eee4dcf597e2ed31cc634e6e865f86a2f707d 769 kind=1
-module clo-a96d2b37cb0630c1 clo-a96d2b37cb0630c1.wasm sha256:71dfd5f9a8772c005aca4b30d6ffb5370f0c10c50574f66f78e952bd064a38e6 2409 kind=1 cid=clo-a96d2b37cb0630c1 capc=2 argc=1
+module fn fn.wasm sha256:4a8a2bea65703bda1a0aded97a0d4aac78ad7ea6a9109a21a09762f532d04c58 769 kind=1
+module clo-57a4846b9d3bdcf5 clo-57a4846b9d3bdcf5.wasm sha256:2ecfa154a89793e6d175d6e5625079021f99b64b956d1f4d5adf63fd4723b7cf 2409 kind=1 cid=clo-57a4846b9d3bdcf5 capc=2 argc=1
 leaf fn 0 "count"
 leaf fn 1 "identity"
-leaf fn 2 "clo-a96d2b37cb0630c1"
+leaf fn 2 "clo-57a4846b9d3bdcf5"
 leaf fn 3 "nth"
 leaf fn 4 "values-equal"
-leaf clo-a96d2b37cb0630c1 0 "nth"
-leaf clo-a96d2b37cb0630c1 1 "["
-leaf clo-a96d2b37cb0630c1 2 "values-equal"
-leaf clo-a96d2b37cb0630c1 3 "]"
-leaf clo-a96d2b37cb0630c1 4 "clo-a96d2b37cb0630c1"
-leaf clo-a96d2b37cb0630c1 5 "conj"
-leaf clo-a96d2b37cb0630c1 6 "{"
-leaf clo-a96d2b37cb0630c1 7 "}"
-leaf clo-a96d2b37cb0630c1 8 "$map"
-leaf clo-a96d2b37cb0630c1 9 "vs.core/rt-vec-lit"
+leaf clo-57a4846b9d3bdcf5 0 "nth"
+leaf clo-57a4846b9d3bdcf5 1 "["
+leaf clo-57a4846b9d3bdcf5 2 "values-equal"
+leaf clo-57a4846b9d3bdcf5 3 "]"
+leaf clo-57a4846b9d3bdcf5 4 "clo-57a4846b9d3bdcf5"
+leaf clo-57a4846b9d3bdcf5 5 "conj"
+leaf clo-57a4846b9d3bdcf5 6 "{"
+leaf clo-57a4846b9d3bdcf5 7 "}"
+leaf clo-57a4846b9d3bdcf5 8 "$map"
+leaf clo-57a4846b9d3bdcf5 9 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-parse" ["toks"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "p" [4 :fn []] [5 :let "r" [6 :any "op call"] [7 :if [8 :if [9 :any "no-axiom nil?"] [10 :const :other] [11 :any "no-axiom ="]] [12 :any "no-axiom nth"] [13 :const nil]]]]]]
+cost none :any 2
 layout value
-minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

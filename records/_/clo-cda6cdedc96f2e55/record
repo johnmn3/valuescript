@@ -2,9 +2,9 @@ vs-record 1
 name clo-cda6cdedc96f2e55
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dbe66e4a52aab5890edfa8a460fb1a33bc3cb50d6c0a6439b4b8a2df12f52212 333
-module clo-cda6cdedc96f2e55 clo-cda6cdedc96f2e55.wasm sha256:0ac00543a8d1ef904210151987ba1115d38eff29d14e78484abf722cb0563698 699 kind=1 cid=clo-cda6cdedc96f2e55 capc=3 argc=0 arity=67
+module clo-cda6cdedc96f2e55 clo-cda6cdedc96f2e55.wasm sha256:877866e6afc655f6201adb5e63c87fc23764717dd5f596df0c400de24388286e 683 kind=1 cid=clo-cda6cdedc96f2e55 capc=3 argc=0 arity=67
 leaf clo-cda6cdedc96f2e55 0 "cohost.shim/h-namespace?"
 leaf clo-cda6cdedc96f2e55 1 "lookup-value"
-leaf clo-cda6cdedc96f2e55 2 "cohost.adapter/ns-name*"
+leaf clo-cda6cdedc96f2e55 2 "ns-name"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

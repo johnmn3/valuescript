@@ -3,7 +3,7 @@ name eve.process/create-exclusive!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:83c8beeadf405f124fd4a214799749baba44b70875151fc4d9143598113557bf 542
 module meta meta.wasm sha256:3b1d8ff794d36c0c90c0baa9902fea53c737b87501ff4cca7739cdaacf56551f 1021 kind=0
-module fn fn.wasm sha256:7956532ce8bc1284ad0568d548b9988dc43468067bf60b72d934cdbab0addc10 1061 kind=1 arity=65
+module fn fn.wasm sha256:1e410efdecaa9628a6f50f4001d275cf09d88f5be8e39020a9b76e5b7b1b570f 1199 kind=1 arity=65
 leaf meta 0 "eve.process/create-exclusive!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,14 +24,18 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 ""
 leaf fn 1 "wasi/path-write"
 leaf fn 2 "vs.core/num-zero?"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "eve.process/create-exclusive!: WASI errno "
-leaf fn 5 " creating "
-leaf fn 6 "str"
-leaf fn 7 "\x02:path"
-leaf fn 8 "\x02:errno"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "eve.process/create-exclusive!: WASI errno "
+leaf fn 6 " creating "
+leaf fn 7 "str"
+leaf fn 8 "\x02:path"
+leaf fn 9 "\x02:errno"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.process/create-exclusive!" ["path"] [1 :let "r" [2 :call "wasi/path-write" [3 :var "path"] [4 :const :other] [5 :const 2]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :const :other] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :const :other] [12 :any "op throw"]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

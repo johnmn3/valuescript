@@ -35,5 +35,8 @@ leaf fn 7 "vs.core/prog--get--2"
 leaf fn 8 "\x02:waiters"
 leaf fn 9 "eve.thread.cell/wake!"
 inline eve.thread.cell/cas!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.cell/settle!" ["e" "token" "ok?" "v"] [1 :let "when_let__0" [2 :call "eve.thread.cell/cas!" [3 :var "e"] [4 :fn []]] [5 :if [6 :var "when_let__0"] [7 :let "vec__0" [8 :var "when_let__0"] [9 :let "old" [10 :any "no-axiom clojure.core/nth"] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :any "op do"]]]] [14 :const nil]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

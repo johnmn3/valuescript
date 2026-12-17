@@ -5,5 +5,9 @@ span sha256:2dfe975bef47c26588b7670197b47b7e3342164324db2ab36c2444c3c652c2f9 65
 module fn fn.wasm sha256:e0d65e66e715836db7ed1c0d50caee931b9eff5e8b2bb6321aa9b1688ad09b86 464 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-items"
+type 1 [:all [t0] [] [:fn [[t0] t0]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--doall--1" ["c"] [1 :if [2 :any "no-axiom vs.core/rt-lazy?"] [3 :any "op do"] [4 :var "c"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -15,5 +15,8 @@ leaf fn 8 "defn"
 leaf fn 9 "defn-"
 leaf fn 10 "defonce"
 inline vs.analyzer/cljs-core-alias?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/cljs-def-kind" ["ns" "x"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom reader-symbol?"] [16 :if [17 :var "and__3"] [18 :let "or__0" [19 :any "no-axiom nil?"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :call "vs.analyzer/cljs-core-alias?" [24 :var "ns"] [25 :any "no-axiom reader-symbol-ns"]]]] [26 :var "and__3"]]] [27 :var "and__2"]]] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :let "h" [31 :any "no-axiom reader-symbol-name"] [32 :if [33 :let "or__0'1" [34 :any "no-axiom ="] [35 :if [36 :var "or__0'1"] [37 :var "or__0'1"] [38 :let "or__1" [39 :any "no-axiom ="] [40 :if [41 :var "or__1"] [42 :var "or__1"] [43 :let "or__2" [44 :any "no-axiom ="] [45 :if [46 :var "or__2"] [47 :var "or__2"] [48 :any "no-axiom ="]]]]]]] [49 :var "h"] [50 :const nil]]] [51 :const nil]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

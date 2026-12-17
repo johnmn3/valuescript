@@ -2,31 +2,31 @@ vs-record 1
 name vs.toolchain.meter/block-at
 source src/vs/toolchain/meter.vs
 span sha256:598d618ac1bea79c97fe3230f336de3b7cdfa92c8ad50f3252de21a2e62a7cb0 580
-module fn fn.wasm sha256:cccd5c0b9737823db867134528ced6cc2d67646e3f1ef9d0f32edcb9efe49c57 1715 kind=1
+module fn fn.wasm sha256:40e08813973a568553c8a1ca836cef10dca95ca494882f967869a01467349d16 1658 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.toolchain.meter/op-key-at"
-leaf fn 2 "vs.meter.schedule/sigma-v1"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x02:s0"
-leaf fn 5 "get"
-leaf fn 6 "vs.toolchain.meter/instr-end"
-leaf fn 7 "\x02:op"
-leaf fn 8 "\x02:at"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "vs.toolchain.meter: "
-leaf fn 11 "an operator outside \xcf\x83 v1"
-leaf fn 12 "str"
-leaf fn 13 "\x02:vs.meter/refused"
-leaf fn 14 "\x02:why"
-leaf fn 15 "assoc"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
-leaf fn 18 "less-than"
-leaf fn 19 "greater-than"
-leaf fn 20 "a body that does not walk to its end"
-leaf fn 21 "nth"
-leaf fn 22 "vs.toolchain.meter/splits?"
-inline vs.meter.schedule/cost
+leaf fn 2 "vs.meter.schedule/cost"
+leaf fn 3 "vs.toolchain.meter/instr-end"
+leaf fn 4 "\x02:op"
+leaf fn 5 "\x02:at"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.toolchain.meter: "
+leaf fn 8 "an operator outside \xcf\x83 v1"
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs.meter/refused"
+leaf fn 11 "\x02:why"
+leaf fn 12 "assoc"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "less-than"
+leaf fn 16 "greater-than"
+leaf fn 17 "a body that does not walk to its end"
+leaf fn 18 "nth"
+leaf fn 19 "vs.toolchain.meter/splits?"
 inline vs.toolchain.meter/refuse
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40] [[:Arith :add :long t3 t4] [:Arith :add t10 t20 t21] [:Arith :add t10 t8 t11] [:Arith :add t12 t20 t22] [:Arith :add t12 t8 t5] [:Arith :add t13 t20 t23] [:Arith :add t13 t8 t3] [:Arith :add t14 t20 t24] [:Arith :add t14 t8 t15] [:Arith :add t16 t20 t25] [:Arith :add t16 t8 t17] [:Arith :add t18 t20 t28] [:Arith :add t18 t8 t19] [:Arith :add t5 :long t6] [:Arith :add t7 t20 t26] [:Arith :add t7 t8 :long] [:Arith :add t9 t20 t27] [:Arith :add t9 t8 :long] [:Arith :mul t29 :long t8] [:Arith :mul t30 :long t20] [:Arith :sub t29 :long t30] [:Arith :sub t6 :long t31] [:Join :long t21 t10] [:Join :long t22 t12] [:Join :long t23 t13] [:Join :long t24 t14] [:Join :long t25 t16] [:Join :long t26 t7] [:Join :long t27 t9] [:Join :long t28 t18] [:Join :long t32 t33] [:Join :long t34 t32] [:Join :long t35 t34] [:Join :long t36 t35] [:Join :long t37 t36] [:Join :long t38 t39] [:Join :long t39 t40] [:Join :long t40 t37] [:Join t1 t33 :long] [:Join t4 :long t38] [:Seqable t0 t29]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/block-at" ["bs" "p" "e"] [1 :loop [["q" [2 :var "p"]] ["fee" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :any "vector-items"] [7 :let "k" [8 :call "vs.toolchain.meter/op-key-at" [9 :var "bs"] [10 :var "q"]] [11 :let "c" [12 :call "vs.meter.schedule/cost" [13 :var "k"]] [14 :let "r" [15 :call "vs.toolchain.meter/instr-end" [16 :var "bs"] [17 :var "q"]] [18 :any "op do"]]]]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

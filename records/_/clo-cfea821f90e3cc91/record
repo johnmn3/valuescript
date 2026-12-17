@@ -2,7 +2,7 @@ vs-record 1
 name clo-cfea821f90e3cc91
 source src/java/util/TreeMap.vs
 span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
-module clo-cfea821f90e3cc91 clo-cfea821f90e3cc91.wasm sha256:2252e904a323c7261ece2a40e69534c21d52ac1929d8dc60adbf547e9ca94055 796 kind=1 cid=clo-cfea821f90e3cc91 capc=0 argc=1 arity=65
+module clo-cfea821f90e3cc91 clo-cfea821f90e3cc91.wasm sha256:2252e904a323c7261ece2a40e69534c21d52ac1929d8dc60adbf547e9ca94055 796 kind=1 arity=65
 leaf clo-cfea821f90e3cc91 0 "\x02:state"
 leaf clo-cfea821f90e3cc91 1 "get"
 leaf clo-cfea821f90e3cc91 2 "deref"
@@ -11,4 +11,4 @@ leaf clo-cfea821f90e3cc91 4 "peek"
 leaf clo-cfea821f90e3cc91 5 "first"
 leaf clo-cfea821f90e3cc91 6 "java.util.AbstractMap/-remove!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

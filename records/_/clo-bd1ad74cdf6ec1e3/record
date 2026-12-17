@@ -1,0 +1,11 @@
+vs-record 1
+name clo-bd1ad74cdf6ec1e3
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ca0912f7b34b440fc0d22991e6e9f46a5148438304f87d59c10ea9aa57d23bed 259
+module clo-bd1ad74cdf6ec1e3 clo-bd1ad74cdf6ec1e3.wasm sha256:c916364f8b7e7648bd6ab9e8784526772cf4a3649f400a619336e07f60a6a34f 495 kind=1 cid=clo-bd1ad74cdf6ec1e3 capc=0 argc=1 arity=65
+leaf clo-bd1ad74cdf6ec1e3 0 "\x01Double\x00isNaN"
+leaf clo-bd1ad74cdf6ec1e3 1 "list"
+leaf clo-bd1ad74cdf6ec1e3 2 "concat"
+leaf clo-bd1ad74cdf6ec1e3 3 "seq"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

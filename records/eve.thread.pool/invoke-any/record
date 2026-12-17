@@ -3,7 +3,7 @@ name eve.thread.pool/invoke-any
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f08521a9a5f3be4b1d05cf1080b161e37ecd466f5405d156cfa31cb03d853f15 589
 module meta meta.wasm sha256:7d0a154debc69e20b47596556a766acbba2aaf26b946777368e352be62a64c98 917 kind=0
-module fn fn.wasm sha256:ce671cff7cc880863818c1b7e902fd8db48ed996370eb9aa326e81a0e4427d84 3849 kind=1 arity=66
+module fn fn.wasm sha256:1c3027c5b0abd43d7eab6747fd6e5ad19110af49af4ae72efb4395c7cbad9192 3632 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/invoke-any"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,31 +50,33 @@ leaf fn 24 "vs.core/prog--nth--2"
 leaf fn 25 "eve.thread.future/IFuture--vs-t--cancel!"
 leaf fn 26 "vs.core/rt-ptc-call1"
 leaf fn 27 "next"
-leaf fn 28 "vs.core/num-add"
-leaf fn 29 "\x02:value"
-leaf fn 30 "clo-798aa841dc1edff2"
-leaf fn 31 "remove"
-leaf fn 32 "vec"
-leaf fn 33 "empty?"
-leaf fn 34 "\x02:cancelled"
-leaf fn 35 "\x02:cancel-requested"
-leaf fn 36 "true?"
-leaf fn 37 "eve.thread: cancelled: "
-leaf fn 38 "\x02:id"
-leaf fn 39 "vs.core/rt-str2-door"
-leaf fn 40 "vs.core/prog--str--2"
-leaf fn 41 "\x02:eve.thread/cancelled"
-leaf fn 42 "vs.core/rt-vec-lit"
-leaf fn 43 "vs.core/rt-kvmap-own"
-leaf fn 44 "ex-info"
-leaf fn 45 "throw-error"
-leaf fn 46 "eve.thread: task failed: "
-leaf fn 47 "\x02:error"
-leaf fn 48 "\x02:message"
-leaf fn 49 "\x02:eve.thread/failed"
-leaf fn 50 "assoc"
+leaf fn 28 "\x02:value"
+leaf fn 29 "clo-798aa841dc1edff2"
+leaf fn 30 "remove"
+leaf fn 31 "vec"
+leaf fn 32 "empty?"
+leaf fn 33 "\x02:cancelled"
+leaf fn 34 "\x02:cancel-requested"
+leaf fn 35 "true?"
+leaf fn 36 "eve.thread: cancelled: "
+leaf fn 37 "\x02:id"
+leaf fn 38 "vs.core/rt-str2-door"
+leaf fn 39 "vs.core/prog--str--2"
+leaf fn 40 "\x02:eve.thread/cancelled"
+leaf fn 41 "vs.core/rt-vec-lit"
+leaf fn 42 "vs.core/rt-kvmap-own"
+leaf fn 43 "ex-info"
+leaf fn 44 "throw-error"
+leaf fn 45 "eve.thread: task failed: "
+leaf fn 46 "\x02:error"
+leaf fn 47 "\x02:message"
+leaf fn 48 "\x02:eve.thread/failed"
+leaf fn 49 "assoc"
 inline eve.thread.cell/await-any!
 inline eve.thread.future/future-cancel
 inline eve.thread.future/outcome
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.pool/invoke-any" ["p" "fs"] [1 :let "futs" [2 :any "no-axiom mapv"] [3 :loop [["left" [4 :var "futs"]]] [5 :let "e" [6 :call "eve.thread.cell/await-any!" [7 :any "no-axiom mapv"]] [8 :let "f" [9 :any "no-axiom first"] [10 :let "dd" [11 :any "no-axiom deref"] [12 :if [13 :any "no-axiom clojure.core/identical?"] [14 :any "op do"] [15 :let "more" [16 :any "no-axiom vec"] [17 :if [18 :any "no-axiom empty?"] [19 :call "eve.thread.future/outcome" [20 :var "dd"]] [21 :recur [22 :var "more"]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-9d3e7180fab561e1
 source src/java/util/TreeSet.vs
 span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
-module clo-9d3e7180fab561e1 clo-9d3e7180fab561e1.wasm sha256:2405d987684b4839d54cf4e77b49b0bbf4f9f36a1b92956e662148dd891a0646 854 kind=1 cid=clo-9d3e7180fab561e1 capc=0 argc=1 arity=65
+module clo-9d3e7180fab561e1 clo-9d3e7180fab561e1.wasm sha256:2405d987684b4839d54cf4e77b49b0bbf4f9f36a1b92956e662148dd891a0646 854 kind=1 arity=65
 leaf clo-9d3e7180fab561e1 0 "first"
 leaf clo-9d3e7180fab561e1 1 "lookup-value"
 leaf clo-9d3e7180fab561e1 2 "\x02:state"
@@ -23,4 +23,4 @@ leaf clo-9d3e7180fab561e1 16 "\x02:vs-type"
 leaf clo-9d3e7180fab561e1 17 "java.util.Iterator"
 leaf clo-9d3e7180fab561e1 18 "assoc"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

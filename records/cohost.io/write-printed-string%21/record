@@ -3,7 +3,7 @@ name cohost.io/write-printed-string!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:34cfa53b56e3c7acd6f40ffa2b39924d6e2186f176448b6b2ad40a8aad6a8c7d 2054
 module meta meta.wasm sha256:76549b0ea766fb0710a862ffb5672a0aa02acc6169ddd9fbbce1c81f0e3b79f8 1100 kind=0
-module fn fn.wasm sha256:80ec77a13251c2eac530d430d1b48aec6e046e55917e419edf2eb42226daa9fa 763 kind=1 arity=67
+module fn fn.wasm sha256:d7bd66592dd6f0f7f51aa01f5a3f9a07163c245b80a0c1683c60e6f50985fc79 707 kind=1 arity=67
 leaf meta 0 "cohost.io/write-printed-string!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,11 +24,12 @@ leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\""
-leaf fn 1 "cons"
-leaf fn 2 "seq-rest"
-leaf fn 3 "vs.interop/java-str"
-leaf fn 4 "cohost.io/append-text-slow!"
-leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 1 "vs.interop/java-str"
+leaf fn 2 "cohost.io/append-text-slow!"
+leaf fn 3 "vs.core/rt-drop-own"
 inline cohost.io/append-text!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/write-printed-string!" ["w" "s" "readably?"] [1 :any "op do"]]
+cost none :any 1
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,24 @@ vs-record 1
 name clo-188bb46034962516
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d3324e53b546264f564529dfc24ec1583287f7334d5cc40312b48ca0f08dffe 127
-module clo-188bb46034962516 clo-188bb46034962516.wasm sha256:b8d51ad3253075b7d62e5ec301bca33fc89c1c52d0fb9529f2aa70aa093c2a41 528 kind=1 cid=clo-188bb46034962516 capc=2 argc=0 arity=66
+module clo-188bb46034962516 clo-188bb46034962516.wasm sha256:60322c66d6d0dc9abe30f3409f7437ac7e53a58d9f748894242fa3dd63aa3f95 1686 kind=1 cid=clo-188bb46034962516 capc=2 argc=0 arity=66
 leaf clo-188bb46034962516 0 "cohost.shim/bindings-map"
-leaf clo-188bb46034962516 1 "cohost.adapter/with-thread-bindings!"
+leaf clo-188bb46034962516 1 "cohost.adapter/installed"
+leaf clo-188bb46034962516 2 "lookup-value"
+leaf clo-188bb46034962516 3 "deref"
+leaf clo-188bb46034962516 4 "\x02:with-thread-bindings!"
+leaf clo-188bb46034962516 5 "\x02:cohost.adapter/absent"
+leaf clo-188bb46034962516 6 "vs.core/rt-get-door"
+leaf clo-188bb46034962516 7 "vs.core/prog--get--3"
+leaf clo-188bb46034962516 8 "identical?"
+leaf clo-188bb46034962516 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-188bb46034962516 10 "vs.core/rt-kvmap-own"
+leaf clo-188bb46034962516 11 "ex-info"
+leaf clo-188bb46034962516 12 "throw-error"
+leaf clo-188bb46034962516 13 "contains?"
+leaf clo-188bb46034962516 14 "cohost: adapter provides no "
+leaf clo-188bb46034962516 15 "vs.core/rt-str2-door"
+leaf clo-188bb46034962516 16 "vs.core/prog--str--2"
+leaf clo-188bb46034962516 17 "\x02:capability"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

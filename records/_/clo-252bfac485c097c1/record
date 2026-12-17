@@ -2,10 +2,10 @@ vs-record 1
 name clo-252bfac485c097c1
 source src/java/nio/file/Path.vs
 span sha256:728987ffad465032aecf6bc8df659885557c665039c85b3371d8f6e7d43cc470 270
-module clo-252bfac485c097c1 clo-252bfac485c097c1.wasm sha256:38e6f38401be781844b6e9315ec7fcba0a641ef04838fae9edf3167934c1f856 589 kind=1 cid=clo-252bfac485c097c1 capc=0 argc=2 arity=66
+module clo-252bfac485c097c1 clo-252bfac485c097c1.wasm sha256:38e6f38401be781844b6e9315ec7fcba0a641ef04838fae9edf3167934c1f856 589 kind=1 arity=66
 leaf clo-252bfac485c097c1 0 ""
 leaf clo-252bfac485c097c1 1 "values-equal"
 leaf clo-252bfac485c097c1 2 "/"
 leaf clo-252bfac485c097c1 3 "str"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

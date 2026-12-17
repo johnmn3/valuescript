@@ -3,7 +3,7 @@ name eve.flat.chunk/kmap-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1d04b3fed39228c6098837f2415fb3c92df3a1837e4da7068f4aa5615dba39b4 688
 module meta meta.wasm sha256:dc8b8c3c36dd0246382393fcfe5dd9b196377523b134acf98d4d9e2b5c44d777 1145 kind=0
-module fn fn.wasm sha256:19843a2c0354de0073a05ad3d8a49c6c16e37b6d48fc700ef8125d10c86da66c 7365 kind=1 arity=68
+module fn fn.wasm sha256:f62732195cce970e27345e24b10e5704b4b6d0acb7263f497c3be53b7675f689 6501 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/kmap-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,21 +39,19 @@ leaf fn 7 "vs.core/num-integer?"
 leaf fn 8 "boolean?"
 leaf fn 9 "char?"
 leaf fn 10 "eve.flat.chunk/searchable-keys?"
-leaf fn 11 "=="
-leaf fn 12 "eve.flat.chunk/elem-at"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "eve.codec/value->eve-bytes"
-leaf fn 16 "vs.core/num-dec"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "vs.core/num-quot"
-leaf fn 19 "eve.flat.chunk/key-elem-cmp"
-leaf fn 20 "vs.core/num-neg?"
-leaf fn 21 "vs.core/num-pos?"
-leaf fn 22 "vs.core/num-ulong"
-leaf fn 23 "vs.core/num-long"
+leaf fn 11 "eve.flat.chunk/elem-at"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "eve.codec/value->eve-bytes"
+leaf fn 14 "vs.core/num-quot"
+leaf fn 15 "eve.flat.chunk/key-elem-cmp"
+leaf fn 16 "vs.core/num-neg?"
+leaf fn 17 "vs.core/num-pos?"
+leaf fn 18 "vs.core/num-long"
 inline eve.flat.chunk/in-place-key?
 inline eve.flat.chunk/key-bytes
 inline eve.flat.chunk/key-equiv
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/kmap-index" ["ctx" "ko" "n" "k"] [1 :any "no-axiom vs.core/num-ulong"]]
+cost none :any 1
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

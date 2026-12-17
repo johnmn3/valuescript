@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/long
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:1b22cfec01fe0edfcd261ebdebbcf070f442cfb4f8ac37c3d2bcbfe3c859d243 239
-module meta meta.wasm sha256:ead7bc60649df59fbff83b047acf7439b3fd0f3a5a1b141113bccc9c378c2cdb 880 kind=0
+module meta meta.wasm sha256:52fc7cf1c88db6aec40cf17a3524eb03c9481028f10523dcdc0bd91bbe3453e1 880 kind=0
 module fn fn.wasm sha256:c08e6c8ebeebfb1fa0847d1db7c508f8f439fb9947763b9b7ddfea1bf40ec1c8 502 kind=1 arity=65
 leaf meta 0 "cohost.core/long"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,12 +19,15 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to long"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-446569793bbe445f"
+leaf meta 15 "clo-33c0332822d3a9b8"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-longCast"
 leaf fn 1 "lookup-value"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/long" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

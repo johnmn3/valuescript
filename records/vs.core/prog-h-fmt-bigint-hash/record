@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bigint-hash
 source src/vs/core.vs
 span sha256:a436213bfffe21bb1da66adf6ca6325d037025cf7219a8aac46d3047af59b99f 360
-module fn fn.wasm sha256:f9498bf8bc01692dd355a59fba0a31c4f2b2866d685d23a90188d1a1ac81c5fd 1502 kind=1
+module fn fn.wasm sha256:bf042eada989dce4b63c33199a6af5488839bb4cd6c67213f2301f5e62b47a76 1527 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-str-byte?"
 leaf fn 2 "vs.core/rt-ssub-r"
@@ -21,5 +21,10 @@ leaf fn 14 "vs.core/num-subp"
 leaf fn 15 "vs.core/prog-h-fmt-mag-hash"
 inline vs.core/prog-h-fmt-biginteger-hash
 inline vs.core/prog-h-fmt-long-hash
+type 1 [:fn [[:none] :long]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-fmt-bigint-hash" ["x"] [1 :let "s" [2 :any "no-axiom vs.core/rt-str1"] [3 :let "neg" [4 :any "no-axiom vs.core/rt-str-byte?"] [5 :let "d" [6 :if [7 :var "neg"] [8 :any "no-axiom vs.core/rt-ssub-r"] [9 :var "s"]] [10 :let "n" [11 :any "no-axiom vs.core/rt-strlen"] [12 :if [13 :if [14 :any "no-axiom <"] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/prog-h-fmt-digits-le?"] [19 :const :other]]] [20 :any "no-axiom vs.core/prog-h-fmt-long-hash"] [21 :any "no-axiom vs.core/prog-h-fmt-biginteger-hash"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

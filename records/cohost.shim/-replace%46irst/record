@@ -4,26 +4,43 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:573909b604c1053ae0dcb74073adeefda726448fd5ea2b0bf9d7ad837556f48c 163
 module meta meta.wasm sha256:3eccc39ad575d56cab1fa797d3f0d81a38e398d48878c3eed1e3a1094a0cf055 493 kind=0
 module fn fn.wasm sha256:4e400076997ada6364154c69c3db3c0422c7528667d06878d5e1a836548016df 497 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:e41ac9abe52bdca850577e8274130676134fd91e09ccbb6745aac54881fffe85 910 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:101891c319eba3644d1c398015deb47260f1d3741e3869fbe5067d75f59b3573 2001 kind=1 arity=67
 leaf meta 0 "cohost.shim/-replaceFirst"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/m-replace"
-leaf fn.1 0 "cohost.adapter/re-pattern*"
-leaf fn.1 1 "\x02:s"
-leaf fn.1 2 "str"
-leaf fn.1 3 "\x02:m"
-leaf fn.1 4 "\x02:from"
-leaf fn.1 5 "\x02:append"
-leaf fn.1 6 "vs.core/rt-kvmap-own"
-leaf fn.1 7 "atom"
-leaf fn.1 8 "cohost.shim/Matcher--vs-shape"
-leaf fn.1 9 "lookup-value"
-leaf fn.1 10 "\x02:vs-lay-1349688210"
-leaf fn.1 11 "vs.core/rt-struct-alloc-t"
-leaf fn.1 12 "vs.core/rt-struct-set-mut"
-leaf fn.1 13 "cohost.shim/m-replace"
+leaf fn.1 0 "cohost.adapter/installed"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "deref"
+leaf fn.1 3 "\x02:re-pattern"
+leaf fn.1 4 "\x02:cohost.adapter/absent"
+leaf fn.1 5 "vs.core/rt-get-door"
+leaf fn.1 6 "vs.core/prog--get--3"
+leaf fn.1 7 "identical?"
+leaf fn.1 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn.1 9 "vs.core/rt-kvmap-own"
+leaf fn.1 10 "ex-info"
+leaf fn.1 11 "throw-error"
+leaf fn.1 12 "contains?"
+leaf fn.1 13 "cohost: adapter provides no "
+leaf fn.1 14 "vs.core/rt-str2-door"
+leaf fn.1 15 "vs.core/prog--str--2"
+leaf fn.1 16 "\x02:capability"
+leaf fn.1 17 "\x02:s"
+leaf fn.1 18 "str"
+leaf fn.1 19 "\x02:m"
+leaf fn.1 20 "\x02:from"
+leaf fn.1 21 "\x02:append"
+leaf fn.1 22 "atom"
+leaf fn.1 23 "cohost.shim/Matcher--vs-shape"
+leaf fn.1 24 "\x02:vs-lay-1349688210"
+leaf fn.1 25 "vs.core/rt-struct-alloc-t"
+leaf fn.1 26 "vs.core/rt-struct-set-mut"
+leaf fn.1 27 "cohost.shim/m-replace"
 inline cohost.shim/Pattern-compile
 inline cohost.shim/new-matcher
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-replaceFirst" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,6 +2,11 @@ vs-record 1
 name vs.jit-wasm/anode-tk-recur
 source src/vs/jit_wasm.vs
 span sha256:0fc1f83cfab42f66a9bde7fe46fada3faf429f0a4c393b63c1daa8f77c2e3ba4 67
-module fn fn.wasm sha256:65cd4c3661af706a632ab24459dad839515f50e002c1051c557f77120961a7bd 333 kind=1
+module fn fn.wasm sha256:27f2599a31cf574097d610c2e1550474a3c2c70e3c4f162df00d85dc26311fcd 355 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/anode-tk-recur" [] [1 :any "no-axiom bit-or"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-d1d5f8621a73db87
 source src/java/util/concurrent/atomic/AtomicBoolean.vs
 span sha256:7148846e10fbd3feaa107f70f432aec925c26dde6762a0e08e48c478a8080db0 1524
-module clo-d1d5f8621a73db87 clo-d1d5f8621a73db87.wasm sha256:625eed29ff5586ef0dd0d9a541bc37e5dbe10ad1eddfb2c11addf47c1264d3bf 567 kind=1 cid=clo-d1d5f8621a73db87 capc=0 argc=0 arity=64
+module clo-d1d5f8621a73db87 clo-d1d5f8621a73db87.wasm sha256:625eed29ff5586ef0dd0d9a541bc37e5dbe10ad1eddfb2c11addf47c1264d3bf 567 kind=1 arity=64
 leaf clo-d1d5f8621a73db87 0 "\x02:value"
 leaf clo-d1d5f8621a73db87 1 "atom"
 leaf clo-d1d5f8621a73db87 2 "vs.core/rt-kvmap-own"
@@ -10,4 +10,4 @@ leaf clo-d1d5f8621a73db87 3 "\x02:vs-type"
 leaf clo-d1d5f8621a73db87 4 "java.util.concurrent.atomic.AtomicBoolean"
 leaf clo-d1d5f8621a73db87 5 "assoc"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-18d4a301c86c85b3
 source src/java/util/StringJoiner.vs
 span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
-module clo-18d4a301c86c85b3 clo-18d4a301c86c85b3.wasm sha256:a83e3c28fc6d0c6c6195b59255f7c14400997e04fe2b97ccb7d3d6690f06b2cc 762 kind=1 cid=clo-18d4a301c86c85b3 capc=0 argc=3 arity=67
+module clo-18d4a301c86c85b3 clo-18d4a301c86c85b3.wasm sha256:a83e3c28fc6d0c6c6195b59255f7c14400997e04fe2b97ccb7d3d6690f06b2cc 762 kind=1 arity=67
 leaf clo-18d4a301c86c85b3 0 "\x02:state"
 leaf clo-18d4a301c86c85b3 1 "\x02:delim"
 leaf clo-18d4a301c86c85b3 2 "str"
@@ -16,4 +16,4 @@ leaf clo-18d4a301c86c85b3 9 "\x02:vs-type"
 leaf clo-18d4a301c86c85b3 10 "java.util.StringJoiner"
 leaf clo-18d4a301c86c85b3 11 "assoc"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

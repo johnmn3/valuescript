@@ -3,7 +3,7 @@ name eve.tally/set-flag!
 source vendor/eve/src/eve/tally.cljc
 span sha256:08521ad520a7a6d233c86363a99d461c003ce24c38de6ae16e6e7aa0ec46cbb5 343
 module meta meta.wasm sha256:20bc98e49f799c88382d035060b11213b5b6eade6dc9eb26a29df9a6c776206c 993 kind=0
-module fn fn.wasm sha256:91a1f2ca55371510a8f68c75e0f2e4dcaf29e1ee542f1afd5fa6fc6da41a7ce9 4343 kind=1 arity=66
+module fn fn.wasm sha256:7e2b1f9449242dcadd8e4f4dddbb3981290ec7d0c5118d924033c39f179d070a 4351 kind=1 arity=66
 leaf meta 0 "eve.tally/set-flag!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,8 @@ leaf fn 11 "eve.mem/-cas-i32!"
 leaf fn 12 "=="
 inline eve.tally/fcas
 inline eve.tally/flags
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/set-flag!" ["row" "f"] [1 :loop [] [2 :let "t" [3 :call "eve.tally/flags" [4 :var "row"]] [5 :if [6 :any "no-axiom not"] [7 :const :other] [8 :if [9 :any "no-axiom =="] [10 :const :other] [11 :recur]]]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

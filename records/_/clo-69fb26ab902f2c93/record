@@ -2,8 +2,29 @@ vs-record 1
 name clo-69fb26ab902f2c93
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1ba8f57a267b53f25d8b305ed4dd32bbfe54263d6aaa40224101b7b6bd641b0b 192
-module clo-69fb26ab902f2c93 clo-69fb26ab902f2c93.wasm sha256:6138b9642e03ac45dacb16da7db5b34c7f4b53d654f13f48a612d5e926b31543 482 kind=1 cid=clo-69fb26ab902f2c93 capc=0 argc=1 arity=65
-leaf clo-69fb26ab902f2c93 0 "cohost.io/file-path"
-leaf clo-69fb26ab902f2c93 1 "cohost.io/file-absolute?"
+module clo-69fb26ab902f2c93 clo-69fb26ab902f2c93.wasm sha256:11b32d119642cc9c7cd91fd9e6ef6646a60ce64b7cf063466e444f099846958f 2180 kind=1 cid=clo-69fb26ab902f2c93 capc=0 argc=1 arity=65
+leaf clo-69fb26ab902f2c93 0 "\x02:path"
+leaf clo-69fb26ab902f2c93 1 "vs.core/rt-get-door"
+leaf clo-69fb26ab902f2c93 2 "vs.core/prog--get--2"
+leaf clo-69fb26ab902f2c93 3 "vs.core/rt-count-raw"
+leaf clo-69fb26ab902f2c93 4 "vs.core/char-count"
+leaf clo-69fb26ab902f2c93 5 "/"
+leaf clo-69fb26ab902f2c93 6 "vs.core/rt-text-subs3"
+leaf clo-69fb26ab902f2c93 7 "vs.core/num-equals"
+leaf clo-69fb26ab902f2c93 8 "vs.core/rt-lng-bits"
+leaf clo-69fb26ab902f2c93 9 "vs.core/rt-nth-door"
+leaf clo-69fb26ab902f2c93 10 "vs.core/prog--nth--2"
+leaf clo-69fb26ab902f2c93 11 "vs.core/num-int"
+leaf clo-69fb26ab902f2c93 12 "\x04a"
+leaf clo-69fb26ab902f2c93 13 "vs.core/num-le"
+leaf clo-69fb26ab902f2c93 14 "\x04z"
+leaf clo-69fb26ab902f2c93 15 "\x04A"
+leaf clo-69fb26ab902f2c93 16 "\x04Z"
+leaf clo-69fb26ab902f2c93 17 "\x04:"
+leaf clo-69fb26ab902f2c93 18 "\x04/"
+leaf clo-69fb26ab902f2c93 19 "\x04\\"
+leaf clo-69fb26ab902f2c93 20 "set"
+leaf clo-69fb26ab902f2c93 21 "contains?"
+leaf clo-69fb26ab902f2c93 22 "boolean"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

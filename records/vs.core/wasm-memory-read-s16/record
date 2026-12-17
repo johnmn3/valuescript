@@ -2,8 +2,15 @@ vs-record 1
 name vs.core/wasm-memory-read-s16
 source src/vs/core.vs
 span sha256:45ac2ceaaa0278799e33874b37331755fa96f4e986366157a8f3053639b2e6bc 124
-module fn fn.wasm sha256:fe2097b50588d2439da1efcf893e72948ee207825b8b2b74cbba06c5e415411d 710 kind=1
+module fn fn.wasm sha256:963c391b19018ddf4b1c0df2b6d9c168b21fff75a6ef634bdab55e213d226594 850 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/u16"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/wasm-memory-read-s16" ["mem" "off"] [1 :let "w" [2 :call "mmap/u16" [3 :any "no-axiom +"]] [4 :if [5 :any "no-axiom >="] [6 :any "no-axiom -"] [7 :var "w"]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

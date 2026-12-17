@@ -2,43 +2,41 @@ vs-record 1
 name vs.analyzer/zh-lin
 source src/vs/analyzer.vs
 span sha256:7c855bc24ba3a55ee6bb2d7fcc432b350cc117498526ce77485b3b55460e4563 1280
-module fn fn.wasm sha256:819d4625f59c07214ccc3c4190ecb15a111f124f2c831e76f55bb8929cdc0d5c 7289 kind=1
+module fn fn.wasm sha256:f8820b6959efb7a22e4090aa755748930f4f26b07818c7b57735cf965e35c11d 6739 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/zh-mut-of"
-leaf fn 3 "vs.analyzer/zh-target"
-leaf fn 4 "clojure.core"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.analyzer/accumulator-2"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "update"
-leaf fn 11 "vs.analyzer/f1-core-head?"
-leaf fn 12 "vs.analyzer/zh-lin-update"
-leaf fn 13 "assoc-in"
-leaf fn 14 "vs.analyzer/zh-lin-in"
-leaf fn 15 "update-in"
-leaf fn 16 "if"
-leaf fn 17 "vs.analyzer/zh-lin-if"
-leaf fn 18 "if-let"
-leaf fn 19 "if-some"
-leaf fn 20 "vs.analyzer/zh-lin-iflet"
-leaf fn 21 "let"
-leaf fn 22 "let*"
-leaf fn 23 "vs.analyzer/zh-lin-let"
-leaf fn 24 "do"
-leaf fn 25 "vs.analyzer/accumulator-1"
-leaf fn 26 "vs.analyzer/zh-lin-body"
-leaf fn 27 "cond"
-leaf fn 28 "vs.analyzer/zh-lin-cond"
-leaf fn 29 "reduce"
-leaf fn 30 "vs.analyzer/zh-lin-reduce"
-leaf fn 31 "reduce-kv"
-leaf fn 32 "vs.analyzer/zh-lin-user"
+leaf fn 3 "vs.analyzer/zh-lin-mut"
+leaf fn 4 "js-nth"
+leaf fn 5 "update"
+leaf fn 6 "vs.analyzer/f1-core-head?"
+leaf fn 7 "vs.analyzer/zh-lin-update"
+leaf fn 8 "assoc-in"
+leaf fn 9 "vs.analyzer/zh-lin-in"
+leaf fn 10 "update-in"
+leaf fn 11 "if"
+leaf fn 12 "vs.analyzer/zh-lin-if"
+leaf fn 13 "if-let"
+leaf fn 14 "if-some"
+leaf fn 15 "vs.analyzer/zh-lin-iflet"
+leaf fn 16 "let"
+leaf fn 17 "let*"
+leaf fn 18 "vs.analyzer/zh-lin-let"
+leaf fn 19 "do"
+leaf fn 20 "vs.analyzer/accumulator-1"
+leaf fn 21 "vs.analyzer/zh-lin-body"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "cond"
+leaf fn 24 "vs.analyzer/zh-lin-cond"
+leaf fn 25 "reduce"
+leaf fn 26 "vs.analyzer/zh-lin-reduce"
+leaf fn 27 "reduce-kv"
+leaf fn 28 "vs.analyzer/zh-lin-user"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-l
-inline vs.analyzer/zh-lin-mut
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-lin" ["x" "a" "locals" "ns"] [1 :if [2 :call "vs.analyzer/zh-is?" [3 :var "x"] [4 :var "a"]] [5 :var "x"] [6 :if [7 :any "no-axiom not"] [8 :const nil] [9 :if [10 :any "no-axiom <"] [11 :const nil] [12 :let "m" [13 :call "vs.analyzer/zh-mut-of" [14 :var "x"] [15 :var "locals"] [16 :var "ns"]] [17 :if [18 :any "no-axiom not"] [19 :call "vs.analyzer/zh-lin-mut" [20 :var "x"] [21 :var "m"] [22 :var "a"] [23 :var "locals"] [24 :var "ns"]] [25 :if [26 :if [27 :any "no-axiom >"] [28 :call "vs.analyzer/zh-core?" [29 :var "x"] [30 :const :other] [31 :var "locals"] [32 :var "ns"]] [33 :const :other]] [34 :call "vs.analyzer/zh-lin-update" [35 :var "x"] [36 :var "a"] [37 :var "locals"] [38 :var "ns"]] [39 :if [40 :if [41 :any "no-axiom ="] [42 :call "vs.analyzer/zh-core?" [43 :var "x"] [44 :const :other] [45 :var "locals"] [46 :var "ns"]] [47 :const :other]] [48 :call "vs.analyzer/zh-lin-in" [49 :var "x"] [50 :var "a"] [51 :const :other] [52 :var "locals"] [53 :var "ns"]] [54 :if [55 :if [56 :any "no-axiom >"] [57 :call "vs.analyzer/zh-core?" [58 :var "x"] [59 :const :other] [60 :var "locals"] [61 :var "ns"]] [62 :const :other]] [63 :call "vs.analyzer/zh-lin-in" [64 :var "x"] [65 :var "a"] [66 :const :other] [67 :var "locals"] [68 :var "ns"]] [69 :if [70 :call "vs.analyzer/zh-core?" [71 :var "x"] [72 :const :other] [73 :var "locals"] [74 :var "ns"]] [75 :call "vs.analyzer/zh-lin-if" [76 :var "x"] [77 :var "a"] [78 :var "locals"] [79 :var "ns"]] [80 :if [81 :let "or__0" [82 :call "vs.analyzer/zh-core?" [83 :var "x"] [84 :const :other] [85 :var "locals"] [86 :var "ns"]] [87 :if [88 :var "or__0"] [89 :var "or__0"] [90 :call "vs.analyzer/zh-core?" [91 :var "x"] [92 :const :other] [93 :var "locals"] [94 :var "ns"]]]] [95 :call "vs.analyzer/zh-lin-iflet" [96 :var "x"] [97 :var "a"] [98 :var "locals"] [99 :var "ns"]] [100 :if [101 :let "or__0'1" [102 :call "vs.analyzer/zh-core?" [103 :var "x"] [104 :const :other] [105 :var "locals"] [106 :var "ns"]] [107 :if [108 :var "or__0'1"] [109 :var "or__0'1"] [110 :call "vs.analyzer/zh-core?" [111 :var "x"] [112 :const :other] [113 :var "locals"] [114 :var "ns"]]]] [115 :call "vs.analyzer/zh-lin-let" [116 :var "x"] [117 :var "a"] [118 :var "locals"] [119 :var "ns"]] [120 :if [121 :call "vs.analyzer/zh-core?" [122 :var "x"] [123 :const :other] [124 :var "locals"] [125 :var "ns"]] [126 :let "acc" [127 :call "vs.analyzer/zh-lin-body" [128 :call "vs.analyzer/accumulator-1" [129 :any "no-axiom form-nth"]] [130 :var "x"] [131 :const 1] [132 :var "a"] [133 :var "locals"] [134 :var "ns"]] [135 :if [136 :any "no-axiom nil?"] [137 :const nil] [138 :call "vs.analyzer/zh-l" [139 :var "acc"]]]] [140 :if [141 :call "vs.analyzer/zh-core?" [142 :var "x"] [143 :const :other] [144 :var "locals"] [145 :var "ns"]] [146 :call "vs.analyzer/zh-lin-cond" [147 :var "x"] [148 :var "a"] [149 :var "locals"] [150 :var "ns"]] [151 :if [152 :call "vs.analyzer/zh-core?" [153 :var "x"] [154 :const :other] [155 :var "locals"] [156 :var "ns"]] [157 :call "vs.analyzer/zh-lin-reduce" [158 :var "x"] [159 :var "a"] [160 :const :other] [161 :var "locals"] [162 :var "ns"]] [163 :if [164 :call "vs.analyzer/zh-core?" [165 :var "x"] [166 :const :other] [167 :var "locals"] [168 :var "ns"]] [169 :call "vs.analyzer/zh-lin-reduce" [170 :var "x"] [171 :var "a"] [172 :const :other] [173 :var "locals"] [174 :var "ns"]] [175 :call "vs.analyzer/zh-lin-user" [176 :var "x"] [177 :var "a"] [178 :var "locals"] [179 :var "ns"]]]]]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

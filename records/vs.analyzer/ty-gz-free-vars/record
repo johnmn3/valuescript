@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-gz-free-vars
+source src/vs/analyzer.vs
+span sha256:9998babd8dbcb09e800f2fa4ffc8948af5cfa110f336ba9e0a06c110d60895f8 151
+module fn fn.wasm sha256:769a15e5784b33619ca67c5b1af689d555fe823e03070c7506795c61082060cb 406 kind=1
+module clo-6ede0c6ac48be251 clo-6ede0c6ac48be251.wasm sha256:c95baf77f5fade4ff4a60040cf729e5ee00ab8b9548149a38673baf81a4c8273 493 kind=1 cid=clo-6ede0c6ac48be251 capc=1 argc=2
+leaf fn 0 "clo-6ede0c6ac48be251"
+leaf fn 1 "reduce"
+leaf clo-6ede0c6ac48be251 0 "nth"
+leaf clo-6ede0c6ac48be251 1 "get"
+leaf clo-6ede0c6ac48be251 2 "values-equal"
+leaf clo-6ede0c6ac48be251 3 "conj"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-free-vars" ["m" "vl"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

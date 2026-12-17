@@ -2,8 +2,8 @@ vs-record 1
 name clo-c41d92fead0e7b42
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-c41d92fead0e7b42 clo-c41d92fead0e7b42.wasm sha256:c5415a9c30d965158bcfc09e9a9b01503ffef18a76e80aeb2d9b166880179929 506 kind=1 cid=clo-c41d92fead0e7b42 capc=1 argc=1 arity=66
+module clo-c41d92fead0e7b42 clo-c41d92fead0e7b42.wasm sha256:c5415a9c30d965158bcfc09e9a9b01503ffef18a76e80aeb2d9b166880179929 506 kind=1 arity=66
 leaf clo-c41d92fead0e7b42 0 "deref"
 leaf clo-c41d92fead0e7b42 1 "str"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

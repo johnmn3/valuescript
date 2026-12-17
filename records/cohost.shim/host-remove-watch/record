@@ -2,15 +2,31 @@ vs-record 1
 name cohost.shim/host-remove-watch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dc9da7eecae2e726c6a11297707f10622bfa499026e553fdc258679da8ae0985 86
-module value value.wasm sha256:fcf5b08414d61139b602b75dfc4ff3557eaa3d6cee2a6a962b4b4c0d8d86bf85 709 kind=2
+module value value.wasm sha256:9ad2269f8fd4299768f3037092a2921c7836e7813baa070346d074c7cac16c2e 2533 kind=2
 module meta meta.wasm sha256:9464bc0d6999823e331c657c17d3ec4aa04ba19b4583059ca9b645b8d788a8f7 706 kind=0
 leaf value 0 "cohost.shim/host-remove-watch"
 leaf value 1 "remove-watch"
 leaf value 2 "cohost.shim/unsupported"
-leaf value 3 "\x01remove-watch"
-leaf value 4 "cohost.adapter/resolve-core"
-leaf value 5 "cohost.adapter/var-root"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 3 "cohost.adapter/installed"
+leaf value 4 "lookup-value"
+leaf value 5 "deref"
+leaf value 6 "\x02:resolve-core"
+leaf value 7 "\x02:cohost.adapter/absent"
+leaf value 8 "vs.core/rt-get-door"
+leaf value 9 "vs.core/prog--get--3"
+leaf value 10 "identical?"
+leaf value 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 12 "vs.core/rt-kvmap-own"
+leaf value 13 "ex-info"
+leaf value 14 "throw-error"
+leaf value 15 "contains?"
+leaf value 16 "cohost: adapter provides no "
+leaf value 17 "vs.core/rt-str2-door"
+leaf value 18 "vs.core/prog--str--2"
+leaf value 19 "\x02:capability"
+leaf value 20 "\x01remove-watch"
+leaf value 21 "\x02:var-get"
+leaf value 22 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/host-remove-watch"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,5 +40,8 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline cohost.shim/host-fn
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/host-remove-watch" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,13 +3,22 @@ name cohost.shim/-compareAndSet
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7a57c09e1f024f857186e62dc96d84853b5fe0c9e448209b95e2fa7deb3e5265 223
 module meta meta.wasm sha256:131c66d741afc1f2b9a47111b7cfb3a2ca4b2496d85e6e3589e660b0fb5baca5 494 kind=0
-module fn fn.wasm sha256:c7030a09f43bf6c1134de2869ebe425c3cf48a1fe2dfb35b8d31e5f65dc48ecc 752 kind=1 arity=67
+module fn fn.wasm sha256:f528d60379d971df1da1d054801843247034f60e13be866394233d2caee60ccd 986 kind=1 arity=67
 leaf meta 0 "cohost.shim/-compareAndSet"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.atom/atom-value?"
-leaf fn 1 "cohost.atom/compare-and-set-atom!"
-leaf fn 2 "cohost.shim/host-compare-and-set"
-leaf fn 3 "lookup-value"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.atom/compare-and-set-atom!"
+leaf fn 7 "cohost.shim/host-compare-and-set"
+leaf fn 8 "lookup-value"
+inline cohost.atom/atom-value?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-compareAndSet" ["a" "old" "new"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/compare-and-set-atom!" [5 :var "a"] [6 :var "old"] [7 :var "new"]] [8 :let "callee__v" [9 :any "op var"] [10 :any "op call"]]]]
+cost none :callee 2
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

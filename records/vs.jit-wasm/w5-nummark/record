@@ -2,6 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-nummark
 source src/vs/jit_wasm.vs
 span sha256:3b51e52f2338f914b95eb6517719c3e935f726f9f33ba9c952b3c399ccbf41a5 42
-module fn fn.wasm sha256:3c7134b7bf55da1110b812e1fd7f86f7468e16bf6168b08ff4408de78a16f338 403 kind=1
+module fn fn.wasm sha256:9d69da23509a4b98dcf358f54642908e21cb0f91782dff7a200ec4c96919e461 541 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] t1]]]
+typed 0 long>long fn$t0
+typed 1 double>double fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-nummark" ["slot"] [1 :any "no-axiom -"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

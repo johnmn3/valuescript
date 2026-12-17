@@ -3,7 +3,7 @@ name eve.net.u64/shl32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:0b78139ee587f22bbeb7d2ae92c5da62756a6f7615ac9bda8bb7c28d16fff647 111
 module meta meta.wasm sha256:ebba90429f6eacda69c6d627860586f8a872875f6c2192e8c837d51739e68912 880 kind=0
-module fn fn.wasm sha256:f81e6ea6cd85b217d15365209c77da8a8d97367c4b5751e1306878aeefed181a 1272 kind=1 arity=66
+module fn fn.wasm sha256:a4ec6b6f75a126f3e13a2af27a2a595bd357f13f6191cb1b1047206e04f22fe7 1178 kind=1 arity=66
 leaf meta 0 "eve.net.u64/shl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,11 +26,14 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.u64/POW2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/rt-nth-door"
-leaf fn 5 "vs.core/prog--nth--2"
-leaf fn 6 "vs.core/num-mod"
-leaf fn 7 "vs.core/rt-same?"
-leaf fn 8 "vs.core/num-mul"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-sub"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.u64/shl32" ["x" "n"] [1 :op "*" ["raw" "raw"] [2 :any "no-axiom vs.core/num-mod"] [3 :let "r__gdf1724998842_1" [4 :any "no-axiom vs.core/rt-nth-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--nth--2"] [8 :var "r__gdf1724998842_1"]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

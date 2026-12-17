@@ -3,7 +3,7 @@ name eve.tally/flags
 source vendor/eve/src/eve/tally.cljc
 span sha256:afc03aee12df74c08d150b28be0d823bebbc2a3d6b2ee05194cde03c9d92aea8 66
 module meta meta.wasm sha256:3f367f83146fd0c04b35c1b9a9b74598803092224d7a84b8733b74200a162c04 784 kind=0
-module fn fn.wasm sha256:3e0573a8f77893876adf619ac8e61ef42b37498bf6d1f84c3e5954bfb0f46c95 1319 kind=1 arity=65
+module fn fn.wasm sha256:01b02a50fcbadb95939cd4d85dd58e3205ebf544150c941cc43f8f6cd3c8ad27 1327 kind=1 arity=65
 leaf meta 0 "eve.tally/flags"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,8 @@ leaf fn 6 "mmap/load-i32"
 leaf fn 7 "mmap/i32"
 leaf fn 8 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/flags" ["row"] [1 :call "eve.slab-io/region-load-i32" [2 :let "v__gdf1308104035_0" [3 :var "row"] [4 :let "i__gdf1308104035_0" [5 :const 2] [6 :let "r__gdf1308104035_0" [7 :any "no-axiom vs.core/rt-nth-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--nth--2"] [11 :var "r__gdf1308104035_0"]]]]] [12 :let "v__gdf1308104035_1" [13 :var "row"] [14 :let "i__gdf1308104035_1" [15 :const 3] [16 :let "r__gdf1308104035_1" [17 :any "no-axiom vs.core/rt-nth-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--nth--2"] [21 :var "r__gdf1308104035_1"]]]]]]]
+cost none :any 7
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

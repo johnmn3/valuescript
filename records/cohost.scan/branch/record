@@ -3,7 +3,7 @@ name cohost.scan/branch
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:5ae0daacc9d02c5a67c6f02f14cc4d2416571ce49a79304b562a606e50db6017 1467
 module meta meta.wasm sha256:4b54bcd60c3fbb7fbe4b262a922ad460c6a7b432ca16ac8fbc104951474dccf7 1127 kind=0
-module fn fn.wasm sha256:fd305bc4d7b51df3949389be94aed421b7142b9e65dca46ac86b092564c90cb5 20744 kind=1 arity=68
+module fn fn.wasm sha256:5df6fba7ba5f7b4e67fe45dfe67b781b9a9e627a8f32f7a3f481c11c6d1ade3a 20665 kind=1 arity=68
 leaf meta 0 "cohost.scan/branch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,5 +74,8 @@ inline cohost.scan/cut
 inline cohost.scan/rank-of
 inline cohost.scan/skip-ws
 inline cohost.scan/token-end
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.scan/branch" ["src" "cs" "i" "ranking"] [1 :let "splice?" [2 :any "no-axiom vs.core/num-equals"] [3 :let "end" [4 :call "cohost.scan/form-end" [5 :var "cs"] [6 :var "i"]] [7 :let "open" [8 :call "cohost.scan/skip-ws" [9 :var "cs"] [10 :op "+" ["box" "box"] [11 :var "i"] [12 :if [13 :var "splice?"] [14 :const 3] [15 :const 2]]]] [16 :let "best" [17 :loop [["k" [18 :call "cohost.scan/skip-ws" [19 :var "cs"] [20 :op "inc" ["box"] [21 :var "open"]]]] ["best'1" [22 :const nil]]] [23 :if [24 :let "or__0" [25 :any "no-axiom vs.core/num-ge"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom vs.core/num-equals"]]] [30 :var "best'1"] [31 :let "fe" [32 :call "cohost.scan/token-end" [33 :var "cs"] [34 :var "k"]] [35 :let "b" [36 :call "cohost.scan/skip-ws" [37 :var "cs"] [38 :var "fe"]] [39 :let "be" [40 :call "cohost.scan/form-end" [41 :var "cs"] [42 :var "b"]] [43 :let "r" [44 :call "cohost.scan/rank-of" [45 :var "ranking"] [46 :call "cohost.scan/cut" [47 :var "cs"] [48 :var "k"] [49 :var "fe"]]] [50 :recur [51 :call "cohost.scan/skip-ws" [52 :var "cs"] [53 :var "be"]] [54 :if [55 :let "and__0" [56 :var "r"] [57 :if [58 :var "and__0"] [59 :let "or__0'1" [60 :any "no-axiom nil?"] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :op "<" ["raw" "raw"] [65 :var "r"] [66 :any "no-axiom first"]]]] [67 :var "and__0"]]] [68 :any "vector-items"] [69 :var "best'1"]]]]]]]]] [70 :if [71 :var "best"] [72 :let "vec__0" [73 :var "best"] [74 :let "_" [75 :any "no-axiom clojure.core/nth"] [76 :let "k'1" [77 :any "no-axiom clojure.core/nth"] [78 :let "b'1" [79 :any "no-axiom clojure.core/nth"] [80 :let "be'1" [81 :any "no-axiom clojure.core/nth"] [82 :let "vec__0'1" [83 :if [84 :var "splice?"] [85 :any "vector-items"] [86 :any "vector-items"]] [87 :let "s" [88 :any "no-axiom clojure.core/nth"] [89 :let "e" [90 :any "no-axiom clojure.core/nth"] [91 :let "raw" [92 :call "cohost.scan/cut" [93 :var "cs"] [94 :var "s"] [95 :var "e"]] [96 :let "route" [97 :if [98 :any "no-axiom vs.core/num-equals"] [99 :any "no-axiom deref"] [100 :const nil]] [101 :if [102 :var "route"] [103 :any "vector-items"] [104 :let "vec__0'2" [105 :call "cohost.scan/resolve*" [106 :var "raw"] [107 :var "ranking"]] [108 :let "text" [109 :any "no-axiom clojure.core/nth"] [110 :let "spans" [111 :any "no-axiom clojure.core/nth"] [112 :any "vector-items"]]]]]]]]]]]]]]] [113 :any "vector-items"]]]]]]]
+cost none :any 2
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

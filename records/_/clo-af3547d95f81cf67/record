@@ -2,11 +2,11 @@ vs-record 1
 name clo-af3547d95f81cf67
 source src/java/util/Optional.vs
 span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
-module clo-af3547d95f81cf67 clo-af3547d95f81cf67.wasm sha256:e961d396f05a2b83f1df5388a81ee7c603c80671d5240c3daa3038aad8914724 741 kind=1 cid=clo-af3547d95f81cf67 capc=0 argc=2 arity=66
+module clo-af3547d95f81cf67 clo-af3547d95f81cf67.wasm sha256:e961d396f05a2b83f1df5388a81ee7c603c80671d5240c3daa3038aad8914724 741 kind=1 arity=66
 leaf clo-af3547d95f81cf67 0 "\x02:present"
 leaf clo-af3547d95f81cf67 1 "get"
 leaf clo-af3547d95f81cf67 2 "true?"
 leaf clo-af3547d95f81cf67 3 "fn?"
 leaf clo-af3547d95f81cf67 4 "vs.interop/invoke"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

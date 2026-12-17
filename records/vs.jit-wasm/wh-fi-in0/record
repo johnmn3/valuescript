@@ -2,6 +2,17 @@ vs-record 1
 name vs.jit-wasm/wh-fi-in0
 source src/vs/jit_wasm.vs
 span sha256:7c0342c9813fd6ca0ff18fed61e45ab9e155c4549d9176fe1e0a7f9335b2f649 21
-module fn fn.wasm sha256:e5abd7fffe5263de2a6ee15731e2478e12c844a9008ef762cf33c6b3b51b41e0 315 kind=1
+module fn fn.wasm sha256:79b13af18f5b90acef0913d2eaaffe94b54d3874d31f390f99b1380525f4b62e 337 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wh-fi-in0" [] [1 :const 6]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,8 +2,8 @@ vs-record 1
 name clo-f826f343659c5269
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-f826f343659c5269 clo-f826f343659c5269.wasm sha256:96eddc8c5a4da813e00b656d17f521a43d9c2fc46d587341a5bdea05f7f604f2 619 kind=1 cid=clo-f826f343659c5269 capc=1 argc=2 arity=67
+module clo-f826f343659c5269 clo-f826f343659c5269.wasm sha256:96eddc8c5a4da813e00b656d17f521a43d9c2fc46d587341a5bdea05f7f604f2 619 kind=1 arity=67
 leaf clo-f826f343659c5269 0 "clo-54714a9c646826ec"
 leaf clo-f826f343659c5269 1 "first"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

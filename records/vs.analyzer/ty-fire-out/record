@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/ty-fire-out
+source src/vs/analyzer.vs
+span sha256:e8b58bbcb1f5138d238157a790de9c36255ebd80979fbe655e5b59abf9d15496 567
+module fn fn.wasm sha256:bd29108bbec0fd1a4422abc2da04afb226d1801b0b02805642c782cd278bdad2 1876 kind=1
+module clo-d12fefc57dadcd04 clo-d12fefc57dadcd04.wasm sha256:1353b7bf506e9b5e8bb64556705a2c5cf97e2b36a9804f8714f2bcbb5f265dc5 568 kind=1 cid=clo-d12fefc57dadcd04 capc=2 argc=1
+leaf fn 0 "nth"
+leaf fn 1 "identity"
+leaf fn 2 ":Arith"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/ty-arith-out"
+leaf fn 5 ":Join"
+leaf fn 6 ":none"
+leaf fn 7 "vs.analyzer/ty-join-t"
+leaf fn 8 "clo-d12fefc57dadcd04"
+leaf fn 9 "vector?"
+leaf fn 10 ":or"
+leaf fn 11 "count"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.analyzer/ty-join-terms"
+leaf clo-d12fefc57dadcd04 0 "vs.analyzer/ty-pred-member-out"
+leaf clo-d12fefc57dadcd04 1 "vs.analyzer/ty-no-instance"
+inline vs.analyzer/ty-members
+inline vs.analyzer/ty-vmap
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-fire-out" ["p"] [1 :let "h" [2 :any "no-axiom nth"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.analyzer/ty-arith-out" [6 :any "no-axiom nth"] [7 :any "no-axiom nth"] [8 :any "no-axiom nth"]] [9 :if [10 :any "no-axiom ="] [11 :let "a" [12 :any "no-axiom nth"] [13 :let "b" [14 :any "no-axiom nth"] [15 :if [16 :any "no-axiom ="] [17 :var "b"] [18 :if [19 :any "no-axiom ="] [20 :var "a"] [21 :if [22 :any "no-axiom ="] [23 :var "a"] [24 :call "vs.analyzer/ty-join-t" [25 :var "a"] [26 :var "b"]]]]]]] [27 :call "vs.analyzer/ty-join-terms" [28 :call "vs.analyzer/ty-vmap" [29 :fn []] [30 :call "vs.analyzer/ty-members" [31 :any "no-axiom nth"]]]]]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

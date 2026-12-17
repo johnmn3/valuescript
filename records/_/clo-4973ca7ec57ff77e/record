@@ -2,7 +2,7 @@ vs-record 1
 name clo-4973ca7ec57ff77e
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:1a4009066819b69f07ef25e6db62f47389a91ccb24bccb7eb75ddfcff9336509 108
-module clo-4973ca7ec57ff77e clo-4973ca7ec57ff77e.wasm sha256:b413922c0ab53626861f757ee2774c753e5ab1dd0b3a539e132394c9bdfd80be 2457 kind=1 cid=clo-4973ca7ec57ff77e capc=2 argc=0 arity=66
+module clo-4973ca7ec57ff77e clo-4973ca7ec57ff77e.wasm sha256:b413922c0ab53626861f757ee2774c753e5ab1dd0b3a539e132394c9bdfd80be 2457 kind=1 arity=66
 leaf clo-4973ca7ec57ff77e 0 "Thread/sleep"
 leaf clo-4973ca7ec57ff77e 1 "fn?"
 leaf clo-4973ca7ec57ff77e 2 "map?"
@@ -33,4 +33,4 @@ leaf clo-4973ca7ec57ff77e 26 "class "
 leaf clo-4973ca7ec57ff77e 27 " cannot be cast to class java.util.concurrent.Callable"
 leaf clo-4973ca7ec57ff77e 28 "java.lang.ClassCastException"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

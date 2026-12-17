@@ -6,4 +6,4 @@ module clo-90cdd83b4af9ed28 clo-90cdd83b4af9ed28.wasm sha256:d1a8250a598662d9895
 leaf clo-90cdd83b4af9ed28 0 "flush"
 leaf clo-90cdd83b4af9ed28 1 "vs.interop/invoke"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

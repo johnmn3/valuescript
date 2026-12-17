@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u5-node-key-for-name
 source src/vs/jit_wasm.vs
 span sha256:9c8e655489b53b9031beab093a4ff3eee413e8c0ad3cc074d294e96f874f4761 845
-module fn fn.wasm sha256:64e9a3951feaa34a04a67c3af59620d55c067fc958266d88ddf61f014c3fed86 3239 kind=1
+module fn fn.wasm sha256:61935950c2fd8ebb4113e5d2871813f5abf0f6639033d2d0d87e1fd6b69273f6 3264 kind=1
 leaf fn 0 "IRLiteral"
 leaf fn 1 "values-equal"
 leaf fn 2 "IRLocal"
@@ -30,5 +30,10 @@ leaf fn 23 "IRJsAwait"
 leaf fn 24 "IRTry"
 leaf fn 25 "IRInterop"
 leaf fn 26 "IRNew"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-u5-node-key-for-name" ["s"] [1 :if [2 :any "no-axiom ="] [3 :const 1313622356] [4 :if [5 :any "no-axiom ="] [6 :const 1313623875] [7 :if [8 :any "no-axiom ="] [9 :const 1314085197] [10 :if [11 :any "no-axiom ="] [12 :const 1314280006] [13 :if [14 :any "no-axiom ="] [15 :const 1313755936] [16 :if [17 :any "no-axiom ="] [18 :const 1313030476] [19 :if [20 :any "no-axiom ="] [21 :const 1313424928] [22 :if [23 :any "no-axiom ="] [24 :const 1313099552] [25 :if [26 :any "no-axiom ="] [27 :const 1313685840] [28 :if [29 :any "no-axiom ="] [30 :const 1314276675] [31 :if [32 :any "no-axiom ="] [33 :const 1314080084] [34 :if [35 :any "no-axiom ="] [36 :const 1313952800] [37 :if [38 :any "no-axiom ="] [39 :const 1314079265] [40 :if [41 :any "no-axiom ="] [42 :const 1313030484] [43 :if [44 :any "no-axiom ="] [45 :const 1313493792] [46 :if [47 :any "no-axiom ="] [48 :const 1313097030] [49 :if [50 :any "no-axiom ="] [51 :const 1313230368] [52 :if [53 :any "no-axiom ="] [54 :const 1313621332] [55 :if [56 :any "no-axiom ="] [57 :const 1313624096] [58 :if [59 :any "no-axiom ="] [60 :const 1313621582] [61 :if [62 :any "no-axiom ="] [63 :const 1314014531] [64 :if [65 :any "no-axiom ="] [66 :const 1314146386] [67 :if [68 :any "no-axiom ="] [69 :const 1312905044] [70 :if [71 :any "no-axiom ="] [72 :const 1314148953] [73 :if [74 :any "no-axiom ="] [75 :const 1313427028] [76 :if [77 :any "no-axiom ="] [78 :const 1313752407] [79 :const 0]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

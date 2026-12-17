@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-guarded-node-i32-read
 source src/vs/wasm/backend.vs
 span sha256:08e47b4767cd248d83e39e324b5dfa15f3e11af993716187ae51912298443107 557
-module fn fn.wasm sha256:50793581d2d9f2e6bee7c71981bafb5979f46001f447be290b18d859d2fefffd 1696 kind=1
+module fn fn.wasm sha256:1eb1db0319688dfb2b896168519b3031240387acda5b02d1659a6ab951e9593b 1785 kind=1
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "\x01wasm\x00if"
 leaf fn 2 "\x02:-"
@@ -22,8 +22,13 @@ leaf fn 15 "vs.compiler-utils/dsl-list1"
 leaf fn 16 "greater-or-equal"
 leaf fn 17 "less-than"
 leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 19 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
+typed 0 any,any,any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" ["cx" "operand" "env" "field"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.wasm.backend/slab-guard-form" [7 :var "off"] [8 :const 0] [9 :call "vs.compiler-utils/dsl-list6" [10 :any "op quote"] [11 :const :other] [12 :const :other] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.wasm.backend/ld32" [16 :var "off"] [17 :const 0]] [18 :const -791621423]] [19 :call "vs.wasm.backend/ld32" [20 :call "vs.wasm.backend/ld32" [21 :var "off"] [22 :const 16]] [23 :var "field"]] [24 :call "vs.wasm.backend/ld32" [25 :var "off"] [26 :var "field"]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

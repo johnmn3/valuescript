@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/coalesc-alloc-growing!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:bbf851a2e352ff16cc10f1e293d8747fde5782f26382f45a3a40b069d7bf39c6 2675
 module meta meta.wasm sha256:c6089be498a1504a18b85ac9c61fe70bf236580473445e54fa4690f283f43a94 1331 kind=0
-module fn fn.wasm sha256:2603d40553b466719b4f6baddfaa72b1feaa33b405079dfb78618116468e6d00 10191 kind=1 arity=66
+module fn fn.wasm sha256:ffec1bc992005c725bf0463fc78c5deedbfba5c072a0fd91abd4c37fa2a5b18f 9891 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/coalesc-alloc-growing!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,26 +58,28 @@ leaf fn 28 "vs.core/num-mul"
 leaf fn 29 "eve.deftype-proto.coalesc/DESC_DATA_OFFSET"
 leaf fn 30 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
 leaf fn 31 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
-leaf fn 32 "vs.core/num-inc"
-leaf fn 33 "eve.deftype-proto.coalesc/coalesc-alloc!"
-leaf fn 34 "eve.deftype-proto.alloc/grow-coalesc-once!"
-leaf fn 35 "\x02:mem-budget"
-leaf fn 36 "vs.core/num-long"
-leaf fn 37 "eve.deftype-proto.alloc/ctx-domain-bytes"
-leaf fn 38 "vs.core/num-le"
-leaf fn 39 "coalesc-alloc!: domain :mem-budget of "
-leaf fn 40 " bytes reached (domain holds "
-leaf fn 41 " bytes)"
-leaf fn 42 "str"
-leaf fn 43 "\x02:size"
-leaf fn 44 "vs.core/rt-kvmap-own"
-leaf fn 45 "ex-info"
-leaf fn 46 "coalesc-alloc!: out of memory after growth"
-leaf fn 47 "throw-error"
-leaf fn 48 "JvmSlabCtx: no .slab6 region for overflow alloc"
-leaf fn 49 "\x02:size-bytes"
+leaf fn 32 "eve.deftype-proto.coalesc/coalesc-alloc!"
+leaf fn 33 "eve.deftype-proto.alloc/grow-coalesc-once!"
+leaf fn 34 "\x02:mem-budget"
+leaf fn 35 "vs.core/num-long"
+leaf fn 36 "eve.deftype-proto.alloc/ctx-domain-bytes"
+leaf fn 37 "vs.core/num-le"
+leaf fn 38 "coalesc-alloc!: domain :mem-budget of "
+leaf fn 39 " bytes reached (domain holds "
+leaf fn 40 " bytes)"
+leaf fn 41 "str"
+leaf fn 42 "\x02:size"
+leaf fn 43 "vs.core/rt-kvmap-own"
+leaf fn 44 "ex-info"
+leaf fn 45 "coalesc-alloc!: out of memory after growth"
+leaf fn 46 "throw-error"
+leaf fn 47 "JvmSlabCtx: no .slab6 region for overflow alloc"
+leaf fn 48 "\x02:size-bytes"
 inline eve.deftype-proto.alloc/budget-allows?
 inline eve.deftype-proto.alloc/encode-slab-offset
 inline eve.deftype-proto.coalesc/descriptors-exhausted?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/coalesc-alloc-growing!" ["ctx" "size-bytes"] [1 :let "regions" [2 :any "no-axiom vs.core/rt-field"] [3 :if [4 :any "no-axiom clojure.core/aget"] [5 :let "or__0" [6 :let "when_let__0" [7 :call "eve.deftype-proto.coalesc/try-coalesc-alloc!" [8 :any "no-axiom clojure.core/aget"] [9 :var "size-bytes"]] [10 :if [11 :var "when_let__0"] [12 :let "byte-off" [13 :var "when_let__0"] [14 :call "eve.deftype-proto.alloc/encode-slab-offset" [15 :any "op var"] [16 :var "byte-off"]]] [17 :const nil]]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :loop [["attempts" [22 :const 0]]] [23 :if [24 :call "eve.deftype-proto.coalesc/descriptors-exhausted?" [25 :any "no-axiom clojure.core/aget"]] [26 :call "eve.deftype-proto.coalesc/coalesc-alloc!" [27 :any "no-axiom clojure.core/aget"] [28 :var "size-bytes"]] [29 :let "grew?" [30 :call "eve.deftype-proto.alloc/grow-coalesc-once!" [31 :var "ctx"]] [32 :let "if_let__0" [33 :call "eve.deftype-proto.coalesc/try-coalesc-alloc!" [34 :any "no-axiom clojure.core/aget"] [35 :var "size-bytes"]] [36 :if [37 :var "if_let__0"] [38 :let "byte-off'1" [39 :var "if_let__0"] [40 :call "eve.deftype-proto.alloc/encode-slab-offset" [41 :any "op var"] [42 :var "byte-off'1"]]] [43 :if [44 :let "and__0" [45 :var "grew?"] [46 :if [47 :var "and__0"] [48 :op "<" ["raw" "raw"] [49 :var "attempts"] [50 :const 20]] [51 :var "and__0"]]] [52 :recur [53 :op "inc" ["raw"] [54 :var "attempts"]]] [55 :let "budget" [56 :any "no-axiom vs.core/num-long"] [57 :any "op throw"]]]]]]]]]] [58 :any "op throw"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

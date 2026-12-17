@@ -2,7 +2,7 @@ vs-record 1
 name clo-598e8d39044e3cef
 source src/java/util/regex/Pattern.vs
 span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
-module clo-598e8d39044e3cef clo-598e8d39044e3cef.wasm sha256:314659870cb5535b60ce5c6a69209d89339530083ff9c30644275ff5a07ad019 2938 kind=1 cid=clo-598e8d39044e3cef capc=1 argc=1 arity=66
+module clo-598e8d39044e3cef clo-598e8d39044e3cef.wasm sha256:314659870cb5535b60ce5c6a69209d89339530083ff9c30644275ff5a07ad019 2938 kind=1 arity=66
 leaf clo-598e8d39044e3cef 0 "transient"
 leaf clo-598e8d39044e3cef 1 "vs.core/rt-indexed?"
 leaf clo-598e8d39044e3cef 2 "count"
@@ -22,4 +22,4 @@ leaf clo-598e8d39044e3cef 15 "first"
 leaf clo-598e8d39044e3cef 16 "next"
 leaf clo-598e8d39044e3cef 17 "persistent!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

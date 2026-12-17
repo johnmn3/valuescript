@@ -2,9 +2,12 @@ vs-record 1
 name clojure.math/multiply-exact
 source src/clojure/math.vs
 span sha256:d6895eea43eacf990f783d7391b080f2f65eb890a0c3ce26b9aca144da076afc 49
-module fn fn.wasm sha256:a132d4cada752e0dac8aa26a57d135f0f4957aa4e96a6c3828a31c73720eab39 538 kind=1 arity=66
+module fn fn.wasm sha256:41b6c76e739e7c1fd93c89cfd10e4e7c33cbb2b2c62fecb6036320bf880b5864 554 kind=1 arity=66
 leaf fn 0 "multiplyExact"
 leaf fn 1 "java.lang.StrictMath/-longs!"
 leaf fn 2 "vs.core/num-mulx"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "clojure.math/multiply-exact" ["x" "y"] [1 :call "java.lang.Math/multiplyExact" [2 :var "x"] [3 :var "y"]]]
+cost none :callee 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

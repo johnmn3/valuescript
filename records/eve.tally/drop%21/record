@@ -3,7 +3,7 @@ name eve.tally/drop!
 source vendor/eve/src/eve/tally.cljc
 span sha256:b25d0bc73be61f46f5f0809881d98c39210f667505468535f901afda75a8442b 246
 module meta meta.wasm sha256:291fa406a67e7ac96679719e79e0466cad9cc3a0974b031a881d18f90b0243fc 917 kind=0
-module fn fn.wasm sha256:fd95b58bdb01d315cfc5a3a4c2b1b16616bbbcb660b3cbf60fcbb48923d4564d 1846 kind=1 arity=68
+module fn fn.wasm sha256:cb744392a092e31939c60b6992bc4fa0a71f123c30b78655199b5f8faa5081d1 1840 kind=1 arity=68
 leaf meta 0 "eve.tally/drop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,13 @@ leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "eve.tally/drop-one!"
-leaf fn 8 "vs.core/num-long"
+leaf fn 4 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "eve.tally/drop-one!"
+leaf fn 7 "vs.core/num-long"
 inline eve.tally/live?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/drop!" ["sio" "off" "kind" "park!"] [1 :if [2 :call "eve.tally/live?" [3 :var "off"]] [4 :call "eve.tally/drop-one!" [5 :var "sio"] [6 :var "off"] [7 :var "kind"] [8 :var "park!"]] [9 :const nil]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

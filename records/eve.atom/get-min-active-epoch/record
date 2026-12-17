@@ -3,7 +3,7 @@ name eve.atom/get-min-active-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
 module meta meta.wasm sha256:4ca04b6df028ab62d3e09e5060544944a262b57f694093fb4a30332c25d09c50 752 kind=0
-module fn fn.wasm sha256:283dd3476f3ff3a2cd4bc614cf4a2b5626d4e54560c9b3cc6f38ec7082b7f270 2768 kind=1 arity=65
+module fn fn.wasm sha256:ca8bdeba69be89b22e756a529b672bacfb9bda16a7d73483ee4a0f37ae994802 2617 kind=1 arity=65
 leaf meta 0 "eve.atom/get-min-active-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,8 +43,10 @@ leaf fn 21 "System/currentTimeMillis"
 leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 24 "vs.core/num-gt"
-leaf fn 25 "vs.core/num-inc"
-leaf fn 26 "vs.core/num-min"
+leaf fn 25 "vs.core/num-min"
 inline eve.atom/mmap-min-safe-epoch
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/get-min-active-epoch" ["env"] [1 :call "eve.atom/mmap-min-safe-epoch" [2 :let "r__gdf1363835541_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1363835541_0"]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

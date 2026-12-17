@@ -3,7 +3,7 @@ name cohost.shim/-toCharArray
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:623eaa2fcdb1ad2fe4d0bac759aed9cea2fd8255100337f4c91ea208e9798780 52
 module meta meta.wasm sha256:acf1ee0afc619f5c37a30b50fd5c60bda4a0157f4e428d72f500c0f1dd7c0507 492 kind=0
-module fn fn.wasm sha256:7d4a6dc524cd867d0953a0d64d075bfe58fda339bc94f3b8498bcb80f7e44bf8 869 kind=1 arity=65
+module fn fn.wasm sha256:70999700803d739f34613c11b249a22960e602060d1181a3fc2fe05469852550 1990 kind=1 arity=65
 leaf meta 0 "cohost.shim/-toCharArray"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -12,8 +12,26 @@ leaf fn 1 ""
 leaf fn 2 "cohost.adapter/ex*"
 leaf fn 3 "throw-error"
 leaf fn 4 "vec"
-leaf fn 5 "cohost.adapter/host-array"
+leaf fn 5 "cohost.adapter/installed"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:to-array"
+leaf fn 9 "\x02:cohost.adapter/absent"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--3"
+leaf fn 12 "identical?"
+leaf fn 13 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "contains?"
+leaf fn 17 "cohost: adapter provides no "
+leaf fn 18 "vs.core/rt-str2-door"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "\x02:capability"
 inline cohost.shim/nn
 inline cohost.shim/to-array*
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-toCharArray" ["s"] [1 :call "cohost.shim/to-array*" [2 :any "no-axiom vec"]]]
+cost none :any 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

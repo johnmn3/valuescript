@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-emit-vector
 source src/vs/jit_wasm.vs
 span sha256:c38908c71a097aedfe5aed491a6b5d78ead1f011145e99fd11818f045c34673a 632
-module fn fn.wasm sha256:2de0044fd6ea1a1844d2487db5130b42d420ea827ed20722654404912a85a1eb 2129 kind=1
+module fn fn.wasm sha256:5b9cd1c3f519faff67c5a136b4018c6b3ff03021e607fe1db51de97fbaa3cdc9 2160 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -25,5 +25,10 @@ inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wuni-emit-vector" ["mb" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"]] [4 :let "noff" [5 :if [6 :any "no-axiom >"] [7 :call "vs.jit-wasm/w5-vlit-off"] [8 :const -1]] [9 :if [10 :any "no-axiom >="] [11 :call "vs.jit-wasm/w5-emit-vlit" [12 :var "mb"] [13 :var "node"] [14 :var "env"] [15 :var "vn"] [16 :var "noff"] [17 :call "vs.jit-wasm/w5-vlit-ufi" [18 :var "vn"]]] [19 :any "op do"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-lin-user
 source src/vs/analyzer.vs
-span sha256:c7269646a5d2813422625032784bbc17a93dcb816749f6182026a63ce98b0864 2342
-module fn fn.wasm sha256:b5b20b9928ec45a339c833ab31346370d00c97bbcfafed725665add33672258c 9515 kind=1
+span sha256:ef1d63622ca9beb96b5ffb73dbb0a8b4dd9659b0487289b8dc5687826f2885ba 2690
+module fn fn.wasm sha256:cede7707194564dbf96ab5194c7388dd13891723e1299941b2d2acd64e36fc21 10849 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/zh-user-depth"
@@ -34,19 +34,21 @@ leaf fn 27 "vs.analyzer/f6-row-defn-parts"
 leaf fn 28 "vs.analyzer/zh-param-at"
 leaf fn 29 "__zhr"
 leaf fn 30 "vs.analyzer/zh-helpers"
-leaf fn 31 "vs.analyzer/reader-accum-new"
-leaf fn 32 "vs.analyzer/make-vector"
-leaf fn 33 "vs.macros/add-binding-locals"
-leaf fn 34 "vs.analyzer/zh-lin"
-leaf fn 35 "vs.reader-host/sym"
-leaf fn 36 "vs.analyzer/zh-push-var!"
-leaf fn 37 "defn"
-leaf fn 38 "vs.analyzer/accumulator-4"
-leaf fn 39 "vs.analyzer/make-list"
-leaf fn 40 "vs.analyzer/reader-accum-push"
-leaf fn 41 "vs.analyzer/agg-note-def!"
-leaf fn 42 "vs.analyzer/f1-note-def!"
-leaf fn 43 "vs.analyzer/accumulator-1"
+leaf fn 31 "vs.analyzer/zh-upd"
+leaf fn 32 "vs.analyzer/reader-accum-new"
+leaf fn 33 "vs.analyzer/make-vector"
+leaf fn 34 "vs.macros/add-binding-locals"
+leaf fn 35 "vs.analyzer/zh-lin"
+leaf fn 36 "vs.reader-host/sym"
+leaf fn 37 "vs.analyzer/zh-push-var!"
+leaf fn 38 "vs.analyzer/zh-upd-helpers"
+leaf fn 39 "vs.analyzer/reader-accum-push"
+leaf fn 40 "defn"
+leaf fn 41 "vs.analyzer/accumulator-4"
+leaf fn 42 "vs.analyzer/make-list"
+leaf fn 43 "vs.analyzer/agg-note-def!"
+leaf fn 44 "vs.analyzer/f1-note-def!"
+leaf fn 45 "vs.analyzer/accumulator-1"
 inline vs.analyzer/eo-reuse-at?
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-locals0
@@ -57,5 +59,11 @@ inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-push-helper!
+inline vs.analyzer/zh-push-upd-helper!
+inline vs.analyzer/zh-upd!
+inline vs.analyzer/zh-upd-helper?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-lin-user" ["x" "a" "locals" "ns"] [1 :let "g" [2 :any "no-axiom form-nth"] [3 :let "n" [4 :any "no-axiom -"] [5 :if [6 :if [7 :any "no-axiom reader-symbol?"] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom <"] [11 :const :other]] [12 :const :other]] [13 :let "nm" [14 :any "no-axiom reader-symbol-name"] [15 :let "q" [16 :any "no-axiom str"] [17 :let "i" [18 :loop [["k" [19 :const 1]]] [20 :if [21 :any "no-axiom <"] [22 :const -1] [23 :if [24 :call "vs.analyzer/zh-is?" [25 :any "no-axiom form-nth"] [26 :var "a"]] [27 :any "no-axiom -"] [28 :recur [29 :any "no-axiom +"]]]]] [30 :let "ok" [31 :if [32 :any "no-axiom <"] [33 :const :other] [34 :if [35 :call "vs.analyzer/f1-local?" [36 :var "locals"] [37 :var "nm"]] [38 :const :other] [39 :if [40 :call "vs.analyzer-scope/nsc-defs-has?" [41 :var "ns"] [42 :any "no-axiom str"]] [43 :const :other] [44 :if [45 :loop [["k'1" [46 :const 1]]] [47 :if [48 :any "no-axiom <"] [49 :const :other] [50 :if [51 :any "no-axiom ="] [52 :recur [53 :any "no-axiom +"]] [54 :if [55 :call "vs.analyzer/zh-read-ok?" [56 :any "no-axiom form-nth"] [57 :var "a"] [58 :var "locals"] [59 :var "ns"]] [60 :recur [61 :any "no-axiom +"]] [62 :const :other]]]]] [63 :call "vs.analyzer/eo-reuse-at?" [64 :var "q"] [65 :var "n"] [66 :var "i"]] [67 :const :other]]]]] [68 :let "d" [69 :any "no-axiom deref"] [70 :let "e" [71 :if [72 :if [73 :var "ok"] [74 :any "no-axiom not"] [75 :const :other]] [76 :call "vs.analyzer/f6-direct-def-ent" [77 :var "d"] [78 :var "q"]] [79 :const nil]] [80 :let "parts" [81 :if [82 :any "no-axiom nil?"] [83 :const nil] [84 :if [85 :let "or__0" [86 :call "vs.analyzer/f6-direct-flag?" [87 :any "no-axiom form-nth"] [88 :const :other]] [89 :if [90 :var "or__0"] [91 :var "or__0"] [92 :let "or__1" [93 :call "vs.analyzer/f6-direct-flag?" [94 :any "no-axiom form-nth"] [95 :const :other]] [96 :if [97 :var "or__1"] [98 :var "or__1"] [99 :call "vs.analyzer/f6-direct-flag?" [100 :any "no-axiom form-nth"] [101 :const :other]]]]]] [102 :const nil] [103 :call "vs.analyzer/f6-row-defn-parts" [104 :any "no-axiom form-nth"]]]] [105 :let "ps" [106 :if [107 :any "no-axiom nil?"] [108 :const nil] [109 :any "no-axiom form-nth"]] [110 :let "pa" [111 :if [112 :any "no-axiom nil?"] [113 :const nil] [114 :call "vs.analyzer/zh-param-at" [115 :var "ps"] [116 :var "n"] [117 :var "i"]]] [118 :let "hn" [119 :any "no-axiom str"] [120 :let "had" [121 :if [122 :any "no-axiom nil?"] [123 :const :other] [124 :call "vs.analyzer/zh-helper-has?" [125 :var "hn"]]] [126 :let "c0" [127 :any "no-axiom deref"] [128 :let "body" [129 :if [130 :any "no-axiom nil?"] [131 :const nil] [132 :if [133 :var "had"] [134 :const nil] [135 :any "op do"]]] [136 :if [137 :if [138 :var "had"] [139 :const :other] [140 :any "no-axiom not"]] [141 :let "hs" [142 :call "vs.reader-host/sym" [143 :var "hn"] [144 :const nil]] [145 :any "op do"]] [146 :const nil]]]]]]]]]]]]]]] [147 :const nil]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.flat-io/buf-f64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:34fd7b3b3319bdda638e8978e5554bd2459522ab69efc4c976751b2a82b686a4 58
 module meta meta.wasm sha256:9247226145759b3fe2b624e4275035d355a849e0d822bba7289d3125b6e6940d 743 kind=0
-module fn fn.wasm sha256:e309fa5d487fc624591b9a15d79ce6a0a11b3aa2216702b403df3b8b5b9e756c 1388 kind=1 arity=66
+module fn fn.wasm sha256:f11a713b6571072a1315d640065e6290a4b4d7efcb014743ff9f08f3340e2557 1396 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,8 @@ leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/rt-lng-bits"
 inline eve.encoding/double->long-bits
 inline eve.flat-io/buf-i64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/buf-f64" ["w" "v"] [1 :call "eve.flat-io/buf-i64" [2 :var "w"] [3 :call "eve.encoding/double->long-bits" [4 :var "v"]]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-read
 source src/vs/jit_wasm.vs
 span sha256:4ba3383dd8d8f7a92ed1aaf8b9095d4f41408f727e3fa2e49c16d14e3b0accd8 539
-module fn fn.wasm sha256:ea5633436f85d59a6a356f243f0480e6deca3c2ad0a56765cb19a886e90bfe38 1071 kind=1
+module fn fn.wasm sha256:ce57aee35d86f4fe2fac4a7d1b0da08f8aded8ef9626db0f88118473267a0016 1157 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit.wasm-builder/local-get"
 leaf fn 2 "vs.jit.wasm-builder/i32-load"
@@ -15,5 +15,11 @@ leaf fn 8 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 9 "vs.jit.wasm-builder/i32-add"
 leaf fn 10 "vs.jit-wasm/wu-fi-d1"
 leaf fn 11 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 12 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
+typed 0 any,any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-field-read" ["mb" "t" "ak"] [1 :let "off" [2 :any "no-axiom bit-shift-right"] [3 :if [4 :any "no-axiom ="] [5 :any "op do"] [6 :let "noff" [7 :call "vs.jit-wasm/wasm-intern-str" [8 :const :other]] [9 :if [10 :any "no-axiom <"] [11 :call "vs.jit-wasm/emit-gap"] [12 :any "op do"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

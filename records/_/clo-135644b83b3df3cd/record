@@ -2,8 +2,8 @@ vs-record 1
 name clo-135644b83b3df3cd
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
-module clo-135644b83b3df3cd clo-135644b83b3df3cd.wasm sha256:5e4f5df2a6be9ae11d6d9b0b4879aa28effa25f0ac1c169ad283c0eef90b2c7c 785 kind=1 cid=clo-135644b83b3df3cd capc=1 argc=3 arity=68
+module clo-135644b83b3df3cd clo-135644b83b3df3cd.wasm sha256:1e78d056d9c4cc1af00e1709b73fa31e2c4bf1afa2339a6f26c6f271578f87f8 706 kind=1 cid=clo-135644b83b3df3cd capc=1 argc=3 arity=68
 leaf clo-135644b83b3df3cd 0 "clo-a909d84432d83487"
 leaf clo-135644b83b3df3cd 1 "cohost.core/every?"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

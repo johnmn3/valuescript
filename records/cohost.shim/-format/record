@@ -46,5 +46,8 @@ inline cohost.shim/gregcal?
 inline cohost.shim/miss!
 inline cohost.shim/sdfval?
 inline cohost.shim/timestampval?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-format" ["x" "v"] [1 :if [2 :any "no-axiom not"] [3 :call "cohost.shim/miss!" [4 :any "vector-items"]] [5 :if [6 :call "cohost.shim/dateval?" [7 :var "v"]] [8 :call "cohost.shim/sdf-format" [9 :var "x"] [10 :let "r__gdf477382774_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf477382774_0"]]]] [16 :if [17 :call "cohost.shim/timestampval?" [18 :var "v"]] [19 :call "cohost.shim/sdf-format" [20 :var "x"] [21 :let "c__gdf477382774_1" [22 :any "no-axiom deref"] [23 :let "r__gdf477382774_1" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf477382774_1"]]]]] [29 :if [30 :call "cohost.shim/gregcal?" [31 :var "v"]] [32 :call "cohost.shim/sdf-format" [33 :var "x"] [34 :call "cohost.shim/cal-millis" [35 :var "v"]]] [36 :call "cohost.shim/miss!" [37 :any "vector-items"]]]]]]]
+cost none :any 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

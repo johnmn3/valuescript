@@ -2,10 +2,13 @@ vs-record 1
 name java.util.Date/-local-millis
 source src/java/util/Date.vs
 span sha256:a1636393e5b97ad844edbc8068659cb6b4871ecc70557a63a7f94cd06b654b11 403
-module fn fn.wasm sha256:4b82bdabe42c2a93ce96154596b14cdc167ce6fe4bf9f0eb77fa4dcb17a149ae 2772 kind=1 arity=70
+module fn fn.wasm sha256:3c75942382c74417d516be485dbb66ce6729f26854bfe83b935d483cc702e24a 2665 kind=1 arity=70
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"
 leaf fn 2 "number-negative?"
 leaf fn 3 "mod"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Date/-local-millis" ["y" "m" "d" "h" "mi" "s"] [1 :let "yy" [2 :any "no-axiom +"] [3 :let "mm" [4 :any "no-axiom mod"] [5 :let "local" [6 :any "no-axiom +"] [7 :var "local"]]]]]
+cost none :any 2
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/find-type
 source src/vs/toolchain/meter.vs
 span sha256:5e619d0e5c584d2be2aba1291a472191931c51a38081688e009174d758158bfc 602
-module fn fn.wasm sha256:8b760a89339c5c61d5a5813c9cf0a3c841f1b6eea341a3a83365b00c7fbdbc32 2327 kind=1
+module fn fn.wasm sha256:08f09f7e67e8cec8366807870787cbf1feea4fb2565d4e4f94c050bc9f470545 2410 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "values-not-equal"
@@ -20,7 +20,13 @@ leaf fn 13 "vs.toolchain.meter/valtypes-end"
 leaf fn 14 "less-than"
 leaf fn 15 "values-equal"
 leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/rt-lng-bits"
 inline vs.toolchain.meter/refuse
 inline vs.toolchain.meter/uleb
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add :long t2 :long] [:Arith :add :long t3 t4] [:Arith :add t10 t6 t12] [:Arith :add t10 t9 t3] [:Arith :add t5 t6 t7] [:Arith :add t5 t9 t1] [:Arith :add t8 t6 t11] [:Arith :add t8 t9 t2] [:Arith :mul t13 :long t9] [:Arith :mul t14 :long t6] [:Arith :sub t13 :long t14] [:Join :long t11 t8] [:Join :long t12 t10] [:Join :long t4 :long] [:Join :long t7 t5] [:Seqable t0 t13]] [:fn [[t0 :long] [:tuple :long t1]]]]
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/find-type" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["found" [10 :const -1]]] [11 :if [12 :any "no-axiom <"] [13 :any "op do"] [14 :any "vector-items"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

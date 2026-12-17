@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-cs-ren
+source src/vs/analyzer.vs
+span sha256:70f8b66e8802b456367ac0036d7c68fe8b79c7e9a355b26d2614bccd8d1917da 203
+module fn fn.wasm sha256:c4ee275948c6b37117b447ddcd4eae9c13f571c4ca333421d241dd7e10309d83 1018 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "get"
+leaf fn 3 "vs.analyzer/ty-ctr"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "reset!"
+leaf fn 7 "t"
+leaf fn 8 "str"
+leaf fn 9 "assoc"
+inline vs.analyzer/ty-fresh
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cs-ren" ["m" "vs"] [1 :loop [["i" [2 :const 0]] ["a" [3 :var "m"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom assoc"] [11 :var "a"]]] [12 :var "a"]]]]
+cost none :any 5
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

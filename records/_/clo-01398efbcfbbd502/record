@@ -2,7 +2,7 @@ vs-record 1
 name clo-01398efbcfbbd502
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0834c05973a0fd61b866b892617b3bc8aefe963edd6a915bac9dfaf750f633fb 1223
-module clo-01398efbcfbbd502 clo-01398efbcfbbd502.wasm sha256:c8ab9641150a346839809b87f0d3e329f735a523eb55c8163460f35fb509b50a 766 kind=1 cid=clo-01398efbcfbbd502 capc=0 argc=4 arity=68
+module clo-01398efbcfbbd502 clo-01398efbcfbbd502.wasm sha256:d273295942d953d688ae532fa71c9282c5f7dffa64fa8883e6f975d932196498 687 kind=1 cid=clo-01398efbcfbbd502 capc=0 argc=4 arity=68
 leaf clo-01398efbcfbbd502 0 "\x01do"
 leaf clo-01398efbcfbbd502 1 "\x01monitor-enter"
 leaf clo-01398efbcfbbd502 2 "list"
@@ -11,4 +11,4 @@ leaf clo-01398efbcfbbd502 4 "cons"
 leaf clo-01398efbcfbbd502 5 "\x01finally"
 leaf clo-01398efbcfbbd502 6 "\x01monitor-exit"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

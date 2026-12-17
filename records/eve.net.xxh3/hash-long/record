@@ -3,7 +3,7 @@ name eve.net.xxh3/hash-long
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:8f2020cd01f0412ef2c36cf629a3977d99e401db270339ecd471b04000c49021 666
 module meta meta.wasm sha256:ee23efce610693aade73ece1758f71dbe4dd8ecd148b422d7d86d78e921b16c6 809 kind=0
-module fn fn.wasm sha256:4e71db10d6c8fe3118be5e795ed8621f0b3c234bb498aa27ffb7006fe45ed54c 1465 kind=1 arity=66
+module fn fn.wasm sha256:150b2ccaa76ef19054c3cccaa89b2d1c3ae26c01b37a74e2fac6a829b1ab4fff 1473 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/hash-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,5 +48,8 @@ leaf fn 23 "nth"
 leaf fn 24 "vs.core/rt-vec-lit"
 inline eve.net.u64/from-int
 inline eve.net.u64/not*
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/hash-long" ["bs" "n"] [1 :let "blocks" [2 :op "quot" ["raw" "raw"] [3 :op "dec" ["raw"] [4 :var "n"]] [5 :const 1024]] [6 :let "acc" [7 :any "no-axiom reduce"] [8 :let "stripes" [9 :op "quot" ["raw" "raw"] [10 :op "-" ["raw" "raw"] [11 :op "dec" ["raw"] [12 :var "n"]] [13 :op "*" ["raw" "raw"] [14 :var "blocks"] [15 :const 1024]]] [16 :const 64]] [17 :let "acc'1" [18 :any "no-axiom reduce"] [19 :let "acc'2" [20 :call "eve.net.xxh3/accumulate-512" [21 :var "acc'1"] [22 :var "bs"] [23 :op "-" ["box" "box"] [24 :var "n"] [25 :const 64]] [26 :const 121]] [27 :let "lo" [28 :call "eve.net.xxh3/merge-accs" [29 :var "acc'2"] [30 :const 11] [31 :call "eve.net.u64/mul" [32 :call "eve.net.u64/from-int" [33 :var "n"]] [34 :any "op var"]]] [35 :let "hi" [36 :call "eve.net.xxh3/merge-accs" [37 :var "acc'2"] [38 :const 117] [39 :call "eve.net.u64/not*" [40 :call "eve.net.u64/mul" [41 :call "eve.net.u64/from-int" [42 :var "n"]] [43 :any "op var"]]]] [44 :any "vector-items"]]]]]]]]]
+cost none :any 7
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

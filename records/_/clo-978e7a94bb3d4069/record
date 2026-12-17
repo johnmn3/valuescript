@@ -2,11 +2,15 @@ vs-record 1
 name clo-978e7a94bb3d4069
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:be6ced1baca21ff086a7d3b63e346da60ac01a1a402e6d55957cf2bbf97adaec 152
-module clo-978e7a94bb3d4069 clo-978e7a94bb3d4069.wasm sha256:19618c5f6e363ba4abeeea5ae95c9831f399ff73027b990c01f13ea6c77b9b14 725 kind=1 cid=clo-978e7a94bb3d4069 capc=1 argc=1 arity=66
-leaf clo-978e7a94bb3d4069 0 "cohost.adapter/mlist?"
-leaf clo-978e7a94bb3d4069 1 "\x02:state"
-leaf clo-978e7a94bb3d4069 2 "vs.core/rt-get-door"
-leaf clo-978e7a94bb3d4069 3 "vs.core/prog--get--2"
-leaf clo-978e7a94bb3d4069 4 "deref"
+module clo-978e7a94bb3d4069 clo-978e7a94bb3d4069.wasm sha256:49d9fdd670a7b8b68353af4bd52e7c5265b7e871bb5d4c16937a933c4e8baecc 853 kind=1 cid=clo-978e7a94bb3d4069 capc=1 argc=1 arity=66
+leaf clo-978e7a94bb3d4069 0 "vs.core/prog-h-vs-type"
+leaf clo-978e7a94bb3d4069 1 "cohost.adapter/MList"
+leaf clo-978e7a94bb3d4069 2 "lookup-value"
+leaf clo-978e7a94bb3d4069 3 "vs.core/prog-h-type-key"
+leaf clo-978e7a94bb3d4069 4 "vs.core/num-equals"
+leaf clo-978e7a94bb3d4069 5 "\x02:state"
+leaf clo-978e7a94bb3d4069 6 "vs.core/rt-get-door"
+leaf clo-978e7a94bb3d4069 7 "vs.core/prog--get--2"
+leaf clo-978e7a94bb3d4069 8 "deref"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

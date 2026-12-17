@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-cs-take
+source src/vs/analyzer.vs
+span sha256:3595cde2871a64ac6b097440e5459ac1038b98d4f91747b33f6a95a21664998e 442
+module fn fn.wasm sha256:76a6ced97238f176d857800ab692566aace6a0e31174cb2edd9ee57c11f78725 926 kind=1
+leaf fn 0 "vs.analyzer/ty-cs-force"
+leaf fn 1 "vs.analyzer/ty-exact-mode"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "values-equal"
+leaf fn 5 "VS_TYPES_EXACT"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/ty-cs-inst"
+leaf fn 10 "\x02:ty"
+leaf fn 11 "get"
+leaf fn 12 "\x02:preds"
+leaf fn 13 "\x02:slots"
+inline vs.analyzer/ty-exact?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cs-take" ["cs"] [1 :let "c" [2 :call "vs.analyzer/ty-cs-force" [3 :var "cs"]] [4 :if [5 :call "vs.analyzer/ty-exact?"] [6 :call "vs.analyzer/ty-cs-inst" [7 :var "c"]] [8 :any "vector-items"]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

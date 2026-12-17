@@ -5,5 +5,9 @@ span sha256:57634bb142547a9ebef8768e92fdf7605d2da19d8e48de97514134e4120fd9eb 190
 module fn fn.wasm sha256:4fcdf6ed5652f03616bd2b6cc9a957146e9a0a9caec7841fa79d7ff6896a5b30 620 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Seqable t0 t2]] [:fn [[t0 t1 [:fn [[t2 t1] t3]]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-numtype/args-all-pred?" ["args" "env" "pred"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "op call"] [9 :recur [10 :any "no-axiom +"]] [11 :const :other]] [12 :const :other]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

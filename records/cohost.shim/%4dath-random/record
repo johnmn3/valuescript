@@ -2,14 +2,17 @@ vs-record 1
 name cohost.shim/Math-random
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b3cc6f332ce08105475f784beff7ba359661922a5aea4ff79fd1b966d3efef03 29
-module value value.wasm sha256:31f846bf8c5b6ac8c4d48cf7cbbfd6e565d70e7248712dc8180a89c89e384925 508 kind=2
+module value value.wasm sha256:9fae95f5bbd6e6eed77400971ce53bb4528fe639a272a34d10d96e81b1d0968b 509 kind=2
 module meta meta.wasm sha256:fb7aa53eccdcf636fabf82989a565c6ac4ddd7bb96dda68220aff7d5298572cb 488 kind=0
 leaf value 0 "cohost.shim/Math-random"
 leaf value 1 "cohost.adapter/random"
-leaf value 2 "lookup-value"
+leaf value 2 "make-fn-value"
 leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-random"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/Math-random" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

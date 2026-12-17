@@ -40,5 +40,8 @@ leaf fn 18 "vs.core/prog--get--2"
 leaf fn 19 "\x02:kind"
 inline cohost.io/file-value?
 inline cohost.io/value?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/kind-of" ["x"] [1 :if [2 :call "cohost.io/file-value?" [3 :var "x"]] [4 :const :other] [5 :if [6 :call "cohost.io/value?" [7 :var "x"]] [8 :let "or__0" [9 :let "r__gdf989197881_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf989197881_0"]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "r__gdf989197881_1" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf989197881_1"]]]]] [24 :const nil]]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.array/from-byte-array
 source vendor/eve/src/eve/array.cljc
 span sha256:81d577ed1a2ff887077e981d8ba1a7a3b887910bd71d01d818c7c5d62ccde33a 283
 module meta meta.wasm sha256:6da94a6201a8669433aa5c13038e7e5f56018718d75c42001c28967b33877662 947 kind=0
-module fn fn.wasm sha256:4df628e2207051bf7b0b15871391cd52c71c39cbdce103cf01e410988f6dc1ff 5871 kind=1 arity=65
+module fn fn.wasm sha256:b3b3883e4656d0a907c494013d3e332830d9aa01a9d7d87f95acc052b1b35112 7667 kind=1 arity=65
 leaf meta 0 "eve.array/from-byte-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,21 +37,22 @@ leaf fn 9 "eve.array/HEADER_SIZE"
 leaf fn 10 "number?"
 leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "mmap/i32"
-leaf fn 16 "vs.core/rt-scope-open-mark"
-leaf fn 17 "vs.core/num-lt"
-leaf fn 18 "aget"
-leaf fn 19 "vs.core/rt-long-of"
-leaf fn 20 "mmap/u8!"
-leaf fn 21 "vs.core/num-inc"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 23 "clo-df969231f296839d"
-leaf fn 24 "range"
-leaf fn 25 "mapv"
-leaf fn 26 "eve.array/flat-eve-array"
-leaf fn 27 "vs.core/num-double"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "mmap/i32"
+leaf fn 15 "vs.core/rt-scope-open-mark"
+leaf fn 16 "aget"
+leaf fn 17 "vs.core/rt-long-of"
+leaf fn 18 "mmap/u8!"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 21 "clo-df969231f296839d"
+leaf fn 22 "range"
+leaf fn 23 "mapv"
+leaf fn 24 "eve.array/flat-eve-array"
+leaf fn 25 "vs.core/num-double"
 inline eve.array/from-element-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/from-byte-array" ["arr"] [1 :if [2 :any "op var"] [3 :call "eve.array/from-element-bytes" [4 :const :other] [5 :any "no-axiom clojure.core/alength"] [6 :var "arr"]] [7 :call "eve.array/flat-eve-array" [8 :const :other] [9 :any "no-axiom mapv"] [10 :const nil]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

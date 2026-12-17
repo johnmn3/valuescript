@@ -2,10 +2,15 @@ vs-record 1
 name clo-08544458743aeaca
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
-module clo-08544458743aeaca clo-08544458743aeaca.wasm sha256:b106eb31332ce15976381e96a5dcd0a97cbe577d3506ea79be13b14bb97ff912 873 kind=1 cid=clo-08544458743aeaca capc=0 argc=1 arity=65
+module clo-08544458743aeaca clo-08544458743aeaca.wasm sha256:ccb1ea777b1c16bd4b0a730cf15b272ff2b7675e2ced5f63deba528384e11318 1093 kind=1 cid=clo-08544458743aeaca capc=0 argc=1 arity=65
 leaf clo-08544458743aeaca 0 "cohost.shim/h-transient?"
 leaf clo-08544458743aeaca 1 "lookup-value"
 leaf clo-08544458743aeaca 2 "cohost.shim/h-sorted?"
-leaf clo-08544458743aeaca 3 "cohost.memory/transient-value?"
+leaf clo-08544458743aeaca 3 "map?"
+leaf clo-08544458743aeaca 4 "\x02:cohost.memory/transient"
+leaf clo-08544458743aeaca 5 "\x02:cohost/kind"
+leaf clo-08544458743aeaca 6 "vs.core/rt-get-door"
+leaf clo-08544458743aeaca 7 "vs.core/prog--get--2"
+leaf clo-08544458743aeaca 8 "identical?"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

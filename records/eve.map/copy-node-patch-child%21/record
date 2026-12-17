@@ -3,7 +3,7 @@ name eve.map/copy-node-patch-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
 module meta meta.wasm sha256:8d9283e07be38369710b120671a91ad3bf6b546fd68d89b9b824bde56c146036 1022 kind=0
-module fn fn.wasm sha256:489ef13def62b10fbf04906212f6dbf5d68a16ed38bd12725f3adff7f7875637 12688 kind=1 arity=70
+module fn fn.wasm sha256:10bcab15ce2d2a9bb37cc34fee8559b5ec7c521a44c5fedd74c03ce11b8215b1 8734 kind=1 arity=70
 leaf meta 0 "eve.map/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,30 +30,31 @@ leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-sub"
+leaf fn 3 "eve.map/node-kv-total-size"
 leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "eve.map/node-kv-total-size"
-leaf fn 8 "number?"
-leaf fn 9 "eve.slab-io/domains"
-leaf fn 10 "deref"
-leaf fn 11 "vs.core/rt-nth-door"
-leaf fn 12 "vs.core/prog--nth--2"
-leaf fn 13 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "mmap/copy!"
-leaf fn 17 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 18 "mmap/i32"
-leaf fn 19 "mmap/store-i32!"
-leaf fn 20 "mmap/i32!"
-leaf fn 21 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 22 "vs.core/num-long"
-leaf fn 23 "vs.core/num-uint"
+leaf fn 5 "number?"
+leaf fn 6 "eve.slab-io/domains"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "mmap/copy!"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "mmap/store-i32!"
+leaf fn 17 "mmap/i32!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-uint"
 inline eve.map/node-byte-size
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 inline eve.slab-io/write-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.map/copy-node-patch-child!" ["sio" "src-off" "data-bm" "node-bm" "child-idx" "new-child-off"] [1 :let "nsize" [2 :call "eve.map/node-byte-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"]] [7 :let "dst-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio"] [10 :var "nsize"]] [11 :any "op do"]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

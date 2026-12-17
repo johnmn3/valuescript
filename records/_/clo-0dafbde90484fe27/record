@@ -2,7 +2,7 @@ vs-record 1
 name clo-0dafbde90484fe27
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:da4cb8d036a404a0d86b6b039262949b6d6f5f110ad33c3dc8c69d35631e0561 480
-module clo-0dafbde90484fe27 clo-0dafbde90484fe27.wasm sha256:a65ae3e6ba0512521ecae70bd21e2773a34208d7518e7c5f7f24f31342507d04 970 kind=1 cid=clo-0dafbde90484fe27 capc=1 argc=1 arity=66
+module clo-0dafbde90484fe27 clo-0dafbde90484fe27.wasm sha256:f80e79199bcf7e6f79cd4d851ac0395f33bf7f6aa69826fe409d7d4f379c5e90 3034 kind=1 cid=clo-0dafbde90484fe27 capc=1 argc=1 arity=66
 leaf clo-0dafbde90484fe27 0 "\x01java.lang.NullPointerException"
 leaf clo-0dafbde90484fe27 1 "Cannot invoke \""
 leaf clo-0dafbde90484fe27 2 "flush"
@@ -10,7 +10,28 @@ leaf clo-0dafbde90484fe27 3 "()\" because the target is null"
 leaf clo-0dafbde90484fe27 4 "str"
 leaf clo-0dafbde90484fe27 5 "cohost.adapter/ex*"
 leaf clo-0dafbde90484fe27 6 "throw-error"
-leaf clo-0dafbde90484fe27 7 "cohost.io/writer-value?"
-leaf clo-0dafbde90484fe27 8 "cohost.io/flush-writer!"
+leaf clo-0dafbde90484fe27 7 "cohost.io/writer-kinds"
+leaf clo-0dafbde90484fe27 8 "lookup-value"
+leaf clo-0dafbde90484fe27 9 "vs.core/prog-h-vs-type"
+leaf clo-0dafbde90484fe27 10 "cohost.io/FileValue"
+leaf clo-0dafbde90484fe27 11 "vs.core/prog-h-type-key"
+leaf clo-0dafbde90484fe27 12 "vs.core/num-equals"
+leaf clo-0dafbde90484fe27 13 "\x02:cohost.io/file"
+leaf clo-0dafbde90484fe27 14 "cohost.io/InputStreamValue"
+leaf clo-0dafbde90484fe27 15 "cohost.io/BufferedInputStreamValue"
+leaf clo-0dafbde90484fe27 16 "cohost.io/OutputStreamValue"
+leaf clo-0dafbde90484fe27 17 "cohost.io/BufferedOutputStreamValue"
+leaf clo-0dafbde90484fe27 18 "cohost.io/ReaderValue"
+leaf clo-0dafbde90484fe27 19 "cohost.io/BufferedReaderValue"
+leaf clo-0dafbde90484fe27 20 "cohost.io/WriterValue"
+leaf clo-0dafbde90484fe27 21 "cohost.io/BufferedWriterValue"
+leaf clo-0dafbde90484fe27 22 "cohost.io/ServerSocketValue"
+leaf clo-0dafbde90484fe27 23 "cohost.io/SocketValue"
+leaf clo-0dafbde90484fe27 24 "\x02:cohost/kind"
+leaf clo-0dafbde90484fe27 25 "vs.core/rt-get-door"
+leaf clo-0dafbde90484fe27 26 "vs.core/prog--get--2"
+leaf clo-0dafbde90484fe27 27 "\x02:kind"
+leaf clo-0dafbde90484fe27 28 "contains?"
+leaf clo-0dafbde90484fe27 29 "cohost.io/flush-writer!"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

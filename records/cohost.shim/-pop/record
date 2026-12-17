@@ -3,17 +3,38 @@ name cohost.shim/-pop
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c137b30b105a107e8271530e4e58aa312ad05d65f3cc265ef087cb710a506e6d 415
 module meta meta.wasm sha256:10cd0c947714db72f59fa8b7776e43feac87fb0d752e15189232eb3ae021a15c 484 kind=0
-module fn fn.wasm sha256:917f5f27e598341639ef21ed6c34c6b986574f32ec2f5c8b60c2a4334b646ead 1031 kind=1 arity=65
+module fn fn.wasm sha256:0ecf7f7d38cb6204f311be275e4982ffc02c7ee0d8f5564e10d0726ab0653cca 1789 kind=1 arity=65
 leaf meta 0 "cohost.shim/-pop"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.memory/transient-value?"
-leaf fn 3 "cohost.memory/t-pop"
-leaf fn 4 "cohost.shim/h-transient?"
-leaf fn 5 "cohost.shim/h-pop!"
-leaf fn 6 "pop"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost.memory/hosting"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:cohost.memory/no-hosting"
+leaf fn 13 "\x02:op"
+leaf fn 14 "\x02:ops"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "\x02:pop"
+leaf fn 19 "seq-rest"
+leaf fn 20 "cohost.memory/t-swap-root!"
+leaf fn 21 "cohost.shim/h-transient?"
+leaf fn 22 "cohost.shim/h-pop!"
+leaf fn 23 "pop"
+inline cohost.memory/t-pop
 inline cohost.shim/transient-value?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-pop" ["x"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "x"]] [4 :call "cohost.memory/t-pop" [5 :var "x"]] [6 :if [7 :let "callee__v" [8 :any "op var"] [9 :any "op call"]] [10 :let "callee__v'1" [11 :any "op var"] [12 :any "op call"]] [13 :any "no-axiom pop"]]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

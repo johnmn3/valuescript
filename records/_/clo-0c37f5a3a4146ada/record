@@ -2,7 +2,23 @@ vs-record 1
 name clo-0c37f5a3a4146ada
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:27a5a2d6f9e52684af9e3c969ebb0cedcadab393a2434d647d41593663e500a7 579
-module clo-0c37f5a3a4146ada clo-0c37f5a3a4146ada.wasm sha256:a23e12c492870b40d051a85ef8f2a04fd437a87d1453b19f98d346eb44d74774 454 kind=1 cid=clo-0c37f5a3a4146ada capc=1 argc=0 arity=65
-leaf clo-0c37f5a3a4146ada 0 "cohost.adapter/host-class"
+module clo-0c37f5a3a4146ada clo-0c37f5a3a4146ada.wasm sha256:0c9aa74e3cef3cc0cb07f97a6781a1ce4240a254eca53e2d0c95594f147c6168 1608 kind=1 cid=clo-0c37f5a3a4146ada capc=1 argc=0 arity=65
+leaf clo-0c37f5a3a4146ada 0 "cohost.adapter/installed"
+leaf clo-0c37f5a3a4146ada 1 "lookup-value"
+leaf clo-0c37f5a3a4146ada 2 "deref"
+leaf clo-0c37f5a3a4146ada 3 "\x02:host-class"
+leaf clo-0c37f5a3a4146ada 4 "\x02:cohost.adapter/absent"
+leaf clo-0c37f5a3a4146ada 5 "vs.core/rt-get-door"
+leaf clo-0c37f5a3a4146ada 6 "vs.core/prog--get--3"
+leaf clo-0c37f5a3a4146ada 7 "identical?"
+leaf clo-0c37f5a3a4146ada 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-0c37f5a3a4146ada 9 "vs.core/rt-kvmap-own"
+leaf clo-0c37f5a3a4146ada 10 "ex-info"
+leaf clo-0c37f5a3a4146ada 11 "throw-error"
+leaf clo-0c37f5a3a4146ada 12 "contains?"
+leaf clo-0c37f5a3a4146ada 13 "cohost: adapter provides no "
+leaf clo-0c37f5a3a4146ada 14 "vs.core/rt-str2-door"
+leaf clo-0c37f5a3a4146ada 15 "vs.core/prog--str--2"
+leaf clo-0c37f5a3a4146ada 16 "\x02:capability"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

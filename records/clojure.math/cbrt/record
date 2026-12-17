@@ -23,5 +23,8 @@ leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module
 leaf fn 17 "java.lang.ClassCastException"
 leaf fn 18 "java.lang.StrictMath/-cbrt"
 leaf fn 19 "vs.core/rt-dbl"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "clojure.math/cbrt" ["a"] [1 :call "java.lang.Math/cbrt" [2 :any "no-axiom double"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

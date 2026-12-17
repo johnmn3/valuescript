@@ -7,5 +7,8 @@ leaf fn 0 "vs.wasm.backend/d-emit-typed-node"
 leaf fn 1 "vs.wasm.backend/d-ah-hook"
 leaf fn 2 "vs.compiler-utils/pair-form"
 leaf fn 3 "vs.wasm.backend/rt-pos-link"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-emit-typed" ["cx" "node" "env"] [1 :let "r" [2 :call "vs.wasm.backend/d-ah-hook" [3 :var "cx"] [4 :var "node"] [5 :var "env"] [6 :call "vs.wasm.backend/d-emit-typed-node" [7 :var "cx"] [8 :var "node"] [9 :var "env"]]] [10 :any "op do"]]]
+cost none :callee 6
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

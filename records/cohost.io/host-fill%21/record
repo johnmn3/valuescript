@@ -3,7 +3,7 @@ name cohost.io/host-fill!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:c6617007533d3f0360a6530a4ea87c0a7957a2a088a81ce40f8134ce8304f220 569
 module meta meta.wasm sha256:9d14801435ebdfa9a0829e450e1254bcaad654c5800287bc6be59c2662188029 946 kind=0
-module fn fn.wasm sha256:0f4494ad485180563ce052a251595aeeb526a3a45ea6fe09166f047c5987c1e9 2695 kind=1 arity=65
+module fn fn.wasm sha256:807c72d68b795097799619f85553ee5da37dbfff87e16eb65daacba86f6515de 2655 kind=1 arity=65
 leaf meta 0 "cohost.io/host-fill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,10 +54,11 @@ leaf fn 28 "\x02:read-line"
 leaf fn 29 ""
 leaf fn 30 "swap!"
 leaf fn 31 "\x0a"
-leaf fn 32 "cons"
-leaf fn 33 "seq-rest"
-leaf fn 34 "vs.interop/java-str"
+leaf fn 32 "vs.interop/java-str"
 inline cohost.adapter/io-read-line
 inline cohost.io/state-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/host-fill!" ["r"] [1 :let "st" [2 :call "cohost.io/state-of" [3 :var "r"]] [4 :let "assoc__h8" [5 :any "op var"] [6 :loop [] [7 :let "map__0" [8 :any "no-axiom deref"] [9 :let "map__0'1" [10 :if [11 :any "no-axiom clojure.core/seq?"] [12 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [13 :var "map__0"]] [14 :let "text" [15 :let "r__gdf317478773_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf317478773_0"]]] [21 :let "pos" [22 :let "r__gdf317478773_1" [23 :any "no-axiom vs.core/rt-get-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--get--2"] [27 :var "r__gdf317478773_1"]]] [28 :let "eof?" [29 :let "r__gdf317478773_2" [30 :any "no-axiom vs.core/rt-get-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--get--2"] [34 :var "r__gdf317478773_2"]]] [35 :let "handle" [36 :let "r__gdf317478773_3" [37 :any "no-axiom vs.core/rt-get-door"] [38 :if [39 :any "no-axiom vs.core/rt-same?"] [40 :any "no-axiom vs.core/prog--get--2"] [41 :var "r__gdf317478773_3"]]] [42 :if [43 :op "<" ["raw" "raw"] [44 :var "pos"] [45 :any "count-receiver"]] [46 :const :other] [47 :if [48 :var "eof?"] [49 :const :other] [50 :let "line" [51 :call "cohost.adapter/io-read-line" [52 :any "op call"]] [53 :any "op do"]]]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-sparams
 source src/vs/jit_wasm.vs
 span sha256:8b3c7a01ad89f0b8a987bc43651b452d128469c9e673f75d4f80c661926e0f72 160
-module fn fn.wasm sha256:503cf7d4beb301914f49ba4dc08cf7d1a62eaf28f05d13562a6ebbd03eef9603 1063 kind=1
+module fn fn.wasm sha256:d1dab0906d36196a26f7618a0cafbf0f00b6baf969beb785a700f37416e0fcf6 1088 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -13,5 +13,10 @@ leaf fn 6 "body"
 leaf fn 7 "vs.jit-wasm/w5-str-scan"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-guard-sparams" ["fn"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom <="] [11 :if [12 :var "and__1"] [13 :any "no-axiom not"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :call "vs.jit-wasm/w5-str-scan" [17 :call "vs.jit-wasm/ir-body" [18 :var "fn"]] [19 :var "n"] [20 :const 0]] [21 :const 0]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

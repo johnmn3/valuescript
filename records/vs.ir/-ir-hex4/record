@@ -2,10 +2,16 @@ vs-record 1
 name vs.ir/-ir-hex4
 source src/vs/ir.vs
 span sha256:0bd485aae358e30855ca3444d995f38959b97201d4eb5c0f074aaa01983cb7cd 101
-module fn fn.wasm sha256:190dead2e9e62237bdb313e6a949fc53f8a6a46323618d34ed0be30098762d21 1181 kind=1
+module fn fn.wasm sha256:90540b55652cfc15fbcc7fee6b4595edef1b79b7d38dc4e44bb3c6c5e8f79e1d 1364 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.ir/-ir-hex-digit"
 leaf fn 2 "str"
+leaf fn 3 "vs.core/rt-lng-bits"
 inline vs.ir/-ir-hex32
+type 1 [:fn [[:long :long :long :long] :string]]
+typed 0 long,long,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.ir/-ir-hex4" ["a" "b" "c" "d"] [1 :any "no-axiom str"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

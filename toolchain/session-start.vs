@@ -148,11 +148,12 @@
                              (slurp (s/join (:vsdir c) "src/vs/toolchain/records.vs"))))
         templates? (s/builder-templates? (:builder c))
         types? (s/builder-types? (:builder c))   ;; THE TYPE TABLE (U1 §2.6): tag 11 only for a boot that reads it
-        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p) types?) templates? types?)]
+        limit (when types? (s/type-limit (:builder c)))   ;; … and only texts its install holds (program/leg!stext)
+        out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p) types? limit) templates? types?)]
     (if (s/exists? out)
       [out false]
       (let [tmp (str out ".tmp-" (now))]
-        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates? :types types?})
+        (records/bundle (:vsdir c) (:records c) tmp tmp (:fresh p) {:templates templates? :types types? :type-limit limit})
         (s/rename! tmp out)
         [out true]))))
 

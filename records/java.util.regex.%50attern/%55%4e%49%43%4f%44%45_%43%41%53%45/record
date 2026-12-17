@@ -5,5 +5,8 @@ span sha256:905b5c0e04cd913b418aea68e029b4779729dc3df41644cd59644060d739269f 21
 module value value.wasm sha256:f374d8b5139712aab1584d86000c6a9013c460eeeaa38a8ffadc4aee4116bf85 475 kind=2
 leaf value 0 "java.util.regex.Pattern/UNICODE_CASE"
 leaf value 1 "vs.core/rt-def-set!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.regex.Pattern/UNICODE_CASE" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-call
 source src/vs/analyzer.vs
 span sha256:bcbbb0544a2dc51a652e6dc6f27a7ad8179a0506d5e57fcd4755c4dd434b8454 1028
-module fn fn.wasm sha256:11960dbbffabcddcf28cc3514ec05ba2f1b89af925fa67c8c03c36cbb325bc77 3612 kind=1
+module fn fn.wasm sha256:bdfe5ee62fac50d2925f9d0d565db0b3802a6757af51eabec3afea4401e94fef 3711 kind=1
 leaf fn 0 "vs.analyzer/lu-encl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -21,9 +21,14 @@ leaf fn 14 "!"
 leaf fn 15 "js-length"
 leaf fn 16 "identity"
 leaf fn 17 "vs.analyzer/eo-borrowed-at?"
+leaf fn 18 "vs.core/rt-lng-bits"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-noret?
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
+typed 0 any,any,long,any,any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/lu-use-call" ["f" "h" "n" "x" "ns" "scope" "lp"] [1 :let "e0" [2 :any "no-axiom deref"] [3 :let "q0" [4 :if [5 :let "or__0" [6 :any "no-axiom nil?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :call "vs.analyzer/lu-in-a-vector?" [11 :var "e0"] [12 :any "no-axiom reader-symbol-name"]]]] [13 :const nil] [14 :call "vs.analyzer/lu-qname" [15 :var "h"] [16 :var "ns"] [17 :var "scope"]]] [18 :let "q" [19 :if [20 :let "and__0" [21 :any "no-axiom not"] [22 :if [23 :var "and__0"] [24 :call "vs.analyzer/starts-with" [25 :var "q0"] [26 :const :other]] [27 :var "and__0"]]] [28 :var "q0"] [29 :const nil]] [30 :if [31 :any "no-axiom nil?"] [32 :call "vs.analyzer/lu-use-from" [33 :var "f"] [34 :const 1] [35 :var "x"] [36 :var "ns"] [37 :var "scope"] [38 :var "lp"]] [39 :loop [["j" [40 :const 1]] ["u" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :let "a" [45 :any "no-axiom form-nth"] [46 :recur [47 :any "no-axiom +"] [48 :call "vs.analyzer/lu-max" [49 :var "u"] [50 :if [51 :let "and__0'1" [52 :call "vs.analyzer/lu-x?" [53 :var "a"] [54 :var "x"]] [55 :if [56 :var "and__0'1"] [57 :let "or__0'1" [58 :call "vs.analyzer/lu-noret?" [59 :var "q"] [60 :any "no-axiom -"] [61 :any "no-axiom -"]] [62 :if [63 :var "or__0'1"] [64 :var "or__0'1"] [65 :call "vs.analyzer/eo-borrowed-at?" [66 :var "q"] [67 :any "no-axiom -"] [68 :any "no-axiom -"]]]] [69 :var "and__0'1"]]] [70 :const 1] [71 :call "vs.analyzer/lu-use" [72 :var "a"] [73 :var "x"] [74 :var "ns"] [75 :var "scope"] [76 :const :other] [77 :var "lp"]]]]]] [78 :var "u"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

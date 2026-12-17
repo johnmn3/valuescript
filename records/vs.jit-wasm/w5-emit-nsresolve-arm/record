@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-nsresolve-arm
 source src/vs/jit_wasm.vs
 span sha256:8e28a8eecfdcf45be2859a2bf3a8d98178f01bb311b93ce680be05c5a32e2add 4232
-module fn fn.wasm sha256:d53fdb239ddafbdd209e0010ee2e50caf62586c683100122b6f957489ab424ba 3470 kind=1
+module fn fn.wasm sha256:ed2d08a0ec6b07f9bfc38a60f3a5c90bde8ef86b96e6c8425770f92fdc9dabf6 3630 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
@@ -27,9 +27,17 @@ leaf fn 20 "vs.jit-wasm/w5-emit-leaf-byte-eq"
 leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-br"
 leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 23 "vs.jit-wasm/boxnil-fi"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-nsctx-abs
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:interop "_scanBase"]] :long] :long]]]
+typed 0 any,any,any,long,any>long fn$t0
+typed 1 any,any,any,double,any>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-nsresolve-arm" ["mb" "node" "env" "base" "mapfieldoff"] [1 :let "smap" [2 :any "no-axiom +"] [3 :let "sn" [4 :any "no-axiom +"] [5 :let "si" [6 :any "no-axiom +"] [7 :let "sarg" [8 :any "no-axiom +"] [9 :let "sval" [10 :any "no-axiom +"] [11 :let "skey" [12 :any "no-axiom +"] [13 :let "sout" [14 :any "no-axiom +"] [15 :let "sj" [16 :any "no-axiom +"] [17 :any "op do"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

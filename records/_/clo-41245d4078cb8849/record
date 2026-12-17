@@ -2,7 +2,7 @@ vs-record 1
 name clo-41245d4078cb8849
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 1134
-module clo-41245d4078cb8849 clo-41245d4078cb8849.wasm sha256:5cdd4af73f1a9b8f10e32350c1d87d0f14341f236e1d39d3dc46066b777848a5 1470 kind=1 cid=clo-41245d4078cb8849 capc=3 argc=4 arity=71
+module clo-41245d4078cb8849 clo-41245d4078cb8849.wasm sha256:0d2247103edc1db6af2d55aa67d3dde6dd53a5af0c561f3f917bd55d0980ef85 2420 kind=1 cid=clo-41245d4078cb8849 capc=3 argc=4 arity=71
 leaf clo-41245d4078cb8849 0 "\x01java.lang.NullPointerException"
 leaf clo-41245d4078cb8849 1 "Cannot invoke \""
 leaf clo-41245d4078cb8849 2 "()\" because the target is null"
@@ -12,8 +12,21 @@ leaf clo-41245d4078cb8849 5 "throw-error"
 leaf clo-41245d4078cb8849 6 "vs.core/rt-vec-lit"
 leaf clo-41245d4078cb8849 7 "cohost.shim/absent"
 leaf clo-41245d4078cb8849 8 "lookup-value"
-leaf clo-41245d4078cb8849 9 "cohost.adapter/invoke-member"
-leaf clo-41245d4078cb8849 10 "identical?"
-leaf clo-41245d4078cb8849 11 "apply"
+leaf clo-41245d4078cb8849 9 "cohost.adapter/installed"
+leaf clo-41245d4078cb8849 10 "deref"
+leaf clo-41245d4078cb8849 11 "\x02:invoke-member"
+leaf clo-41245d4078cb8849 12 "\x02:cohost.adapter/absent"
+leaf clo-41245d4078cb8849 13 "vs.core/rt-get-door"
+leaf clo-41245d4078cb8849 14 "vs.core/prog--get--3"
+leaf clo-41245d4078cb8849 15 "identical?"
+leaf clo-41245d4078cb8849 16 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-41245d4078cb8849 17 "vs.core/rt-kvmap-own"
+leaf clo-41245d4078cb8849 18 "ex-info"
+leaf clo-41245d4078cb8849 19 "contains?"
+leaf clo-41245d4078cb8849 20 "cohost: adapter provides no "
+leaf clo-41245d4078cb8849 21 "vs.core/rt-str2-door"
+leaf clo-41245d4078cb8849 22 "vs.core/prog--str--2"
+leaf clo-41245d4078cb8849 23 "\x02:capability"
+leaf clo-41245d4078cb8849 24 "apply"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

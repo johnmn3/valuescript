@@ -3,7 +3,7 @@ name eve.tally/hold-one!
 source vendor/eve/src/eve/tally.cljc
 span sha256:b1e3237be07f09600102a50c192f3cfd0874a3a1870e44202d741398173bd7d0 1564
 module meta meta.wasm sha256:41749d71d1ca05e40e3491432f15fc72b4ec92944166cd3d9eab5b03996d8a6f 1190 kind=0
-module fn fn.wasm sha256:b6e7579adbac2991c2cc433b192c9b2451eea82423a4ae046276bfe2a6a4fff0 8103 kind=1 arity=67
+module fn fn.wasm sha256:3fb52621c7be69659769e1a81680adfbd95bf14daaa50b4481fcfe498cba22e7 8649 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-one!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,11 +58,10 @@ leaf fn 30 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 31 "vs.core/rt-drop-own"
 leaf fn 32 "eve.deftype-proto.alloc/allocated?"
 leaf fn 33 "eve.tally/F_LEAF"
-leaf fn 34 "vs.core/num-bor"
-leaf fn 35 "mmap/add-i32!"
-leaf fn 36 "eve.mem/-add-i32!"
-leaf fn 37 "\x02:new"
-leaf fn 38 "\x02:norow"
+leaf fn 34 "mmap/add-i32!"
+leaf fn 35 "eve.mem/-add-i32!"
+leaf fn 36 "\x02:new"
+leaf fn 37 "\x02:norow"
 inline eve.int32/i32
 inline eve.slab-io/region-add-i32!
 inline eve.tally/ccas
@@ -71,5 +70,8 @@ inline eve.tally/fcas
 inline eve.tally/flags
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.tally/hold-one!" ["sio" "off" "leaf?"] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "if_let__0"] [7 :let "row" [8 :var "if_let__0"] [9 :loop [] [10 :let "t" [11 :call "eve.tally/flags" [12 :var "row"]] [13 :if [14 :any "no-axiom not"] [15 :let "c" [16 :call "eve.tally/cnt" [17 :var "row"]] [18 :if [19 :any "no-axiom =="] [20 :const :other] [21 :if [22 :any "no-axiom =="] [23 :const nil] [24 :any "op do"]]]] [25 :if [26 :call "eve.deftype-proto.alloc/allocated?" [27 :var "sio"] [28 :var "off"]] [29 :let "nt" [30 :if [31 :var "leaf?"] [32 :op "bit-or" ["raw" "raw" "raw"] [33 :var "t"] [34 :any "op var"] [35 :any "op var"]] [36 :op "bit-or" ["raw" "raw"] [37 :var "t"] [38 :any "op var"]]] [39 :if [40 :any "no-axiom =="] [41 :any "op do"] [42 :recur]]] [43 :const nil]]]]]] [44 :const :other]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-1026185742bfa4dc
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:78bc040aaaba7b84c7136a0747f726bfce74775c35a7235c89423216d651c8b8 247
-module clo-1026185742bfa4dc clo-1026185742bfa4dc.wasm sha256:e0df527c729b7065e5bd949af180e16dbb80c15e3a4116ca61760a147f42a3b2 784 kind=1 cid=clo-1026185742bfa4dc capc=0 argc=1 arity=65
+module clo-1026185742bfa4dc clo-1026185742bfa4dc.wasm sha256:e0df527c729b7065e5bd949af180e16dbb80c15e3a4116ca61760a147f42a3b2 784 kind=1 arity=65
 leaf clo-1026185742bfa4dc 0 "\x02:state"
 leaf clo-1026185742bfa4dc 1 "get"
 leaf clo-1026185742bfa4dc 2 "deref"
@@ -13,4 +13,4 @@ leaf clo-1026185742bfa4dc 6 "cancel"
 leaf clo-1026185742bfa4dc 7 "vs.interop/invoke"
 leaf clo-1026185742bfa4dc 8 "\x02:task"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

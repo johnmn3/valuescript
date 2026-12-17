@@ -3,7 +3,7 @@ name eve.thread.task/closure-work
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:13b7814f24ec28750ee5abac440a17f9d09c66924eb3f4bb9030b3d7a9d5eb46 247
 module meta meta.wasm sha256:22861f98e75f3f60e1669871674bbf4cdaa06aad3eb60b328caa751b2289dc8f 900 kind=0
-module fn fn.wasm sha256:607c7a1a666e1308bf804f2ba3d8ad8df70114a6609393eea1c24dae45ea3a9e 1140 kind=1 arity=66
+module fn fn.wasm sha256:cee441a43356937279cf26e26fe367ef3791c561b08caffbf2f7c1e3f54a1af2 1148 kind=1 arity=66
 leaf meta 0 "eve.thread.task/closure-work"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,8 @@ leaf fn 14 "get-thread-bindings"
 leaf fn 15 "vs.core/rt-kvmap-own"
 inline eve.thread-host/capture-frame
 inline eve.thread.task/tfn?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.task/closure-work" ["f" "args"] [1 :let "g" [2 :if [3 :call "eve.thread.task/tfn?" [4 :var "f"]] [5 :let "r__gdf1606409_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1606409_0"]]] [11 :if [12 :any "no-axiom symbol?"] [13 :call "eve.thread.task/task-fn" [14 :var "f"]] [15 :var "f"]]] [16 :any "no-axiom vs.core/rt-kvmap-own"]]]
+cost none :callee 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

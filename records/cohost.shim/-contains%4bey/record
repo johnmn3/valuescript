@@ -3,17 +3,51 @@ name cohost.shim/-containsKey
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b98d90c706f723673b49f048bdb6a40de2aa037268b3f00e468f19e8a1691790 225
 module meta meta.wasm sha256:7c0d78609d71f3aeedc6ac8d7d91dccc9963e71d5e0b1fab1dbce9c445b98a33 492 kind=0
-module fn fn.wasm sha256:355a2751bd529631ed3a04e87df767200d812e17c7a56c552c561424ac3a1d11 1073 kind=1 arity=66
+module fn fn.wasm sha256:9652ddcaba9e7424c89f61115010600dab04b8e9f46c42e47d2615282e95d7c6 3494 kind=1 arity=66
 leaf meta 0 "cohost.shim/-containsKey"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.memory/transient-value?"
-leaf fn 3 "cohost.memory/t-contains?"
-leaf fn 4 "cohost.memory/eve-backed?"
-leaf fn 5 "cohost.memory/lookup-contains?"
-leaf fn 6 "contains?"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "\x02:memory/state"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:sealed"
+leaf fn 11 "Transient used after persistent! call"
+leaf fn 12 "\x02:type"
+leaf fn 13 "\x02:cohost.memory/transient-sealed"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "\x02:memory/scope"
+leaf fn 18 "\x02:closed"
+leaf fn 19 "Transient used outside its scope"
+leaf fn 20 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 21 "cohost.memory/hosting"
+leaf fn 22 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 23 "\x02:cohost.memory/no-hosting"
+leaf fn 24 "\x02:op"
+leaf fn 25 "\x02:ops"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "\x02:contains"
+leaf fn 28 "\x02:root"
+leaf fn 29 "boolean"
+leaf fn 30 "\x02:value?"
+leaf fn 31 "\x02:vector"
+leaf fn 32 "\x02:kind"
+leaf fn 33 "vs.core/num-integer?"
+leaf fn 34 "contains?"
+inline cohost.memory/eve-backed?
+inline cohost.memory/lookup-contains?
+inline cohost.memory/t-contains?
 inline cohost.shim/transient-value?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-containsKey" ["x" "k"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "x"]] [4 :call "cohost.memory/t-contains?" [5 :var "x"] [6 :var "k"]] [7 :if [8 :call "cohost.memory/eve-backed?" [9 :var "x"]] [10 :call "cohost.memory/lookup-contains?" [11 :var "x"] [12 :var "k"]] [13 :any "no-axiom contains?"]]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

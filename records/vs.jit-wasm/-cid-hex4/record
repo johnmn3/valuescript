@@ -2,8 +2,14 @@ vs-record 1
 name vs.jit-wasm/-cid-hex4
 source src/vs/jit_wasm.vs
 span sha256:a8dadcfc156dc047848d5ad1fcd590c7cfd69d5140b96b7db329e3495fe707e1 368
-module fn fn.wasm sha256:09ea54170fbb060b228144a2dce6448d9d927b9f2fba416d2e1548ac75863b28 676 kind=1
+module fn fn.wasm sha256:2a301aa3807fd76006453cebfeec9abf8651efa973deafc3a5ba3c85b71bdd2b 756 kind=1
 leaf fn 0 "vs.ir/-ir-hex-digit"
 leaf fn 1 "str"
+leaf fn 2 "vs.core/rt-lng-bits"
+type 1 [:fn [[:long] :string]]
+typed 0 long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-cid-hex4" ["x"] [1 :any "no-axiom str"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

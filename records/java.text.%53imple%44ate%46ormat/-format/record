@@ -28,5 +28,8 @@ leaf fn 21 "Cannot format given Object as a Date"
 leaf fn 22 "\x02:cause"
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "throw-error"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.text.SimpleDateFormat/-format" ["this" "x"] [1 :let "st" [2 :any "no-axiom deref"] [3 :if [4 :let "and__0" [5 :any "no-axiom map?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom ="] [9 :var "and__0"]]] [10 :call "java.text.SimpleDateFormat/-format-millis" [11 :var "st"] [12 :any "no-axiom get"]] [13 :if [14 :any "no-axiom number?"] [15 :call "java.text.SimpleDateFormat/-format-millis" [16 :var "st"] [17 :var "x"]] [18 :if [19 :let "and__0'1" [20 :any "no-axiom map?"] [21 :if [22 :var "and__0'1"] [23 :call "vs.interop/instance-of?" [24 :const :other] [25 :var "x"]] [26 :var "and__0'1"]]] [27 :call "java.text.SimpleDateFormat/-format-millis" [28 :var "st"] [29 :call "vs.interop/invoke" [30 :var "x"] [31 :const :other]]] [32 :call "vs.interop/throw!" [33 :const :other] [34 :const :other]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

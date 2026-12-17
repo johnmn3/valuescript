@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-door-tree?
 source src/vs/jit_wasm.vs
 span sha256:9229d7fb29aff8279c9d6e6c097cf7c620b7685b62e79fcf523cdcc1bc7ae578 268
-module fn fn.wasm sha256:8358da5c82af28c883fdb360d5700574df0950f6062947a8fc52534e020ba2ef 1286 kind=1
+module fn fn.wasm sha256:977fbf1243e23f66702b72605229a6ff1867cf2de32c1970e131af62853cd38c 1438 kind=1
 leaf fn 0 "vs.jit-wasm/w5-door-leaf"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-door-op"
@@ -10,6 +10,14 @@ leaf fn 3 "args"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/ir-count"
 leaf fn 6 "vs.jit-wasm/w5-door-tree?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
 inline vs.jit-wasm/w5-door-args?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Num t2] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] t2] :boolean]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-door-tree?" ["mb" "node" "env" "depth"] [1 :if [2 :any "no-axiom >"] [3 :const :other] [4 :if [5 :any "no-axiom <"] [6 :if [7 :any "no-axiom ="] [8 :if [9 :any "no-axiom >"] [10 :call "vs.jit-wasm/w5-door-args?" [11 :var "mb"] [12 :var "node"] [13 :var "env"] [14 :any "no-axiom inc"]] [15 :const :other]] [16 :const :other]] [17 :const :other]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

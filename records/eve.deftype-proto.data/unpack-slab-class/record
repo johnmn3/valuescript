@@ -3,7 +3,7 @@ name eve.deftype-proto.data/unpack-slab-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c48f554cd04d1f39b615d506eae60de12a0af4f5661e43d1e9369215fe7177a2 160
 module meta meta.wasm sha256:f0d89b729f747d6011037c04f9df7866d06e1ba7bdb9b817aacd39d582a2d7c1 891 kind=0
-module fn fn.wasm sha256:6e4fd4652b886e3b9d7068e1be424bea3271c10f6f82c4ad532fa14035f04e20 688 kind=1 arity=65
+module fn fn.wasm sha256:6173f4e270133703476eeb2ccd0210fa79c29c08e44d21209242be168b131aa5 696 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/unpack-slab-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,8 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.data/unpack-slab-class" ["slab-ptr"] [1 :op "bit-and" ["raw" "raw"] [2 :any "no-axiom vs.core/num-ushr"] [3 :const 255]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

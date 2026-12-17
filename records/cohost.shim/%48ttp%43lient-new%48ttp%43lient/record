@@ -2,17 +2,20 @@ vs-record 1
 name cohost.shim/HttpClient-newHttpClient
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ec8c777cedebc22862dc50cba6f2e2ff1fec844b6d70b879f8802777e0a69758 100
-module value value.wasm sha256:482b075fec56b7835471b2e9667b95b577f550fc869d316172fe8992038c6d8a 607 kind=2
+module value value.wasm sha256:1335c81b5fd848f75b8c3a08dde60143947cd31ad04432fdd8e2466bc1435921 608 kind=2
 module meta meta.wasm sha256:cb5b7cc3be837e71a407f3df07537a4e211870c4fb277a7773fd80448715f05e 501 kind=0
 leaf value 0 "cohost.shim/HttpClient-newHttpClient"
 leaf value 1 "\x01java.net.http.HttpClient"
 leaf value 2 "newHttpClient"
 leaf value 3 "cohost.http/new-client"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "cohost.shim/http-ctor"
 leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/HttpClient-newHttpClient"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/HttpClient-newHttpClient" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

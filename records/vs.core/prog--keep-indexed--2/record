@@ -2,8 +2,11 @@ vs-record 1
 name vs.core/prog--keep-indexed--2
 source src/vs/core.vs
 span sha256:fb094d3f41d4c4c8cddcc97dcd6b92f11fa3c61f158657e49d9e48eb7e5d6a3d 72
-module fn fn.wasm sha256:9423f8585775f2df0531fb9d022bc15cf50c73964b7674e7a3f7542015426921 391 kind=1
+module fn fn.wasm sha256:f9d68a15db5d63cbd78c791a9d4a9ef67e12aabbeca580b88fa0cd3f6f8e0862 414 kind=1
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-lzhof"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--keep-indexed--2" ["f" "c"] [1 :any "no-axiom vs.core/prog-h-lzhof"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

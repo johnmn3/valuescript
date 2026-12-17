@@ -31,5 +31,9 @@ leaf fn 24 "boolean"
 leaf fn 25 "object"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/coll-peek-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :let "tag" [7 :any "no-axiom aget"] [8 :let "c" [9 :any "no-axiom alength"] [10 :if [11 :if [12 :any "no-axiom vs.core/coll-jsmap-tagged?"] [13 :const :other] [14 :any "no-axiom vs.core/coll-jsset-tagged?"]] [15 :any "op throw"] [16 :if [17 :any "no-axiom ="] [18 :if [19 :any "no-axiom ="] [20 :const nil] [21 :any "no-axiom aget"]] [22 :if [23 :any "no-axiom ="] [24 :const nil] [25 :any "no-axiom aget"]]]]]] [26 :if [27 :any "no-axiom ref-instance?"] [28 :any "op throw"] [29 :any "op throw"]]]]]
+cost none :any 2
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

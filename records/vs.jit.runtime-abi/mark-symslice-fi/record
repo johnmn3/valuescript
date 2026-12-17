@@ -2,7 +2,12 @@ vs-record 1
 name vs.jit.runtime-abi/mark-symslice-fi
 source src/vs/jit/runtime_abi.vs
 span sha256:9106e1b4b6b2ed4781d5072f7364ea51f3e4f2b5678890c80859945cb0b0f18b 103
-module fn fn.wasm sha256:ca679cb9d431f7c7172c644efd71e6df01492d576a40e8344a7abe6bc6ec50e7 617 kind=1
+module fn fn.wasm sha256:b05200fb1f477148883c5d938aef57c81c80b8d4fa027281b4365d98b630e59d 700 kind=1
 leaf fn 0 "_wbSlab"
+leaf fn 1 "vs.core/rt-lng-bits"
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/mark-symslice-fi" ["mb" "idx"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

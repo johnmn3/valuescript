@@ -2,7 +2,7 @@ vs-record 1
 name clo-292c1762cfe71929
 source src/java/util/regex/Pattern.vs
 span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
-module clo-292c1762cfe71929 clo-292c1762cfe71929.wasm sha256:85a71d1a6a06fed6ebabb3dda3b08358eba5530979bc9bef9078977bcd82fb09 712 kind=1 cid=clo-292c1762cfe71929 capc=0 argc=1 arity=65
+module clo-292c1762cfe71929 clo-292c1762cfe71929.wasm sha256:85a71d1a6a06fed6ebabb3dda3b08358eba5530979bc9bef9078977bcd82fb09 712 kind=1 arity=65
 leaf clo-292c1762cfe71929 0 "java.util.regex.Matcher/-flagged"
 leaf clo-292c1762cfe71929 1 "lookup-value"
 leaf clo-292c1762cfe71929 2 "deref"
@@ -10,4 +10,4 @@ leaf clo-292c1762cfe71929 3 "str"
 leaf clo-292c1762cfe71929 4 "get"
 leaf clo-292c1762cfe71929 5 "\x02:pattern"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

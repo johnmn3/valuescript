@@ -3,7 +3,7 @@ name eve.jlog/claim-seal!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:14f2c852d2f75ef7cec1a26595463351872a77bca96f90ae51799ef0dd23b41d 346
 module meta meta.wasm sha256:34c77d6ac5e17ab18f979f50a765bbce937e04af2f2b4b89b9b0ca517ebd9077 958 kind=0
-module fn fn.wasm sha256:c786fc0a005838bf85149a87307c3476ffd03b484f291938aaff46246035b988 3422 kind=1 arity=67
+module fn fn.wasm sha256:7b6cac519a49ceca37a732543658dd92ea30de81a85d035c231ea6c07510beec 3361 kind=1 arity=67
 leaf meta 0 "eve.jlog/claim-seal!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,17 +36,20 @@ leaf fn 9 "lookup-value"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-add"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "\x02:r"
-leaf fn 15 "eve.jlog/OWNER_SEALING"
-leaf fn 16 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 17 "vs.core/rt-ptc-fn"
-leaf fn 18 "vs.core/rt-vec-lit"
-leaf fn 19 "apply"
-leaf fn 20 "=="
+leaf fn 13 "\x02:r"
+leaf fn 14 "eve.jlog/OWNER_SEALING"
+leaf fn 15 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 16 "vs.core/rt-ptc-fn"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "apply"
+leaf fn 19 "=="
+leaf fn 20 "vs.core/num-inc"
 inline eve.int32/i32
 inline eve.jlog/owner-word
 inline eve.jlog/sowner-off
 inline eve.mem/-cas-i32!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.jlog/claim-seal!" ["log" "seq" "me"] [1 :let "o" [2 :call "eve.jlog/sowner-off" [3 :var "log"] [4 :const 0] [5 :op "bit-and" ["box" "box"] [6 :var "seq"] [7 :let "r__gdf902770651_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf902770651_0"]]]]] [13 :let "w" [14 :call "eve.jlog/owner-word" [15 :var "seq"] [16 :var "me"]] [17 :any "no-axiom =="]]]]
+cost none :any 8
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

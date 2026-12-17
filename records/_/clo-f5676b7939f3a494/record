@@ -2,8 +2,8 @@ vs-record 1
 name clo-f5676b7939f3a494
 source src/java/util/Comparator.vs
 span sha256:f25f4ff05325a41214113d2f72f96bb53882066ce670fd131ed81fed7fce4f2a 619
-module clo-f5676b7939f3a494 clo-f5676b7939f3a494.wasm sha256:730b73c8c8f51c85e2b5fdb664bd82b8f65e15529ff14a39c9f1e16a4bc9750a 541 kind=1 cid=clo-f5676b7939f3a494 capc=0 argc=2 arity=66
+module clo-f5676b7939f3a494 clo-f5676b7939f3a494.wasm sha256:730b73c8c8f51c85e2b5fdb664bd82b8f65e15529ff14a39c9f1e16a4bc9750a 541 kind=1 arity=66
 leaf clo-f5676b7939f3a494 0 "java.util.Comparator/-key-cmp"
 leaf clo-f5676b7939f3a494 1 "java.util.Comparator/-then"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

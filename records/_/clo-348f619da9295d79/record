@@ -2,8 +2,8 @@ vs-record 1
 name clo-348f619da9295d79
 source src/java/util/IllegalFormatPrecisionException.vs
 span sha256:50ebbb7169934f35f8823632c62845d280cacba1c1b0fd4c76bc147c156964db 217
-module clo-348f619da9295d79 clo-348f619da9295d79.wasm sha256:02dba5c94d94ae14d88e2ce570e5d050618a999e0d9218a36a66b8d62af2a41f 451 kind=1 cid=clo-348f619da9295d79 capc=0 argc=1 arity=65
+module clo-348f619da9295d79 clo-348f619da9295d79.wasm sha256:02dba5c94d94ae14d88e2ce570e5d050618a999e0d9218a36a66b8d62af2a41f 451 kind=1 arity=65
 leaf clo-348f619da9295d79 0 "\x02:precision"
 leaf clo-348f619da9295d79 1 "get"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

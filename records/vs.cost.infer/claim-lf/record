@@ -3,7 +3,7 @@ name vs.cost.infer/claim-lf
 source src/vs/cost/infer.vs
 span sha256:4bce68771d259ad6cc52834f32dc3c4bb2b711f340773d3655b7d636ffe4337b 1203
 module fn fn.wasm sha256:8d29aca885d5e353e6e52fb565000121391f4af46a17783158b4cdbc05fa475c 2570 kind=1
-module clo-86f471846068bef2 clo-86f471846068bef2.wasm sha256:8f3ecedac5e814a1f1315bc444af37852074496fe6feb41bf57c67fa57b53066 1906 kind=1 cid=clo-86f471846068bef2 capc=1 argc=1
+module clo-86f471846068bef2 clo-86f471846068bef2.wasm sha256:4ac54a0c44977087a1c49175aa481dc0c381a2eb99af360144f96af43164761b 1914 kind=1 cid=clo-86f471846068bef2 capc=1 argc=1
 module clo-08916ff689786506 clo-08916ff689786506.wasm sha256:8cc9228ddf5a622688fe68fd550bdc4cfe9702ccb8a98c278cbe198753fdf46f 393 kind=1 cid=clo-08916ff689786506 capc=1 argc=0
 module clo-8d13ed3fa90199bb clo-8d13ed3fa90199bb.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 cid=clo-8d13ed3fa90199bb capc=0 argc=1
 module clo-4731718a955e7b70 clo-4731718a955e7b70.wasm sha256:f1b2f9c4176a33cce7e95717844fc84c16a27f1b1b3d54cd39c0887f65ae3687 382 kind=1 cid=clo-4731718a955e7b70 capc=0 argc=2
@@ -61,5 +61,8 @@ leaf clo-4731718a955e7b70 0 "vs.cost.infer/claim-lf"
 leaf clo-4731718a955e7b70 1 "vs.cost.infer/lf+"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/v-from
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/claim-lf" ["f"] [1 :let "num" [2 :fn []] [3 :if [4 :any "no-axiom symbol?"] [5 :call "vs.cost.infer/lf" [6 :any "vector-items"] [7 :any "no-axiom vs.core/rt-kvmap-own"]] [8 :if [9 :any "op call"] [10 :call "vs.cost.infer/lf" [11 :any "op call"] [12 :any "no-axiom vs.core/rt-kvmap-own"]] [13 :if [14 :let "and__0" [15 :any "no-axiom seq?"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom ="] [20 :if [21 :var "and__1"] [22 :any "no-axiom ="] [23 :var "and__1"]]] [24 :var "and__0"]]] [25 :let "vec__0" [26 :call "vs.cost.infer/v-of" [27 :var "f"]] [28 :let "_" [29 :any "no-axiom clojure.core/nth"] [30 :let "a" [31 :any "no-axiom clojure.core/nth"] [32 :let "b" [33 :any "no-axiom clojure.core/nth"] [34 :if [35 :let "and__0'1" [36 :any "op call"] [37 :if [38 :var "and__0'1"] [39 :any "no-axiom symbol?"] [40 :var "and__0'1"]]] [41 :call "vs.cost.infer/lf" [42 :any "vector-items"] [43 :any "no-axiom vs.core/rt-kvmap-own"]] [44 :if [45 :let "and__0'2" [46 :any "op call"] [47 :if [48 :var "and__0'2"] [49 :any "no-axiom symbol?"] [50 :var "and__0'2"]]] [51 :call "vs.cost.infer/lf" [52 :any "vector-items"] [53 :any "no-axiom vs.core/rt-kvmap-own"]] [54 :call "vs.cost.infer/bad-claim" [55 :var "f"]]]]]]]] [56 :if [57 :let "and__0'3" [58 :any "no-axiom seq?"] [59 :if [60 :var "and__0'3"] [61 :let "and__1'1" [62 :any "no-axiom <"] [63 :if [64 :var "and__1'1"] [65 :any "no-axiom ="] [66 :var "and__1'1"]]] [67 :var "and__0'3"]]] [68 :any "no-axiom reduce"] [69 :call "vs.cost.infer/bad-claim" [70 :var "f"]]]]]]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-8edca806a152deda
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
-module clo-8edca806a152deda clo-8edca806a152deda.wasm sha256:1b9b394515c4ece88da07df9e8e877298c1a1ba7d4078251a3d4b34f2380305f 767 kind=1 cid=clo-8edca806a152deda capc=2 argc=4 arity=70
+module clo-8edca806a152deda clo-8edca806a152deda.wasm sha256:ada7b04f9ef8047e53e4f211e530165acf61d9973c35bfb4a8a2487f8b6baf6f 660 kind=1 cid=clo-8edca806a152deda capc=2 argc=4 arity=70
 leaf clo-8edca806a152deda 0 "cohost.core/apply"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

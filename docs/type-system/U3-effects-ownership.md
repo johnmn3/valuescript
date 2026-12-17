@@ -931,6 +931,110 @@ summaries' source walk, §2.3; source). The coordinator ordered it (5:15 PM ET);
   - effect_rows stays 244/0, ownership 47/0 and cell_map 54/2. The five sources they walk open with a bare
     `(ns u3.…)`, with no `:require` (grep of the three test files), so they thread no alias either way.
 
+**Amended 2026-12-15, 10:47 PM ET, before the source edit: a root form ESC would cap is one auto-walk walks** (step 9,
+THE SEEN CALLEE guarded; source). The 12-14 11:09 AM ET amendment said that a form auto-walk does not walk gets no cap
+and so no inline: "a lost rewrite, never a wrong answer". It named only an `opt-allow-unresolved` that does not mark
+and a `vs.` namespace. It missed the main case. `auto-walk-eligible?` (analyzer.vs:19131) walks a root form only when
+it holds an arrow, F1, ZH, F5 / C9 or KSR site. A function whose let hands a map cell to a helper, with none of those,
+never reaches `esc-cap-top`. Its callee gets no cap, so step 9's guard refuses the inline that ESC made before step 9.
+- **Measured on #16's pair `beae6c991ce1ad03`** (the base `4fcc07a6a26`, which holds ts/unit-3 `acc8975f0`; vs-aot
+  direct compile, a fresh directory per run):
+  - escape_analysis_test is 90/1. The one failure is `a-callee-param-named-as-the-cell-inlines`: q-param-named-cell
+    10000 allocates 9,655 against its `< 100`.
+  - Probe `/var/tmp/u3/qpn/t.vs`, shipped pair `427bca2a` (no unit 3): q-param-named-cell 9 allocations, the same with
+    the callee's param named G 9, the vswap! written in place 9.
+  - The same probe on #16's pair: 15,783, 9,655 and 9.
+  - `VS_ESC_TRACE=1` on #16's pair: `inline bump-at: cap none, defs kept, entry none, parts none`.
+  - Probe `/var/tmp/u3/qel2/t.vs` on #16's pair puts the same body behind a `(do (reduce + 0 (range 1)) …)`, which
+    makes the root form eligible. The trace reads `cap made … guarded on 1 var(s)`, and the run allocates 60 (param F)
+    and 59 (param G). The unwalked twin in the same module allocates 15,783. The ~50 above the shipped 9 are the
+    reduce site's own.
+- **The edit:**
+  - `esc-cap-wants?` (new, after `esc-cap-top`) answers whether `esc-cap-top` would make a cap at depth 0: a call
+    `(h … c …)` in the form, where c is a name from `esc-map-names` handed on bare and h is a unit defn of this
+    namespace.
+  - The test on h is the one `esc-cap-callee!` makes: an `agg-defs` entry, not dynamic / macro / twice defined /
+    `--vs-redef`, and not the root form's own def (`f1-top-name`, which `auto-walk-analyze` puts in `f1-walk-q`). It
+    makes no cap and changes no state.
+  - `auto-walk-eligible?` takes `(if (java-lowering? ns) (esc-cap-wants? form ns) false)` as one more site in its
+    `or`, behind the same busy and `auto-walk-off?` tests. `java-lowering?` is ESC's own gate and `esc-cap-top`'s.
+  - No `vs.` namespace is eligible, so no corpus form changes.
+  - A program form that becomes eligible runs the walks `auto-walk-analyze` always runs. Each rewrites only its own
+    sites; the form has no arrow, F1, ZH, F5 or KSR site, or it would have been eligible already. That includes step
+    8's `eo-walk-top`: THE CONSTRUCTOR SEEN and THE OWNED CELL now also see such forms.
+- **Expected on the next pair:**
+  - `VS_ESC_TRACE=1` reads `cap made` for q-param-named-cell's bump-at;
+  - escape_analysis_test is 91/0, with q-param-named-cell near the shipped pair's 9;
+  - a-redefined-helper-runs-as-written stays green (the same guard);
+  - effect_rows 244/0, ownership 47/0, in_place 14/0 and cell_map 56/0 as on #16's pair.
+- **Not in #17** (C's 10:31 PM ET change list is frozen). It rides the build after #17.
+
+**Amended 2026-12-16, 3:34 AM ET (the second part 3:45 AM ET), before the source edit: the owned loop accumulator is
+one the loop updates, and a hoisted seed stays fresh for A2** (step 7, THE OWNED LOOP ACCUMULATOR; source). C's 3:30 AM
+ET report from landing #18: unit 7's pin
+`u7_axiom_pins_test/scope-carry` reads 5 blocks on main and 9 on #18. Its x is 5 where the row is 1: 4 more blocks a
+call, a class-3 handle not freed, a class 4 and two class 7. Its loop is
+`(loop [i 0 s (kv a)] (if (< i n) (recur (inc i) s) (count s)))`. It carries s and never updates it.
+- **Re-derived at the pin** (vs-aot direct compile, a fresh directory, probe `/var/tmp/u3/qcar/t.vs`: kv, carry, and
+  grows, the same loop with `(conj s i)`):
+
+  | probe | shipped pair `427bca2a` (no unit 3) | #16's pair `beae6c99` (unit 3) |
+  | --- | --- | --- |
+  | carry, n 0 / 1 / 1000 | 13 / 13 / 13 allocations | 17 / 17 / 17 |
+  | grows, n 1000 | 3,043 | 56 |
+
+  `VS_ESC_TRACE=1` on #16's pair shows carry's loop as `(let [zh__seed1 (kv a)] (if … (loop [i 0 s (transient
+  zh__seed1)] …`.
+- **The cause.** `zh-lin` answers x itself when x is the bare accumulator. So `zh-recur` takes `(recur (inc i) s)` as
+  linear, `zh-exit` takes `(count s)`, and every tail qualifies with no update in it. Before unit 3 this loop was never
+  a candidate: `zh-init-ok?` takes an empty literal or a local, and `(kv a)` is a call. Step 7 admits the `:fresh`
+  call, so the loop now gets a `(transient …)` it never writes and a `persistent!` at its exit. The same waste already
+  held for an empty literal or a local seed the loop never updates. That shape is rarer, and this fix covers it too.
+- **The edit:**
+  - `zh-upd` (new): a count. Every rewrite into an in-place update adds one: `zh-lin-mut`, `zh-lin-update` and
+    `zh-lin-in`, on success.
+  - `zh-lin-user`: a copy `h__zhr<i>` updates when building its body raised the count (its own sites added to it).
+    `zh-upd-helpers` (new) holds the names of the copies that update. It is emptied wherever `zh-helpers` is, so a
+    call to a copy made earlier in the root form (`had`) adds one only if that copy updates.
+  - `zh-step` needs no record: it builds a bare defn's body on every call, so the body's own sites count.
+  - `zh-loop-site-at` takes binding p only when `zh-tail-body`'s rewrite raised the count. Otherwise it tries the next
+    binding, as for a tail that does not qualify. So when a later binding is the one the loop updates, that binding
+    gets the builder. Before, the first linear binding won.
+  - `zh-site` (the reduce seed) is unchanged. A reduce whose step never updates its accumulator answers its seed. No
+    pin measures that shape, and C's report names the loop.
+  - A seed that is bound once in front of the loop (step 7's hoist) stays bound there when the builder goes to another
+    binding. The binding is one local and allocates nothing.
+- **The deftest**, `scope-carry-opens-no-builder`, beside scope-carry in `test/vs/u7_axiom_pins_test.vs`. carry's class-3
+  count equals kv's alone at n 0, 1 and 1000: no builder handle. grows at n 1 is one more than kv's, the builder its
+  `conj` writes into. That second check pins step 7's win, so a later edit cannot take it back by refusing every fresh
+  seed.
+- **Expected on the next pair:** scope-carry's x is 1 again (5 blocks), carry reads 13 allocations as on the shipped
+  pair, grows 1000 stays near 56, and u3_in_place, zh_local_seed and escape_analysis are unchanged.
+- **The same step's second effect** (C, 3:41 AM ET, from u7's 3:40 AM reading of class-4 blocks per 1,000 trips, main
+  `427bca2a` against #18's probe pair). Step 7 binds a `:fresh` seed once, in front of the site:
+  `(let [zh__seedN (f)] (if (zh-seed-test zh__seedN) FAST AS-WRITTEN))`. In AS-WRITTEN, the loop binding's init is the
+  local `zh__seedN`, not the call. A2 (`lu-loop-form`, THE SUPERSESSION) takes only a fresh init (`lu-fresh-form?`: a
+  literal, or a call of a fn with the fresh bit), so it writes no `rt-supersede` there:
+  - vector seed: 2,000 → 1. The builder takes it.
+  - set seed: 3,000 → 2,000. `zh-seed-test` sends a set down AS-WRITTEN, and the supersession is lost. Frees are equal,
+    so nothing leaks; the supersede path is what is gone.
+- **The edit, second part:**
+  - `zh-seed-syms` (new): the seed symbols `zh-loop-site` hoisted, pushed when it takes the hoisted loop. It is emptied
+    with `zh-helpers` where a root form's walk starts. A2 runs in that root form's analysis, after the walk.
+  - `lu-loop-form` takes a binding whose init is `identical?` to one of those symbols as fresh, beside `lu-fresh-at?`.
+    The test is identity, not the name, so no user local named `zh__seed…` is taken. Where a pass rebuilds the symbol,
+    A2 just stays off.
+  - Why it is sound:
+    - The seed is the value of a call whose summary answers `:fresh`.
+    - Between its let and the loop, only `zh-seed-test` reads it (`vector?`, `map?`, `record?`, `meta`).
+    - In AS-WRITTEN, and in the guard's fallback, which is the same form, the loop binding is its last use.
+    - So the loop local owns it alone, as it owned the call's value on main.
+    - A1 does not drop the let binding: its uses are a bare loop init and `(transient …)`, both escapes.
+- **The deftest**, `scope-supersede-set-seed`, beside scope-supersede. A set seeded from a direct call is measured
+  against the same loop seeded from a parameter, which A2 never supersedes. Each is taken as class-4 blocks at n 1000
+  less n 0. The difference is the supersession's sink, one class-4 block a trip: n, or n − 1 if the first trip's old
+  set is no block.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

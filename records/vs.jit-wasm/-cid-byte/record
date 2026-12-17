@@ -2,6 +2,12 @@ vs-record 1
 name vs.jit-wasm/-cid-byte
 source src/vs/jit_wasm.vs
 span sha256:cc44367d40da7c26cd406e88594d93875ccbcfe541c5c6b533c977118d3b2e28 970
-module fn fn.wasm sha256:f18e6643111a53adac7a598ef9b7151dd175d23917210183bb21498e7fe2d6ef 1153 kind=1
+module fn fn.wasm sha256:3554bbc8e60029f6730e919fd2bd98c6ee043035ab18f2629ffcbb28460d2466 1236 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[t0 :long] t0]]]
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/-cid-byte" ["st" "b"] [1 :let "a0" [2 :any "no-axiom bit-xor"] [3 :let "a1" [4 :call "vs.jit-wasm/frame-slot-int" [5 :var "st"] [6 :const 1]] [7 :let "a2" [8 :call "vs.jit-wasm/frame-slot-int" [9 :var "st"] [10 :const 2]] [11 :let "a3" [12 :call "vs.jit-wasm/frame-slot-int" [13 :var "st"] [14 :const 3]] [15 :let "t0" [16 :any "no-axiom *"] [17 :let "t1" [18 :any "no-axiom +"] [19 :let "t2" [20 :any "no-axiom +"] [21 :let "t3" [22 :any "no-axiom +"] [23 :any "op do"]]]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

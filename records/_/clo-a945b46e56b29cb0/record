@@ -2,7 +2,7 @@ vs-record 1
 name clo-a945b46e56b29cb0
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
-module clo-a945b46e56b29cb0 clo-a945b46e56b29cb0.wasm sha256:e4e775de541707fffd005e36485ec6cef2f3ca5e4cbb590e251411e7eacfec1b 1134 kind=1 cid=clo-a945b46e56b29cb0 capc=2 argc=2 arity=68
+module clo-a945b46e56b29cb0 clo-a945b46e56b29cb0.wasm sha256:d6bd10e03e63f159c250c48f376fdf6b8f2395e1d6736c5e14eec4725e9a4b59 1055 kind=1 cid=clo-a945b46e56b29cb0 capc=2 argc=2 arity=68
 leaf clo-a945b46e56b29cb0 0 "\x01clojure.lang.IDeref"
 leaf clo-a945b46e56b29cb0 1 "cohost.shim/instance-of?"
 leaf clo-a945b46e56b29cb0 2 "cohost.core/dot$deref"
@@ -12,4 +12,4 @@ leaf clo-a945b46e56b29cb0 5 "cohost.shim/RT-contains"
 leaf clo-a945b46e56b29cb0 6 "cohost.core/dot$reset"
 leaf clo-a945b46e56b29cb0 7 "cohost.core/conj"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

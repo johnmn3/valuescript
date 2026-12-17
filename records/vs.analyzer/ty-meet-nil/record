@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-meet-nil
 source src/vs/analyzer.vs
 span sha256:4decca69b8387129169f9789bad60c4a4cc6146f72c1decb9e449333b088ffbd 435
-module fn fn.wasm sha256:1e2c6b6653e66b414a78652c3a9645d71d3671257864251a244baaf18f052484 1506 kind=1
+module fn fn.wasm sha256:d7aa7b5c1dbbe2ad00beaf0fcc416ef81780c9cc75d8ac25dac5eb1a1344ea59 1861 kind=1
 module clo-648be916a9b6221e clo-648be916a9b6221e.wasm sha256:b755c03b1ec6b3bc6eacf871a9db028c3eb831f051cc6541a505b74bacbcfe11 675 kind=1 cid=clo-648be916a9b6221e capc=1 argc=2
 leaf fn 0 "vs.analyzer/ty-split-nil"
 leaf fn 1 ":nil"
@@ -17,13 +17,19 @@ leaf fn 9 "count"
 leaf fn 10 "conj"
 leaf fn 11 "vs.core/rt-supersede"
 leaf fn 12 "reduce"
-leaf fn 13 "vs.analyzer/ty-mk-or"
-leaf fn 14 ":none"
+leaf fn 13 "vs.analyzer/ty-ms-plain?"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.analyzer/ty-mk-or-all"
+leaf fn 16 ":none"
 leaf clo-648be916a9b6221e 0 ":nil"
 leaf clo-648be916a9b6221e 1 "values-equal"
 leaf clo-648be916a9b6221e 2 ":boolean"
 leaf clo-648be916a9b6221e 3 "conj"
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-drop
+inline vs.analyzer/ty-mk-or
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-meet-nil" ["t" "falsy"] [1 :let "w" [2 :call "vs.analyzer/ty-split-nil" [3 :var "t"]] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :call "vs.analyzer/ty-any?" [9 :var "w"]] [10 :var "w"] [11 :if [12 :if [13 :var "falsy"] [14 :any "no-axiom ="] [15 :const :other]] [16 :const :other] [17 :if [18 :if [19 :any "no-axiom vector?"] [20 :any "no-axiom ="] [21 :const :other]] [22 :call "vs.analyzer/ty-mk-or" [23 :any "no-axiom reduce"]] [24 :const :other]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

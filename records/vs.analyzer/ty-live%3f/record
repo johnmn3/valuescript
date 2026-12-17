@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-live?
+source src/vs/analyzer.vs
+span sha256:8941d455abedf6384630cb960d99332d0582d61ec178b98208b8e6797c6ba1bd 263
+module fn fn.wasm sha256:9a077bf31ba7f97864f739f3a71979d351c1c65142b1cb0ed452a323b5095d91 1080 kind=1
+leaf fn 0 "vs.analyzer/ty-live-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/ty-exact-mode"
+leaf fn 5 "VS_TYPES_EXACT"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "VS_TYPES_LIVE"
+inline vs.analyzer/ty-exact?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-live?" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :if [7 :call "vs.analyzer/ty-exact?"] [8 :const :other] [9 :any "no-axiom ="]] [10 :any "op do"]] [11 :any "no-axiom ="]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

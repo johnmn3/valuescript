@@ -5,12 +5,16 @@
 ;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "clojure/java"
  :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
- :why "K6 (THE DEFAULT CORE, claude/dreamy-meitner-3h03ct, 2026-12-14): the Java prelude is served from records (toolchain/eve-closure.txt, minted by eve-mint with the cohost family), adding 2 namespaces (83 records) to this library; widened by wasi:cli/stdin, wasi:clocks/wall-clock, wasi:filesystem/preopens, wasi:filesystem/types, wasi:io/streams (release census of this tree)."
+ :why "K6 (THE DEFAULT CORE, claude/dreamy-meitner-3h03ct, 2026-12-14): the Java prelude is served from records (toolchain/eve-closure.txt, minted by eve-mint with the cohost family), adding 2 namespaces (83 records) to this library; widened by wasi:cli/stdin, wasi:clocks/wall-clock, wasi:filesystem/preopens, wasi:filesystem/types, wasi:io/streams (release census of this tree).; widened by wasi:cli/stderr, wasi:cli/stdout, wasi:clocks/monotonic-clock, wasi:io/poll (K6 merge of main 775cfae3270, 2026-12-17: release census of the merged records; main's vs.core reaches them, e.g. task-loop!/Thread/sleep, rt-write)"
  :namespaces #{"clojure.java.io" "vaclojure.java.io"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "clojure.java.io/-slurp -> clojure.java.io/make-reader -> … -> java.io.File/-hread -> wasi/fd-read (4 hops)"
            "wasi:clocks/wall-clock" "clojure.java.io/-slurp -> clojure.java.io/close-after -> … -> vs.core/task-loop! -> System/currentTimeMillis (9 hops)"
            "wasi:filesystem/preopens" "clojure.java.io/-slurp -> clojure.java.io/make-reader -> … -> java.io.File/-hread -> wasi/path-read (4 hops)"
            "wasi:filesystem/types" "clojure.java.io/-slurp -> clojure.java.io/make-reader -> … -> java.io.File/-hread -> wasi/path-read (4 hops)"
-           "wasi:io/streams" "clojure.java.io/-slurp -> clojure.java.io/make-reader -> … -> java.io.File/-hread -> wasi/fd-read (4 hops)"}
+           "wasi:io/streams" "clojure.java.io/-slurp -> clojure.java.io/make-reader -> … -> java.io.File/-hread -> wasi/fd-read (4 hops)"
+           "wasi:cli/stderr" "clojure.java.io/-slurp -> clojure.java.io/close-after -> … -> vs.core/task-run! -> vs.core/rt-write (11 hops)"
+           "wasi:cli/stdout" "clojure.java.io/-slurp -> clojure.java.io/close-after -> … -> vs.core/task-run! -> vs.core/rt-write (11 hops)"
+           "wasi:clocks/monotonic-clock" "clojure.java.io/-slurp -> clojure.java.io/close-after -> … -> vs.core/task-loop! -> Thread/sleep (9 hops)"
+           "wasi:io/poll" "clojure.java.io/-slurp -> clojure.java.io/close-after -> … -> vs.core/task-loop! -> Thread/sleep (9 hops)"}
  :dynamic false}

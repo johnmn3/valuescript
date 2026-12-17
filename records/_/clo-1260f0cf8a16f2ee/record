@@ -2,11 +2,11 @@ vs-record 1
 name clo-1260f0cf8a16f2ee
 source src/java/util/LinkedHashMap.vs
 span sha256:9f2c4a16e81c03df59177d09e4e2d6b82a73f71a78695001a270a8c2128e625a 793
-module clo-1260f0cf8a16f2ee clo-1260f0cf8a16f2ee.wasm sha256:9fc35580c2751d0eab77311ab983ec994ecb3600b16f9b7e5faa56514fd258b2 516 kind=1 cid=clo-1260f0cf8a16f2ee capc=0 argc=1 arity=65
+module clo-1260f0cf8a16f2ee clo-1260f0cf8a16f2ee.wasm sha256:9fc35580c2751d0eab77311ab983ec994ecb3600b16f9b7e5faa56514fd258b2 516 kind=1 arity=65
 leaf clo-1260f0cf8a16f2ee 0 "\x02:state"
 leaf clo-1260f0cf8a16f2ee 1 "get"
 leaf clo-1260f0cf8a16f2ee 2 "deref"
 leaf clo-1260f0cf8a16f2ee 3 "java.util.AbstractMap/-entries"
 leaf clo-1260f0cf8a16f2ee 4 "last"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

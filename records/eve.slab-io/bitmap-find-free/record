@@ -3,7 +3,7 @@ name eve.slab-io/bitmap-find-free
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:85cb9f2b906417bed8b624ff39f7ca1bb9992b7dbfc80c76868de810ff9351e3 797
 module meta meta.wasm sha256:a6ce3620bb9c718d910747a9c49d03558ff681bb258d99a84e68e1fa9542c1be 971 kind=0
-module fn fn.wasm sha256:3ba28666d51f79bb74d7c67d3923b87ca3554a05947157754d019b50266dd7ff 5049 kind=1 arity=68
+module fn fn.wasm sha256:c13b0ba637cc038b1786b1fcf0d1924bf03dfc95cfc02ee9993145ce8616eb84 2853 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,13 +26,14 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "eve.mem/imr-bitmap-find-free"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "mmap/load-i32"
-leaf fn 8 "vs.core/num-lt"
+leaf fn 2 "eve.mem/imr-bitmap-find-free"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "vs.core/num-lt"
 inline eve.slab-io/low-bit
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/bitmap-find-free" ["r" "bm-off" "total-bits" "start-bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "base" [4 :op "+" ["raw" "raw"] [5 :var "r"] [6 :var "bm-off"]] [7 :let "words" [8 :any "no-axiom vs.core/num-ushr"] [9 :loop [["w" [10 :any "no-axiom vs.core/num-ushr"]] ["b" [11 :op "bit-and" ["raw" "raw"] [12 :var "start-bit"] [13 :const 31]]]] [14 :if [15 :any "no-axiom vs.core/num-ge"] [16 :const -1] [17 :let "free" [18 :op "bit-and" ["raw" "raw"] [19 :any "no-axiom vs.core/num-bnot"] [20 :any "no-axiom vs.core/rt-lng-bits"]] [21 :let "m" [22 :if [23 :any "no-axiom vs.core/num-pos?"] [24 :op "bit-and" ["raw" "raw"] [25 :var "free"] [26 :op "bit-and" ["raw" "raw"] [27 :any "no-axiom vs.core/num-shl"] [28 :any "no-axiom vs.core/rt-lng-bits"]]] [29 :var "free"]] [30 :if [31 :any "no-axiom vs.core/num-zero?"] [32 :recur [33 :op "inc" ["raw"] [34 :var "w"]] [35 :const 0]] [36 :let "bit" [37 :op "+" ["raw" "raw"] [38 :op "*" ["raw" "raw"] [39 :const 32] [40 :var "w"]] [41 :call "eve.slab-io/low-bit" [42 :var "m"]]] [43 :if [44 :op "<" ["raw" "raw"] [45 :var "bit"] [46 :var "total-bits"]] [47 :var "bit"] [48 :const -1]]]]]]]]]] [49 :call "eve.mem/imr-bitmap-find-free" [50 :var "r"] [51 :var "bm-off"] [52 :var "total-bits"] [53 :var "start-bit"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

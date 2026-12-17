@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/ty-pred-key
+source src/vs/analyzer.vs
+span sha256:a69a285d0ef52b47599bb1043c18dd6bb16656554b21a0c841e298a58249185b 580
+module fn fn.wasm sha256:c7cc599765ed9455736215471fd574d3c043581dba3a5a35fa2311c94adbe323 1367 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.analyzer/ty-pred-head?"
+leaf fn 2 ":Arith"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "count"
+leaf fn 6 "vs.analyzer/ty-print"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "["
+leaf fn 10 "str"
+leaf fn 11 " "
+leaf fn 12 "]"
+leaf fn 13 "identity"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-pred-key" ["p" "ren" "qmark"] [1 :let "h" [2 :any "no-axiom nth"] [3 :if [4 :call "vs.analyzer/ty-pred-head?" [5 :var "h"]] [6 :let "arith" [7 :any "no-axiom ="] [8 :let "pieces" [9 :loop [["i" [10 :const 1]] ["acc" [11 :any "vector-items"]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :any "conj-receiver"]] [17 :var "acc"]]] [18 :any "vector-items"]]] [19 :any "vector-items"]]]]
+cost none :any 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

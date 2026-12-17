@@ -1,132 +1,49 @@
 vs-record 1
 name vs.analyzer/ty-generalize
 source src/vs/analyzer.vs
-span sha256:0c8e258e5f8b7d0703e69c85edb59a17cc12fb4075a3ca61b173ae896d27535f 3597
-module fn fn.wasm sha256:a9d3776dd9726f9d2e1da5093175178d3350587b6eefbfdb6324a080dbd03dca 4561 kind=1
-module clo-6684daeb71ed54f1 clo-6684daeb71ed54f1.wasm sha256:f8156bb8734776e14caee4c5306484ee601bc02590d7d6f8c6583b81f6631a95 353 kind=1 cid=clo-6684daeb71ed54f1 capc=0 argc=2
-module clo-b54956c25ec8fdab clo-b54956c25ec8fdab.wasm sha256:1ef25239272f40a5f41d2f8d1fc2dab0e783d76917048f9155c5009876e29e89 770 kind=1 cid=clo-b54956c25ec8fdab capc=1 argc=2
-module clo-e4eb89968c85be31 clo-e4eb89968c85be31.wasm sha256:4f7bf2e38f93ca19c211334af5be09d06dedafc33dd7312e2cae575cabadba93 522 kind=1 cid=clo-e4eb89968c85be31 capc=2 argc=2
-module clo-c609626107787bfa clo-c609626107787bfa.wasm sha256:e2c24cf0e7cb180ed62743eb4dd90f193884a45455ce4aa65fd866ac202063b3 342 kind=1 cid=clo-c609626107787bfa capc=1 argc=1
-module clo-7dad4269a8068b51 clo-7dad4269a8068b51.wasm sha256:89fad76c6a9ab528160ab47c9d3c8a4bef3d736a8370c0162434860ceca9c726 356 kind=1 cid=clo-7dad4269a8068b51 capc=2 argc=2
-module clo-d5aaf635b22fe162 clo-d5aaf635b22fe162.wasm sha256:25b2838d5e5d436b0496f47ef37fc52b4cd45f3abdbc985a49cd5f6106484fa1 446 kind=1 cid=clo-d5aaf635b22fe162 capc=1 argc=2
-module clo-a4d061e2982db0c9 clo-a4d061e2982db0c9.wasm sha256:f0950a78af87aee48f2fca3f7782f308f4a739e729860e2cd27adc914af4f5a9 419 kind=1 cid=clo-a4d061e2982db0c9 capc=1 argc=2
-module clo-b04e88aa61efff28 clo-b04e88aa61efff28.wasm sha256:5120cccd789f6674705ef05dab426eaa71affa80a8abc347c6e85e42e574e216 452 kind=1 cid=clo-b04e88aa61efff28 capc=0 argc=2
-module clo-564d8b1ea4c47f2f clo-564d8b1ea4c47f2f.wasm sha256:1b3a56a92773e1cd9b50d2036304f1fe65debff423ba27bcc0dc4c036d01945b 2161 kind=1 cid=clo-564d8b1ea4c47f2f capc=4 argc=2
-module clo-3567002b1e2edd7c clo-3567002b1e2edd7c.wasm sha256:b095b0c3696e10ea417c73b3b1288de4ca5f388ab3c37423fdc53effade20df1 1011 kind=1 cid=clo-3567002b1e2edd7c capc=3 argc=1
-module clo-66d70a4b8208327c clo-66d70a4b8208327c.wasm sha256:25b2838d5e5d436b0496f47ef37fc52b4cd45f3abdbc985a49cd5f6106484fa1 446 kind=1 cid=clo-66d70a4b8208327c capc=1 argc=2
-module clo-14968336738eafa8 clo-14968336738eafa8.wasm sha256:14192b8b4fe9f5227cd52a41aaafe428c56766f382191d7374e7f81a3db1246f 449 kind=1 cid=clo-14968336738eafa8 capc=2 argc=2
-module clo-6e58c0a2291dd67c clo-6e58c0a2291dd67c.wasm sha256:157e8ab0699472e4b03cea5ec26cc47e1802da0417b25ea01cd1f28f81728596 523 kind=1 cid=clo-6e58c0a2291dd67c capc=1 argc=2
-leaf fn 0 "vs.analyzer/ty-solve-plain!"
-leaf fn 1 "vs.analyzer/ty-cycle-vars"
-leaf fn 2 "count"
-leaf fn 3 "vs.analyzer/ty-iterate!"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "vs.analyzer/ty-zonk"
-leaf fn 6 "clo-6684daeb71ed54f1"
-leaf fn 7 "identity"
-leaf fn 8 "clo-b54956c25ec8fdab"
-leaf fn 9 "vs.core/rt-setof-own"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "vs.analyzer/ty-preds"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "reduce"
-leaf fn 15 "nth"
-leaf fn 16 "vs.analyzer/ty-vars-walk"
-leaf fn 17 "clo-e4eb89968c85be31"
-leaf fn 18 "values-equal"
-leaf fn 19 "clo-7dad4269a8068b51"
-leaf fn 20 "into"
-leaf fn 21 "clo-d5aaf635b22fe162"
-leaf fn 22 "clo-a4d061e2982db0c9"
-leaf fn 23 "clo-564d8b1ea4c47f2f"
-leaf fn 24 "vs.core/rt-kvec?"
-leaf fn 25 "seq"
-leaf fn 26 "first"
-leaf fn 27 ":Arith"
-leaf fn 28 ":Join"
-leaf fn 29 ":Get"
-leaf fn 30 ":Assoc"
-leaf fn 31 ":Dissoc"
-leaf fn 32 ":Conj"
-leaf fn 33 ":Seqable"
-leaf fn 34 ":Reducible"
-leaf fn 35 ":Associative"
-leaf fn 36 ":Call"
-leaf fn 37 "vs.analyzer/ty-walk"
-leaf fn 38 "vs.analyzer/ty-var?"
-leaf fn 39 ":any"
-leaf fn 40 ":ambiguous"
-leaf fn 41 "vs.core/rt-vec-lit"
-leaf fn 42 "vs.analyzer/ty-sub"
-leaf fn 43 "assoc"
-leaf fn 44 ":recursive-type"
-leaf fn 45 "swap!"
-leaf fn 46 "next"
-leaf fn 47 "clo-66d70a4b8208327c"
-leaf fn 48 "reset!"
-leaf fn 49 "vs.analyzer/ty-generalize"
-leaf fn 50 "clo-14968336738eafa8"
-leaf fn 51 ":all"
-leaf clo-6684daeb71ed54f1 0 "vs.core/rt-set-assoc"
-leaf clo-b54956c25ec8fdab 0 "vs.analyzer/ty-zonk"
-leaf clo-b54956c25ec8fdab 1 "vs.analyzer/ty-vars-walk"
-leaf clo-b54956c25ec8fdab 2 "count"
-leaf clo-b54956c25ec8fdab 3 "values-equal"
-leaf clo-b54956c25ec8fdab 4 "nth"
-leaf clo-b54956c25ec8fdab 5 "contains?"
-leaf clo-b54956c25ec8fdab 6 "conj"
-leaf clo-b54956c25ec8fdab 7 "vs.core/rt-passoc"
-leaf clo-e4eb89968c85be31 0 "clo-c609626107787bfa"
-leaf clo-e4eb89968c85be31 1 "get"
-leaf clo-e4eb89968c85be31 2 "some"
-leaf clo-e4eb89968c85be31 3 "conj"
-leaf clo-c609626107787bfa 0 "contains?"
-leaf clo-7dad4269a8068b51 0 "get"
-leaf clo-7dad4269a8068b51 1 "reduce"
-leaf clo-d5aaf635b22fe162 0 "contains?"
-leaf clo-d5aaf635b22fe162 1 "conj"
-leaf clo-a4d061e2982db0c9 0 "clo-b04e88aa61efff28"
-leaf clo-a4d061e2982db0c9 1 "get"
-leaf clo-a4d061e2982db0c9 2 "reduce"
-leaf clo-b04e88aa61efff28 0 "get"
-leaf clo-b04e88aa61efff28 1 "vs.core/rt-passoc"
-leaf clo-564d8b1ea4c47f2f 0 "nth"
-leaf clo-564d8b1ea4c47f2f 1 ":Arith"
-leaf clo-564d8b1ea4c47f2f 2 "values-equal"
-leaf clo-564d8b1ea4c47f2f 3 ":Join"
-leaf clo-564d8b1ea4c47f2f 4 ":Get"
-leaf clo-564d8b1ea4c47f2f 5 ":Assoc"
-leaf clo-564d8b1ea4c47f2f 6 ":Dissoc"
-leaf clo-564d8b1ea4c47f2f 7 ":Conj"
-leaf clo-564d8b1ea4c47f2f 8 ":Seqable"
-leaf clo-564d8b1ea4c47f2f 9 ":Reducible"
-leaf clo-564d8b1ea4c47f2f 10 ":Associative"
-leaf clo-564d8b1ea4c47f2f 11 ":Call"
-leaf clo-564d8b1ea4c47f2f 12 "get"
-leaf clo-564d8b1ea4c47f2f 13 "identity"
-leaf clo-564d8b1ea4c47f2f 14 "clo-3567002b1e2edd7c"
-leaf clo-564d8b1ea4c47f2f 15 "vs.analyzer/ty-pred-in-vars"
-leaf clo-564d8b1ea4c47f2f 16 "some"
-leaf clo-564d8b1ea4c47f2f 17 "conj"
-leaf clo-3567002b1e2edd7c 0 "contains?"
-leaf clo-3567002b1e2edd7c 1 "get"
-leaf clo-3567002b1e2edd7c 2 "count"
-leaf clo-3567002b1e2edd7c 3 "nth"
-leaf clo-3567002b1e2edd7c 4 "values-equal"
-leaf clo-3567002b1e2edd7c 5 "less-than"
-leaf clo-66d70a4b8208327c 0 "contains?"
-leaf clo-66d70a4b8208327c 1 "conj"
-leaf clo-14968336738eafa8 0 "clo-6e58c0a2291dd67c"
-leaf clo-14968336738eafa8 1 "get"
-leaf clo-14968336738eafa8 2 "reduce"
-leaf clo-6e58c0a2291dd67c 0 "nth"
-leaf clo-6e58c0a2291dd67c 1 "contains?"
-leaf clo-6e58c0a2291dd67c 2 "conj"
-inline vs.analyzer/ty-any
-inline vs.analyzer/ty-bind!
-inline vs.analyzer/ty-in?
-inline vs.analyzer/ty-out-ix
-inline vs.analyzer/ty-solve!
+span sha256:7c90865676fd400a21e93afbac8455e719ab55a01a7e76ab3796928386dc334b 1846
+module fn fn.wasm sha256:c53d287b0eaea0a299d2b5c5960ca30ac27d63fb296edac6af2d27832083d898 4102 kind=1
+leaf fn 0 "vs.analyzer/ty-settle!"
+leaf fn 1 "vs.analyzer/ty-gz-at"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "some?"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.analyzer/ty-sub"
+leaf fn 7 "vs.analyzer/ty-zk"
+leaf fn 8 "vs.analyzer/ty-generalize-at"
+leaf fn 9 "vs.analyzer/ty-gz-pre"
+leaf fn 10 "vs.analyzer/ty-pend"
+leaf fn 11 "vs.analyzer/ty-gz-dedupe"
+leaf fn 12 "vs.analyzer/ty-vars-walk"
+leaf fn 13 "vs.analyzer/ty-live-mode"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.analyzer/ty-exact-mode"
+leaf fn 16 "VS_TYPES_EXACT"
+leaf fn 17 "System/getenv"
+leaf fn 18 "1"
+leaf fn 19 "VS_TYPES_LIVE"
+leaf fn 20 "vs.analyzer/ty-gz-live"
+leaf fn 21 "nth"
+leaf fn 22 "count"
+leaf fn 23 "vs.analyzer/ty-stat"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.analyzer/ty-gz-twins"
+leaf fn 26 "vs.analyzer/ty-unify!"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "vs.analyzer/ty-generalize"
+leaf fn 29 "vs.analyzer/ty-gz-occ"
+leaf fn 30 "vs.analyzer/ty-gz-levels"
+leaf fn 31 "vs.analyzer/ty-gz-kept"
+leaf fn 32 "vs.analyzer/ty-gz-amb"
+leaf fn 33 "vs.analyzer/ty-gz-amb-bind!"
+leaf fn 34 "vs.analyzer/ty-gz-scheme"
+inline vs.analyzer/ty-gz-twins!
+inline vs.analyzer/ty-live?
+inline vs.analyzer/ty-stat-gz!
+inline vs.analyzer/ty-zonk-in
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-generalize" ["body0" "final"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -28,5 +28,8 @@ inline vs.analyzer/f1-locals0
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/rd-cx
 inline vs.analyzer/rd-def-head?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/rd-aprime-site?" ["form" "ns" "lnm"] [1 :if [2 :call "vs.macros/f6-on?"] [3 :if [4 :if [5 :call "vs.analyzer/rd-def-head?" [6 :var "form"]] [7 :any "no-axiom ="] [8 :const :other]] [9 :if [10 :call "vs.analyzer/agg-emit-names-ok?" [11 :call "vs.analyzer/f1-locals0"] [12 :var "ns"]] [13 :let "cx" [14 :call "vs.analyzer/rd-cx" [15 :var "ns"]] [16 :let "old" [17 :any "no-axiom deref"] [18 :let "_" [19 :any "no-axiom reset!"] [20 :let "s2" [21 :call "vs.analyzer/f6-direct-a-site" [22 :any "no-axiom form-nth"] [23 :var "cx"]] [24 :let "r" [25 :if [26 :any "no-axiom form-list?"] [27 :if [28 :call "vs.analyzer/f6-direct-is-sym?" [29 :any "no-axiom form-nth"] [30 :var "lnm"]] [31 :any "no-axiom not"] [32 :const :other]] [33 :const :other]] [34 :any "op do"]]]]]] [35 :const :other]] [36 :const :other]] [37 :const :other]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

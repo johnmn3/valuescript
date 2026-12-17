@@ -6,5 +6,8 @@ module fn fn.wasm sha256:2b183cfe189690ecf989c8276f4ce88c945402249eb180eb41a38c7
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 leaf fn 2 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.net.URI/scheme?" ["b"] [1 :let "or__0" [2 :call "java.net.URI/alpha?" [3 :var "b"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :call "java.net.URI/digit?" [9 :var "b"]] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom ="] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :let "or__3" [19 :any "no-axiom ="] [20 :if [21 :var "or__3"] [22 :var "or__3"] [23 :any "no-axiom ="]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

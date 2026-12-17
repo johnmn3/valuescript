@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-len-1to3
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:a6cbd8daefef825acfcc92a2b7bea2f790637c148bd374a23d37e58e27b9dda2 451
 module meta meta.wasm sha256:b66fcfacb3156e25cbb65f433bb750ead79bdc68aa108431b83d764e94719542 822 kind=0
-module fn fn.wasm sha256:4ec221eabf683f0afbcf320043d2a90fc66ea79599337bceea950ca2e6cbecb4 37731 kind=1 arity=66
+module fn fn.wasm sha256:ef6b6520c671e055e3c4f01b7ce44dc647b57ee38c08e61e06eed2b21c995ad2 29769 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-1to3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,26 +26,29 @@ leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/num-dec"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "eve.hamt-util/u32-range"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.core/num-mod"
-leaf fn 11 "eve.hamt-util/pow2-table"
-leaf fn 12 "vs.core/rt-nth-door"
-leaf fn 13 "vs.core/rt-same?"
-leaf fn 14 "vs.core/prog--nth--2"
-leaf fn 15 "eve.hamt-util/xxh3-secret"
-leaf fn 16 "vs.core/num-double"
-leaf fn 17 "identity"
-leaf fn 18 "vs.core/rt-vec-lit"
-leaf fn 19 "eve.hamt-util/xxh64-avalanche"
-leaf fn 20 "vs.core/num-long"
+leaf fn 5 "eve.hamt-util/u32-range"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-mod"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.hamt-util/pow2-table"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/rt-same?"
+leaf fn 13 "vs.core/prog--nth--2"
+leaf fn 14 "eve.hamt-util/xxh3-secret"
+leaf fn 15 "vs.core/num-double"
+leaf fn 16 "identity"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "eve.hamt-util/xxh64-avalanche"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-dec"
 inline eve.hamt-util/bswap32
 inline eve.hamt-util/rotl32
 inline eve.hamt-util/s32
 inline eve.hamt-util/ubyte
 inline eve.hamt-util/xor32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.hamt-util/xxh3-len-1to3" ["buf" "len"] [1 :let "c1" [2 :call "eve.hamt-util/ubyte" [3 :var "buf"] [4 :const 0]] [5 :let "c2" [6 :call "eve.hamt-util/ubyte" [7 :var "buf"] [8 :op "quot" ["box" "box"] [9 :var "len"] [10 :const 2]]] [11 :let "c3" [12 :call "eve.hamt-util/ubyte" [13 :var "buf"] [14 :op "dec" ["box"] [15 :var "len"]]] [16 :let "combinedl" [17 :any "no-axiom vs.core/num-mod"] [18 :let "combinedh" [19 :call "eve.hamt-util/rotl32" [20 :call "eve.hamt-util/bswap32" [21 :var "combinedl"]] [22 :const 13]] [23 :let "bitflipl" [24 :call "eve.hamt-util/xor32" [25 :call "eve.hamt-util/s32" [26 :const 0]] [27 :call "eve.hamt-util/s32" [28 :const 4]]] [29 :let "bitfliph" [30 :call "eve.hamt-util/xor32" [31 :call "eve.hamt-util/s32" [32 :const 8]] [33 :call "eve.hamt-util/s32" [34 :const 12]]] [35 :any "vector-items"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

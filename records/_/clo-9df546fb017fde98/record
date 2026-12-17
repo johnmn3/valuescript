@@ -2,7 +2,11 @@ vs-record 1
 name clo-9df546fb017fde98
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d7c6f473d06aa64c314e01b6ff2dc6da24ad02e407d595ef120c7e05085f27a0 203
-module clo-9df546fb017fde98 clo-9df546fb017fde98.wasm sha256:4add904d588acfb321dfc2f09dbda286fb59b785e9d861ec796b8f27fa1a62b2 450 kind=1 cid=clo-9df546fb017fde98 capc=0 argc=1 arity=65
-leaf clo-9df546fb017fde98 0 "cohost.io/server-port"
+module clo-9df546fb017fde98 clo-9df546fb017fde98.wasm sha256:327786a3d7f2fdb2fc8c0ce2cd6100cb5b2d0c2a7b64679d7a34f9ef71f36d19 593 kind=1 cid=clo-9df546fb017fde98 capc=0 argc=1 arity=65
+leaf clo-9df546fb017fde98 0 "\x02:state"
+leaf clo-9df546fb017fde98 1 "vs.core/rt-get-door"
+leaf clo-9df546fb017fde98 2 "vs.core/prog--get--2"
+leaf clo-9df546fb017fde98 3 "deref"
+leaf clo-9df546fb017fde98 4 "\x02:port"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

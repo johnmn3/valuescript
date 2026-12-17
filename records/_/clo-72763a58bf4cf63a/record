@@ -2,7 +2,11 @@ vs-record 1
 name clo-72763a58bf4cf63a
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d7c6f473d06aa64c314e01b6ff2dc6da24ad02e407d595ef120c7e05085f27a0 203
-module clo-72763a58bf4cf63a clo-72763a58bf4cf63a.wasm sha256:a6d5e86a713f5df59b22cbdb222af1a8333c9a5687541ed52874f0c77478ca6a 456 kind=1 cid=clo-72763a58bf4cf63a capc=0 argc=1 arity=65
-leaf clo-72763a58bf4cf63a 0 "cohost.io/socket-local-port"
+module clo-72763a58bf4cf63a clo-72763a58bf4cf63a.wasm sha256:a9ad7367e508199655e19700df68f9ad9ed537eda0a966ca55293868b8bd1509 599 kind=1 cid=clo-72763a58bf4cf63a capc=0 argc=1 arity=65
+leaf clo-72763a58bf4cf63a 0 "\x02:state"
+leaf clo-72763a58bf4cf63a 1 "vs.core/rt-get-door"
+leaf clo-72763a58bf4cf63a 2 "vs.core/prog--get--2"
+leaf clo-72763a58bf4cf63a 3 "deref"
+leaf clo-72763a58bf4cf63a 4 "\x02:local-port"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

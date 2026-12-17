@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/valtypes-end
 source src/vs/toolchain/meter.vs
 span sha256:4fd0d690090155d451025211a2afee907f08094b7f9952230d33c508dd162ad7 330
-module fn fn.wasm sha256:d144889cc3d3cd545d1a42d2a31fd82cd7b805be5c72da08fa2e46379807f044 1440 kind=1
+module fn fn.wasm sha256:5b2759a3b0f1844c66b89793fd887382a2be3de6b3f41059f4ef1d48dec25d50 1584 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "values-equal"
@@ -16,7 +16,14 @@ leaf fn 9 "\x02:why"
 leaf fn 10 "assoc"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/rt-lng-bits"
 inline vs.toolchain.meter/refuse
 inline vs.toolchain.meter/uleb
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add :long t2 t1] [:Arith :add t3 t4 t2] [:Arith :add t3 t5 t6] [:Arith :mul t7 :long t4] [:Arith :mul t8 :long t5] [:Arith :sub t7 :long t8] [:Join :long t6 t3] [:Seqable t0 t7]] [:fn [[t0 :long] t1]]]
+typed 0 any,long>long fn$t0
+typed 1 any,long>double fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.toolchain.meter/valtypes-end" ["bs" "p"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "p"]] [5 :let "q" [6 :call "vs.toolchain.meter/leb-end" [7 :var "bs"] [8 :var "p"]] [9 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

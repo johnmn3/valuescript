@@ -3,7 +3,7 @@ name cohost.io/text-buf-str
 source vendor/cohost/src/cohost/io.cljc
 span sha256:ae2c5b46b1ad18cefd07cadde85a131a4a41380dab72f7b7435b82f3f814accf 263
 module meta meta.wasm sha256:8a5e7e53582ff1c059e8f3eaa323aa83579a7eb24e31070773b8962557e537e4 798 kind=0
-module fn fn.wasm sha256:12cc797a84aabb2637961542cb36e19f7ba20a284ec692314bfa42023f72fdf5 1023 kind=1 arity=65
+module fn fn.wasm sha256:33349541dc8a21d82a58885ccc06fed43c9233a9d20351f5e972e09df5f18814 956 kind=1 arity=65
 leaf meta 0 "cohost.io/text-buf-str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,10 +24,10 @@ leaf fn 0 ""
 leaf fn 1 "string?"
 leaf fn 2 "sequential?"
 leaf fn 3 "vs.interop/java-str"
-leaf fn 4 "make-fn-value"
-leaf fn 5 "make-variadic-fn"
-leaf fn 6 "apply"
-leaf fn 7 "cons"
-leaf fn 8 "seq-rest"
+leaf fn 4 "lookup-value"
+leaf fn 5 "apply"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/text-buf-str" ["buf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom string?"] [6 :var "buf"] [7 :if [8 :const :other] [9 :const :other] [10 :if [11 :any "no-axiom sequential?"] [12 :any "no-axiom apply"] [13 :call "vs.interop/java-str" [14 :var "buf"]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

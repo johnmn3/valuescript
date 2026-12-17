@@ -3,7 +3,7 @@ name cohost.shim/decode-bytes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:830474753de57fef51bb5137b45fc39f54c2d155204908c13e76134f06bac6ed 933
 module meta meta.wasm sha256:ad34f53cd8821624468430474313a2e894dc362352ce7d7a4047cf96ef239160 943 kind=0
-module fn fn.wasm sha256:a0d38f8f5366356127d12a80afae0cb74fabee932a5e1b75459f4b0a16788f15 6561 kind=1 arity=68
+module fn fn.wasm sha256:c20270b13a7c6ff93dde7c3ff92c799c69ef4408c74fab87b275d6af8ce49bd0 6482 kind=1 arity=68
 leaf meta 0 "cohost.shim/decode-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,5 +56,8 @@ leaf fn 27 "vs.core/prog-h-throwable"
 leaf fn 28 "throw-error"
 leaf fn 29 "vs.core/num-inc"
 inline cohost.shim/ubyte
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/decode-bytes" ["bs" "off" "len" "cs-name"] [1 :let "case__0" [2 :var "cs-name"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :call "cohost.shim/decode-utf8" [6 :var "bs"] [7 :var "off"] [8 :var "len"]] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :call "cohost.shim/decode-utf16" [12 :var "bs"] [13 :var "off"] [14 :var "len"] [15 :const :other]] [16 :if [17 :any "no-axiom vs.core/num-equals"] [18 :call "cohost.shim/decode-utf16" [19 :var "bs"] [20 :var "off"] [21 :var "len"] [22 :const :other]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :if [26 :let "and__0" [27 :any "no-axiom vs.core/num-ge"] [28 :if [29 :var "and__0"] [30 :let "and__1" [31 :any "no-axiom vs.core/num-equals"] [32 :if [33 :var "and__1"] [34 :any "no-axiom vs.core/num-equals"] [35 :var "and__1"]]] [36 :var "and__0"]]] [37 :call "cohost.shim/decode-utf16" [38 :var "bs"] [39 :op "+" ["box" "box"] [40 :var "off"] [41 :const 2]] [42 :op "-" ["box" "box"] [43 :var "len"] [44 :const 2]] [45 :const :other]] [46 :if [47 :let "and__0'1" [48 :any "no-axiom vs.core/num-ge"] [49 :if [50 :var "and__0'1"] [51 :let "and__1'1" [52 :any "no-axiom vs.core/num-equals"] [53 :if [54 :var "and__1'1"] [55 :any "no-axiom vs.core/num-equals"] [56 :var "and__1'1"]]] [57 :var "and__0'1"]]] [58 :call "cohost.shim/decode-utf16" [59 :var "bs"] [60 :op "+" ["box" "box"] [61 :var "off"] [62 :const 2]] [63 :op "-" ["box" "box"] [64 :var "len"] [65 :const 2]] [66 :const :other]] [67 :call "cohost.shim/decode-utf16" [68 :var "bs"] [69 :var "off"] [70 :var "len"] [71 :const :other]]]] [72 :if [73 :any "no-axiom vs.core/num-equals"] [74 :any "no-axiom apply"] [75 :if [76 :any "no-axiom vs.core/num-equals"] [77 :any "no-axiom apply"] [78 :any "op throw"]]]]]]]]]
+cost none :any 4
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

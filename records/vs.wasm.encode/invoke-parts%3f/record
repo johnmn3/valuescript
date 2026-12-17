@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-parts?
 source src/vs/wasm/encode.vs
 span sha256:97ec39c3ebad8aaf62dac28dcf66be0509aa47fb5d7c61cb3121d2e9b70c4db4 686
-module fn fn.wasm sha256:4b9eb0631a58dd51fa83c9fad99e43eaabf155ee6c00c1ad6840fa2528193698 3047 kind=1
+module fn fn.wasm sha256:8dc2157dbdc028e26b3b61ab3acb5015c9ee36978957b4068259b41a8e2181f4 3230 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "pr-str"
 leaf fn 2 " parts after the entry defn"
@@ -29,8 +29,15 @@ leaf fn 22 "\x01invoke-d2"
 leaf fn 23 "\x01invoke-d3"
 leaf fn 24 "part "
 leaf fn 25 " is not invoke-d"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.core/num-double"
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/invoke-name
 inline vs.wasm.encode/refuse!
+typed 0 any,long,long>any fn$t0
+typed 1 any,double,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/invoke-parts?" ["form" "ei" "nf"] [1 :let "n" [2 :any "no-axiom -"] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :if [7 :any "no-axiom not"] [8 :call "vs.wasm.encode/refuse!" [9 :any "no-axiom str"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom >"] [14 :const :other] [15 :let "d" [16 :call "vs.compiler-utils/form-nth" [17 :var "form"] [18 :any "no-axiom +"]] [19 :any "op do"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

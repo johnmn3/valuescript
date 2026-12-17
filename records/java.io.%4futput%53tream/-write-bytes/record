@@ -5,5 +5,8 @@ span sha256:0803edbbfe21f859d0ba294e9d946cd128d379e8e90536acb1e6ea3554d08746 62
 module fn fn.wasm sha256:ee66db37d8ba5d529cee495b3fd60580d7ea8771b45472bbbfaecc7e421a13b5 494 kind=1 arity=66
 leaf fn 0 "-writeBytes"
 leaf fn 1 "vs.interop/invoke"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.OutputStream/-write-bytes" ["this" "bs"] [1 :call "vs.interop/invoke" [2 :var "this"] [3 :const :other] [4 :var "bs"]]]
+cost none :callee 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

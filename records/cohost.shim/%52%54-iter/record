@@ -3,11 +3,43 @@ name cohost.shim/RT-iter
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:31b6b26da181d15c5334f07f716e1b9788b0545e289ed1d1c2b99835a6159508 70
 module meta meta.wasm sha256:a95cc277c363a186bc31c5f685d0fff9fbe579308274a0efc041770d6c525153 487 kind=0
-module fn fn.wasm sha256:780373a1f7d7f0533eb2e24d5320881da31f01a945204e710cfee8b2d906a11e 567 kind=1 arity=65
+module fn fn.wasm sha256:262e408c79d66b4ea73207f87ed23a4962670494f05ccba2f38646d98769e5c0 2937 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-iter"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.adapter/iter?"
-leaf fn 1 "cohost.adapter/iter"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.adapter/Iter"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "cohost.adapter/installed"
+leaf fn 6 "deref"
+leaf fn 7 "\x02:iterator?"
+leaf fn 8 "\x02:cohost.adapter/absent"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--3"
+leaf fn 11 "identical?"
+leaf fn 12 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "contains?"
+leaf fn 17 "cohost: adapter provides no "
+leaf fn 18 "vs.core/rt-str2-door"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "\x02:capability"
+leaf fn 21 "boolean"
+leaf fn 22 "\x02:iterator"
+leaf fn 23 "seq"
+leaf fn 24 "atom"
+leaf fn 25 "cohost.adapter/Iter--vs-shape"
+leaf fn 26 "\x02:vs-lay--1027315336"
+leaf fn 27 "vs.core/rt-struct-alloc-t"
+leaf fn 28 "vs.core/rt-struct-set-mut"
+inline cohost.adapter/iter
+inline cohost.adapter/iter?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/RT-iter" ["coll"] [1 :if [2 :call "cohost.adapter/iter?" [3 :var "coll"]] [4 :var "coll"] [5 :call "cohost.adapter/iter" [6 :var "coll"]]]]
+cost none :callee 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

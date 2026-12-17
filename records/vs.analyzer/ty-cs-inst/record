@@ -1,41 +1,59 @@
 vs-record 1
 name vs.analyzer/ty-cs-inst
 source src/vs/analyzer.vs
-span sha256:27166aad72573b958666bc9b9028ca1afe7def3fa23c3712b9c9b11b2a00a24a 419
-module fn fn.wasm sha256:a540e59b72ac5f03727ba48213071973950f8c0972c5f26b7361cf3ad451e711 1004 kind=1
-module clo-7726e4040afbd602 clo-7726e4040afbd602.wasm sha256:343902dc308dc25a5afef27080235da8d387f33651ba4dcdf7dfde41960bb4fc 486 kind=1 cid=clo-7726e4040afbd602 capc=0 argc=2
-module clo-43ef9aaa8f6a7d55 clo-43ef9aaa8f6a7d55.wasm sha256:42bedc0aeaf75e268f4747bd2fcca7072d874db989cd33b91b389851ab4a94ba 353 kind=1 cid=clo-43ef9aaa8f6a7d55 capc=1 argc=1
-module clo-5610a49191b3bb4a clo-5610a49191b3bb4a.wasm sha256:a5c6b4012f05e04c73d82aeb6be41ec1906a334d46e6d026db9d649d335fcf36 496 kind=1 cid=clo-5610a49191b3bb4a capc=1 argc=2
-module clo-68b3580ec0c6c1fb clo-68b3580ec0c6c1fb.wasm sha256:c94a593c47c33b6645120c60542294b2e0e339c12c28d26f5ccef9ab16bad8bf 397 kind=1 cid=clo-68b3580ec0c6c1fb capc=1 argc=2
-leaf fn 0 "clo-7726e4040afbd602"
-leaf fn 1 "vs.core/rt-kvmap-own"
-leaf fn 2 "vs.analyzer/ty-cs-vars"
-leaf fn 3 "reduce"
-leaf fn 4 "identity"
-leaf fn 5 "\x02:ty"
-leaf fn 6 "get"
-leaf fn 7 "vs.analyzer/ty-subst"
-leaf fn 8 "clo-43ef9aaa8f6a7d55"
-leaf fn 9 "\x02:preds"
-leaf fn 10 "count"
-leaf fn 11 "nth"
-leaf fn 12 "conj"
-leaf fn 13 "vs.core/rt-supersede"
-leaf fn 14 "clo-5610a49191b3bb4a"
+span sha256:6f91e4c21378623ef47453bcb916794be6280edd4b7b73ec11c4c841e44ec8fb 756
+module fn fn.wasm sha256:95407e82797559caa747a6b9ca9aa0da8fe9d575166ed716464167624246c106 2397 kind=1
+module clo-dcb53c531d39c976 clo-dcb53c531d39c976.wasm sha256:7ca9cda9a4ea002cb72c2172571e39b4e40a54988a7094ed0530ec4ae966318e 421 kind=1 cid=clo-dcb53c531d39c976 capc=0 argc=2
+module clo-bbd9ebb15e7a522a clo-bbd9ebb15e7a522a.wasm sha256:676bea25bd0c86b840db1678d78ecab088077f544a2d9dc34737f650e800d11a 1068 kind=1 cid=clo-bbd9ebb15e7a522a capc=0 argc=2
+module clo-b6fbb96b84fc7ad7 clo-b6fbb96b84fc7ad7.wasm sha256:4c3241ca11408f6773ba36a2995e2f9b3ef0e72d84acbae5808f3b4cca08c08d 496 kind=1 cid=clo-b6fbb96b84fc7ad7 capc=1 argc=2
+module clo-21f9d56ff874dd26 clo-21f9d56ff874dd26.wasm sha256:c94a593c47c33b6645120c60542294b2e0e339c12c28d26f5ccef9ab16bad8bf 397 kind=1 cid=clo-21f9d56ff874dd26 capc=1 argc=2
+leaf fn 0 "\x02:preds"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/rt-kvmap-own"
+leaf fn 3 "\x02:ty"
+leaf fn 4 "vs.analyzer/ty-vars-walk"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/ty-ctr"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "reset!"
+leaf fn 11 "t"
+leaf fn 12 "str"
+leaf fn 13 "assoc"
+leaf fn 14 "clo-dcb53c531d39c976"
 leaf fn 15 "\x02:slots"
-leaf clo-7726e4040afbd602 0 "get"
-leaf clo-7726e4040afbd602 1 "some?"
-leaf clo-7726e4040afbd602 2 "vs.analyzer/ty-fresh"
-leaf clo-7726e4040afbd602 3 "assoc"
-leaf clo-43ef9aaa8f6a7d55 0 "vs.analyzer/ty-subst"
-leaf clo-5610a49191b3bb4a 0 "nth"
-leaf clo-5610a49191b3bb4a 1 "clo-68b3580ec0c6c1fb"
-leaf clo-5610a49191b3bb4a 2 "vs.core/rt-kvmap-own"
-leaf clo-5610a49191b3bb4a 3 "reduce"
-leaf clo-5610a49191b3bb4a 4 "assoc"
-leaf clo-68b3580ec0c6c1fb 0 "nth"
-leaf clo-68b3580ec0c6c1fb 1 "vs.analyzer/ty-subst"
-leaf clo-68b3580ec0c6c1fb 2 "assoc"
-inline vs.analyzer/ty-vmap
+leaf fn 16 "reduce"
+leaf fn 17 "identity"
+leaf fn 18 "vs.analyzer/ty-subst"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/rt-supersede"
+leaf fn 21 "clo-b6fbb96b84fc7ad7"
+leaf clo-dcb53c531d39c976 0 "clo-bbd9ebb15e7a522a"
+leaf clo-dcb53c531d39c976 1 "nth"
+leaf clo-dcb53c531d39c976 2 "reduce"
+leaf clo-bbd9ebb15e7a522a 0 "nth"
+leaf clo-bbd9ebb15e7a522a 1 "vs.analyzer/ty-vars-walk"
+leaf clo-bbd9ebb15e7a522a 2 "count"
+leaf clo-bbd9ebb15e7a522a 3 "get"
+leaf clo-bbd9ebb15e7a522a 4 "vs.analyzer/ty-ctr"
+leaf clo-bbd9ebb15e7a522a 5 "lookup-value"
+leaf clo-bbd9ebb15e7a522a 6 "deref"
+leaf clo-bbd9ebb15e7a522a 7 "reset!"
+leaf clo-bbd9ebb15e7a522a 8 "t"
+leaf clo-bbd9ebb15e7a522a 9 "str"
+leaf clo-bbd9ebb15e7a522a 10 "assoc"
+leaf clo-b6fbb96b84fc7ad7 0 "nth"
+leaf clo-b6fbb96b84fc7ad7 1 "clo-21f9d56ff874dd26"
+leaf clo-b6fbb96b84fc7ad7 2 "vs.core/rt-kvmap-own"
+leaf clo-b6fbb96b84fc7ad7 3 "reduce"
+leaf clo-b6fbb96b84fc7ad7 4 "assoc"
+leaf clo-21f9d56ff874dd26 0 "nth"
+leaf clo-21f9d56ff874dd26 1 "vs.analyzer/ty-subst"
+leaf clo-21f9d56ff874dd26 2 "assoc"
+inline vs.analyzer/ty-cs-ren
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cs-inst" ["cs"] [1 :let "ps" [2 :any "no-axiom get"] [3 :let "m0" [4 :call "vs.analyzer/ty-cs-ren" [5 :any "no-axiom vs.core/rt-kvmap-own"] [6 :call "vs.analyzer/ty-vars-walk" [7 :any "no-axiom get"] [8 :op "vector" []]]] [9 :let "m1" [10 :loop [["i" [11 :const 0]] ["m" [12 :var "m0"]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :call "vs.analyzer/ty-cs-ren" [18 :var "m"] [19 :call "vs.analyzer/ty-vars-walk" [20 :any "no-axiom nth"] [21 :op "vector" []]]]] [22 :var "m"]]] [23 :let "m'1" [24 :any "no-axiom reduce"] [25 :any "vector-items"]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

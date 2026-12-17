@@ -18,5 +18,9 @@ leaf fn 11 "vs.core/rt-scat"
 leaf fn 12 " cannot be cast to class java.lang.Number"
 leaf fn 13 "java.lang.ClassCastException"
 inline vs.core/prog-h-throwable
+type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-arr-num" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :var "v"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "op throw"] [7 :any "op throw"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

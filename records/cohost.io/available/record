@@ -27,5 +27,8 @@ leaf fn 5 "vs.core/char-count"
 leaf fn 6 "\x02:pos"
 leaf fn 7 "vs.core/num-sub"
 inline cohost.io/state-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/available" ["in"] [1 :let "st" [2 :any "no-axiom deref"] [3 :op "-" ["raw" "raw"] [4 :any "count-receiver"] [5 :let "r__gdf777730039_1" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf777730039_1"]]]]]]
+cost none :any 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

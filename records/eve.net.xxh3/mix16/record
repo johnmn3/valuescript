@@ -3,7 +3,7 @@ name eve.net.xxh3/mix16
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:cef772c4b423088421ebe7dd5b5b268c5ded0b7210a23db4743f8c88a56b9510 102
 module meta meta.wasm sha256:cebb319cde94d38e45a18bb6b9cfaf12ae34c3bf33af227c1b5961476332d6b0 814 kind=0
-module fn fn.wasm sha256:9250589a3dd7556b9240eb1ef0ea127fa4dc3124249505f6dea399ccde60416c 16185 kind=1 arity=67
+module fn fn.wasm sha256:8c59bd20d96ef7c741e9bd5c1fc8be0296a5cdaab10fdae0c4c96e2f960a01c2 12837 kind=1 arity=67
 leaf meta 0 "eve.net.xxh3/mix16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,23 +23,26 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/rt-nth-door"
-leaf fn 3 "vs.core/prog--nth--2"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "eve.net.xxh3/SECRET"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "eve.net.u64/TWO32"
-leaf fn 10 "vs.core/num-mod"
-leaf fn 11 "identity"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "eve.net.u64/mul128"
-leaf fn 14 "nth"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "eve.net.xxh3/SECRET"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "eve.net.u64/TWO32"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.net.u64/mul128"
+leaf fn 13 "nth"
+leaf fn 14 "vs.core/num-inc"
 inline eve.net.u64/xor
 inline eve.net.xxh3/fold64
 inline eve.net.xxh3/r64
 inline eve.net.xxh3/s64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.xxh3/mix16" ["bs" "i" "so"] [1 :call "eve.net.xxh3/fold64" [2 :call "eve.net.u64/xor" [3 :call "eve.net.xxh3/r64" [4 :var "bs"] [5 :var "i"]] [6 :call "eve.net.xxh3/s64" [7 :var "so"]]] [8 :call "eve.net.u64/xor" [9 :call "eve.net.xxh3/r64" [10 :var "bs"] [11 :op "+" ["box" "box"] [12 :var "i"] [13 :const 8]]] [14 :call "eve.net.xxh3/s64" [15 :op "+" ["box" "box"] [16 :var "so"] [17 :const 8]]]]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

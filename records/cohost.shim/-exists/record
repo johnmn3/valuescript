@@ -2,18 +2,21 @@ vs-record 1
 name cohost.shim/-exists
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7588c510f496c730d7ad2555a82a2e20c382b0ef79dc28f9c5fd767e85f4ed83 70
-module value value.wasm sha256:94bd0ef39309e4630c771ab1d4583f11b99b88c4ba406221caae29c4dc15917a 612 kind=2
+module value value.wasm sha256:0931f79e136a6619893e477c824878a91e146350ef324b2d2ddc9798185f0698 613 kind=2
 module meta meta.wasm sha256:cae96bf15aaebe6614af34e7d8ac50d7e55aa16dc884f56960243889c9d427f3 484 kind=0
 leaf value 0 "cohost.shim/-exists"
 leaf value 1 "exists"
 leaf value 2 "\x02:cohost.io/file"
 leaf value 3 "cohost.io/file-exists?"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-exists"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-exists" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

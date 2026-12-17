@@ -2,7 +2,7 @@ vs-record 1
 name clo-33449d0f988c7f0b
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-33449d0f988c7f0b clo-33449d0f988c7f0b.wasm sha256:2b2f41bb03a30ed4f3994098b8bae5af7ba812bc9c5e974612aae213228b9194 3016 kind=1 cid=clo-33449d0f988c7f0b capc=0 argc=2 arity=66
+module clo-33449d0f988c7f0b clo-33449d0f988c7f0b.wasm sha256:2b2f41bb03a30ed4f3994098b8bae5af7ba812bc9c5e974612aae213228b9194 3016 kind=1 arity=66
 leaf clo-33449d0f988c7f0b 0 "\x02:path"
 leaf clo-33449d0f988c7f0b 1 "get"
 leaf clo-33449d0f988c7f0b 2 "map?"
@@ -41,4 +41,4 @@ leaf clo-33449d0f988c7f0b 34 "repeat"
 leaf clo-33449d0f988c7f0b 35 "concat"
 leaf clo-33449d0f988c7f0b 36 "clojure.string/join"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

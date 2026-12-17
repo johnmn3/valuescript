@@ -2,9 +2,13 @@ vs-record 1
 name vs.jit.runtime-abi/typed-vt
 source src/vs/jit/runtime_abi.vs
 span sha256:0a84214a9830081e24358d7b61cf6c08023dd0f49cc1ef3dd1cfa86da8f922d0 78
-module fn fn.wasm sha256:933efcac2ee2dab80e8a4433ea19660296e3ec52c71910c75709a2494cd1a047 556 kind=1
+module fn fn.wasm sha256:1f6b1506aa41aa392ed3eb60aea017f5cadae05401bf1716526aab5f97cfeb6d 581 kind=1
 leaf fn 0 "long"
 leaf fn 1 "values-equal"
 leaf fn 2 "double"
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.runtime-abi/typed-vt" ["id"] [1 :if [2 :any "no-axiom ="] [3 :const 126] [4 :if [5 :any "no-axiom ="] [6 :const 124] [7 :const 127]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

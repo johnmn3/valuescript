@@ -14,5 +14,8 @@ leaf value 7 "java.util.concurrent.TimeUnit"
 leaf value 8 "assoc"
 leaf value 9 "vs.core/rt-def-set!"
 inline java.util.concurrent.TimeUnit/-unit
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.concurrent.TimeUnit/MICROSECONDS" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

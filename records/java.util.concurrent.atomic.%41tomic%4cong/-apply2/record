@@ -5,5 +5,8 @@ span sha256:2ef3cbe0980c7b01409b5b3844c2a867db5dd0cbf780504c52234f626488d372 68
 module fn fn.wasm sha256:12c989295c34788e31a4917ef4f8e124224478267252d60d54073ee603ba4db1 723 kind=1 arity=68
 leaf fn 0 "fn?"
 leaf fn 1 "vs.interop/invoke"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.concurrent.atomic.AtomicLong/-apply2" ["f" "x" "y" "sam"] [1 :if [2 :any "no-axiom fn?"] [3 :any "op call"] [4 :call "vs.interop/invoke" [5 :var "f"] [6 :var "sam"] [7 :var "x"] [8 :var "y"]]]]
+cost none :any 2
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

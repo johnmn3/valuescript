@@ -3,7 +3,7 @@ name eve.set/make-two-value-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:b5be76141ab41d3c7d503e5227cf5121b075e19835bc1551e20ac069bb91a387 564
 module meta meta.wasm sha256:0964e5f0a5413b5a92899e65bf580d105c699f660c2f2459e937680044b04635 856 kind=0
-module fn fn.wasm sha256:0734a3f016edba4fe66d127ba66b1aa9d264743a814f69fca02ea2903da0291a 32975 kind=1 arity=68
+module fn fn.wasm sha256:98ad55f7f9c4a152dd10b9b749d25288462d239a15f099e3b51f729e4ac9be03 29727 kind=1 arity=68
 leaf meta 0 "eve.set/make-two-value-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,29 +37,30 @@ leaf fn 10 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 12 "eve.set/NODE_TYPE_BITMAP"
 leaf fn 13 "vs.core/num-bnot"
-leaf fn 14 "vs.core/num-mul"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 16 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 17 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 18 "mmap/i32"
-leaf fn 19 "vs.core/num-uint"
-leaf fn 20 "mmap/store-i32!"
-leaf fn 21 "mmap/i32!"
-leaf fn 22 "vs.core/num-pos?"
-leaf fn 23 "vs.core/rt-scope-open-mark"
-leaf fn 24 "vs.core/num-lt"
-leaf fn 25 "aget"
-leaf fn 26 "vs.core/rt-long-of"
-leaf fn 27 "mmap/u8!"
-leaf fn 28 "vs.core/num-inc"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 30 "mmap/u16!"
-leaf fn 31 "vs.core/num-double"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 15 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 17 "mmap/i32"
+leaf fn 18 "vs.core/num-uint"
+leaf fn 19 "mmap/store-i32!"
+leaf fn 20 "mmap/i32!"
+leaf fn 21 "vs.core/num-pos?"
+leaf fn 22 "vs.core/rt-scope-open-mark"
+leaf fn 23 "aget"
+leaf fn 24 "vs.core/rt-long-of"
+leaf fn 25 "mmap/u8!"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 28 "mmap/u16!"
+leaf fn 29 "vs.core/num-double"
 inline eve.set/bytes-length
 inline eve.set/write-value!
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/make-two-value-node!" ["sio" "data-bm" "vb1" "vb2"] [1 :let "vlen1" [2 :call "eve.set/bytes-length" [3 :var "vb1"]] [4 :let "vlen2" [5 :call "eve.set/bytes-length" [6 :var "vb2"]] [7 :let "nsize" [8 :op "+" ["raw" "raw" "raw"] [9 :any "op var"] [10 :op "+" ["raw" "raw"] [11 :const 4] [12 :var "vlen1"]] [13 :op "+" ["raw" "raw"] [14 :const 4] [15 :var "vlen2"]]] [16 :let "node-off" [17 :call "eve.slab-io/alloc!" [18 :var "sio"] [19 :var "nsize"]] [20 :any "op do"]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

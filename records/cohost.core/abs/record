@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/abs
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:1ab8b5d5edfb0ba1ade5dbc0381376cda9b0aa9bce3c8b3106f5d3afcb0562d3 435
-module meta meta.wasm sha256:71a0ab2384bdc8869c594a42a7e61b2c292dd9f3bc9cfa3ec8d9d40acc0a5b4c 1063 kind=0
+module meta meta.wasm sha256:174da0760060395098d6d51ab9f710d93e5d0d9b65f66e968ba46183c1492975 1063 kind=0
 module fn fn.wasm sha256:75e1bb0b143c1d09db6cc5ca23cfaba2c93f1e2b42916bc6086f41914e446df9 444 kind=1 arity=65
 leaf meta 0 "cohost.core/abs"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,11 +19,14 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the absolute value of a.\x0a  If a is Long/MIN_VALUE => Long/MIN_VALUE\x0a  If a is a double and zero => +0.0\x0a  If a is a double and ##Inf or ##-Inf => ##Inf\x0a  If a is a double and ##NaN => ##NaN"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-9fb2359de208dab4"
+leaf meta 15 "clo-a0ebbe56d7ded2bb"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.11"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-abs"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/abs" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

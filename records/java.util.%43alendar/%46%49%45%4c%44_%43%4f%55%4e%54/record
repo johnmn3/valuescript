@@ -5,5 +5,8 @@ span sha256:5a44c48e06f6c1c70208dea6b667b633234626de93b612ab8c6a498ff879e4d3 20
 module value value.wasm sha256:69522f32e09949a9ffb6d3a667c89ada435d60d80d897d80924aada6eef26ec7 468 kind=2
 leaf value 0 "java.util.Calendar/FIELD_COUNT"
 leaf value 1 "vs.core/rt-def-set!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Calendar/FIELD_COUNT" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

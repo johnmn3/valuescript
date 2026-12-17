@@ -1,6 +1,6 @@
 ;; vs-test-timeout: 300
 ;; gaps: TS-U7.8
-(ns u7-sigma-test
+(ns ^{:vs/repl true} u7-sigma-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §3 step 9, §7 Q1): the σ resource. A counted loop's certificate
    carries a σ bound (σ v1 of docs/metering.md: S0 operator weights plus the S2 entry fee, over the definition's module)
    that the checker accepts, and the metered σ count of a call is at most the bound at two sizes. The namespace asks for

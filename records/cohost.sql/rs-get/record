@@ -54,5 +54,8 @@ leaf fn 28 "vs.core/num-long"
 leaf fn 29 "vs.core/rt-str2-door"
 inline cohost.sql/column-label
 inline cohost.sql/sql-error
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.sql/rs-get" ["rs" "c"] [1 :let "st" [2 :any "no-axiom deref"] [3 :let "row" [4 :let "c__gdf1570336915_1" [5 :let "r__gdf1570336915_2" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1570336915_2"]]] [11 :let "k__gdf1570336915_1" [12 :let "r__gdf1570336915_3" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1570336915_3"]]] [18 :let "r__gdf1570336915_1" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf1570336915_1"]]]]] [24 :any "op do"]]]]
+cost none :any 2
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

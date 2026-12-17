@@ -5,7 +5,7 @@ span sha256:ac9cb4ab771de1cd1400ad2c930612b5c3f32f903691f436147efcaf93c67587 225
 module meta meta.wasm sha256:f77a789560320ca1f16e9a9da64cd85f299505a4d812173a703b6cd332874a48 805 kind=0
 module value value.wasm sha256:6bcc468da031106e3f116b84189d9fb9ee19075d1a21424e2992b918fec25341 506 kind=2
 module meta.1 meta.1.wasm sha256:cdea373a7bea67281d719cdd3376db49bd6d120f1e04fed87f51069519c150c7 677 kind=0
-module fn fn.wasm sha256:d9031b2f61f3386daf090b2fc8439f53dcbb98aaa22aefab990fcdacdcf53d9b 1051 kind=1 arity=66
+module fn fn.wasm sha256:bf1a4cff9d7ce979da80956f0cbf9e0f2959aa7dddc13a92671c666d94ccc452 1059 kind=1 arity=66
 leaf meta 0 "eve.array/aget"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -57,5 +57,8 @@ leaf fn 13 "vs.core/rt-ptc-call2"
 inline eve.array/-aget
 inline eve.core/count
 inline eve.encoding/index-out-of-bounds
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.array/aget" ["arr" "idx"] [1 :let "cnt" [2 :call "eve.core/count" [3 :var "arr"]] [4 :any "op do"]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

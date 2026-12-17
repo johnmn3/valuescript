@@ -2,7 +2,7 @@ vs-record 1
 name clo-ebad0f32a30817e2
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-ebad0f32a30817e2 clo-ebad0f32a30817e2.wasm sha256:fec82d630d6d4fb155e07e4bb14c67c258afbd2224413022a794470500fa519f 593 kind=1 cid=clo-ebad0f32a30817e2 capc=0 argc=1 arity=65
+module clo-ebad0f32a30817e2 clo-ebad0f32a30817e2.wasm sha256:fec82d630d6d4fb155e07e4bb14c67c258afbd2224413022a794470500fa519f 593 kind=1 arity=65
 leaf clo-ebad0f32a30817e2 0 "\x02:state"
 leaf clo-ebad0f32a30817e2 1 "get"
 leaf clo-ebad0f32a30817e2 2 "deref"
@@ -13,4 +13,4 @@ leaf clo-ebad0f32a30817e2 6 "\x02:vs-type"
 leaf clo-ebad0f32a30817e2 7 "java.util.Date"
 leaf clo-ebad0f32a30817e2 8 "assoc"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

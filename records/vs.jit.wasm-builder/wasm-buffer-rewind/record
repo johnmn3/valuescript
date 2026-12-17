@@ -2,7 +2,13 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-rewind
 source src/vs/jit/wasm_builder.vs
 span sha256:e53f1b107dfaa83f9c19ddfd8e2567937ee9b0f9b3dfd0b6f3a2d9b8389d7b9a 101
-module fn fn.wasm sha256:61f95fc3d7c09e1eac89932970cc5d73590fcc4076790c576324375732a95901 593 kind=1
+module fn fn.wasm sha256:ba910bb8383e348c4071680f41b82a11e15fd7f6180261af4da1b39025c60854 676 kind=1
 leaf fn 0 "_wbSlab"
+leaf fn 1 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-rewind" ["mb" "n"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

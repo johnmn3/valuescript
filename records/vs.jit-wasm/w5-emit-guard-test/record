@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-test
 source src/vs/jit_wasm.vs
 span sha256:206004b6b01e3a2401978ff1a10d63954ae15e7ff861245ffb2031d640607e35 615
-module fn fn.wasm sha256:55bcfec0197e9bf4114ad4cb20b9be82259b7d29d3e5c73b5b37a50089ccab7e 5909 kind=1
+module fn fn.wasm sha256:44f81a40c06568953147a349772c5bfe0bd4f325a35b7adcbb2baf6992d5c79d 6095 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -17,7 +17,13 @@ leaf fn 10 "vs.jit.wasm-builder/i32-eq"
 leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 13 "vs.jit.wasm-builder/i32-and"
+leaf fn 14 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-emit-guard-test-arr
 inline vs.jit-wasm/w5-guard-has?
+type 1 [:all [t0] [] [:fn [[t0 :long :long :long :long] :nil]]]
+typed 0 any,long,long,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-guard-test" ["mb" "mask" "smask" "amask" "dmask"] [1 :loop [["p" [2 :const 0]] ["first?" [3 :const :other]]] [4 :if [5 :any "no-axiom <"] [6 :if [7 :let "or__0" [8 :call "vs.jit-wasm/w5-guard-has?" [9 :var "mask"] [10 :var "p"]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :call "vs.jit-wasm/w5-guard-has?" [16 :var "smask"] [17 :var "p"]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :call "vs.jit-wasm/w5-guard-has?" [23 :var "amask"] [24 :var "p"]] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :call "vs.jit-wasm/w5-guard-has?" [29 :var "dmask"] [30 :var "p"]]]]]]]] [31 :any "op do"] [32 :recur [33 :any "no-axiom inc"] [34 :var "first?"]]] [35 :const nil]]]]
+cost none :any 5
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer/ty-sort-texts
 source src/vs/analyzer.vs
-span sha256:8a7c36ec0c0d91fc79d4ba0aec2d818ff46e02ffa9aeec17fc6a05d83b3efb84 290
-module fn fn.wasm sha256:e72870937eb9a80643faf9858a00802165ef3fb64b593af31f0990eb52d4d68e 904 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "conj"
-leaf fn 3 "vs.core/rt-supersede"
-leaf fn 4 "vs.analyzer/ty-msort-pairs"
-layout value
-minter 7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+span sha256:26e67285939b56478af110e0dd55ed7bee5e155983ab1a4f082dd9afbab88050 90
+module fn fn.wasm sha256:55eee37ac56e01587809ee674724303879a8bea6a497ae788226a61acdfb7e02 403 kind=1
+leaf fn 0 "vs.analyzer/ty-str-lt"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "vs.analyzer/ty-msort"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-sort-texts" ["v"] [1 :call "vs.analyzer/ty-msort" [2 :var "v"] [3 :any "op var"]]]
+cost none :any 3
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

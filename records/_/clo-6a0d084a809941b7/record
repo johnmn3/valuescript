@@ -2,7 +2,7 @@ vs-record 1
 name clo-6a0d084a809941b7
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-6a0d084a809941b7 clo-6a0d084a809941b7.wasm sha256:8d1dfba41dc6326eec5daeb32d35b5f7ca4b7501c83b1eec5f1aab883623b986 1841 kind=1 cid=clo-6a0d084a809941b7 capc=0 argc=1 arity=65
+module clo-6a0d084a809941b7 clo-6a0d084a809941b7.wasm sha256:8d1dfba41dc6326eec5daeb32d35b5f7ca4b7501c83b1eec5f1aab883623b986 1841 kind=1 arity=65
 leaf clo-6a0d084a809941b7 0 "\x02:vs-type"
 leaf clo-6a0d084a809941b7 1 "java.util.concurrent.TimeoutException"
 leaf clo-6a0d084a809941b7 2 "\x02:message"
@@ -28,4 +28,4 @@ leaf clo-6a0d084a809941b7 21 "first"
 leaf clo-6a0d084a809941b7 22 "nth"
 leaf clo-6a0d084a809941b7 23 "next"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

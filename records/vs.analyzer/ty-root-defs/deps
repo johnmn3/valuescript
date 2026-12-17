@@ -1,8 +1,10 @@
++
+<
 =
 conj
+form-count
+form-nth
 nil?
-reduce
-vs.analyzer/ty-kids
 vs.analyzer/ty-node
 vs.macros/cond-core
 vs.macros/defn-core

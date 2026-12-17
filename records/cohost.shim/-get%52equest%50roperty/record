@@ -2,18 +2,21 @@ vs-record 1
 name cohost.shim/-getRequestProperty
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:859ee5eb8c7ed231f0fffdced253db4a03622150ce3a46156af553f4b7a40507 105
-module value value.wasm sha256:da7c130414e361d2068956121438112e3542db5c54835c5d16af2958e091a233 647 kind=2
+module value value.wasm sha256:525550dfc5247638a2c3f0b20926dcea333cf1c11353a47daaedfcd9820518ed 648 kind=2
 module meta meta.wasm sha256:bcf305991e50c6975c840eafc935e8a3b365819ea81de50476e959d9167cf474 496 kind=0
 leaf value 0 "cohost.shim/-getRequestProperty"
 leaf value 1 "getRequestProperty"
 leaf value 2 "\x02:cohost.http/connection"
 leaf value 3 "cohost.http/conn-get-prop"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-getRequestProperty"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-getRequestProperty" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

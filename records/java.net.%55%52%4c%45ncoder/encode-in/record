@@ -24,5 +24,8 @@ leaf fn 17 "subvec"
 leaf fn 18 "java.nio.charset.Charset/-from-code-points"
 leaf fn 19 "java.nio.charset.Charset/-encode"
 leaf fn 20 "java.net.URLEncoder/-percent"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.net.URLEncoder/encode-in" ["s" "cname"] [1 :let "cps" [2 :call "java.nio.charset.Charset/-code-points" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :loop [["k" [7 :const 0]] ["out" [8 :any "no-axiom clojure.core/transient"]]] [9 :if [10 :any "no-axiom >="] [11 :let "out'1" [12 :any "no-axiom clojure.core/persistent!"] [13 :any "no-axiom apply"]] [14 :let "c" [15 :any "no-axiom nth"] [16 :if [17 :call "java.net.URLEncoder/plain?" [18 :var "c"]] [19 :recur [20 :any "no-axiom inc"] [21 :any "no-axiom clojure.core/conj!"]] [22 :let "e" [23 :loop [["m" [24 :var "k"]]] [25 :if [26 :let "and__0" [27 :any "no-axiom <"] [28 :if [29 :var "and__0"] [30 :any "no-axiom not"] [31 :var "and__0"]]] [32 :recur [33 :any "no-axiom inc"]] [34 :var "m"]]] [35 :recur [36 :var "e"] [37 :any "no-axiom clojure.core/conj!"]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

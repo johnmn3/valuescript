@@ -3,7 +3,7 @@ name cohost.io/host-read-char!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:dd236c9eb4bb0bff5ab245159ef93f34dc0da2675a0520e41a79bfbadb964795 264
 module meta meta.wasm sha256:f8f4c4979529b2f7251c994487d89aac5966a049888e40ed034bebd0a1742246 802 kind=0
-module fn fn.wasm sha256:41db72e4d75e21fd763e2660cd9d74f0f03acf14e73d149fcf46260515808069 3518 kind=1 arity=65
+module fn fn.wasm sha256:a6da00995c5a85b984b4bafc77537c5628b821044b1f10aa58f53b06fd6c5a78 3478 kind=1 arity=65
 leaf meta 0 "cohost.io/host-read-char!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,17 +56,18 @@ leaf fn 32 "\x02:read-line"
 leaf fn 33 ""
 leaf fn 34 "swap!"
 leaf fn 35 "\x0a"
-leaf fn 36 "cons"
-leaf fn 37 "seq-rest"
-leaf fn 38 "vs.interop/java-str"
-leaf fn 39 "vs.core/rt-win-open"
-leaf fn 40 "vs.core/rt-win-q1"
-leaf fn 41 "vs.core/rt-win-q2"
-leaf fn 42 "vs.core/num-inc"
-leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 44 "vs.core/rt-nth-door"
-leaf fn 45 "vs.core/prog--nth--2"
+leaf fn 36 "vs.interop/java-str"
+leaf fn 37 "vs.core/rt-win-open"
+leaf fn 38 "vs.core/rt-win-q1"
+leaf fn 39 "vs.core/rt-win-q2"
+leaf fn 40 "vs.core/num-inc"
+leaf fn 41 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 42 "vs.core/rt-nth-door"
+leaf fn 43 "vs.core/prog--nth--2"
 inline cohost.io/host-fill!
 inline cohost.io/state-of
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/host-read-char!" ["r"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

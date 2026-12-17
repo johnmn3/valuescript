@@ -2,18 +2,21 @@ vs-record 1
 name cohost.shim/-getAbsolutePath
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:06a32b7654a03b67f6a7dc362a38c15e3f9b24ea2c1a918f6850f3e52bb33cdc 85
-module value value.wasm sha256:0e04c4f682505424f75078df604f718fdeb63825300be5bf068ad5fa46b7591c 627 kind=2
+module value value.wasm sha256:4622bd63c8215b9843b1ad61832245573e4520cbf4f07926b95dd965dc03c3ac 628 kind=2
 module meta meta.wasm sha256:df4814560552762192bd59504e3b8ca1d2124034683d681b22e19da3065de123 493 kind=0
 leaf value 0 "cohost.shim/-getAbsolutePath"
 leaf value 1 "getAbsolutePath"
 leaf value 2 "\x02:cohost.io/file"
 leaf value 3 "cohost.io/file-path"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-getAbsolutePath"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-getAbsolutePath" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

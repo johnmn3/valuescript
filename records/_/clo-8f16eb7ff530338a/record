@@ -2,7 +2,7 @@ vs-record 1
 name clo-8f16eb7ff530338a
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:e9cfa8a3fb19d8ec23088d9d01c09bcb0526b5a1b205f5c604a9f8ea769a7bae 410
-module clo-8f16eb7ff530338a clo-8f16eb7ff530338a.wasm sha256:1b48e4849f0afe1abfbb052af42b153031c92b8bfa15c4bfecd711fa6925f039 1313 kind=1 cid=clo-8f16eb7ff530338a capc=1 argc=1 arity=66
+module clo-8f16eb7ff530338a clo-8f16eb7ff530338a.wasm sha256:1b48e4849f0afe1abfbb052af42b153031c92b8bfa15c4bfecd711fa6925f039 1313 kind=1 arity=66
 leaf clo-8f16eb7ff530338a 0 "\x02:vs-type"
 leaf clo-8f16eb7ff530338a 1 "java.lang.NullPointerException"
 leaf clo-8f16eb7ff530338a 2 "\x02:message"
@@ -26,4 +26,4 @@ leaf clo-8f16eb7ff530338a 19 "make-fn-value"
 leaf clo-8f16eb7ff530338a 20 "java.util.concurrent.FutureTask/-spawn"
 leaf clo-8f16eb7ff530338a 21 "java.util.concurrent.ThreadPoolExecutor/-track!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

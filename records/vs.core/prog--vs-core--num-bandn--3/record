@@ -2,8 +2,13 @@ vs-record 1
 name vs.core/prog--vs-core--num-bandn--3
 source src/vs/core.vs
 span sha256:1334e7beac7cb5585ef3113ac14d307e6436940174e6a5b3fda9f3f3dec547c8 74
-module fn fn.wasm sha256:e36fad3678930bd9eea050b221383fa6fd1a0c59e22ff3ba9d05d6a87df16a11 945 kind=1
-leaf fn 0 "vs.core/num-bnot"
-leaf fn 1 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:0d4a644f3ece01626a7fdaec200d18e7c94fc914811072b4e726df7880edf0b6 1319 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
+type 1 [:fn [[:long :long :long] :long]]
+typed 0 long,long,long>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--vs-core--num-bandn--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/num-bandn"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

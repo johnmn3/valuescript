@@ -2,9 +2,17 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-set-new
 source src/vs/jit/wasm_builder.vs
 span sha256:53cb33286c6ec7af9ba664395503fadf0836e034828cf8d02dd36ae05aefc798 120
-module fn fn.wasm sha256:e614490c114f2a3c1e449f8177be042c3817fca3875772428d6db1c83ae6cdc3 590 kind=1
+module fn fn.wasm sha256:d792ce7dd5ba4e201efe9f8103418c16bbae3ee810231a431b1beb8cc9977a38 724 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-WBST-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit.wasm-builder/frame-create"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :add :long t0 t1]] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
+typed 0 long>any fn$t0
+typed 1 double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-set-new" ["elems"] [1 :let "s" [2 :call "vs.jit.wasm-builder/frame-create" [3 :any "op var"] [4 :any "no-axiom +"]] [5 :any "op do"]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

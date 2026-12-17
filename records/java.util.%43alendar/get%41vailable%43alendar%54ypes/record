@@ -5,5 +5,8 @@ span sha256:6f52acfdfbc21dcfbd88a404f4aa3e484ecaa83fefb807b8b36cb0a04e794014 120
 module fn fn.wasm sha256:2c463d01a3e51789f329b481c8fef010c2472b5c5d8e437c85e3e6784ea1c86d 429 kind=1 arity=64
 leaf fn 0 "gregory"
 leaf fn 1 "set"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Calendar/getAvailableCalendarTypes" [] [1 :any "op set"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

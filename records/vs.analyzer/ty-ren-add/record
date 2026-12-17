@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/ty-ren-add
+source src/vs/analyzer.vs
+span sha256:30e795b6e4f8be992af450b251c9e95ac5ec856a0b0a7ea7d369f14844b861e7 357
+module fn fn.wasm sha256:9d59d3bfc5786fb25f5acf2e1f993f32039945dc28c2117da08ab2214e1d1d90 901 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "get"
+leaf fn 3 "t"
+leaf fn 4 "str"
+leaf fn 5 "assoc"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-ren-add" ["st" "vs"] [1 :loop [["j" [2 :const 0]] ["m" [3 :any "no-axiom nth"]] ["o" [4 :any "no-axiom nth"]]] [5 :if [6 :any "no-axiom <"] [7 :let "v" [8 :any "no-axiom nth"] [9 :if [10 :any "no-axiom nil?"] [11 :let "nm" [12 :any "no-axiom str"] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom assoc"] [16 :any "conj-receiver"]]] [17 :recur [18 :any "no-axiom +"] [19 :var "m"] [20 :var "o"]]]] [21 :any "vector-items"]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

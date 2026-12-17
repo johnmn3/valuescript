@@ -6,5 +6,8 @@ module fn fn.wasm sha256:1ca3ddfb18001876db0f4db95b93b06381431756422dce655b588da
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "vs.core/rt-write"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--pr--0" [] [1 :any "no-axiom vs.core/rt-write"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

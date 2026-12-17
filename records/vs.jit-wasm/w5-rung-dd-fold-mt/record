@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-dd-fold-mt
 source src/vs/jit_wasm.vs
 span sha256:70dc04a8d7fa1e707ffd8f99bcdadbd44a1958357f205279e166a95ea451cdf1 605
-module fn fn.wasm sha256:c1ab19f731b864e886a54c3158f448432843ef9b3d37d86eb34229a5a148bd1b 1942 kind=1
+module fn fn.wasm sha256:fc098a86c17fd30d7ac7e3bcb81f0e34796be510c540ea0cc89672a2aa12648b 1973 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
@@ -12,5 +12,10 @@ leaf fn 5 "vs.jit-wasm/w5-value-mt"
 leaf fn 6 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-door-operand?
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-count"]] [:or :nil t1]] :long]]]
+typed 0 any,any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-rung-dd-fold-mt" ["node" "argc" "env"] [1 :if [2 :any "no-axiom <"] [3 :const -1] [4 :let "c0" [5 :call "vs.jit-wasm/w5-rung-mt" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"]] [10 :if [11 :if [12 :any "no-axiom <"] [13 :let "and__0" [14 :any "no-axiom ="] [15 :if [16 :var "and__0"] [17 :call "vs.jit-wasm/w5-door-operand?" [18 :call "vs.jit-wasm/call-arg" [19 :var "node"] [20 :const 0]] [21 :var "env"]] [22 :var "and__0"]]] [23 :const :other]] [24 :loop [["i" [25 :const 1]] ["acc" [26 :if [27 :any "no-axiom <"] [28 :const 243] [29 :var "c0"]]]] [30 :if [31 :any "no-axiom <"] [32 :let "c" [33 :call "vs.jit-wasm/w5-rung-mt" [34 :call "vs.jit-wasm/call-arg" [35 :var "node"] [36 :var "i"]] [37 :var "env"]] [38 :if [39 :any "no-axiom <"] [40 :if [41 :let "and__0'1" [42 :any "no-axiom ="] [43 :if [44 :var "and__0'1"] [45 :call "vs.jit-wasm/w5-door-operand?" [46 :call "vs.jit-wasm/call-arg" [47 :var "node"] [48 :var "i"]] [49 :var "env"]] [50 :var "and__0'1"]]] [51 :recur [52 :any "no-axiom inc"] [53 :const 243]] [54 :const -1]] [55 :recur [56 :any "no-axiom inc"] [57 :if [58 :any "no-axiom ="] [59 :const 243] [60 :var "acc"]]]]] [61 :if [62 :any "no-axiom ="] [63 :const 243] [64 :const -1]]]] [65 :const -1]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

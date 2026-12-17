@@ -6,5 +6,8 @@ module fn fn.wasm sha256:47f48ac7a69c7be6c4eec8960e61dee700584d59750e35011c5ebc4
 module clo-d66975333d8dd411 clo-d66975333d8dd411.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-d66975333d8dd411 capc=0 argc=1
 leaf fn 0 "clo-d66975333d8dd411"
 leaf fn 1 "vs.cost.infer/v-sort-by"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.cost.infer/v-sort" ["c"] [1 :call "vs.cost.infer/v-sort-by" [2 :fn []] [3 :var "c"]]]
+cost none :callee 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

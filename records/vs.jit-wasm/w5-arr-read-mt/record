@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arr-read-mt
 source src/vs/jit_wasm.vs
 span sha256:8f187d90e405d50cb4ca35072947d23b75a57910a384908e0851f647605bb28e 307
-module fn fn.wasm sha256:aa3a231208a1b4813d094f31ff8b99ac984543916fb2154253b40765e302a350 2158 kind=1
+module fn fn.wasm sha256:417311c1b00e92f827424b1ea44eba84e9829f2af9f8aeab2748c622e1e5be94 2186 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "greater-than"
 leaf fn 2 "args"
@@ -22,5 +22,10 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arr-param-mt
 inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-dmask
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-arr-read-mt" ["node" "env"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom >"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom >"]]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom ="] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.jit-wasm/w5-aget-name?" [17 :call "vs.jit-wasm/uni-callee-name" [18 :var "node"]]] [19 :if [20 :var "and__2"] [21 :let "and__3" [22 :any "no-axiom >="] [23 :if [24 :var "and__3"] [25 :any "no-axiom ="] [26 :var "and__3"]]] [27 :var "and__2"]]] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :call "vs.jit-wasm/w5-arr-param-mt" [31 :call "vs.jit-wasm/call-arg" [32 :var "node"] [33 :const 0]] [34 :var "env"]] [35 :const -1]]]
+cost none :any 4
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/stored-pieces?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:748400a2f06d1e368530a840ab02b04cc9d8ea43385fe0b74cd546926325fad4 219
 module meta meta.wasm sha256:dcde4bcb2d2ab3173c645936b76d4cf5d7987c3270f45b2e676b7b9f0c21d31d 924 kind=0
-module fn fn.wasm sha256:1dddbde179eb287f2614f88403381ad2aa2d3d27a27f0b8ba9e91f9fc1828e67 943 kind=1 arity=65
+module fn fn.wasm sha256:abe7225b551d7b630fb178c766ee5f6e28ea5fd2d294452f76553362ecfa65bf 951 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/stored-pieces?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,8 @@ leaf fn 7 "\x02:keep"
 leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "deref"
 leaf fn 10 "boolean"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/stored-pieces?" ["sio"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "and__0"] [5 :any "no-axiom boolean"] [6 :var "and__0"]]]]
+cost none :any 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -3,7 +3,7 @@ name cohost.core/def-aset
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f4fb80522b949425fc01536904972b734601a5c0b5f132c0e6e4f3473788dcd1 721
 order 1000000
-module fn fn.wasm sha256:ef6be0032107eb5d87072b0ae10c035faf8e52712aa011d4a55dfcdd430aeec2 1675 kind=1 arity=69
+module fn fn.wasm sha256:6fe09e471ca2a97f2e3cb30c8dc0b64de57b52aa727e516e7d464daa2a374660 1582 kind=1 arity=69
 leaf fn 0 "\x01cohost.core\x00defn"
 leaf fn 1 "list"
 leaf fn 2 "hash-map"
@@ -29,5 +29,8 @@ leaf fn 21 "\x01idx2__f1439281110_3__auto__"
 leaf fn 22 "\x01idxv__f1439281110_4__auto__"
 leaf fn 23 "\x01cohost.core\x00apply"
 leaf fn 24 "\x01cohost.core\x00aget"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/def-aset" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

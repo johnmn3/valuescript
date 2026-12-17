@@ -9,5 +9,8 @@ leaf fn 2 "\x01wasm\x00i64-popcnt"
 leaf fn 3 "\x01wasm\x00i64-clz"
 leaf fn 4 "vs.wasm.backend/d-emit-rung"
 leaf fn 5 "vs.compiler-utils/dsl-list2"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-rung-count" ["cx" "node" "env" "op"] [1 :call "vs.compiler-utils/dsl-list2" [2 :if [3 :any "no-axiom ="] [4 :any "op quote"] [5 :if [6 :any "no-axiom ="] [7 :any "op quote"] [8 :any "op quote"]]] [9 :call "vs.wasm.backend/d-emit-rung" [10 :var "cx"] [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]] [14 :var "env"] [15 :const 242]]]]
+cost none :any 3
 layout value
-minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

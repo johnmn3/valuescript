@@ -3,7 +3,7 @@ name eve.codec/encode-sab-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:fb67b9e970a5727fce59fd93cc7fe1f76b110312314b83b6d81fa65df3e5299e 597
 module meta meta.wasm sha256:bf371add627ebcf8b7d7182bca91284cd3fde322e622786fc53fb59a12caa321 899 kind=0
-module fn fn.wasm sha256:660bb9d80de16f2f635b10c264bab09a882df72eeab6bd69fb1a1714b193b6a5 3211 kind=1 arity=66
+module fn fn.wasm sha256:d5779a1b8f892c85e7a78f55148ec47a93c2e28674636798ed50adb98b0594c8 3219 kind=1 arity=66
 leaf meta 0 "eve.codec/encode-sab-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,8 @@ leaf fn 3 "vs.core/rt-acc-set"
 leaf fn 4 "aset"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-long"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/encode-sab-pointer" ["tag" "offset"] [1 :let "b" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "off" [4 :any "no-axiom vs.core/num-long"] [5 :any "op do"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

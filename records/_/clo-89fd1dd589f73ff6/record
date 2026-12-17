@@ -2,7 +2,7 @@ vs-record 1
 name clo-89fd1dd589f73ff6
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:955a760989def07f8ecbf7a5cb3c1eae294af7af5bb34c2bb23ad4856a140434 553
-module clo-89fd1dd589f73ff6 clo-89fd1dd589f73ff6.wasm sha256:f610120ac6b051997bf3e2ced49039f37c555f939bec8e979476196bb8aa3b4d 4900 kind=1 cid=clo-89fd1dd589f73ff6 capc=2 argc=0 arity=66
+module clo-89fd1dd589f73ff6 clo-89fd1dd589f73ff6.wasm sha256:f610120ac6b051997bf3e2ced49039f37c555f939bec8e979476196bb8aa3b4d 4900 kind=1 arity=66
 leaf clo-89fd1dd589f73ff6 0 "java.util.concurrent.CompletableFuture/-done?"
 leaf clo-89fd1dd589f73ff6 1 "make-fn-value"
 leaf clo-89fd1dd589f73ff6 2 "every?"
@@ -46,4 +46,4 @@ leaf clo-89fd1dd589f73ff6 39 "\x02:cause"
 leaf clo-89fd1dd589f73ff6 40 "vs.core/rt-kvmap-own"
 leaf clo-89fd1dd589f73ff6 41 "\x02:failed"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

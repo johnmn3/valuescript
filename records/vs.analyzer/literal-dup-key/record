@@ -2,9 +2,16 @@ vs-record 1
 name vs.analyzer/literal-dup-key
 source src/vs/analyzer.vs
 span sha256:d104dc4b1dac8a600f3b9caa04c78baaffefee5960bf982e0ced65c754f9302e 296
-module fn fn.wasm sha256:77f0858149c7ee3fe6d0214488bc436aca196c9cd4ac845d5835449429ad1239 1056 kind=1
+module fn fn.wasm sha256:56c5002c143dbccac99d487f38d1fcf6a51ff894f7c269c12a75af64b5e3b28a 1196 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx="
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/literal-dup-key" ["form" "step"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "step"]]] [5 :if [6 :any "no-axiom <"] [7 :let "k" [8 :any "no-axiom form-nth"] [9 :let "hit" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx=" [16 :any "no-axiom form-nth"] [17 :var "k"]] [18 :const :other] [19 :recur [20 :any "no-axiom +"]]] [21 :const :other]]] [22 :if [23 :var "hit"] [24 :var "k"] [25 :recur [26 :any "no-axiom +"]]]]] [27 :const nil]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

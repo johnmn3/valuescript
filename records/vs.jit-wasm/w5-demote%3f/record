@@ -2,9 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-demote?
 source src/vs/jit_wasm.vs
 span sha256:b588bfa5b722ba9cd2d7e386ad3303bacf55043287e799da6bc4979f04ab7aaf 75
-module fn fn.wasm sha256:3623f6f9f71ded3d28295fa722c23fe9944b2741de7387da9516989220eefdea 461 kind=1
+module fn fn.wasm sha256:a8408f7bb9a980e886fd24f476487389820b93b51e46d0cb3564ad43aa91755d 602 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
 inline vs.jit-wasm/w5-demote-marker
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1] :boolean]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-demote?" ["env" "slot"] [1 :any "no-axiom ="]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,19 +2,27 @@ vs-record 1
 name cohost.shim/Math-sqrt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2b1a9a7cb092052ba8649b37fc22e30bc9958a81a4056c62cd62dbba729de91b 46
-module value value.wasm sha256:d8dcb9754a6b0eedcd6bf5425e292bc736a100693ce5095d6c8543925d57b570 755 kind=2
+module value value.wasm sha256:6a35a876bb22c58c206aa5ae31e74ad77ea4d282c5add7eaec299bc58196a0f4 897 kind=2
 module meta meta.wasm sha256:ee5e1917dba805211195a7450ae7d0da9a6694becf5f0705e8764b3ae5ee5d19 486 kind=0
 leaf value 0 "cohost.shim/Math-sqrt"
-leaf value 1 "cohost.adapter/math-sqrt"
+leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
-leaf value 3 "cohost.adapter/math-fns"
-leaf value 4 "\x01sqrt"
-leaf value 5 "vs.core/rt-get-door"
-leaf value 6 "vs.core/prog--get--2"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "\x02:math"
+leaf value 6 "vs.core/rt-get-door"
+leaf value 7 "vs.core/prog--get--3"
+leaf value 8 "\x01sqrt"
+leaf value 9 "vs.core/prog--get--2"
+leaf value 10 "cohost.adapter/math-sqrt"
+leaf value 11 "make-fn-value"
+leaf value 12 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-sqrt"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/math-fn
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/Math-sqrt" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

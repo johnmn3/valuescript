@@ -2,9 +2,13 @@ vs-record 1
 name vs.wasm.encode/float-binop
 source src/vs/wasm/encode.vs
 span sha256:b4f55b1406368e9281dd53c17b4348fceacc65b21fe91b029fbd14668d1f6c75 166
-module fn fn.wasm sha256:365a0e6b8d1231719997089c5be3a34cf3963ffc041fef17cd8ca3bea9cca179 571 kind=1
+module fn fn.wasm sha256:622cf1bfeb914f0faa18e5a4b5bfd2a1d7e8300e596da5fbfed50b69bc28368a 596 kind=1
 leaf fn 0 "\x01wasm\x00f64-max"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00f64-min"
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.encode/float-binop" ["h"] [1 :if [2 :any "no-axiom ="] [3 :const 165] [4 :if [5 :any "no-axiom ="] [6 :const 164] [7 :const 0]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

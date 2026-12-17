@@ -3,7 +3,7 @@ name eve.list/collect-retire-diff-offsets
 source vendor/eve/src/eve/list.cljc
 span sha256:4074968de5410fa11bc52a53bfc05f2cef67a3d4010957471ed6b19115ff9c2b 1696
 module meta meta.wasm sha256:6509ca5dc9b9306a4675f6ca5bcc7362ccdd6f79c6109285d60401a6cfce57c4 1459 kind=0
-module fn fn.wasm sha256:6926fa40fd9c64340b5a6220b2eec1573f0a5cccaf675a7ba26d6514d556cde7 11803 kind=1 arity=66
+module fn fn.wasm sha256:fc072895b1a844eb64b304f2cf8b00f737adc26f3baf6ed3c2d4855b8ae74cc8 10810 kind=1 arity=66
 leaf meta 0 "eve.list/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,29 +31,31 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "number?"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "mmap/i32"
-leaf fn 12 "mmap/load-i32"
-leaf fn 13 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 14 "eve.list/LIST_HEAD_OFFSET"
-leaf fn 15 "eve.list/eve-list?"
-leaf fn 16 "vs.core/rt-vec-lit"
-leaf fn 17 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 18 "nth"
-leaf fn 19 "clo-8f8e47b925ca7ace"
-leaf fn 20 "vs.core/num-sub"
-leaf fn 21 "transient"
-leaf fn 22 "vs.core/num-pos?"
-leaf fn 23 "eve.list/NODE_NEXT_OFFSET"
-leaf fn 24 "vs.core/num-dec"
-leaf fn 25 "conj!"
-leaf fn 26 "=="
-leaf fn 27 "vs.core/num-not-equals"
-leaf fn 28 "persistent!"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 13 "eve.list/LIST_HEAD_OFFSET"
+leaf fn 14 "eve.list/eve-list?"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 17 "nth"
+leaf fn 18 "clo-8f8e47b925ca7ace"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "transient"
+leaf fn 21 "vs.core/num-pos?"
+leaf fn 22 "eve.list/NODE_NEXT_OFFSET"
+leaf fn 23 "vs.core/num-dec"
+leaf fn 24 "conj!"
+leaf fn 25 "=="
+leaf fn 26 "vs.core/num-not-equals"
+leaf fn 27 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.list/read-list-header
 inline eve.list/read-node-next
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/collect-retire-diff-offsets" ["old-list" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-list"]] [4 :let "hdr" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-list"]] [7 :let "vec__0" [8 :call "eve.list/read-list-header" [9 :var "sio"] [10 :var "hdr"]] [11 :let "old-cnt" [12 :any "no-axiom clojure.core/nth"] [13 :let "old-head" [14 :any "no-axiom clojure.core/nth"] [15 :let "vec__0'1" [16 :if [17 :call "eve.list/eve-list?" [18 :var "new-value"]] [19 :call "eve.list/read-list-header" [20 :var "sio"] [21 :call "eve.deftype-proto.data/-root-header-off" [22 :var "new-value"]]] [23 :any "vector-items"]] [24 :let "new-cnt" [25 :any "no-axiom clojure.core/nth"] [26 :let "new-head" [27 :any "no-axiom clojure.core/nth"] [28 :let "skip" [29 :fn []] [30 :let "result" [31 :loop [["o" [32 :var "old-head"]] ["n" [33 :op "-" ["raw" "raw"] [34 :var "old-cnt"] [35 :var "new-cnt"]]] ["out" [36 :any "no-axiom clojure.core/transient"]]] [37 :if [38 :any "no-axiom vs.core/num-pos?"] [39 :recur [40 :call "eve.list/read-node-next" [41 :var "sio"] [42 :var "o"]] [43 :op "dec" ["raw"] [44 :var "n"]] [45 :any "no-axiom clojure.core/conj!"]] [46 :loop [["o'1" [47 :var "o"]] ["m" [48 :any "op call"]] ["out'1" [49 :var "out"]]] [50 :if [51 :let "or__0" [52 :any "no-axiom =="] [53 :if [54 :var "or__0"] [55 :var "or__0"] [56 :any "no-axiom =="]]] [57 :var "out'1"] [58 :recur [59 :call "eve.list/read-node-next" [60 :var "sio"] [61 :var "o'1"]] [62 :call "eve.list/read-node-next" [63 :var "sio"] [64 :var "m"]] [65 :any "no-axiom clojure.core/conj!"]]]]]] [66 :any "no-axiom clojure.core/persistent!"]]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

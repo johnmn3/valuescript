@@ -2,9 +2,9 @@ vs-record 1
 name clo-018eb7e9b5ccb075
 source src/java/util/Properties.vs
 span sha256:7739c7bddd3b8cd3990c1f79c3f34a3ad73876ed5fec1407b32389de7eb76650 333
-module clo-018eb7e9b5ccb075 clo-018eb7e9b5ccb075.wasm sha256:303307002e82735fb7ce830c7c7639baab4ca5d7b765df1625e08967b6cd5e96 566 kind=1 cid=clo-018eb7e9b5ccb075 capc=0 argc=1 arity=65
+module clo-018eb7e9b5ccb075 clo-018eb7e9b5ccb075.wasm sha256:303307002e82735fb7ce830c7c7639baab4ca5d7b765df1625e08967b6cd5e96 566 kind=1 arity=65
 leaf clo-018eb7e9b5ccb075 0 "first"
 leaf clo-018eb7e9b5ccb075 1 "string?"
 leaf clo-018eb7e9b5ccb075 2 "second"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

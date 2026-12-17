@@ -34,5 +34,8 @@ leaf fn 10 "update"
 leaf fn 11 "compare-and-set!"
 leaf fn 12 "clo-dc1a5d812590447d"
 leaf fn 13 "thread-spawn"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.thread/ensure-workers!" ["ex"] [1 :let "ctl" [2 :let "r__gdf619570532_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf619570532_0"]]] [8 :let "inc__h8" [9 :any "op var"] [10 :loop [] [11 :let "c" [12 :any "no-axiom deref"] [13 :if [14 :let "and__0" [15 :any "no-axiom not"] [16 :if [17 :var "and__0"] [18 :op "<" ["raw" "raw"] [19 :let "r__gdf619570532_2" [20 :any "no-axiom vs.core/rt-get-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--get--2"] [24 :var "r__gdf619570532_2"]]] [25 :let "r__gdf619570532_3" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf619570532_3"]]]] [31 :var "and__0"]]] [32 :if [33 :any "no-axiom compare-and-set!"] [34 :any "op do"] [35 :const nil]] [36 :const nil]]]]]]]
+cost none :any 3
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

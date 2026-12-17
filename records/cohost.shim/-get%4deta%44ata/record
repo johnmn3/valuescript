@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getMetaData
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:91d6852bd29e22c97bb9d51864c6e547c7f213a8b9f2c8836bc73522e5dc8851 164
-module value value.wasm sha256:eaee1af4b1cc46755b267ee52ea845e40b6160de6bf735a6d75d72c366cf3f37 690 kind=2
+module value value.wasm sha256:c8de3f6b44f54f84a2566bf1908b2030838c8243bd3630eb5ac3d72c89f4ce50 691 kind=2
 module meta meta.wasm sha256:a3c594ff7a8fc117b1dcf0f76431c726b95bf9b2fcb4132dddb2d7c988918b6c 489 kind=0
 leaf value 0 "cohost.shim/-getMetaData"
 leaf value 1 "getMetaData"
 leaf value 2 "\x02:cohost.sql/connection"
 leaf value 3 "cohost.sql/db-meta"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "\x02:cohost.sql/result-set"
 leaf value 6 "cohost.sql/rs-meta"
 leaf value 7 "vs.core/rt-kvmap-own"
@@ -17,5 +17,8 @@ leaf value 9 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-getMetaData"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-getMetaData" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

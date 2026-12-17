@@ -5,5 +5,8 @@ span sha256:701cf104ac7ea031d3ce7c5cddcf03eacef0defd3b009201022f0dad868a6d7a 66
 module fn fn.wasm sha256:a8749dc861dd9484eea13179558d3846d1c491c13bd2b08d7b895883fbf51269 573 kind=1 arity=65
 leaf fn 0 "java.io.File/-arms?"
 leaf fn 1 "wasi/path-remove-directory"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.io.File/-hrmdir" ["p"] [1 :if [2 :call "java.io.File/-arms?"] [3 :call "wasi/path-remove-directory" [4 :var "p"]] [5 :const 52]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

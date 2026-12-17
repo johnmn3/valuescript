@@ -45,5 +45,8 @@ leaf fn 17 "vs.core/num-ge"
 leaf fn 18 "vs.core/num-sub"
 leaf fn 19 "vs.core/num-gt"
 inline cohost.shim/zeros
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/fixed-parts" ["ds" "exp" "p"] [1 :let "ip" [2 :if [3 :let "or__0" [4 :any "no-axiom vs.core/num-equals"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom vs.core/num-le"]]] [9 :const :other] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :any "no-axiom vs.core/rt-text-subs3"] [13 :let "a__sdf820870370_0" [14 :var "ds"] [15 :let "b__sdf820870370_0" [16 :call "cohost.shim/zeros" [17 :op "-" ["box" "box"] [18 :var "exp"] [19 :any "count-receiver"]]] [20 :let "r__sdf820870370_0" [21 :any "no-axiom vs.core/rt-str2-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--str--2"] [25 :var "r__sdf820870370_0"]]]]]]] [26 :let "fs" [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const :other] [30 :if [31 :any "no-axiom vs.core/num-le"] [32 :let "a__sdf820870370_1" [33 :call "cohost.shim/zeros" [34 :op "-" ["box"] [35 :var "exp"]]] [36 :let "b__sdf820870370_1" [37 :var "ds"] [38 :let "r__sdf820870370_1" [39 :any "no-axiom vs.core/rt-str2-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--str--2"] [43 :var "r__sdf820870370_1"]]]]] [44 :if [45 :op ">" ["raw" "raw"] [46 :any "count-receiver"] [47 :var "exp"]] [48 :any "no-axiom vs.core/rt-text-subs2"] [49 :const :other]]]] [50 :any "vector-items"]]]]
+cost none :any 4
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

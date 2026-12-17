@@ -3,12 +3,15 @@ name cohost.io/InputStreamValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2c49ab9b30ef89466900f88869e1e3adac9dc9ae7b9b0cde57ef382ac37a7874 144
 order 1000000
-module fn fn.wasm sha256:b2be7d6d907632a330778a128d3a59f682d8c836d2d6d6ed33b69ebe350f5862 924 kind=1 arity=69
+module fn fn.wasm sha256:484c5225572c14d09efa52ce1845fe876f1bc87b251c9728b6b09a7345183130 831 kind=1 arity=69
 leaf fn 0 "cohost.io/InputStreamValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1687655464"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/prog-h-rec-ext"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/InputStreamValue--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

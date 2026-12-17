@@ -3,7 +3,7 @@ name vacohost.core/or
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:38f5fa4e1b0765182d2701bc6dd683805b1c30742a140617fd9e904f75bd7fea 920 kind=1 arity=68
+module fn fn.wasm sha256:183b6d85d5902e6f4e807e0a8d566e0927b87752e63bff8901c291f31cd05c04 841 kind=1 arity=68
 leaf fn 0 "\x01clojure.core\x00let"
 leaf fn 1 "list"
 leaf fn 2 "vector"
@@ -14,5 +14,8 @@ leaf fn 6 "seq"
 leaf fn 7 "apply"
 leaf fn 8 "\x01if"
 leaf fn 9 "\x01cohost.core\x00or"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/or" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

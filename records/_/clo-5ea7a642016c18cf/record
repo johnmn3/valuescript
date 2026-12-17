@@ -2,6 +2,6 @@ vs-record 1
 name clo-5ea7a642016c18cf
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6d739ad6d26b7b9f8eed30533114f4e3921a02518bdf48a4bbece76c42605636 4010
-module clo-5ea7a642016c18cf clo-5ea7a642016c18cf.wasm sha256:1f36d8703249aba98197f5627f860a9b15b21f0fed99da3f47d1794b7653daf2 861 kind=1 cid=clo-5ea7a642016c18cf capc=1 argc=3 arity=68
+module clo-5ea7a642016c18cf clo-5ea7a642016c18cf.wasm sha256:47ab0b50c3a1a33e250034d3e8d7f0129ec10523597377e19f701c8b45cbd1ea 782 kind=1 cid=clo-5ea7a642016c18cf capc=1 argc=3 arity=68
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,11 @@
+=
+nth
+vs.analyzer/ty-any?
+vs.analyzer/ty-exact?
+vs.analyzer/ty-gr?
+vs.analyzer/ty-kn?
+vs.analyzer/ty-pred-in1?
+vs.analyzer/ty-zonk-in
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

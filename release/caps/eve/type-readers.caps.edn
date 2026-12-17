@@ -5,13 +5,17 @@
 ;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "eve/type-readers"
  :by "cohost-release (release/g4-caps-g1g3) for John Newman"
- :why "G4/G5 review: eve/type-readers regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records"
+ :why "G4/G5 review: eve/type-readers regrouped into the <group>/<lib> layout from the census-bootstrapped per-namespace files; :caps is the proven reach of its records, one :review reason per capability; :dynamic only with :dynamic-why and listed :dynamic-records HUB NOTE (2026-12-16, landing #18; the 2026-12-13 coordinator ruling applied: kept as flagged static reach): unit 4's host-name table (vs.toolchain.caps) maps Thread/sleep and sleep, which the hand lists before it did not; task-loop! (vs.core) sleeps on a timer and runs tasks that write, so a record whose reach crosses vs.core/deref -> prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep reaches those capabilities. Hubs: task-loop!, Thread/sleep."
  :namespaces #{"eve.type-readers"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
            "wasi:clocks/wall-clock" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
            "wasi:filesystem/preopens" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
            "wasi:filesystem/types" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
-           "wasi:io/streams" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+           "wasi:io/streams" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stderr" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+           "wasi:cli/stdout" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/task-run! -> vs.core/rt-write (8 hops)"
+           "wasi:clocks/monotonic-clock" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"
+           "wasi:io/poll" "eve.type-readers/reader-options -> eve.deftype.registry/data-readers -> … -> vs.core/task-loop! -> Thread/sleep (6 hops)"}
  :dynamic false
  :static-reach {"eve.type-readers/register!" {:names #{"alter-var-root" "resolve"} :targets #{"*data-readers*" "default-data-readers"} :why "(alter-var-root #'*data-readers* assoc …) and (resolve 'default-data-readers): constant Vars (type_readers.cljc:118-120)"}}}

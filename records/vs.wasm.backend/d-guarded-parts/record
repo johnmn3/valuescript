@@ -27,5 +27,8 @@ leaf fn 20 "vs.jit-wasm/w5-guard-remap-off"
 leaf fn 21 "vs.core/rt-vec-lit"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-guarded-parts" ["cx" "irfn" "env" "slots"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "mask" [5 :call "vs.jit-wasm/w5-guard-mask" [6 :var "env"]] [7 :let "nb" [8 :call "vs.jit-wasm/numbox-scratch" [9 :var "mb"]] [10 :let "sets" [11 :loop [["p" [12 :const 0]] ["a" [13 :call "vs.compiler-utils/acc"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :if [19 :call "vs.jit-wasm/w5-guard-has?" [20 :var "mask"] [21 :var "p"]] [22 :call "vs.compiler-utils/acc+" [23 :var "a"] [24 :call "vs.wasm.backend/d-guard-unbox-one" [25 :var "p"] [26 :any "no-axiom +"]]] [27 :var "a"]]] [28 :var "a"]]] [29 :let "rung" [30 :any "op do"] [31 :let "noted" [32 :call "vs.jit-wasm/w5-typed-raw-noted?"] [33 :let "boxed" [34 :any "op do"] [35 :any "vector-items"]]]]]]]]]
+cost none :callee 2
 layout value
-minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

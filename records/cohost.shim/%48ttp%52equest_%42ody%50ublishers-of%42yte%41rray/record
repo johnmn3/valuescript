@@ -2,17 +2,20 @@ vs-record 1
 name cohost.shim/HttpRequest_BodyPublishers-ofByteArray
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2daac9d6911cc930e9eb82d87f83ec7d0a725628d2b1a11e0ca7c8f52275a2c2 136
-module value value.wasm sha256:ffb6f75e459f347fec42fd1626196d4f71276eeb7c1795e7f482cf0cde2f3dfb 643 kind=2
+module value value.wasm sha256:d9d7f429726a6a931f65c0a8c78f01ad869ef69bcf7a79c2fc6ae06f2db5a82e 644 kind=2
 module meta meta.wasm sha256:11321375e3bacffe775f3e1ccb25575eb9a10fb7b4ca1cef32c2f513fb860906 515 kind=0
 leaf value 0 "cohost.shim/HttpRequest_BodyPublishers-ofByteArray"
 leaf value 1 "\x01java.net.http.HttpRequest$BodyPublishers"
 leaf value 2 "ofByteArray"
 leaf value 3 "cohost.http/publisher-of-bytes"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "cohost.shim/http-ctor"
 leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/HttpRequest_BodyPublishers-ofByteArray"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/HttpRequest_BodyPublishers-ofByteArray" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

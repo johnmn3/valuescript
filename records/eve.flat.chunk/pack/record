@@ -44,5 +44,8 @@ leaf fn 19 "eve.flat.chunk/scan"
 leaf fn 20 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/pack-rep
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/pack" ["v"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "and__0" [8 :any "no-axiom not"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom not"] [17 :if [18 :var "and__2"] [19 :any "no-axiom nil?"] [20 :var "and__2"]]] [21 :var "and__1"]]] [22 :var "and__0"]]]]] [23 :var "v"] [24 :call "eve.flat.chunk/open" [25 :call "eve.flat.chunk/pack-rep" [26 :call "eve.flat.chunk/to-rep" [27 :var "v"]]]]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

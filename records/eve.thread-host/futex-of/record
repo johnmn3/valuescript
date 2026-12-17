@@ -3,7 +3,7 @@ name eve.thread-host/futex-of
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:4593f86186d18002c01b232638e26e357ff7988c46d953c71659deaf7f8273c2 47
 module meta meta.wasm sha256:eeda4a3c5aa7ea52fabdd19feaa288cfb1e59faf29e9c55200976b70b97eace5 803 kind=0
-module fn fn.wasm sha256:c9ec8b522b658471cc51c2b9b56a7d3f35a0a6ef5b62cfec66b633962642d1a2 537 kind=1 arity=65
+module fn fn.wasm sha256:6a94a37676429fd0c9f692dc5016890059b6cf3f3c5b2aa0f347b96850bfd5d5 545 kind=1 arity=65
 leaf meta 0 "eve.thread-host/futex-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,8 @@ leaf fn 0 "eve.thread-host/window"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread-host/futex-of" ["addr"] [1 :op "+" ["raw" "raw" "raw"] [2 :any "op var"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :var "addr"]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-objmodel-arm
 source src/vs/jit_wasm.vs
 span sha256:b187b1d16190a4457a331f9e4e8df1ec5d21495be1c3a80488c0b0d9a9e07350 11244
-module fn fn.wasm sha256:088cdec3597a61a5e363355fc2e65de63088e4b0df385b0aab1d5d3357a4350b 5876 kind=1
+module fn fn.wasm sha256:a16bf7e731dd2b5468083859c66ac41cf872d2b7065ad724c8561e27b7a0fb33 6034 kind=1
 leaf fn 0 "conj-slab-arm"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/scan-active"
@@ -41,6 +41,8 @@ leaf fn 34 "vs.jit-wasm/wu-fi-d3"
 leaf fn 35 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 36 "vs.jit-wasm/w6-mt-host"
 leaf fn 37 "vs.jit-wasm/emit-gap"
+leaf fn 38 "vs.core/rt-lng-bits"
+leaf fn 39 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/objmodel-emit-coll-abs
@@ -55,5 +57,11 @@ inline vs.jit-wasm/wu-fi-d1
 inline vs.jit-wasm/wu-fi-d2
 inline vs.jit-wasm/wu-fi-d3
 inline vs.jit-wasm/wu-fi-tr
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string [:any [:interop "_objmodelArmFi"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-objmodel-arm" ["mb" "node" "env" "name" "ombase"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "vs.jit-wasm/scan-active" [5 :var "mb"]] [6 :call "vs.jit-wasm/w5-emit-conjslab-arm" [7 :var "mb"] [8 :var "node"] [9 :var "env"] [10 :var "ombase"] [11 :call "vs.jit-wasm/scan-base" [12 :var "mb"]]] [13 :any "op do"]] [14 :if [15 :any "no-axiom ="] [16 :any "op do"] [17 :if [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :any "op do"] [25 :if [26 :any "no-axiom ="] [27 :any "op do"] [28 :if [29 :any "no-axiom ="] [30 :let "argc" [31 :call "vs.jit-wasm/ir-call-argc" [32 :var "node"]] [33 :any "op do"]] [34 :if [35 :any "no-axiom ="] [36 :any "op do"] [37 :call "vs.jit-wasm/emit-gap"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

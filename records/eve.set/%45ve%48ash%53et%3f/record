@@ -3,7 +3,7 @@ name eve.set/EveHashSet?
 source vendor/eve/src/eve/set.cljc
 span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
 order 1
-module fn fn.wasm sha256:a845a6f443a961617e1718192433962f9c67fdc8cfd32d83e3ff2c2f6128b703 785 kind=1 arity=65
+module fn fn.wasm sha256:4c571195a8a56705ac6d2f166b6799effb12fe3184ad6583d0368fb4894f8980 793 kind=1 arity=65
 leaf fn 0 "eve.set/EveHashSet"
 leaf fn 1 "eve.deftype-proto.data/ISabpType"
 leaf fn 2 "lookup-value"
@@ -11,5 +11,8 @@ leaf fn 3 "eve.fast-proto/fast-satisfies?-impl"
 leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "vs.core/num-equals"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/EveHashSet?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

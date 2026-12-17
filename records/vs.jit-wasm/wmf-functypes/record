@@ -11,5 +11,9 @@ leaf fn 4 "vs.jit-wasm/ir-count"
 leaf fn 5 "vs.jit-wasm/-vconj"
 leaf fn 6 "vs.core/rt-vec-lit"
 inline vs.jit-wasm/param-count
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/wmf-functypes" ["fns"] [1 :let "k" [2 :call "vs.jit-wasm/-vcount" [3 :var "fns"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom <"] [9 :let "n" [10 :call "vs.jit-wasm/param-count" [11 :call "vs.jit-wasm/-vnth" [12 :var "fns"] [13 :var "i"]]] [14 :let "ps" [15 :loop [["j" [16 :const 0]] ["v" [17 :op "vector" []]]] [18 :if [19 :any "no-axiom <"] [20 :recur [21 :any "no-axiom inc"] [22 :call "vs.jit-wasm/-vconj" [23 :var "v"] [24 :const 124]]] [25 :var "v"]]] [26 :recur [27 :any "no-axiom inc"] [28 :call "vs.jit-wasm/-vconj" [29 :var "out"] [30 :any "vector-items"]]]]] [31 :var "out"]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

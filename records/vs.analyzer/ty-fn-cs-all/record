@@ -1,0 +1,133 @@
+vs-record 1
+name vs.analyzer/ty-fn-cs-all
+source src/vs/analyzer.vs
+span sha256:2917c82908394ea97c81723ee65463b53e7a6aff243c66fb90139b74d5144f7a 2881
+module fn fn.wasm sha256:3e753871d04aabba289c7fb052276e4beb7f3e9e051c1d237b830090a56e6c42 8089 kind=1
+module clo-9e015885d73e38b6 clo-9e015885d73e38b6.wasm sha256:1bd0c9620185311342ad50490d2f2e8e18f01924c8df2150eb5717ba0c03736f 1662 kind=1 cid=clo-9e015885d73e38b6 capc=0 argc=1
+module clo-f8aaf1d01f712c27 clo-f8aaf1d01f712c27.wasm sha256:f838593196e10018b3faef5a5f72abfa04b9c8ce0e32124d6874a34f8b960ab1 563 kind=1 cid=clo-f8aaf1d01f712c27 capc=0 argc=1
+module clo-6e645b5ec2e883db clo-6e645b5ec2e883db.wasm sha256:0c3701b66a53337dc39b8820f1be657a032c7985e545f7d2396ec7ca943e5795 876 kind=1 cid=clo-6e645b5ec2e883db capc=1 argc=2
+module clo-6f3426b21b5fe281 clo-6f3426b21b5fe281.wasm sha256:49f970b8e09623995ad4b19d282610a1e15dd4ac0e96290c1b079a328c40bbec 351 kind=1 cid=clo-6f3426b21b5fe281 capc=1 argc=1
+module clo-cb181f2e66d8efd7 clo-cb181f2e66d8efd7.wasm sha256:695357f5dc31bf80c578d3e327fcc7d1b4b89718f603ee0c85f6679dd2a402ac 652 kind=1 cid=clo-cb181f2e66d8efd7 capc=1 argc=1
+module clo-a231fec43b27b0a4 clo-a231fec43b27b0a4.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-a231fec43b27b0a4 capc=0 argc=1
+module clo-6fd9f4a192fe6ef1 clo-6fd9f4a192fe6ef1.wasm sha256:e702176e3e9804e045306c919a5f5d902712a6649d995f9ca1eb8e497ce78756 354 kind=1 cid=clo-6fd9f4a192fe6ef1 capc=0 argc=2
+module clo-38e237219e5a8d89 clo-38e237219e5a8d89.wasm sha256:5a84457649e6f2a881e291320b12a1bed5333acb103d6fb294d3f0b02d16cae1 628 kind=1 cid=clo-38e237219e5a8d89 capc=0 argc=2
+leaf fn 0 "clo-9e015885d73e38b6"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/rt-supersede"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "clo-f8aaf1d01f712c27"
+leaf fn 8 "vs.analyzer/ty-ctr"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "reset!"
+leaf fn 12 "t"
+leaf fn 13 "str"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "assoc"
+leaf fn 16 "atom"
+leaf fn 17 "selfSlot"
+leaf fn 18 "values-equal"
+leaf fn 19 "vs.core/rt-scope-open-mark"
+leaf fn 20 "clo-6e645b5ec2e883db"
+leaf fn 21 "body"
+leaf fn 22 "vs.analyzer/ty-self-counts"
+leaf fn 23 "reduce"
+leaf fn 24 "vs.analyzer/ty-sccs"
+leaf fn 25 "vs.core/rt-kvec?"
+leaf fn 26 "seq"
+leaf fn 27 "first"
+leaf fn 28 "vs.analyzer/ty-preds"
+leaf fn 29 "vs.analyzer/ty-ss"
+leaf fn 30 "vs.analyzer/ty-lo2"
+leaf fn 31 "vs.analyzer/ty-seen"
+leaf fn 32 "vs.analyzer/ty-quiet"
+leaf fn 33 "vs.analyzer/ty-settled"
+leaf fn 34 "vs.analyzer/ty-gz-pre"
+leaf fn 35 "\x02:g"
+leaf fn 36 "\x02:proto"
+leaf fn 37 "\x02:self-name"
+leaf fn 38 "\x02:self-slot"
+leaf fn 39 "\x02:arities"
+leaf fn 40 "\x02:arity-shapes"
+leaf fn 41 "\x02:schemes"
+leaf fn 42 "\x02:monos"
+leaf fn 43 "\x02:doors"
+leaf fn 44 "\x02:self-ty"
+leaf fn 45 ":fn"
+leaf fn 46 "clo-6f3426b21b5fe281"
+leaf fn 47 "into"
+leaf fn 48 "get"
+leaf fn 49 "vs.analyzer/ty-gen-arity-mono"
+leaf fn 50 "vs.core/rt-win-open"
+leaf fn 51 "vs.core/rt-win-q1"
+leaf fn 52 "vs.core/rt-win-q2"
+leaf fn 53 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 54 "next"
+leaf fn 55 "vs.analyzer/ty-settle!"
+leaf fn 56 "vs.analyzer/ty-sub"
+leaf fn 57 "vs.analyzer/ty-pend"
+leaf fn 58 "vs.analyzer/ty-back-settled!"
+leaf fn 59 "vs.analyzer/ty-generalize"
+leaf fn 60 "clo-cb181f2e66d8efd7"
+leaf fn 61 "clo-a231fec43b27b0a4"
+leaf fn 62 "clo-6fd9f4a192fe6ef1"
+leaf fn 63 "clo-38e237219e5a8d89"
+leaf fn 64 "\x02:ty"
+leaf fn 65 "\x02:preds"
+leaf fn 66 "\x02:slots"
+leaf clo-9e015885d73e38b6 0 "params"
+leaf clo-9e015885d73e38b6 1 "form-count"
+leaf clo-9e015885d73e38b6 2 "js-nth"
+leaf clo-9e015885d73e38b6 3 "vs.analyzer/js-number?"
+leaf clo-9e015885d73e38b6 4 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-9e015885d73e38b6 5 "conj"
+leaf clo-9e015885d73e38b6 6 "vs.core/rt-supersede"
+leaf clo-9e015885d73e38b6 7 "identity"
+leaf clo-9e015885d73e38b6 8 "variadic"
+leaf clo-9e015885d73e38b6 9 "count"
+leaf clo-9e015885d73e38b6 10 "nth"
+leaf clo-9e015885d73e38b6 11 "r"
+leaf clo-f8aaf1d01f712c27 0 "vs.analyzer/ty-ctr"
+leaf clo-f8aaf1d01f712c27 1 "lookup-value"
+leaf clo-f8aaf1d01f712c27 2 "deref"
+leaf clo-f8aaf1d01f712c27 3 "reset!"
+leaf clo-f8aaf1d01f712c27 4 "t"
+leaf clo-f8aaf1d01f712c27 5 "str"
+leaf clo-6e645b5ec2e883db 0 "vs.analyzer/ty-arity-pick"
+leaf clo-6e645b5ec2e883db 1 "count"
+leaf clo-6e645b5ec2e883db 2 "nth"
+leaf clo-6e645b5ec2e883db 3 "values-equal"
+leaf clo-6e645b5ec2e883db 4 "conj"
+leaf clo-6f3426b21b5fe281 0 "deref"
+leaf clo-6f3426b21b5fe281 1 "get"
+leaf clo-cb181f2e66d8efd7 0 "get"
+leaf clo-cb181f2e66d8efd7 1 "vector?"
+leaf clo-cb181f2e66d8efd7 2 "nth"
+leaf clo-cb181f2e66d8efd7 3 ":all"
+leaf clo-cb181f2e66d8efd7 4 "values-equal"
+leaf clo-a231fec43b27b0a4 0 "nth"
+leaf clo-6fd9f4a192fe6ef1 0 "nth"
+leaf clo-6fd9f4a192fe6ef1 1 "into"
+leaf clo-38e237219e5a8d89 0 "nth"
+leaf clo-38e237219e5a8d89 1 "vs.analyzer/ty-sub"
+leaf clo-38e237219e5a8d89 2 "lookup-value"
+leaf clo-38e237219e5a8d89 3 "deref"
+leaf clo-38e237219e5a8d89 4 "vs.analyzer/ty-zk"
+leaf clo-38e237219e5a8d89 5 "assoc"
+inline vs.analyzer/ty-fresh
+inline vs.analyzer/ty-in?
+inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-set-preds!
+inline vs.analyzer/ty-set-state!
+inline vs.analyzer/ty-settled?
+inline vs.analyzer/ty-take
+inline vs.analyzer/ty-vmap
+inline vs.analyzer/ty-zonk
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-fn-cs-all" ["name" "n" "proto" "ars"] [1 :let "shapes" [2 :call "vs.analyzer/ty-vmap" [3 :fn []] [4 :var "ars"]] [5 :let "monos" [6 :any "no-axiom atom"] [7 :let "schemes" [8 :any "no-axiom atom"] [9 :let "self-slot" [10 :any "op interop-prop"] [11 :let "edges" [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/rt-kvmap-own"] [15 :loop [["i" [16 :const 0]] ["e" [17 :any "no-axiom vs.core/rt-kvmap-own"]]] [18 :if [19 :any "no-axiom <"] [20 :recur [21 :any "no-axiom +"] [22 :any "no-axiom assoc"]] [23 :var "e"]]]] [24 :let "groups" [25 :if [26 :any "no-axiom ="] [27 :any "vector-items"] [28 :call "vs.analyzer/ty-sccs" [29 :loop [["i'1" [30 :const 0]] ["v" [31 :op "vector" []]]] [32 :if [33 :any "no-axiom <"] [34 :recur [35 :any "no-axiom +"] [36 :any "conj-receiver"]] [37 :var "v"]]] [38 :var "edges"]]] [39 :let "slots-by" [40 :any "no-axiom atom"] [41 :any "op do"]]]]]]]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-walk-in
+source src/vs/analyzer.vs
+span sha256:6d46f1e620ea7dd8f12e03d0d5efeae3ed954c2150494f9cc319b672fb731491 110
+module fn fn.wasm sha256:e6157dc3a28edd8a965673c3dbbbc65ded8e17831a2d61d7487011d53906f022 651 kind=1
+leaf fn 0 "vs.analyzer/ty-tv?"
+leaf fn 1 "get"
+leaf fn 2 "vs.analyzer/ty-walk-in"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-walk-in" ["sub" "t"] [1 :if [2 :call "vs.analyzer/ty-tv?" [3 :var "t"]] [4 :let "b" [5 :any "no-axiom get"] [6 :if [7 :any "no-axiom nil?"] [8 :var "t"] [9 :call "vs.analyzer/ty-walk-in" [10 :var "sub"] [11 :var "b"]]]] [12 :var "t"]]]
+cost none :callee 2
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

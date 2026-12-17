@@ -3,7 +3,7 @@ name eve.flat.chunk/Ctx--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c18026e7adc8f09374cabb99d3efc36eaf6716c36653364d376814dc528d6db0 653
 order 1000000
-module fn fn.wasm sha256:0570eda3a88c5f389a9a9c9330224dea5a4920572d4863e3dd142575362d2a37 1047 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:e0392fb06465ab62eb6a3a746caf5361b32bc0233d8afc7f4af550429a7ae3f8 1055 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "eve.flat.chunk/Ctx--vs-shape"
 leaf fn 2 "lookup-value"
@@ -11,5 +11,8 @@ leaf fn 3 "\x02:vs-lay--1363630886"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
 leaf fn 6 "vs.core/num-long"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/Ctx--vs-new" ["b" "bs" "root" "wide?" "syms" "shapes" "types" "decodes" "rhq" "rdigest" "plans"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
+cost none :any 2
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

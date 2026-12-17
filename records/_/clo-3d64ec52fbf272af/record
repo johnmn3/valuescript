@@ -2,8 +2,10 @@ vs-record 1
 name clo-3d64ec52fbf272af
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b639c09845431ebff7a0d70065838381301a5d60c1c0e18f0a4e8bcc6f1fae77 140
-module clo-3d64ec52fbf272af clo-3d64ec52fbf272af.wasm sha256:1a1d8d78262de1210e8e3cde7a706c0ad034f4ed4ad74dfccfbc4a12f02e251d 513 kind=1 cid=clo-3d64ec52fbf272af capc=0 argc=2 arity=66
-leaf clo-3d64ec52fbf272af 0 "\x02:connect-timeout"
-leaf clo-3d64ec52fbf272af 1 "cohost.http/client-builder-set"
+module clo-3d64ec52fbf272af clo-3d64ec52fbf272af.wasm sha256:4a6388fe13f8dea3943e272867b96d4558db0099cb4db81a37c07283a82ef372 533 kind=1 cid=clo-3d64ec52fbf272af capc=0 argc=2 arity=66
+leaf clo-3d64ec52fbf272af 0 "\x02:opts"
+leaf clo-3d64ec52fbf272af 1 "\x02:connect-timeout"
+leaf clo-3d64ec52fbf272af 2 "vs.core/rt-vec-lit"
+leaf clo-3d64ec52fbf272af 3 "assoc-in"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

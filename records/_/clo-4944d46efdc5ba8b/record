@@ -2,7 +2,7 @@ vs-record 1
 name clo-4944d46efdc5ba8b
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d7211ed4d9420d282d87b3d1849ad0ce48ed7875a4f82ea9fa28cfaddd6e029 313
-module clo-4944d46efdc5ba8b clo-4944d46efdc5ba8b.wasm sha256:57a3fdada0293c39b3fee53a34921e32dd7e046e0b67adc2a7c4fd537365387b 909 kind=1 cid=clo-4944d46efdc5ba8b capc=0 argc=2 arity=66
+module clo-4944d46efdc5ba8b clo-4944d46efdc5ba8b.wasm sha256:ce19a38a5d21b9449e1762a2f5109603d8a864b7b9610bb8cb2be28a66346e93 3366 kind=1 cid=clo-4944d46efdc5ba8b capc=0 argc=2 arity=66
 leaf clo-4944d46efdc5ba8b 0 "first"
 leaf clo-4944d46efdc5ba8b 1 "number?"
 leaf clo-4944d46efdc5ba8b 2 "cohost.shim/RT-charCast"
@@ -13,6 +13,34 @@ leaf clo-4944d46efdc5ba8b 6 "make-fn-value"
 leaf clo-4944d46efdc5ba8b 7 "seq"
 leaf clo-4944d46efdc5ba8b 8 "map"
 leaf clo-4944d46efdc5ba8b 9 "apply"
-leaf clo-4944d46efdc5ba8b 10 "cohost.io/unread!"
+leaf clo-4944d46efdc5ba8b 10 "\x02:cohost.io/pushback-reader"
+leaf clo-4944d46efdc5ba8b 11 "vs.core/prog-h-vs-type"
+leaf clo-4944d46efdc5ba8b 12 "cohost.io/FileValue"
+leaf clo-4944d46efdc5ba8b 13 "vs.core/prog-h-type-key"
+leaf clo-4944d46efdc5ba8b 14 "vs.core/num-equals"
+leaf clo-4944d46efdc5ba8b 15 "\x02:cohost.io/file"
+leaf clo-4944d46efdc5ba8b 16 "cohost.io/InputStreamValue"
+leaf clo-4944d46efdc5ba8b 17 "cohost.io/BufferedInputStreamValue"
+leaf clo-4944d46efdc5ba8b 18 "cohost.io/OutputStreamValue"
+leaf clo-4944d46efdc5ba8b 19 "cohost.io/BufferedOutputStreamValue"
+leaf clo-4944d46efdc5ba8b 20 "cohost.io/ReaderValue"
+leaf clo-4944d46efdc5ba8b 21 "cohost.io/BufferedReaderValue"
+leaf clo-4944d46efdc5ba8b 22 "cohost.io/WriterValue"
+leaf clo-4944d46efdc5ba8b 23 "cohost.io/BufferedWriterValue"
+leaf clo-4944d46efdc5ba8b 24 "cohost.io/ServerSocketValue"
+leaf clo-4944d46efdc5ba8b 25 "cohost.io/SocketValue"
+leaf clo-4944d46efdc5ba8b 26 "\x02:cohost/kind"
+leaf clo-4944d46efdc5ba8b 27 "vs.core/rt-get-door"
+leaf clo-4944d46efdc5ba8b 28 "vs.core/prog--get--2"
+leaf clo-4944d46efdc5ba8b 29 "\x02:kind"
+leaf clo-4944d46efdc5ba8b 30 "\x01java.io.IOException"
+leaf clo-4944d46efdc5ba8b 31 "Unread not permitted"
+leaf clo-4944d46efdc5ba8b 32 "cohost.adapter/ex*"
+leaf clo-4944d46efdc5ba8b 33 "throw-error"
+leaf clo-4944d46efdc5ba8b 34 "\x02:state"
+leaf clo-4944d46efdc5ba8b 35 "update"
+leaf clo-4944d46efdc5ba8b 36 "\x02:buf"
+leaf clo-4944d46efdc5ba8b 37 "vs.interop/java-str"
+leaf clo-4944d46efdc5ba8b 38 "swap!"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

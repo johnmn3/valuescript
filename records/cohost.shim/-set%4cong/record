@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-setLong
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:639c4b6e8a7b263aafa11297dc7a8eb12aa2bdf30abfa8d28f4a136e19308ad5 37
-module value value.wasm sha256:0c2aa980037ddf0a91cb78108952cb403fdf633a67776e44593f811c207d34fc 619 kind=2
+module value value.wasm sha256:7e9be8116a56399a88690f528409238751705e5bc8b8dd7ef7ab87b2f9f526b2 620 kind=2
 module meta meta.wasm sha256:02c4a9bdc1fe6002bd398f1dd3cb668b9d862f8c8a8ff7b90e2033f0c5b96bcf 485 kind=0
 leaf value 0 "cohost.shim/-setLong"
 leaf value 1 "setLong"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/set-param!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -16,5 +16,8 @@ leaf meta 0 "cohost.shim/-setLong"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/sql-setter
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-setLong" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

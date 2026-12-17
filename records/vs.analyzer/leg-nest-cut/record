@@ -2,12 +2,16 @@ vs-record 1
 name vs.analyzer/leg-nest-cut
 source src/vs/analyzer.vs
 span sha256:8f5d4b93e0520cc4cde1836b57d7593a93ca3ba4a3a3b71d4d2777a7cbcbbaaf 205
-module fn fn.wasm sha256:60986e8c2943c4a2cd1581577d9768876ec179b20d36ffa4455984fee7d528f1 872 kind=1
+module fn fn.wasm sha256:3624b3ef070a59c3091ed4c19a6f0fb9bf71c1f643d4caa3ab9dd2b4027bf829 897 kind=1
 leaf fn 0 "assoc"
 leaf fn 1 "values-equal"
 leaf fn 2 "conj"
 leaf fn 3 "dissoc"
 leaf fn 4 "hash-map"
 leaf fn 5 "vector"
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/leg-nest-cut" ["nm"] [1 :if [2 :any "no-axiom ="] [3 :const 6] [4 :if [5 :any "no-axiom ="] [6 :const 4] [7 :if [8 :any "no-axiom ="] [9 :const 3] [10 :if [11 :any "no-axiom ="] [12 :const 9] [13 :if [14 :any "no-axiom ="] [15 :const 7] [16 :const 0]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=7180804c86dc5f1cf15802362a1882b556d7bc3520bf0bd251fab331523d99eb,75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

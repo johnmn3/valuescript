@@ -2,7 +2,7 @@ vs-record 1
 name clo-4ee4e15a2afc1d70
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0834c05973a0fd61b866b892617b3bc8aefe963edd6a915bac9dfaf750f633fb 1223
-module clo-4ee4e15a2afc1d70 clo-4ee4e15a2afc1d70.wasm sha256:2ae15486e4d0c51496be6bbae7669646a4eeb1757f17e2309cb1dd9dcad5bbc8 982 kind=1 cid=clo-4ee4e15a2afc1d70 capc=0 argc=5 arity=69
+module clo-4ee4e15a2afc1d70 clo-4ee4e15a2afc1d70.wasm sha256:72ac7ab8985a8dbf8f2d0bb971796e711eaaefed114c4bbd73d5cc7a29f23252 889 kind=1 cid=clo-4ee4e15a2afc1d70 capc=0 argc=5 arity=69
 leaf clo-4ee4e15a2afc1d70 0 "clo-b965672d65cd27bb"
 leaf clo-4ee4e15a2afc1d70 1 "identity"
 leaf clo-4ee4e15a2afc1d70 2 "vs.core/rt-kvmap-own"
@@ -13,4 +13,4 @@ leaf clo-4ee4e15a2afc1d70 6 "\x01cohost.shim\x00make-proxy"
 leaf clo-4ee4e15a2afc1d70 7 "\x01quote"
 leaf clo-4ee4e15a2afc1d70 8 "list"
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

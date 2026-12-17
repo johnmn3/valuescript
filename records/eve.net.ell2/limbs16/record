@@ -3,7 +3,7 @@ name eve.net.ell2/limbs16
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:f5472f1200ad183d847491892a3e5dbe111bd128d374ed0d9d53451d12eb7e37 93
 module meta meta.wasm sha256:0d7d6b2fa6d3a7fd0c72cbc8c55ee4bffc6e49d218033aab9be42e39a0725248 858 kind=0
-module fn fn.wasm sha256:78781fac1377dee445c258dbefbcb8eed7b99c9aecb3fa6eae2ba4aa894ff984 823 kind=1 arity=65
+module fn fn.wasm sha256:e37a6230f62e310d4cdeb79ad2405785947b06f70b7f559142f91a92a6c1b46b 708 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/limbs16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,10 @@ leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "repeat"
-leaf fn 6 "into"
+leaf fn 4 "repeat"
+leaf fn 5 "into"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.net.ell2/limbs16" ["v"] [1 :any "no-axiom into"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

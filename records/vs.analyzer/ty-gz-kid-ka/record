@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ty-gz-kid-ka
+source src/vs/analyzer.vs
+span sha256:fb6c9446262a46570d19b11a8d2021fdd7027c4ce93aadc491ab19a2be3d0be9 282
+module fn fn.wasm sha256:97bc9e3886937918a20e634c085d902b6c993f5b28f2d38ca0e0aed28f0ddae9 776 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-gz-kid-ka" ["kids" "ks" "as"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "k" [6 :any "no-axiom nth"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom ="] [13 :const :other]] [14 :const :other]] [15 :var "k"] [16 :recur [17 :any "no-axiom +"]]]] [18 :const nil]]]]
+cost none :any 4
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

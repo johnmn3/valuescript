@@ -3,7 +3,7 @@ name eve.flat.chunk/root-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b43aaf081c2912f46bd48d90b43cbf4f8843093f163096bdcfcbc6ba55466bf3 1108
 module meta meta.wasm sha256:ab6ceb18abdc234bf0a1c81667ba1eb32f71d5e909161ac264b6c7d7e9b8d835 909 kind=0
-module fn fn.wasm sha256:911bfa55c7ef02c1dde3bcd93577d0e64cd8b766a9d702dfd17b623894ddcf31 6117 kind=1 arity=65
+module fn fn.wasm sha256:8e5bb16636ef6d911fdd1457cfaf42cd1e128a87a89a0836dada2a2ca2dbc822 6125 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/root-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,5 +84,8 @@ inline eve.flat.chunk/-hoff
 inline eve.flat.chunk/IHandlePos--vs-sat?
 inline eve.flat.chunk/IRowHandle--vs-sat?
 inline eve.flat.source/-sister-source
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/root-handle?" ["h"] [1 :if [2 :call "eve.flat.chunk/IRowHandle--vs-sat?" [3 :var "h"]] [4 :const :other] [5 :if [6 :call "eve.flat.chunk/IHandlePos--vs-sat?" [7 :var "h"]] [8 :any "no-axiom =="] [9 :if [10 :any "no-axiom satisfies?"] [11 :let "src" [12 :call "eve.flat.source/-sister-source" [13 :var "h"]] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :any "no-axiom =="] [17 :if [18 :any "no-axiom vs.core/num-equals"] [19 :const :other] [20 :const :other]]]] [21 :const :other]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

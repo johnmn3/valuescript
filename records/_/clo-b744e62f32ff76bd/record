@@ -2,10 +2,12 @@ vs-record 1
 name clo-b744e62f32ff76bd
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d5b6c9cb97d5bc794472b38817ca18f32c58a7a7f8b5bc2ae84768048274852a 176
-module clo-b744e62f32ff76bd clo-b744e62f32ff76bd.wasm sha256:dfbebe665b63a5728b9de51cbb5a0d8f80bba4edff2bdcb2d009048bf71a337e 564 kind=1 cid=clo-b744e62f32ff76bd capc=0 argc=1 arity=65
+module clo-b744e62f32ff76bd clo-b744e62f32ff76bd.wasm sha256:19d99ef18a802877fa06d94bf7bc776b1af7b1e9731b297400183523de86e574 645 kind=1 cid=clo-b744e62f32ff76bd capc=0 argc=1 arity=65
 leaf clo-b744e62f32ff76bd 0 "cohost.shim/file-url-string"
 leaf clo-b744e62f32ff76bd 1 "lookup-value"
-leaf clo-b744e62f32ff76bd 2 "cohost.io/file-path"
-leaf clo-b744e62f32ff76bd 3 "cohost.http/new-url"
+leaf clo-b744e62f32ff76bd 2 "\x02:path"
+leaf clo-b744e62f32ff76bd 3 "vs.core/rt-get-door"
+leaf clo-b744e62f32ff76bd 4 "vs.core/prog--get--2"
+leaf clo-b744e62f32ff76bd 5 "cohost.http/new-url"
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

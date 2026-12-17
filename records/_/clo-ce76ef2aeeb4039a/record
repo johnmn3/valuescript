@@ -2,7 +2,7 @@ vs-record 1
 name clo-ce76ef2aeeb4039a
 source src/java/util/Vector.vs
 span sha256:66f0cff0268c5489d3d93cf4a8a52b678876d7f49ac6234e5aa3d6a02218306c 273
-module clo-ce76ef2aeeb4039a clo-ce76ef2aeeb4039a.wasm sha256:045fa6fdb21099e40c1bd2d0096463e223044a35a700e067072a0efed3846b07 541 kind=1 cid=clo-ce76ef2aeeb4039a capc=1 argc=0 arity=65
+module clo-ce76ef2aeeb4039a clo-ce76ef2aeeb4039a.wasm sha256:045fa6fdb21099e40c1bd2d0096463e223044a35a700e067072a0efed3846b07 541 kind=1 arity=65
 leaf clo-ce76ef2aeeb4039a 0 "\x02:state"
 leaf clo-ce76ef2aeeb4039a 1 "vec"
 leaf clo-ce76ef2aeeb4039a 2 "atom"
@@ -10,4 +10,4 @@ leaf clo-ce76ef2aeeb4039a 3 "vs.core/rt-kvmap-own"
 leaf clo-ce76ef2aeeb4039a 4 "\x02:vs-type"
 leaf clo-ce76ef2aeeb4039a 5 "assoc"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

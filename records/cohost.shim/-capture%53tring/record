@@ -2,18 +2,21 @@ vs-record 1
 name cohost.shim/-captureString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:81d5e6e5d8527ca282fb64f11f58347d819af941c0cbd8ca03fc511e6f5e86d2 98
-module value value.wasm sha256:bd39a47257a5a5d95b5c2a182bf61b5c90e505e08d6a901fe60d7f0b5e05bb6d 640 kind=2
+module value value.wasm sha256:aff8d345e9e84645035241fea9612db8419edcfd2b12ac780825644886b338bf 641 kind=2
 module meta meta.wasm sha256:6a314fa3e9d5a59f8d1a46ea2bc5cbd2faa0f1736d755a8fca8fdbd0d354a212 491 kind=0
 leaf value 0 "cohost.shim/-captureString"
 leaf value 1 "captureString"
 leaf value 2 "\x02:cohost.io/pushback-reader"
 leaf value 3 "cohost.io/capture-string!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-captureString"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-captureString" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

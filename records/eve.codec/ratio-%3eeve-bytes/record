@@ -3,7 +3,7 @@ name eve.codec/ratio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ccbb7f4f778c5a586b7ce722a48046ca870decbf828501da51c91f776eaa2d41 313
 module meta meta.wasm sha256:97d601b074f2b32fdec8d166854b6bb0798545ec9a4364f1be6c4d46055eb6e1 913 kind=0
-module fn fn.wasm sha256:c546b4a3b27205d39388724a0ff3d60e86f1025abf63a8c3b4ecb6656652432a 3618 kind=1 arity=65
+module fn fn.wasm sha256:e125b0ddc82d0a92f5c5d19a854d6e9d24592444145cf80b25debe4dc94870c1 3915 kind=1 arity=65
 leaf meta 0 "eve.codec/ratio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,17 +39,19 @@ leaf fn 13 "eve.codec/TAG-RATIO"
 leaf fn 14 "lookup-value"
 leaf fn 15 "vs.core/rt-count-raw"
 leaf fn 16 "vs.core/char-count"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "byte-array"
-leaf fn 19 "eve.codec/MAGIC-0"
-leaf fn 20 "vs.core/num-ubyte"
-leaf fn 21 "vs.core/rt-store!"
-leaf fn 22 "vs.core/rt-acc-set"
-leaf fn 23 "aset"
-leaf fn 24 "eve.codec/MAGIC-1"
-leaf fn 25 "eve.codec/put-twos!"
+leaf fn 17 "byte-array"
+leaf fn 18 "eve.codec/MAGIC-0"
+leaf fn 19 "vs.core/num-ubyte"
+leaf fn 20 "vs.core/rt-store!"
+leaf fn 21 "vs.core/rt-acc-set"
+leaf fn 22 "aset"
+leaf fn 23 "eve.codec/MAGIC-1"
+leaf fn 24 "eve.codec/put-twos!"
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
 inline eve.encoding/ratio-parts
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.codec/ratio->eve-bytes" ["r"] [1 :let "vec__0" [2 :call "eve.encoding/ratio-parts" [3 :var "r"]] [4 :let "n" [5 :any "no-axiom clojure.core/nth"] [6 :let "d" [7 :any "no-axiom clojure.core/nth"] [8 :let "nb" [9 :call "eve.encoding/integer->twos" [10 :var "n"]] [11 :let "db" [12 :call "eve.encoding/integer->twos" [13 :var "d"]] [14 :let "b" [15 :call "eve.codec/tagged" [16 :any "op var"] [17 :op "+" ["box" "box" "box"] [18 :const 11] [19 :any "count-receiver"] [20 :any "count-receiver"]]] [21 :any "op do"]]]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

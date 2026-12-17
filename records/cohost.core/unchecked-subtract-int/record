@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-subtract-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d0a09878494c37bd86115ce287a77723edc9b7938b6a74fa667ee44f8b234e49 433
-module meta meta.wasm sha256:f9e2b91d1faaed20fceaca232dfa69fcd9ed09909089b85f1fd18402f55a8978 1015 kind=0
+module meta meta.wasm sha256:3f265f5b7861225b720bf365276c234857bd9b7ec761f515a383e6abdc051ef8 1015 kind=0
 module fn fn.wasm sha256:346b816c734624a5a3415079288d74f231ffead7208c044242e587ff5df81eb2 1494 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-subtract-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Returns the difference of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-7b22e8ad61cd6848"
+leaf meta 16 "clo-ba08a47eef85daef"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"
@@ -28,5 +28,8 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_subtract
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/unchecked-subtract-int" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

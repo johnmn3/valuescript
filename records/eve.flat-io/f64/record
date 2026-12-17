@@ -3,7 +3,7 @@ name eve.flat-io/f64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:bb559fedb5854ef2cd1b9054e57e2607a132bfd055659acf25f6ca62905c85d7 50
 module meta meta.wasm sha256:b8d5a1070fed7ae760e680d79260f202d706371d90ca46064ba9912b379351bd 735 kind=0
-module fn fn.wasm sha256:a4acb34f4f95f70950d4519e2eac1e3c7537e6cf1e1441f08d57f2e532f8dd2a 6004 kind=1 arity=66
+module fn fn.wasm sha256:b2be9ea89645c58c5ec2f8f7dbf6d1d48f604e00f456da7605743fb93ad347d7 5430 kind=1 arity=66
 leaf meta 0 "eve.flat-io/f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,18 +22,21 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary-ubyte"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "eve.encoding/-cell"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "eve.encoding/CELL_BYTES"
-leaf fn 9 "mmap/reserve!"
-leaf fn 10 "vs.core/rt-reset-door"
-leaf fn 11 "vs.core/prog--reset!--2"
-leaf fn 12 "mmap/i64!"
-leaf fn 13 "mmap/f64"
+leaf fn 3 "eve.encoding/-cell"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "eve.encoding/CELL_BYTES"
+leaf fn 7 "mmap/reserve!"
+leaf fn 8 "vs.core/rt-reset-door"
+leaf fn 9 "vs.core/prog--reset!--2"
+leaf fn 10 "mmap/i64!"
+leaf fn 11 "mmap/f64"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "vs.core/num-add"
 inline eve.encoding/long-bits->double
 inline eve.flat-io/i64
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat-io/f64" ["c" "i"] [1 :call "eve.encoding/long-bits->double" [2 :call "eve.flat-io/i64" [3 :var "c"] [4 :var "i"]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

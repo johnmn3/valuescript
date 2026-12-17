@@ -2,10 +2,10 @@ vs-record 1
 name clo-17563e7d2960824f
 source src/java/util/concurrent/atomic/AtomicBoolean.vs
 span sha256:7148846e10fbd3feaa107f70f432aec925c26dde6762a0e08e48c478a8080db0 1524
-module clo-17563e7d2960824f clo-17563e7d2960824f.wasm sha256:85a097945a443aec66da927b3a244466e522feebf6948d379d75afc99ed9ed0b 528 kind=1 cid=clo-17563e7d2960824f capc=0 argc=2 arity=66
+module clo-17563e7d2960824f clo-17563e7d2960824f.wasm sha256:85a097945a443aec66da927b3a244466e522feebf6948d379d75afc99ed9ed0b 528 kind=1 arity=66
 leaf clo-17563e7d2960824f 0 "\x02:value"
 leaf clo-17563e7d2960824f 1 "get"
 leaf clo-17563e7d2960824f 2 "boolean"
 leaf clo-17563e7d2960824f 3 "reset!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

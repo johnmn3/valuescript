@@ -4,5 +4,9 @@ source src/vs/core.vs
 span sha256:8ff31edbbf38950cfe5255ccbced6c4086fd8c747c576fa0bbc6350dd2752d33 328
 module fn fn.wasm sha256:4e1f12559bb117dfd19d139dd3a3670cf3054063ae7f6e590c0e4f66c6f8eb4c 359 kind=1
 leaf fn 0 "vs.core/host-extend-type"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/host-extend-type"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/vs-extend-type" ["type" "protocol" "impls"] [1 :any "no-axiom vs.core/host-extend-type"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

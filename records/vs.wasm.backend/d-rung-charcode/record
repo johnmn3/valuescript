@@ -69,5 +69,8 @@ inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
 inline vs.wasm.backend/slab-end
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.wasm.backend/d-rung-charcode" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "s0" [5 :call "vs.wasm.backend/rung-s" [6 :var "cx"] [7 :const 0]] [8 :let "s1" [9 :call "vs.wasm.backend/rung-s" [10 :var "cx"] [11 :const 1]] [12 :let "s2" [13 :call "vs.wasm.backend/rung-s" [14 :var "cx"] [15 :const 2]] [16 :let "noff" [17 :call "vs.jit-wasm/-w6noff" [18 :var "node"]] [19 :let "ix" [20 :call "vs.jit-wasm/interop-arg" [21 :var "node"] [22 :const 0]] [23 :let "qi" [24 :call "vs.jit-wasm/w5-i32-scratch" [25 :var "mb"] [26 :var "env"]] [27 :let "rung-ix" [28 :any "no-axiom ="] [29 :any "op do"]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 0c99f405cbacf26c478838cf4eafe17c40de762053d4f019c54d6cfda28ca30c
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

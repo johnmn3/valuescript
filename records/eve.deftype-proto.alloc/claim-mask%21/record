@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/claim-mask!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e4c8fe65e392acbc0eb2a432a196c974e5a44e14af2047773d3f87861c6539d2 581
 module meta meta.wasm sha256:3b2ed3a2f1c7d0770a17b81eb2d314384ad62827c2f1f0f3302ee9868a37e375 1166 kind=0
-module fn fn.wasm sha256:711bb21b7a91b8a070a0a914245107b0d12e26d37adab5d20dc8d1d26d96b398 2288 kind=1 arity=67
+module fn fn.wasm sha256:92ad47b63cd5f429193fb51c1ddbaa90d0d14d31cec673f873be07456ee1bb72 2296 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/claim-mask!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,5 +35,8 @@ leaf fn 7 "apply"
 leaf fn 8 "=="
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/claim-mask!" ["bm-rgn" "woff" "mask"] [1 :loop [] [2 :let "cur" [3 :call "eve.mem/-load-i32" [4 :var "bm-rgn"] [5 :var "woff"]] [6 :if [7 :any "no-axiom not"] [8 :const :other] [9 :if [10 :any "no-axiom =="] [11 :const :other] [12 :recur]]]]]]
+cost none :callee 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

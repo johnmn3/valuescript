@@ -3,7 +3,7 @@ name cohost.io/text-buf-append
 source vendor/cohost/src/cohost/io.cljc
 span sha256:3a83abe15a147b86df6f4b82a56c23cfd9b55b64fa6515aed0ce8f5df6bfae4c 438
 module meta meta.wasm sha256:5d1239a0d73cda6241b637377381f1ac64687398ccc2b506c02c31a37a987e7c 918 kind=0
-module fn fn.wasm sha256:3348cd40c6e12e9d8701b0b4eed6151c805144b8cdc9520aab6149ade9023f0b 768 kind=1 arity=66
+module fn fn.wasm sha256:941709699ac4ffeb9621fa239277b4a3efc9f7b2351a8ee16d47aa1376ab1922 702 kind=1 arity=66
 leaf meta 0 "cohost.io/text-buf-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,10 +23,11 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cons"
-leaf fn 1 "seq-rest"
-leaf fn 2 "vs.interop/java-str"
-leaf fn 3 "string?"
-leaf fn 4 "conj"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "string?"
+leaf fn 2 "conj"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.io/text-buf-append" ["buf" "t"] [1 :let "s" [2 :call "vs.interop/java-str" [3 :var "t"]] [4 :if [5 :any "no-axiom string?"] [6 :call "vs.interop/java-str" [7 :var "buf"] [8 :var "s"]] [9 :any "conj-receiver"]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

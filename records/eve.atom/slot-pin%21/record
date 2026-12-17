@@ -3,7 +3,7 @@ name eve.atom/slot-pin!
 source vendor/eve/src/eve/atom.cljc
 span sha256:0628ee22793f89829e0cc5b51161253d25a91b394be1efa68dbda94609d57b59 870
 module meta meta.wasm sha256:aeb29a482bf03af96c29b83d24048edea851bc696b07336d4766fe5191835d06 1103 kind=0
-module fn fn.wasm sha256:21dcd604f31090546ed4be9f6eae49614f5453d789f75505037e15ce35602216 2671 kind=1 arity=67
+module fn fn.wasm sha256:7cc51262b2de9249e4437c86d2c0b585a573009ba7d19e98912ea78f595d6f0f 2679 kind=1 arity=67
 leaf meta 0 "eve.atom/slot-pin!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,5 +44,8 @@ leaf fn 16 "vs.core/rt-ptc-call3"
 leaf fn 17 "vs.core/num-min"
 inline eve.atom/mmap-pin-epoch!
 inline eve.atom/mmap-unpin-epoch!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.atom/slot-pin!" ["root-r" "slot-idx" "pins"] [1 :let "views" [2 :let "r__gdf1710904628_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1710904628_0"]]] [8 :let "tmin" [9 :any "no-axiom reduce-kv"] [10 :let "vmin" [11 :if [12 :any "no-axiom vs.core/num-pos?"] [13 :any "no-axiom key"] [14 :const nil]] [15 :if [16 :let "and__0" [17 :any "no-axiom nil?"] [18 :if [19 :var "and__0"] [20 :any "no-axiom nil?"] [21 :var "and__0"]]] [22 :call "eve.atom/mmap-unpin-epoch!" [23 :var "root-r"] [24 :var "slot-idx"]] [25 :call "eve.atom/mmap-pin-epoch!" [26 :var "root-r"] [27 :var "slot-idx"] [28 :any "no-axiom vs.core/num-min"]]]]]]]
+cost none :any 3
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

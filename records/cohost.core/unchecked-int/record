@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3a502ba86edf71f8a74d11512df27b96c91f415a7a584ce5e708cfd476cc2ee5 308
-module meta meta.wasm sha256:1ff92e5cecb265d1218ff436c1e9d3a6f935623814e4f661968737566a6f29a2 936 kind=0
+module meta meta.wasm sha256:a40be411eba8e7e99768b1e6229c5db2cfcec08eb521054b5ec96748a51c6383 936 kind=0
 module fn fn.wasm sha256:987df8ba30293027da1257856315ed83fd7c626fd92f0d77b274213e55c9b25f 1595 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to int. Subject to rounding or truncation."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-8d95779611b5960d"
+leaf meta 15 "clo-fecaf9f2de38b87e"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.3"
 leaf meta 18 "merge"
@@ -36,5 +36,8 @@ leaf fn 8 "cohost.shim/RT-longCast"
 leaf fn 9 "vs.core/num-bnot"
 leaf fn 10 "vs.core/rt-lng-bits"
 inline cohost.shim/RT-uncheckedIntCast
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/unchecked-int" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

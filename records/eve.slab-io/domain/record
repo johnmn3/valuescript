@@ -3,7 +3,7 @@ name eve.slab-io/domain
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:4736d1c6ed8a6019ede20d70a62fd4a4bbe172c6ac2bf8af06dfa09cf77d2d24 269
 module meta meta.wasm sha256:dc70ad1ee6e32173868c4b3383465d72a990c68cc864acab294fb769e2c1226b 835 kind=0
-module fn fn.wasm sha256:e53d61d1d5bc340deda42e61c227af227dbd0a68353668741f8544cc97c0caca 4265 kind=1 arity=65
+module fn fn.wasm sha256:493ad1fba8e47453486e700e9fd6ecea4717be607e89b0dba45213f1850358c5 5501 kind=1 arity=65
 leaf meta 0 "eve.slab-io/domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,12 +57,13 @@ leaf fn 32 "\x02:block-sizes"
 leaf fn 33 "alength"
 leaf fn 34 "vs.core/num-min"
 leaf fn 35 "vs.core/rt-scope-open-mark"
-leaf fn 36 "vs.core/num-lt"
-leaf fn 37 "vs.core/num-double"
-leaf fn 38 "aget"
-leaf fn 39 "vs.core/num-mul"
-leaf fn 40 "vs.core/num-inc"
+leaf fn 36 "vs.core/num-double"
+leaf fn 37 "aget"
+leaf fn 38 "vs.core/num-lt"
 inline eve.slab-io/claim-record!
 inline eve.slab-io/sync-record!
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.slab-io/domain" ["ctx"] [1 :let "h" [2 :call "eve.slab-io/claim-record!"] [3 :let "i" [4 :loop [] [5 :let "v" [6 :any "no-axiom deref"] [7 :if [8 :any "no-axiom compare-and-set!"] [9 :any "count-receiver"] [10 :recur]]]] [11 :any "op do"]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

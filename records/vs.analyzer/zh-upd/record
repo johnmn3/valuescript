@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/zh-upd
+source src/vs/analyzer.vs
+span sha256:8307b852356bcb9b0640bd36e5e6a23b67b581a09c71336355a919c644393de0 21
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/zh-upd" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

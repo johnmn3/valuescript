@@ -1,8 +1,13 @@
++
+deref
 nil?
+reset!
 vs.analyzer-scope/nsc-meta
+vs.analyzer/cost-form-text
 vs.analyzer/cost-typed-core
 vs.analyzer/cost-wants-cert?
 vs.analyzer/reader-symbol-meta-form
-vs.analyzer/vs-form-to-string
+vs.analyzer/ty-def-seq
+vs.analyzer/ty-memo
 vs.cost.infer/analyzer-certificate
 vs.macros/defn-core

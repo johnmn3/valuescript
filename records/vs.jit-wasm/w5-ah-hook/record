@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-hook
 source src/vs/jit_wasm.vs
 span sha256:a3cdcb55321c28850d0f41f1f248ed5fec09d6dd28dbfb001bf56fb5f2524911 302
-module fn fn.wasm sha256:e3fe651ef29460730cb8d447681287f1f9ff19e23a485ee910385e98cb3407e3 1387 kind=1
+module fn fn.wasm sha256:6e79f904a9e2f0d5685d07035c787442af758c497565da77617325ef56e7e3c9 1476 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
@@ -10,8 +10,14 @@ leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 4 "vs.jit-wasm/numbox-scratch"
 leaf fn 5 "vs.jit-wasm/w5-guard-count"
 leaf fn 6 "vs.jit.wasm-builder/local-tee"
+leaf fn 7 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-ah-base
 inline vs.jit-wasm/w5-emit-hold
 inline vs.jit-wasm/w5-hold-mt?
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 :long [:or :nil t1] t2] t2]]]
+typed 0 any,long,any,any>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-ah-hook" ["mb" "node" "env" "mt"] [1 :if [2 :call "vs.jit-wasm/w5-hold-mt?" [3 :var "mt"]] [4 :if [5 :call "vs.jit-wasm/w5-ah-cand-kind?" [6 :var "node"]] [7 :let "v" [8 :call "vs.jit-wasm/w5-env-get" [9 :var "env"] [10 :any "no-axiom bit-or"]] [11 :any "op do"]] [12 :var "mt"]] [13 :var "mt"]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -48,5 +48,8 @@ leaf fn 41 " args for class "
 leaf fn 42 "vs.interop/-call-method"
 leaf fn 43 "vs.interop/-calls"
 leaf fn 44 "assoc-in"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.interop/invoke*" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :let "cn" [7 :call "vs.interop/class-name-of" [8 :var "obj"]] [9 :let "k" [10 :any "no-axiom str"] [11 :let "f0" [12 :call "vs.interop/-find-method-k" [13 :var "k"] [14 :var "cn"] [15 :var "mname"]] [16 :let "f" [17 :let "or__0" [18 :var "f0"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.interop/object-method" [23 :var "obj"] [24 :var "mname"] [25 :var "args"]]]] [26 :if [27 :any "no-axiom nil?"] [28 :let "h" [29 :any "no-axiom vs.core/rt-var-find"] [30 :let "pf" [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :any "op call"]] [35 :if [36 :any "no-axiom nil?"] [37 :let "fv" [38 :if [39 :any "no-axiom ="] [40 :call "vs.interop/-instance-field" [41 :var "obj"] [42 :var "mname"]] [43 :const :other]] [44 :if [45 :any "no-axiom ="] [46 :let "sm" [47 :any "no-axiom vs.core/rt-var-find"] [48 :let "r" [49 :if [50 :any "no-axiom nil?"] [51 :const :other] [52 :any "op call"]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.interop/-no-method!" [56 :var "mname"] [57 :var "cn"] [58 :var "args"]] [59 :var "r"]]]] [60 :var "fv"]]] [61 :call "vs.interop/-call-method" [62 :var "pf"] [63 :var "obj"] [64 :var "mname"] [65 :var "cn"] [66 :var "args"] [67 :var "k"]]]]] [68 :let "r'1" [69 :call "vs.interop/-call-method" [70 :var "f"] [71 :var "obj"] [72 :var "mname"] [73 :var "cn"] [74 :var "args"] [75 :var "k"]] [76 :any "op do"]]]]]]]]]
+cost none :any 2
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

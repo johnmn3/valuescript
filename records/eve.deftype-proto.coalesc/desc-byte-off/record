@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/desc-byte-off
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:e09874d8b86a64c58d55fcb19afea0c888b15b7347e924b4911b7b5444f6faaf 237
 module meta meta.wasm sha256:a7ac3fc24e468cc93c102e28ad336328966662baeecd6c8a0b2045c596e450e0 1000 kind=0
-module fn fn.wasm sha256:5ecb0647caba8fe2d435529cacaa0569feb8c9f37c406d160ac91297959241c4 1778 kind=1 arity=68
+module fn fn.wasm sha256:a2f09c977c3e670f57b3024bc61c3ba2cc66c72b3aa0adbf0b3e60b23b9e9bbc 1800 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/desc-byte-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,5 +39,8 @@ leaf fn 10 "vs.core/num-add"
 inline eve.deftype-proto.coalesc/desc-col-prefix
 inline eve.deftype-proto.coalesc/desc-col-sub
 inline eve.deftype-proto.coalesc/desc-col-width
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.coalesc/desc-byte-off" ["dt-off" "max-desc" "idx" "field"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :var "dt-off"] [3 :op "*" ["raw" "raw"] [4 :var "max-desc"] [5 :call "eve.deftype-proto.coalesc/desc-col-prefix" [6 :var "field"]]] [7 :op "*" ["raw" "raw"] [8 :var "idx"] [9 :call "eve.deftype-proto.coalesc/desc-col-width" [10 :var "field"]]] [11 :call "eve.deftype-proto.coalesc/desc-col-sub" [12 :var "field"]]]]
+cost none :callee 5
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

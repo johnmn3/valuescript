@@ -7,7 +7,7 @@ module value value.wasm sha256:9ff5fd1383f6f61397d99ef01dc51ac0a192082576a094e17
 module meta.1 meta.1.wasm sha256:8b70faa43121de04300bd4e80cdb85733a701cb6d08e91673aa1591797163faf 694 kind=0
 module value.1 value.1.wasm sha256:9ff5fd1383f6f61397d99ef01dc51ac0a192082576a094e17fe6d7adad3d11e7 516 kind=2
 module meta.2 meta.2.wasm sha256:8b70faa43121de04300bd4e80cdb85733a701cb6d08e91673aa1591797163faf 694 kind=0
-module fn fn.wasm sha256:937aa9b2d5b3d5f966f52830f53163624bb667fe3b1314f809500f426e6bc027 8886 kind=1 arity=65
+module fn fn.wasm sha256:a64677d83780432e2bd060bc6afe29925e5d67c729d98b7e3f7f45d756f695cd 8894 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/unpack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -148,5 +148,8 @@ inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/open
 inline vs.interop/instance-of?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.flat.chunk/unpack" ["x"] [1 :if [2 :call "eve.flat.chunk/host-bytes?" [3 :var "x"]] [4 :let "c" [5 :call "eve.flat-io/chunk" [6 :var "x"]] [7 :if [8 :let "and__0" [9 :any "no-axiom vs.core/num-ge"] [10 :if [11 :var "and__0"] [12 :let "and__1" [13 :any "no-axiom =="] [14 :if [15 :var "and__1"] [16 :let "and__2" [17 :any "no-axiom =="] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :any "no-axiom =="] [22 :if [23 :var "and__3"] [24 :any "no-axiom =="] [25 :var "and__3"]]] [26 :var "and__2"]]] [27 :var "and__1"]]] [28 :var "and__0"]]] [29 :call "eve.flat.chunk/unpack" [30 :call "eve.flat.chunk/open" [31 :var "x"]]] [32 :var "x"]]] [33 :if [34 :call "eve.flat.chunk/flat-handle?" [35 :var "x"]] [36 :let "ctx" [37 :call "eve.flat.chunk/handle-ctx" [38 :var "x"]] [39 :any "op do"]] [40 :var "x"]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

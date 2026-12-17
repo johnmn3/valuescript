@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/closed-at
 source src/vs/jit_wasm.vs
 span sha256:fd0613775b2804b50e9ea6660082591d5bb9123ec8bef7db6c5a40c1865f5e59 931
-module fn fn.wasm sha256:3284256b7383937ab34f3bfdd1dd95d4e3f44f6c2181334c4f96a7c5b87ec85e 4577 kind=1
+module fn fn.wasm sha256:e6a5b3c6ee8c0c3bb688981f8d6f14420b6c3ecacecaf6fab7a9268783e404b1 4717 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w9e-none?"
@@ -14,9 +14,17 @@ leaf fn 7 "count"
 leaf fn 8 "greater-or-equal"
 leaf fn 9 "vs.jit-wasm/emit-gap"
 leaf fn 10 "nth"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-double"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-form-block?
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :double :long] [:Arith :sub t2 :long t3] [:Join t1 t2 t4] [:Join t4 t3 t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/closed-at" ["node" "i"] [1 :let "m" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "n" [6 :if [7 :call "vs.jit-wasm/w9e-none?" [8 :var "m"]] [9 :const 0] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/frame-count" [13 :var "m"]] [14 :const 0]]] [15 :let "c" [16 :loop [["p" [17 :const 0]]] [18 :if [19 :any "no-axiom <"] [20 :if [21 :any "no-axiom ="] [22 :call "vs.jit-wasm/frame-slot-offset" [23 :var "m"] [24 :any "no-axiom bit-or"]] [25 :recur [26 :any "no-axiom +"]]] [27 :const nil]]] [28 :if [29 :call "vs.jit-wasm/w9e-none?" [30 :var "c"]] [31 :const -1] [32 :if [33 :any "no-axiom <"] [34 :const -1] [35 :if [36 :call "vs.jit-wasm/-u37-form-block?" [37 :var "c"]] [38 :if [39 :any "no-axiom <"] [40 :call "vs.jit-wasm/frame-slot-int" [41 :var "c"] [42 :any "no-axiom bit-or"]] [43 :const -1]] [44 :let "cnt" [45 :call "vs.jit-wasm/-vcount" [46 :var "c"]] [47 :loop [["j" [48 :const 0]] ["k" [49 :var "i"]]] [50 :if [51 :any "no-axiom <"] [52 :let "a" [53 :any "no-axiom bit-or"] [54 :let "s" [55 :if [56 :any "no-axiom <"] [57 :var "a"] [58 :if [59 :any "no-axiom ="] [60 :call "vs.jit-wasm/frame-slot-int" [61 :var "a"] [62 :const -2]] [63 :var "a"]]] [64 :if [65 :any "no-axiom <"] [66 :recur [67 :any "no-axiom +"] [68 :var "k"]] [69 :if [70 :any "no-axiom ="] [71 :var "s"] [72 :recur [73 :any "no-axiom +"] [74 :any "no-axiom -"]]]]]] [75 :const -1]]]]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

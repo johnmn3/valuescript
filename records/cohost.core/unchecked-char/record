@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-char
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:446b1dfbb21e7da66c2bc0783fc4896efcc475fc161b64c233985329a1c13dae 319
-module meta meta.wasm sha256:7da5268066ec37e4d4c7b03a2536d6c9cbbe4b3ba9f0d85f6ce84542740059e2 939 kind=0
+module meta meta.wasm sha256:34324daefc844c0ebb7dc81d3e2998c8d79eab53585ca8515ef5db8814cd7d23 939 kind=0
 module fn fn.wasm sha256:13983731a1827af7de7346e7ba3d79cff1b5f0b0463a3484206895140ac664a4 433 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-char"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,11 +19,14 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to char. Subject to rounding or truncation."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-6b8c26665083673a"
+leaf meta 15 "clo-0908c19a510b9a59"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.3"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "char"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/unchecked-char" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

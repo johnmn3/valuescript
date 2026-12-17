@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/==
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5addc254c213940ddb3fc294cc750bbfd6dac7fd4c8eef365bc3cc2c07f56e3d 485
-module meta meta.wasm sha256:edd9195234b56415de4b2e96f00029541ce3b465fd7c8169225d795d5e489e70 1001 kind=0
+module meta meta.wasm sha256:c3a77eee49aeb96108ca1212106858fe154f5f4b4a4301b6c3e6699bbaf2d901 1001 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:83b73e0324102f16e0242ebc9d5067552f0ed5af780d7e5ebdbdbd2d7d19240f 483 kind=1 arity=66
 leaf meta 0 "cohost.core/=="
@@ -23,11 +23,14 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Returns non-nil if nums all have the equivalent\x0a  value (type-independent), otherwise false"
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-d8a90a0c8ef26b72"
+leaf meta 18 "clo-f3e1767eee3149d9"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.shim/Numbers-equiv"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.core/==" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

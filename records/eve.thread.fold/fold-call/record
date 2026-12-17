@@ -47,5 +47,8 @@ leaf fn 18 "clo-a6ad75cd74302a3b"
 inline eve.thread.fold/a-fn
 inline eve.thread.fold/fn-ref
 inline eve.thread.fold/shares-heap?
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.thread.fold/fold-call" ["p" "kv?" "combinef" "reducef"] [1 :let "local?" [2 :call "eve.thread.fold/shares-heap?" [3 :var "p"]] [4 :let "cref" [5 :call "eve.thread.fold/fn-ref" [6 :var "combinef"]] [7 :let "rref" [8 :call "eve.thread.fold/fn-ref" [9 :var "reducef"]] [10 :let "cf" [11 :call "eve.thread.fold/a-fn" [12 :var "combinef"]] [13 :let "rf" [14 :call "eve.thread.fold/a-fn" [15 :var "reducef"]] [16 :if [17 :let "or__0" [18 :var "local?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom nil?"] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :any "no-axiom nil?"]]]]] [28 :fn []] [29 :fn []]]]]]]]]
+cost none :callee 2
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

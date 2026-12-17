@@ -4,5 +4,12 @@ source src/java/util/Comparator.vs
 span sha256:bbd7c79f578f15e390ca1ae21c8ee09eb36fab11f300a372583b7a8427cc5cf1 196
 module fn fn.wasm sha256:35519662a9cf002bede9711ec7cea09fec95b2c4596df1a71c7d23ed32d6873c 537 kind=1 arity=66
 leaf fn 0 "clo-f15ef6f768580eda"
+cost v1 resources=blocks,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.Comparator/-key-cmp" ["key-fn" "cmp"] [1 :fn []]]
+cost lp c.1 1
+cost lp s.1 136
+cost bound blocks 1
+cost bound sigma 136
+cost kept blocks 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

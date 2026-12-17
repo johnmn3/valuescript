@@ -1,8 +1,0 @@
-vs-record 1
-name clo-c6b33e08a951cf7f
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
-module clo-c6b33e08a951cf7f clo-c6b33e08a951cf7f.wasm sha256:7f711f1be51558c9345dad52e054dc1341986d2059f9b5104e09db213859563e 478 kind=1 cid=clo-c6b33e08a951cf7f capc=2 argc=0 arity=66
-leaf clo-c6b33e08a951cf7f 0 "clo-2032572d644006be"
-layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9

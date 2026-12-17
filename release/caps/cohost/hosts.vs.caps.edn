@@ -5,15 +5,18 @@
 ;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "cohost/hosts.vs"
  :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
- :why "K6 (THE DEFAULT CORE): cohost's cohost.hosts.vs, served from records with the family (vendor/cohost, minted by eve-mint); 69 records; :caps from release census of this tree, one :review path per capability"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.hosts.vs, served from records with the family (vendor/cohost, minted by eve-mint); 69 records; :caps from release census of this tree, one :review path per capability; widened by wasi:cli/stderr, wasi:cli/stdout, wasi:io/poll (K6 merge of main 775cfae3270, 2026-12-17: release census of the merged records; main's vs.core reaches them, e.g. task-loop!/Thread/sleep, rt-write)"
  :namespaces #{"cohost.hosts.vs"}
- :caps #{"wasi:cli/stdin" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
            "wasi:clocks/monotonic-clock" "cohost.hosts.vs/adapter -> System/nanoTime (1 hops)"
            "wasi:clocks/wall-clock" "cohost.hosts.vs/adapter -> System/currentTimeMillis (1 hops)"
            "wasi:filesystem/preopens" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
            "wasi:filesystem/types" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
-           "wasi:io/streams" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"}
+           "wasi:io/streams" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
+           "wasi:cli/stderr" "cohost.hosts.vs/adapter -> vs.interop/invoke* -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"
+           "wasi:cli/stdout" "cohost.hosts.vs/adapter -> vs.interop/invoke* -> … -> vs.core/task-run! -> vs.core/rt-write (9 hops)"
+           "wasi:io/poll" "cohost.hosts.vs/adapter -> vs.interop/invoke* -> … -> vs.core/task-loop! -> Thread/sleep (7 hops)"}
  :dynamic true
  :dynamic-why "cohost.hosts.vs is the VS host adapter: it evaluates the program's ns, require and refer forms (eval), interns and resolves Vars by the names the program uses (intern, resolve, ns-resolve) and alters their roots (alter-var-root)"
  :dynamic-records {"cohost.hosts.vs/adapter" "names intern, ns-resolve"

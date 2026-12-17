@@ -65,5 +65,8 @@ leaf fn 38 "vs.core/prog-h-throwable"
 leaf fn 39 "throw-error"
 leaf fn 40 "vs.core/rt-str2-door"
 inline cohost.shim/encode-utf8-bytes
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/encode-string-bytes" ["s" "cs-name"] [1 :let "case__0" [2 :var "cs-name"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :call "cohost.shim/encode-utf8-bytes" [6 :var "s"]] [7 :if [8 :let "or__0" [9 :any "no-axiom vs.core/num-equals"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom vs.core/num-equals"]]] [14 :any "no-axiom into"] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :any "no-axiom vec"] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :any "no-axiom mapv"] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :any "no-axiom mapv"] [24 :any "op throw"]]]]]]]]
+cost none :any 4
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

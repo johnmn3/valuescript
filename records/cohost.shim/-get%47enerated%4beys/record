@@ -2,18 +2,21 @@ vs-record 1
 name cohost.shim/-getGeneratedKeys
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ed6c4ad247c063b479f1a91adad6dbf4339bd3e9c64146240f1b4b0701891ffc 99
-module value value.wasm sha256:d9697d62266e798c5c91a025e38fca9079f0a4eba89f2844de4a4f70025e95d2 641 kind=2
+module value value.wasm sha256:8c4a4bb99b96c176b5daffb72c24561f923761e0a68048967367bc49c5e6c2d6 642 kind=2
 module meta meta.wasm sha256:528d2a71aea4a313e152ba8d4c1f15b8fefabbd7f01a9aeda9a617740034e141 494 kind=0
 leaf value 0 "cohost.shim/-getGeneratedKeys"
 leaf value 1 "getGeneratedKeys"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/generated-keys"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-getGeneratedKeys"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/-getGeneratedKeys" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

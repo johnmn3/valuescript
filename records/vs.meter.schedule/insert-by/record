@@ -8,5 +8,9 @@ leaf fn 1 "nth"
 leaf fn 2 "vs.meter.schedule/text-before?"
 leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t3 t0 t6] [:Conj t4 t0 t5] [:Counted t1] [:Counted t2] [:Join [:tuple] t5 t4] [:Join t5 t6 t3] [:Seqable t2 t0]] [:fn [[[:fn [[t0] t1]] t2 t0] t3]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.meter.schedule/insert-by" ["kf" "v" "x"] [1 :let "kx" [2 :any "op call"] [3 :let "n" [4 :any "no-axiom count"] [5 :let "j" [6 :loop [["j'1" [7 :const 0]]] [8 :if [9 :any "no-axiom >="] [10 :var "n"] [11 :if [12 :call "vs.meter.schedule/text-before?" [13 :var "kx"] [14 :any "op call"]] [15 :var "j'1"] [16 :recur [17 :any "no-axiom inc"]]]]] [18 :let "head" [19 :loop [["i" [20 :const 0]] ["out" [21 :op "vector" []]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom inc"] [26 :any "conj-receiver"]] [27 :var "out"]]] [28 :loop [["i'1" [29 :var "j"]] ["out'1" [30 :any "conj-receiver"]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom inc"] [35 :any "conj-receiver"]] [36 :var "out'1"]]]]]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

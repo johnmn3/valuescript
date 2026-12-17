@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/i32-const-int
 source src/vs/jit/wasm_builder.vs
 span sha256:01a16c68396683b2b291212aa854089fc62a7991626c998b154dab0e0ee5276d 182
-module fn fn.wasm sha256:628aa4eeb275a5fc491b751c544e7105924dc0dae97bd9e9a16040857ff80c00 1095 kind=1
+module fn fn.wasm sha256:f3328b82596cf9fd94aa1f033f166bfe95830d7a9698cbd4933f90c022e24b31 1178 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -10,7 +10,13 @@ leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 4 "vs.core/rt-drop-own"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
 leaf fn 6 "\x02:ok"
+leaf fn 7 "vs.core/rt-lng-bits"
 inline vs.jit.wasm-builder/i32-const
 inline vs.jit.wasm-builder/i32-xor
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit.wasm-builder/i32-const-int" ["mb" "n"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom <"] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :any "op do"] [14 :call "vs.jit.wasm-builder/i32-const" [15 :var "mb"] [16 :var "n"]]]]
+cost none :any 3
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

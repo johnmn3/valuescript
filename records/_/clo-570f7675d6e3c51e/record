@@ -2,7 +2,7 @@ vs-record 1
 name clo-570f7675d6e3c51e
 source src/java/util/Hashtable.vs
 span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
-module clo-570f7675d6e3c51e clo-570f7675d6e3c51e.wasm sha256:dc3b02f79b9120ea1cd16c1f232077b7f0e1d3ca6dc1f35eb89e84dabde7d45c 905 kind=1 cid=clo-570f7675d6e3c51e capc=0 argc=3 arity=67
+module clo-570f7675d6e3c51e clo-570f7675d6e3c51e.wasm sha256:dc3b02f79b9120ea1cd16c1f232077b7f0e1d3ca6dc1f35eb89e84dabde7d45c 905 kind=1 arity=67
 leaf clo-570f7675d6e3c51e 0 "java.util.AbstractMap/-methods"
 leaf clo-570f7675d6e3c51e 1 "lookup-value"
 leaf clo-570f7675d6e3c51e 2 "remove"
@@ -14,4 +14,4 @@ leaf clo-570f7675d6e3c51e 7 "\x02:cause"
 leaf clo-570f7675d6e3c51e 8 "vs.core/rt-kvmap-own"
 leaf clo-570f7675d6e3c51e 9 "throw-error"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

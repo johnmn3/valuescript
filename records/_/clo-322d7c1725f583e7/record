@@ -2,7 +2,7 @@ vs-record 1
 name clo-322d7c1725f583e7
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-322d7c1725f583e7 clo-322d7c1725f583e7.wasm sha256:9b1fd9387a84d81580452d865c2afca5d7fec7ea3d41fcfd5df38b5d93c104a1 3669 kind=1 cid=clo-322d7c1725f583e7 capc=0 argc=2 arity=66
+module clo-322d7c1725f583e7 clo-322d7c1725f583e7.wasm sha256:9b1fd9387a84d81580452d865c2afca5d7fec7ea3d41fcfd5df38b5d93c104a1 3669 kind=1 arity=66
 leaf clo-322d7c1725f583e7 0 "\x02:state"
 leaf clo-322d7c1725f583e7 1 "get"
 leaf clo-322d7c1725f583e7 2 "deref"
@@ -34,4 +34,4 @@ leaf clo-322d7c1725f583e7 27 "str"
 leaf clo-322d7c1725f583e7 28 "\x02:cause"
 leaf clo-322d7c1725f583e7 29 "vs.core/rt-kvmap-own"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

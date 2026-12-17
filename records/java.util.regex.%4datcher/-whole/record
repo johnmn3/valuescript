@@ -5,5 +5,8 @@ span sha256:cf91db0de461ff9e736332373d48494096a67d9f2bf357f1f087940b1f994e9a 46
 module fn fn.wasm sha256:450d45ab3260b87f812f8fb726ca4e67d7d3cfebd6fcb1fe87641cf137324cd2 540 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "first"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.util.regex.Matcher/-whole" ["m"] [1 :if [2 :any "no-axiom string?"] [3 :var "m"] [4 :any "no-axiom first"]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

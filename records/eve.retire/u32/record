@@ -3,7 +3,7 @@ name eve.retire/u32
 source vendor/eve/src/eve/retire.cljc
 span sha256:cbc370a937b48392a5778e72e3cbd7b6e9e1b36480376acf4a856ffee82f2a2c 41
 module meta meta.wasm sha256:e5bdf3f5df89ffcf6a634837341a388790d7b07a08a5f8ee63e5f685b250b600 722 kind=0
-module fn fn.wasm sha256:53859692394c2342694269dde016d85e4805f0f5806a395e049fbebc484a5c45 690 kind=1 arity=65
+module fn fn.wasm sha256:f196552a01c0a072b1d3d913415735854795e6fd21a71c595110bba21f096844 698 kind=1 arity=65
 leaf meta 0 "eve.retire/u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,8 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.retire/u32" ["off"] [1 :op "bit-and" ["raw" "raw"] [2 :var "off"] [3 :any "no-axiom vs.core/rt-lng-bits"]]]
+cost none :any 3
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

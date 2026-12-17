@@ -3,7 +3,7 @@ name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
 module meta meta.wasm sha256:9883d4f0aad0fa20dd9b2078e60c1e68b6cab3b52f096acd78e9acb55f1f007b 994 kind=0
-module fn fn.wasm sha256:226dc9c2732aac3a9498c3837a46d50ddeac7aaf3c8897b8486078d48ee261b8 5912 kind=1 arity=66
+module fn fn.wasm sha256:ff4627f54070290d746592545107f76bf05799edd1a6495b8756205c4719bc26 4931 kind=1 arity=66
 leaf meta 0 "eve.set/set->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,16 +27,18 @@ leaf fn 0 "eve.set/SABSETROOT_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-mul"
+leaf fn 4 "mmap/i32"
 leaf fn 5 "vs.core/num-add"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "mmap/load-i32"
-leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
-leaf fn 11 "clo-0ce7ec467726fef7"
-leaf fn 12 "vs.core/rt-setof-own"
-leaf fn 13 "eve.set/hamt-val-reduce"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 9 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 10 "clo-0ce7ec467726fef7"
+leaf fn 11 "vs.core/rt-setof-own"
+leaf fn 12 "eve.set/hamt-val-reduce"
 inline eve.set/read-set-header
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.set/set->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.set/read-set-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "_cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "root-off" [8 :any "no-axiom clojure.core/nth"] [9 :call "eve.set/hamt-val-reduce" [10 :var "sio"] [11 :var "root-off"] [12 :fn []] [13 :any "no-axiom vs.core/rt-setof-own"]]]]]]
+cost none :callee 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -2,7 +2,7 @@ vs-record 1
 name clo-fa5c10aad15b7e2a
 source src/java/util/Stack.vs
 span sha256:3bc75ae68dda5ebf91d8b7733428b4a503b626e166593c7c7de60c61b8ab1c73 767
-module clo-fa5c10aad15b7e2a clo-fa5c10aad15b7e2a.wasm sha256:a52eab9c40fe5193332f4b704276a6331b83265cf08ad4a21ea6a52daeb2d592 745 kind=1 cid=clo-fa5c10aad15b7e2a capc=0 argc=1 arity=65
+module clo-fa5c10aad15b7e2a clo-fa5c10aad15b7e2a.wasm sha256:a52eab9c40fe5193332f4b704276a6331b83265cf08ad4a21ea6a52daeb2d592 745 kind=1 arity=65
 leaf clo-fa5c10aad15b7e2a 0 "\x02:state"
 leaf clo-fa5c10aad15b7e2a 1 "get"
 leaf clo-fa5c10aad15b7e2a 2 "deref"
@@ -15,4 +15,4 @@ leaf clo-fa5c10aad15b7e2a 8 "vs.core/rt-kvmap-own"
 leaf clo-fa5c10aad15b7e2a 9 "throw-error"
 leaf clo-fa5c10aad15b7e2a 10 "peek"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

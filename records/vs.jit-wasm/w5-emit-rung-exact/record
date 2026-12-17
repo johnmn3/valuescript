@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-exact
 source src/vs/jit_wasm.vs
 span sha256:8cd992bd3b4112bf1c7ca36f380f45b1a9992d806e1651da69a98e07cf210b99 579
-module fn fn.wasm sha256:8f4da7e2aa8d4f033748eff56338041cff9a58a787274083e3b466d2ea60d69c 1210 kind=1
+module fn fn.wasm sha256:4d6ad2c066b0636c3c24a5af2addaabe2b8f1030aa38c3adabdadb6d039bee5f 1364 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
@@ -10,7 +10,15 @@ leaf fn 3 "vs.jit-wasm/w5-emit-long-checked"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-i64-const
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :long]]]
+typed 0 any,any,any,long>long fn$t0
+typed 1 any,any,any,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-exact" ["mb" "node" "env" "op"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -21,5 +21,9 @@ inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-make-list
 inline vs.macros/-sym
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.macros/do-template-core" ["argv" "expr" "args"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "argv"]] [4 :let "names" [5 :call "vs.macros/m08-arg-names" [6 :var "argv"]] [7 :let "total" [8 :call "vs.form-runtime/formCount" [9 :var "args"]] [10 :loop [["i" [11 :const 0]] ["acc" [12 :call "vs.macros/-acc1" [13 :call "vs.macros/-sym" [14 :const :other]]]]] [15 :if [16 :let "and__0" [17 :any "no-axiom >"] [18 :if [19 :var "and__0"] [20 :any "no-axiom <="] [21 :var "and__0"]]] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.macros/-acc-push" [25 :var "acc"] [26 :call "vs.macros/m08-subst" [27 :var "expr"] [28 :var "names"] [29 :call "vs.macros/m08-row-at" [30 :var "args"] [31 :var "i"] [32 :var "n"]]]]] [33 :call "vs.macros/-make-list" [34 :var "acc"]]]]]]]]
+cost none :callee 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

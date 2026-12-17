@@ -1,0 +1,15 @@
+vs-record 1
+name clo-70da7a3f6ecc30b2
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
+module clo-70da7a3f6ecc30b2 clo-70da7a3f6ecc30b2.wasm sha256:0067dec35394ffdb3ee6c08f9bfa588f3055c3be6c4823a8884a48a843f85014 1013 kind=1 cid=clo-70da7a3f6ecc30b2 capc=0 argc=2 arity=66
+leaf clo-70da7a3f6ecc30b2 0 "nth"
+leaf clo-70da7a3f6ecc30b2 1 "cohost.core/seq"
+leaf clo-70da7a3f6ecc30b2 2 "lookup-value"
+leaf clo-70da7a3f6ecc30b2 3 "cohost.shim/RT-contains"
+leaf clo-70da7a3f6ecc30b2 4 "cohost.core/rest"
+leaf clo-70da7a3f6ecc30b2 5 "cohost.core/cons"
+leaf clo-70da7a3f6ecc30b2 6 "cohost.core/conj"
+leaf clo-70da7a3f6ecc30b2 7 "clo-a58c75a41bf3558c"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

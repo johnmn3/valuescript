@@ -5,7 +5,7 @@ span sha256:710de6923c661df9f52b339ef107fbcf0b4324f5b695ff20b7d7e974e4520e4b 201
 module meta meta.wasm sha256:9014f15cfea9623a0920e286fdefe710a177ab32f68453725c37a34915326aa3 929 kind=0
 module value value.wasm sha256:e05f7bb265b16685224fef83f5be6d8643b65cc4ada915293db76c7377b6e283 513 kind=2
 module meta.1 meta.1.wasm sha256:a20b100a9c587d4e5ec2c35a73fddc33d977b8ecea95afcaff927cf48fc65b17 688 kind=0
-module fn fn.wasm sha256:6da1ce9c77e47b6b2699053447f2e2d3546f21e359e654a72cd9c1395ace4254 580 kind=1 arity=65
+module fn fn.wasm sha256:cf0ef70923ddd57666c3e0143448c1cdecc39dc690dfc90de143952b8d55d443 588 kind=1 arity=65
 leaf meta 0 "eve.list/eve-list?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,5 +44,8 @@ leaf fn 1 "eve.list/EveList"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.list/eve-list?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

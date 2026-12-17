@@ -2,7 +2,7 @@ vs-record 1
 name clo-97cdd869dd969b83
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-97cdd869dd969b83 clo-97cdd869dd969b83.wasm sha256:d303aa93dcb20e6f04f368c3a16f5f233beb14d0f40ff458ca1797cd364b776e 1771 kind=1 cid=clo-97cdd869dd969b83 capc=0 argc=1 arity=65
+module clo-97cdd869dd969b83 clo-97cdd869dd969b83.wasm sha256:d303aa93dcb20e6f04f368c3a16f5f233beb14d0f40ff458ca1797cd364b776e 1771 kind=1 arity=65
 leaf clo-97cdd869dd969b83 0 "System/currentTimeMillis"
 leaf clo-97cdd869dd969b83 1 "map?"
 leaf clo-97cdd869dd969b83 2 "\x02:vs-type"
@@ -35,4 +35,4 @@ leaf clo-97cdd869dd969b83 28 "\x02:next"
 leaf clo-97cdd869dd969b83 29 "atom"
 leaf clo-97cdd869dd969b83 30 "java.util.GregorianCalendar"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

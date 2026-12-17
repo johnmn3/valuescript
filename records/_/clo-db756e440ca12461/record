@@ -1,0 +1,13 @@
+vs-record 1
+name clo-db756e440ca12461
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
+module clo-db756e440ca12461 clo-db756e440ca12461.wasm sha256:6f645d3e06dc5c62a2701051a684adb354330ece656306d7debb75599fa7e236 580 kind=1 cid=clo-db756e440ca12461 capc=0 argc=2 arity=66
+leaf clo-db756e440ca12461 0 "\x01."
+leaf clo-db756e440ca12461 1 "list"
+leaf clo-db756e440ca12461 2 "\x01clojure.lang.Util"
+leaf clo-db756e440ca12461 3 "\x01cohost.core\x00compare"
+leaf clo-db756e440ca12461 4 "concat"
+leaf clo-db756e440ca12461 5 "seq"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

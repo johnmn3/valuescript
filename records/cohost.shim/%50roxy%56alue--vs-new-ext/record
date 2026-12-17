@@ -3,12 +3,15 @@ name cohost.shim/ProxyValue--vs-new-ext
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:86a68f1b39346b89f61aad8ce2ac5005fc6a9d656e62cfaa560cb12711d94547 159
 order 1000000
-module fn fn.wasm sha256:9ce15bf4ac25e7717dc4f789d008a94b3cf71450c6157cbc2c2edc1f6bafdadc 868 kind=1 arity=68
+module fn fn.wasm sha256:7ca542ee8b051433446fad77d1bfbccf4abb9e0d33f309784cf096caba7731ec 789 kind=1 arity=68
 leaf fn 0 "cohost.shim/ProxyValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1528620806"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/prog-h-rec-ext"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "cohost.shim/ProxyValue--vs-new-ext" ["methods" "supers" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
+cost none :any 1
 layout value collection
-minter 75f1b14ad69faaa11bd4ef4b0210cd57c44c1a0c62f394cb27dce57b96860ef9
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

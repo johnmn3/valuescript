@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--subvec--3
 source src/vs/core.vs
 span sha256:e02b0eab1a803bda29f71c84aae87f9728c1a2d8c79e8e613be521de9609de0e 123
-module fn fn.wasm sha256:6786dd63128ea19ef6f382d460246840a62401d9bcfbba73f5cc147573662ef8 1183 kind=1
+module fn fn.wasm sha256:6fd7b837966c6a69003c30e7988b5a888dd7dd5f7e2ab67897d96936e29682f1 1300 kind=1
 leaf fn 0 "vs.core/prog-h-int-cast"
 leaf fn 1 "vs.core/line-view?"
 leaf fn 2 "vs.core/line-view-subvec"
@@ -19,6 +19,11 @@ leaf fn 12 "vs.core/rt-jstype"
 leaf fn 13 "vs.core/prog--str--2"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-coll-subvec
+typed 0 any,long,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog--subvec--3" ["v" "a" "b"] [1 :let "i" [2 :any "no-axiom vs.core/prog-h-int-cast"] [3 :let "j" [4 :any "no-axiom vs.core/prog-h-int-cast"] [5 :any "no-axiom vs.core/prog-h-coll-subvec"]]]]
+cost none :any 2
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

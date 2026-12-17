@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/prog-h-lzpmap
 source src/vs/core.vs
 span sha256:1d16c0fa2067c75b4408e6fe454dbeadd597a5431d584737d51ed6df1998e2e0 398
-module fn fn.wasm sha256:9083970288ffbbc99272acd95aeb191eded6948d6168b395d68850878362b9c5 419 kind=1
+module fn fn.wasm sha256:47119dfb06faaaede7b738dd4d2a80e34c011c26408ae20930fcabb40400bf61 508 kind=1
 module clo-c8d0c4ec077fd61d clo-c8d0c4ec077fd61d.wasm sha256:db2f7c6816559dd9994f5a4fb02a75920c373ebc68bf1e35235d8e84ab91ea7a 747 kind=1 cid=clo-c8d0c4ec077fd61d capc=4 argc=0
 leaf fn 0 "clo-c8d0c4ec077fd61d"
 leaf fn 1 "vs.core/lazy-seq*"
+leaf fn 2 "vs.core/rt-lng-bits"
 leaf clo-c8d0c4ec077fd61d 0 "vs.core/prog-h-lzpmap-fill"
 leaf clo-c8d0c4ec077fd61d 1 "vs.core/prog--nth--2"
 leaf clo-c8d0c4ec077fd61d 2 "vs.core/rt-vcount"
@@ -15,5 +16,9 @@ leaf clo-c8d0c4ec077fd61d 5 "vs.core/prog-h-future-join"
 leaf clo-c8d0c4ec077fd61d 6 "vs.core/prog--subvec--3"
 leaf clo-c8d0c4ec077fd61d 7 "vs.core/prog-h-lzpmap"
 leaf clo-c8d0c4ec077fd61d 8 "vs.core/prog--concat--2"
+typed 0 any,any,any,long>any fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-lzpmap" ["f" "cs" "futs" "n"] [1 :any "no-axiom vs.core/lazy-seq*"]]
+cost none :any 1
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

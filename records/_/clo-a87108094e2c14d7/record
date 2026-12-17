@@ -2,8 +2,8 @@ vs-record 1
 name clo-a87108094e2c14d7
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:7b09f5452eea6957ece8754ca011a57c4744d104df0b9105254089190b96fa42 593
-module clo-a87108094e2c14d7 clo-a87108094e2c14d7.wasm sha256:f70171c14377f8fcbbe38a07f80b737ea49dc602e1e144daab290a4429daa43f 506 kind=1 cid=clo-a87108094e2c14d7 capc=2 argc=0 arity=66
+module clo-a87108094e2c14d7 clo-a87108094e2c14d7.wasm sha256:f70171c14377f8fcbbe38a07f80b737ea49dc602e1e144daab290a4429daa43f 506 kind=1 arity=66
 leaf clo-a87108094e2c14d7 0 "\x02:error"
 leaf clo-a87108094e2c14d7 1 "get"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

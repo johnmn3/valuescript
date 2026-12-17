@@ -20,5 +20,7 @@ vs.analyzer/lu-x?
 vs.analyzer/make-list
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/zh-seed-init?
 vs.macros/and-core
 vs.macros/defn-core
+vs.macros/or-core

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/force-grown!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:89b3975f81655b188e3dcb1c4362e40ceaf58c13dbee78444f99d76057d675cb 656
 module meta meta.wasm sha256:0c66695a0e2886502d67c205c5e339dd1ed7bf93b0208a423b7bff922b25867f 1205 kind=0
-module fn fn.wasm sha256:323efd649207bfac9a63210239f8f1b6cfa436903b9299ef971a90f7e66cbcb2 1865 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:01985a17c2d1ca689adec31b00c805a0d083f17184c04c7b0071d4d49aed5509 1648 kind=1 arity=65 rest=1
 leaf meta 0 "eve.deftype-proto.alloc/force-grown!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,7 +36,9 @@ leaf fn 9 "vs.core/rt-ptc-call1"
 leaf fn 10 "vs.core/num-min"
 leaf fn 11 "eve.mem/sync-region!"
 leaf fn 12 "next"
-leaf fn 13 "vs.core/num-add"
 inline eve.mem/-byte-length
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.alloc/force-grown!" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

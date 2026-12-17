@@ -2,7 +2,13 @@ vs-record 1
 name vs.core/prog-h-fmt-i32
 source src/vs/core.vs
 span sha256:d998c94321cd3c8159c96d20fa2e6bd75807c8712abaf6590931c20f88b2e04f 47
-module fn fn.wasm sha256:f485d5dad457597c27426e731ef4c2545c859c4e83431cbfbbaad59aab8dcf95 358 kind=1
+module fn fn.wasm sha256:81d401924b02979a1c9307e4bfc851399548ffa3190a50d382d00aac9a8b7416 458 kind=1
 leaf fn 0 "vs.core/prog--bit-or--2"
+leaf fn 1 "vs.core/rt-lng-bits"
+type 1 [:fn [[:long] :long]]
+typed 0 long>long fn$t0
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.core/prog-h-fmt-i32" ["x"] [1 :any "no-axiom vs.core/prog--bit-or--2"]]
+cost none :any 1
 layout none
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

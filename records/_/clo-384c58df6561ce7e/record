@@ -1,0 +1,10 @@
+vs-record 1
+name clo-384c58df6561ce7e
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:eaaead99d45ad3a1d2b87c92f6c673c0f3f17ac621aa2158de586567a6aee2a3 252
+module clo-384c58df6561ce7e clo-384c58df6561ce7e.wasm sha256:de892a755c664e83eb210728577d5e15f843be608b1f0ba3995f5f5d318d807e 555 kind=1 cid=clo-384c58df6561ce7e capc=0 argc=1 arity=65
+leaf clo-384c58df6561ce7e 0 "cohost.core/list"
+leaf clo-384c58df6561ce7e 1 "lookup-value"
+leaf clo-384c58df6561ce7e 2 "\x01clojure.lang.Util\x00identical"
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

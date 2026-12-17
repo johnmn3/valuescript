@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ty-cyc-unmake
+source src/vs/analyzer.vs
+span sha256:4290ab95fd85a572e904b35dac9b5f91b6297e1e7592cf746f5aff94d39a899c 984
+module fn fn.wasm sha256:8e189557664118ad49e481f0f080db5ba9ceaea414b47e678a06dd85c70ecf98 1896 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "count"
+leaf fn 2 "get"
+leaf fn 3 "assoc"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "conj"
+leaf fn 6 "identity"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "vs.analyzer/ty-cyc-unmake" ["st" "ov" "wat" "mk"] [1 :loop [["j" [2 :const 0]] ["dead" [3 :any "no-axiom nth"]] ["q" [4 :any "no-axiom nth"]] ["left" [5 :any "no-axiom nth"]]] [6 :if [7 :any "no-axiom <"] [8 :let "v" [9 :any "no-axiom nth"] [10 :let "m" [11 :any "no-axiom get"] [12 :if [13 :any "no-axiom nil?"] [14 :recur [15 :any "no-axiom +"] [16 :var "dead"] [17 :var "q"] [18 :var "left"]] [19 :let "l0" [20 :any "no-axiom get"] [21 :let "c" [22 :any "no-axiom -"] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom +"] [27 :var "dead"] [28 :var "q"] [29 :any "no-axiom assoc"]] [30 :let "ws" [31 :any "no-axiom get"] [32 :let "dq" [33 :if [34 :any "no-axiom nil?"] [35 :any "vector-items"] [36 :loop [["i" [37 :const 0]] ["d" [38 :var "dead"]] ["qq" [39 :var "q"]]] [40 :if [41 :any "no-axiom <"] [42 :let "k2" [43 :any "no-axiom nth"] [44 :if [45 :any "no-axiom nil?"] [46 :recur [47 :any "no-axiom +"] [48 :any "no-axiom assoc"] [49 :any "conj-receiver"]] [50 :recur [51 :any "no-axiom +"] [52 :var "d"] [53 :var "qq"]]]] [54 :any "vector-items"]]]] [55 :recur [56 :any "no-axiom +"] [57 :any "no-axiom nth"] [58 :any "no-axiom nth"] [59 :any "no-axiom assoc"]]]]]]]]]] [60 :any "vector-items"]]]]
+cost none :any 3
+layout value
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

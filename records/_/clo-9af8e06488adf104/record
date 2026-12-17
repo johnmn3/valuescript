@@ -2,7 +2,7 @@ vs-record 1
 name clo-9af8e06488adf104
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module clo-9af8e06488adf104 clo-9af8e06488adf104.wasm sha256:137e39558b54e7efb9d0a4a2e59a47d9c7b9dd1d03343affba3275a179f15ccb 915 kind=1 cid=clo-9af8e06488adf104 capc=0 argc=1 arity=65
+module clo-9af8e06488adf104 clo-9af8e06488adf104.wasm sha256:137e39558b54e7efb9d0a4a2e59a47d9c7b9dd1d03343affba3275a179f15ccb 915 kind=1 arity=65
 leaf clo-9af8e06488adf104 0 "java.util.regex.Matcher/-walk-of"
 leaf clo-9af8e06488adf104 1 "\x02:state"
 leaf clo-9af8e06488adf104 2 "get"
@@ -18,4 +18,4 @@ leaf clo-9af8e06488adf104 11 "\x02:to"
 leaf clo-9af8e06488adf104 12 "values-equal"
 leaf clo-9af8e06488adf104 13 "reset!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

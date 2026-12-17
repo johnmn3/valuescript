@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/interface-sym?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:ea1b1c773f2f5462eea5a664b0ea7384e0f493ec914ead4d578c1c68540e6222 262
 module meta meta.wasm sha256:ad9df27941833186e230207b96e67f8a2caf16fe6988d52e65d8466f665feeb8 920 kind=0
-module fn fn.wasm sha256:8e2c0052863cfbd47b535e4dbd8716200b901ef4a1f2084c048ce372b00b86ba 761 kind=1 arity=65
+module fn fn.wasm sha256:29c3e92309551a3fb6ed126b59b3db2cf9628f2db39e9ef942dfa94a920639a5 769 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/interface-sym?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,8 @@ leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "clojure.lang."
 leaf fn 4 "vs.core/char-starts-with?"
 leaf fn 5 "java."
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "eve.deftype-proto.vocab/interface-sym?" ["sym"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "or__0" [4 :any "no-axiom vs.core/num-equals"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom vs.core/char-starts-with?"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :any "no-axiom vs.core/char-starts-with?"]]]]]]]
+cost none :any 2
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
