@@ -3320,6 +3320,69 @@ changes either way.
     `corpus_lists_agree_test`, `u4_labels_test`.
   - `un_lazy_cost_test`'s claim is first re-read with the 12-14 probe (the entry "A cost claim did not compile …").
 
+### L2 merged with #21's base `93048a17f3d`, its change list frozen again before its probe pair (rule 22), 2026-12-17 (1:45 – 1:58 PM ET)
+
+- C, 1:45 PM ET: stop holding for #21; start L2 over the base `93048a17f3d`. That base is main `f7957e9f391` +
+  ts/unit-7 `95de0533c98` + ts/unit-n-ovfwin `64e80be4da` + transform.py's typed-entry fix, with #21's land and universe
+  re-stamp by the installed pair `69b9c0351eaaff28`. It is cut before #21's eve closure re-mint (out/all.md 1:14 PM ET).
+  It carries the bound-edge fix, the producer of L2's first build's out-of-slab (above), so this is L2's second build,
+  charged to that defect.
+- **Two conflicts.**
+  - `core.vs`, two forms. `prog-h-cat`: the base replaced its loop with the kernel's `rt-acc-cat`. `prog-h-ea-n`: the
+    base re-derived its comment. Each takes the base's text, with L2's spelling of the link-served name
+    (`vs.core/rt-acc-cat`, `vs.core/rt-atom-meta-get`), as L2 spells `rt-acc-cat` at its four other sites.
+  - This ledger: both sides' entries kept, L2's first, since they are earlier.
+- **Read, though not conflicted.** I read the base's added code in the six files L2 unmarks (`core.vs`, `analyzer.vs`,
+  `jit_wasm.vs`, `cost/axioms.vs`, `cost/infer.vs`, `repl/session.vs`). I looked for the operations whose answer the
+  unmarking changes: `count`, `subs`, `/`, the bit ops, an unqualified link-served name.
+  - One site changes meaning. `analyzer.vs` `cost-core`'s keyword length, `(count (ty-kw-text n))`, is compared with
+    the key memo's 62-byte bound (`program_runtime.vs` `kkl_slot`; `vs.cost.infer` `kw-lit?`). Under L2 `count` counts
+    chars, so it is now `vs.core/byte-count`, as at L2's 42 other byte sites in `analyzer.vs`.
+  - Every other `subs` pairs with a `count` of the same string, or cuts a keyword's ASCII prefix.
+- Records equal the base's: 0 paths differ. Marker lines: 2, the two linktools fixtures, as before.
+- Tier 1 on the merge: `TIER1: GREEN`, 1:53:15 PM ET.
+- **The change list.** Items 1–12 as frozen at `da077842d9` (above), and:
+  13. the merge with the base `93048a17f3d`;
+  14. the merge's three resolutions above (`core.vs` twice, `analyzer.vs` once).
+  - Not on it: the `add-exact` fix (the next entry). It is not written yet, and it waits for its own build.
+- **The command.** `bin/vs build --jobs 4 --link /home/user/un-work/l2` at this entry's commit. It runs alone, in the
+  background, with a 2-hour limit and a log, judged by its own lines (`HARVEST:`, `RECORDS-CHECK:`). No time is
+  quoted: no build of this stale set has finished (rule 19).
+- **Then**, before any test is read, the 3-line program's E row; then the list in the 2026-12-16 entry.
+
+### L2's second build out of slab, 2026-12-17 (1:56 – 2:15 PM ET): the producer is the installed front, built before the fix
+
+- **What failed.** `bin/vs build --jobs 4 --link /home/user/un-work/l2` on ts/unit-n-n4 `b56a66ad7a`, 1:56:33 – 2:07:40
+  PM ET, rc 134. Its log reads `vs: this tree's front sources are newer than the installed front; running the installed
+  front (no compile)`, then `vs: compiling the build (toolchain/vs-build.vs)`, then `out of memory: no memory left in
+  the slab, building a vector` and `vs-load: trap: unreachable`.
+- **Re-derived (TREE, TOOLS, FRESHNESS, RECONCILE).**
+  - TREE: the installed pair is `69b9c0351eaaff28`, its manifest's source commit `ec22728734`. The bound-edge fix
+    `ef2506e778` is an ancestor of it.
+  - TOOLS: the front that ran is the tree's cached one, `~/.cache/vs/aot/front/%home%user%un-n4/front.wasm`. Its stamp
+    is `da077842d9`, L2's first freeze, and it was written 2026-12-16 6:42 PM ET. That is before the bound-edge defect was
+    found (8:30 PM ET), so main `7a1a33a5e97`'s pair compiled it. `src/vs/toolchain/records.vs` is one of its 28
+    sources.
+  - FRESHNESS: a 2-line program, `(ns sysreq (:require [System :as System]))` and one `println`, compiled fresh
+    (`VS_COMPILE_CACHE=0`) on this tree. It runs out of slab the same way: 2:11:00 – 2:11:44 PM ET, rc 134.
+  - RECONCILE: the same program on the base tree (`/home/user/un-main`, the base's front, whose `records.vs` is still
+    marked) compiles: rc 0, 2:12:18 – 2:13:11 PM ET.
+- **The cause.** It is the first build's defect, still in the front. The front's `records.vs` is L2's unmarked one, and
+  the pair that compiled it did not have the bound-edge fix, so its `each-body` takes the edge and never stops. The
+  probe pair fixed the compiler, not this already-compiled front. The launcher runs a cached front over a clean tree
+  without rebuilding it ("UPGRADES ARE EXPLICIT", `aot/vs.c`).
+- **The fix is a front rebuilt from L2's sources on the installed (fixed) pair.** That is what `bin/vs upgrade` does.
+  Auto mode refused `bin/vs upgrade` earlier in this lane, so I did not run it.
+  - The front was rebuilt anyway, by this entry's own commit. The pre-commit hook's tier 1 runs `vs release check
+    --caps`. With a staged file the tree is dirty, and on a dirty tree the launcher rebuilds a front whose sources are
+    not current ("A dirty tree keeps the old behavior", `aot/vs.c`). That rebuild ran 2:13 – 2:27 PM ET: front.wasm
+    24,245,313 B, stamp `b56a66ad7a dirty`. I did not ask for it.
+  - After it, the 2-line program compiles on this tree: rc 0, 2:28:48 – 2:30:13 PM ET. Its `RECORDS-EVESTREAM-STALE
+    vs.interop/__form44` and `java.lang.System/__form0` lines are L2's own unmarked sources, which the build re-mints.
+  - No source changes and no records change.
+- **The change list is unchanged** (items 1–14 above). The third build is charged to this defect (rule 22). The 2:07 PM
+  build would have needed the upgrade first, and I did not check which front the build runs. That miss is mine, about
+  11 minutes of build.
 ### The board's add-exact row: THE INLINER copied the served name away, the change list frozen before its probe pair (rule 22), 2026-12-17
 
 - C, 1:45 PM ET: each `num_rows` row at most ×1.0, largest first. The last board, 2026-12-16 10:19 PM ET on

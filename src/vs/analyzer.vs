@@ -33807,12 +33807,12 @@
     (let [op (.-op n) c (fn [x] (cost-core ts (cost-anode x)))]
       (cond
         (= op "local") [:local (.-slot n) (.-name n) (cost-ty ts (.-slot n))]
-        ;; an integer's value; a keyword's printed length, which says whether its text fits the kernel's key memo (U7
-        ;; §2.8 (B): a longer key is minted at each map literal and get), and its text, which a record's field read
-        ;; names (the record unit)
+        ;; an integer's value; a keyword's printed length in bytes, which says whether its text fits the kernel's key memo
+        ;; (U7 §2.8 (B): a longer key is minted at each map literal and get; kkl_slot's bound, 62, is bytes, so
+        ;; byte-count), and its text, which a record's field read names (the record unit)
         (= op "literal") (let [k (vs.ir/__vs-litKind (.-value n))]
                            (if (= k "kw")
-                             [:lit k (count (ty-kw-text n)) (ty-kw-text n)]
+                             [:lit k (vs.core/byte-count (ty-kw-text n)) (ty-kw-text n)]
                              [:lit k (if (= k "int") (.-value n) nil)]))
         (= op "let") [:let (cost-binds ts (.-bindings n)) (c (.-body n))]
         (= op "loop") [:loop (cost-binds ts (.-bindings n)) (c (.-body n))]
