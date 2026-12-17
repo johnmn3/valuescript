@@ -824,11 +824,14 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    takes a macro apart with `macroexpand-1`. `dotimes` is the exception: VS expands it in the compiler (`macros.vs`
    `dotimes-core`) and its `macroexpand-1` hands the form back unchanged, so the translator writes that expansion
    itself, form for form (2026-12-12; the atom row was refused `:unmodelled-fn` at it). A recorded definition is found by its record: `source`, then the text
-   from the start of a line that opens a form naming the definition, `len` characters long, whose sha256 is the
+   from the start of a line that opens a form naming the definition, `len` bytes long (`byte-span`; read as characters
+   until 2026-12-17, which refused a span holding a multi-byte character `:stale-record`), whose sha256 is the
    span's (`eve.bin/varint-len` is a 95-character span of `vendor/eve/src/eve/bin.cljc`). A definition it reaches by
    name is translated once into the program's `vars`; a fn's value is compile data (`bfn`). Refused by name: `:interop`,
    `:spawn`, `:letfn`, `:dynamic-var`, `:dispatch`, `:regex`, `:multi-arity`, `:catch-class`, `:nested-def`,
-   `:unmodelled-fn`, `:unmodelled-form`, `:no-record`, `:stale-record` (a record whose span is not in its source: the
+   `:unmodelled-fn`, `:non-constant-def` (a `def` whose value is neither a fn nor a constant, such as
+   `(def label-counter (atom 0))`: its state lives across calls; `:unmodelled-fn` until 2026-12-17), `:unmodelled-form`,
+   `:no-record`, `:stale-record` (a record whose span is not in its source: the
    source changed after the record was minted; before 2026-12-14 these read as `:no-record`), `:unreadable`. Observed: a probe program that required
    `vs.crypto` printed nothing in 7 minutes (`timeout 420 bin/vs run <probe>`, exit 124, twice); with
    `vs.toolchain.sha256` in its place the same probe answered in 1 min 47 s with the compile.

@@ -843,7 +843,7 @@
                     [:glob vk])
                   (if (constant? v)
                     (do (swap! st assoc-in [:vars vk] (const-v cx v)) [:glob vk])
-                    (refuse! :unmodelled-fn x)))))))))))
+                    (refuse! :non-constant-def x)))))))))))
 
 ;; ── the interface ────────────────────────────────────────────────────────────────────────────────────────────────────
 
