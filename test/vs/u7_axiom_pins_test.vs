@@ -332,23 +332,49 @@
 (defn- alloc-blocks [thunk]
   (let [r (alloc-window (fn [] (thunk) nil))]
     (reduce + 0 (subvec (vec r) 0 15))))
-(defn- alloc-reads
-  "a loop's windows, read until two agree (at most seven): {:reads [...] :agreed <reading or nil>}"
-  [thunk]
-  (thunk)
+;; agree and more-of are pure, so the reading is pinned below on window sets written out (agreed-reading)
+(defn- agree
+  "a loop's windows, the k-th read by (read k), until two agree (at most seven): {:reads [...] :agreed <reading or nil>}"
+  [read]
   (loop [rs []]
-    (let [x (alloc-blocks thunk) rs (conj rs x)]
+    (let [x (read (count rs)) rs (conj rs x)]
       (cond (some (fn [y] (= x y)) (pop rs)) {:reads rs :agreed x}
             (>= (count rs) 7) {:reads rs :agreed nil}
             :else (recur rs)))))
+(defn- more-of
+  "n more trips from the window sets at n and at 2n: the agreed readings' difference, else the most at 2n less the
+   fewest at n"
+  [a b]
+  (if (and (some? (:agreed a)) (some? (:agreed b)))
+    (- (:agreed b) (:agreed a))
+    (- (apply max (:reads b)) (apply min (:reads a)))))
+(defn- alloc-reads [thunk] (thunk) (agree (fn [_] (alloc-blocks thunk))))
 (defn- alloc-more [f n]
   (let [n2 (nth [(* 2 n)] 0)
         a (alloc-reads (fn [] (f n)))
         b (alloc-reads (fn [] (f n2)))]
-    {:blocks (if (and (some? (:agreed a)) (some? (:agreed b)))
-               (- (:agreed b) (:agreed a))
-               (- (apply max (:reads b)) (apply min (:reads a))))
-     :at-n (:reads a) :at-2n (:reads b)}))
+    {:blocks (more-of a b) :at-n (:reads a) :at-2n (:reads b)}))
+(defn- sets [xs] (agree (fn [k] (nth xs k))))
+(deftest agreed-reading
+  ;; one short window: pmt8's two reds read as their windows agree, the short window first, last or between
+  (is (= 1330000 (more-of (sets [1330000 1329995 1330000]) (sets [2660000 2660000 2659995]))))
+  (is (= 2000 (more-of (sets [2018 2018 2013]) (sets [4018 4018 4018]))))
+  (is (= 2000 (more-of (sets [2013 2018 2018]) (sets [4013 4018 4018]))))
+  (is (= [2018 2018] (:reads (sets [2018 2018 2013]))) "agreement stops the reading: the third window is not read")
+  ;; a real trip: 2,000 trips of a 2-block loop that allocates 2 blocks more at 2n, in every window, or in two of three
+  ;; with a short window beside them; every reading counts it, so a pin of 2 blocks a trip fails on it
+  (doseq [[a b] [[[2018 2018 2018] [4020 4020 4020]]
+                 [[2018 2018 2018] [4020 4018 4020]]
+                 [[2018 2013 2018] [4020 4015 4020]]
+                 [[2013 2018 2018] [4015 4020 4020]]]]
+    (let [d (more-of (sets a) (sets b))]
+      (is (= 2002 d) (pr-str a b))
+      (is (< (* 1000 2) d) "the pin's own check fails on it")))
+  ;; no two of seven agree: the upper bound, the most at 2n less the fewest at n
+  (let [a (sets [10 11 12 13 14 15 16 17]) b (sets [20 22 24 26 28 30 32 34])]
+    (is (= 7 (count (:reads a))) "seven windows, no more")
+    (is (nil? (:agreed a)))
+    (is (= (- 32 10) (more-of a b)))))
 
 (deftest map-empty
   (let [row (axioms/row "map" []) m (pin/marginal (fn [] (v-map-empty)))]

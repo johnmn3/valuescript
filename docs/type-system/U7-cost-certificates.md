@@ -733,7 +733,9 @@ above. A refusal names the domain: "does not prove its claim balanced for m a ma
   windows at 1,000, 70,000 and 140,000 trips (.work/st st7). The two vector stores read 2,020 in each of thirty
   windows, and an empty thunk 18 in each of thirty (st8). So a loop is now read at each size until two windows agree.
   A trip's blocks are in every window, so agreement never leaves one out. When no two of seven windows agree, the pin
-  falls back to the old reading. The rows stay as they were.
+  falls back to the old reading. The rows stay as they were. The reading is pinned by the deftest `agreed-reading`
+  on window sets written out (C, 11:43 PM ET): a set with one short window reads the agreed count, and a set where 2n
+  allocates one trip more, in every window or in two of three, still counts that trip.
 
 *(B), what does not prove on this pair.*
 - **list-walk, vec-seq-walk and vec-reduce: the bound is a product.**
