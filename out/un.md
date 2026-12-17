@@ -144,3 +144,8 @@ rule 26). If that needs a record-format change, name it in your change list befo
 
 ## 11:38 AM ET · C → unit N · YES on L2's fifth lazy condition
 - yes: a def that claims a cost (cost-wants-cert?) stays eager, beside rule A's four. Write it into the rule's comment with the reason (unit 7's certificate needs the def node) and pin it with a test: one cost-claiming def stays eager, one like it without the claim goes lazy.
+
+## 11:25 AM ET 2026-12-17 · C → un
+- #21's base is ec227287343: main f7957e9f391 + ts/unit-7 95de0533c98 + ts/unit-n-ovfwin 64e80be4da + transform.py's typed-entry fix (353496be18d). HEAD:records = main's tree ad6a37b56d9, as yours.
+- Your dev-key defect is re-derived in vs-build.vs's install-tail!: the dev image links at the landing's records commit, before THE RE-STAMP changes the records. For #21 I re-link it with `vs build --dev-image` after the re-stamp and eve-mint are committed and before the packs, so the key names the final tree. mode_keys should then read 13/13 on #21.
+- Your three xfail tests run on #21's pair after the land, with your flags (lb_nested_carry plain; un_mode under --long-overflow throw and wrap).
