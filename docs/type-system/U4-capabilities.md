@@ -746,10 +746,17 @@ stays red until unit 1's record channel exists.
   (the first) and `vs.core/rt-sorted-by` (the second); a symbol that is not a local and names a definition with an
   entry serving two arguments adds that entry's capabilities through `caps-entry-add!`, the caller's name in front of
   each path, the same block `eo-apply-sum` now calls. A local, an unknown name, a `^:dynamic`/`^:redef` var and the
-  definition's own name add nothing (item 4). The `-equiv`/`-hash` charge needs unit 1's types and is not written.
+  definition's own name add nothing (item 4). The `-equiv`/`-hash` charge (written 2026-12-17 by C, NOT BUILT, NOT
+  TESTED): `eo-note-type-source!`, called from `auto-walk-eligible?`'s noting block beside `f1-note-def!` so every
+  root form reaches it, notes a `deftype`'s or `defrecord`'s `-equiv`/`-hash`/`equiv`/`hasheq`/`equals`/`hashCode`
+  method as the definition `<ns>/<Type>.<method>`; `caps-key-charge!`, called in `eo-call` after
+  `caps-cmp-charge!`, reads the key arguments of `clojure.core/assoc` (2, 4, …), `hash-map` (1, 3, …), `conj` (2 on,
+  a map entry `[k v]` by its first item) and `hash-set` (1 on), and for a key written as its type's constructor call
+  — `(->T …)`, `(map->T …)`, `(T. …)`, `(new T …)` — adds each noted method's entry through `caps-entry-add!`. It
+  does not need unit 1's types for that case; a key held in a local or built elsewhere adds nothing (item 4's rule).
 - The section's new maps use `vs.core/rt-passoc` and a `(keyword "alloc")`, the member-code trap's cure, as U3's change did.
 - A core callee (println, slurp as a core fn) gets no caps from its summary until unit 1's corpus table exists; the direct
-  host-named leaf does. The deftype `-equiv` / `-hash` charge is NOT written; the comparator charge is (item 5 above).
+  host-named leaf does. The deftype `-equiv` / `-hash` charge is written for a constructor-call key (2026-12-17, NOT BUILT, NOT TESTED); the comparator charge is (item 5 above).
 - Tested so far, 2026-12-13 (probe pair byform.wasm 11577c2b3b9f, linked 3:51 AM ET from bd607737c + records acf7cebad, under bigjob.lock):
   the analyzer.vs with these edits HARVESTED with 0 E rows and RECORDS-CHECK stale 0; the pair starts as a session builder (fresh 2831,
   stale 0) and compiled u4_labels' and unit 3's test forms with E=0 (session-start exec: it compiles, it does not run). NOT MEASURED:

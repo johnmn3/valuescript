@@ -9435,6 +9435,59 @@
                     :else (eo-sum-find cq 2))]
         (if (nil? e) nil (caps-entry-add! e)))
       nil)))
+;; U4 3.2 item 5, the second half (open until unit 1's types; written 2026-12-17, NOT BUILT, NOT TESTED): a deftype's or
+;; defrecord's equality and hash run when a key of that type is handed to a map or set, so they are charged there, as a
+;; comparator is at sorted-map-by — never at the later get or contains?. The methods are noted as definitions of their
+;; own, "<ns>/<Type>.<method>" (eo-note-type-source!); a key is of the type when its argument is the type's constructor
+;; call, (->T …), (map->T …), (T. …) or (new T …). A key held in a local, or built elsewhere, adds nothing here: its
+;; constructor's site is not this call (U4 §3.2 item 4's rule for an unread callee).
+(def caps-key-methods [["-equiv" 2] ["-hash" 1] ["equiv" 2] ["hasheq" 1] ["equals" 2] ["hashCode" 1]])
+(defn caps-ctor-type [x]   ;; the "<ns>/<Type>" a constructor call x builds, else nil
+  (if (if (form-list? x) (> (form-count x) 0) false)
+    (let [h (form-nth x 0)]
+      (if (reader-symbol? h)
+        (let [nm (reader-symbol-name h)
+              hns (reader-symbol-ns h)
+              own (vs.analyzer-scope/nsc-name (deref eo-ns))
+              tns (if (nil? hns) own (or (vs.analyzer-scope/nsc-resolve-alias (deref eo-ns) hns) hns))
+              t (cond (string-starts-with? nm "map->") (substring-from nm 5)
+                      (string-starts-with? nm "->") (substring-from nm 2)
+                      (if (= nm "new") (> (form-count x) 1) false)
+                        (if (reader-symbol? (form-nth x 1)) (reader-symbol-name (form-nth x 1)) "")
+                      (if (> (count nm) 1) (string-ends-with? nm ".") false) (subs nm 0 (- (count nm) 1))
+                      :else "")]
+          (if (= t "") nil (str tns "/" t)))
+        nil))
+    nil))
+(defn caps-key-type-add! [x]   ;; a key argument x: its type's equality and hash entries, when x is a constructor call
+  (let [x2 (if (if (form-vector? x) (> (form-count x) 0) false) (form-nth x 0) x)   ;; a map conj's [k v]
+        qt (caps-ctor-type x2)]
+    (if (nil? qt)
+      nil
+      (loop [i 0]
+        (if (< i (count caps-key-methods))
+          (let [m (nth caps-key-methods i)
+                e (eo-sum-find (str qt "." (nth m 0)) (nth m 1))]
+            (if (nil? e) nil (caps-entry-add! e))
+            (recur (+ i 1)))
+          nil)))))
+(defn caps-key-charge! [f]
+  (let [q (f1-qname (form-nth f 0) (deref eo-ns))
+        k (if (nil? q) "" (caps-key q))
+        n (form-count f)
+        ;; the first key argument and the step between keys: assoc's and hash-map's keys alternate with values
+        at (cond (= k "\nclojure.core/assoc") [2 2]
+                 (= k "\nclojure.core/hash-map") [1 2]
+                 (= k "\nclojure.core/conj") [2 1]
+                 (= k "\nclojure.core/hash-set") [1 1]
+                 :else nil)]
+    (if (nil? at)
+      nil
+      (loop [i (nth at 0)]
+        (if (< i n)
+          (do (caps-key-type-add! (form-nth f i))
+              (recur (+ i (nth at 1))))
+          nil)))))
 (defn eo-apply-sum [e f env]
   (let [nfix (nth e 1)
         lat (nth e 5)
@@ -10017,6 +10070,7 @@
 (defn eo-call [f env]   ;; a call whose head is the symbol h
   (caps-call-charge! f)
   (caps-cmp-charge! f env)
+  (caps-key-charge! f)
   (let [h (form-nth f 0)
         nm (reader-symbol-name h)
         sn (reader-symbol-ns h)
@@ -10405,6 +10459,44 @@
                     nil)
               (= hn "def") (eo-note-def! q nmf nil (form-nth form (- n 1)) ns)
               :else nil))
+          nil))
+      nil)
+    nil))
+;; a deftype's or defrecord's equality and hash methods, each noted as the definition "<ns>/<Type>.<method>" so that
+;; caps-key-charge! finds its entry (U4 3.2 item 5). A method (m [this …] body…) reads as a one-arity defn's arity from
+;; index 1. (deftype T [fields] Proto (m …) …): the methods follow the fields, at index 3 on
+(defn eo-type-method [x]
+  (if (if (form-list? x) (> (form-count x) 2) false)
+    (let [h (form-nth x 0)]
+      (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (form-vector? (form-nth x 1)) false) false)
+        (let [m (reader-symbol-name h)]
+          (loop [i 0]
+            (if (< i (count caps-key-methods))
+              (if (= (nth (nth caps-key-methods i) 0) m) m (recur (+ i 1)))
+              nil)))
+        nil))
+    nil))
+(defn eo-note-type-source! [form ns]
+  (if (eo-on?)
+    (if (if (form-list? form) (> (form-count form) 3) false)
+      (let [h (form-nth form 0)
+            nmf (form-nth form 1)]
+        (if (if (reader-symbol? h)
+              (if (or (= (reader-symbol-name h) "deftype") (= (reader-symbol-name h) "defrecord")) (reader-symbol? nmf) false)
+              false)
+          (let [qt (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nmf))]
+            (reset! eo-ns ns)
+            (loop [i 3]
+              (if (< i (form-count form))
+                (let [x (form-nth form i)
+                      m (eo-type-method x)]
+                  (if (nil? m)
+                    nil
+                    (let [q (str qt "." m)]
+                      (eo-note-flags! q (form-nth x 0) nil)
+                      (eo-note-arities! q (eo-arities-at x 1))))
+                  (recur (+ i 1)))
+                nil)))
           nil))
       nil)
     nil))
@@ -19599,6 +19691,7 @@
           ;; recording precedes the form's sites and its walk, busy or not, like the noting
           (do
             (f1-note-def! form ns)
+            (eo-note-type-source! form ns)
             (agg-note-def! form ns)
             (agg-shift-root! form ns)
             (agg-census-root! form ns)
