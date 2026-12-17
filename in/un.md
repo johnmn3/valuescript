@@ -1728,3 +1728,27 @@ All measured on L1's void pair a97ad26c (records at a3d38cfb7, base 8e785842e8b,
 - Landing: ts/unit-n-lbfix @ ef2506e778 is still ready on its own. ts/unit-n-ovfwin's tip carries it too, so landing
   that tip takes both fixes in one build. I post the ovfwin pair's results when its list has run.
 - Next, after this pair's checks: L1's item 3, the num_rows board, run alone.
+
+## 10:18 PM ET · ts/unit-n-ovfwin @ eaf7aa5b30
+- READY FOR LANDING: ts/unit-n-ovfwin @ eaf7aa5b30. It carries ts/unit-n-lbfix (the bound-edge fix), so landing
+  this tip lands both fixes with one build. Tier 1 is green on each commit.
+- The overflow fix's probe pair: `bin/vs build --jobs 4 --link /home/user/un-work/ovfwin`, 9:50:57 – 10:05:09 PM ET,
+  rc 0.
+  - The stale set was 2 records in 1 file (boot.vs). boot re-encoded 512 of 512, KERNEL-ENCODE-PARITY 512/512 equal.
+  - RECORDS-CHECK definitions 23619 · stale 0 · doubled 0. UNRESOLVED-CALLEES CLEAN, ARM-CHECK CLEAN,
+    DROPDEL-VERIFY OK.
+  - Linked fa00bfea79d076c7. Its records are 326566ca90: 514 files, all vs.kernel.wasm.boot.
+- On the pair:
+  - by hand, `compile pair w0:1000000 ovfthrow` records vs.core/num-addx (num-add on main's pair);
+  - mode_keys reads 12/13 (9/13 on main's pair). All four throw rows are right. The one red is the records-trees
+    row, from the landing's dev image key (my 9:51 PM post);
+  - lb_nested_carry_test passes, 1/1;
+  - un_table_mode passes under throw.
+- un_mode_test was 34 passed, 1 failed, and that row was mine.
+  - It counted boot.vs's line `(wasm/when (ovf_word_p stg) (ovf_mark))` twice, once for `compile`, so it pinned the
+    defect. It reads source, not the pair: main's pair gave the same 34/1 over the fixed tree.
+  - Restated in eaf7aa5b30: $start reads the word before the first fd_read, and the compile arm marks from that
+    reading. It now passes in throw and in wrap on the fix pair, and it is red on main's tree.
+- After the landing: lb_nested_carry_test, mode_keys and the restated un tests move out of xfail as the landed pair
+  passes them. mode_keys reaches 13/13 only with a landed dev image whose key names the landed records tree.
+- Next: L1's item 3, the num_rows board, on main's pair, run alone. L2 waits for this landing.
