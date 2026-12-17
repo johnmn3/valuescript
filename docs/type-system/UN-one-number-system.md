@@ -2056,3 +2056,29 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   - `ts/unit-n-ovfwin` is ready to land. It carries the bound-edge fix (`ts/unit-n-lbfix`), so landing its tip
     lands both with one build.
   - Once it lands, mode_keys reads 13 of 13 only when the landed dev image's key names the landed records tree.
+
+### L1's item 3, the num_rows board, on main's pair, 2026-12-16 (10:19:10 – 10:23:10 PM ET)
+
+- The command: `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows`. It ran alone, in the
+  background, with a log; rc 0, 4 min 0 s.
+  - Builder `a0388bd686e1352b`, main's; engine `out/vs 5dd936568a15ede0`.
+  - Tree `eaf7aa5b30`: main with the two fixes above, which the installed pair does not carry.
+  - The receipt is `docs/receipts/2026-12-16-unit-n-board/`.
+- `scoreboard: GEOMEAN VS÷JVM ×1.1 · 17 rows · 3 processes a side · answers 17/17`. N.0's board read ×18.9.
+- **The gap to the done bar** (each row ≤ ×1.0, answers agree): seven rows are over, largest first, N.0's ratio
+  after each.
+  - `add-exact` ×1616.0 (×1658): the largest gap, almost unmoved;
+  - `div-ratio` ×22.1 (×106);
+  - `dbl-boxed` ×7.7 (×146);
+  - `add-boxed` ×4.1 (×36.9);
+  - `eq-boxed` ×3.5 (×38.5);
+  - `mul-unchecked` ×3.3 (×3.6);
+  - `eq-long` ×1.1 (×1.04).
+- At or under ×1.0, ten rows:
+  - `quot-long` ×0.981 (×3.1), `dbl-math` ×0.980 (×304), `bits-64` ×0.972 (×2389), `long->double` ×0.936 (×1069);
+  - `double->long` ×0.525 (×110), `eqeq-mixed` ×0.273 (×287), `mul-long` ×0.194 (×0.195);
+  - `rem-mod` ×0.126 (×0.27), `add-unchecked` ×0.015 (×0.015), `add-long` ×0.009 (×0.63).
+- Not explained: `add-long` reads 0.005 ns a trip, against 0.326 ns at N.0, and `add-unchecked` 0.004. A trip that
+  cheap suggests the loop's body was folded away; the answers agree. Not measured.
+- The out-of-slab on coreless pair #4 (above) was the program's size: on the landed pair, which links over the core,
+  the board ran.
