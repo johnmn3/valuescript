@@ -645,7 +645,7 @@
   (let [nt (inc (reduce (fn [a e] (max a (second e))) 7 stubs))
         types (vec-bytes (mapv i32-fn-type (range nt)))
         imp (fn [mod nm desc] (join-bytes [(name-bytes mod) (name-bytes nm) desc]))
-        imports (vec-bytes (concat [(imp "env" "memory" (join-bytes [(byte-str 2) (byte-str 3) (uleb 1) (uleb 32768)]))]
+        imports (vec-bytes (concat [(imp "env" "memory" (join-bytes [(byte-str 2) (byte-str 3) (uleb 1) (uleb 65536)]))]
                                    (map (fn [e] (imp (nth e 0) (nth e 1) (join-bytes [(byte-str 0) (uleb (nth e 2))]))) pair-abi-imports)))
         nimp (count pair-abi-imports)
         funcs (vec-bytes (mapv (fn [e] (uleb (second e))) stubs))
