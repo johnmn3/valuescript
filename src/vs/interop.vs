@@ -71,6 +71,7 @@ L.Keyword J.Object L.IFn,J.Comparable,L.Named,I.Serializable,L.IHashEq
 L.Symbol L.AFn L.IObj,J.Comparable,L.Named,I.Serializable,L.IHashEq
 L.AFn J.Object L.IFn
 L.AFunction L.AFn L.IObj,U.Comparator,L.Fn,I.Serializable
+L.MultiFn L.AFn -
 L.Obj J.Object L.IObj,I.Serializable
 L.ASeq L.Obj L.ISeq,L.Sequential,U.List,I.Serializable,L.IHashEq
 L.APersistentVector L.AFn L.IPersistentVector,J.Iterable,U.List,U.RandomAccess,J.Comparable,I.Serializable,L.IHashEq
@@ -330,6 +331,11 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
       "clojure.lang.PersistentList")
     (vs.core/prog-h-lzclass x) (vs.core/prog-h-lzclass x)  ; a specialized seq class, carried by the value (UP1 seq-class unit)
     (seq? x) "clojure.lang.LazySeq"
+    ;; a multimethod (defmulti: the kernel's mfn block) is the JVM's MultiFn, an AFn: its members are
+    ;; src/clojure/lang/MultiFn.vs's. MEASURED before (`vs run` usermanager, runs 32-33; a probe program, 2026-12-18):
+    ;; clojure.java.data's (.addMethod ^clojure.lang.MultiFn to-java dv f) threw "No matching method addMethod found
+    ;; taking 2 args for class clojure.lang.AFunction", and (instance? clojure.lang.MultiFn tm) answered false
+    (vs.core/rt-mfn? x) "clojure.lang.MultiFn"
     (fn? x) "clojure.lang.AFunction"
     (vs.core/rt-regex? x) "java.util.regex.Pattern"
     (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)

@@ -31,6 +31,7 @@ vs.core/rt-atom-meta-get
 vs.core/rt-bigdec?
 vs.core/rt-cons?
 vs.core/rt-map-entry?
+vs.core/rt-mfn?
 vs.core/rt-nkind
 vs.core/rt-ns?
 vs.core/rt-ratio?
