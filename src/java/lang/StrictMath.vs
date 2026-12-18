@@ -7,18 +7,15 @@
    IEEEremainder, ulp nextUp nextDown nextAfter getExponent scalb copySign signum abs max min) to their one answer.
    Every result was checked against the JDK's own StrictMath on this box (A6a-REPORT.md: the reference run).
 
-   fdlibm reads and writes a double's IEEE-754 words (__HI / __LO): -words and -from-words are the kernel's
-   reinterpret rows (vs.core/rt-litbits-hi / -lo, vs.core/rt-dbl-bits), the words longs, each bit op 64-bit over a
-   sign-extended int as Java's are over an int. All other arithmetic is the IEEE double arithmetic the JDK runs, in
-   fdlibm's order of operations; an integer fdlibm keeps in an int (iq[], n, k, the fraction's top bits) is a long.
+   fdlibm reads a double's IEEE-754 words (__HI / __LO). ValueScript has no bit reinterpretation of a double, so
+   -words computes them from the value, exactly: the binary exponent by exact power-of-two scaling, the fraction
+   read off. All other arithmetic is the IEEE double arithmetic the JDK runs, in fdlibm's order of operations.
 
-   Representation (unit N, one number system): a long is exact, a double stays a double, and = does not equate 1
-   with 1.0, so every numeric test here is ==. A method the JDK types double casts its argument (-dd, Clojure's
-   RT.doubleCast) and boxes its answer as a double (-dbl); the signed zeros are still given explicitly (-neg,
-   -signed), as under the marked tower, whose arithmetic answered 0 for -0.0. An integer argument of an overloaded
-   method is a long, a float one a double (Clojure's reflector picks the overload by the argument's class: a
-   non-number is IllegalArgumentException for an overloaded method, ClassCastException — NullPointerException for
-   nil — for a method with one double parameter, as on the JVM).
+   Representation (the numeric tower is packet A2's): ValueScript arithmetic answers an integer box for an integral
+   result that fits an int, and 0 for -0.0. So a method the JDK types double re-boxes its answer as a double (-dbl)
+   and gives each signed zero explicitly; an integer argument is a long, a float one a double (Clojure's reflector
+   picks the overload by the argument's class: a non-number is IllegalArgumentException for an overloaded method,
+   ClassCastException — NullPointerException for nil — for a method with one double parameter, as on the JVM).
 
    fdlibm: Copyright (C) 1993, 2004 by Sun Microsystems, Inc. All rights reserved. Developed at SunSoft, a Sun
    Microsystems, Inc. business. Permission to use, copy, modify, and distribute this software is freely granted,
@@ -42,8 +39,7 @@
                      (str c " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"))))))
 
 (defn -d
-  "the number a method takes, else Clojure's NullPointerException / ClassCastException for it (-dd casts it to the
-   double a double parameter takes)"
+  "the value a method with one double parameter takes (Clojure's RT.doubleCast of the argument)"
   [x]
   (cond (number? x) x
         (nil? x) (i/throw! "java.lang.NullPointerException"
@@ -61,33 +57,27 @@
   [r]
   (vs.core/rt-dbl r))
 
-(defn -dd
-  "the value a method with one double parameter takes: Clojure's RT.doubleCast of the argument (unit N: a long
-   argument is a double from here on, so no integer arithmetic reaches fdlibm's double code)"
-  [x]
-  (-dbl (-d x)))
-
 (def -nz -0.0)
 
 (defn -negz?
   "is x the double -0.0"
   [x]
-  (and (double? x) (== x 0) (== (/ 1.0 x) ##-Inf)))
+  (and (= x 0) (= (/ 1 x) ##-Inf)))
 
 (defn -neg
-  "-x, its signed zero kept (the marked tower's (- 0) was 0; an integer zero still negates to 0.0 here)"
+  "-x, its signed zero kept (ValueScript's (- 0) is 0)"
   [x]
-  (if (== x 0) (if (-negz? x) 0.0 -nz) (- x)))
+  (if (= x 0) (if (-negz? x) 0.0 -nz) (- x)))
 
 (defn -fabs
-  "|x| for internal use: 0.0 for either zero"
+  "|x| for internal use: 0 for either zero"
   [x]
   (if (<= x 0) (- 0 x) x))
 
 (defn -signed
   "r with the sign `neg` asks for when r is a zero (an arithmetic zero is +0)"
   [r neg]
-  (if (and neg (== r 0)) -nz r))
+  (if (and neg (= r 0)) -nz r))
 
 ;; ── exact binary scaling, and the IEEE-754 words ──────────────────────────────────────────────────────────────────
 (defn -bexp
@@ -127,16 +117,16 @@
   (if (< k -1022)
     (* (-pow2 (+ k 1000)) 9.332636185032189E-302)
     (let [n (if (< k 0) (- 0 k) k)
-          r (if (== 0 (bit-and n 1)) 1.0 2.0)
-          r (if (== 0 (bit-and n 2)) r (* r 4.0))
-          r (if (== 0 (bit-and n 4)) r (* r 16.0))
-          r (if (== 0 (bit-and n 8)) r (* r 256.0))
-          r (if (== 0 (bit-and n 16)) r (* r 65536.0))
-          r (if (== 0 (bit-and n 32)) r (* r 4294967296.0))
-          r (if (== 0 (bit-and n 64)) r (* r 1.8446744073709552E19))
-          r (if (== 0 (bit-and n 128)) r (* r 3.402823669209385E38))
-          r (if (== 0 (bit-and n 256)) r (* r 1.157920892373162E77))
-          r (if (== 0 (bit-and n 512)) r (* r 1.3407807929942597E154))]
+          r (if (= 0 (bit-and n 1)) 1.0 2.0)
+          r (if (= 0 (bit-and n 2)) r (* r 4.0))
+          r (if (= 0 (bit-and n 4)) r (* r 16.0))
+          r (if (= 0 (bit-and n 8)) r (* r 256.0))
+          r (if (= 0 (bit-and n 16)) r (* r 65536.0))
+          r (if (= 0 (bit-and n 32)) r (* r 4294967296.0))
+          r (if (= 0 (bit-and n 64)) r (* r 1.8446744073709552E19))
+          r (if (= 0 (bit-and n 128)) r (* r 3.402823669209385E38))
+          r (if (= 0 (bit-and n 256)) r (* r 1.157920892373162E77))
+          r (if (= 0 (bit-and n 512)) r (* r 1.3407807929942597E154))]
       (if (< k 0) (/ 1.0 r) r))))
 
 (defn -ldexp
@@ -146,36 +136,63 @@
 
 (defn -words
   "[hi lo]: fdlibm's __HI(x) — the high 32 bits of x's IEEE-754 pattern, a signed int — and __LO(x), the low 32 bits
-   as an unsigned number, both longs; NaN reads as the canonical 0x7ff80000:0. The kernel's reinterpret rows read
-   them (vs.core/rt-litbits-hi / -lo, i64.reinterpret_f64: program_runtime.vs fa2litbitshi); under the marked tower,
-   which had no reinterpretation, this computed them from the value by exact power-of-two scaling"
+   as an unsigned number; NaN reads as the canonical 0x7ff80000:0"
   [x]
-  (if (NaN? x)
-    [2146959360 0]
-    (let [d (-dbl x)]
-      [(vs.core/rt-litbits-hi d) (bit-and (vs.core/rt-litbits-lo d) 4294967295)])))
+  (cond
+    (NaN? x) [2146959360 0]
+    (= x 0) (if (-negz? x) [-2147483648 0] [0 0])
+    :else
+    (let [neg (< x 0)
+          a (if neg (- 0 x) x)
+          hl (cond
+               (= a ##Inf) [2146435072 0]
+               (< a 2.2250738585072014E-308)
+                 (let [f (* (* a 4.49423283715579E307) 4503599627370496.0)   ; a * 2^1074: the fraction, an integer
+                       h (quot f 4294967296.0)]
+                   [h (- f (* h 4294967296.0))])
+               :else
+                 (let [em (-bexp a)
+                       f (* (- (nth em 1) 1.0) 4503599627370496.0)            ; (m - 1) * 2^52, an integer < 2^52
+                       h (quot f 4294967296.0)]
+                   [(+ (* (+ (nth em 0) 1023) 1048576) h) (- f (* h 4294967296.0))]))]
+      (if neg [(- (nth hl 0) 2147483648) (nth hl 1)] hl))))
 
 (defn -hi [x] (nth (-words x) 0))
 (defn -lo [x] (nth (-words x) 1))
 
 (defn -from-words
-  "the double whose IEEE-754 words are hi (a signed or an unsigned 32-bit int) and lo (unsigned), both integers: the
-   kernel's reinterpret row (vs.core/rt-dbl-bits, f64.reinterpret_i64), each word taken as its low 32 bits"
+  "the double whose IEEE-754 words are hi (a signed or an unsigned 32-bit int) and lo (unsigned)"
   [hi lo]
-  (vs.core/rt-dbl-bits (unchecked-int hi) (unchecked-int lo)))
+  (let [hu (if (< hi 0) (+ hi 4294967296.0) hi)
+        neg (>= hu 2147483648.0)
+        hb (if neg (- hu 2147483648.0) hu)
+        be (quot hb 1048576)
+        mant (+ (* (- hb (* be 1048576)) 4294967296.0) lo)
+        mag (cond (= be 2047) (if (= mant 0) ##Inf ##NaN)
+                  (= be 0) (* mant 4.9E-324)
+                  :else (* (+ 1.0 (* mant 2.220446049250313E-16)) (-pow2 (- be 1023))))]
+    (if neg (-neg mag) mag)))
 
 (defn -zlo
-  "x with its low word cleared (fdlibm's SET_LOW_WORD(x, 0)), through the reinterpret rows — x truncated toward
-   zero to a multiple of 2^(exponent - 20), its sign kept (a negative subnormal that truncates to zero is -0.0)"
+  "x with its low word cleared (fdlibm's SET_LOW_WORD(x, 0)): x truncated toward zero to a multiple of
+   2^(exponent - 20), exactly"
   [x]
-  (if (NaN? x) x (-from-words (-hi x) 0)))
+  (cond
+    (or (= x 0) (NaN? x) (= x ##Inf) (= x ##-Inf)) x
+    :else
+    (let [a (-fabs x)
+          r (if (< a 2.2250738585072014E-308)
+              (* (quot (* (* a 4.49423283715579E307) 1048576.0) 1) 2.121995791E-314)   ; a multiple of 2^-1042
+              (let [em (-bexp a)]
+                (* (/ (quot (* (nth em 1) 1048576.0) 1) 1048576.0) (-pow2 (nth em 0)))))]
+      (if (< x 0) (- 0 r) r))))
 
 ;; ── the exactly specified methods ─────────────────────────────────────────────────────────────────────────────────
 (defn -scalb
   "StrictMath.scalb(d, n): d * 2^n correctly rounded (the JDK's own loop: one rounding at most)"
   [d n]
   (cond
-    (or (== d 0) (NaN? d) (== d ##Inf) (== d ##-Inf)) d
+    (or (= d 0) (NaN? d) (= d ##Inf) (= d ##-Inf)) d
     :else
     (let [n (cond (< n -2099) -2099 (> n 2099) 2099 :else n)
           adj (rem n 512)
@@ -191,24 +208,24 @@
   "StrictMath.floor: the largest integral double <= a (-0.0 kept, (-1, 0) to -1.0)"
   [a]
   (cond
-    (or (NaN? a) (== a 0) (>= a 4503599627370496.0) (<= a -4503599627370496.0)) a
-    (< a 0) (let [t (quot a 1)] (if (== t a) t (- t 1)))
+    (or (NaN? a) (= a 0) (>= a 4503599627370496.0) (<= a -4503599627370496.0)) a
+    (< a 0) (let [t (quot a 1)] (if (= t a) t (- t 1)))
     :else (quot a 1)))
 
 (defn -ceil
   "StrictMath.ceil: the smallest integral double >= a; (-1, 0) answers -0.0"
   [a]
   (cond
-    (or (NaN? a) (== a 0) (>= a 4503599627370496.0) (<= a -4503599627370496.0)) a
+    (or (NaN? a) (= a 0) (>= a 4503599627370496.0) (<= a -4503599627370496.0)) a
     (and (< a 0) (> a -1.0)) -nz
-    (> a 0) (let [t (quot a 1)] (if (== t a) t (+ t 1)))
+    (> a 0) (let [t (quot a 1)] (if (= t a) t (+ t 1)))
     :else (quot a 1)))
 
 (defn -rint
   "StrictMath.rint: the integral double nearest a, ties to even (2^52 + |a| - 2^52, the JDK's own way)"
   [a]
   (cond
-    (or (NaN? a) (== a 0)) a
+    (or (NaN? a) (= a 0)) a
     :else (let [neg (< a 0)
                 m (if neg (- 0 a) a)
                 m (if (< m 4503599627370496.0) (- (+ 4503599627370496.0 m) 4503599627370496.0) m)]
@@ -216,21 +233,22 @@
 
 (defn -round
   "StrictMath.round(double): floor(a + 1/2) computed exactly, as a long; NaN is 0, and past the long range the
-   JDK's saturation, Long/MIN_VALUE and Long/MAX_VALUE exactly (unit N: the literals are exact longs; under the
-   marked tower a bare 9223372036854775807 was the double 2^63 and this read vs.core/rt-lng-bits)"
+   JDK's saturation, Long/MIN_VALUE and Long/MAX_VALUE exactly (UP1 A2 slice 6: vs.core/rt-lng-bits, as
+   java.lang.Long's constants — a bare 9223372036854775807 here is the double 2^63; MEASURED on chain s6:
+   (Math/round 1.0E300) answered 9223372036854776000)"
   [a]
   (cond
-    (or (NaN? a) (== a 0)) 0
-    (>= a 9.223372036854775807E18) 9223372036854775807
-    (<= a -9.223372036854775808E18) -9223372036854775808
-    (or (>= a 4503599627370496.0) (<= a -4503599627370496.0)) (long a)
-    :else (let [t (long (-floor a))] (if (>= (- a t) 0.5) (+ t 1) t))))
+    (or (NaN? a) (= a 0)) 0
+    (>= a 9.223372036854775807E18) (vs.core/rt-lng-bits 2147483647 -1)
+    (<= a -9.223372036854775808E18) (vs.core/rt-lng-bits -2147483648 0)
+    (or (>= a 4503599627370496.0) (<= a -4503599627370496.0)) (quot a 1)
+    :else (let [t (-floor a)] (if (>= (- a t) 0.5) (+ t 1) t))))
 
 (defn -getExponent
   "StrictMath.getExponent(double): the unbiased exponent; 1024 for NaN and the infinities, -1023 for zero and the
    subnormals"
   [d]
-  (cond (or (NaN? d) (== d ##Inf) (== d ##-Inf)) 1024
+  (cond (or (NaN? d) (= d ##Inf) (= d ##-Inf)) 1024
         :else (let [a (-fabs d)]
                 (if (< a 2.2250738585072014E-308) -1023 (nth (-bexp a) 0)))))
 
@@ -238,7 +256,7 @@
   "StrictMath.ulp(double): the distance to the next double of larger magnitude"
   [d]
   (cond (NaN? d) d
-        (or (== d ##Inf) (== d ##-Inf)) ##Inf
+        (or (= d ##Inf) (= d ##-Inf)) ##Inf
         :else (let [a (-fabs d)]
                 (if (< a 2.2250738585072014E-308) 4.9E-324 (-pow2 (- (nth (-bexp a) 0) 52))))))
 
@@ -249,29 +267,29 @@
     (- a 4.9E-324)
     (let [em (-bexp a)
           e (nth em 0)]
-      (- a (-pow2 (if (and (== (nth em 1) 1.0) (> e -1022)) (- e 53) (- e 52)))))))
+      (- a (-pow2 (if (and (= (nth em 1) 1.0) (> e -1022)) (- e 53) (- e 52)))))))
 
 (defn -nextUp
   "StrictMath.nextUp(double)"
   [d]
-  (cond (or (NaN? d) (== d ##Inf)) d
-        (== d ##-Inf) -1.7976931348623157E308
-        (== d 0) 4.9E-324
+  (cond (or (NaN? d) (= d ##Inf)) d
+        (= d ##-Inf) -1.7976931348623157E308
+        (= d 0) 4.9E-324
         (> d 0) (if (< d 2.2250738585072014E-308) (+ d 4.9E-324) (+ d (-pow2 (- (nth (-bexp d) 0) 52))))
         :else (-neg (-next-down-pos (- 0 d)))))
 
 (defn -nextDown
   "StrictMath.nextDown(double)"
   [d]
-  (cond (or (NaN? d) (== d ##-Inf)) d
-        (== d 0) -4.9E-324
+  (cond (or (NaN? d) (= d ##-Inf)) d
+        (= d 0) -4.9E-324
         :else (-neg (-nextUp (-neg d)))))
 
 (defn -nextAfter
   "StrictMath.nextAfter(start, direction)"
   [start direction]
   (cond (or (NaN? start) (NaN? direction)) ##NaN
-        (> start direction) (if (== start 0) -4.9E-324 (-nextDown start))
+        (> start direction) (if (= start 0) -4.9E-324 (-nextDown start))
         (< start direction) (-nextUp start)
         :else direction))
 
@@ -284,7 +302,7 @@
 (defn -signum
   "StrictMath.signum(double): zero and NaN as themselves, else ±1.0"
   [d]
-  (cond (or (== d 0) (NaN? d)) d
+  (cond (or (= d 0) (NaN? d)) d
         (> d 0) 1.0
         :else -1.0))
 
@@ -292,7 +310,7 @@
   "StrictMath.max(double, double): NaN wins, -0.0 below 0.0"
   [a b]
   (cond (NaN? a) a
-        (and (== a 0) (== b 0) (-negz? a)) b
+        (and (= a 0) (= b 0) (-negz? a)) b
         (>= a b) a
         :else b))
 
@@ -300,7 +318,7 @@
   "StrictMath.min(double, double): NaN wins, -0.0 below 0.0"
   [a b]
   (cond (NaN? a) a
-        (and (== a 0) (== b 0) (-negz? b)) b
+        (and (= a 0) (= b 0) (-negz? b)) b
         (<= a b) a
         :else b))
 
@@ -316,18 +334,18 @@
   [x]
   (cond
     (NaN? x) x
-    (== x 0) x
+    (= x 0) x
     (< x 0) ##NaN
-    (== x ##Inf) x
+    (= x ##Inf) x
     :else
     (let [em (-bexp x)
           e (nth em 0)
-          h (if (== 0 (bit-and e 1)) (quot e 2) (quot (- e 1) 2))
+          h (if (= 0 (bit-and e 1)) (quot e 2) (quot (- e 1) 2))
           m (if (= e (* 2 h)) (nth em 1) (* 2.0 (nth em 1)))              ; x = m * 4^h, 1 <= m < 4
-          y (loop [y (* 0.5 (+ 1.0 m)) k 0] (if (== k 6) y (recur (* 0.5 (+ y (/ m y))) (+ k 1))))
+          y (loop [y (* 0.5 (+ 1.0 m)) k 0] (if (= k 6) y (recur (* 0.5 (+ y (/ m y))) (+ k 1))))
           y (loop [y y k 0]
               (let [u (if (>= y 2.0) 4.440892098500626E-16 2.220446049250313E-16)
-                    d (if (or (== y 1.0) (== y 2.0)) (* 0.5 u) u)
+                    d (if (or (= y 1.0) (= y 2.0)) (* 0.5 u) u)
                     p (* y y)
                     sp (-split y)
                     yh (nth sp 0) yl (nth sp 1)
@@ -354,7 +372,7 @@
             r (loop [n (- (nth emx 0) ep) mx mx]
                 (let [z (- mx mp)
                       mx (if (< z 0) mx z)]
-                  (if (== n 0) mx (recur (- n 1) (* 2.0 mx)))))
+                  (if (= n 0) mx (recur (- n 1) (* 2.0 mx)))))
             v (* (* r 2.220446049250313E-16) (-pow2 ep))]
         (-signed (if (< x 0) (- 0 v) v) (< x 0))))))
 
@@ -363,14 +381,14 @@
    e_remainder over an exact fmod"
   [x p]
   (cond
-    (or (NaN? x) (NaN? p) (== x ##Inf) (== x ##-Inf) (== p 0)) ##NaN
-    (or (== p ##Inf) (== p ##-Inf)) x
+    (or (NaN? x) (NaN? p) (= x ##Inf) (= x ##-Inf) (= p 0)) ##NaN
+    (or (= p ##Inf) (= p ##-Inf)) x
     :else
     (let [neg (or (< x 0) (-negz? x))
           ap (-fabs p)
           x (if (< ap 8.98846567431158E307) (-fmod x (+ ap ap)) x)          ; hp <= 0x7fdfffff: now |x| < 2p
           a (-fabs x)]
-      (if (== a ap)
+      (if (= a ap)
         (if neg -nz 0.0)
         (let [a (if (< ap 4.450147717014403E-308)
                   (if (> (+ a a) ap) (let [a (- a ap)] (if (>= (+ a a) ap) (- a ap) a)) a)
@@ -388,7 +406,7 @@
           r (+ 8.33333333332248946124e-03
                (* z (+ -1.98412698298579493134e-04
                        (* z (+ 2.75573137070700676789e-06 (* z (+ -2.50507602534068634195e-08 (* z 1.58969099521155010221e-10))))))))]
-      (if (== iy 0)
+      (if (= iy 0)
         (+ x (* v (+ -1.66666666666666324348e-01 (* z r))))
         (- x (- (- (* z (- (* 0.5 y) (* v r))) y) (* v -1.66666666666666324348e-01)))))))
 
@@ -427,8 +445,8 @@
   (let [hx (-hi x)
         ix (bit-and hx 0x7fffffff)]
     (if (< ix 0x3e300000)                                           ; |x| < 2^-28
-      (cond (and (== x 0) (== iy -1)) ##Inf
-            (== iy 1) x
+      (cond (and (= x 0) (= iy -1)) ##Inf
+            (= iy 1) x
             :else (-ktan-recip (+ x y) x y))
       (let [big (>= ix 0x3FE59428)                                  ; |x| >= 0.6744
             xn (if (and big (< hx 0)) (- 0 x) x)
@@ -452,7 +470,7 @@
         (cond big (let [v iy
                         t (- v (* 2.0 (- x (- (/ (* w w) (+ w v)) r))))]
                     (if (< hx 0) (- 0 t) t))
-              (== iy 1) w
+              (= iy 1) w
               :else (-ktan-recip w x r))))))
 
 ;; ── fdlibm: argument reduction x - n*pi/2 (e_rem_pio2.c, k_rem_pio2.c) ───────────────────────────────────────────
@@ -486,7 +504,7 @@
   (loop [j jz z (nth q jz) iq []]
     (if (> j 0)
       (let [fw (quot (* 5.9604644775390625E-8 z) 1)]
-        (recur (- j 1) (+ (nth q (- j 1)) fw) (conj iq (long (- z (* 16777216.0 fw))))))
+        (recur (- j 1) (+ (nth q (- j 1)) fw) (conj iq (quot (- z (* 16777216.0 fw)) 1))))
       [z iq])))
 
 (defn -krem-ih
@@ -498,7 +516,7 @@
                             i (bit-shift-right v (- 24 q0))
                             v (- v (bit-shift-left i (- 24 q0)))]
                         [(+ n i) (assoc iq last v) (bit-shift-right v (- 23 q0))])
-             (== q0 0) [n iq (bit-shift-right (nth iq last) 23)]
+             (= q0 0) [n iq (bit-shift-right (nth iq last) 23)]
              (>= z 0.5) [n iq 2]
              :else [n iq 0])
         n (nth st 0) iq (nth st 1) ih (nth st 2)]
@@ -512,10 +530,10 @@
                            :else (recur (+ i 1) 0 iq)))))
             carry (nth cr 0)
             iq (nth cr 1)
-            iq (cond (== q0 1) (assoc iq last (bit-and (nth iq last) 0x7fffff))
-                     (== q0 2) (assoc iq last (bit-and (nth iq last) 0x3fffff))
+            iq (cond (= q0 1) (assoc iq last (bit-and (nth iq last) 0x7fffff))
+                     (= q0 2) (assoc iq last (bit-and (nth iq last) 0x3fffff))
                      :else iq)
-            z (if (== ih 2) (let [z (- 1.0 z)] (if (not= carry 0) (- z (-scalb 1.0 q0)) z)) z)]
+            z (if (= ih 2) (let [z (- 1.0 z)] (if (not= carry 0) (- z (-scalb 1.0 q0)) z)) z)]
         [(+ n 1) z ih iq])
       [n z ih iq])))
 
@@ -533,12 +551,12 @@
              (let [dz (-krem-distill q jz)
                    z (-scalb (nth dz 0) q0)
                    z (- z (* 8.0 (-floor (* z 0.125))))
-                   n (long z)
+                   n (quot z 1)
                    r (-krem-ih (nth dz 1) jz q0 (- z n) n)
                    z (nth r 1)
                    iq (nth r 3)]
-               (if (and (== z 0) (== 0 (loop [i (- jz 1) j 0] (if (< i 4) j (recur (- i 1) (bit-or j (nth iq i)))))))
-                 (let [k (loop [k 1] (if (== 0 (nth iq (- 4 k))) (recur (+ k 1)) k))
+               (if (and (= z 0) (= 0 (loop [i (- jz 1) j 0] (if (< i 4) j (recur (- i 1) (bit-or j (nth iq i)))))))
+                 (let [k (loop [k 1] (if (= 0 (nth iq (- 4 k))) (recur (+ k 1)) k))
                        fq (loop [i (+ jz 1) f f q q]                 ; add q[jz+1] .. q[jz+k]
                             (if (> i (+ jz k))
                               [f q]
@@ -547,13 +565,13 @@
                    (recur (+ jz k) (nth fq 0) (nth fq 1)))
                  [(nth r 0) z (nth r 2) iq jz])))
         n (nth st 0) z (nth st 1) ih (nth st 2) iq (nth st 3) jz (nth st 4)
-        ch (if (== z 0)                                               ; chop off zero terms
-             (loop [jz (- jz 1) q0 (- q0 24)] (if (== 0 (nth iq jz)) (recur (- jz 1) (- q0 24)) [jz q0 iq]))
+        ch (if (= z 0)                                               ; chop off zero terms
+             (loop [jz (- jz 1) q0 (- q0 24)] (if (= 0 (nth iq jz)) (recur (- jz 1) (- q0 24)) [jz q0 iq]))
              (let [z (-scalb z (- 0 q0))]                            ; break z into 24-bit pieces if necessary
                (if (>= z 16777216.0)
                  (let [fw (quot (* 5.9604644775390625E-8 z) 1)]
-                   [(+ jz 1) (+ q0 24) (conj (conj iq (long (- z (* 16777216.0 fw)))) (long fw))])
-                 [jz q0 (conj iq (long z))])))
+                   [(+ jz 1) (+ q0 24) (conj (conj iq (quot (- z (* 16777216.0 fw)) 1)) fw)])
+                 [jz q0 (conj iq (quot z 1))])))
         jz (nth ch 0) q0 (nth ch 1) iq (nth ch 2)
         qs (loop [i jz fw (-scalb 1.0 q0) qs (vec (repeat (+ jz 1) 0.0))]
              (if (< i 0) qs (recur (- i 1) (* fw 5.9604644775390625E-8) (assoc qs i (* fw (nth iq i))))))
@@ -566,9 +584,9 @@
                                    fw
                                    (recur (+ k 1) (+ fw (* (nth -pio2-chunks k) (nth qs (+ i k)))))))))))
         fw (loop [i jz fw 0.0] (if (< i 0) fw (recur (- i 1) (+ fw (nth fq i)))))
-        y0 (if (== ih 0) fw (- 0 fw))
+        y0 (if (= ih 0) fw (- 0 fw))
         fw (loop [i 1 fw (- (nth fq 0) fw)] (if (> i jz) fw (recur (+ i 1) (+ fw (nth fq i)))))
-        y1 (if (== ih 0) fw (- 0 fw))]
+        y1 (if (= ih 0) fw (- 0 fw))]
     [(bit-and n 7) y0 y1]))
 
 (defn -rem-pio2
@@ -594,7 +612,7 @@
                 [-1 y0 (+ (- z y0) 2.02226624879595063154e-21)]))))
       (<= ix 0x413921fb)                                            ; |x| <= 2^19 * pi/2: medium
         (let [t (-fabs x)
-              n (long (+ (* t 6.36619772367581382433e-01) 0.5))
+              n (quot (+ (* t 6.36619772367581382433e-01) 0.5) 1)
               fn n
               r (- t (* fn 1.57079632673412561417e+00))
               w (* fn 6.07710050650619224932e-11)
@@ -629,7 +647,7 @@
               z (* (- z t0) 16777216.0)
               t1 (quot z 1)
               t2 (* (- z t1) 16777216.0)
-              nx (cond (not (== t2 0)) 3 (not (== t1 0)) 2 :else 1)
+              nx (cond (not= t2 0) 3 (not= t1 0) 2 :else 1)
               r (-krem-pio2 [t0 t1 t2] e0 nx)]
           (if (< hx 0) [(- 0 (nth r 0)) (- 0 (nth r 1)) (- 0 (nth r 2))] r)))))
 
@@ -641,9 +659,9 @@
           :else (let [r (-rem-pio2 x)
                       m (bit-and (nth r 0) 3)
                       y0 (nth r 1) y1 (nth r 2)]
-                  (cond (== m 0) (-ksin y0 y1 1)
-                        (== m 1) (-kcos y0 y1)
-                        (== m 2) (- 0 (-ksin y0 y1 1))
+                  (cond (= m 0) (-ksin y0 y1 1)
+                        (= m 1) (-kcos y0 y1)
+                        (= m 2) (- 0 (-ksin y0 y1 1))
                         :else (- 0 (-kcos y0 y1)))))))
 
 (defn -cos
@@ -654,9 +672,9 @@
           :else (let [r (-rem-pio2 x)
                       m (bit-and (nth r 0) 3)
                       y0 (nth r 1) y1 (nth r 2)]
-                  (cond (== m 0) (-kcos y0 y1)
-                        (== m 1) (- 0 (-ksin y0 y1 1))
-                        (== m 2) (- 0 (-kcos y0 y1))
+                  (cond (= m 0) (-kcos y0 y1)
+                        (= m 1) (- 0 (-ksin y0 y1 1))
+                        (= m 2) (- 0 (-kcos y0 y1))
                         :else (-ksin y0 y1 1))))))
 
 (defn -tan
@@ -683,7 +701,7 @@
         ix (bit-and hx 0x7fffffff)]
     (cond
       (>= ix 0x3ff00000)                                            ; |x| >= 1
-        (if (and (== ix 0x3ff00000) (== 0 (-lo x)))
+        (if (and (= ix 0x3ff00000) (= 0 (-lo x)))
           (+ (* x 1.57079632679489655800e+00) (* x 6.12323399573676603587e-17))
           ##NaN)
       (< ix 0x3fe00000)                                             ; |x| < 0.5
@@ -712,7 +730,7 @@
         ix (bit-and hx 0x7fffffff)]
     (cond
       (>= ix 0x3ff00000)
-        (if (and (== ix 0x3ff00000) (== 0 (-lo x)))
+        (if (and (= ix 0x3ff00000) (= 0 (-lo x)))
           (if (> hx 0) 0.0 (+ 3.141592653589793 (* 2.0 6.12323399573676603587e-17)))
           ##NaN)
       (< ix 0x3fe00000)
@@ -780,28 +798,28 @@
     ##NaN
     (let [wx (-words x) hx (nth wx 0) lx (nth wx 1) ix (bit-and hx 0x7fffffff)
           wy (-words y) hy (nth wy 0) ly (nth wy 1) iy (bit-and hy 0x7fffffff)]
-      (if (and (== hx 0x3ff00000) (== lx 0))                         ; x = 1.0
+      (if (and (= hx 0x3ff00000) (= lx 0))                         ; x = 1.0
         (-atan y)
         (let [m (+ (if (< hy 0) 1 0) (if (< hx 0) 2 0))]           ; 2*sign(x) + sign(y)
           (cond
-            (and (== iy 0) (== ly 0))                                 ; y = 0
-              (cond (< m 2) y (== m 2) 3.141592653589793 :else -3.141592653589793)
-            (and (== ix 0) (== lx 0))                                 ; x = 0
+            (and (= iy 0) (= ly 0))                                 ; y = 0
+              (cond (< m 2) y (= m 2) 3.141592653589793 :else -3.141592653589793)
+            (and (= ix 0) (= lx 0))                                 ; x = 0
               (if (< hy 0) -1.5707963267948966 1.5707963267948966)
-            (== ix 0x7ff00000)                                       ; x = INF
-              (if (== iy 0x7ff00000)
-                (cond (== m 0) 0.7853981633974483 (== m 1) -0.7853981633974483 (== m 2) 2.356194490192345
+            (= ix 0x7ff00000)                                       ; x = INF
+              (if (= iy 0x7ff00000)
+                (cond (= m 0) 0.7853981633974483 (= m 1) -0.7853981633974483 (= m 2) 2.356194490192345
                       :else -2.356194490192345)
-                (cond (== m 0) 0.0 (== m 1) -nz (== m 2) 3.141592653589793 :else -3.141592653589793))
-            (== iy 0x7ff00000) (if (< hy 0) -1.5707963267948966 1.5707963267948966)
+                (cond (= m 0) 0.0 (= m 1) -nz (= m 2) 3.141592653589793 :else -3.141592653589793))
+            (= iy 0x7ff00000) (if (< hy 0) -1.5707963267948966 1.5707963267948966)
             :else
               (let [k (bit-shift-right (- iy ix) 20)
                     z (cond (> k 60) (+ 1.5707963267948966 (* 0.5 1.2246467991473531772E-16))
                             (and (< hx 0) (< k -60)) 0.0
                             :else (-atan (-fabs (/ y x))))]
-                (cond (== m 0) z
-                      (== m 1) (-neg z)
-                      (== m 2) (- 3.141592653589793 (- z 1.2246467991473531772E-16))
+                (cond (= m 0) z
+                      (= m 1) (-neg z)
+                      (= m 2) (- 3.141592653589793 (- z 1.2246467991473531772E-16))
                       :else (- (- z 1.2246467991473531772E-16) 3.141592653589793)))))))))
 
 ;; ── fdlibm: exponential and logarithms (e_exp.c, e_log.c, e_log10.c, s_log1p.c, s_expm1.c) ──────────────────────
@@ -821,7 +839,7 @@
                   (let [hi (if neg (+ x 6.93147180369123816490e-01) (- x 6.93147180369123816490e-01))
                         lo (if neg -1.90821492927058770002e-10 1.90821492927058770002e-10)]
                     [(if neg -1 1) hi lo (- hi lo)])
-                  (let [k (long (+ (* 1.44269504088896338700e+00 x) (if neg -0.5 0.5)))
+                  (let [k (quot (+ (* 1.44269504088896338700e+00 x) (if neg -0.5 0.5)) 1)
                         hi (- x (* k 6.93147180369123816490e-01))
                         lo (* k 1.90821492927058770002e-10)]
                     [k hi lo (- hi lo)]))
@@ -831,7 +849,7 @@
             c (- x (* t (+ 1.66666666666666019037e-01
                            (* t (+ -2.77777777770155933842e-03
                                    (* t (+ 6.61375632143793436117e-05 (* t (+ -1.65339022054652515390e-06 (* t 4.13813679705723846039e-08))))))))))]
-        (if (== k 0)
+        (if (= k 0)
           (- 1.0 (- (/ (* x c) (- c 2.0)) x))
           (let [y (- 1.0 (- (- lo (/ (* x c) (- 2.0 c))) hi))]
             (if (>= k -1021)
@@ -842,20 +860,20 @@
   [x]
   (cond
     (NaN? x) x
-    (== x 0) ##-Inf
+    (= x 0) ##-Inf
     (< x 0) ##NaN
-    (== x ##Inf) x
+    (= x ##Inf) x
     :else
     (let [em (-bexp x)
-          hx (long (* (- (nth em 1) 1.0) 1048576.0))              ; the fraction's top 20 bits
+          hx (quot (* (- (nth em 1) 1.0) 1048576.0) 1)              ; the fraction's top 20 bits
           i (bit-and (+ hx 0x95f64) 0x100000)                       ; normalize x or x/2 into [sqrt(2)/2, sqrt(2))
-          k (if (== i 0) (nth em 0) (+ (nth em 0) 1))
-          f (- (if (== i 0) (nth em 1) (* 0.5 (nth em 1))) 1.0)]
+          k (if (= i 0) (nth em 0) (+ (nth em 0) 1))
+          f (- (if (= i 0) (nth em 1) (* 0.5 (nth em 1))) 1.0)]
       (if (< (bit-and 0x000fffff (+ 2 hx)) 3)                       ; |f| < 2^-20
-        (if (== f 0)
-          (if (== k 0) 0.0 (+ (* k 6.93147180369123816490e-01) (* k 1.90821492927058770002e-10)))
+        (if (= f 0)
+          (if (= k 0) 0.0 (+ (* k 6.93147180369123816490e-01) (* k 1.90821492927058770002e-10)))
           (let [r (* (* f f) (- 0.5 (* 0.33333333333333333 f)))]
-            (if (== k 0)
+            (if (= k 0)
               (- f r)
               (- (* k 6.93147180369123816490e-01) (- (- r (* k 1.90821492927058770002e-10)) f)))))
         (let [s (/ f (+ 2.0 f))
@@ -867,10 +885,10 @@
               r (+ t2 t1)]
           (if (> i 0)
             (let [hfsq (* (* 0.5 f) f)]
-              (if (== k 0)
+              (if (= k 0)
                 (- f (- hfsq (* s (+ hfsq r))))
                 (- (* k 6.93147180369123816490e-01) (- (- hfsq (+ (* s (+ hfsq r)) (* k 1.90821492927058770002e-10))) f))))
-            (if (== k 0)
+            (if (= k 0)
               (- f (* s (- f r)))
               (- (* k 6.93147180369123816490e-01) (- (- (* s (- f r)) (* k 1.90821492927058770002e-10)) f)))))))))
 
@@ -878,15 +896,15 @@
   [x]
   (cond
     (NaN? x) x
-    (== x 0) ##-Inf
+    (= x 0) ##-Inf
     (< x 0) ##NaN
-    (== x ##Inf) x
+    (= x ##Inf) x
     :else
     (let [em (-bexp x)
           k (nth em 0)
           i (if (< k 0) 1 0)
           y (+ k i)
-          z (+ (* y 3.69423907715893078616e-13) (* 4.34294481903251816668e-01 (-log (if (== i 1) (* 0.5 (nth em 1)) (nth em 1)))))]
+          z (+ (* y 3.69423907715893078616e-13) (* 4.34294481903251816668e-01 (-log (if (= i 1) (* 0.5 (nth em 1)) (nth em 1)))))]
       (+ z (* y 3.01029995663611771306e-01)))))
 
 (defn -log1p
@@ -894,7 +912,7 @@
   (let [hx (-hi x)
         ax (bit-and hx 0x7fffffff)]
     (cond
-      (and (< hx 0x3FDA827A) (>= ax 0x3ff00000)) (if (== x -1.0) ##-Inf ##NaN)    ; x <= -1
+      (and (< hx 0x3FDA827A) (>= ax 0x3ff00000)) (if (= x -1.0) ##-Inf ##NaN)    ; x <= -1
       (and (< hx 0x3FDA827A) (< ax 0x3e200000)) (if (< ax 0x3c900000) x (- x (* (* x x) 0.5)))
       (>= hx 0x7ff00000) x
       :else
@@ -906,17 +924,17 @@
                        em (-bexp u)
                        k (nth em 0)
                        c (if bigx 0.0 (/ (if (> k 0) (- 1.0 (- u x)) (- x (- u 1.0))) u))
-                       hu (long (* (- (nth em 1) 1.0) 1048576.0))]
+                       hu (quot (* (- (nth em 1) 1.0) 1048576.0) 1)]
                    (if (< hu 0x6a09e)
                      [k c (- (nth em 1) 1.0) hu]
                      [(+ k 1) c (- (* 0.5 (nth em 1)) 1.0) (bit-shift-right (- 0x00100000 hu) 2)])))
             k (nth st 0) c (nth st 1) f (nth st 2) hu (nth st 3)
             hfsq (* (* 0.5 f) f)]
-        (if (== hu 0)                                                ; |f| < 2^-20
-          (if (== f 0)
-            (if (== k 0) 0.0 (let [c (+ c (* k 1.90821492927058770002e-10))] (+ (* k 6.93147180369123816490e-01) c)))
+        (if (= hu 0)                                                ; |f| < 2^-20
+          (if (= f 0)
+            (if (= k 0) 0.0 (let [c (+ c (* k 1.90821492927058770002e-10))] (+ (* k 6.93147180369123816490e-01) c)))
             (let [r (* hfsq (- 1.0 (* 0.66666666666666666 f)))]
-              (if (== k 0)
+              (if (= k 0)
                 (- f r)
                 (- (* k 6.93147180369123816490e-01) (- (- r (+ (* k 1.90821492927058770002e-10) c)) f)))))
           (let [s (/ f (+ 2.0 f))
@@ -926,7 +944,7 @@
                                   (* z (+ 2.857142874366239149e-01
                                           (* z (+ 2.222219843214978396e-01
                                                   (* z (+ 1.818357216161805012e-01 (* z (+ 1.531383769920937332e-01 (* z 1.479819860511658591e-01)))))))))))))]
-            (if (== k 0)
+            (if (= k 0)
               (- f (- hfsq (* s (+ hfsq r))))
               (- (* k 6.93147180369123816490e-01) (- (- hfsq (+ (* s (+ hfsq r)) (+ (* k 1.90821492927058770002e-10) c))) f)))))))))
 
@@ -946,7 +964,7 @@
                            (if neg
                              [-1 (+ x 6.93147180369123816490e-01) -1.90821492927058770002e-10]
                              [1 (- x 6.93147180369123816490e-01) 1.90821492927058770002e-10])
-                           (let [k (long (+ (* 1.44269504088896338700e+00 x) (if neg -0.5 0.5)))]
+                           (let [k (quot (+ (* 1.44269504088896338700e+00 x) (if neg -0.5 0.5)) 1)]
                              [k (- x (* k 6.93147180369123816490e-01)) (* k 1.90821492927058770002e-10)]))
                       hi (nth kh 1) lo (nth kh 2)
                       xr (- hi lo)]
@@ -960,12 +978,12 @@
                                           (* hxs (+ -7.93650757867487942473e-05 (* hxs (+ 4.00821782732936239552e-06 (* hxs -2.01099218183624371326e-07))))))))))
             t (- 3.0 (* r1 hfx))
             e (* hxs (/ (- r1 t) (- 6.0 (* x t))))]
-        (if (== k 0)
+        (if (= k 0)
           (- x (- (* x e) hxs))
           (let [e (- (- (* x (- e c)) c) hxs)]
             (cond
-              (== k -1) (- (* 0.5 (- x e)) 0.5)
-              (== k 1) (if (< x -0.25) (* -2.0 (- e (+ x 0.5))) (+ 1.0 (* 2.0 (- x e))))
+              (= k -1) (- (* 0.5 (- x e)) 0.5)
+              (= k 1) (if (< x -0.25) (* -2.0 (- e (+ x 0.5))) (+ 1.0 (* 2.0 (- x e))))
               (or (<= k -2) (> k 56)) (- (-ldexp (- 1.0 (- e x)) k) 1.0)
               (< k 20) (-ldexp (- (- 1.0 (-pow2 (- 0 k))) (- e x)) k)
               :else (-ldexp (+ (- x (+ e (-pow2 (- 0 k)))) 1.0) k))))))))
@@ -986,7 +1004,7 @@
               (* h (- (* 2.0 t) (/ (* t t) (+ t 1.0))))
               (* h (+ t (/ t (+ t 1.0)))))))
       (< ix 0x40862E42) (* h (-exp (-fabs x)))
-      (or (< ix 0x408633CE) (and (== ix 0x408633CE) (<= (-lo x) 2411329661)))     ; 0x8fb9f87d
+      (or (< ix 0x408633CE) (and (= ix 0x408633CE) (<= (-lo x) 2411329661)))     ; 0x8fb9f87d
         (let [w (-exp (* 0.5 (-fabs x))) t (* h w)] (* t w))
       :else (* x 1.0e307))))
 
@@ -1000,7 +1018,7 @@
           (if (< ix 0x3c800000) w (+ 1.0 (/ (* t t) (+ w w)))))
       (< ix 0x40360000) (let [t (-exp (-fabs x))] (+ (* 0.5 t) (/ 0.5 t)))
       (< ix 0x40862E42) (* 0.5 (-exp (-fabs x)))
-      (or (< ix 0x408633CE) (and (== ix 0x408633CE) (<= (-lo x) 2411329661)))
+      (or (< ix 0x408633CE) (and (= ix 0x408633CE) (<= (-lo x) 2411329661)))
         (let [w (-exp (* 0.5 (-fabs x))) t (* 0.5 w)] (* t w))
       :else ##Inf)))
 
@@ -1010,7 +1028,7 @@
         ix (bit-and jx 0x7fffffff)]
     (cond
       (>= ix 0x7ff00000) (cond (NaN? x) x (>= jx 0) 1.0 :else -1.0)
-      (< ix 0x3c800000) (if (== x 0) x (* x (+ 1.0 x)))             ; |x| < 2^-55
+      (< ix 0x3c800000) (if (= x 0) x (* x (+ 1.0 x)))             ; |x| < 2^-55
       :else
         (let [z (cond (>= ix 0x40360000) 1.0                        ; |x| >= 22
                       (>= ix 0x3ff00000) (let [t (-expm1 (* 2.0 (-fabs x)))] (- 1.0 (/ 2.0 (+ t 2.0))))
@@ -1020,7 +1038,7 @@
 ;; ── fdlibm: cube root and hypotenuse (JDK 21's s_cbrt, e_hypot) ──────────────────────────────────────────────────
 (defn -cbrt
   [x]
-  (if (or (== x 0) (NaN? x) (== x ##Inf) (== x ##-Inf))
+  (if (or (= x 0) (NaN? x) (= x ##Inf) (= x ##-Inf))
     x
     (let [sign (if (< x 0) -1.0 1.0)
           x (-fabs x)
@@ -1044,7 +1062,7 @@
   [x y]
   (let [a (-fabs x) b (-fabs y)]
     (cond
-      (or (== a ##Inf) (== b ##Inf)) ##Inf
+      (or (= a ##Inf) (= b ##Inf)) ##Inf
       (or (NaN? a) (NaN? b)) ##NaN
       :else
       (let [sw (> b a)
@@ -1058,7 +1076,7 @@
                      [(* a0 2.409919865102884E-181) (* b0 2.409919865102884E-181) (- ha 0x25800000) (- hb 0x25800000) 600]
                      [a0 b0 ha hb 0])
                 b1 (nth s1 1)]
-            (if (and (< b1 3.054936363499605E-151) (< b1 2.2250738585072014E-308) (== b1 0))
+            (if (and (< b1 3.054936363499605E-151) (< b1 2.2250738585072014E-308) (= b1 0))
               (nth s1 0)
               (let [s2 (if (< b1 3.054936363499605E-151)            ; b < 2^-500
                          (if (< b1 2.2250738585072014E-308)          ; subnormal b: scale by 2^1022 (ha, hb unchanged)
@@ -1096,15 +1114,15 @@
   [xa]
   (let [em (-bexp xa)
         m (nth em 1)
-        j (long (* (- m 1.0) 1048576.0))
+        j (quot (* (- m 1.0) 1048576.0) 1)
         big (>= j 0xBB67A)
         k (if (and (> j 0x3988E) (not big)) 1 0)                    ; 0: |x| < sqrt(3/2), 1: < sqrt(3)
         n (if big (+ (nth em 0) 1) (nth em 0))
         ix (if big (- (bit-or j 0x3ff00000) 0x00100000) (bit-or j 0x3ff00000))
         xa (if big (* 0.5 m) m)
-        bp (if (== k 0) 1.0 1.5)
-        dph (if (== k 0) 0.0 5.84962487220764160156e-01)
-        dpl (if (== k 0) 0.0 1.35003920212974897128e-08)
+        bp (if (= k 0) 1.0 1.5)
+        dph (if (= k 0) 0.0 5.84962487220764160156e-01)
+        dpl (if (= k 0) 0.0 1.35003920212974897128e-08)
         u (- xa bp)
         v (/ 1.0 (+ xa bp))
         ss (* u v)
@@ -1178,12 +1196,12 @@
   (let [ya (-fabs y)
         xa (-fabs x)]
     (cond
-      (== y 0) 1.0
+      (= y 0) 1.0
       (or (NaN? x) (NaN? y)) ##NaN
-      (== y 2.0) (* x x)
-      (and (== y 0.5) (>= x -1.7976931348623157E308)) (-sqrt (+ x 0.0))
-      (== ya 1.0) (if (== y 1.0) x (-signed (/ 1.0 x) (< x 0)))         ; 1/-Inf is -0.0
-      (== ya ##Inf) (cond (== xa 1.0) ##NaN
+      (= y 2.0) (* x x)
+      (and (= y 0.5) (>= x -1.7976931348623157E308)) (-sqrt (+ x 0.0))
+      (= ya 1.0) (if (= y 1.0) x (-signed (/ 1.0 x) (< x 0)))         ; 1/-Inf is -0.0
+      (= ya ##Inf) (cond (= xa 1.0) ##NaN
                          (> xa 1.0) (if (>= y 0) y 0.0)
                          :else (if (< y 0) (- 0 y) 0.0))
       :else
@@ -1191,18 +1209,18 @@
             ix (bit-and hx 0x7fffffff)
             yint (cond (>= hx 0) 0
                        (>= ya 9007199254740992.0) 2                 ; |y| >= 2^53: even
-                       (and (>= ya 1.0) (== ya (quot ya 1))) (- 2 (mod ya 2))
+                       (and (>= ya 1.0) (= ya (quot ya 1))) (- 2 (mod ya 2))
                        :else 0)]
         (cond
-          (or (== xa 0) (== xa ##Inf) (== xa 1.0))
+          (or (= xa 0) (= xa ##Inf) (= xa 1.0))
             (let [z (if (< y 0) (/ 1.0 xa) xa)]
               (cond (>= hx 0) z
-                    (and (== ix 0x3ff00000) (== yint 0)) ##NaN        ; (-1)**non-int
-                    (== yint 1) (-neg z)
+                    (and (= ix 0x3ff00000) (= yint 0)) ##NaN        ; (-1)**non-int
+                    (= yint 1) (-neg z)
                     :else z))
-          (and (< hx 0) (== yint 0)) ##NaN                           ; (x < 0)**(non-int)
+          (and (< hx 0) (= yint 0)) ##NaN                           ; (x < 0)**(non-int)
           :else
-            (let [s (if (and (< hx 0) (== yint 1)) -1.0 1.0)]
+            (let [s (if (and (< hx 0) (= yint 1)) -1.0 1.0)]
               (cond
                 (and (> ya 2147485695.9999995) (< xa 0.9999995231628418)) (if (< y 0) (* s ##Inf) (if (< s 0) -nz 0.0))
                 (and (> ya 2147485695.9999995) (> xa 1.0000009536743162)) (if (> y 0) (* s ##Inf) (if (< s 0) -nz 0.0))
@@ -1210,7 +1228,8 @@
                         (-pow-exp2 y (nth tt 0) (nth tt 1) s)))))))))
 
 ;; ── the long arithmetic of the *Exact family ──────────────────────────────────────────────────────────────────────
-;; A ValueScript integer is an exact long (unit N: one number system); the family runs the JDK's own long code.
+;; A ValueScript integer is a long; past 2^53 it is the nearest double (packet A2), so each check runs on the exact
+;; value of the operation — its double s and the rounding error e, s + e exact — against [-2^63, 2^63 - 1].
 (defn -longs!
   "the integer arguments of a long-only overloaded method, else the reflector's IllegalArgumentException"
   ([m a] (if (integer? a) a (-nomatch! m 1)))
@@ -1218,7 +1237,26 @@
 
 (defn -long-overflow! [] (i/throw! "java.lang.ArithmeticException" "long overflow"))
 
-(def -long-min -9223372036854775808)
+(defn -in-long
+  "s (with the exact value s + e) when s + e is a long, else ArithmeticException \"long overflow\""
+  [s e]
+  (cond (or (> s 9.223372036854775807E18) (and (= s 9.223372036854775807E18) (>= e 0))) (-long-overflow!)
+        (or (< s -9.223372036854775808E18) (and (= s -9.223372036854775808E18) (< e 0))) (-long-overflow!)
+        :else s))
+
+(defn -two-sum
+  "[s e]: a + b = s + e exactly (Knuth)"
+  [a b]
+  (let [s (+ a b) bb (- s a)]
+    [s (+ (- a (- s bb)) (- b bb))]))
+
+(defn -two-product
+  "[p e]: a * b = p + e exactly (Dekker), a and b integers below 2^64"
+  [a b]
+  (let [p (* a b)
+        sa (-split a) sb (-split b)
+        ah (nth sa 0) al (nth sa 1) bh (nth sb 0) bl (nth sb 1)]
+    [p (+ (+ (+ (- (* ah bh) p) (* ah bl)) (* al bh)) (* al bl))]))
 
 ;; the *Exact family over exact longs (UP1 A2: program-runtime.wat's num-addx … rows, i64 with "long overflow"): a long
 ;; past 2^53 is exact now, which the two-sum over doubles could not see — (addExact Long/MAX_VALUE 1) read the doubles
@@ -1233,31 +1271,34 @@
 (defn toIntExact
   "StrictMath.toIntExact(long): ArithmeticException \"integer overflow\" outside the int range"
   [a]
-  (let [a (long (-d a))]
+  (let [a (quot (-d a) 1)]
     (if (or (> a 2147483647) (< a -2147483648)) (i/throw! "java.lang.ArithmeticException" "integer overflow") a)))
 
 (defn absExact
   [a]
   (-longs! "absExact" a)
-  (cond (= a -long-min)
+  (cond (<= a -9.223372036854775808E18)
           (i/throw! "java.lang.ArithmeticException" "Overflow to represent absolute value of Long.MIN_VALUE")
-        (< a 0) (- a)
+        (< a 0) (- 0 a)
         :else a))
 
-(defn multiplyFull [a b] (* (long (-d a)) (long (-d b))))
+(defn multiplyFull [a b] (* (quot (-d a) 1) (quot (-d b) 1)))
 
 (defn multiplyHigh
-  "StrictMath.multiplyHigh(long, long): the high 64 bits of the 128-bit product — the JDK's own code over 32-bit
-   halves, every product and sum wrapping as Java's longs do"
+  "StrictMath.multiplyHigh(long, long): the high 64 bits of the 128-bit product, floor(a*b / 2^64), exactly (the
+   product as p + e, Dekker's)"
   [a b]
-  (let [a (long (-d a)) b (long (-d b))
-        a1 (bit-shift-right a 32) a2 (bit-and a 4294967295)
-        b1 (bit-shift-right b 32) b2 (bit-and b 4294967295)
-        z2 (unchecked-multiply a2 b2)
-        t (unchecked-add (unchecked-multiply a1 b2) (unsigned-bit-shift-right z2 32))
-        z1 (unchecked-add (bit-and t 4294967295) (unchecked-multiply a2 b1))
-        z0 (bit-shift-right t 32)]
-    (unchecked-add (unchecked-add (unchecked-multiply a1 b1) z0) (bit-shift-right z1 32))))
+  (let [pe (-two-product (quot (-d a) 1) (quot (-d b) 1))
+        p (nth pe 0)
+        e (nth pe 1)]
+    ;; q = floor(p / 2^64) and r = p - q*2^64 (exact for |p| >= 2^64; below it q is -1 or 0 and only r's sign is
+    ;; read); the exact product p + e lies below q*2^64 only when r + e < 0. DEFECT if-i32: no branch here answers a
+    ;; bare small literal (`(if (< p 0) -1 0)` typed the whole if i32, and the sibling branch's long trapped
+    ;; `integer overflow` — measured on the A6d builder chain-1, 2026-10-04)
+    (let [hp (* p 5.421010862427522E-20)
+          q (-floor hp)
+          r (* (- hp q) 1.8446744073709552E19)]
+      (if (< r (- 0 e)) (- q 1) q))))
 
 (defn -div0! [] (i/throw! "java.lang.ArithmeticException" "/ by zero"))
 
@@ -1265,15 +1306,15 @@
   "StrictMath.floorDiv: the quotient rounded toward negative infinity; ArithmeticException \"/ by zero\""
   [x y]
   (-longs! "floorDiv" x y)
-  (cond (== y 0) (-div0!)
-        (and (== y -1) (= x -long-min)) x
+  (cond (= y 0) (-div0!)
+        (and (= y -1) (<= x -9.223372036854775808E18)) x
         :else (let [q (quot x y)] (if (and (not= (< x 0) (< y 0)) (not= (* q y) x)) (- q 1) q))))
 
 (defn floorMod
   "StrictMath.floorMod: x - floorDiv(x, y) * y, the sign of y"
   [x y]
   (-longs! "floorMod" x y)
-  (if (== y 0)
+  (if (= y 0)
     (-div0!)
     (let [r (rem x y)] (if (and (not= r 0) (not= (< r 0) (< y 0))) (+ r y) r))))
 
@@ -1281,69 +1322,69 @@
   "StrictMath.ceilDiv: the quotient rounded toward positive infinity"
   [x y]
   (-longs! "ceilDiv" x y)
-  (cond (== y 0) (-div0!)
-        (and (== y -1) (= x -long-min)) x
+  (cond (= y 0) (-div0!)
+        (and (= y -1) (<= x -9.223372036854775808E18)) x
         :else (let [q (quot x y)] (if (and (= (< x 0) (< y 0)) (not= (* q y) x)) (+ q 1) q))))
 
 (defn ceilMod
   "StrictMath.ceilMod: x - ceilDiv(x, y) * y, the opposite sign of y"
   [x y]
   (-longs! "ceilMod" x y)
-  (if (== y 0)
+  (if (= y 0)
     (-div0!)
     (let [r (rem x y)] (if (and (not= r 0) (= (< r 0) (< y 0))) (- r y) r))))
 
 (defn divideExact
   [x y]
   (-longs! "divideExact" x y)
-  (cond (== y 0) (-div0!)
-        (and (== y -1) (= x -long-min)) (-long-overflow!)
+  (cond (= y 0) (-div0!)
+        (and (= y -1) (<= x -9.223372036854775808E18)) (-long-overflow!)
         :else (quot x y)))
 
 (defn floorDivExact
   [x y]
-  (if (and (== y -1) (integer? x) (= x -long-min)) (-long-overflow!) (floorDiv x y)))
+  (if (and (= y -1) (integer? x) (<= x -9.223372036854775808E18)) (-long-overflow!) (floorDiv x y)))
 
 (defn ceilDivExact
   [x y]
-  (if (and (== y -1) (integer? x) (= x -long-min)) (-long-overflow!) (ceilDiv x y)))
+  (if (and (= y -1) (integer? x) (<= x -9.223372036854775808E18)) (-long-overflow!) (ceilDiv x y)))
 
 ;; ── the public surface: Clojure's overload rules, then the double the JDK answers ─────────────────────────────────
 (defn -num! [m n x] (if (number? x) x (-nomatch! m n)))
 
-(defn sin [a] (-dbl (-sin (-dd a))))
-(defn cos [a] (-dbl (-cos (-dd a))))
-(defn tan [a] (-dbl (-tan (-dd a))))
-(defn asin [a] (-dbl (-asin (-dd a))))
-(defn acos [a] (-dbl (-acos (-dd a))))
-(defn atan [a] (-dbl (-atan (-dd a))))
-(defn atan2 [y x] (-dbl (-atan2 (-dd y) (-dd x))))
-(defn exp [a] (-dbl (-exp (-dd a))))
-(defn log [a] (-dbl (-log (-dd a))))
-(defn log10 [a] (-dbl (-log10 (-dd a))))
-(defn log1p [a] (-dbl (-log1p (-dd a))))
-(defn expm1 [a] (-dbl (-expm1 (-dd a))))
-(defn sinh [a] (-dbl (-sinh (-dd a))))
-(defn cosh [a] (-dbl (-cosh (-dd a))))
-(defn tanh [a] (-dbl (-tanh (-dd a))))
-(defn sqrt [a] (-dbl (-sqrt (-dd a))))
-(defn cbrt [a] (-dbl (-cbrt (-dd a))))
-(defn hypot [x y] (-dbl (-hypot (-dd x) (-dd y))))
-(defn pow [a b] (-dbl (-pow (-dd a) (-dd b))))
-(defn IEEEremainder [f1 f2] (-dbl (-IEEEremainder (-dd f1) (-dd f2))))
-(defn floor [a] (-dbl (-floor (-dd a))))
-(defn ceil [a] (-dbl (-ceil (-dd a))))
-(defn rint [a] (-dbl (-rint (-dd a))))
+(defn sin [a] (-dbl (-sin (-d a))))
+(defn cos [a] (-dbl (-cos (-d a))))
+(defn tan [a] (-dbl (-tan (-d a))))
+(defn asin [a] (-dbl (-asin (-d a))))
+(defn acos [a] (-dbl (-acos (-d a))))
+(defn atan [a] (-dbl (-atan (-d a))))
+(defn atan2 [y x] (-dbl (-atan2 (-d y) (-d x))))
+(defn exp [a] (-dbl (-exp (-d a))))
+(defn log [a] (-dbl (-log (-d a))))
+(defn log10 [a] (-dbl (-log10 (-d a))))
+(defn log1p [a] (-dbl (-log1p (-d a))))
+(defn expm1 [a] (-dbl (-expm1 (-d a))))
+(defn sinh [a] (-dbl (-sinh (-d a))))
+(defn cosh [a] (-dbl (-cosh (-d a))))
+(defn tanh [a] (-dbl (-tanh (-d a))))
+(defn sqrt [a] (-dbl (-sqrt (-d a))))
+(defn cbrt [a] (-dbl (-cbrt (-d a))))
+(defn hypot [x y] (-dbl (-hypot (-d x) (-d y))))
+(defn pow [a b] (-dbl (-pow (-d a) (-d b))))
+(defn IEEEremainder [f1 f2] (-dbl (-IEEEremainder (-d f1) (-d f2))))
+(defn floor [a] (-dbl (-floor (-d a))))
+(defn ceil [a] (-dbl (-ceil (-d a))))
+(defn rint [a] (-dbl (-rint (-d a))))
 
 (defn toRadians
   "angdeg * DEGREES_TO_RADIANS, as the JDK"
   [angdeg]
-  (let [a (-dd angdeg)] (-dbl (-signed (* a 0.017453292519943295) (or (< a 0) (-negz? a))))))
+  (let [a (-d angdeg)] (-dbl (-signed (* a 0.017453292519943295) (or (< a 0) (-negz? a))))))
 
 (defn toDegrees
   "angrad * RADIANS_TO_DEGREES, as the JDK"
   [angrad]
-  (let [a (-dd angrad)] (-dbl (-signed (* a 57.29577951308232) (or (< a 0) (-negz? a))))))
+  (let [a (-d angrad)] (-dbl (-signed (* a 57.29577951308232) (or (< a 0) (-negz? a))))))
 
 (defn round [a] (-round (-num! "round" 1 a)))
 (defn signum [d] (-dbl (-signum (-num! "signum" 1 d))))
@@ -1359,7 +1400,7 @@
   "StrictMath.abs: a long's (Long/MIN_VALUE as itself, as the JDK) or a double's (-0.0 is 0.0)"
   [a]
   (cond (not (number? a)) (-nomatch! "abs" 1)
-        (= a -9223372036854775808) a                        ; Long/MIN_VALUE, an exact long (a double -2^63 is not =)
+        (= a -9.223372036854775808E18) a                   ; Long/MIN_VALUE (past 2^31 an integer is a float box)
         (float? a) (-dbl (if (NaN? a) a (-fabs a)))
         (< a 0) (- 0 a)
         :else a))
@@ -1388,7 +1429,7 @@
     (or (float? value) (float? lo) (float? hi))
       (cond (NaN? lo) (i/throw! "java.lang.IllegalArgumentException" "min is NaN")
             (NaN? hi) (i/throw! "java.lang.IllegalArgumentException" "max is NaN")
-            (or (> lo hi) (and (== lo 0) (== hi 0) (-negz? hi) (not (-negz? lo))))
+            (or (> lo hi) (and (= lo 0) (= hi 0) (-negz? hi) (not (-negz? lo))))
               (i/throw! "java.lang.IllegalArgumentException" (str lo " > " hi))
             :else (-dbl (-dmin hi (-dmax value lo))))
     (> lo hi) (i/throw! "java.lang.IllegalArgumentException" (str lo " > " hi))

@@ -6,8 +6,7 @@
    A map is mutable, as the JDK's is: {:vs-type \"<fqcn>\" :state <atom>} — every alias sees each put. The state is
    {:m {k v} :ks [k …]} (insertion order: HashMap, LinkedHashMap, ConcurrentHashMap) or {:sorted true :cmp <comparator
    or nil> :es [[k v] …]} (key order: TreeMap — the comparator decides key identity, as compare = 0 does in the
-   JDK). Keys are ValueScript values, equal by = (Clojure's, since unit N: 1 and
-   1.0 are two keys, as a Long and a Double are in the JDK).
+   JDK). Keys are ValueScript values, equal by = (VS's =: 1 and 1.0 are one key until A2).
 
    keySet / values / entrySet answer SNAPSHOT vectors in iteration order (entries are map entries — vs.core/rt-map-entry,
    the [k v] vector key / val / destructuring read) — not live views: a removal through one does not reach the map.

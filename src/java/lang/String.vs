@@ -47,7 +47,7 @@
 (defn ascii?
   "is every char of s ASCII (its UTF-8 byte count is its unit count)"
   [s us]
-  (= (vs.core/byte-count s) (count us)))
+  (= (count s) (count us)))
 
 ;; ── arguments and exceptions ─────────────────────────────────────────────────────────────────────────
 (defn npe! [msg] (i/throw! "java.lang.NullPointerException" msg))
@@ -142,7 +142,7 @@
   ([s b e]
    (let [us (units s) n (count us)]
      (cond (or (< b 0) (> b e) (> e n)) (sioobe! (str "begin " b ", end " e ", length " n))
-           (ascii? s us) (vs.core/byte-subs s b e)
+           (ascii? s us) (subs s b e)
            :else (from-units (subvec us b e))))))
 
 (defn code-point-at
@@ -180,7 +180,7 @@
         a (if at-start (loop [a 0] (if (and (< a n) (drop? (nth us a))) (recur (+ a 1)) a)) 0)
         b (if at-end (loop [b n] (if (and (> b a) (drop? (nth us (- b 1)))) (recur (- b 1)) b)) n)]
     (cond (and (= a 0) (= b n)) s
-          (ascii? s us) (vs.core/byte-subs s a b)
+          (ascii? s us) (subs s a b)
           :else (from-units (subvec us a b)))))
 
 (defn control-or-space? [u] (<= u 32))

@@ -6,9 +6,9 @@
    This file also holds what the boxed-number classes share, as the JDK's own package-private helpers do:
      · Character.digit's value of a digit (java.lang.Character's: every Nd block, the Latin letters);
      · the exact integer grammar of Long.parseLong / Integer.parseInt over any radix. The range test runs on
-       a two-limb accumulator (hi * 2^32 + lo, each step well inside a long), and the value is that long
-       exactly (unit N: until then a ValueScript number was a double here and the value past 2^53 the nearest
-       double);
+       an exact two-limb accumulator (hi * 2^32 + lo, both limbs well inside 2^53), so it is exact past 2^53
+       where a ValueScript number is a double; the value is then hi * 2^32 + lo, one rounding — the nearest
+       double, as the reader reads an integer literal past 2^53 (exact once longs are 64-bit: packet A2);
      · the radix renderer of a two-limb integer (Long.toString / toHexString / Integer.toBinaryString …);
      · the narrowing conversions ((int) (short) (byte) of a long, (long) (int) of a double).
    The JDK's NumberFormatException messages are part of the surface: rows assert them." {:vs/lang true}
@@ -66,21 +66,23 @@
     (if (and (< q 0) (not= t q)) (- t 1) t)))
 
 (defn split64
-  "the integer n as limbs [hi lo]: n = hi * 2^32 + lo with hi signed and lo in [0, 2^32) — a long's own bits, by
-   64-bit shift and mask; a double is first the long (long) casts it to (unit N: until then a number was read as a
-   double here and an integral double split exactly by division; a long past i32 by its literal bits — UP1 A2's
-   MEASURED (Double/longBitsToDouble 4833211453663358545), 1.338163280546816E15 against the JDK's
-   1.3381632805467082E15, is what the bits path fixed)"
+  "the integer n as limbs [hi lo]: n = hi * 2^32 + lo with lo in [0, 2^32) — exact for every integral double
+   (the division by 2^32 is exact, and n - hi * 2^32 is a difference within a factor of two), and for a long past
+   i32 its exact bits (UP1 A2: a long past 2^53 is exact, its double is not — MEASURED before, on chain s3:
+   (Double/longBitsToDouble 4833211453663358545) answered 1.338163280546816E15, the JDK 1.3381632805467082E15)"
   [n]
-  (let [n (if (double? n) (long n) n)]
-    [(bit-shift-right n 32) (bit-and n 4294967295)]))
+  (if (= 2 (vs.core/rt-litkind n))
+    (let [lo (vs.core/rt-litbits-lo n)]
+      [(vs.core/rt-litbits-hi n) (if (< lo 0) (+ lo two32) lo)])
+    (let [hi (floor-num (/ n two32))]
+      [hi (- n (* hi two32))])))
 
 (defn join64
-  "the long whose limbs are hi and lo: hi * 2^32 + lo, its bits exactly (unit N: until then a double while exact,
-   below 2^53 in magnitude, and the long of those bits past that — UP1 A2: Double/doubleToLongBits of 0.1 lost its
-   low bits)"
+  "the integer hi * 2^32 + lo: a double while it is exact (below 2^53 in magnitude), past that the long of those
+   bits exactly (UP1 A2: the double nearest it was no long — Double/doubleToLongBits of 0.1 lost its low bits)"
   [hi lo]
-  (bit-or (bit-shift-left hi 32) (bit-and lo 4294967295)))
+  (let [v (+ (* hi two32) lo)]
+    (if (and (< -9007199254740992 v) (< v 9007199254740992)) v (vs.core/rt-lng-bits hi lo))))
 
 (defn neg-limbs
   "the limbs of -(hi * 2^32 + lo)"
@@ -198,8 +200,11 @@
 (defn wrap-bits
   "the integer n narrowed to its low `bits` bits, sign-extended — Java's (int) / (short) / (byte) of a long"
   [n bits]
-  (let [n (if (double? n) (long n) n)]
-    (cond (= bits 32) (unchecked-int n) (= bits 16) (unchecked-short n) :else (unchecked-byte n))))
+  (let [m (cond (= bits 32) two32 (= bits 16) 65536 :else 256)
+        h (/ m 2)
+        [_ lo] (split64 n)
+        r (- lo (* (floor-num (/ lo m)) m))]
+    (if (>= r h) (- r m) r)))
 
 (defn nan?*
   "is x NaN"
@@ -207,13 +212,12 @@
   (and (number? x) (NaN? x)))
 
 (defn d2i
-  "Java's (long) / (int) of a double: NaN is 0, the value truncated toward zero, saturating at [lo, hi] — a long
-   (unit N: (quot d 1) of a double is a double, 3.0, where the JDK's cast answers 3)"
+  "Java's (long) / (int) of a double: NaN is 0, the value truncated toward zero, saturating at [lo, hi]"
   [d lo hi]
   (cond (nan?* d) 0
         (<= d lo) lo
         (>= d hi) hi
-        :else (long d)))
+        :else (quot d 1)))
 
 (defn number-arg!
   "x when it is a number, else the JVM's ClassCastException"

@@ -12,7 +12,7 @@
   (let [r (f a b)]
     (cond (true? r) -1
           (or (false? r) (nil? r)) (if (f b a) 1 0)
-          :else (unchecked-int r))))                                ; Number.intValue (a long wraps, a double truncates)
+          :else (bit-or r 0))))
 
 (def fn-methods
   {"invoke"  (fn ([this] (this)) ([this a] (this a)) ([this a b] (this a b)) ([this a b c] (this a b c))

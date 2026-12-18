@@ -569,9 +569,9 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (string? x) (reduce (fn [h cp]
                           (if (> cp 65535)
                             (let [v (- cp 65536)
-                                  h (unchecked-int (+ (* 31 h) (+ 55296 (quot v 1024))))]
-                              (unchecked-int (+ (* 31 h) (+ 56320 (rem v 1024)))))
-                            (unchecked-int (+ (* 31 h) cp))))
+                                  h (bit-or (+ (* 31 h) (+ 55296 (quot v 1024))) 0)]
+                              (bit-or (+ (* 31 h) (+ 56320 (rem v 1024))) 0))
+                            (bit-or (+ (* 31 h) cp) 0)))
                         0
                         (map int x))
     (and (integer? x) (< -2147483649 x 2147483648)) (if (neg? x) (- -1 x) x)

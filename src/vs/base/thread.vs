@@ -56,7 +56,8 @@
   "vs.base.thread — the mesh: the thread substrate core, the kernel (kernel/wasm/mesh.vs binds these names) and eve's
    VS adapters (eve.thread-host, eve.process, eve.host) are built on. Not a program's API: a program names vs.thread
    (eve.thread over this, and every name this namespace offers) — John's layering, 2026-11-26 (INSPECT-SIMULATOR-PLAN
-   U1, row A1). Was vs.thread." {:vs/lang true})
+   U1, row A1). Was vs.thread."
+  {:vs/lang true})
 
 ;; THR-08 `pmapSync`, terminal form. Contract mirrored from
 ;; src/vs/thread.js pmapSync's serial leg (thread.js:1444-1446) and the

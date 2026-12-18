@@ -29,7 +29,7 @@
   "the code point of a char or an int (a one-character string reads as its char)"
   [c]
   (cond (char? c) (int c)
-        (string? c) (vs.core/rt-char-code c)
+        (string? c) (int c)
         (number? c) c
         (nil? c) (i/throw! "java.lang.NullPointerException" nil)
         :else (i/throw! "java.lang.ClassCastException"

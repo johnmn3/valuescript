@@ -12,9 +12,9 @@
   (reduce (fn [h cp]
             (if (> cp 65535)
               (let [v (- cp 65536)
-                    h (int (+ (* 31 h) (+ 55296 (quot v 1024))))]
-                (int (+ (* 31 h) (+ 56320 (rem v 1024)))))
-              (int (+ (* 31 h) cp))))
+                    h (bit-or (+ (* 31 h) (+ 55296 (quot v 1024))) 0)]
+                (bit-or (+ (* 31 h) (+ 56320 (rem v 1024))) 0))
+              (bit-or (+ (* 31 h) cp) 0)))
           0
           (map int s)))
 

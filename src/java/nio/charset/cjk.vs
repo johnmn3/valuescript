@@ -26,18 +26,18 @@
 (defn sjis-encode [s]
   (apply bytes
          (map (fn [c]
-                (cond (< c 128) (vs.core/byte c)
-                      (and (>= c 65377) (<= c 65439)) (vs.core/byte (+ 161 (- c 65377)))
+                (cond (< c 128) (byte c)
+                      (and (>= c 65377) (<= c 65439)) (byte (+ 161 (- c 65377)))
                       :else (let [j (cp->jis c)]
                               (if (nil? j)
-                                (vs.core/byte 63)
+                                (byte 63)
                                 (let [j1 (first j) j2 (second j)]
-                                  (bytes (vs.core/byte (+ (bit-shift-right (inc j1) 1) (if (<= j1 94) 112 176)))
-                                         (vs.core/byte (+ j2 (if (odd? j1) (if (>= j2 96) 32 31) 126)))))))))
+                                  (bytes (byte (+ (bit-shift-right (inc j1) 1) (if (<= j1 94) 112 176)))
+                                         (byte (+ j2 (if (odd? j1) (if (>= j2 96) 32 31) 126)))))))))
               (code-points s))))
 
 (defn sjis-decode [bs eof?]
-  (let [n (vs.core/byte-count bs)]
+  (let [n (count bs)]
     (loop [k 0 out []]
       (if (>= k n)
         [(from-code-points out) n]
@@ -61,16 +61,14 @@
 (defn eucjp-encode [s]
   (apply bytes
          (map (fn [c]
-                (cond (< c 128) (vs.core/byte c)
-                      (and (>= c 65377) (<= c 65439)) (bytes (vs.core/byte 142) (vs.core/byte (+ 161 (- c 65377))))
+                (cond (< c 128) (byte c)
+                      (and (>= c 65377) (<= c 65439)) (bytes (byte 142) (byte (+ 161 (- c 65377))))
                       :else (let [j (cp->jis c)]
-                              (if (nil? j)
-                                (vs.core/byte 63)
-                                (bytes (vs.core/byte (+ 128 (first j))) (vs.core/byte (+ 128 (second j))))))))
+                              (if (nil? j) (byte 63) (bytes (byte (+ 128 (first j))) (byte (+ 128 (second j))))))))
               (code-points s))))
 
 (defn eucjp-decode [bs eof?]
-  (let [n (vs.core/byte-count bs)]
+  (let [n (count bs)]
     (loop [k 0 out []]
       (if (>= k n)
         [(from-code-points out) n]
@@ -90,23 +88,20 @@
                         (recur (+ k 3) (conj out 65533)))
             :else (recur (inc k) (conj out 65533))))))))
 
-(def -esc-ascii "ESC ( B, the switch to ASCII" (bytes (vs.core/byte 27) (vs.core/byte 40) (vs.core/byte 66)))
-(def -esc-jis "ESC $ B, the switch to JIS X 0208" (bytes (vs.core/byte 27) (vs.core/byte 36) (vs.core/byte 66)))
-
 (defn iso2022jp-encode [s]
   (loop [cs (code-points s) jis? false out []]
     (if (empty? cs)
-      (apply bytes (if jis? (conj out -esc-ascii) out))
+      (apply bytes (if jis? (conj out (bytes (byte 27) (byte 40) (byte 66))) out))
       (let [c (first cs) j (if (< c 128) nil (cp->jis c))]
         (cond
-          (< c 128) (recur (rest cs) false (conj (if jis? (conj out -esc-ascii) out) (vs.core/byte c)))
-          (nil? j) (recur (rest cs) false (conj (if jis? (conj out -esc-ascii) out) (vs.core/byte 63)))
+          (< c 128) (recur (rest cs) false (conj (if jis? (conj out (bytes (byte 27) (byte 40) (byte 66))) out) (byte c)))
+          (nil? j) (recur (rest cs) false (conj (if jis? (conj out (bytes (byte 27) (byte 40) (byte 66))) out) (byte 63)))
           :else (recur (rest cs) true
-                       (conj (if jis? out (conj out -esc-jis))
-                             (bytes (vs.core/byte (first j)) (vs.core/byte (second j))))))))))
+                       (conj (if jis? out (conj out (bytes (byte 27) (byte 36) (byte 66))))
+                             (bytes (byte (first j)) (byte (second j))))))))))
 
 (defn iso2022jp-decode [bs eof?]
-  (let [n (vs.core/byte-count bs)]
+  (let [n (count bs)]
     (loop [k 0 jis? false out []]
       (if (>= k n)
         [(from-code-points out) n]

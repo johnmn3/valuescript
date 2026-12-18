@@ -7,13 +7,13 @@
                    \"For input string: …\" / \"empty String\" otherwise
      toString      Double.toString: the shortest digits that round-trip (the runtime's printer finds them), laid
                    out as the JDK lays them out — 1.0, 1.0E10, 1.0E-5, 4.9E-324
-     bits          doubleToLongBits / longBitsToDouble on the IEEE-754 fields, every step exact, the bits a long
-                   (unit N: until then the long past 2^53 was its nearest double, as an integer literal read)" {:vs/lang true}
+     bits          doubleToLongBits / longBitsToDouble on the IEEE-754 fields, every step exact; the long is the
+                   nearest double past 2^53 until longs are 64-bit (packet A2), as an integer literal reads" {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Number :as n]))
 
-;; the constants are java.lang.Doubles (UP1 A2: DOUBLE boxes, program-runtime.wat $mk_dbl — until unit N a java.*
-;; namespace compiled a float literal as the JS number it read)
+;; the constants are java.lang.Doubles (UP1 A2: DOUBLE boxes, program-runtime.wat $mk_dbl — a java.* namespace
+;; compiles a float literal as the JS number it reads)
 (def POSITIVE_INFINITY (vs.core/rt-dbl ##Inf))
 (def NEGATIVE_INFINITY (vs.core/rt-dbl ##-Inf))
 ;; Double/NaN: the reader reads a bare `NaN` as the NUMBER (reader.vs: cljs's global), so `(def NaN …)` is `(def ##NaN …)` — the analyzer refuses it
@@ -41,9 +41,9 @@
 (defn isFinite [d] (not (or (NaN? d) (= d ##Inf) (= d ##-Inf))))
 
 (defn neg-zero?
-  "is d the double -0.0 (== and a double 1.0: Clojure's (= -0.0 0) is false, and (/ 1 0) of a long throws)"
+  "is d the double -0.0"
   [d]
-  (and (double? d) (== d 0) (= (/ 1.0 d) ##-Inf)))
+  (and (= d 0) (= (/ 1 d) ##-Inf)))
 
 ;; ── exact binary scaling and the IEEE-754 fields ────────────────────────────────────────────────────
 (defn scale2
@@ -77,15 +77,13 @@
     [2146959360 0]
     (let [neg  (or (< d 0) (neg-zero? d))
           a    (if (< d 0) (- 0 d) d)
-          ;; the mantissa as a long (an integral double below 2^52, so exact): the limbs are longs, as join64's shift
-          ;; reads them (unit N)
-          [be mant] (cond (== a 0) [0 0]
+          [be mant] (cond (= a 0) [0 0]
                           (= a ##Inf) [2047 0]
                           :else (let [e (binary-exponent a)]
                                   (if (>= e -1022)
-                                    [(+ e 1023) (long (* (- (scale2 a (- 0 e)) 1) 4503599627370496))]
-                                    [0 (long (scale2 a 1074))])))
-          mh   (quot mant n/two32)
+                                    [(+ e 1023) (* (- (scale2 a (- 0 e)) 1) 4503599627370496)]
+                                    [0 (scale2 a 1074)])))
+          mh   (n/floor-num (/ mant n/two32))
           ml   (- mant (* mh n/two32))
           hi   (+ (* be 1048576) mh)]
       [(if neg (- hi n/two31) hi) ml])))
@@ -106,14 +104,14 @@
   (let [[hi lo] (n/split64 (n/number-arg! n))
         neg  (< hi 0)
         hu   (if neg (+ hi n/two31) hi)
-        be   (quot hu 1048576)
+        be   (n/floor-num (/ hu 1048576))
         mh   (- hu (* be 1048576))
         mant (+ (* mh n/two32) lo)
         mag  (cond (= be 2047) (if (= mant 0) ##Inf ##NaN)
                    (= be 0) (scale2 (scale2 mant -52) -1022)
                    :else (scale2 (+ 1 (scale2 mant -52)) (- be 1023)))]
     (cond (NaN? mag) mag
-          (and neg (== mag 0)) -0.0
+          (and neg (= mag 0)) -0.0
           neg (n/->double (- 0 mag))
           :else (n/->double mag))))
 
@@ -142,7 +140,7 @@
   [a]
   (let [v (* (scale2 a 1074) 4.9406564584124654)            ;; |d| in units of 1e-324
         [v e] (loop [v v e -324] (if (>= v 10) (recur (/ v 10) (+ e 1)) [v e]))
-        r (long (quot (+ (* v 10) 0.5) 1))]   ;; a long: (str 49.0) is "49.0", whose trailing-zero trim read "4"
+        r (quot (+ (* v 10) 0.5) 1)]
     (if (>= r 100)
       ["1" (+ e 1)]
       [(let [t (str r)] (if (clojure.string/ends-with? t "0") (subs t 0 1) t)) e])))
@@ -170,7 +168,7 @@
     (cond (NaN? d) "NaN"
           (= d ##Inf) "Infinity"
           (= d ##-Inf) "-Infinity"
-          (== d 0) (if (neg-zero? d) "-0.0" "0.0")
+          (= d 0) (if (neg-zero? d) "-0.0" "0.0")
           :else (let [neg (< d 0)
                       a (if neg (- 0 d) d)
                       [digs e] (shortest-digits a)
@@ -186,22 +184,21 @@
 ;; is "2.67" (the stored value is below 2.675) as JS answers, never the shortest-digits "2.68".
 
 (defn- limbs-of
-  "the 16-bit limbs (little-endian) of the integer-valued double m, 0 <= m < 2^53, as longs (unit N: a limb is
-   printed by str, and (str 123.0) is \"123.0\")"
+  "the 16-bit limbs (little-endian) of the integer-valued double m, 0 <= m < 2^53"
   [m]
-  (loop [m (long m) acc []]
+  (loop [m m acc []]
     (if (= m 0)
       (if (empty? acc) [0] acc)
-      (let [q (quot m 65536)]
+      (let [q (n/floor-num (/ m 65536))]
         (recur q (conj acc (- m (* q 65536))))))))
 
 (defn- limbs-mul-small
-  "limbs times a small positive integer k (< 2^21; every step exact in a long)"
+  "limbs times a small positive integer k (< 2^21; every step exact in a double)"
   [limbs k]
   (loop [i 0 carry 0 acc []]
     (if (< i (count limbs))
       (let [t (+ (* (nth limbs i) k) carry)
-            q (quot t 65536)]
+            q (n/floor-num (/ t 65536))]
         (recur (+ i 1) q (conj acc (- t (* q 65536)))))
       (if (> carry 0) (conj acc carry) acc))))
 
@@ -213,24 +210,27 @@
         pad (into (vec (repeat wl 0)) limbs)]
     (if (= b 0)
       pad
-      (let [mul (bit-shift-left 1 b)]
+      (let [mul (scale2 1.0 b)]
         (loop [i 0 carry 0 acc []]
           (if (< i (count pad))
             (let [t (+ (* (nth pad i) mul) carry)
-                  q (quot t 65536)]
+                  q (n/floor-num (/ t 65536))]
               (recur (+ i 1) q (conj acc (- t (* q 65536)))))
             (if (> carry 0) (conj acc carry) acc)))))))
 
 (defn- limbs-divmod-1e9
-  "limbs (little-endian) divided by 10^9: [quotient-limbs remainder], an exact quot and rem over longs (the
-   dividend per step is below 2^46; until unit N an f64 quotient, corrected once)"
+  "limbs (little-endian) divided by 10^9: [quotient-limbs remainder]; the f64 quotient is corrected once,
+   which suffices at these magnitudes (the dividend per step is below 2^46)"
   [limbs]
   (loop [i (- (count limbs) 1) r 0 q (vec limbs)]
     (if (< i 0)
       [q r]
       (let [cur (+ (* r 65536) (nth limbs i))
-            d   (quot cur 1000000000)
-            rr  (rem cur 1000000000)]
+            d   (n/floor-num (/ cur 1000000000))
+            rr  (- cur (* d 1000000000))
+            [d rr] (cond (>= rr 1000000000) [(+ d 1) (- rr 1000000000)]
+                         (< rr 0) [(- d 1) (+ rr 1000000000)]
+                         :else [d rr])]
         (recur (- i 1) rr (assoc q i d))))))
 
 (defn- limbs-trim [l] (if (and (> (count l) 1) (= (peek l) 0)) (recur (pop l)) l))
@@ -256,7 +256,7 @@
   "[digits s] of a finite a > 0 with a = (digits read as an integer) * 10^-s: the EXACT expansion.
    a = m * 2^(e-52) with m its integer mantissa; past the point the 2^-s is m * 5^s over 10^s"
   [a]
-  (if (== a 0)
+  (if (= a 0)
     ["0" 0]
     (let [e  (binary-exponent a)
           m  (scale2 a (- 52 e))
@@ -354,7 +354,7 @@
          (cond (NaN? x) "NaN"
                (= x ##Inf) "Infinity"
                (= x ##-Inf) "-Infinity"
-               (== x 0) "0e+0"
+               (= x 0) "0e+0"
                :else (let [neg (< x 0)
                            a   (if neg (- 0 x) x)
                            [sd e] (shortest-digits a)]
@@ -385,7 +385,7 @@
          (cond (NaN? x) "NaN"
                (= x ##Inf) "Infinity"
                (= x ##-Inf) "-Infinity"
-               (== x 0) "0"
+               (= x 0) "0"
                :else (js-number-str x))))
   ([x p]
    (let [x (n/number-arg! x)
@@ -433,11 +433,11 @@
       nil
       (let [[v k nd]  (loop [k (+ k0 2) v 0 nd 0]
                         (let [dg (n/digit-value (at k) 16)]
-                          (if (and (>= dg 0) (< (at k) 128)) (recur (+ k 1) (+ (* v 16.0) dg) (+ nd 1)) [v k nd])))
+                          (if (and (>= dg 0) (< (at k) 128)) (recur (+ k 1) (+ (* v 16) dg) (+ nd 1)) [v k nd])))
             [v k nf]  (if (= (at k) 46)
                         (loop [k (+ k 1) v v nf 0]
                           (let [dg (n/digit-value (at k) 16)]
-                            (if (and (>= dg 0) (< (at k) 128)) (recur (+ k 1) (+ (* v 16.0) dg) (+ nf 1)) [v k nf])))
+                            (if (and (>= dg 0) (< (at k) 128)) (recur (+ k 1) (+ (* v 16) dg) (+ nf 1)) [v k nf])))
                         [v k 0])]
         (if (or (= (+ nd nf) 0) (not (or (= (at k) 112) (= (at k) 80))))
           nil
@@ -452,9 +452,9 @@
             (if (or (= ne 0) (not= k n))
               nil
               (let [p   (- (if eng (- 0 ex) ex) (* 4 nf))
-                    mag (if (== v 0) 0 (if (> p 2000) ##Inf (if (< p -2200) 0 (scale2 v p))))
+                    mag (if (= v 0) 0 (if (> p 2000) ##Inf (if (< p -2200) 0 (scale2 v p))))
                     mag (n/->double mag)]
-                (if neg (if (== mag 0) -0.0 (n/->double (- 0 mag))) mag)))))))))
+                (if neg (if (= mag 0) -0.0 (n/->double (- 0 mag))) mag)))))))))
 
 (defn parseDouble
   "Double.parseDouble(s): the JDK's floating-point grammar (whitespace trimmed, NaN, Infinity, an f / d
@@ -489,9 +489,9 @@
 (defn hashCode
   "Double.hashCode(d): (int) (bits ^ (bits >>> 32)) of doubleToLongBits"
   [d]
-  (let [[hi lo] (double-limbs (n/number-arg! d))] (unchecked-int (bit-xor hi lo))))
+  (let [[hi lo] (double-limbs (n/number-arg! d))] (bit-xor hi lo)))
 
-(defn sum [a b] (+ (double a) (double b)))
+(defn sum [a b] (n/->double (+ a b)))
 (defn max [a b] (cond (NaN? a) a (NaN? b) b (> a b) a (< a b) b (neg-zero? a) b :else a))
 (defn min [a b] (cond (NaN? a) a (NaN? b) b (< a b) a (> a b) b (neg-zero? a) a :else b))
 

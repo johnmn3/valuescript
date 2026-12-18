@@ -21,14 +21,13 @@
 (defn booleanCast [x] (if (boolean? x) x (some? x)))
 
 (defn intCast
-  "RT.intCast: a char its code; a number truncated, IllegalArgumentException \"Value out of range for int: x\" past an
-   int; anything else ClassCastException (unit N: a one-character string is no char, as on the JVM — the marked
-   (int \"x\") answered its code)"
+  "RT.intCast: IllegalArgumentException \"Value out of range for int: x\" past an int"
   [x]
-  (cond (char? x) (int x)
-        (not (number? x)) (i/throw! "java.lang.ClassCastException"
-                                    (str "class " (i/class-name-of x) " cannot be cast to class java.lang.Number"))
+  (cond (not (number? x)) (if (string? x)
+                            (int x)
+                            (i/throw! "java.lang.ClassCastException"
+                                      (str "class " (i/class-name-of x) " cannot be cast to class java.lang.Number")))
         (or (< x -2147483648) (> x 2147483647)) (i/throw! "java.lang.IllegalArgumentException" (str "Value out of range for int: " x))
-        :else (long x)))
+        :else (quot x 1)))
 
 (i/register-class! "clojure.lang.RT" {:super "java.lang.Object" :interfaces []})
