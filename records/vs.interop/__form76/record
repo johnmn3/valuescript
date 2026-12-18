@@ -1,10 +1,11 @@
 vs-record 1
 name vs.interop/__form76
 source src/vs/interop.vs
-span sha256:804f7a48c22fa5b0fa4aff2a96d6318b3fe7c8202fa23a90018d6023cb1221e5 339
-module meta meta.wasm sha256:d6455a2d9960d2ecd71244bcac6a37c3a77839235d0d40f9697e8e2fb57a9e11 479 kind=0
-leaf meta 0 "vs.interop/java-hash"
+span sha256:c434ba568da73d1d88049bb830e0869b4f3ba1ee1a91f82962042a83737a4311 144
+module meta meta.wasm sha256:7dd077aead03cb47f0750d6dad1603de79ac5400252edbd506e381cd142c0e5b 508 kind=0
+leaf meta 0 "vs.interop/java-str"
 leaf meta 1 "make-fn-value"
-leaf meta 2 "vs.core/rt-var-set!"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

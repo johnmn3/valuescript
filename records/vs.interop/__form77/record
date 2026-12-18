@@ -1,9 +1,9 @@
 vs-record 1
 name vs.interop/__form77
 source src/vs/interop.vs
-span sha256:a2594ffcce2d0a427e513611c6c0ea808b0bd36a13e2be182b424ed5de04cbb0 1131
-module meta meta.wasm sha256:7d595bcb598a3a4c536804942c36916c8376895a98b5eb8bb88c688e1b09c093 478 kind=0
-leaf meta 0 "vs.interop/line-seq"
+span sha256:804f7a48c22fa5b0fa4aff2a96d6318b3fe7c8202fa23a90018d6023cb1221e5 339
+module meta meta.wasm sha256:d6455a2d9960d2ecd71244bcac6a37c3a77839235d0d40f9697e8e2fb57a9e11 479 kind=0
+leaf meta 0 "vs.interop/java-hash"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

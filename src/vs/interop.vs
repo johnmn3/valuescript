@@ -817,6 +817,13 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; " vs-jinvoke3" answers a fn of the third arg, the kernel's hooks taking at most three
 (vs.core/rt-var-set! " vs-jinvoke0" (fn [f] (-jinvoke f [])))
 (vs.core/rt-var-set! " vs-jinvoke3" (fn [f a b] (fn [c] (-jinvoke f [a b c]))))
+;; the kernel's call of one on four or more args (program-runtime calln: a direct call through a value and `apply`), the
+;; args a vector: past twenty its class's applyTo over them as a seq, as Clojure's AFn (invoke stops at twenty), else
+;; its invoke
+(vs.core/rt-var-set! " vs-jinvokev"
+  (fn [f args]
+    (let [ap (when (> (count args) 20) (-iface-method f "clojure.lang.IFn" "applyTo"))]
+      (if (some? ap) (ap f (seq args)) (-jinvoke f args)))))
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))

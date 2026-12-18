@@ -1,0 +1,20 @@
+vs-record 1
+name clo-d5da09c09ee5e2d6
+source src/vs/interop.vs
+span sha256:9ca0c8281571f49d234c9f3e3a32542762d8a70bc84cc1ff0e549831f1f3cbfe 199
+module clo-d5da09c09ee5e2d6 clo-d5da09c09ee5e2d6.wasm sha256:8dd62115a6f9e83590ef6abb23db595cb823a51d4e29fe35060530619e116ffa 1364 kind=1 cid=clo-d5da09c09ee5e2d6 capc=0 argc=2 arity=66
+leaf clo-d5da09c09ee5e2d6 0 "count"
+leaf clo-d5da09c09ee5e2d6 1 "vs.interop/class-name-of"
+leaf clo-d5da09c09ee5e2d6 2 "clojure.lang.IFn"
+leaf clo-d5da09c09ee5e2d6 3 "values-equal"
+leaf clo-d5da09c09ee5e2d6 4 "vs.interop/linearize"
+leaf clo-d5da09c09ee5e2d6 5 "empty?"
+leaf clo-d5da09c09ee5e2d6 6 "first"
+leaf clo-d5da09c09ee5e2d6 7 "rest"
+leaf clo-d5da09c09ee5e2d6 8 "applyTo"
+leaf clo-d5da09c09ee5e2d6 9 "vs.interop/-own-method"
+leaf clo-d5da09c09ee5e2d6 10 "some?"
+leaf clo-d5da09c09ee5e2d6 11 "seq"
+leaf clo-d5da09c09ee5e2d6 12 "vs.interop/-jinvoke"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -31,3 +31,17 @@
     (is (= [:zero 9] (t)))
     (is (= [:three 9 :a :b :c] (t :a :b :c)))))
 
+
+(defrecord WideFn [v]
+  clojure.lang.IFn
+  (invoke [_ a b c d] [:four v a d])
+  (invoke [_ a b c d e f g h i] [:nine v a i])
+  (applyTo [_ xs] [:apply v (count xs)]))
+
+(deftest record-ifn-past-three-args
+  (let [r (->WideFn 3)]
+    (is (= [:four 3 1 4] (r 1 2 3 4)))
+    (is (= [:four 3 1 4] (apply r [1 2 3 4])))
+    (is (= [:nine 3 1 9] (r 1 2 3 4 5 6 7 8 9)))
+    (is (= [:nine 3 0 8] (apply r (range 9))))
+    (is (= [:apply 3 25] (apply r (range 25))))))

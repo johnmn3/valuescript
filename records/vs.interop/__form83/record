@@ -1,9 +1,9 @@
 vs-record 1
 name vs.interop/__form83
 source src/vs/interop.vs
-span sha256:15a94ea94ad20ff3faf14d54b6703b8819525f5692f1e8ab757b6bc3d9008d72 386
-module meta meta.wasm sha256:47819cacd5247bc6c836c4c9e6167bb947e1e5f452d2ee5928578a202aaf9042 475 kind=0
-leaf meta 0 "vs.interop/-spit"
+span sha256:c4b7cc6c3bee0b3179d0d7650c20fdf3f46a29ca67dfafb492628a4bd761bc75 342
+module meta meta.wasm sha256:abf26b965a156dffcf0854e79d1844f15bde7040f343dfd0f8408ee9cd25c127 476 kind=0
+leaf meta 0 "vs.interop/-slurp"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

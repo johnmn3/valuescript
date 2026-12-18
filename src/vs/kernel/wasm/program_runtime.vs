@@ -26529,6 +26529,14 @@
            (wasm/return (pcall2 f (acc_get o 0) (acc_get o 1))))
          (wasm/when (wasm/= n 3)
            (wasm/return (pcall3 f (acc_get o 0) (acc_get o 1) (acc_get o 2))))
+         ;; K6: a deftype or IFn record instance on four or more args — a direct call through a value and `apply` alike —
+         ;; is its IFn invoke over the args as a vector (vs.interop " vs-jinvokev"; past twenty its applyTo, as Clojure's
+         ;; AFn), as legs W0 … apply-value-3 serve zero to three. MEASURED before (2026-12-18, dev image 49864fb6): a
+         ;; (defrecord K6R [v] clojure.lang.IFn (invoke [_ a b c d] …) (invoke [_ a b c d e f g h i] …) (applyTo …))
+         ;; called at 4, (apply r (range 9)) and (apply r (range 25)) each threw; usermanager run 39 (8:00 AM ET):
+         ;; populate's "Wrong number of args (9) passed to a fn" and every request's 500 "(> 20)"
+         (wasm/when (wasm/bit-or (jdt_p f) (jrec_ifn_p f))
+           (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x76656b6f") 12) f (accvec o))))   ;; " vs-jinvokev"
          ;; K6: past eight args, a PROGRAM fn value by name (a capture-free clo0 whose cid is a name qualified by a
          ;; program namespace — `cohost.core/str` on THE DEFAULT CORE, so `(apply str xs)`) packs too: the chain's packed
          ;; arm serves any count past eight through the name's rest arm ($lk_pkarm), else the arity error at the pack's
