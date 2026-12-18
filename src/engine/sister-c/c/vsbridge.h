@@ -63,4 +63,37 @@ static inline void vs_exit(int32_t status) {
   fflush(stderr);
   exit(status);
 }
+/* ---- the embedded seat (seat/SisterSeat.java; the host's side is src/engine/aot/vs-bridge-java.h) ----
+ * The vs process loads the seat as a module and calls it: vs_seat_alloc(n) answers where the request's n bytes go,
+ * vs_seat_answer(n) (SisterSeat.seatAnswer, TeaVM's @Export) serves them and answers the answer's byte count,
+ * vs_seat_out() where those bytes are. Both buffers are malloc'd here, outside Java's heap: its collector moves
+ * objects, so an array's address does not outlive the call that took it. The link exports the three names.
+ * seatAnswer's address comes from Java's main (vs_seat_register): TeaVM's C target names no exports. */
+static char *vs_seat_in, *vs_seat_res;
+static int32_t vs_seat_in_cap, vs_seat_res_cap;
+static int32_t (*vs_seat_fn)(int32_t);
+static inline void vs_seat_register(void *f) { vs_seat_fn = (int32_t (*)(int32_t)) f; }
+int32_t vs_seat_answer(int32_t n) { return vs_seat_fn ? vs_seat_fn(n) : -1; }
+void *vs_seat_alloc(int32_t n) {
+  if (n < 0) return 0;
+  if (n + 1 > vs_seat_in_cap) {
+    free(vs_seat_in);
+    vs_seat_in_cap = n + 1;
+    vs_seat_in = (char *) malloc((size_t) vs_seat_in_cap);
+    if (!vs_seat_in) vs_seat_in_cap = 0;
+  }
+  return vs_seat_in;
+}
+void *vs_seat_out(void) { return vs_seat_res; }
+static inline void vs_seat_req(void *into, int32_t n) { if (n > 0) memcpy(into, vs_seat_in, (size_t) n); }
+static inline void vs_seat_put(void *from, int32_t n) {
+  if (n + 1 > vs_seat_res_cap) {
+    free(vs_seat_res);
+    vs_seat_res_cap = n + 1;
+    vs_seat_res = (char *) malloc((size_t) vs_seat_res_cap);
+    if (!vs_seat_res) { vs_seat_res_cap = 0; return; }
+  }
+  if (n > 0) memcpy(vs_seat_res, from, (size_t) n);
+}
+
 #endif

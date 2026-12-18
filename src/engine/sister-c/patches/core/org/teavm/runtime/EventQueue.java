@@ -126,6 +126,23 @@ public final class EventQueue {
         finished = true;
     }
 
+    /**
+     * The embedded seat's calls (valuescript src/engine/sister-c/seat/SisterSeat.seatAnswer) arrive after the main
+     * fiber ended, which stopped the queue: each call reopens it and turns it one event at a time until its own fiber
+     * has answered. turn() is false when nothing is queued and no fiber is parked on the bridge.
+     */
+    public static void reopen() {
+        finished = false;
+    }
+
+    public static boolean turn() {
+        if (size > 0 || (idleWaiter != null && idleWaiter.busy())) {
+            next();
+            return true;
+        }
+        return false;
+    }
+
     private static void next() {
         if (size == 0) {
             waitUntil(Long.MAX_VALUE);

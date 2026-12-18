@@ -435,6 +435,7 @@ static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, 
       total += (uint32_t) got;
       if (got < len) break;
     } else {
+      BRIDGE_I = I;
       bridge_write(I->mem + ptr, len);
       total += len;
     }
@@ -1035,6 +1036,7 @@ static thost MAIN_TH;
 
 #include "vs-term.h"
 #include "vs-module.h"
+#include "vs-bridge-java.h"
 
 static double now_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
 static double T0, T_DL, T_INIT, T_END;
@@ -1170,7 +1172,7 @@ int main(int argc, char **argv) {
       signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under wasmtime */
       proc_tree_arm();            /* the subreaper of what the proc family starts: THE TREE (vs-bridge.h) */
       genv_set("VS_HOST=native");
-      genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql");
+      genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql,java");
       a++;
       continue;
     }

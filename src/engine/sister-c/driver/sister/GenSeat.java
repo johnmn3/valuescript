@@ -39,6 +39,9 @@ public final class GenSeat {
             if (!Modifier.isPublic(k.getModifiers()) || k.getCanonicalName() == null) {
                 throw new IllegalArgumentException("GenSeat: " + n + " is not a public named class");
             }
+            if (jdk(k) && tclass(k) == Void.class) {
+                throw new IllegalArgumentException("GenSeat: " + n + " is not in TeaVM's class library");
+            }
             classes.add(k);
         }
         // instance dispatch tries a subclass before its superclasses and interfaces
@@ -100,7 +103,7 @@ public final class GenSeat {
         w("        switch (c + \"/\" + f) {");
         for (Class<?> k : classes) {
             for (Field f : k.getFields()) {
-                if (Modifier.isStatic(f.getModifiers())) {
+                if (Modifier.isStatic(f.getModifiers()) && teavmHas(f)) {
                     w("            case \"" + k.getName() + "/" + f.getName() + "\": return SisterSeat.box("
                             + k.getCanonicalName() + "." + f.getName() + ");");
                 }
@@ -116,7 +119,7 @@ public final class GenSeat {
             Map<String, List<Executable>> ms = byName(k, false);
             List<Field> fs = new ArrayList<>();
             for (Field f : k.getFields()) {
-                if (!Modifier.isStatic(f.getModifiers())) {
+                if (!Modifier.isStatic(f.getModifiers()) && teavmHas(f)) {
                     fs.add(f);
                 }
             }
@@ -232,8 +235,98 @@ public final class GenSeat {
         return m;
     }
 
+    // A JDK class (java.*, javax.*) is compiled by TeaVM from TeaVM's own class library, not the build JVM's: its member
+    // is served only when the library's class (org.teavm.classlib.<pkg>.T<Name>) has it, by name and parameter types.
+    // The build JVM's JDK is newer than TeaVM 0.14.1's library, so a member read from it alone may not exist there.
+    static boolean jdk(Class<?> k) {
+        String n = k.getName();
+        return n.startsWith("java.") || n.startsWith("javax.");
+    }
+
+    static final Map<Class<?>, Class<?>> TCLASS = new java.util.HashMap<>();
+
+    static Class<?> tclass(Class<?> k) {
+        return TCLASS.computeIfAbsent(k, c -> {
+            String n = c.getName();
+            int i = n.lastIndexOf('.');
+            StringBuilder t = new StringBuilder("org.teavm.classlib.").append(n, 0, i + 1);
+            String[] parts = n.substring(i + 1).split("\\$");
+            for (int j = 0; j < parts.length; j++) {
+                t.append(j == 0 ? "" : "$").append('T').append(parts[j]);
+            }
+            try {
+                return Class.forName(t.toString(), false, GenSeat.class.getClassLoader());
+            } catch (ClassNotFoundException | LinkageError e) {
+                return Void.class;
+            }
+        });
+    }
+
+    // a type's name as the JDK spells it: TeaVM's library spells java.lang.String org.teavm.classlib.java.lang.TString
+    static String plain(Class<?> c) {
+        if (c.isArray()) {
+            return plain(c.getComponentType()) + "[]";
+        }
+        String n = c.getName();
+        if (!n.startsWith("org.teavm.classlib.")) {
+            return n;
+        }
+        n = n.substring("org.teavm.classlib.".length());
+        int i = n.lastIndexOf('.');
+        StringBuilder b = new StringBuilder(n.substring(0, i + 1));
+        String[] parts = n.substring(i + 1).split("\\$");
+        for (int j = 0; j < parts.length; j++) {
+            b.append(j == 0 ? "" : "$").append(parts[j].startsWith("T") ? parts[j].substring(1) : parts[j]);
+        }
+        return b.toString();
+    }
+
+    static String tsig(Executable x) {
+        StringBuilder b = new StringBuilder(x instanceof Constructor ? "<init>" : x.getName()).append('(');
+        for (Class<?> p : x.getParameterTypes()) {
+            b.append(plain(p)).append(',');
+        }
+        return b.append(')').toString();
+    }
+
+    static final Map<Class<?>, java.util.Set<String>> TSIGS = new java.util.HashMap<>();
+
+    static boolean teavmHas(Executable x) {
+        Class<?> d = x.getDeclaringClass();
+        if (!jdk(d)) {
+            return true;
+        }
+        Class<?> t = tclass(d);
+        if (t == Void.class) {
+            return false;
+        }
+        return TSIGS.computeIfAbsent(t, c -> {
+            java.util.Set<String> s = new java.util.HashSet<>();
+            for (Method m : c.getMethods()) {
+                s.add(tsig(m));
+            }
+            for (Constructor<?> m : c.getConstructors()) {
+                s.add(tsig(m));
+            }
+            return s;
+        }).contains(tsig(x));
+    }
+
+    static boolean teavmHas(Field f) {
+        Class<?> d = f.getDeclaringClass();
+        if (!jdk(d)) {
+            return true;
+        }
+        Class<?> t = tclass(d);
+        try {
+            return t != Void.class && t.getField(f.getName()) != null;
+        } catch (NoSuchFieldException e) {
+            return false;
+        }
+    }
+
     static boolean callable(Executable x) {
-        if (!Modifier.isPublic(x.getModifiers())) {
+        if (!Modifier.isPublic(x.getModifiers()) || !teavmHas(x)) {
             return false;
         }
         for (Class<?> p : x.getParameterTypes()) {

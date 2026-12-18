@@ -996,7 +996,7 @@ static int mesh_main(int argc, char **argv) {
     signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under vs-load --host */
     proc_tree_arm();            /* the subreaper of what the proc family starts: THE TREE (vs-bridge.h) */
     genv_set("VS_HOST=native");
-    genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql");
+    genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql,java");
   }
   {
     const char *pre = getenv("VS_MESH_PREOPEN");

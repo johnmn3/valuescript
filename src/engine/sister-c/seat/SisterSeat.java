@@ -1,19 +1,29 @@
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.ServerSocket;
-import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.teavm.interop.Address;
+import org.teavm.interop.Function;
+import org.teavm.interop.Import;
+import org.teavm.interop.c.Include;
+import org.teavm.runtime.EventQueue;
+import org.teavm.runtime.Fiber;
 
 /**
  * The sister's seat (src/engine/sister-c/seat): the Java calls a VS program makes outside cohost's shims, answered by
- * real Java classes compiled into this program (TeaVM 0.14.1's C target on VS's native engine). It listens on an
- * ephemeral loopback port, prints `SEAT <port>` on stdout, serves one client (the VS program's vs.cohost.sister) and
- * exits when that client hangs up.
+ * real Java classes compiled into this module (TeaVM 0.14.1's C target on VS's native engine).
+ *
+ * THE SEAT IS INSIDE THE VS PROCESS (John, 2026-12-18: "Teavm was not supposed to be a seperate process outside of
+ * VS." · "The teavm process is supposed to be embedded in the vs process."). The native host loads this module beside
+ * the program, in its own process, and calls it (src/engine/aot/vs-bridge-java.h, the bridge's `java` family):
+ * `_start` brings Java's runtime up and returns (main, below, gives C seatAnswer's address and does nothing else);
+ * then a request is three calls of the module's exports — vs_seat_alloc(n) answers where the request's n bytes go,
+ * vs_seat_answer(n) serves them (through seatAnswer's address: TeaVM's C target names no export, so C calls the
+ * method through org.teavm.interop.Function) and answers the answer's byte count, vs_seat_out() where those bytes are
+ * (c/vsbridge.h holds both buffers, outside Java's heap, whose collector moves objects). No socket, no port, no second process. A request is
+ * served on a fiber of its own and the event queue is turned until it has answered, so a served class that parks
+ * (a monitor, a sleep, a thread it joins) is carried as under a Java main.
  *
  * The protocol is a line a message, fields separated by tabs. Requests:
  *   N <class> <arg>…            construct
@@ -34,33 +44,47 @@ public final class SisterSeat {
     static final Map<Long, Object> handles = new HashMap<>();
     static long next = 1;
 
-    public static void main(String[] args) throws Exception {
-        ServerSocket server = new ServerSocket(0);
-        System.out.println("SEAT " + server.getLocalPort());
-        System.out.flush();
-        Socket c = server.accept();
-        InputStream in = c.getInputStream();
-        OutputStream out = c.getOutputStream();
-        ByteArrayOutputStream line = new ByteArrayOutputStream();
-        byte[] buf = new byte[8192];
-        while (true) {
-            int n = in.read(buf, 0, buf.length);
-            if (n < 0) {
-                break;
-            }
-            for (int i = 0; i < n; i++) {
-                if (buf[i] == '\n') {
-                    String answer = answer(new String(line.toByteArray(), StandardCharsets.UTF_8));
-                    out.write((answer + "\n").getBytes(StandardCharsets.UTF_8));
-                    line.reset();
-                } else {
-                    line.write(buf[i]);
-                }
-            }
-            out.flush();
+    /** seatAnswer's type, as C calls it: int32_t (int32_t). */
+    public abstract static class AnswerFn extends Function {
+        public abstract int answer(int n);
+    }
+
+    /** Java's runtime is up when main returns; the host's calls come after it, through seatAnswer's address. */
+    public static void main(String[] args) {
+        register(Function.get(AnswerFn.class, SisterSeat.class, "seatAnswer"));
+    }
+
+    @Import(name = "vs_seat_register")
+    @Include(value = "vsbridge.h", isSystem = false)
+    private static native void register(AnswerFn f);
+
+    @Import(name = "vs_seat_req")
+    @Include(value = "vsbridge.h", isSystem = false)
+    private static native void request(Address into, int n);
+
+    @Import(name = "vs_seat_put")
+    @Include(value = "vsbridge.h", isSystem = false)
+    private static native void put(Address from, int n);
+
+    private static String served;
+
+    /** The host's call (vs_seat_answer, c/vsbridge.h): the request's n bytes are in the C request buffer; the answer's
+     *  byte count, its bytes in the C answer buffer. */
+    public static int seatAnswer(int n) {
+        byte[] b = new byte[n];
+        request(Address.ofData(b), n);
+        String req = new String(b, StandardCharsets.UTF_8);
+        served = null;
+        EventQueue.reopen();                                  // main's end stopped the queue (Fiber.start)
+        Fiber.start(() -> served = answer(req), true);        // a daemon fiber: its end stops nothing
+        while (served == null && EventQueue.turn()) {
+            // a served class parked the fiber: the queue's events resume it
         }
-        c.close();
-        System.exit(0);
+        String a = served != null ? served
+                : "!\tjava.lang.IllegalStateException\t" + escape("seat: the call is parked and nothing queued can resume it");
+        byte[] o = a.getBytes(StandardCharsets.UTF_8);
+        put(Address.ofData(o), o.length);
+        return o.length;
     }
 
     static String answer(String req) {

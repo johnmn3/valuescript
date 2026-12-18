@@ -8,7 +8,8 @@
  * fd_write to fd 1 is the host's own code, so a frame is served inside that call and its answer queued; the guest's
  * next fd_read of fd 0 takes queued answers before any byte of the real stdin.
  *
- * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer,sql (vs.host's `served`; with --term on a terminal,
+ * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer,sql,java (vs.host's `served`; java is
+ * vs-bridge-java.h's: the TeaVM sister's seat inside this process; with --term on a terminal,
  * tty too: vs-term.h). net, fetch and timer are vs-bridge-net.h's: their answers come later, from the loop the guest's
  * next wait on fd 0 runs.
  *
@@ -204,6 +205,8 @@ static const char *jstrv(jv *o, const char *key) { jv *x = jget(o, key); return 
 
 /* ---- the answers queued for fd 0 ---- */
 static int BRIDGE;
+static vs_inst *BRIDGE_I;   /* the instance whose fd_write carries the frame being served (vs-load.c bridge_iovs): the
+                             * java family's caller (vs-bridge-java.h) */
 /* a thread that never serves the bridge: the mesh's workers (vs-embed-native-mesh.c) — the frame cutter and the answer
  * queue are the main thread's, so a worker's fd 1 and fd 0 are WASI's own */
 static __thread int BRIDGE_MUTE;
@@ -605,6 +608,8 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
   answer_error(rid, why);
 }
 
+static void serve_java(jv *rid, const char *verb, jv *args, size_t nargs);   /* vs-bridge-java.h, after vs-module.h */
+
 /* one frame's json (and its TAIL — vs.host THE WIRE: the n raw bytes after a `#n` frame's end, its op's last argument;
  * fetch's the one op that reads it — 0 and 0 for a frame with none) */
 static void bridge_frame(const char *s, size_t n, const char *tail, size_t tail_n) {
@@ -621,6 +626,7 @@ static void bridge_frame(const char *s, size_t n, const char *tail, size_t tail_
   else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3, tail, tail_n);
   else if (!strcmp(v.a[1].s, "timer") && !(UPSTREAM && !strcmp(v.a[2].s, "alarm"))) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "sql")) serve_sql(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "java")) serve_java(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (UPSTREAM) {
     /* THE UPSTREAM: a family this host does not serve goes up — the frame verbatim on this process's stdout, to the
      * parent that started it (the simulator: inspect's workerd in VS, INSPECT-SIMULATOR-PLAN U3), whose answers and

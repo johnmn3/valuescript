@@ -1,9 +1,10 @@
 (ns vs.cohost.sister
   "The route from a VS program to the TeaVM sister: the Java calls outside cohost's shims and VS's own java.* classes,
    answered by real Java classes the sister's seat compiles in (src/engine/sister-c/seat: TeaVM 0.14.1's C target on
-   VS's native engine). The seat is a separate program on the native host; this namespace starts it on the first call
-   (VS_SISTER: the seat module GenSeat and TeaVM built; VS_SISTER_CMD: the host command that runs it, default `vs-aot --host`),
-   reads the port it prints and keeps one loopback connection to it for the program's life.
+   VS's native engine). THE SEAT IS INSIDE THE VS PROCESS (John, 2026-12-18: \"The teavm process is supposed to be
+   embedded in the vs process.\"): the native host loads the seat module beside the program and calls it — the vs.host
+   bridge's `java` family (src/engine/aot/vs-bridge-java.h): [java open path] once, then [java call line] a request.
+   No second process, no port, no socket. VS_SISTER names the seat module (GenSeat and TeaVM built it).
 
    A served class is a VS namespace GenSeat generated beside the module (<seat>.vs-src, GenSeat): it registers the
    class with vs.interop — the constructor and each instance method a call of `construct` / `invoke` here — and
@@ -15,49 +16,29 @@
    For cohost's hosted code (a library the shims serve) the namespace also fills the adapter's :native-ctor,
    :native-static and :native-method with the same calls, where the shim's misses reach them.
 
-   Labeled distances: one connection, one call at a time (the bridge's loader runs one thread); handles are kept by the
-   seat until the program ends (nothing releases them yet); a static field (C/FIELD) is not generated; a JDK class is
-   the shims' (GenSeat reads members from the JVM it runs on, whose JDK is newer than TeaVM's classlib)."
+   Labeled distances: one call at a time (the bridge serves the program's main thread); handles are kept by the seat
+   until the program ends (nothing releases them yet); a static field (C/FIELD) is not generated; a JDK class is the
+   shims' (GenSeat reads members from the JVM it runs on, whose JDK is newer than TeaVM's classlib); a served class's
+   own use of the bridge (its sockets) is not served inside the seat (vs-bridge-java.h)."
   (:require [System :as System]
             [vs.host :as host]
             [vs.interop :as i]
             [cohost.adapter :as adapter]
             [clojure.string :as str]))
 
-(def ^:private conn (atom nil))
+(def ^:private opened (atom false))
 
 (defn- env [k] (let [v (System/getenv k)] (when (and v (not= v "")) v)))
 
-(defn- read-line!
-  "the next line the connection or pipe `h` carries, from the buffer `buf` (an atom of text) and further reads; nil at
-   its end"
-  [h buf]
-  (loop []
-    (let [t @buf i (str/index-of t "\n")]
-      (if i
-        (do (reset! buf (subs t (inc i))) (subs t 0 i))
-        (let [d (host/net-read h 65536 :text)]
-          (if (nil? d)
-            nil
-            (do (swap! buf str d) (recur))))))))
-
-(defn- start! []
+(defn- open! []
   (let [seat (or (env "VS_SISTER")
                  (throw (ex-info "vs.cohost.sister: no seat: VS_SISTER names none (a seat is GenSeat's dispatch over seat/SisterSeat.java on TeaVM's C target)"
-                                 {:cohost/unsupported "the TeaVM sister"})))
-        argv (conj (vec (remove (fn [s] (= s "")) (str/split (or (env "VS_SISTER_CMD") "vs-aot --host") #" "))) seat)
-        p (host/proc-open argv {:in :null :out :pipe})
-        out (atom "")
-        port (loop []
-               (let [l (read-line! (:out p) out)]
-                 (cond (nil? l) (throw (ex-info (str "vs.cohost.sister: the seat ended before it listened: " (str/join " " argv))
-                                                {:cohost/unsupported "the TeaVM sister"}))
-                       (str/starts-with? l "SEAT ") (parse-long (subs l 5))
-                       :else (recur))))
-        h (host/net-connect "127.0.0.1" port)
-        c {:h h :buf (atom "") :proc (:id p)}]
-    (reset! conn c)
-    c))
+                                 {:cohost/unsupported "the TeaVM sister"})))]
+    (when-not (contains? (host/served) :java)
+      (throw (ex-info "vs.cohost.sister: this host serves no java family (the native host's vs-bridge-java.h)"
+                      {:cohost/unsupported "the TeaVM sister"})))
+    (host/value! [:java :open seat])
+    (reset! opened true)))
 
 (defn- escape [s]
   (-> s (str/replace "\\" "\\\\") (str/replace "\t" "\\t") (str/replace "\n" "\\n") (str/replace "\r" "\\r")))
@@ -103,17 +84,14 @@
 (defn- call!
   "one request to the seat — `fields` (the op and its names) then the encoded `args` — and its answer's value"
   [fields args]
-  (let [c (or @conn (start!))
-        line (str (str/join "\t" (concat fields (map enc args))) "\n")]
-    (host/net-write (:h c) line :text)
-    (let [a (or (read-line! (:h c) (:buf c))
-                (throw (ex-info "vs.cohost.sister: the seat closed the connection" {:request fields})))
-          f (loop [from 0 out []]
-              (let [i (str/index-of a "\t" from)]
-                (if (nil? i) (conj out (subs a from)) (recur (inc i) (conj out (subs a from i))))))]
-      (if (= (first f) "=")
-        (dec* (second f))
-        (i/throw! (nth f 1) (unescape (nth f 2 "")))))))
+  (when-not @opened (open!))
+  (let [a (host/value! [:java :call (str/join "\t" (concat fields (map enc args)))])
+        f (loop [from 0 out []]
+            (let [i (str/index-of a "\t" from)]
+              (if (nil? i) (conj out (subs a from)) (recur (inc i) (conj out (subs a from i))))))]
+    (if (= (first f) "=")
+      (dec* (second f))
+      (i/throw! (nth f 1) (unescape (nth f 2 ""))))))
 
 (defn construct "`(C. args…)` of a served class" [cls args] (call! ["N" cls] args))
 (defn invoke-static "`(C/m args…)` of a served class" [cls m args] (call! ["S" cls m] args))

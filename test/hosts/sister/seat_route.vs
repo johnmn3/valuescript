@@ -1,7 +1,8 @@
 (ns seat-route
   "The route from a VS program to the TeaVM sister (vs.cohost.sister): commons-io's
    classes, which no shim and no VS java.* class serves, answered by the seat. Each claim prints one ROUTE line; run
-   under the bridge's loader (vs-aot --host) with VS_SISTER naming the seat GenSeat built from seat-classes.txt. The
+   on a host that serves the bridge's java family (the native host: vs-bridge-java.h), with VS_SISTER naming the seat
+   src/engine/sister-c/seat-build.vs built from seat-classes.txt; the seat runs inside the program's process. The
    classes are only imported, as a library imports them: the front finds their namespaces under VS_JAVA_ROOTS."
   (:import [org.apache.commons.io FilenameUtils]
            [org.apache.commons.io.output StringBuilderWriter]))
